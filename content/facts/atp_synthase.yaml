@@ -1,0 +1,41 @@
+# Fact sheet — reference values used by the Scale lens AND by pipeline tests.
+# Every value carries a citation. `tolerance` is relative unless stated.
+
+entity: atp_synthase
+
+facts:
+  f1_diameter:
+    value: 110
+    unit: angstrom
+    tolerance: 0.15
+    statement: "F1 is a roughly spherical particle ~110 Å across, on a ~40 Å stem."
+    source:
+      citation: "Abrahams JP, Lutter R, Todd RJ, van Raaij MJ, Leslie AGW, Walker JE (1993) Inherent asymmetry of the structure of F1-ATPase from bovine heart mitochondria at 6.5 Å resolution. EMBO J 12:1775–1780."
+      pmid: 8491170
+
+  c_ring_subunits:
+    statement: "Number of c subunits in the rotor ring; sets the H+ cost per ATP (c/3)."
+    by_organism:
+      bos_taurus:
+        value: 8
+        source:
+          citation: "Watt IN, Montgomery MG, Runswick MJ, Leslie AGW, Walker JE (2010) Bioenergetic cost of making an adenosine triphosphate molecule in animal mitochondria. PNAS 107:16823–16827."
+          doi: "10.1073/pnas.1011099107"
+      escherichia_coli:
+        value: 10
+        source:
+          citation: "Jiang W, Hermolin J, Fillingame RH (2001) The preferred stoichiometry of c subunits in the rotary motor sector of Escherichia coli ATP synthase is 10. PNAS 98:4966–4971."
+          doi: "10.1073/pnas.081424898"
+      spinacia_oleracea:
+        value: 14
+        source:
+          citation: "Seelert H, Poetsch A, Dencher NA, Engel A, Stahlberg H, Müller DJ (2000) Proton-powered turbine of a plant motor. Nature 405:418–419."
+          doi: "10.1038/35013148"
+
+  rotation_step:
+    value: 120
+    unit: degree
+    statement: "F1 rotates the central stalk in 120° steps, one per ATP hydrolysed."
+    source:
+      citation: "Noji H, Yasuda R, Yoshida M, Kinosita K Jr (1997) Direct observation of the rotation of F1-ATPase. Nature 386:299–302."
+      doi: "10.1038/386299a0"

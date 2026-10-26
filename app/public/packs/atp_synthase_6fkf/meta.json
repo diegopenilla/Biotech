@@ -1,0 +1,412 @@
+{
+  "schema": "atlas.molecule/1",
+  "id": "atp_synthase_6fkf",
+  "name": "atp_synthase",
+  "units": "angstrom",
+  "frame": {
+    "description": "origin = c-ring centroid; +Y = rotor axis towards F1; +X = towards subunit a",
+    "source_origin": [
+      186.544,
+      172.807,
+      120.371
+    ],
+    "source_rotation": [
+      [
+        0.156862,
+        0.986085,
+        -0.055055
+      ],
+      [
+        -0.148198,
+        0.078616,
+        0.985828
+      ],
+      [
+        0.976438,
+        -0.146479,
+        0.158468
+      ]
+    ]
+  },
+  "source": {
+    "pdb_id": "6FKF",
+    "title": "Chloroplast F1Fo conformation 1",
+    "organism": "spinacia_oleracea",
+    "doi": "10.1126/science.aat4318",
+    "citation_title": "Structure, mechanism, and regulation of the chloroplast ATP synthase.",
+    "year": 2018,
+    "revision_date": "2024-10-09",
+    "sha256": "b089bf214306302121a58a1a47b77bb53d961eca613f1e6c62f2a8258ba25c7a",
+    "license": "CC0-1.0",
+    "url": "https://www.rcsb.org/structure/6FKF"
+  },
+  "palette_keys": [
+    "f1_alpha",
+    "f1_beta",
+    "rotor_stalk",
+    "rotor_c_ring",
+    "stator_peripheral",
+    "proton_channel",
+    "membrane_accessory",
+    "regulator",
+    "nucleotide",
+    "lipid",
+    "ion",
+    "nucleic_acid"
+  ],
+  "chains": [
+    {
+      "id": "A",
+      "label_id": "A",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, chloroplastic",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "B",
+      "label_id": "B",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, chloroplastic",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "C",
+      "label_id": "C",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, chloroplastic",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "D",
+      "label_id": "D",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, chloroplastic",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "E",
+      "label_id": "E",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, chloroplastic",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "F",
+      "label_id": "F",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, chloroplastic",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "g",
+      "label_id": "G",
+      "entity": "3",
+      "description": "ATP synthase gamma chain, chloroplastic",
+      "polymer": true,
+      "role": "rotor_stalk"
+    },
+    {
+      "id": "d",
+      "label_id": "H",
+      "entity": "4",
+      "description": "ATP synthase delta chain, chloroplastic",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "p",
+      "label_id": "I",
+      "entity": "5",
+      "description": "ATP synthase subunit b', chloroplastic",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "b",
+      "label_id": "J",
+      "entity": "6",
+      "description": "ATP synthase subunit b, chloroplastic",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "a",
+      "label_id": "K",
+      "entity": "7",
+      "description": "ATP synthase subunit a, chloroplastic",
+      "polymer": true,
+      "role": "proton_channel"
+    },
+    {
+      "id": "S",
+      "label_id": "L",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "N",
+      "label_id": "M",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "O",
+      "label_id": "N",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "P",
+      "label_id": "O",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "Q",
+      "label_id": "P",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "R",
+      "label_id": "Q",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "M",
+      "label_id": "R",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "T",
+      "label_id": "S",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "G",
+      "label_id": "T",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "H",
+      "label_id": "U",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "L",
+      "label_id": "V",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "K",
+      "label_id": "W",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "J",
+      "label_id": "X",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "I",
+      "label_id": "Y",
+      "entity": "8",
+      "description": "ATP synthase subunit c, chloroplastic",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "e",
+      "label_id": "Z",
+      "entity": "9",
+      "description": "ATP synthase epsilon chain, chloroplastic",
+      "polymer": true,
+      "role": "rotor_stalk"
+    },
+    {
+      "id": "A",
+      "label_id": "AA",
+      "entity": "10",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "A",
+      "label_id": "BA",
+      "entity": "11",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "C",
+      "label_id": "CA",
+      "entity": "10",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "C",
+      "label_id": "DA",
+      "entity": "11",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "D",
+      "label_id": "EA",
+      "entity": "12",
+      "description": "ADENOSINE-5'-DIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "D",
+      "label_id": "FA",
+      "entity": "11",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "E",
+      "label_id": "GA",
+      "entity": "10",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "E",
+      "label_id": "HA",
+      "entity": "11",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "F",
+      "label_id": "IA",
+      "entity": "12",
+      "description": "ADENOSINE-5'-DIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "F",
+      "label_id": "JA",
+      "entity": "11",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "file": "l0.spk",
+      "count": 39204,
+      "method": "measured",
+      "detail": "heavy atoms, ProtOr united-atom radii (Tsai et al. 1999)"
+    },
+    {
+      "level": 1,
+      "file": "l1.spk",
+      "count": 5208,
+      "method": "derived",
+      "detail": "residue centroids, volume-matched radius x1.1 (Zamyatnin 1972)"
+    }
+  ],
+  "counts": {
+    "heavy_atoms": 39204,
+    "exposed_atoms": 16773,
+    "residues": 5208,
+    "chains": 36
+  },
+  "measures": {
+    "c_ring_subunits": 14,
+    "f1_diameter": 118.9,
+    "f1_axis_tilt_deg": 4.8,
+    "f1_center_y": 118.1,
+    "c_ring_outer_diameter": 65.2,
+    "height": 223.5,
+    "y_min": -34.6,
+    "y_max": 188.9,
+    "bounding_radius": 193.1
+  },
+  "completeness": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 1.0,
+    "E": 1.0,
+    "F": 1.0,
+    "g": 1.0,
+    "d": 1.0,
+    "p": 1.0,
+    "b": 1.0,
+    "a": 1.0,
+    "S": 1.0,
+    "N": 1.0,
+    "O": 1.0,
+    "P": 1.0,
+    "Q": 1.0,
+    "R": 1.0,
+    "M": 1.0,
+    "T": 1.0,
+    "G": 1.0,
+    "H": 1.0,
+    "L": 1.0,
+    "K": 1.0,
+    "J": 1.0,
+    "I": 1.0,
+    "e": 1.0
+  },
+  "output_sha256": {
+    "l0.spk": "5015c74e618f8d50e3aeed31b6d1eef79f0f6ceb8b86365c8bb8af873d74b297",
+    "l1.spk": "80e13fc4bdc7fbe64b6211b45d6586682b3803a627b5d0e6bc4aee81e739ec6d"
+  }
+}

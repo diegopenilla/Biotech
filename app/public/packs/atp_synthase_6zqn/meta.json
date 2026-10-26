@@ -1,0 +1,487 @@
+{
+  "schema": "atlas.molecule/1",
+  "id": "atp_synthase_6zqn",
+  "name": "atp_synthase",
+  "units": "angstrom",
+  "frame": {
+    "description": "origin = c-ring centroid; +Y = rotor axis towards F1; +X = towards subunit a",
+    "source_origin": [
+      279.35,
+      266.83,
+      268.815
+    ],
+    "source_rotation": [
+      [
+        -0.985512,
+        -0.168484,
+        -0.019478
+      ],
+      [
+        -0.016196,
+        -0.020831,
+        0.999652
+      ],
+      [
+        -0.168831,
+        0.985484,
+        0.0178
+      ]
+    ]
+  },
+  "source": {
+    "pdb_id": "6ZQN",
+    "title": "bovine ATP synthase monomer state 3 (combined)",
+    "organism": "bos_taurus",
+    "doi": "10.1073/pnas.2013998117",
+    "citation_title": "Structure of the dimeric ATP synthase from bovine mitochondria.",
+    "year": 2020,
+    "revision_date": "2025-04-09",
+    "sha256": "0334f576ed08a9d263558c915007196f54d8942a85bb36f105e397723658e069",
+    "license": "CC0-1.0",
+    "url": "https://www.rcsb.org/structure/6ZQN"
+  },
+  "palette_keys": [
+    "f1_alpha",
+    "f1_beta",
+    "rotor_stalk",
+    "rotor_c_ring",
+    "stator_peripheral",
+    "proton_channel",
+    "membrane_accessory",
+    "regulator",
+    "nucleotide",
+    "lipid",
+    "ion",
+    "nucleic_acid"
+  ],
+  "chains": [
+    {
+      "id": "A",
+      "label_id": "A",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, mitochondrial",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "B",
+      "label_id": "B",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, mitochondrial",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "C",
+      "label_id": "C",
+      "entity": "1",
+      "description": "ATP synthase subunit alpha, mitochondrial",
+      "polymer": true,
+      "role": "f1_alpha"
+    },
+    {
+      "id": "D",
+      "label_id": "D",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, mitochondrial",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "E",
+      "label_id": "E",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, mitochondrial",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "F",
+      "label_id": "F",
+      "entity": "2",
+      "description": "ATP synthase subunit beta, mitochondrial",
+      "polymer": true,
+      "role": "f1_beta"
+    },
+    {
+      "id": "G",
+      "label_id": "G",
+      "entity": "3",
+      "description": "ATP synthase subunit gamma, mitochondrial",
+      "polymer": true,
+      "role": "rotor_stalk"
+    },
+    {
+      "id": "H",
+      "label_id": "H",
+      "entity": "4",
+      "description": "ATP synthase subunit delta, mitochondrial",
+      "polymer": true,
+      "role": "rotor_stalk"
+    },
+    {
+      "id": "I",
+      "label_id": "I",
+      "entity": "5",
+      "description": "ATP synthase subunit epsilon, mitochondrial",
+      "polymer": true,
+      "role": "rotor_stalk"
+    },
+    {
+      "id": "J",
+      "label_id": "J",
+      "entity": "6",
+      "description": "ATPase inhibitor, mitochondrial",
+      "polymer": true,
+      "role": "regulator"
+    },
+    {
+      "id": "K",
+      "label_id": "K",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "L",
+      "label_id": "L",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "M",
+      "label_id": "M",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "N",
+      "label_id": "N",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "P",
+      "label_id": "O",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "R",
+      "label_id": "P",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "S",
+      "label_id": "Q",
+      "entity": "8",
+      "description": "ATP synthase subunit O, mitochondrial",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "O",
+      "label_id": "R",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "8",
+      "label_id": "S",
+      "entity": "9",
+      "description": "ATP synthase protein 8",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "a",
+      "label_id": "T",
+      "entity": "10",
+      "description": "ATP synthase subunit a",
+      "polymer": true,
+      "role": "proton_channel"
+    },
+    {
+      "id": "d",
+      "label_id": "U",
+      "entity": "11",
+      "description": "ATP synthase subunit d, mitochondrial",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "f",
+      "label_id": "V",
+      "entity": "12",
+      "description": "ATP synthase subunit f, mitochondrial",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "g",
+      "label_id": "W",
+      "entity": "13",
+      "description": "ATP synthase subunit g, mitochondrial",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "j",
+      "label_id": "X",
+      "entity": "14",
+      "description": "ATP synthase subunit ATP5MPL, mitochondrial",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "b",
+      "label_id": "Y",
+      "entity": "15",
+      "description": "ATP synthase F(0) complex subunit B1, mitochondrial",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "h",
+      "label_id": "Z",
+      "entity": "16",
+      "description": "ATP synthase-coupling factor 6, mitochondrial",
+      "polymer": true,
+      "role": "stator_peripheral"
+    },
+    {
+      "id": "k",
+      "label_id": "AA",
+      "entity": "17",
+      "description": "ATP synthase membrane subunit DAPIT, mitochondrial",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "e",
+      "label_id": "BA",
+      "entity": "18",
+      "description": "ATP synthase subunit e, mitochondrial",
+      "polymer": true,
+      "role": "membrane_accessory"
+    },
+    {
+      "id": "Q",
+      "label_id": "CA",
+      "entity": "7",
+      "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+      "polymer": true,
+      "role": "rotor_c_ring"
+    },
+    {
+      "id": "A",
+      "label_id": "DA",
+      "entity": "19",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "A",
+      "label_id": "EA",
+      "entity": "20",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "B",
+      "label_id": "FA",
+      "entity": "19",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "B",
+      "label_id": "GA",
+      "entity": "20",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "C",
+      "label_id": "HA",
+      "entity": "19",
+      "description": "ADENOSINE-5'-TRIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "C",
+      "label_id": "IA",
+      "entity": "20",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "D",
+      "label_id": "JA",
+      "entity": "21",
+      "description": "ADENOSINE-5'-DIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "D",
+      "label_id": "KA",
+      "entity": "20",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "E",
+      "label_id": "LA",
+      "entity": "21",
+      "description": "ADENOSINE-5'-DIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "F",
+      "label_id": "MA",
+      "entity": "21",
+      "description": "ADENOSINE-5'-DIPHOSPHATE",
+      "polymer": false,
+      "role": "nucleotide"
+    },
+    {
+      "id": "F",
+      "label_id": "NA",
+      "entity": "20",
+      "description": "MAGNESIUM ION",
+      "polymer": false,
+      "role": "ion"
+    },
+    {
+      "id": "f",
+      "label_id": "OA",
+      "entity": "22",
+      "description": "CARDIOLIPIN",
+      "polymer": false,
+      "role": "lipid"
+    },
+    {
+      "id": "f",
+      "label_id": "PA",
+      "entity": "23",
+      "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE",
+      "polymer": false,
+      "role": "lipid"
+    },
+    {
+      "id": "f",
+      "label_id": "QA",
+      "entity": "23",
+      "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE",
+      "polymer": false,
+      "role": "lipid"
+    },
+    {
+      "id": "b",
+      "label_id": "RA",
+      "entity": "22",
+      "description": "CARDIOLIPIN",
+      "polymer": false,
+      "role": "lipid"
+    },
+    {
+      "id": "b",
+      "label_id": "SA",
+      "entity": "22",
+      "description": "CARDIOLIPIN",
+      "polymer": false,
+      "role": "lipid"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "file": "l0.spk",
+      "count": 40063,
+      "method": "measured",
+      "detail": "heavy atoms, ProtOr united-atom radii (Tsai et al. 1999)"
+    },
+    {
+      "level": 1,
+      "file": "l1.spk",
+      "count": 5181,
+      "method": "derived",
+      "detail": "residue centroids, volume-matched radius x1.1 (Zamyatnin 1972)"
+    }
+  ],
+  "counts": {
+    "heavy_atoms": 40063,
+    "exposed_atoms": 18030,
+    "residues": 5181,
+    "chains": 45
+  },
+  "measures": {
+    "c_ring_subunits": 8,
+    "f1_diameter": 117.9,
+    "f1_axis_tilt_deg": 5.2,
+    "f1_center_y": 117.7,
+    "c_ring_outer_diameter": 51.4,
+    "height": 242.3,
+    "y_min": -52.2,
+    "y_max": 190.1,
+    "bounding_radius": 190.8
+  },
+  "completeness": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 1.0,
+    "E": 1.0,
+    "F": 1.0,
+    "G": 1.0,
+    "H": 1.0,
+    "I": 1.0,
+    "J": 1.0,
+    "K": 1.0,
+    "L": 1.0,
+    "M": 1.0,
+    "N": 1.0,
+    "P": 1.0,
+    "R": 1.0,
+    "S": 1.0,
+    "O": 1.0,
+    "8": 1.0,
+    "a": 1.0,
+    "d": 1.0,
+    "f": 1.0,
+    "g": 1.0,
+    "j": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "e": 1.0,
+    "Q": 1.0
+  },
+  "output_sha256": {
+    "l0.spk": "fde2807fcec421dc496730bdd2b0b602a2dc9f13d0434c5f6eab2911bd53a241",
+    "l1.spk": "8809494bfaadbcea3fe3a6f36d4793d70033e57d8c1386ef3be763a2703bf577"
+  }
+}

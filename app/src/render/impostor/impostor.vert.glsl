@@ -1,0 +1,73 @@
+// Ray-cast sphere impostors — one camera-facing quad per sphere.
+// All math in view space (camera at origin), so it is correct per eye in WebXR.
+
+attribute vec4 aSphere; // xyz + radius, Ångström (model space)
+attribute vec4 aAttr;   // palette index, ambient occlusion (0..255), flags, unused
+
+uniform vec3 uPalette[16];
+uniform float uViewportHeight; // px of the current viewport (per eye in XR)
+uniform float uHaloPx;         // outline width in px
+uniform float uHaloDepth;      // Å: outline sits this far behind its sphere
+uniform vec4 uClip;            // model space: spheres with dot(xyz, uClip.xyz) > uClip.w are removed
+uniform float uCullBuried;     // 1: skip atoms with no solvent-accessible surface
+uniform float uInterfaceDarken;
+uniform float uAOStrength;
+
+varying vec3 vCenter;
+varying vec3 vQuad;
+varying float vRadius;
+varying float vHaloRadius;
+varying float vHaloDepth;
+varying float vPixel;
+varying vec3 vColor;
+
+void hide() {
+  gl_Position = vec4(2.0, 2.0, 2.0, 1.0); // outside the clip volume
+}
+
+void main() {
+  int flags = int(aAttr.z + 0.5);
+  bool buried = (flags & 1) != 0;
+  bool seam = (flags & 2) != 0;
+  if ((uCullBuried > 0.5 && buried) || dot(aSphere.xyz, uClip.xyz) > uClip.w) {
+    hide();
+    return;
+  }
+
+  bool ortho = projectionMatrix[3][3] == 1.0;
+  float scale = length(modelViewMatrix[0].xyz); // uniform scale assumed
+  vec3 c = (modelViewMatrix * vec4(aSphere.xyz, 1.0)).xyz;
+  float r = aSphere.w * scale;
+  float d = length(c);
+
+  // Size of one pixel (view units) at the sphere's depth.
+  float pix = ortho ? 2.0 / (projectionMatrix[1][1] * uViewportHeight)
+                    : 2.0 * max(-c.z, 1e-6) / (projectionMatrix[1][1] * uViewportHeight);
+  float R = r + uHaloPx * pix;
+
+  if (!ortho && d <= R * 1.001) { // eye inside the sphere
+    hide();
+    return;
+  }
+
+  // Quad through the centre, perpendicular to the view ray; sized to the tangent cone.
+  vec3 f = ortho ? vec3(0.0, 0.0, -1.0) : c / d;
+  vec3 upRef = abs(f.y) > 0.99 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
+  vec3 u = normalize(cross(f, upRef));
+  vec3 v = cross(u, f);
+  float s = (ortho ? R : R * d / sqrt(d * d - R * R)) + pix;
+  vec3 p = c + (u * position.x + v * position.y) * s;
+
+  vCenter = c;
+  vQuad = p;
+  vRadius = r;
+  vHaloRadius = R;
+  vHaloDepth = uHaloDepth * scale;
+  vPixel = pix;
+
+  // Buried atoms are only ever seen on a cut face, which is drawn flat (no AO).
+  float ao = buried ? 1.0 : mix(1.0, aAttr.y / 255.0, uAOStrength);
+  vColor = uPalette[int(aAttr.x + 0.5)] * ao * (seam ? 1.0 - uInterfaceDarken : 1.0);
+
+  gl_Position = projectionMatrix * vec4(p, 1.0);
+}

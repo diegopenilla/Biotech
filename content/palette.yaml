@@ -1,0 +1,68 @@
+# House palette — semantic colors that never change across chapters.
+#
+# Each key has a `family` (what kind of molecule it is) and a `color`.
+# At far zoom levels the renderer may collapse keys to their family color;
+# at near zoom the per-key color is shown. Order matters: the pipeline writes
+# the index of each key into sphere packs, so only append new keys.
+
+background: "#f3eee4"   # warm paper
+outline: "#1e1b18"
+
+families:
+  protein_energy: "#6f9fd0"     # energy transduction (ATP synthase, ETC)
+  lipid: "#e6d79c"
+  nucleic_acid: "#e48aa8"
+  small_molecule: "#d65a7a"
+  ion: "#9aa5b1"
+
+keys:
+  # --- ATP synthase roles -------------------------------------------------
+  - id: f1_alpha
+    family: protein_energy
+    color: "#a9c8e8"
+    label: "F1 α subunits (non-catalytic)"
+  - id: f1_beta
+    family: protein_energy
+    color: "#5f8fc6"
+    label: "F1 β subunits (catalytic sites)"
+  - id: rotor_stalk
+    family: protein_energy
+    color: "#e27a3f"
+    label: "Central stalk (rotor: γ, δ, ε)"
+  - id: rotor_c_ring
+    family: protein_energy
+    color: "#f2a65a"
+    label: "c-ring (rotor, in membrane)"
+  - id: stator_peripheral
+    family: protein_energy
+    color: "#93c29b"
+    label: "Peripheral stalk (stator)"
+  - id: proton_channel
+    family: protein_energy
+    color: "#3f9a63"
+    label: "Subunit a (proton half-channels)"
+  - id: membrane_accessory
+    family: protein_energy
+    color: "#bccbb4"
+    label: "Membrane accessory subunits"
+  - id: regulator
+    family: protein_energy
+    color: "#b07cc6"
+    label: "Inhibitor protein IF1"
+  # --- Shared molecule classes -----------------------------------------------
+  - id: nucleotide
+    family: small_molecule
+    color: "#d65a7a"
+    label: "Nucleotides (ATP / ADP)"
+  - id: lipid
+    family: lipid
+    color: "#e6d79c"
+    label: "Lipids"
+  - id: ion
+    family: ion
+    color: "#9aa5b1"
+    label: "Ions"
+  - id: nucleic_acid
+    family: nucleic_acid
+    color: "#e48aa8"
+    label: "DNA / RNA"
