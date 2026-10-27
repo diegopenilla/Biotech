@@ -1,0 +1,218 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "type": "string",
+   "const": "atlas.codex/1"
+  },
+  "palette": {
+   "type": "object",
+   "properties": {
+    "background": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "outline": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "accent": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "colors": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+     }
+    },
+    "labels": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "background",
+    "outline",
+    "accent",
+    "colors",
+    "labels"
+   ]
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "number": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "title": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "available",
+       "locked"
+      ]
+     },
+     "thumbnail": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "title",
+     "status"
+    ]
+   }
+  },
+  "chapters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "entries"
+    ]
+   }
+  },
+  "scale": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "statement": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "range": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "tolerance": {
+      "type": "number"
+     },
+     "measure": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "citation": {
+        "type": "string"
+       },
+       "doi": {
+        "type": "string"
+       },
+       "pmid": {
+        "type": "number"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "citation"
+      ]
+     },
+     "by_organism": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string"
+      },
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "type": "object",
+         "properties": {
+          "citation": {
+           "type": "string"
+          },
+          "doi": {
+           "type": "string"
+          },
+          "pmid": {
+           "type": "number"
+          },
+          "url": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "citation"
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ]
+      }
+     }
+    },
+    "required": [
+     "statement"
+    ]
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "palette",
+  "entries",
+  "chapters",
+  "scale"
+ ]
+}

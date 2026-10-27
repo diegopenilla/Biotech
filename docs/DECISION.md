@@ -99,13 +99,30 @@ We adopted the direction, after fixing 14 points.
   - Reset, a shareable hash, keyboard orbit, reduced motion, a phone bottom sheet.
 
 **Checks:**
-- **Pipeline:** 38 tests.
-- **Playwright:** 19 tests:
+- **Pipeline:** 56 tests.
+- **Playwright:** 22 tests:
   - fidelity, with silhouette IoU 0.991;
   - a guard that the app has no molecule-specific code;
   - label geometry: on its part, no overlaps, no crossings;
   - linking, hash and keyboard;
   - every entry's tour pages, phone and emulated VR.
+
+**Finish-up pass (closing the plan's P0+P1 promises):**
+- **"Reset progress"** control for discoveries, with a confirm step.
+- **JSON Schema contract:**
+  - `npm run schema` exports the app's zod schemas to `content/schema/`;
+  - pytest validates every compiled file against them;
+  - Playwright checks the export is fresh.
+- **Richer part selectors:**
+  - selector keys `roles`, `chains`, `entity` (regex), `ligand` and `residues` combine with AND;
+  - `any:` combines several selectors with OR.
+- **Per-variant `chains:` selection** for multi-copy depositions, recorded as `source.chain_selection`.
+- **CI on every PR:** pytest with locked versions, build, and the Playwright suite.
+
+**Deviations from the plan, and why:**
+- **Picking:** brute force over residue beads instead of a uniform grid. At ≤ 10k beads it is fast enough.
+- **Per-view visibility bitmasks:** replaced by a runtime visibility test, which also covers user-chosen angles.
+- **`align_to` frames and chain-level highlight (`sel=beta:D`):** moved to Phase 2/3, where they are first used.
 
 **Next, in the agreed order:**
 1. Motion-data spike: rotor angles measured from 6ZPO/6ZQM/6ZQN.

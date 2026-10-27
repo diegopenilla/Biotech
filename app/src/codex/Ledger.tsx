@@ -214,11 +214,33 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   const present = new Set(molecule?.meta.parts.filter((p) => p.atoms > 0).map((p) => p.id) ?? []);
   const parts = entry.parts.filter((p) => present.has(p.id));
   const discovered = parts.filter((p) => found?.includes(p.id)).length;
+  const [confirming, setConfirming] = useState(false);
+  const resetProgress = store((s) => s.resetProgress);
   return (
     <section className="parts" aria-label="Parts">
       <h3>
         Parts <span className="found">{discovered} of {parts.length} found</span>
       </h3>
+      {discovered > 0 && (
+        <div className="progress-reset">
+          {confirming ? (
+            <>
+              <span>Forget the parts you found on this device?</span>
+              <button
+                onClick={() => {
+                  resetProgress();
+                  setConfirming(false);
+                }}
+              >
+                Forget
+              </button>
+              <button onClick={() => setConfirming(false)}>Keep</button>
+            </>
+          ) : (
+            <button onClick={() => setConfirming(true)}>Reset progress</button>
+          )}
+        </div>
+      )}
       <ul>
         {parts.map((p) => (
           <li key={p.id}>

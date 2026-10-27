@@ -130,6 +130,7 @@ export const MoleculeMetaSchema = z.object({
     sha256: z.string(),
     license: z.string(),
     url: z.string(),
+    chain_selection: z.array(z.string()).nullable(),
   }),
   roles: z.array(z.string()),
   parts: z.array(

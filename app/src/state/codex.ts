@@ -46,6 +46,8 @@ export interface CodexState extends ViewState {
   setOrbiting(o: boolean): void;
   turn(az: number, el: number): void;
   reset(): void;
+  /** Forget this entry's discoveries (here and in this device's storage). */
+  resetProgress(): void;
 }
 
 export type CodexStore = ReturnType<typeof createCodexStore>;
@@ -128,5 +130,12 @@ export function createCodexStore(index: CodexIndex, entry: Entry, initial: Parti
     setOrbiting: (orbiting) => set({ orbiting }),
     turn: (az, el) => set({ nudge: { az, el, nonce: ++nonce } }),
     reset: () => set({ ...baseline(get().entry, get().stop), selected: null, hovered: null }),
+    resetProgress: () => {
+      const { entry, discovered } = get();
+      const next = { ...discovered };
+      delete next[entry.id];
+      writePersisted(persist, next);
+      set({ discovered: next, selected: null });
+    },
   }));
 }

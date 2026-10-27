@@ -13,6 +13,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -114,22 +115,56 @@ def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
     return radii
 
 
-def assign_parts(rec, chain_role: np.ndarray, chain_auth: np.ndarray) -> np.ndarray:
+def selector_mask(sel: dict, info: dict[str, np.ndarray]) -> np.ndarray:
+    """Atoms matching one part selector; its keys are combined with AND.
+
+    roles:    palette roles (from the recipe's role rules)
+    chains:   author chain ids
+    entity:   regex on the lower-cased entity description (polymers)
+    ligand:   chemical component ids (non-polymers)
+    residues: [first, last] author residue numbers, inclusive
+    """
+    m = np.ones(len(info["role"]), dtype=bool)
+    if "roles" in sel:
+        m &= np.isin(info["role"], sel["roles"])
+    if "chains" in sel:
+        m &= np.isin(info["chain"], sel["chains"])
+    if "entity" in sel:
+        rx = re.compile(sel["entity"])
+        hits = [d for d in np.unique(info["entity"]) if rx.search(d)]
+        m &= info["polymer"] & np.isin(info["entity"], hits)
+    if "ligand" in sel:
+        m &= ~info["polymer"] & np.isin(info["comp"], sel["ligand"])
+    if "residues" in sel:
+        lo, hi = sel["residues"]
+        m &= (info["resnum"] >= lo) & (info["resnum"] <= hi)
+    return m
+
+
+def part_mask(part: dict, info: dict[str, np.ndarray]) -> np.ndarray:
+    """A part is one selector, or several under `any:` (combined with OR)."""
+    selectors = part["any"] if "any" in part else [{k: v for k, v in part.items() if k != "id"}]
+    m = np.zeros(len(info["role"]), dtype=bool)
+    for sel in selectors:
+        m |= selector_mask(sel, info)
+    return m
+
+
+def assign_parts(rec, info: dict[str, np.ndarray]) -> np.ndarray:
     """Leaf part index per atom; every atom must match exactly one part."""
-    n = len(chain_role)
+    n = len(info["role"])
     hits = np.zeros(n, dtype=np.int32)
     part = np.full(n, -1, dtype=np.int32)
     for k, p in enumerate(rec.parts):
-        sel = np.isin(chain_role, p.get("roles", []))
-        if "chains" in p:
-            sel |= np.isin(chain_auth, p["chains"])
+        sel = part_mask(p, info)
         hits += sel
         part[sel] = k
     if (hits == 0).any():
-        missing = sorted(set(chain_role[hits == 0]))
+        missing = sorted(set(info["role"][hits == 0]))
         raise ContentError(f"{rec.entry}: atoms with roles {missing} belong to no part")
     if (hits > 1).any():
-        raise ContentError(f"{rec.entry}: some atoms match more than one part")
+        both = sorted({rec.parts[k]["id"] for k in part[hits > 1]})
+        raise ContentError(f"{rec.entry}: some atoms match more than one part (last match: {both})")
     return part
 
 
@@ -178,8 +213,13 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     cif, raw = read_cif(var.pdb)
     block = cif.block
     chains = chains_from_block(block, rec, var.lineage)
+    if var.chains:
+        keep = set(var.chains)
+        chains = {k: c for k, c in chains.items() if c.auth_id in keep}
+        if not chains:
+            raise ContentError(f"{entry_id}/{variant_id}: chain selection {var.chains} matches no chain")
 
-    atoms = pdbx.get_structure(cif, model=1, use_author_fields=False, altloc="first")
+    atoms = pdbx.get_structure(cif, model=1, use_author_fields=False, altloc="first", extra_fields=["auth_seq_id"])
     atoms = atoms[(atoms.element != "H") & (atoms.element != "D") & np.isin(atoms.chain_id, list(chains))]
 
     chain_ids = list(chains)
@@ -188,7 +228,15 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     role = np.array([chains[c].role for c in atoms.chain_id])
     auth = np.array([chains[c].auth_id for c in atoms.chain_id])
     hetero = ~np.array([chains[c].polymer for c in atoms.chain_id])
-    part = assign_parts(rec, role, auth)
+    resnum = np.array([int(r) if r.lstrip("-").isdigit() else -10**9 for r in atoms.auth_seq_id], dtype=np.int64)
+    part = assign_parts(rec, {
+        "role": role,
+        "chain": auth,
+        "entity": np.array([chains[c].description.lower() for c in atoms.chain_id]),
+        "comp": atoms.res_name,
+        "polymer": ~hetero,
+        "resnum": resnum,
+    })
     part_ids = rec.part_ids()
 
     radii = atom_radii(atoms)
@@ -312,6 +360,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "sha256": hashlib.sha256(raw).hexdigest(),
             "license": "CC0-1.0",
             "url": f"https://www.rcsb.org/structure/{var.pdb}",
+            "chain_selection": var.chains,
         },
         "roles": roles_used,
         "parts": parts_meta,

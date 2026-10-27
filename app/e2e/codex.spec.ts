@@ -164,6 +164,18 @@ test("keyboard: parts are reachable, Enter discovers (kept on this device), arro
   await expect
     .poll(async () => ((await page.evaluate(() => (window as any).__atlas.camera())) as { az: number }).az)
     .toBeCloseTo(az0 + 15, 0);
+
+  // "Reset progress" asks first, then forgets the discoveries on this device too.
+  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Keep" }).click();
+  await expect(page.locator(".parts h3 .found")).toContainText("1 of");
+  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Forget" }).click();
+  await expect(page.locator(".parts h3 .found")).toContainText("0 of");
+  await expect(page.getByRole("button", { name: "Reset progress" })).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator(".parts h3 .found")).toContainText("0 of");
 });
 
 test("reduced motion: views change without camera flights", async ({ page }) => {

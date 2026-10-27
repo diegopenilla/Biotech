@@ -23,6 +23,7 @@ content/
   facts/*.yaml             cited numbers (the build refuses an unsourced fact)
   entries/<id>/recipe.yaml pipeline: source PDBs, role rules, parts, frame, measures, views
   entries/<id>/entry.yaml  page: title, wonder line, parts' names/notes, stats, tour
+  schema/*.schema.json     JSON Schema of the compiled files, exported from the app's zod schemas
 assets-src/                cached source structures (PDB mmCIF, CC0)
 pipeline/atlas_pipeline/   mmCIF -> sphere packs (.spk), ink SVG studies, meta.json, codex JSON
 app/                       Vite + React + three.js / React Three Fiber + WebXR
@@ -45,7 +46,10 @@ cd ../app && npm ci
 npm run dev          # http://localhost:5173
 npm run build        # typecheck + production build
 npm run test:e2e     # Playwright: fidelity, Codex interactions, pages, phone, emulated VR
+npm run schema       # after changing src/content/schema.ts: re-export content/schema/*.json
 ```
+
+CI (`.github/workflows/ci.yml`) runs the pipeline tests and the build + Playwright suite on every pull request. Pipeline dependencies are pinned in `pipeline/requirements-lock.txt`, because the stale-asset tests compare output hashes.
 
 **The URL hash carries the shareable view** (`#e=…&v=…&view=…&lod=…&stop=…&sel=…&cam=…`); **Copy link** copies it.
 

@@ -119,6 +119,8 @@ class Variant:
     pdb: str
     organism: str
     lineage: str
+    # Author chain ids to keep (e.g. one copy of a multi-copy deposition); None keeps all.
+    chains: list[str] | None = None
 
 
 @dataclass
@@ -143,6 +145,40 @@ class Recipe:
         return [p["id"] for p in self.parts]
 
 
+SELECTOR_KEYS = {"roles", "chains", "entity", "ligand", "residues"}
+
+
+def _check_selector(where: str, sel: dict, palette_keys: set[str]) -> None:
+    unknown = set(sel) - SELECTOR_KEYS
+    if unknown or not sel:
+        raise ContentError(f"{where}: selector needs some of {sorted(SELECTOR_KEYS)} (got {sorted(sel) or 'nothing'})")
+    for role in sel.get("roles", []):
+        if role not in palette_keys:
+            raise ContentError(f"{where}: unknown role {role}")
+    if "entity" in sel:
+        try:
+            re.compile(sel["entity"])
+        except re.error as e:
+            raise ContentError(f"{where}: bad entity regex: {e}") from e
+    if "residues" in sel:
+        r = sel["residues"]
+        if not (isinstance(r, list) and len(r) == 2 and all(isinstance(x, int) for x in r) and r[0] <= r[1]):
+            raise ContentError(f"{where}: residues must be [first, last] author numbers")
+
+
+def _check_part(file: str, part: dict, palette_keys: set[str]) -> None:
+    where = f"{file} part {part.get('id', '?')}"
+    if "id" not in part:
+        raise ContentError(f"{file}: every part needs an id")
+    if "any" in part:
+        if set(part) - {"id", "any"} or not part["any"]:
+            raise ContentError(f"{where}: use either `any:` or selector keys, not both")
+        for sel in part["any"]:
+            _check_selector(where, sel, palette_keys)
+    else:
+        _check_selector(where, {k: v for k, v in part.items() if k != "id"}, palette_keys)
+
+
 @cache
 def recipe(entry_id: str) -> Recipe:
     path = CONTENT / "entries" / entry_id / "recipe.yaml"
@@ -162,6 +198,8 @@ def recipe(entry_id: str) -> Recipe:
                 when=rule.get("when"),
             )
         )
+    for p in r["parts"]:
+        _check_part(path.name, p, keys)
     part_ids = [p["id"] for p in r["parts"]]
     if len(part_ids) != len(set(part_ids)):
         raise ContentError(f"{path.name}: duplicate part ids")
@@ -174,6 +212,10 @@ def recipe(entry_id: str) -> Recipe:
     for v in r["views"]:
         if v["kind"] not in ("elevation", "slice"):
             raise ContentError(f"{path.name}: view {v['id']} has unknown kind {v['kind']}")
+    for v in r["variants"]:
+        sel = v.get("chains")
+        if sel is not None and not (isinstance(sel, list) and sel and all(isinstance(c, str) for c in sel)):
+            raise ContentError(f"{path.name} variant {v.get('id')}: chains must be a list of author chain ids")
     return Recipe(
         entry=r["entry"],
         variants=[Variant(**v) for v in r["variants"]],

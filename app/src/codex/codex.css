@@ -367,6 +367,28 @@ a {
   color: var(--ink-2);
 }
 
+.progress-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: -2px 0 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.progress-reset button {
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.progress-reset button:hover {
+  border-color: var(--sanguine);
+  color: var(--sanguine);
+}
+
 .parts ul {
   display: grid;
   gap: 2px;

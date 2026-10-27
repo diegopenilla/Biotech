@@ -1,0 +1,479 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "type": "string",
+   "const": "atlas.molecule/2"
+  },
+  "id": {
+   "type": "string"
+  },
+  "entry": {
+   "type": "string"
+  },
+  "variant": {
+   "type": "string"
+  },
+  "units": {
+   "type": "string",
+   "const": "angstrom"
+  },
+  "source": {
+   "type": "object",
+   "properties": {
+    "pdb_id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "organism": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "resolution": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "doi": {
+     "type": "string"
+    },
+    "citation_title": {
+     "type": "string"
+    },
+    "journal": {
+     "type": "string"
+    },
+    "year": {
+     "type": "number"
+    },
+    "revision_date": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "chain_selection": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "pdb_id",
+    "title",
+    "organism",
+    "method",
+    "resolution",
+    "doi",
+    "citation_title",
+    "journal",
+    "year",
+    "revision_date",
+    "sha256",
+    "license",
+    "url",
+    "chain_selection"
+   ]
+  },
+  "roles": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "parts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "atoms": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "roles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "chains": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "instances": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "centroid": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "radius": {
+      "type": "number"
+     },
+     "anchors": {
+      "type": "array",
+      "items": {
+       "minItems": 6,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "atoms"
+    ]
+   }
+  },
+  "lods": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "level": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "file": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "method": {
+      "type": "string",
+      "enum": [
+       "measured",
+       "derived",
+       "procedural",
+       "interpolated"
+      ]
+     },
+     "detail": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "level",
+     "file",
+     "count",
+     "method",
+     "detail"
+    ]
+   }
+  },
+  "counts": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string"
+   },
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "measures": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "method": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "unit",
+     "method"
+    ]
+   }
+  },
+  "views": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "target": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "direction": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "up": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "extent": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "clip": {
+      "anyOf": [
+       {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "elevation",
+       "slice"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "target",
+     "direction",
+     "up",
+     "extent",
+     "clip",
+     "ink",
+     "label",
+     "kind"
+    ]
+   }
+  },
+  "orbit": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "target": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "direction": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "up": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "extent": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "clip": {
+      "anyOf": [
+       {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "angle": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "id",
+     "target",
+     "direction",
+     "up",
+     "extent",
+     "clip",
+     "ink",
+     "angle"
+    ]
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "id",
+  "entry",
+  "variant",
+  "units",
+  "source",
+  "roles",
+  "parts",
+  "lods",
+  "counts",
+  "measures",
+  "views",
+  "orbit"
+ ]
+}
