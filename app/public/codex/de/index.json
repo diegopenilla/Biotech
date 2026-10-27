@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.codex/2",
+ "lang": "de",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "entries.cell.title",
+   "entries.mitochondrion.title",
+   "entries.crista.title",
+   "entries.electron-transport-chain.title",
+   "entries.atp-synthase.title",
+   "entries.ribosome.title",
+   "entries.chloroplast.title",
+   "chapters.powerhouse.title",
+   "palette.labels.f1_alpha",
+   "palette.labels.f1_beta",
+   "palette.labels.rotor_stalk",
+   "palette.labels.rotor_c_ring",
+   "palette.labels.stator_peripheral",
+   "palette.labels.proton_channel",
+   "palette.labels.membrane_accessory",
+   "palette.labels.regulator",
+   "palette.labels.rrna_small",
+   "palette.labels.rrna_large",
+   "palette.labels.rprotein_small",
+   "palette.labels.rprotein_large",
+   "palette.labels.trna",
+   "palette.labels.mrna",
+   "palette.labels.drug",
+   "palette.labels.protein",
+   "palette.labels.nucleotide",
+   "palette.labels.small_molecule",
+   "palette.labels.lipid",
+   "palette.labels.ion",
+   "palette.labels.nucleic_acid",
+   "scale.human_hair_diameter.statement",
+   "scale.human_hair_diameter.label",
+   "scale.hela_cell_diameter.statement",
+   "scale.hela_cell_diameter.label"
+  ]
+ },
+ "locales": [
+  {
+   "id": "en",
+   "name": "English",
+   "dir": "ltr",
+   "visibility": "live"
+  },
+  {
+   "id": "es",
+   "name": "Español",
+   "dir": "ltr",
+   "visibility": "beta"
+  },
+  {
+   "id": "pt-BR",
+   "name": "Português (Brasil)",
+   "dir": "ltr",
+   "visibility": "beta"
+  },
+  {
+   "id": "fr",
+   "name": "Français",
+   "dir": "ltr",
+   "visibility": "beta"
+  },
+  {
+   "id": "de",
+   "name": "Deutsch",
+   "dir": "ltr",
+   "visibility": "beta"
+  }
+ ],
+ "palette": {
+  "background": "#f3ebdd",
+  "outline": "#2b2118",
+  "accent": "#a0412d",
+  "colors": {
+   "f1_alpha": "#a9c8e8",
+   "f1_beta": "#5f8fc6",
+   "rotor_stalk": "#e27a3f",
+   "rotor_c_ring": "#f2a65a",
+   "stator_peripheral": "#93c29b",
+   "proton_channel": "#3f9a63",
+   "membrane_accessory": "#bccbb4",
+   "regulator": "#b07cc6",
+   "rrna_small": "#e2869f",
+   "rrna_large": "#efb3c0",
+   "rprotein_small": "#8d7cc0",
+   "rprotein_large": "#b9addc",
+   "trna": "#c2456f",
+   "mrna": "#7a2f4c",
+   "drug": "#d9893b",
+   "protein": "#a9b7c6",
+   "nucleotide": "#d65a7a",
+   "small_molecule": "#c9a27e",
+   "lipid": "#e6d79c",
+   "ion": "#9aa5b1",
+   "nucleic_acid": "#e48aa8"
+  },
+  "labels": {
+   "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
+   "f1_beta": "F1-β-Untereinheiten (katalytische Zentren)",
+   "rotor_stalk": "Zentraler Stiel (Rotor: γ, δ, ε)",
+   "rotor_c_ring": "c-Ring (Rotor, in der Membran)",
+   "stator_peripheral": "Peripherer Stiel (Stator)",
+   "proton_channel": "Untereinheit a (Protonen-Halbkanäle)",
+   "membrane_accessory": "Akzessorische Membran-Untereinheiten",
+   "regulator": "Inhibitorprotein IF1",
+   "rrna_small": "16S-rRNA (kleine Untereinheit)",
+   "rrna_large": "23S- und 5S-rRNA (große Untereinheit)",
+   "rprotein_small": "Proteine der kleinen Untereinheit",
+   "rprotein_large": "Proteine der großen Untereinheit",
+   "trna": "Transfer-RNAs",
+   "mrna": "Boten-RNA",
+   "drug": "Antibiotikum",
+   "protein": "Proteine",
+   "nucleotide": "Nukleotide (ATP / ADP)",
+   "small_molecule": "Kleine Moleküle",
+   "lipid": "Lipide",
+   "ion": "Ionen",
+   "nucleic_acid": "DNA / RNA"
+  }
+ },
+ "entries": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrium",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  },
+  {
+   "id": "electron-transport-chain",
+   "number": 46,
+   "title": "Elektronentransportkette",
+   "status": "locked"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available",
+   "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available",
+   "thumbnail": "packs/ribosome/ecoli/ink/side.svg"
+  },
+  {
+   "id": "chloroplast",
+   "number": 88,
+   "title": "Chloroplast",
+   "status": "locked"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "powerhouse",
+   "title": "Zoom ins Kraftwerk der Zelle",
+   "entries": [
+    "cell",
+    "mitochondrion",
+    "crista",
+    "atp-synthase"
+   ]
+  }
+ ],
+ "scale": {
+  "human_hair_diameter": {
+   "label": "Haar",
+   "range": [
+    17,
+    181
+   ],
+   "unit": "micrometre",
+   "statement": "Menschliche Kopfhaare sind etwa 17 bis 181 µm dick.",
+   "source": {
+    "citation": "Ley B (1999) Diameter of a human hair. The Physics Factbook (ed. G. Elert), compiled from published measurements.",
+    "url": "https://hypertextbook.com/facts/1999/BrianLey.shtml"
+   }
+  },
+  "hela_cell_diameter": {
+   "label": "Zelle",
+   "value": 21,
+   "unit": "micrometre",
+   "statement": "Eine HeLa-Zelle ist etwa 21 µm groß (Radius 10,5 ± 2,2 µm, 24 Zellen).",
+   "source": {
+    "citation": "BioNumbers BNID 103788 (Milo R et al. 2010, BioNumbers—the database of key numbers in molecular and cell biology. Nucleic Acids Res 38:D750–D753).",
+    "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103788"
+   }
+  }
+ }
+}

@@ -1,0 +1,45 @@
+# fr draft translation of entries/ribosome/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: Ribosome
+subtitle: La machine qui lit l’ARNm et fabrique les protéines
+habitat: Cytoplasme · toutes les cellules vivantes
+variants:
+  ecoli:
+    label: E. coli 70S
+views:
+  side:
+    label: Vue de côté
+  trna-slice:
+    label: Coupe entre les sous-unités
+parts:
+  rrna-16s:
+    name: ARNr 16S
+    note: 'Petite sous-unité : décode l’ARNm'
+  proteins-30s:
+    name: protéines de la petite sous-unité
+  rrna-23s-5s:
+    name: ARNr 23S + 5S
+    note: 'Grande sous-unité : forme les liaisons peptidiques'
+  proteins-50s:
+    name: protéines de la grande sous-unité
+  trnas:
+    name: ARNt
+    note: Dans les sites A, P et E
+  mrna:
+    name: ARNm
+  paromomycin:
+    name: paromomycine
+    note: Un antibiotique fixé au site de décodage
+  polyamines:
+    name: polyamines
+  ions:
+    name: ions
+stats:
+  height:
+    label: Hauteur
+  trna_count:
+    label: ARNt fixés
+tour:
+  two-subunits:
+    title: Deux sous-unités, surtout de l’ARN
+    text: La petite sous-unité, bâtie autour de l’{rrna-16s}, lit l’{mrna}. La grande sous-unité, bâtie autour de l’{rrna-23s-5s}, assemble les acides aminés apportés par les {trnas}. Les protéines, comme {proteins-50s|celles de la grande sous-unité}, se trouvent surtout à l’extérieur.

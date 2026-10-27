@@ -75,7 +75,7 @@ Screenshots from a test run go to `app/test-results/shots/`; `docs/codex/` chang
 
 ## Languages
 
-English is the source; other languages overlay it (see `content/i18n/locales.yaml`).
+English is the source. Spanish, Brazilian Portuguese, French and German are in beta: drafted against a science glossary and awaiting review by biologists. The reviewer's guide is [docs/TRANSLATING.md](docs/TRANSLATING.md); `python -m atlas_pipeline.i18n status` shows progress. Other languages overlay the English (see `content/i18n/locales.yaml`).
 - **Interface text** lives in `app/src/i18n/catalogs/<lang>.json`, read with `t(key, vars)`. Messages use a small ICU subset: `{name}` and `{n, plural, one {…} other {…}}`. Numbers and units go through `Intl` (`app/src/i18n/format.ts`).
 - **Page text** is compiled per language into `app/public/codex/<lang>/`.
 - **Choosing a language:** the app takes `?lang=`, else the browser's language, else English. The menu next to Contents appears once more than one language is live.

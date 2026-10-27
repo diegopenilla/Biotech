@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.molecular-machine.label",
+   "types.translation.label",
+   "variants.ecoli.label",
+   "views.side.label",
+   "views.trna-slice.label",
+   "parts.rrna-16s.name",
+   "parts.rrna-16s.note",
+   "parts.proteins-30s.name",
+   "parts.rrna-23s-5s.name",
+   "parts.rrna-23s-5s.note",
+   "parts.proteins-50s.name",
+   "parts.trnas.name",
+   "parts.trnas.note",
+   "parts.mrna.name",
+   "parts.paromomycin.name",
+   "parts.paromomycin.note",
+   "parts.polyamines.name",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.trna_count.label",
+   "tour.two-subunits.title",
+   "tour.two-subunits.text",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "ribosome",
+ "number": 60,
+ "title": "Ribosom",
+ "subtitle": "Die Maschine, die die mRNA liest und Proteine baut",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Cytoplasma · jede lebende Zelle",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "E. coli 70S",
+   "organism": "escherichia_coli",
+   "pdb": "7K00",
+   "pack": "packs/ribosome/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rrna-16s",
+   "name": "16S-rRNA",
+   "short": null,
+   "note": "Kleine Untereinheit: decodiert die mRNA",
+   "label": true,
+   "color": "#e2869f"
+  },
+  {
+   "id": "proteins-30s",
+   "name": "Proteine der kleinen Untereinheit",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#8d7cc0"
+  },
+  {
+   "id": "rrna-23s-5s",
+   "name": "23S- + 5S-rRNA",
+   "short": null,
+   "note": "Große Untereinheit: knüpft die Peptidbindungen",
+   "label": true,
+   "color": "#efb3c0"
+  },
+  {
+   "id": "proteins-50s",
+   "name": "Proteine der großen Untereinheit",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#b9addc"
+  },
+  {
+   "id": "trnas",
+   "name": "tRNAs",
+   "short": null,
+   "note": "In der A-, P- und E-Stelle",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "mrna",
+   "name": "mRNA",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "paromomycin",
+   "name": "Paromomycin",
+   "short": null,
+   "note": "Ein Antibiotikum, gebunden an der Decodierungsstelle",
+   "label": false,
+   "color": "#d9893b"
+  },
+  {
+   "id": "polyamines",
+   "name": "Polyamine",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "ions",
+   "name": "Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "small-subunit",
+   "parts": [
+    "rrna-16s",
+    "proteins-30s"
+   ]
+  },
+  {
+   "id": "large-subunit",
+   "parts": [
+    "rrna-23s-5s",
+    "proteins-50s"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "trna_count",
+   "label": "Gebundene tRNAs",
+   "measure": "trna_count"
+  }
+ ],
+ "facts": {},
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "trna-slice",
+   "label": "Schnitt zwischen den Untereinheiten"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei Untereinheiten, überwiegend RNA",
+   "text": "Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen."
+  }
+ ]
+}

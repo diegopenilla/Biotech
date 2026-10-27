@@ -1,0 +1,45 @@
+# de draft translation of entries/ribosome/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: Ribosom
+subtitle: Die Maschine, die die mRNA liest und Proteine baut
+habitat: Cytoplasma · jede lebende Zelle
+variants:
+  ecoli:
+    label: E. coli 70S
+views:
+  side:
+    label: Seitenansicht
+  trna-slice:
+    label: Schnitt zwischen den Untereinheiten
+parts:
+  rrna-16s:
+    name: 16S-rRNA
+    note: 'Kleine Untereinheit: decodiert die mRNA'
+  proteins-30s:
+    name: Proteine der kleinen Untereinheit
+  rrna-23s-5s:
+    name: 23S- + 5S-rRNA
+    note: 'Große Untereinheit: knüpft die Peptidbindungen'
+  proteins-50s:
+    name: Proteine der großen Untereinheit
+  trnas:
+    name: tRNAs
+    note: In der A-, P- und E-Stelle
+  mrna:
+    name: mRNA
+  paromomycin:
+    name: Paromomycin
+    note: Ein Antibiotikum, gebunden an der Decodierungsstelle
+  polyamines:
+    name: Polyamine
+  ions:
+    name: Ionen
+stats:
+  height:
+    label: Höhe
+  trna_count:
+    label: Gebundene tRNAs
+tour:
+  two-subunits:
+    title: Zwei Untereinheiten, überwiegend RNA
+    text: Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen.

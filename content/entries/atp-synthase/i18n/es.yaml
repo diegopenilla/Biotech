@@ -1,0 +1,81 @@
+# es draft translation of entries/atp-synthase/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: ATP sintasa
+subtitle: El motor rotatorio que fabrica la mayor parte de tu ATP
+habitat: Membrana mitocondrial interna · tilacoides del cloroplasto · membrana plasmática bacteriana
+wonder:
+  text: Entre todas, tus ATP sintasas fabrican cada día una cantidad de ATP parecida a tu peso corporal.
+variants:
+  bovine:
+    label: Mitocondria de corazón de vaca
+  ecoli:
+    label: E. coli
+  chloroplast:
+    label: Cloroplasto de espinaca
+views:
+  side:
+    label: Lateral
+  f1-slice:
+    label: Corte por F1
+  membrane-slice:
+    label: Corte por la membrana
+parts:
+  c-ring:
+    name: anillo c
+    note: Avanza un paso por cada protón que pasa
+  central-stalk:
+    name: tallo central
+    note: 'El eje del rotor: γ, δ y ε'
+  alpha:
+    name: subunidades α
+    note: Unen nucleótidos, pero no fabrican ATP
+  beta:
+    name: subunidades β
+    note: Los tres sitios catalíticos
+  subunit-a:
+    name: subunidad a
+    note: Dos semicanales llevan los protones hasta el anillo y fuera de él
+  peripheral-stalk:
+    name: tallo periférico
+    note: Sujeta la cabeza mientras gira el rotor
+  membrane-subunits:
+    name: subunidades de membrana
+    note: Pequeñas subunidades accesorias en la membrana
+  if1:
+    name: inhibidor IF1
+    note: 'Unido en esta estructura: impide que el motor gire al revés'
+  nucleotides:
+    name: ATP / ADP
+    note: Atrapados en los sitios catalíticos
+  lipids:
+    name: lípidos
+  ions:
+    name: iones Mg²⁺
+stats:
+  height:
+    label: Altura
+  f1_diameter:
+    label: Cabeza F1
+  c_ring_subunits:
+    label: Subunidades c
+  rotation_rate:
+    label: Velocidad máxima
+    unit_label: vueltas/s
+tour:
+  meet-the-motor:
+    title: Un motor rotatorio en la membrana interna
+    text: Los protones que atraviesan la {subunit-a} hacen girar el {c-ring} y el {central-stalk} unido a él. El {peripheral-stalk} mantiene quieta la cabeza, así que el tallo, al girar, deforma las {beta} y las obliga a fabricar ATP.
+  three-catalytic-sites:
+    title: Tres sitios catalíticos, a 120° entre sí
+    text: 'Cortada por la cabeza y vista desde la matriz: tres {alpha} y tres {beta} se alternan alrededor de la {central-stalk|punta del tallo}. Cada giro de 120° lleva una β distinta a la forma que libera ATP, así que una vuelta completa produce 3 ATP.'
+  count-the-ring:
+    title: Cuenta las subunidades c
+    text: 'Corte por la membrana: cada subunidad del {c-ring} lleva un protón por vuelta, que le entrega la {subunit-a}.'
+    predict:
+      question: Las mitocondrias de vaca tienen 8 subunidades c y producen 3 ATP por vuelta. ¿Cuántos protones cuesta cada ATP?
+      options:
+      - '1'
+      - 8/3 ≈ 2,7
+      - '3'
+      - '8'
+      reveal: 8 protones ÷ 3 ATP ≈ 2,7 por ATP, el coste más bajo que se conoce para el motor en sí (introducir el ADP y el fosfato cuesta aproximadamente uno más). E. coli (10) y los cloroplastos (14) pagan más. Cambia de organismo para comparar.

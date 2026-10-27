@@ -26,6 +26,7 @@ import yaml
 
 from . import content
 from .build_molecule import OUT, build_variant
+from . import i18n
 from .i18n import PSEUDO, entry_units, index_units, pseudo_document
 from .content import (
     APP_PUBLIC, CONTENT, available_entries, codex, compiled_locales, entry_text, facts, locales, palette,
@@ -51,21 +52,21 @@ def _stat(s: dict) -> dict:
     return out
 
 
-def _localize(doc: dict, lang: str, units) -> dict:
+def _localize(doc: dict, lang: str, kind: str, units) -> dict:
     if lang == locales()["source"]:
         return doc
     if lang == PSEUDO:
         doc = copy.deepcopy(doc)  # the source document shares cached content objects
         return pseudo_document(doc, units(doc))
-    raise NotImplementedError(f"no translation overlays yet for {lang}")
+    return i18n.localize(doc, lang, kind, units)
 
 
 def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None) -> dict:
-    return _localize(_source_entry(entry_id, packs_root), lang or locales()["source"], entry_units)
+    return _localize(_source_entry(entry_id, packs_root), lang or locales()["source"], "entry", entry_units)
 
 
 def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
-    return _localize(_source_index(), lang or locales()["source"], index_units)
+    return _localize(_source_index(), lang or locales()["source"], "index", index_units)
 
 
 def _source_entry(entry_id: str, packs_root: Path) -> dict:
@@ -172,6 +173,7 @@ def _write(path: Path, doc: dict) -> Path:
 
 
 def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT, also: Sequence[str] = ()) -> list[Path]:
+    i18n.check_all()  # no broken or unaccounted-for translation reaches the app
     written = []
     ids = [*available_entries(), *[e for e in also if e not in available_entries()]]
     for lang in compiled_locales():

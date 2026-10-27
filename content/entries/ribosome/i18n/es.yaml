@@ -1,0 +1,45 @@
+# es draft translation of entries/ribosome/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: Ribosoma
+subtitle: La máquina que lee el ARNm y fabrica proteínas
+habitat: Citoplasma · todas las células vivas
+variants:
+  ecoli:
+    label: E. coli 70S
+views:
+  side:
+    label: Lateral
+  trna-slice:
+    label: Corte entre las subunidades
+parts:
+  rrna-16s:
+    name: ARNr 16S
+    note: 'Subunidad pequeña: decodifica el ARNm'
+  proteins-30s:
+    name: proteínas de la subunidad pequeña
+  rrna-23s-5s:
+    name: ARNr 23S + 5S
+    note: 'Subunidad grande: forma los enlaces peptídicos'
+  proteins-50s:
+    name: proteínas de la subunidad grande
+  trnas:
+    name: ARNt
+    note: En los sitios A, P y E
+  mrna:
+    name: ARNm
+  paromomycin:
+    name: paromomicina
+    note: Un antibiótico unido al sitio de decodificación
+  polyamines:
+    name: poliaminas
+  ions:
+    name: iones
+stats:
+  height:
+    label: Altura
+  trna_count:
+    label: ARNt unidos
+tour:
+  two-subunits:
+    title: Dos subunidades, sobre todo ARN
+    text: La subunidad pequeña, construida en torno al {rrna-16s}, lee el {mrna}. La subunidad grande, construida en torno al {rrna-23s-5s}, une los aminoácidos que traen los {trnas}. Las proteínas, como {proteins-50s|las de la subunidad grande}, quedan sobre todo en el exterior.

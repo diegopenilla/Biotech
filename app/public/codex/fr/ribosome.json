@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.molecular-machine.label",
+   "types.translation.label",
+   "variants.ecoli.label",
+   "views.side.label",
+   "views.trna-slice.label",
+   "parts.rrna-16s.name",
+   "parts.rrna-16s.note",
+   "parts.proteins-30s.name",
+   "parts.rrna-23s-5s.name",
+   "parts.rrna-23s-5s.note",
+   "parts.proteins-50s.name",
+   "parts.trnas.name",
+   "parts.trnas.note",
+   "parts.mrna.name",
+   "parts.paromomycin.name",
+   "parts.paromomycin.note",
+   "parts.polyamines.name",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.trna_count.label",
+   "tour.two-subunits.title",
+   "tour.two-subunits.text",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "ribosome",
+ "number": 60,
+ "title": "Ribosome",
+ "subtitle": "La machine qui lit l’ARNm et fabrique les protéines",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  },
+  {
+   "id": "translation",
+   "label": "Traduction"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Cytoplasme · toutes les cellules vivantes",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "E. coli 70S",
+   "organism": "escherichia_coli",
+   "pdb": "7K00",
+   "pack": "packs/ribosome/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rrna-16s",
+   "name": "ARNr 16S",
+   "short": null,
+   "note": "Petite sous-unité : décode l’ARNm",
+   "label": true,
+   "color": "#e2869f"
+  },
+  {
+   "id": "proteins-30s",
+   "name": "protéines de la petite sous-unité",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#8d7cc0"
+  },
+  {
+   "id": "rrna-23s-5s",
+   "name": "ARNr 23S + 5S",
+   "short": null,
+   "note": "Grande sous-unité : forme les liaisons peptidiques",
+   "label": true,
+   "color": "#efb3c0"
+  },
+  {
+   "id": "proteins-50s",
+   "name": "protéines de la grande sous-unité",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#b9addc"
+  },
+  {
+   "id": "trnas",
+   "name": "ARNt",
+   "short": null,
+   "note": "Dans les sites A, P et E",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "mrna",
+   "name": "ARNm",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "paromomycin",
+   "name": "paromomycine",
+   "short": null,
+   "note": "Un antibiotique fixé au site de décodage",
+   "label": false,
+   "color": "#d9893b"
+  },
+  {
+   "id": "polyamines",
+   "name": "polyamines",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "ions",
+   "name": "ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "small-subunit",
+   "parts": [
+    "rrna-16s",
+    "proteins-30s"
+   ]
+  },
+  {
+   "id": "large-subunit",
+   "parts": [
+    "rrna-23s-5s",
+    "proteins-50s"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "trna_count",
+   "label": "ARNt fixés",
+   "measure": "trna_count"
+  }
+ ],
+ "facts": {},
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "trna-slice",
+   "label": "Coupe entre les sous-unités"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Deux sous-unités, surtout de l’ARN",
+   "text": "La petite sous-unité, bâtie autour de l’{rrna-16s}, lit l’{mrna}. La grande sous-unité, bâtie autour de l’{rrna-23s-5s}, assemble les acides aminés apportés par les {trnas}. Les protéines, comme {proteins-50s|celles de la grande sous-unité}, se trouvent surtout à l’extérieur."
+  }
+ ]
+}

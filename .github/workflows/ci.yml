@@ -26,6 +26,10 @@ jobs:
       - name: Fidelity tests (sources are cached in assets-src, no network needed)
         working-directory: pipeline
         run: python -m pytest -q
+      - name: Translation status (job summary)
+        if: always()
+        working-directory: pipeline
+        run: python -m atlas_pipeline.i18n status --md >> "$GITHUB_STEP_SUMMARY"
 
   app:
     name: App (build + Playwright)

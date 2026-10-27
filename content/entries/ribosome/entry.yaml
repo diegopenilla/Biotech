@@ -10,12 +10,12 @@ variants:
   ecoli: { label: "E. coli 70S" }
 
 parts:
-  rrna-16s: { name: "16S rRNA", note: "Small subunit: decodes the mRNA" }
+  rrna-16s: { name: "16S rRNA", term: rrna-16s, note: "Small subunit: decodes the mRNA" }
   proteins-30s: { name: "small-subunit proteins" }
   rrna-23s-5s: { name: "23S + 5S rRNA", note: "Large subunit: forms peptide bonds" }
   proteins-50s: { name: "large-subunit proteins" }
-  trnas: { name: "tRNAs", note: "In the A, P and E sites" }
-  mrna: { name: "mRNA" }
+  trnas: { name: "tRNAs", term: trna, note: "In the A, P and E sites" }
+  mrna: { name: "mRNA", term: mrna }
   paromomycin: { name: "paromomycin", note: "An antibiotic bound at the decoding site", label: false }
   polyamines: { name: "polyamines", label: false }
   ions: { name: "ions", label: false }

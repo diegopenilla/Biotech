@@ -1,0 +1,81 @@
+# fr draft translation of entries/atp-synthase/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: ATP synthase
+subtitle: Le moteur rotatif qui fabrique l’essentiel de votre ATP
+habitat: Membrane mitochondriale interne · thylakoïdes du chloroplaste · membrane plasmique bactérienne
+wonder:
+  text: Ensemble, vos ATP synthases fabriquent chaque jour à peu près votre poids en ATP.
+variants:
+  bovine:
+    label: Mitochondrie de cœur de vache
+  ecoli:
+    label: E. coli
+  chloroplast:
+    label: Chloroplaste d’épinard
+views:
+  side:
+    label: Vue de côté
+  f1-slice:
+    label: Coupe à travers F1
+  membrane-slice:
+    label: Coupe à travers la membrane
+parts:
+  c-ring:
+    name: anneau c
+    note: Tourne d’un cran à chaque proton qui passe
+  central-stalk:
+    name: tige centrale
+    note: 'L’axe du rotor : γ, δ et ε'
+  alpha:
+    name: sous-unités α
+    note: Fixent des nucléotides mais ne fabriquent pas d’ATP
+  beta:
+    name: sous-unités β
+    note: Les trois sites catalytiques
+  subunit-a:
+    name: sous-unité a
+    note: Deux demi-canaux guident les protons vers l’anneau et hors de celui-ci
+  peripheral-stalk:
+    name: tige périphérique
+    note: Maintient la tête immobile pendant que le rotor tourne
+  membrane-subunits:
+    name: sous-unités membranaires
+    note: Petites sous-unités accessoires dans la membrane
+  if1:
+    name: inhibiteur IF1
+    note: 'Fixé dans cette structure : il empêche le moteur de tourner à l’envers'
+  nucleotides:
+    name: ATP / ADP
+    note: Piégés dans les sites catalytiques
+  lipids:
+    name: lipides
+  ions:
+    name: ions Mg²⁺
+stats:
+  height:
+    label: Hauteur
+  f1_diameter:
+    label: Tête F1
+  c_ring_subunits:
+    label: Sous-unités c
+  rotation_rate:
+    label: Vitesse maximale
+    unit_label: tours/s
+tour:
+  meet-the-motor:
+    title: Un moteur rotatif dans la membrane interne
+    text: 'Les protons qui traversent la {subunit-a} font tourner l’{c-ring} et la {central-stalk} qui y est fixée. La {peripheral-stalk} maintient la tête immobile : en tournant, la tige déforme les {beta} et les force à fabriquer de l’ATP.'
+  three-catalytic-sites:
+    title: Trois sites catalytiques, à 120° les uns des autres
+    text: 'Coupée à travers la tête et vue depuis la matrice : trois {alpha} et trois {beta} alternent autour de la {central-stalk|pointe de la tige}. Chaque rotation de 120° amène une β différente dans la forme qui libère l’ATP ; un tour complet produit donc 3 ATP.'
+  count-the-ring:
+    title: Comptez les sous-unités c
+    text: 'Coupe à travers la membrane : chaque sous-unité de l’{c-ring} transporte un proton par tour, transmis par la {subunit-a}.'
+    predict:
+      question: Les mitochondries de vache ont 8 sous-unités c et fabriquent 3 ATP par tour. Combien de protons coûte chaque ATP ?
+      options:
+      - '1'
+      - 8/3 ≈ 2,7
+      - '3'
+      - '8'
+      reveal: 8 protons ÷ 3 ATP ≈ 2,7 par ATP, le coût le plus bas connu pour le moteur lui-même (faire entrer l’ADP et le phosphate coûte environ un proton de plus). E. coli (10) et les chloroplastes (14) paient davantage. Changez d’organisme pour comparer.

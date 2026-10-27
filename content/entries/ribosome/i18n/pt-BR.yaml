@@ -1,0 +1,45 @@
+# pt-BR draft translation of entries/ribosome/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: Ribossomo
+subtitle: A máquina que lê o RNAm e produz proteínas
+habitat: Citoplasma · todas as células vivas
+variants:
+  ecoli:
+    label: E. coli 70S
+views:
+  side:
+    label: Lateral
+  trna-slice:
+    label: Corte entre as subunidades
+parts:
+  rrna-16s:
+    name: RNAr 16S
+    note: 'Subunidade menor: decodifica o RNAm'
+  proteins-30s:
+    name: proteínas da subunidade menor
+  rrna-23s-5s:
+    name: RNAr 23S + 5S
+    note: 'Subunidade maior: forma as ligações peptídicas'
+  proteins-50s:
+    name: proteínas da subunidade maior
+  trnas:
+    name: RNAt
+    note: Nos sítios A, P e E
+  mrna:
+    name: RNAm
+  paromomycin:
+    name: paromomicina
+    note: Um antibiótico ligado ao sítio de decodificação
+  polyamines:
+    name: poliaminas
+  ions:
+    name: íons
+stats:
+  height:
+    label: Altura
+  trna_count:
+    label: RNAt ligados
+tour:
+  two-subunits:
+    title: Duas subunidades, principalmente RNA
+    text: A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora.

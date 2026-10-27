@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import ts from "typescript";
 import { APP, expectTidyLabels, labelGeometry, openView, sourceFiles, waitForLabels } from "./helpers";
@@ -49,6 +49,19 @@ test("every catalog message is well formed", () => {
       expect(depth, `${key}: braces`).toBeGreaterThanOrEqual(0);
     }
     expect(depth, `${key}: braces`).toBe(0);
+  }
+});
+
+test("every language's interface catalog has every message, with the same placeholders", () => {
+  const names = (m: string) => [...new Set([...m.matchAll(/\{(\w+)\s*[,}]/g)].map((x) => x[1]))].sort();
+  const dir = `${APP}/src/i18n/catalogs`;
+  for (const file of readdirSync(dir).filter((f) => f !== "en.json")) {
+    const catalog: Record<string, string> = JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
+    expect(Object.keys(catalog).sort(), file).toEqual(Object.keys(en).sort());
+    for (const [key, message] of Object.entries(catalog)) {
+      expect(names(message), `${file} ${key}`).toEqual(names(en[key]));
+      expect(message.normalize("NFC"), `${file} ${key} is NFC`).toBe(message);
+    }
   }
 });
 
@@ -123,7 +136,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 test("the browser's language picks the page language; ?lang= overrides it", async ({ browser }) => {
   for (const [locale, query, expected] of [
     ["en-US", "", "en"],
-    ["de-DE", "", "en"], // not offered yet: falls back to the source language
+    ["de-DE", "", "de"],
+    ["pt-PT", "", "pt-BR"], // a region falls back to the language we have
+    ["it-IT", "", "en"], // not offered: the source language
     ["fr-CA", "&lang=xx", "xx"], // the pseudo-locale only ever by request
   ] as const) {
     const context = await browser.newContext({ locale });
@@ -139,4 +154,51 @@ test("numbers follow the language: German-style decimals in the pseudo-locale", 
   await expect(page.locator(".stats td.value").first()).toHaveText(/^\d+,\d nm$/);
   await openView(page, "entry=atp-synthase");
   await expect(page.locator(".stats td.value").first()).toHaveText(/^\d+\.\d nm$/);
+});
+
+const TRANSLATED = [
+  { lang: "es", title: "ATP sintasa", contents: "Índice" },
+  { lang: "pt-BR", title: "ATP sintase", contents: "Sumário" },
+  { lang: "fr", title: "ATP synthase", contents: "Sommaire" },
+  { lang: "de", title: "ATP-Synthase", contents: "Inhalt" },
+];
+
+for (const { lang, title, contents } of TRANSLATED) {
+  test(`${lang}: the page and interface are in ${lang}, marked as a draft, and the labels fit`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const errors: string[] = [];
+    await openView(page, `entry=atp-synthase&lang=${lang}`, errors);
+    await waitForLabels(page);
+    expect(await page.evaluate(() => document.documentElement.lang)).toBe(lang);
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".contents-open")).toHaveText(contents);
+    await expect(page.locator(".review-badge")).toBeVisible();
+    expectTidyLabels(await labelGeometry(page));
+    expect(errors).toEqual([]);
+  });
+}
+
+test("German on a phone: long words still fit", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openView(page, "entry=atp-synthase&lang=de");
+  await waitForLabels(page);
+  expectTidyLabels(await labelGeometry(page));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("the language menu switches language and keeps the entry and the view", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openView(page, "entry=ribosome");
+  const menu = page.locator(".language select");
+  await expect(menu.locator("option")).toHaveText(["English", "Español", "Português (Brasil)", "Français", "Deutsch"]);
+  await expect(page.locator(".review-badge")).toHaveCount(0); // English is the source
+  await menu.selectOption("fr");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  expect(new URL(page.url()).searchParams.get("lang")).toBe("fr");
+  await expect(page.locator("h1")).toHaveText("Ribosome");
+  await expect(page.locator(".parts h3")).toContainText("Parties");
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe("fr");
+  // Entry links carry the language.
+  await page.locator(".contents-open").click();
+  expect(new URL(await page.locator(".entry-card[data-entry='atp-synthase']").getAttribute("href") ?? "", page.url()).searchParams.get("lang")).toBe("fr");
 });

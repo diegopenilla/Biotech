@@ -1,0 +1,407 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.membrane.label",
+   "types.energy.label",
+   "variants.bovine.label",
+   "variants.ecoli.label",
+   "variants.chloroplast.label",
+   "views.side.label",
+   "views.f1-slice.label",
+   "views.membrane-slice.label",
+   "parts.c-ring.name",
+   "parts.c-ring.note",
+   "parts.central-stalk.name",
+   "parts.central-stalk.note",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.subunit-a.name",
+   "parts.subunit-a.note",
+   "parts.peripheral-stalk.name",
+   "parts.peripheral-stalk.note",
+   "parts.membrane-subunits.name",
+   "parts.membrane-subunits.note",
+   "parts.if1.name",
+   "parts.if1.note",
+   "parts.nucleotides.name",
+   "parts.nucleotides.note",
+   "parts.lipids.name",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.f1_diameter.label",
+   "stats.c_ring_subunits.label",
+   "stats.rotation_rate.label",
+   "stats.rotation_rate.unit_label",
+   "tour.meet-the-motor.title",
+   "tour.meet-the-motor.text",
+   "tour.three-catalytic-sites.title",
+   "tour.three-catalytic-sites.text",
+   "tour.count-the-ring.title",
+   "tour.count-the-ring.text",
+   "tour.count-the-ring.predict.question",
+   "tour.count-the-ring.predict.options.0",
+   "tour.count-the-ring.predict.options.1",
+   "tour.count-the-ring.predict.options.2",
+   "tour.count-the-ring.predict.options.3",
+   "tour.count-the-ring.predict.reveal",
+   "facts.atp_turnover_per_day.statement",
+   "facts.c_ring_subunits.statement",
+   "facts.f1_diameter.statement",
+   "facts.rotation_rate.statement",
+   "zoom_trail.cell.title",
+   "zoom_trail.mitochondrion.title",
+   "zoom_trail.crista.title",
+   "related.electron-transport-chain.title",
+   "related.mitochondrion.title",
+   "related.chloroplast.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "atp-synthase",
+ "number": 47,
+ "title": "ATP sintasa",
+ "subtitle": "El motor rotatorio que fabrica la mayor parte de tu ATP",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "energy",
+   "label": "Energía"
+  }
+ ],
+ "wonder": {
+  "text": "Entre todas, tus ATP sintasas fabrican cada día una cantidad de ATP parecida a tu peso corporal.",
+  "fact": "atp_turnover_per_day"
+ },
+ "habitat": "Membrana mitocondrial interna · tilacoides del cloroplasto · membrana plasmática bacteriana",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocondria",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Cresta",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "electron-transport-chain",
+   "number": 46,
+   "title": "Cadena de transporte de electrones",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocondria",
+   "status": "locked"
+  },
+  {
+   "id": "chloroplast",
+   "number": 88,
+   "title": "Cloroplasto",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Mitocondria de corazón de vaca",
+   "organism": "bos_taurus",
+   "pdb": "6ZQM",
+   "pack": "packs/atp-synthase/bovine/"
+  },
+  {
+   "id": "ecoli",
+   "label": "E. coli",
+   "organism": "escherichia_coli",
+   "pdb": "6OQR",
+   "pack": "packs/atp-synthase/ecoli/"
+  },
+  {
+   "id": "chloroplast",
+   "label": "Cloroplasto de espinaca",
+   "organism": "spinacia_oleracea",
+   "pdb": "6FKF",
+   "pack": "packs/atp-synthase/chloroplast/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "c-ring",
+   "name": "anillo c",
+   "short": null,
+   "note": "Avanza un paso por cada protón que pasa",
+   "label": true,
+   "color": "#f2a65a"
+  },
+  {
+   "id": "central-stalk",
+   "name": "tallo central",
+   "short": null,
+   "note": "El eje del rotor: γ, δ y ε",
+   "label": true,
+   "color": "#e27a3f"
+  },
+  {
+   "id": "alpha",
+   "name": "subunidades α",
+   "short": null,
+   "note": "Unen nucleótidos, pero no fabrican ATP",
+   "label": true,
+   "color": "#a9c8e8"
+  },
+  {
+   "id": "beta",
+   "name": "subunidades β",
+   "short": null,
+   "note": "Los tres sitios catalíticos",
+   "label": true,
+   "color": "#5f8fc6"
+  },
+  {
+   "id": "subunit-a",
+   "name": "subunidad a",
+   "short": null,
+   "note": "Dos semicanales llevan los protones hasta el anillo y fuera de él",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "peripheral-stalk",
+   "name": "tallo periférico",
+   "short": null,
+   "note": "Sujeta la cabeza mientras gira el rotor",
+   "label": true,
+   "color": "#93c29b"
+  },
+  {
+   "id": "membrane-subunits",
+   "name": "subunidades de membrana",
+   "short": null,
+   "note": "Pequeñas subunidades accesorias en la membrana",
+   "label": true,
+   "color": "#bccbb4"
+  },
+  {
+   "id": "if1",
+   "name": "inhibidor IF1",
+   "short": null,
+   "note": "Unido en esta estructura: impide que el motor gire al revés",
+   "label": true,
+   "color": "#b07cc6"
+  },
+  {
+   "id": "nucleotides",
+   "name": "ATP / ADP",
+   "short": null,
+   "note": "Atrapados en los sitios catalíticos",
+   "label": false,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "lipids",
+   "name": "lípidos",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#e6d79c"
+  },
+  {
+   "id": "ions",
+   "name": "iones Mg²⁺",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "rotor",
+   "parts": [
+    "c-ring",
+    "central-stalk"
+   ]
+  },
+  {
+   "id": "f1-head",
+   "parts": [
+    "alpha",
+    "beta"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "f1_diameter",
+   "label": "Cabeza F1",
+   "measure": "f1_diameter",
+   "unit": "nm",
+   "fact": "f1_diameter"
+  },
+  {
+   "id": "c_ring_subunits",
+   "label": "Subunidades c",
+   "measure": "c_ring_subunits",
+   "fact": "c_ring_subunits"
+  },
+  {
+   "id": "rotation_rate",
+   "label": "Velocidad máxima",
+   "unit_label": "vueltas/s",
+   "fact": "rotation_rate"
+  }
+ ],
+ "facts": {
+  "atp_turnover_per_day": {
+   "statement": "Una persona usa al día aproximadamente su propio peso corporal en ATP; casi todo lo regenera la ATP sintasa.",
+   "source": {
+    "citation": "Dimroth P, von Ballmoos C, Meier T (2006) Catalytic and mechanical cycles in F-ATP synthases. EMBO Rep 7:276–282.",
+    "doi": "10.1038/sj.embor.7400646"
+   }
+  },
+  "c_ring_subunits": {
+   "unit": "count",
+   "measure": "c_ring_subunits",
+   "statement": "Número de subunidades c del anillo del rotor; fija el coste en H+ de cada ATP (c/3).",
+   "by_organism": {
+    "bos_taurus": {
+     "value": 8,
+     "source": {
+      "citation": "Watt IN, Montgomery MG, Runswick MJ, Leslie AGW, Walker JE (2010) Bioenergetic cost of making an adenosine triphosphate molecule in animal mitochondria. PNAS 107:16823–16827.",
+      "doi": "10.1073/pnas.1011099107"
+     }
+    },
+    "escherichia_coli": {
+     "value": 10,
+     "source": {
+      "citation": "Jiang W, Hermolin J, Fillingame RH (2001) The preferred stoichiometry of c subunits in the rotary motor sector of Escherichia coli ATP synthase is 10. PNAS 98:4966–4971.",
+      "doi": "10.1073/pnas.081424898"
+     }
+    },
+    "spinacia_oleracea": {
+     "value": 14,
+     "source": {
+      "citation": "Seelert H, Poetsch A, Dencher NA, Engel A, Stahlberg H, Müller DJ (2000) Proton-powered turbine of a plant motor. Nature 405:418–419.",
+      "doi": "10.1038/35013148"
+     }
+    }
+   }
+  },
+  "f1_diameter": {
+   "value": 110,
+   "unit": "angstrom",
+   "tolerance": 0.15,
+   "measure": "f1_diameter",
+   "statement": "F1 es una partícula aproximadamente esférica de unos 110 Å de diámetro, sobre un tallo de unos 40 Å.",
+   "source": {
+    "citation": "Abrahams JP, Lutter R, Todd RJ, van Raaij MJ, Leslie AGW, Walker JE (1993) Inherent asymmetry of the structure of F1-ATPase from bovine heart mitochondria at 6.5 Å resolution. EMBO J 12:1775–1780.",
+    "pmid": 8491170
+   }
+  },
+  "rotation_rate": {
+   "range": [
+    130,
+    350
+   ],
+   "unit": "rotations per second",
+   "statement": "Velocidades máximas medidas: unas 130 vueltas/s para F1 aislado con ATP saturante (Yasuda 2001) y un máximo ajustado de unas 350 vueltas/s para la enzima FoF1 completa a 37 °C (Ueno 2005). Ambas son enzimas de Bacillus termófilos medidas con microesferas unidas, no motores dentro de células.",
+   "source": {
+    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904; Ueno H, Suzuki T, Kinosita K Jr, Yoshida M (2005) ATP-driven stepwise rotation of FoF1-ATP synthase. PNAS 102:1333–1338.",
+    "doi": "10.1038/35073513",
+    "pmid": 15668386
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "f1-slice",
+   "label": "Corte por F1"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Corte por la membrana"
+  }
+ ],
+ "tour": [
+  {
+   "id": "meet-the-motor",
+   "view": "side",
+   "lod": 0,
+   "title": "Un motor rotatorio en la membrana interna",
+   "text": "Los protones que atraviesan la {subunit-a} hacen girar el {c-ring} y el {central-stalk} unido a él. El {peripheral-stalk} mantiene quieta la cabeza, así que el tallo, al girar, deforma las {beta} y las obliga a fabricar ATP."
+  },
+  {
+   "id": "three-catalytic-sites",
+   "view": "f1-slice",
+   "lod": 0,
+   "title": "Tres sitios catalíticos, a 120° entre sí",
+   "text": "Cortada por la cabeza y vista desde la matriz: tres {alpha} y tres {beta} se alternan alrededor de la {central-stalk|punta del tallo}. Cada giro de 120° lleva una β distinta a la forma que libera ATP, así que una vuelta completa produce 3 ATP."
+  },
+  {
+   "id": "count-the-ring",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "Cuenta las subunidades c",
+   "text": "Corte por la membrana: cada subunidad del {c-ring} lleva un protón por vuelta, que le entrega la {subunit-a}.",
+   "predict": {
+    "question": "Las mitocondrias de vaca tienen 8 subunidades c y producen 3 ATP por vuelta. ¿Cuántos protones cuesta cada ATP?",
+    "options": [
+     "1",
+     "8/3 ≈ 2,7",
+     "3",
+     "8"
+    ],
+    "answer": 1,
+    "reveal": "8 protones ÷ 3 ATP ≈ 2,7 por ATP, el coste más bajo que se conoce para el motor en sí (introducir el ADP y el fosfato cuesta aproximadamente uno más). E. coli (10) y los cloroplastos (14) pagan más. Cambia de organismo para comparar."
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+# de draft translation of entries/atp-synthase/entry.yaml. Drafted by Claude against content/glossary.yaml;
+# a draft until a native-speaking biologist reviews it (docs/TRANSLATING.md).
+title: ATP-Synthase
+subtitle: Der Rotationsmotor, der den größten Teil deines ATP herstellt
+habitat: Innere Mitochondrienmembran · Thylakoide der Chloroplasten · Plasmamembran der Bakterien
+wonder:
+  text: Zusammen stellen deine ATP-Synthasen jeden Tag ungefähr dein Körpergewicht an ATP her.
+variants:
+  bovine:
+    label: Mitochondrium aus Rinderherz
+  ecoli:
+    label: E. coli
+  chloroplast:
+    label: Spinat-Chloroplast
+views:
+  side:
+    label: Seitenansicht
+  f1-slice:
+    label: Schnitt durch F1
+  membrane-slice:
+    label: Schnitt durch die Membran
+parts:
+  c-ring:
+    name: c-Ring
+    note: Dreht sich pro durchtretendem Proton um einen Schritt
+  central-stalk:
+    name: zentraler Stiel
+    note: 'Die Achse des Rotors: γ, δ und ε'
+  alpha:
+    name: α-Untereinheiten
+    note: Binden Nukleotide, stellen aber kein ATP her
+  beta:
+    name: β-Untereinheiten
+    note: Die drei katalytischen Zentren
+  subunit-a:
+    name: Untereinheit a
+    note: Zwei Halbkanäle leiten Protonen zum Ring hin und von ihm weg
+  peripheral-stalk:
+    name: peripherer Stiel
+    note: Hält den Kopf fest, während sich der Rotor dreht
+  membrane-subunits:
+    name: Membran-Untereinheiten
+    note: Kleine akzessorische Untereinheiten in der Membran
+  if1:
+    name: Inhibitor IF1
+    note: 'In dieser Struktur gebunden: Er verhindert, dass der Motor rückwärts läuft'
+  nucleotides:
+    name: ATP / ADP
+    note: In den katalytischen Zentren gefangen
+  lipids:
+    name: Lipide
+  ions:
+    name: Mg²⁺-Ionen
+stats:
+  height:
+    label: Höhe
+  f1_diameter:
+    label: F1-Kopf
+  c_ring_subunits:
+    label: c-Untereinheiten
+  rotation_rate:
+    label: Höchstgeschwindigkeit
+    unit_label: U/s
+tour:
+  meet-the-motor:
+    title: Ein Rotationsmotor in der inneren Membran
+    text: Protonen, die durch die {subunit-a} strömen, drehen den {c-ring} und den daran befestigten {central-stalk|zentralen Stiel}. Der {peripheral-stalk|periphere Stiel} hält den Kopf fest, sodass der sich drehende Stiel die {beta} verformt und sie dazu bringt, ATP herzustellen.
+  three-catalytic-sites:
+    title: Drei katalytische Zentren, je 120° versetzt
+    text: 'Durch den Kopf geschnitten und von der Matrix aus gesehen: Drei {alpha} und drei {beta} wechseln sich um die {central-stalk|Spitze des Stiels} ab. Jede 120°-Drehung bringt eine andere β-Untereinheit in die Form, die ATP freisetzt; eine volle Umdrehung liefert also 3 ATP.'
+  count-the-ring:
+    title: Zähle die c-Untereinheiten
+    text: 'Schnitt durch die Membran: Jede Untereinheit des {c-ring|c-Rings} trägt pro Umdrehung ein Proton, das ihr die {subunit-a} übergibt.'
+    predict:
+      question: Mitochondrien vom Rind haben 8 c-Untereinheiten und stellen pro Umdrehung 3 ATP her. Wie viele Protonen kostet jedes ATP?
+      options:
+      - '1'
+      - 8/3 ≈ 2,7
+      - '3'
+      - '8'
+      reveal: 8 Protonen ÷ 3 ATP ≈ 2,7 pro ATP, die niedrigsten bekannten Kosten für den Motor selbst (ADP und Phosphat hineinzubringen kostet etwa ein weiteres). E. coli (10) und Chloroplasten (14) zahlen mehr. Wechsle den Organismus, um zu vergleichen.
