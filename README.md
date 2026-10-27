@@ -34,8 +34,8 @@ docs/                      decision record, codex screenshots
 ## Quick start
 
 ```bash
-# Pipeline
-python3 -m venv .venv && .venv/bin/pip install -e "pipeline[test]"
+# Pipeline (Python 3.11+; CI uses 3.13)
+python3.13 -m venv .venv && .venv/bin/pip install -c pipeline/requirements-lock.txt -e "pipeline[test]"
 cd pipeline
 ../.venv/bin/python -m atlas_pipeline.fetch 7K00            # only for a new structure
 ../.venv/bin/python -m atlas_pipeline.compile --build       # build every entry's packs + compile JSON
@@ -45,11 +45,32 @@ cd pipeline
 cd ../app && npm ci
 npm run dev          # opens http://localhost:5280 (or the next free port)
 npm run build        # typecheck + production build
-npm run test:e2e     # Playwright: fidelity, Codex interactions, pages, phone, emulated VR
+npm run test:e2e     # Playwright: fidelity, Codex interactions, pages, phone, emulated VR, privacy
+UPDATE_DOCS=1 npm run test:e2e   # also refresh the review screenshots in docs/codex/
 npm run schema       # after changing src/content/schema.ts: re-export content/schema/*.json
 ```
 
-CI (`.github/workflows/ci.yml`) runs the pipeline tests and the build + Playwright suite on every pull request. Pipeline dependencies are pinned in `pipeline/requirements-lock.txt`, because the stale-asset tests compare output hashes.
+CI (`.github/workflows/ci.yml`) runs the pipeline tests and the build + Playwright suite on every pull request. Pipeline dependencies are pinned in `pipeline/requirements-lock.txt`, because the stale-asset tests compare output hashes. The pipeline's outputs are bit-identical on macOS and Linux x86 (no BLAS or libm maths in the ink path), so packs built locally pass CI.
+
+Screenshots from a test run go to `app/test-results/shots/`; `docs/codex/` changes only with `UPDATE_DOCS=1`.
+
+## Privacy
+
+The free app is for every age, including children under 13, so it is private by construction:
+- It makes no request to any other origin.
+- It sets no cookies and keeps only discoveries in `localStorage` (none with `?persist=0`).
+- It sends no referrer with outbound citation links.
+
+`app/public/_headers` enforces this in production with a Content-Security-Policy, and `e2e/privacy.spec.ts` checks it against the production build (`vite preview` serves the same headers).
+
+## Deploy (Cloudflare Pages)
+
+Connect the repository in Cloudflare Pages with these settings:
+- **root directory:** `app`
+- **build command:** `npm run build`
+- **output:** `dist`
+
+Node comes from `app/.nvmrc`. The compiled codex and packs are committed, so the deploy needs no Python. `CF_PAGES_COMMIT_SHA` becomes the build id that cache-busts content fetches.
 
 **The URL hash carries the shareable view** (`#e=…&v=…&view=…&lod=…&stop=…&sel=…&cam=…`); **Copy link** copies it.
 

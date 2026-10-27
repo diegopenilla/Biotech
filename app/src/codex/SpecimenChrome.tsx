@@ -70,11 +70,11 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
         </button>
       </div>
       <div className="dock-row">
-        <button onClick={() => toggleKey()} aria-expanded={keyOpen}>
+        <button data-action="key" onClick={() => toggleKey()} aria-expanded={keyOpen}>
           Key
         </button>
-        <button onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
-        <button onClick={() => xrStore.enterVR()}>Enter VR</button>
+        <button data-action="copy" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
+        <button data-action="vr" onClick={() => xrStore.enterVR()}>Enter VR</button>
       </div>
       {keyOpen && (
         <ul className="key" aria-label="Colour key">

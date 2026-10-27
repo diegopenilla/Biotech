@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { resolve } from "node:path";
-import { availableEntries, codexIndex, entryJson, hexRgb, openView, REPO, screenshotPng, waitForLabels } from "./helpers";
+import { availableEntries, codexIndex, entryJson, hexRgb, openView, screenshotPng, shotPath, waitForLabels } from "./helpers";
 
 /**
- * Page screenshots for human review (docs/codex/), with basic sanity checks.
+ * Page screenshots for human review, with basic sanity checks. They land in
+ * test-results/shots/; UPDATE_DOCS=1 npm run test:e2e refreshes docs/codex/ on purpose.
  * Every available entry gets its tour stops; reduced motion makes them deterministic.
  */
 const BG = hexRgb(codexIndex().palette.background);
@@ -28,7 +28,7 @@ for (const shot of SHOTS) {
     const errors: string[] = [];
     await openView(page, shot.query, errors);
     await waitForLabels(page);
-    const png = await screenshotPng(page, resolve(REPO, "docs/codex", `${shot.name}.png`));
+    const png = await screenshotPng(page, shotPath(shot.name));
     // Right of the ledger, the specimen must cover a real share of the page.
     let drawn = 0;
     for (let y = 0; y < png.height; y += 4) {
@@ -48,7 +48,7 @@ test("phone layout: specimen on top, notes as a bottom sheet", async ({ page }) 
   const errors: string[] = [];
   await openView(page, "entry=atp-synthase", errors);
   await waitForLabels(page);
-  await screenshotPng(page, resolve(REPO, "docs/codex", "phone.png"));
+  await screenshotPng(page, shotPath("phone"));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const sheet = page.locator(".page-left");
   const closed = (await sheet.boundingBox())!.height;
@@ -63,6 +63,6 @@ test("Enter VR starts an emulated XR session and keeps rendering", async ({ page
   await page.getByRole("button", { name: "Enter VR" }).click();
   await expect(page.locator('body[data-xr="1"]')).toBeAttached({ timeout: 60_000 });
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
-  await screenshotPng(page, resolve(REPO, "docs/codex", "xr-emulated.png"));
+  await screenshotPng(page, shotPath("xr-emulated"));
   expect(errors).toEqual([]);
 });

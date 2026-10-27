@@ -55,6 +55,13 @@ export async function waitForLabels(page: Page) {
   await expect(page.locator('svg.leaders:not([data-labels=""]):not(.hidden)')).toBeAttached();
 }
 
+/**
+ * Where a review screenshot goes: test-results/shots/ normally, docs/codex/ only when
+ * UPDATE_DOCS=1, so a routine test run never rewrites the committed pictures.
+ */
+export const shotPath = (name: string) =>
+  process.env.UPDATE_DOCS ? resolve(REPO, "docs/codex", `${name}.png`) : resolve(APP, "test-results/shots", `${name}.png`);
+
 export async function screenshotPng(page: Page, path?: string): Promise<PNG> {
   return PNG.sync.read(await page.screenshot({ path }));
 }

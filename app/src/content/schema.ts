@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// No eval-compiled parsers: the site's Content-Security-Policy forbids 'unsafe-eval'.
+z.config({ jitless: true });
+
 /** Schemas for the JSON compiled by pipeline/atlas_pipeline/compile.py and build_molecule.py. */
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected #rrggbb");

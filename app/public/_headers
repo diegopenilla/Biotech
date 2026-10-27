@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers. `vite preview` serves the /* block too (vite.config.ts),
+# and e2e/privacy.spec.ts runs against that build.
+#
+# The free app is for every age, including under-13s: it loads nothing from any other
+# origin and sends no referrer. Embedding stays allowed (no frame-ancestors) so schools
+# can place an entry inside their learning platform.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Vite's hashed bundles never change under the same name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

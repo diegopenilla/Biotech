@@ -47,14 +47,12 @@ jobs:
         run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Playwright (WebGL on SwiftShader)
+      - name: Playwright (WebGL on SwiftShader; privacy checks run on the production build)
         run: npm run test:e2e
       - name: Upload test output
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-output
-          path: |
-            app/test-results/
-            docs/codex/
+          path: app/test-results/
           retention-days: 7

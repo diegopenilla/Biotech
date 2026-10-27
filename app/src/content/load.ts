@@ -7,8 +7,12 @@ import {
   type MoleculeMeta,
 } from "./schema";
 
-/** Everything the app shows is compiled JSON under public/ (see pipeline/atlas_pipeline/compile.py). */
-export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+/**
+ * Everything the app shows is compiled under public/ (see pipeline/atlas_pipeline/compile.py).
+ * The build id in the query keeps a browser from mixing cached JSON or packs from an older
+ * deploy with this build's code (a schema bump would otherwise fail to parse).
+ */
+export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}?v=${__BUILD_ID__}`;
 
 async function getJson(path: string): Promise<unknown> {
   const res = await fetch(asset(path));
