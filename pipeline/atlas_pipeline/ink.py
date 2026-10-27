@@ -11,7 +11,7 @@ and maps linearly back onto the model.
 from __future__ import annotations
 
 import numpy as np
-from skimage.measure import approximate_polygon, find_contours
+from skimage.measure import find_contours
 
 from .views import basis
 
@@ -63,12 +63,46 @@ def _polygon_area(p: np.ndarray) -> float:
     return 0.5 * abs(np.dot(x, np.roll(y, 1)) - np.dot(y, np.roll(x, 1)))
 
 
+def simplify(c: np.ndarray, tolerance: float) -> np.ndarray:
+    """Douglas-Peucker on a contour, keeping its first and last points.
+
+    Same rule as skimage's approximate_polygon, but in squared distances with no
+    trigonometry. Contour points of a 0/1 mask sit on a half-pixel grid, so every
+    quantity compared here is exact and the result is the same on every CPU
+    (numpy's AVX2 and AVX-512 sin/cos/arctan2 differ in the last bit, which broke
+    ties differently and changed the committed SVGs from one CI runner to the next).
+    """
+    keep = np.zeros(len(c), dtype=bool)
+    keep[[0, -1]] = True
+    tol2 = tolerance * tolerance
+    stack = [(0, len(c) - 1)]
+    while stack:
+        start, end = stack.pop()
+        if end - start < 2:
+            continue
+        p0, p1, seg = c[start], c[end], c[start + 1 : end]
+        dr, dc = p1[0] - p0[0], p1[1] - p0[1]
+        r0, c0 = seg[:, 0] - p0[0], seg[:, 1] - p0[1]
+        r1, c1 = seg[:, 0] - p1[0], seg[:, 1] - p1[1]
+        # Points that project inside the segment use the distance to its line,
+        # the others the distance to the nearer end.
+        perp = (r0 * dr + c0 * dc > 0) & (-(r1 * dr) - c1 * dc > 0)
+        d2 = np.minimum(r0 * r0 + c0 * c0, r1 * r1 + c1 * c1)
+        cross = r0[perp] * dc - c0[perp] * dr
+        d2[perp] = cross * cross / (dr * dr + dc * dc)
+        k = int(np.argmax(d2))
+        if d2[k] > tol2:
+            keep[start + 1 + k] = True
+            stack += [(start + 1 + k, end), (start, start + 1 + k)]
+    return c[keep]
+
+
 def trace(mask: np.ndarray) -> list[np.ndarray]:
     """Closed outlines (row, col in pixels) of a binary mask, simplified, specks dropped."""
     padded = np.pad(mask.astype(np.uint8), 1)
     out = []
     for c in find_contours(padded, 0.5):
-        c = approximate_polygon(c - 1.0, tolerance=SIMPLIFY_PX)
+        c = simplify(c - 1.0, SIMPLIFY_PX)
         if len(c) >= 4 and _polygon_area(c) >= MIN_AREA_PX:
             out.append(c)
     return out
