@@ -43,7 +43,7 @@ cd pipeline
 
 # App
 cd ../app && npm ci
-npm run dev          # http://localhost:5173
+npm run dev          # opens http://localhost:5280 (or the next free port)
 npm run build        # typecheck + production build
 npm run test:e2e     # Playwright: fidelity, Codex interactions, pages, phone, emulated VR
 npm run schema       # after changing src/content/schema.ts: re-export content/schema/*.json
