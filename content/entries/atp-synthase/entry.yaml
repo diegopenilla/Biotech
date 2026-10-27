@@ -1,0 +1,73 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: atp-synthase
+title: "ATP synthase"
+subtitle: "The rotary motor that makes most of your ATP"
+types: ["Molecular machine", "Membrane", "Energy"]
+wonder:
+  text: "Together, your ATP synthases make about your body weight in ATP every day."
+  fact: atp_turnover_per_day
+habitat: "Inner mitochondrial membrane · chloroplast thylakoids · bacterial plasma membrane"
+zoom_trail: [cell, mitochondrion, crista]
+related: [electron-transport-chain, mitochondrion, chloroplast, ribosome]
+
+default_variant: bovine
+variants:
+  bovine: { label: "Cow heart mitochondrion" }
+  ecoli: { label: "E. coli" }
+  chloroplast: { label: "Spinach chloroplast" }
+
+parts:
+  c-ring: { name: "c-ring", note: "Turns one step for each proton that passes" }
+  central-stalk: { name: "central stalk", note: "The rotor's axle: γ, δ and ε" }
+  alpha: { name: "α subunits", note: "Bind nucleotides but do not make ATP" }
+  beta: { name: "β subunits", note: "The three catalytic sites" }
+  subunit-a: { name: "subunit a", note: "Two half-channels guide protons to and from the ring" }
+  peripheral-stalk: { name: "peripheral stalk", note: "Holds the head still while the rotor turns" }
+  membrane-subunits: { name: "membrane subunits", note: "Small accessory subunits in the membrane" }
+  if1: { name: "IF1 inhibitor", note: "Bound in this structure: it stops the motor running in reverse" }
+  nucleotides: { name: "ATP / ADP", note: "Caught in the catalytic sites", label: false }
+  lipids: { name: "lipids", label: false }
+  ions: { name: "Mg²⁺ ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "F1 head", measure: f1_diameter, unit: nm, fact: f1_diameter }
+  - { label: "c subunits", measure: c_ring_subunits, fact: c_ring_subunits }
+  - { label: "Top speed", fact: rotation_rate, unit: "turns/s" }
+
+default_view: side
+tour:
+  - id: meet-the-motor
+    view: side
+    lod: 0
+    title: "A rotary motor in the inner membrane"
+    text: >-
+      Protons flowing through {subunit-a} turn the {c-ring} and the
+      {central-stalk} fixed to it. The {peripheral-stalk} holds the head
+      still, so the turning stalk squeezes the {beta} into making ATP.
+  - id: three-catalytic-sites
+    view: f1-slice
+    lod: 0
+    title: "Three catalytic sites, 120° apart"
+    text: >-
+      Sliced through the head and seen from the matrix: three {alpha} and three
+      {beta} alternate around the {central-stalk|tip of the stalk}. Each 120°
+      turn moves a different β into the shape that releases ATP, so one full
+      turn makes 3 ATP.
+  - id: count-the-ring
+    view: membrane-slice
+    lod: 0
+    title: "Count the c subunits"
+    text: >-
+      Sliced through the membrane: each subunit of the {c-ring} carries one
+      proton per turn, passed on by {subunit-a}.
+    predict:
+      question: "Cow mitochondria have 8 c subunits and make 3 ATP per turn. How many protons does each ATP cost?"
+      options: ["1", "8/3 ≈ 2.7", "3", "8"]
+      answer: 1
+      reveal: >-
+        8 protons ÷ 3 ATP ≈ 2.7 per ATP, the lowest cost known for the motor
+        itself (bringing ADP and phosphate in costs about one more). E. coli
+        (10) and chloroplasts (14) pay more. Switch organisms to compare.

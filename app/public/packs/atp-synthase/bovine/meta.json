@@ -1,0 +1,2204 @@
+{
+ "schema": "atlas.molecule/2",
+ "id": "atp-synthase/bovine",
+ "entry": "atp-synthase",
+ "variant": "bovine",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "ring_axis",
+  "source_origin": [
+   278.351,
+   272.728,
+   269.147
+  ],
+  "source_rotation": [
+   [
+    -0.94877,
+    -0.314165,
+    -0.033716
+   ],
+   [
+    -0.003811,
+    -0.095321,
+    0.995439
+   ],
+   [
+    -0.315946,
+    0.944571,
+    0.08924
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "6ZQM",
+  "title": "bovine ATP synthase monomer state 2 (combined)",
+  "organism": "bos_taurus",
+  "method": "electron microscopy",
+  "resolution": 3.29,
+  "doi": "10.1073/pnas.2013998117",
+  "citation_title": "Structure of the dimeric ATP synthase from bovine mitochondria.",
+  "journal": "Proc.Natl.Acad.Sci.USA",
+  "year": 2020,
+  "revision_date": "2025-04-09",
+  "sha256": "02229728124e65f8d12debffcc48d4367c1edfc24d3dec7552adaaacff49e053",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/6ZQM"
+ },
+ "roles": [
+  "f1_alpha",
+  "f1_beta",
+  "rotor_stalk",
+  "rotor_c_ring",
+  "stator_peripheral",
+  "proton_channel",
+  "membrane_accessory",
+  "regulator",
+  "nucleotide",
+  "lipid",
+  "ion"
+ ],
+ "parts": [
+  {
+   "id": "c-ring",
+   "roles": [
+    "rotor_c_ring"
+   ],
+   "chains": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R"
+   ],
+   "instances": 8,
+   "atoms": 4240,
+   "residues": 593,
+   "centroid": [
+    0.02,
+    -0.0,
+    -0.02
+   ],
+   "radius": 39.5,
+   "aabb": [
+    [
+     -26.76,
+     -37.33,
+     -26.69
+    ],
+    [
+     27.06,
+     31.18,
+     27.24
+    ]
+   ],
+   "anchors": [
+    [
+     2.49,
+     -35.91,
+     12.42,
+     -0.08,
+     -0.9,
+     0.43
+    ],
+    [
+     -2.5,
+     28.67,
+     -18.23,
+     -0.09,
+     0.84,
+     -0.53
+    ],
+    [
+     1.56,
+     11.65,
+     23.54,
+     -0.61,
+     0.04,
+     0.79
+    ],
+    [
+     -2.47,
+     -15.83,
+     -23.21,
+     -0.42,
+     0.16,
+     -0.89
+    ],
+    [
+     21.34,
+     -9.73,
+     1.17,
+     0.03,
+     -0.84,
+     0.54
+    ],
+    [
+     -20.75,
+     4.95,
+     -1.0,
+     -0.98,
+     -0.22,
+     -0.02
+    ],
+    [
+     25.42,
+     20.46,
+     -5.22,
+     0.48,
+     0.49,
+     -0.73
+    ],
+    [
+     -21.48,
+     -23.04,
+     -0.9,
+     -0.75,
+     -0.66,
+     -0.06
+    ],
+    [
+     -5.03,
+     -12.22,
+     16.1,
+     -0.57,
+     -0.15,
+     0.81
+    ],
+    [
+     3.67,
+     8.21,
+     -5.81,
+     -0.54,
+     0.12,
+     0.83
+    ],
+    [
+     -18.26,
+     29.15,
+     3.12,
+     -0.82,
+     0.27,
+     0.51
+    ],
+    [
+     8.94,
+     -32.66,
+     -10.37,
+     0.31,
+     -0.81,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "central-stalk",
+   "roles": [
+    "rotor_stalk"
+   ],
+   "chains": [
+    "G",
+    "H",
+    "I"
+   ],
+   "instances": 3,
+   "atoms": 3463,
+   "residues": 451,
+   "centroid": [
+    -3.2,
+    58.51,
+    1.5
+   ],
+   "radius": 85.0,
+   "aabb": [
+    [
+     -34.34,
+     26.64,
+     -31.78
+    ],
+    [
+     23.33,
+     143.44,
+     30.87
+    ]
+   ],
+   "anchors": [
+    [
+     -6.3,
+     142.02,
+     2.89,
+     0.42,
+     0.9,
+     0.12
+    ],
+    [
+     -11.17,
+     28.28,
+     17.86,
+     -0.23,
+     0.33,
+     0.92
+    ],
+    [
+     8.36,
+     82.68,
+     -1.4,
+     0.91,
+     -0.07,
+     -0.41
+    ],
+    [
+     3.24,
+     41.09,
+     -25.93,
+     0.04,
+     -0.7,
+     -0.71
+    ],
+    [
+     -22.43,
+     63.48,
+     -15.15,
+     -0.8,
+     0.24,
+     -0.55
+    ],
+    [
+     21.69,
+     39.97,
+     10.92,
+     0.99,
+     0.1,
+     -0.07
+    ],
+    [
+     -7.97,
+     60.91,
+     18.44,
+     0.35,
+     0.85,
+     0.4
+    ],
+    [
+     -8.72,
+     109.95,
+     -0.92,
+     -0.8,
+     0.54,
+     0.26
+    ],
+    [
+     -31.74,
+     40.48,
+     0.5,
+     -0.85,
+     0.35,
+     -0.4
+    ],
+    [
+     8.0,
+     55.88,
+     -5.27,
+     0.9,
+     -0.4,
+     -0.14
+    ],
+    [
+     2.67,
+     29.34,
+     -2.35,
+     -0.6,
+     -0.8,
+     0.04
+    ],
+    [
+     -0.29,
+     71.26,
+     -18.9,
+     0.43,
+     0.64,
+     -0.63
+    ]
+   ]
+  },
+  {
+   "id": "alpha",
+   "roles": [
+    "f1_alpha"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C"
+   ],
+   "instances": 3,
+   "atoms": 11298,
+   "residues": 1482,
+   "centroid": [
+    -0.6,
+    117.88,
+    0.16
+   ],
+   "radius": 70.64,
+   "aabb": [
+    [
+     -47.55,
+     71.62,
+     -53.43
+    ],
+    [
+     61.96,
+     175.57,
+     58.3
+    ]
+   ],
+   "anchors": [
+    [
+     57.75,
+     146.52,
+     23.51,
+     0.95,
+     -0.27,
+     -0.17
+    ],
+    [
+     -40.44,
+     91.26,
+     -46.7,
+     -0.58,
+     -0.31,
+     -0.76
+    ],
+    [
+     -17.75,
+     86.06,
+     54.59,
+     -0.21,
+     -0.36,
+     0.91
+    ],
+    [
+     -13.34,
+     172.08,
+     -16.59,
+     -0.72,
+     0.69,
+     0.07
+    ],
+    [
+     31.15,
+     80.85,
+     -12.35,
+     0.46,
+     -0.58,
+     -0.67
+    ],
+    [
+     -10.38,
+     142.1,
+     37.9,
+     0.24,
+     0.43,
+     0.87
+    ],
+    [
+     -9.45,
+     117.55,
+     -9.99,
+     0.63,
+     -0.13,
+     0.77
+    ],
+    [
+     40.0,
+     130.81,
+     -23.0,
+     0.44,
+     0.88,
+     -0.2
+    ],
+    [
+     -7.8,
+     73.13,
+     10.65,
+     -0.87,
+     -0.38,
+     0.32
+    ],
+    [
+     26.56,
+     115.58,
+     17.05,
+     0.5,
+     -0.66,
+     -0.56
+    ],
+    [
+     -15.41,
+     140.47,
+     -45.51,
+     0.02,
+     0.81,
+     -0.59
+    ],
+    [
+     17.54,
+     157.92,
+     9.24,
+     -0.45,
+     0.89,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "beta",
+   "roles": [
+    "f1_beta"
+   ],
+   "chains": [
+    "D",
+    "E",
+    "F"
+   ],
+   "instances": 3,
+   "atoms": 10636,
+   "residues": 1403,
+   "centroid": [
+    -0.82,
+    117.23,
+    1.07
+   ],
+   "radius": 69.05,
+   "aabb": [
+    [
+     -61.35,
+     66.64,
+     -50.07
+    ],
+    [
+     43.0,
+     165.27,
+     57.38
+    ]
+   ],
+   "anchors": [
+    [
+     26.9,
+     77.13,
+     47.9,
+     0.55,
+     -0.53,
+     0.64
+    ],
+    [
+     -54.41,
+     139.71,
+     -6.84,
+     -0.82,
+     0.47,
+     -0.31
+    ],
+    [
+     39.75,
+     124.21,
+     -40.99,
+     0.97,
+     -0.19,
+     -0.14
+    ],
+    [
+     15.56,
+     158.14,
+     27.88,
+     0.53,
+     0.76,
+     0.38
+    ],
+    [
+     -32.46,
+     76.05,
+     -14.6,
+     0.31,
+     -0.23,
+     -0.92
+    ],
+    [
+     22.66,
+     76.08,
+     -24.73,
+     0.01,
+     -0.94,
+     0.33
+    ],
+    [
+     2.87,
+     109.12,
+     11.63,
+     -0.4,
+     -0.74,
+     0.53
+    ],
+    [
+     11.64,
+     162.2,
+     -22.9,
+     -0.02,
+     0.78,
+     -0.63
+    ],
+    [
+     -7.94,
+     105.74,
+     -44.52,
+     -0.43,
+     -0.07,
+     -0.9
+    ],
+    [
+     18.49,
+     120.87,
+     54.54,
+     0.15,
+     0.46,
+     0.88
+    ],
+    [
+     -39.97,
+     103.7,
+     23.02,
+     -0.68,
+     -0.09,
+     0.73
+    ],
+    [
+     -18.94,
+     156.3,
+     5.72,
+     0.91,
+     0.38,
+     -0.16
+    ]
+   ]
+  },
+  {
+   "id": "subunit-a",
+   "roles": [
+    "proton_channel"
+   ],
+   "chains": [
+    "a"
+   ],
+   "instances": 1,
+   "atoms": 1741,
+   "residues": 226,
+   "centroid": [
+    29.37,
+    1.8,
+    -0.0
+   ],
+   "radius": 42.69,
+   "aabb": [
+    [
+     -0.16,
+     -27.4,
+     -37.13
+    ],
+    [
+     57.6,
+     27.89,
+     35.14
+    ]
+   ],
+   "anchors": [
+    [
+     1.88,
+     5.22,
+     29.97,
+     -0.83,
+     -0.09,
+     0.55
+    ],
+    [
+     55.68,
+     18.98,
+     -13.75,
+     0.9,
+     -0.35,
+     -0.24
+    ],
+    [
+     12.87,
+     -16.84,
+     -31.04,
+     -0.71,
+     -0.69,
+     -0.17
+    ],
+    [
+     46.6,
+     -21.19,
+     -2.18,
+     0.24,
+     -0.84,
+     0.49
+    ],
+    [
+     39.44,
+     9.02,
+     29.14,
+     0.47,
+     0.03,
+     0.88
+    ],
+    [
+     22.54,
+     6.57,
+     -4.42,
+     0.47,
+     0.27,
+     -0.84
+    ],
+    [
+     22.72,
+     -25.76,
+     -9.48,
+     0.12,
+     -0.98,
+     0.19
+    ],
+    [
+     36.75,
+     25.12,
+     2.14,
+     -0.39,
+     0.87,
+     -0.3
+    ],
+    [
+     21.91,
+     -3.16,
+     18.04,
+     0.27,
+     -0.88,
+     0.39
+    ],
+    [
+     34.18,
+     -6.03,
+     -19.56,
+     -0.54,
+     -0.12,
+     -0.83
+    ],
+    [
+     47.33,
+     -1.89,
+     -3.7,
+     0.76,
+     -0.63,
+     -0.15
+    ],
+    [
+     24.94,
+     15.81,
+     14.11,
+     -0.45,
+     0.68,
+     0.58
+    ]
+   ]
+  },
+  {
+   "id": "peripheral-stalk",
+   "roles": [
+    "stator_peripheral"
+   ],
+   "chains": [
+    "S",
+    "b",
+    "d",
+    "h"
+   ],
+   "instances": 4,
+   "atoms": 4928,
+   "residues": 613,
+   "centroid": [
+    40.75,
+    103.83,
+    7.46
+   ],
+   "radius": 134.6,
+   "aabb": [
+    [
+     -23.59,
+     -25.58,
+     -47.59
+    ],
+    [
+     76.86,
+     190.57,
+     46.93
+    ]
+   ],
+   "anchors": [
+    [
+     43.18,
+     -23.7,
+     -29.23,
+     0.69,
+     -0.7,
+     -0.16
+    ],
+    [
+     -5.72,
+     188.69,
+     1.31,
+     -0.01,
+     0.99,
+     -0.17
+    ],
+    [
+     68.63,
+     88.88,
+     27.99,
+     0.75,
+     -0.28,
+     0.6
+    ],
+    [
+     52.38,
+     157.55,
+     28.07,
+     0.54,
+     0.8,
+     0.27
+    ],
+    [
+     43.86,
+     26.46,
+     16.31,
+     -0.36,
+     0.6,
+     0.71
+    ],
+    [
+     51.24,
+     19.77,
+     -25.57,
+     0.15,
+     0.63,
+     -0.76
+    ],
+    [
+     33.91,
+     178.78,
+     -6.68,
+     0.59,
+     0.57,
+     -0.58
+    ],
+    [
+     41.96,
+     118.82,
+     36.53,
+     -0.58,
+     -0.7,
+     0.41
+    ],
+    [
+     63.11,
+     57.11,
+     -2.91,
+     0.52,
+     0.21,
+     -0.83
+    ],
+    [
+     -16.81,
+     157.15,
+     14.1,
+     -0.3,
+     0.93,
+     -0.2
+    ],
+    [
+     -0.01,
+     161.63,
+     -20.57,
+     0.11,
+     0.7,
+     -0.71
+    ],
+    [
+     68.44,
+     124.61,
+     19.18,
+     0.76,
+     0.29,
+     -0.58
+    ]
+   ]
+  },
+  {
+   "id": "membrane-subunits",
+   "roles": [
+    "membrane_accessory"
+   ],
+   "chains": [
+    "8",
+    "e",
+    "f",
+    "g",
+    "j",
+    "k"
+   ],
+   "instances": 6,
+   "atoms": 2797,
+   "residues": 340,
+   "centroid": [
+    43.31,
+    -9.27,
+    -14.72
+   ],
+   "radius": 74.76,
+   "aabb": [
+    [
+     1.7,
+     -50.86,
+     -63.89
+    ],
+    [
+     83.65,
+     40.67,
+     45.17
+    ]
+   ],
+   "anchors": [
+    [
+     6.76,
+     17.57,
+     42.34,
+     -0.53,
+     0.68,
+     0.51
+    ],
+    [
+     66.23,
+     -17.99,
+     -56.72,
+     0.6,
+     -0.32,
+     -0.73
+    ],
+    [
+     9.02,
+     -46.88,
+     -12.72,
+     -0.61,
+     -0.51,
+     0.61
+    ],
+    [
+     64.21,
+     2.32,
+     9.02,
+     0.96,
+     0.12,
+     0.27
+    ],
+    [
+     25.97,
+     6.87,
+     -47.44,
+     -0.98,
+     0.14,
+     -0.14
+    ],
+    [
+     28.08,
+     -24.22,
+     19.39,
+     -0.47,
+     -0.19,
+     0.86
+    ],
+    [
+     44.48,
+     37.95,
+     0.12,
+     -0.69,
+     0.54,
+     0.48
+    ],
+    [
+     41.52,
+     -20.42,
+     -20.05,
+     0.9,
+     -0.39,
+     0.19
+    ],
+    [
+     80.35,
+     1.81,
+     -23.6,
+     0.54,
+     0.57,
+     -0.61
+    ],
+    [
+     47.16,
+     14.02,
+     -21.32,
+     -0.52,
+     0.16,
+     -0.84
+    ],
+    [
+     26.16,
+     -38.84,
+     -40.23,
+     -0.54,
+     -0.12,
+     -0.84
+    ],
+    [
+     37.37,
+     6.14,
+     20.46,
+     0.59,
+     0.06,
+     0.81
+    ]
+   ]
+  },
+  {
+   "id": "if1",
+   "roles": [
+    "regulator"
+   ],
+   "chains": [
+    "J"
+   ],
+   "instances": 1,
+   "atoms": 370,
+   "residues": 47,
+   "centroid": [
+    -23.2,
+    84.07,
+    -4.84
+   ],
+   "radius": 35.69,
+   "aabb": [
+    [
+     -51.59,
+     62.65,
+     -17.27
+    ],
+    [
+     -0.22,
+     108.38,
+     15.97
+    ]
+   ],
+   "anchors": [
+    [
+     -1.86,
+     106.02,
+     10.08,
+     0.07,
+     -0.49,
+     0.87
+    ],
+    [
+     -47.95,
+     64.53,
+     -6.6,
+     -0.57,
+     -0.82,
+     0.07
+    ],
+    [
+     -14.73,
+     80.27,
+     -10.31,
+     0.63,
+     -0.73,
+     -0.26
+    ],
+    [
+     -11.11,
+     99.0,
+     -5.81,
+     -0.26,
+     0.61,
+     -0.75
+    ],
+    [
+     -33.77,
+     76.24,
+     -6.31,
+     0.39,
+     -0.7,
+     0.6
+    ],
+    [
+     -13.67,
+     95.64,
+     8.81,
+     0.49,
+     0.37,
+     0.79
+    ],
+    [
+     -22.97,
+     83.67,
+     -0.93,
+     -0.3,
+     -0.75,
+     0.59
+    ],
+    [
+     -24.83,
+     88.04,
+     -12.27,
+     -0.98,
+     0.21,
+     -0.07
+    ],
+    [
+     -26.6,
+     75.47,
+     -15.63,
+     -0.01,
+     -0.72,
+     -0.7
+    ],
+    [
+     -42.09,
+     71.82,
+     -12.44,
+     -0.4,
+     -0.3,
+     -0.86
+    ],
+    [
+     -7.0,
+     86.11,
+     -6.28,
+     0.13,
+     -0.72,
+     -0.68
+    ],
+    [
+     -42.21,
+     72.57,
+     -2.01,
+     -0.18,
+     0.07,
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "nucleotides",
+   "roles": [
+    "nucleotide"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "instances": 6,
+   "atoms": 174,
+   "residues": 6,
+   "centroid": [
+    -0.62,
+    107.55,
+    0.83
+   ],
+   "radius": 42.55,
+   "aabb": [
+    [
+     -35.86,
+     96.4,
+     -34.91
+    ],
+    [
+     35.58,
+     118.49,
+     40.45
+    ]
+   ],
+   "anchors": [
+    [
+     11.28,
+     98.16,
+     38.69,
+     -0.94,
+     -0.25,
+     0.22
+    ],
+    [
+     -10.8,
+     104.4,
+     -32.62,
+     0.08,
+     -0.7,
+     -0.71
+    ],
+    [
+     -28.41,
+     107.01,
+     18.82,
+     -0.75,
+     0.62,
+     0.21
+    ],
+    [
+     33.94,
+     102.85,
+     4.96,
+     0.43,
+     -0.78,
+     0.46
+    ],
+    [
+     18.54,
+     114.99,
+     -18.97,
+     0.85,
+     -0.28,
+     0.45
+    ],
+    [
+     -32.09,
+     104.62,
+     -10.76,
+     0.53,
+     -0.33,
+     -0.78
+    ],
+    [
+     -6.83,
+     117.03,
+     -27.46,
+     0.72,
+     0.17,
+     -0.67
+    ],
+    [
+     24.73,
+     112.48,
+     9.33,
+     -0.25,
+     -0.28,
+     0.93
+    ],
+    [
+     5.94,
+     108.23,
+     32.6,
+     -0.89,
+     -0.09,
+     -0.44
+    ],
+    [
+     22.18,
+     103.37,
+     -21.55,
+     0.28,
+     -0.08,
+     0.96
+    ],
+    [
+     -28.64,
+     114.86,
+     -7.07,
+     -0.15,
+     -0.22,
+     -0.96
+    ],
+    [
+     -21.13,
+     113.21,
+     17.13,
+     -0.73,
+     -0.0,
+     -0.69
+    ]
+   ]
+  },
+  {
+   "id": "lipids",
+   "roles": [
+    "lipid"
+   ],
+   "chains": [
+    "b",
+    "f"
+   ],
+   "instances": 5,
+   "atoms": 333,
+   "residues": 5,
+   "centroid": [
+    48.22,
+    -1.18,
+    -17.91
+   ],
+   "radius": 30.94,
+   "aabb": [
+    [
+     28.7,
+     -30.56,
+     -32.15
+    ],
+    [
+     65.89,
+     16.72,
+     12.7
+    ]
+   ],
+   "anchors": [
+    [
+     52.28,
+     0.51,
+     10.82,
+     -0.01,
+     -0.93,
+     0.36
+    ],
+    [
+     44.19,
+     -29.1,
+     -25.68,
+     0.41,
+     -0.91,
+     -0.05
+    ],
+    [
+     37.36,
+     11.91,
+     -29.95,
+     0.1,
+     0.42,
+     -0.9
+    ],
+    [
+     64.01,
+     0.36,
+     -17.23,
+     0.7,
+     0.6,
+     0.38
+    ],
+    [
+     32.11,
+     14.32,
+     -7.57,
+     -0.78,
+     -0.2,
+     -0.59
+    ],
+    [
+     44.58,
+     -7.98,
+     -11.04,
+     0.99,
+     -0.12,
+     -0.07
+    ],
+    [
+     41.89,
+     -6.93,
+     -30.27,
+     -0.84,
+     0.51,
+     0.19
+    ],
+    [
+     53.3,
+     8.78,
+     -5.34,
+     0.77,
+     0.61,
+     0.19
+    ],
+    [
+     57.19,
+     -12.45,
+     -24.99,
+     0.01,
+     -0.89,
+     0.45
+    ],
+    [
+     42.34,
+     12.29,
+     -17.12,
+     -0.6,
+     -0.74,
+     -0.32
+    ],
+    [
+     44.78,
+     -17.41,
+     -20.6,
+     0.99,
+     -0.14,
+     -0.02
+    ],
+    [
+     54.25,
+     -3.85,
+     -4.76,
+     -0.11,
+     -0.89,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "ions",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F"
+   ],
+   "instances": 5,
+   "atoms": 5,
+   "residues": 5,
+   "centroid": [
+    -2.49,
+    115.71,
+    -5.41
+   ],
+   "radius": 35.61,
+   "aabb": [
+    [
+     -31.31,
+     112.14,
+     -30.0
+    ],
+    [
+     30.38,
+     118.89,
+     22.45
+    ]
+   ],
+   "anchors": [
+    [
+     28.65,
+     113.87,
+     7.83,
+     0.22,
+     -0.15,
+     0.96
+    ],
+    [
+     -29.58,
+     116.73,
+     -7.65,
+     -0.65,
+     -0.05,
+     -0.76
+    ],
+    [
+     -22.66,
+     114.33,
+     20.72,
+     -0.91,
+     0.14,
+     -0.39
+    ],
+    [
+     -8.85,
+     117.16,
+     -28.27,
+     0.83,
+     0.07,
+     -0.55
+    ],
+    [
+     19.99,
+     116.45,
+     -19.67,
+     0.94,
+     -0.16,
+     -0.31
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "rotor",
+   "parts": [
+    "c-ring",
+    "central-stalk"
+   ]
+  },
+  {
+   "id": "f1-head",
+   "parts": [
+    "alpha",
+    "beta"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "ATP synthase subunit alpha, mitochondrial",
+   "polymer": true,
+   "role": "f1_alpha"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "1",
+   "description": "ATP synthase subunit alpha, mitochondrial",
+   "polymer": true,
+   "role": "f1_alpha"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "1",
+   "description": "ATP synthase subunit alpha, mitochondrial",
+   "polymer": true,
+   "role": "f1_alpha"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "2",
+   "description": "ATP synthase subunit beta, mitochondrial",
+   "polymer": true,
+   "role": "f1_beta"
+  },
+  {
+   "id": "E",
+   "label_id": "E",
+   "entity": "2",
+   "description": "ATP synthase subunit beta, mitochondrial",
+   "polymer": true,
+   "role": "f1_beta"
+  },
+  {
+   "id": "F",
+   "label_id": "F",
+   "entity": "2",
+   "description": "ATP synthase subunit beta, mitochondrial",
+   "polymer": true,
+   "role": "f1_beta"
+  },
+  {
+   "id": "G",
+   "label_id": "G",
+   "entity": "3",
+   "description": "ATP synthase subunit gamma, mitochondrial",
+   "polymer": true,
+   "role": "rotor_stalk"
+  },
+  {
+   "id": "H",
+   "label_id": "H",
+   "entity": "4",
+   "description": "ATP synthase subunit delta, mitochondrial",
+   "polymer": true,
+   "role": "rotor_stalk"
+  },
+  {
+   "id": "I",
+   "label_id": "I",
+   "entity": "5",
+   "description": "ATP synthase subunit epsilon, mitochondrial",
+   "polymer": true,
+   "role": "rotor_stalk"
+  },
+  {
+   "id": "J",
+   "label_id": "J",
+   "entity": "6",
+   "description": "ATPase inhibitor, mitochondrial",
+   "polymer": true,
+   "role": "regulator"
+  },
+  {
+   "id": "K",
+   "label_id": "K",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "L",
+   "label_id": "L",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "M",
+   "label_id": "M",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "N",
+   "label_id": "N",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "O",
+   "label_id": "O",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "P",
+   "label_id": "P",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "Q",
+   "label_id": "Q",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "R",
+   "label_id": "R",
+   "entity": "7",
+   "description": "ATP synthase F(0) complex subunit C2, mitochondrial",
+   "polymer": true,
+   "role": "rotor_c_ring"
+  },
+  {
+   "id": "S",
+   "label_id": "S",
+   "entity": "8",
+   "description": "ATP synthase subunit O, mitochondrial",
+   "polymer": true,
+   "role": "stator_peripheral"
+  },
+  {
+   "id": "8",
+   "label_id": "T",
+   "entity": "9",
+   "description": "ATP synthase protein 8",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "a",
+   "label_id": "U",
+   "entity": "10",
+   "description": "ATP synthase subunit a",
+   "polymer": true,
+   "role": "proton_channel"
+  },
+  {
+   "id": "d",
+   "label_id": "V",
+   "entity": "11",
+   "description": "ATP synthase subunit d, mitochondrial",
+   "polymer": true,
+   "role": "stator_peripheral"
+  },
+  {
+   "id": "f",
+   "label_id": "W",
+   "entity": "12",
+   "description": "ATP synthase subunit f, mitochondrial",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "g",
+   "label_id": "X",
+   "entity": "13",
+   "description": "ATP synthase subunit g, mitochondrial",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "j",
+   "label_id": "Y",
+   "entity": "14",
+   "description": "ATP synthase subunit ATP5MPL, mitochondrial",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "b",
+   "label_id": "Z",
+   "entity": "15",
+   "description": "ATP synthase F(0) complex subunit B1, mitochondrial",
+   "polymer": true,
+   "role": "stator_peripheral"
+  },
+  {
+   "id": "h",
+   "label_id": "AA",
+   "entity": "16",
+   "description": "ATP synthase-coupling factor 6, mitochondrial",
+   "polymer": true,
+   "role": "stator_peripheral"
+  },
+  {
+   "id": "k",
+   "label_id": "BA",
+   "entity": "17",
+   "description": "ATP synthase membrane subunit DAPIT, mitochondrial",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "e",
+   "label_id": "CA",
+   "entity": "18",
+   "description": "ATP synthase subunit e, mitochondrial",
+   "polymer": true,
+   "role": "membrane_accessory"
+  },
+  {
+   "id": "A",
+   "label_id": "DA",
+   "entity": "19",
+   "description": "ADENOSINE-5'-TRIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "A",
+   "label_id": "EA",
+   "entity": "20",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "B",
+   "label_id": "FA",
+   "entity": "19",
+   "description": "ADENOSINE-5'-TRIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "B",
+   "label_id": "GA",
+   "entity": "20",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "C",
+   "label_id": "HA",
+   "entity": "19",
+   "description": "ADENOSINE-5'-TRIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "C",
+   "label_id": "IA",
+   "entity": "20",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "D",
+   "label_id": "JA",
+   "entity": "21",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "D",
+   "label_id": "KA",
+   "entity": "20",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "E",
+   "label_id": "LA",
+   "entity": "21",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "F",
+   "label_id": "MA",
+   "entity": "21",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "F",
+   "label_id": "NA",
+   "entity": "20",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "f",
+   "label_id": "OA",
+   "entity": "22",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "f",
+   "label_id": "PA",
+   "entity": "22",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "f",
+   "label_id": "QA",
+   "entity": "23",
+   "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "b",
+   "label_id": "RA",
+   "entity": "22",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "b",
+   "label_id": "SA",
+   "entity": "23",
+   "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE",
+   "polymer": false,
+   "role": "lipid"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 39985,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 5171,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 39985,
+  "exposed_atoms": 17968,
+  "residues": 5171,
+  "chains": 45
+ },
+ "measures": {
+  "height": {
+   "value": 241.4,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 145.0,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -50.9,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 190.6,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 190.7,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "c_ring_subunits": {
+   "value": 8,
+   "unit": "count",
+   "method": "chains in c-ring"
+  },
+  "f1_diameter": {
+   "value": 117.4,
+   "unit": "angstrom",
+   "method": "2 × p99 radial extent about the own axis of alpha, beta"
+  },
+  "f1_axis_tilt": {
+   "value": 5.6,
+   "unit": "degree",
+   "method": "angle between the pseudo-symmetry axis of alpha, beta and +Y"
+  },
+  "f1_center_y": {
+   "value": 117.6,
+   "unit": "angstrom",
+   "method": "mean y of alpha, beta"
+  },
+  "c_ring_outer_diameter": {
+   "value": 51.2,
+   "unit": "angstrom",
+   "method": "2 × p99 distance from the Y axis"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "label": "Side",
+   "kind": "elevation",
+   "target": [
+    11.146,
+    69.856,
+    0.156
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    156.602
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "f1-slice",
+   "label": "Slice through F1",
+   "kind": "slice",
+   "target": [
+    11.153,
+    117.565,
+    2.436
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    120.675,
+    141.923
+   ],
+   "clip": [
+    0.0,
+    1.0,
+    0.0,
+    117.565
+   ],
+   "ink": "ink/f1-slice.svg"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Slice through membrane",
+   "kind": "slice",
+   "target": [
+    29.953,
+    8.0,
+    -10.998
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    114.246,
+    115.98
+   ],
+   "clip": [
+    0.0,
+    1.0,
+    0.0,
+    8.0
+   ],
+   "ink": "ink/membrane-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    11.146,
+    69.856,
+    0.156
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    156.602
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    15.064,
+    69.856,
+    -6.056
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    159.071
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    8.852,
+    69.856,
+    -2.793
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    131.969
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    8.287,
+    69.856,
+    -0.409
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    149.663
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    11.146,
+    69.856,
+    0.156
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    156.602
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    15.064,
+    69.856,
+    -6.056
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    159.071
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    8.852,
+    69.856,
+    -2.793
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    131.969
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    8.287,
+    69.856,
+    -0.409
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    260.749,
+    149.663
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/f1-slice.svg": "694f76f92700d69558a6dfe598802f28ff89fb4d3e7a4c0a2516f90554c546c1",
+  "ink/membrane-slice.svg": "a7b28b7ad472f8406e313d5fc9b59e9de50e86d214990125883e1b426a4b82e0",
+  "ink/orbit-0.svg": "502cb618bf9b592a84bdb09b9c5307bad5c86a2a4aad0e719fcb676c33a62c71",
+  "ink/orbit-1.svg": "9df07e1648709aef10b62c1f4eb9186956b8a959fd45a9db25956b7308a0f69d",
+  "ink/orbit-2.svg": "6184ae783c8c8d682ade2e82518bb4eacb6696dc9149e9b399557cfc8986b77d",
+  "ink/orbit-3.svg": "2bea1ff11987118093e5303c93437562047ae1e5c0d2e821998c67d07028eca8",
+  "ink/orbit-4.svg": "ba4aadcd4e46ed47eb9d0e561d64c6c16032b97f5dda46502db127fd52870e6d",
+  "ink/orbit-5.svg": "fbbc148c383b1461b4ee6595cc55fd43620497b548cad9b958e61b747c06ad3c",
+  "ink/orbit-6.svg": "f6049eb5b4af7cfe919bdd69921292f21767908eb116dde2d9e984de3fc4255c",
+  "ink/orbit-7.svg": "93b9fc1cf7d7c31f0b260bdb46771e60ad0224020e275c06c46d1956225f3653",
+  "ink/side.svg": "2a44495091a70d0ccc96f9e7f50c417d5359040afa0ae1f5351b6c51b1ba6b4c",
+  "l0.spk": "e4f3c17bc8cce40cb1736d582d80fe673251c6487462c27a726f7a45338feed0",
+  "l1.spk": "1e3c0691fd21cbf9bbd3dbcade605017789bf1a2fd1eecfea27901e4666b7e7a"
+ }
+}

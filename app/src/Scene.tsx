@@ -1,30 +1,58 @@
 import { OrbitControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useXR } from "@react-three/xr";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
-import { MathUtils, OrthographicCamera as OrthoCam, PerspectiveCamera as PerspCam, Vector3 } from "three";
+import {
+  MathUtils,
+  Matrix4,
+  OrthographicCamera as OrthoCam,
+  PerspectiveCamera as PerspCam,
+  Quaternion,
+  Raycaster,
+  Vector2,
+  Vector3,
+  type Camera,
+  type DataTexture,
+  type Mesh,
+} from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import type { ViewId } from "./content/schema";
+import { labelColumn, type LabelInput } from "./codex/labels";
+import type { Entry } from "./content/schema";
+import { pickSphere } from "./render/pick";
 import type { ImpostorStyle } from "./render/impostor/SphereImpostorMaterial";
 import { SpherePackMesh } from "./render/SpherePackMesh";
+import type { Cam } from "./state/codex";
+import { camEquals } from "./state/urlHash";
 import type { Molecule } from "./useMolecule";
-import { viewSpec, type ViewSpec } from "./views";
+import { camFromPose, poseFromCam, presetPose, slerpDirection, type Pose, type ViewSpec } from "./views";
 
-/** Desktop: 1 scene unit = 1 nm. XR: 1 Å = 2 mm, so the ~24 nm motor is ~0.5 m tall. */
+/** Desktop: 1 scene unit = 1 nm. XR: the model is sized to about half a metre. */
 const DESKTOP_SCALE = 0.1;
-const XR_SCALE = 0.002;
+const XR_SIZE_M = 0.25;
 const XR_ANCHOR = new Vector3(0, 1.25, -0.8);
 const FOV = 30;
+const FLIGHT_MS = 600;
 
 export interface SceneProps {
   molecule: Molecule;
-  view: ViewId;
+  entry: Entry;
+  spec: ViewSpec;
   lod: number;
+  cam: Cam | null;
   ortho: boolean;
+  animate: boolean;
   style: ImpostorStyle;
+  table: DataTexture;
   cullBuried: boolean;
   readyKey: string;
-  scaleBar: RefObject<{ bar: HTMLDivElement | null; label: HTMLSpanElement | null }>;
+  focus: { part: string; nonce: number } | null;
+  nudge?: { az: number; el: number; nonce: number } | null;
+  onCam(cam: Cam): void;
+  onOrbiting(on: boolean): void;
+  onHover(part: string | null): void;
+  onSelect(part: string): void;
+  onScale?(pxPerAngstrom: number): void;
+  onLabels?(labels: LabelInput[] | null, width: number, height: number): void;
 }
 
 declare global {
@@ -33,119 +61,415 @@ declare global {
   }
 }
 
-export function Scene({ molecule, view, lod, ortho, style, cullBuried, readyKey, scaleBar }: SceneProps) {
+export function Scene(p: SceneProps) {
   const inXR = useXR((s) => s.session != null);
-  const spec = useMemo(() => viewSpec(view, molecule), [view, molecule]);
+  const { molecule, spec, lod } = p;
   const pack = molecule.lods[Math.min(lod, molecule.lods.length - 1)];
+  const pickPack = molecule.lods[Math.min(1, molecule.lods.length - 1)];
+  const meshRef = useRef<Mesh>(null);
   useEffect(() => {
     document.body.dataset.xr = inXR ? "1" : "0";
+    // Margin labels are a desktop overlay; in a headset they would float meaninglessly.
+    if (inXR) p.onLabels?.(null, 0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inXR]);
 
-  const scale = inXR ? XR_SCALE : DESKTOP_SCALE;
-  const position = inXR ? XR_ANCHOR.clone().sub(spec.target.clone().multiplyScalar(XR_SCALE)) : new Vector3();
+  const xrScale = XR_SIZE_M / (molecule.meta.measures.bounding_radius?.value ?? 200);
+  const scale = inXR ? xrScale : DESKTOP_SCALE;
+  const position = inXR ? XR_ANCHOR.clone().sub(spec.target.clone().multiplyScalar(xrScale)) : new Vector3();
+
+  const partAt = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
+    const i = e.intersections.find((x) => x.object === meshRef.current)?.instanceId;
+    return i === undefined ? null : (molecule.meta.parts[pickPack.attr[i * 4 + 3]]?.id ?? null);
+  };
 
   return (
     <>
-      {ortho ? (
-        <OrthographicCamera makeDefault near={0.1} far={2000} />
+      {p.ortho ? (
+        <OrthographicCamera makeDefault near={0.1} far={4000} />
       ) : (
-        <PerspectiveCamera makeDefault fov={FOV} near={0.1} far={2000} />
+        <PerspectiveCamera makeDefault fov={FOV} near={0.1} far={4000} />
       )}
-      {!inXR && <OrbitControls makeDefault enableDamping={false} />}
-      {!inXR && <CameraRig spec={spec} ortho={ortho} />}
+      {!inXR && (
+        <OrbitControls
+          makeDefault
+          enableDamping={false}
+          onStart={() => p.onOrbiting(true)}
+          onEnd={() => p.onOrbiting(false)}
+        />
+      )}
+      {!inXR && <CameraRig {...p} />}
       <group scale={scale} position={position}>
-        <SpherePackMesh pack={pack} style={style} clip={spec.clip} cullBuried={cullBuried} />
+        <SpherePackMesh
+          meshRef={meshRef}
+          pack={pack}
+          pickPack={pickPack}
+          style={p.style}
+          table={p.table}
+          clip={spec.clip}
+          cullBuried={p.cullBuried}
+          onPointerMove={(e) => {
+            e.stopPropagation();
+            p.onHover(partAt(e));
+          }}
+          onPointerOut={() => p.onHover(null)}
+          onClick={(e) => {
+            const part = partAt(e);
+            if (part) p.onSelect(part);
+          }}
+        />
       </group>
-      {!inXR && <ScaleBarUpdater spec={spec} ortho={ortho} target={scaleBar} />}
-      <ReadySignal readyKey={`${readyKey}|${inXR ? "xr" : "desktop"}`} />
+      {!inXR && <Probe {...p} meshRef={meshRef} pickPack={pickPack} />}
+      <ReadySignal readyKey={`${p.readyKey}|${inXR ? "xr" : "desktop"}`} needsRig={!inXR} />
     </>
   );
 }
 
-function CameraRig({ spec, ortho }: { spec: ViewSpec; ortho: boolean }) {
+/** Shared with ReadySignal: the desktop camera has been put in place at least once. */
+const rig = { placed: false, flying: false };
+
+/** Flies the camera to the view's framing or to a stored camera, and reports user orbits. */
+function CameraRig(p: SceneProps) {
   const camera = useThree((s) => s.camera);
   const controls = useThree((s) => s.controls) as OrbitControlsImpl | null;
   const size = useThree((s) => s.size);
+  const flight = useRef<{ from: Pose; to: Pose; start: number } | null>(null);
+  const invalidate = useThree((s) => s.invalidate);
+  const settled = useRef<Cam | null>(null);
+  // The first framing (preset or restored from a link) snaps, never flies. So does any framing
+  // right after the controls are rebuilt (drei recreates them when the default camera mounts).
+  const placedWith = useRef<OrbitControlsImpl | null>(null);
+  const aspect = size.width / size.height;
+  // With labels on, presets frame the model between the two label columns.
+  const fitWidth = p.onLabels ? Math.max(size.width - 2 * labelColumn(size.width), size.width * 0.5) : size.width;
+  const fitAspect = fitWidth / size.height;
 
-  useEffect(() => {
+  const desired = useMemo(
+    () => (p.cam ? poseFromCam(p.cam) : presetPose(p.spec, fitAspect, FOV)),
+    [p.cam, p.spec, fitAspect],
+  );
+
+  const apply = (pose: Pose) => {
     const s = DESKTOP_SCALE;
-    const target = spec.target.clone().multiplyScalar(s);
-    const [h, w] = spec.extent.map((e) => e * s);
-    const aspect = size.width / size.height;
-    let distance: number;
-    if (ortho && camera instanceof OrthoCam) {
-      camera.zoom = Math.min(size.height / h, size.width / w);
-      distance = 400; // far enough to keep the whole molecule in front of the near plane
+    const target = pose.target.clone().multiplyScalar(s);
+    camera.up.set(0, 1, 0);
+    if (camera instanceof OrthoCam) {
+      // Orthographic: keep the camera far back and fit the framing with zoom.
+      camera.position.copy(target).addScaledVector(pose.direction, 400);
+      const [h, w] = p.cam ? [pose.dist * 0.5, pose.dist * 0.5 * aspect] : p.spec.extent;
+      camera.zoom = Math.min(size.height / (h * s), fitWidth / (w * s));
     } else {
-      const t = Math.tan(MathUtils.degToRad(FOV / 2));
-      distance = Math.max(h / 2 / t, w / 2 / (t * aspect));
+      camera.position.copy(target).addScaledVector(pose.direction, pose.dist * s);
     }
-    camera.up.copy(spec.up);
-    camera.position.copy(target).addScaledVector(spec.direction, distance);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
-    if (controls) {
-      controls.target.copy(target);
+    if (controls) controls.target.copy(target);
+  };
+
+  const currentPose = (): Pose => {
+    const target = (controls?.target ?? new Vector3()).clone().divideScalar(DESKTOP_SCALE);
+    const offset = camera.position.clone().divideScalar(DESKTOP_SCALE).sub(target);
+    return { target, direction: offset.clone().normalize(), dist: offset.length() };
+  };
+
+  // New destination: fly there (or jump, with reduced motion / first frame).
+  // Wait for the orbit controls: placing the camera before they mount lets them re-aim it.
+  useEffect(() => {
+    if (!controls) return;
+    if (p.cam && camEquals(p.cam, settled.current)) return; // the user just put the camera here
+    const first = placedWith.current !== controls;
+    placedWith.current = controls;
+    rig.placed = true;
+    if (!p.animate || first) {
+      apply(desired);
       controls.update();
+      flight.current = null;
+      rig.flying = false;
+    } else {
+      flight.current = { from: currentPose(), to: desired, start: performance.now() };
+      rig.flying = true;
     }
-    const halfHeightA = camera instanceof OrthoCam ? size.height / 2 / camera.zoom / s : null;
+    invalidate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [desired, controls, camera]);
+
+  // A live word asked to frame a part: keep the viewing direction, centre the part.
+  useEffect(() => {
+    if (!p.focus) return;
+    const part = p.molecule.meta.parts.find((x) => x.id === p.focus!.part);
+    if (!part?.centroid || !part.radius) return;
+    const cur = currentPose();
+    const t = Math.tan(MathUtils.degToRad(FOV / 2));
+    const dist = Math.max((part.radius * 1.5) / t, (part.radius * 1.5) / (t * aspect));
+    p.onCam(camFromPose({ target: new Vector3(...part.centroid), direction: cur.direction, dist }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.focus?.nonce]);
+
+  // Keyboard orbit: turn around the current target.
+  useEffect(() => {
+    if (!p.nudge) return;
+    const cam = camFromPose(currentPose());
+    p.onCam({ ...cam, az: cam.az + p.nudge.az, el: MathUtils.clamp(cam.el + p.nudge.el, -89, 89) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.nudge?.nonce]);
+
+  // Report where the user left the camera after an orbit.
+  useEffect(() => {
+    if (!controls) return;
+    const onEnd = () => {
+      const cam = camFromPose(currentPose());
+      settled.current = cam;
+      p.onCam(cam);
+    };
+    controls.addEventListener("end", onEnd);
+    return () => controls.removeEventListener("end", onEnd);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controls]);
+
+  useFrame(({ invalidate }) => {
+    const f = flight.current;
+    if (!f) return;
+    invalidate();
+    const t = Math.min((performance.now() - f.start) / FLIGHT_MS, 1);
+    const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; // ease-in-out
+    apply({
+      target: f.from.target.clone().lerp(f.to.target, e),
+      direction: slerpDirection(f.from.direction, f.to.direction, e),
+      dist: MathUtils.lerp(f.from.dist, f.to.dist, e),
+    });
+    if (t >= 1) {
+      flight.current = null;
+      rig.flying = false;
+      controls?.update();
+    }
+  });
+
+  // Exposed for tests and the "copy view" tooling.
+  useEffect(() => {
     window.__atlas = {
       ...window.__atlas,
       view: {
-        id: spec.id,
-        ortho,
-        target: spec.target.toArray(),
-        direction: spec.direction.toArray(),
-        up: spec.up.toArray(),
-        halfHeightA,
+        id: p.spec.id,
+        ortho: camera instanceof OrthoCam,
+        target: p.spec.target.toArray(),
+        direction: p.spec.direction.toArray(),
+        halfHeightA: camera instanceof OrthoCam ? size.height / 2 / camera.zoom / DESKTOP_SCALE : null,
         viewport: [size.width, size.height],
       },
+      camera: () => camFromPose(currentPose()),
     };
-  }, [spec, ortho, camera, controls, size]);
-  return null;
-}
-
-const NICE_NM = [0.5, 1, 2, 5, 10, 20, 50, 100];
-const _toTarget = new Vector3();
-
-/** Live scale bar (the Scale lens seed): px per nm at the orbit target. */
-function ScaleBarUpdater({ spec, ortho, target }: { spec: ViewSpec; ortho: boolean; target: SceneProps["scaleBar"] }) {
-  const last = useRef("");
-  useFrame(({ camera, size, controls }) => {
-    const el = target.current;
-    if (!el?.bar || !el.label) return;
-    let pxPerUnit: number;
-    if (ortho && camera instanceof OrthoCam) {
-      pxPerUnit = camera.zoom;
-    } else {
-      const orbitTarget = (controls as OrbitControlsImpl | null)?.target ?? spec.target.clone().multiplyScalar(DESKTOP_SCALE);
-      const dist = _toTarget.copy(camera.position).sub(orbitTarget).length();
-      const fov = (camera as PerspCam).fov ?? FOV;
-      pxPerUnit = size.height / (2 * dist * Math.tan(MathUtils.degToRad(fov / 2)));
-    }
-    const pxPerNm = pxPerUnit * DESKTOP_SCALE * 10;
-    const nm = NICE_NM.find((n) => n * pxPerNm >= 70) ?? NICE_NM[NICE_NM.length - 1];
-    const width = Math.round(nm * pxPerNm);
-    const key = `${nm}:${width}`;
-    if (key !== last.current) {
-      last.current = key;
-      el.bar.style.width = `${width}px`;
-      el.label.textContent = `${nm} nm`;
-    }
   });
   return null;
 }
 
-/** Sets <body data-ready> once the requested molecule/view has been drawn (used by e2e tests). */
-function ReadySignal({ readyKey }: { readyKey: string }) {
+const _ndc = new Vector3();
+const _world = new Vector3();
+const _normal = new Vector3();
+const _toCam = new Vector3();
+const _viewDir = new Vector3();
+const _inv = new Matrix4();
+const _raycaster = new Raycaster();
+const _v2 = new Vector2();
+
+/**
+ * Per-frame probe: scale (px per Å at the target), label anchors once the camera
+ * has settled, and the picking hook used by tests.
+ */
+function Probe(p: SceneProps & { meshRef: RefObject<Mesh | null>; pickPack: Molecule["lods"][number] }) {
+  const lastScale = useRef(0);
+  const lastLayoutKey = useRef("");
+  const stillFrames = useRef(0);
+  const lastPos = useRef(new Vector3(Infinity, 0, 0));
+  const lastQuat = useRef(new Quaternion());
+  const lastSize = useRef<[number, number]>([0, 0]);
+  const camEpoch = useRef(0);
+  const { camera, size } = useThree();
+  const clip = p.spec.clip;
+  // Residue beads of each part: extra label-anchor candidates on big parts and on cut faces.
+  const beadsByPart = useMemo(() => {
+    const out: number[][] = p.molecule.meta.parts.map(() => []);
+    for (let i = 0; i < p.pickPack.count; i++) out[p.pickPack.attr[i * 4 + 3]]?.push(i);
+    return out;
+  }, [p.pickPack, p.molecule]);
+
+  const pickAt = (x: number, y: number): string | null => {
+    const mesh = p.meshRef.current;
+    if (!mesh) return null;
+    _raycaster.setFromCamera(_v2.set((x / size.width) * 2 - 1, -(y / size.height) * 2 + 1), camera);
+    const hits = _raycaster.intersectObject(mesh, false);
+    const i = hits[0]?.instanceId;
+    return i === undefined ? null : (p.molecule.meta.parts[p.pickPack.attr[i * 4 + 3]]?.id ?? null);
+  };
+
+  useEffect(() => {
+    window.__atlas = {
+      ...window.__atlas,
+      pick: pickAt,
+      project: (part: string) => {
+        const c = p.molecule.meta.parts.find((x) => x.id === part)?.centroid;
+        const mesh = p.meshRef.current;
+        if (!c || !mesh) return null;
+        _world.set(...c).applyMatrix4(mesh.matrixWorld).project(camera);
+        return [((_world.x + 1) / 2) * size.width, ((1 - _world.y) / 2) * size.height];
+      },
+    };
+  });
+
+  useFrame(({ invalidate }) => {
+    const mesh = p.meshRef.current;
+    if (!mesh) return;
+    // Scale: px per Å at the orbit target.
+    let pxPerA: number;
+    if (camera instanceof OrthoCam) {
+      pxPerA = camera.zoom * DESKTOP_SCALE;
+    } else {
+      const fov = (camera as PerspCam).fov ?? FOV;
+      const dist = camera.position.distanceTo(_world.copy(p.spec.target).multiplyScalar(DESKTOP_SCALE));
+      pxPerA = (size.height / (2 * dist * Math.tan(MathUtils.degToRad(fov / 2)))) * DESKTOP_SCALE;
+    }
+    if (Math.abs(pxPerA - lastScale.current) > lastScale.current * 0.005) {
+      lastScale.current = pxPerA;
+      p.onScale?.(pxPerA);
+    }
+
+    if (!p.onLabels) return;
+    // Labels: hidden while the camera moves, re-inked once it has been still for a few frames.
+    // Movement is judged with a tolerance: OrbitControls' per-frame update can jitter the
+    // camera by float noise (notably looking straight down), which must not count as moving.
+    const moved =
+      camera.position.distanceTo(lastPos.current) > 1e-4 * Math.max(1, camera.position.length()) ||
+      1 - Math.abs(camera.quaternion.dot(lastQuat.current)) > 1e-8 ||
+      size.width !== lastSize.current[0] ||
+      size.height !== lastSize.current[1];
+    if (moved) {
+      lastPos.current.copy(camera.position);
+      lastQuat.current.copy(camera.quaternion);
+      lastSize.current = [size.width, size.height];
+      camEpoch.current++;
+      stillFrames.current = 0;
+      if (lastLayoutKey.current) {
+        lastLayoutKey.current = "";
+        p.onLabels(null, size.width, size.height);
+      }
+      invalidate();
+      return;
+    }
+    const camKey = String(camEpoch.current);
+    const layoutKey = `${camKey}|${p.molecule.meta.id}|${p.spec.id}|${p.lod}`;
+    if (layoutKey === lastLayoutKey.current) return;
+    if (++stillFrames.current < 3) {
+      invalidate(); // keep drawing until the camera has visibly settled
+      return;
+    }
+    lastLayoutKey.current = layoutKey;
+    p.onLabels(placeAnchors(p, beadsByPart, mesh, camera, size.width, size.height), size.width, size.height);
+  });
+
+  // The anchor computation depends on the clip plane, detail level and model too.
+  const invalidateAll = useThree((s) => s.invalidate);
+  useEffect(() => {
+    lastLayoutKey.current = "";
+    stillFrames.current = 0;
+    invalidateAll();
+  }, [clip, p.lod, p.molecule, invalidateAll]);
+
+  return null;
+}
+
+const BEAD_CANDIDATES = 24;
+const CUT_DEPTH = 4; // Å below the cut plane that count as the cut face
+
+/**
+ * Pick one visible anchor per labelled part. Candidates are the pipeline's surface
+ * anchors plus a stride of the part's residue beads (and, in a slab view, beads on the
+ * cut face). A candidate counts when it faces the camera and the first thing on its
+ * line of sight is the same part, at that depth. Outward candidates win, so leaders stay short.
+ */
+function placeAnchors(
+  p: SceneProps & { pickPack: Molecule["lods"][number] },
+  beadsByPart: number[][],
+  mesh: Mesh,
+  camera: Camera,
+  width: number,
+  height: number,
+): LabelInput[] {
+  const out: LabelInput[] = [];
+  const clip = p.spec.clip;
+  const cull = p.cullBuried && !clip;
+  const beads = p.pickPack.xyzr;
+  _inv.copy(mesh.matrixWorld).invert();
+  const camModel = camera.position.clone().applyMatrix4(_inv);
+  const ortho = camera instanceof OrthoCam;
+  if (ortho) camera.getWorldDirection(_viewDir).negate();
+
+  for (const part of p.entry.parts) {
+    if (!part.label) continue;
+    const k = p.molecule.meta.parts.findIndex((x) => x.id === part.id);
+    const meta = p.molecule.meta.parts[k];
+    if (!meta?.atoms || !meta.centroid) continue;
+    const [cx, cy, cz] = meta.centroid;
+
+    const candidates: number[][] = [...(meta.anchors ?? [])];
+    const own = beadsByPart[k] ?? [];
+    const step = Math.max(1, Math.ceil(own.length / BEAD_CANDIDATES));
+    for (let j = 0; j < own.length; j += step) {
+      const i = own[j];
+      const x = beads[i * 4], y = beads[i * 4 + 1], z = beads[i * 4 + 2];
+      const len = Math.hypot(x - cx, y - cy, z - cz) || 1;
+      candidates.push([x, y, z, (x - cx) / len, (y - cy) / len, (z - cz) / len]);
+    }
+    if (clip) {
+      const onCut = own.filter((i) => {
+        const h = beads[i * 4] * clip.x + beads[i * 4 + 1] * clip.y + beads[i * 4 + 2] * clip.z;
+        return h <= clip.w && h >= clip.w - CUT_DEPTH;
+      });
+      const cutStep = Math.max(1, Math.ceil(onCut.length / BEAD_CANDIDATES));
+      for (let j = 0; j < onCut.length; j += cutStep) {
+        const i = onCut[j];
+        candidates.push([beads[i * 4], beads[i * 4 + 1], beads[i * 4 + 2], clip.x, clip.y, clip.z]);
+      }
+    }
+
+    let best: { score: number; x: number; y: number } | null = null;
+    for (const a of candidates) {
+      _world.set(a[0], a[1], a[2]).applyMatrix4(mesh.matrixWorld);
+      _ndc.copy(_world).project(camera);
+      if (Math.abs(_ndc.x) > 0.98 || Math.abs(_ndc.y) > 0.98 || _ndc.z > 1) continue;
+      _normal.set(a[3], a[4], a[5]);
+      if (ortho) _toCam.copy(_viewDir);
+      else _toCam.copy(camModel).sub(_world.set(a[0], a[1], a[2])).normalize();
+      const facing = _normal.dot(_toCam);
+      if (facing < 0.1) continue;
+      _raycaster.setFromCamera(_v2.set(_ndc.x, _ndc.y), camera);
+      const ray = _raycaster.ray.clone().applyMatrix4(_inv);
+      const hit = pickSphere(p.pickPack, ray.origin, ray.direction, clip, cull);
+      if (!hit || p.pickPack.attr[hit.index * 4 + 3] !== k) continue;
+      const tAnchor = _world.set(a[0], a[1], a[2]).sub(ray.origin).dot(ray.direction);
+      if (Math.abs(hit.t - tAnchor) > 8) continue;
+      const x = ((_ndc.x + 1) / 2) * width;
+      const y = ((1 - _ndc.y) / 2) * height;
+      const outward = Math.abs(x - width / 2) / (width / 2);
+      const score = facing + 0.6 * outward;
+      if (!best || score > best.score) best = { score, x, y };
+    }
+    if (best) out.push({ part: part.id, text: part.name, ax: best.x, ay: best.y });
+  }
+  return out;
+}
+
+/** Sets <body data-ready> once the requested framing has been drawn (used by e2e tests). */
+function ReadySignal({ readyKey, needsRig }: { readyKey: string; needsRig: boolean }) {
   const frames = useRef(0);
   const key = useRef("");
-  useFrame(() => {
+  useFrame(({ invalidate }) => {
     if (key.current !== readyKey) {
       key.current = readyKey;
       frames.current = 0;
       document.body.dataset.ready = "0";
     }
+    if (frames.current < 3) invalidate();
+    if (document.fonts && document.fonts.status !== "loaded") return;
+    if (needsRig && (!rig.placed || rig.flying)) return void invalidate();
     if (++frames.current === 3) {
       document.body.dataset.ready = "1";
       document.body.dataset.readyKey = readyKey;

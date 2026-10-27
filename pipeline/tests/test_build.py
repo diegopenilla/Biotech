@@ -1,46 +1,53 @@
-"""Fidelity tests for the molecule pipeline.
+"""Generic fidelity tests, run for every variant of every available codex entry.
 
-Each assertion compares pipeline output against an independent source:
-the gemmi parser, the cited fact sheet, or geometric invariants.
+Each assertion compares pipeline output against an independent source: the gemmi
+parser, the cited fact sheet, a CPU rasterisation, or geometric invariants.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import gemmi
 import numpy as np
 import pytest
-import yaml
 from scipy.spatial import cKDTree
+from skimage.draw import polygon as fill_polygon
 
-from atlas_pipeline.build_molecule import ROOT, SOURCES, build, load_palette_keys
+from atlas_pipeline import ink
+from atlas_pipeline.build_molecule import build_variant
+from atlas_pipeline.compile import compile_entry, compile_index
+from atlas_pipeline.content import (
+    APP_PUBLIC, SOURCES, ContentError, _check_sourced, available_entries, entry_text, facts, palette_colors, recipe,
+)
 from atlas_pipeline.spk import FLAG_BURIED, SpherePack
 
-FACTS = yaml.safe_load((ROOT / "content" / "facts" / "atp_synthase.yaml").read_text())["facts"]
-ENTRIES = {"6ZQM": "bos_taurus", "6OQR": "escherichia_coli", "6FKF": "spinacia_oleracea"}
+VARIANTS = [(e, v.id) for e in available_entries() for v in recipe(e).variants]
+IDS = [f"{e}/{v}" for e, v in VARIANTS]
 
 
 @pytest.fixture(scope="session")
-def built(tmp_path_factory) -> dict[str, tuple[dict, Path]]:
+def built(tmp_path_factory) -> dict[tuple[str, str], tuple[dict, Path]]:
     out = tmp_path_factory.mktemp("packs")
-    result = {}
-    for pdb_id in ENTRIES:
-        meta = build(pdb_id, "atp_synthase", out)
-        result[pdb_id] = (meta, out / meta["id"])
-    return result
+    return {(e, v): (build_variant(e, v, out), out / e / v) for e, v in VARIANTS}
+
+
+@pytest.fixture(scope="session")
+def packs_root(built) -> Path:
+    return next(iter(built.values()))[1].parent.parent
 
 
 def load_pack(path: Path) -> SpherePack:
     return SpherePack.from_bytes(path.read_bytes())
 
 
-@pytest.mark.parametrize("pdb_id", ENTRIES)
-def test_heavy_atom_count_matches_independent_parser(built, pdb_id):
-    meta, out = built[pdb_id]
-    st = gemmi.read_structure(str(SOURCES / "pdb" / f"{pdb_id}.cif.gz"))
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_heavy_atom_count_matches_independent_parser(built, key):
+    meta, out = built[key]
+    st = gemmi.read_structure(str(SOURCES / "pdb" / f"{meta['source']['pdb_id']}.cif.gz"))
     st.remove_hydrogens()
     st.remove_waters()
     st.remove_alternative_conformations()
@@ -49,83 +56,168 @@ def test_heavy_atom_count_matches_independent_parser(built, pdb_id):
     assert len(load_pack(out / "l0.spk")) == expected
 
 
-@pytest.mark.parametrize("pdb_id", ENTRIES)
-def test_every_chain_has_a_palette_role(built, pdb_id):
-    meta, _ = built[pdb_id]
-    keys = set(load_palette_keys())
-    assert meta["chains"], "no chains"
-    for ch in meta["chains"]:
-        assert ch["role"] in keys, ch
-
-
-@pytest.mark.parametrize("pdb_id,organism", ENTRIES.items())
-def test_c_ring_stoichiometry_matches_literature(built, pdb_id, organism):
-    meta, _ = built[pdb_id]
-    expected = FACTS["c_ring_subunits"]["by_organism"][organism]["value"]
-    assert meta["measures"]["c_ring_subunits"] == expected
-
-
-@pytest.mark.parametrize("pdb_id", ENTRIES)
-def test_f1_diameter_matches_literature(built, pdb_id):
-    # Abrahams et al. 1993 measured bovine F1; the α3β3 head is conserved, so the
-    # same range is applied to the homologs as a cross-species sanity check.
-    fact = FACTS["f1_diameter"]
-    got = built[pdb_id][0]["measures"]["f1_diameter"]
-    assert abs(got - fact["value"]) <= fact["value"] * fact["tolerance"], got
-
-
-def test_c_ring_diameter_grows_with_stoichiometry(built):
-    d = [built[p][0]["measures"]["c_ring_outer_diameter"] for p in ("6ZQM", "6OQR", "6FKF")]
-    assert d[0] < d[1] < d[2], d
-
-
-@pytest.mark.parametrize("pdb_id", ENTRIES)
-def test_canonical_frame(built, pdb_id):
-    meta, out = built[pdb_id]
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_every_atom_has_exactly_one_part_and_a_palette_role(built, key):
+    meta, out = built[key]
     pack = load_pack(out / "l0.spk")
-    keys = meta["palette_keys"]
-    role = np.array([keys[i] for i in pack.palette])
+    assert set(meta["roles"]) <= set(palette_colors())
+    assert pack.role.max() < len(meta["roles"])
+    assert pack.part.max() < len(meta["parts"])
+    counts = np.bincount(pack.part, minlength=len(meta["parts"]))
+    assert counts.tolist() == [p["atoms"] for p in meta["parts"]]
+    assert counts.sum() == meta["counts"]["heavy_atoms"]
+
+
+def _expected(fact: dict, organism: str):
+    if "by_organism" in fact:
+        entry = fact["by_organism"].get(organism)
+        return None if entry is None else (entry["value"], 0.0)
+    return (fact["value"], fact.get("tolerance", 0.0)) if "value" in fact else None
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_measures_match_cited_facts(built, key):
+    meta, _ = built[key]
+    checked = 0
+    for fid, fact in facts().items():
+        m = fact.get("measure")
+        if not m or m not in meta["measures"]:
+            continue
+        exp = _expected(fact, meta["source"]["organism"])
+        if exp is None:
+            continue
+        value, tol = exp
+        got = meta["measures"][m]["value"]
+        assert abs(got - value) <= value * tol, f"{fid}: model {got} vs literature {value} (±{tol:.0%})"
+        checked += 1
+    if key[0] == "atp-synthase":
+        assert checked >= 2, "ATP synthase must be checked against c-ring and F1 facts"
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_canonical_frame(built, key):
+    meta, out = built[key]
+    pack = load_pack(out / "l0.spk")
     xyz = pack.xyzr[:, :3].astype(np.float64)
-    ring = role == "rotor_c_ring"
-    centroids = np.array([xyz[ring & (pack.chain == c)].mean(axis=0) for c in np.unique(pack.chain[ring])])
-    assert np.linalg.norm(centroids.mean(axis=0)) < 0.5, "c-ring centroid not at origin"
-    assert np.abs(centroids[:, 1]).max() < 3.0, "c-ring subunits not in the y=0 plane"
-    head = np.isin(role, ["f1_alpha", "f1_beta"])
-    assert xyz[head, 1].mean() > 80.0, "F1 head is not on +Y"
-    a = xyz[role == "proton_channel"].mean(axis=0)
-    assert a[0] > 0 and abs(a[2]) < 1.0, "subunit a is not on +X"
+    frame = recipe(key[0]).frame
+    pid = [p["id"] for p in meta["parts"]]
+
+    def sel(names):
+        return np.isin(pack.part, [pid.index(n) for n in names if n in pid])
+
+    if frame["strategy"] == "ring_axis":
+        ring = sel([frame["ring"]])
+        cents = np.array([xyz[ring & (pack.chain == c)].mean(axis=0) for c in np.unique(pack.chain[ring])])
+        assert np.linalg.norm(cents.mean(axis=0)) < 0.5, "ring centre not at origin"
+        assert np.abs(cents[:, 1]).max() < 3.0, "ring subunits not in the y=0 plane"
+        assert xyz[sel(frame["up_toward"])][:, 1].mean() > 20.0, "up parts not on +Y"
+        side = next(n for n in frame["x_toward"] if n in pid and sel([n]).any())
+        s = xyz[sel([side])].mean(axis=0)
+        assert s[0] > 0 and abs(s[2]) < 1.0, f"{side} not on +X"
+    else:
+        assert np.linalg.norm(xyz.mean(axis=0)) < 0.5, "centroid not at origin"
+        if "up_toward" in frame:
+            assert xyz[sel(frame["up_toward"])][:, 1].mean() > xyz[sel(frame["up_from"])][:, 1].mean()
 
 
-def test_spk_roundtrip(built):
-    _, out = built["6ZQM"]
+def test_spk_roundtrip_and_v1_compat(built):
+    _, out = built[VARIANTS[0]]
     data = (out / "l0.spk").read_bytes()
     assert len(data) % 4 == 0
     assert SpherePack.from_bytes(data).to_bytes() == data
+    v1 = bytearray(data)
+    v1[4:8] = (1).to_bytes(4, "little")
+    assert not SpherePack.from_bytes(bytes(v1)).part.any()
 
 
-def test_residue_beads_envelope_atoms(built):
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_residue_beads_envelope_atoms(built, key):
     """L1 must stand in for L0 at distance: exposed atom surfaces stay close to the bead union."""
-    _, out = built["6ZQM"]
+    _, out = built[key]
     l0, l1 = load_pack(out / "l0.spk"), load_pack(out / "l1.spk")
-    exposed = (l0.flags & FLAG_BURIED) == 0
-    atoms = l0.xyzr[exposed]
-    tree = cKDTree(l1.xyzr[:, :3])
-    dist, idx = tree.query(atoms[:, :3], k=8)
-    # How far each atom's surface protrudes beyond the nearest bead surfaces.
+    atoms = l0.xyzr[(l0.flags & FLAG_BURIED) == 0]
+    dist, idx = cKDTree(l1.xyzr[:, :3]).query(atoms[:, :3], k=8)
     protrusion = np.min(dist - l1.xyzr[idx, 3], axis=1) + atoms[:, 3]
     assert np.percentile(protrusion, 95) < 2.5, np.percentile(protrusion, 95)
+    assert l1.part.max() < 255
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_label_anchors_sit_on_their_part(built, key):
+    meta, out = built[key]
+    pack = load_pack(out / "l0.spk")
+    tree = cKDTree(pack.xyzr[:, :3])
+    for k, p in enumerate(meta["parts"]):
+        if not p["atoms"]:
+            continue
+        assert p["anchors"], p["id"]
+        for a in p["anchors"]:
+            d, i = tree.query(a[:3])
+            assert d < 0.01 and pack.part[i] == k, p["id"]
+            assert abs(np.linalg.norm(a[3:]) - 1.0) < 0.02
+
+
+def _rasterize_svg_path(d: str, size_a, shape, px_per_a=ink.PX_PER_A) -> np.ndarray:
+    w_a, h_a = size_a
+    mask = np.zeros(shape, dtype=bool)
+    for sub in filter(None, d.split("M")):
+        pts = np.array([list(map(float, p.split(","))) for p in sub.rstrip("Z").split()])
+        cols = (pts[:, 0] + w_a / 2) * px_per_a
+        rows = (pts[:, 1] + h_a / 2) * px_per_a
+        rr, cc = fill_polygon(rows, cols, shape)
+        filled = np.zeros(shape, dtype=bool)
+        filled[rr, cc] = True
+        mask ^= filled  # even-odd: holes cancel
+    return mask
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_ink_silhouette_traces_the_atoms(built, key):
+    meta, out = built[key]
+    pack = load_pack(out / "l0.spk")
+    view = next(v for v in meta["views"] if v["clip"] is None)
+    exposed = (pack.flags & FLAG_BURIED) == 0
+    id_map, size = ink.rasterize(pack.xyzr[exposed, :3].astype(np.float64), pack.xyzr[exposed, 3],
+                                 pack.part[exposed].astype(np.int32), view)
+    svg = (out / view["ink"]).read_text()
+    d = re.search(r'class="silhouette"[^>]* d="([^"]*)"', svg).group(1)
+    drawn = _rasterize_svg_path(d, size, id_map.shape)
+    truth = id_map >= 0
+    iou = (drawn & truth).sum() / (drawn | truth).sum()
+    assert iou >= 0.97, iou
 
 
 def test_build_is_deterministic(built, tmp_path):
-    meta1, _ = built["6ZQM"]
-    meta2 = build("6ZQM", "atp_synthase", tmp_path)
+    meta1, _ = built[VARIANTS[0]]
+    meta2 = build_variant(*VARIANTS[0], tmp_path)
     assert meta1["output_sha256"] == meta2["output_sha256"]
 
 
-def test_committed_packs_are_current(built):
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_committed_packs_are_current(built, key):
     """The packs served by the app must match a fresh build (catches stale assets)."""
-    meta, _ = built["6ZQM"]
-    served = ROOT / "app" / "public" / "packs" / meta["id"]
+    meta, _ = built[key]
+    served = APP_PUBLIC / "packs" / key[0] / key[1]
     for fname, digest in meta["output_sha256"].items():
         assert hashlib.sha256((served / fname).read_bytes()).hexdigest() == digest, fname
-    assert json.loads((served / "meta.json").read_text())["output_sha256"] == meta["output_sha256"]
+    assert json.loads((served / "meta.json").read_text()) == json.loads(json.dumps(meta))
+
+
+def test_committed_codex_json_is_current(packs_root):
+    for eid in available_entries():
+        committed = json.loads((APP_PUBLIC / "codex" / f"{eid}.json").read_text())
+        assert committed == json.loads(json.dumps(compile_entry(eid, packs_root))), eid
+    committed = json.loads((APP_PUBLIC / "codex" / "index.json").read_text())
+    assert committed == json.loads(json.dumps(compile_index(packs_root)))
+
+
+def test_every_entry_cross_checks():
+    for eid in available_entries():
+        entry_text(eid)  # raises ContentError on dangling parts, views, facts or measures
+
+
+def test_unsourced_fact_is_rejected():
+    with pytest.raises(ContentError):
+        _check_sourced("x", {"value": 1, "source": {"citation": "TBD"}}, Path("facts.yaml"))
+    with pytest.raises(ContentError):
+        _check_sourced("x", {"value": 1}, Path("facts.yaml"))

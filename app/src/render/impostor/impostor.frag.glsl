@@ -1,9 +1,11 @@
 // Illustrative shading: flat colour, baked AO, depth-aware outline halo, depth fog.
 // The halo is pushed back in depth, so it is hidden where neighbours sit at similar
 // depth and only shows at silhouettes and depth jumps — outlines without post-processing.
+// Dimmed parts fade towards the paper; highlighted parts get a sanguine outline.
 
 uniform mat4 projectionMatrix; // not in three's default fragment prefix
 uniform vec3 uOutline;
+uniform vec3 uAccent;
 uniform vec3 uBackground;
 uniform float uShade;
 uniform float uFogNear;
@@ -17,6 +19,11 @@ varying float vHaloRadius;
 varying float vHaloDepth;
 varying float vPixel;
 varying vec3 vColor;
+varying float vDim;
+varying float vHighlight;
+
+const float DIM_FILL = 0.72;
+const float DIM_INK = 0.6;
 
 void main() {
   bool ortho = projectionMatrix[3][3] == 1.0;
@@ -37,12 +44,13 @@ void main() {
     vec3 n = (hit - vCenter) / vRadius;
     float facing = clamp(dot(n, -rd), 0.0, 1.0);
     color = vColor * mix(1.0, 0.72 + 0.28 * facing, uShade);
+    color = mix(color, uBackground, DIM_FILL * vDim);
     if (vHaloRadius - vRadius < 0.5 * vPixel) { // no halo: antialias the sphere edge itself
       alpha = clamp((vRadius - dist) / vPixel + 0.5, 0.0, 1.0);
     }
   } else if (dist <= vHaloRadius) {
     hit = ro + (tc + vHaloDepth) * rd;
-    color = uOutline;
+    color = mix(mix(uOutline, uAccent, vHighlight), uBackground, DIM_INK * vDim);
     alpha = clamp((vHaloRadius - dist) / vPixel + 0.5, 0.0, 1.0);
   } else {
     discard;

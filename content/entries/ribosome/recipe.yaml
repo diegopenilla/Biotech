@@ -1,0 +1,44 @@
+entry: ribosome
+
+variants:
+  - { id: ecoli, pdb: 7K00, organism: escherichia_coli, lineage: bacterial }
+
+roles:
+  - { entity: '16s', role: rrna_small }
+  - { entity: '23s|5s', role: rrna_large }
+  - { entity: '^30s ribosomal protein', role: rprotein_small }
+  - { entity: '^50s ribosomal protein', role: rprotein_large }
+  - { entity: 'trna', role: trna }
+  - { entity: 'mrna', role: mrna }
+  - { ligand: [PAR], role: drug }
+  - { ligand: [SPD, SPM], role: small_molecule }
+  - { ligand: [MG, ZN, K, NA], role: ion }
+
+parts:
+  - { id: rrna-16s, roles: [rrna_small] }
+  - { id: proteins-30s, roles: [rprotein_small] }
+  - { id: rrna-23s-5s, roles: [rrna_large] }
+  - { id: proteins-50s, roles: [rprotein_large] }
+  - { id: trnas, roles: [trna] }
+  - { id: mrna, roles: [mrna] }
+  - { id: paromomycin, roles: [drug] }
+  - { id: polyamines, roles: [small_molecule] }
+  - { id: ions, roles: [ion] }
+groups:
+  - { id: small-subunit, parts: [rrna-16s, proteins-30s] }
+  - { id: large-subunit, parts: [rrna-23s-5s, proteins-50s] }
+
+# Origin at the centroid; +Y from the small towards the large subunit.
+frame:
+  strategy: principal
+  up_from: [rrna-16s, proteins-30s]
+  up_toward: [rrna-23s-5s, proteins-50s]
+
+measures:
+  trna_count: { count_instances: trnas }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: trna-slice, label: "Slice between the subunits", kind: slice, normal: [0, 1, 0], through: { centroid: [trnas] }, depth: 30 }
+
+orbit: { steps: 8 }

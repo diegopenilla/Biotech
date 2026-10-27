@@ -2,9 +2,9 @@
 // All math in view space (camera at origin), so it is correct per eye in WebXR.
 
 attribute vec4 aSphere; // xyz + radius, Ångström (model space)
-attribute vec4 aAttr;   // palette index, ambient occlusion (0..255), flags, unused
+attribute vec4 aAttr;   // role index, ambient occlusion (0..255), flags, leaf part index
 
-uniform vec3 uPalette[16];
+uniform sampler2D uTable;      // row 0: role colours; row 1: part state (r = dim, g = highlight)
 uniform float uViewportHeight; // px of the current viewport (per eye in XR)
 uniform float uHaloPx;         // outline width in px
 uniform float uHaloDepth;      // Å: outline sits this far behind its sphere
@@ -20,6 +20,8 @@ varying float vHaloRadius;
 varying float vHaloDepth;
 varying float vPixel;
 varying vec3 vColor;
+varying float vDim;
+varying float vHighlight;
 
 void hide() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0); // outside the clip volume
@@ -34,6 +36,10 @@ void main() {
     return;
   }
 
+  vec4 state = texelFetch(uTable, ivec2(int(aAttr.w + 0.5), 1), 0);
+  vDim = state.r;
+  vHighlight = state.g;
+
   bool ortho = projectionMatrix[3][3] == 1.0;
   float scale = length(modelViewMatrix[0].xyz); // uniform scale assumed
   vec3 c = (modelViewMatrix * vec4(aSphere.xyz, 1.0)).xyz;
@@ -43,7 +49,8 @@ void main() {
   // Size of one pixel (view units) at the sphere's depth.
   float pix = ortho ? 2.0 / (projectionMatrix[1][1] * uViewportHeight)
                     : 2.0 * max(-c.z, 1e-6) / (projectionMatrix[1][1] * uViewportHeight);
-  float R = r + uHaloPx * pix;
+  // Highlighted parts get a heavier outline (never a change of hue).
+  float R = r + uHaloPx * (1.0 + 0.8 * vHighlight) * pix;
 
   if (!ortho && d <= R * 1.001) { // eye inside the sphere
     hide();
@@ -67,7 +74,8 @@ void main() {
 
   // Buried atoms are only ever seen on a cut face, which is drawn flat (no AO).
   float ao = buried ? 1.0 : mix(1.0, aAttr.y / 255.0, uAOStrength);
-  vColor = uPalette[int(aAttr.x + 0.5)] * ao * (seam ? 1.0 - uInterfaceDarken : 1.0);
+  vec3 base = texelFetch(uTable, ivec2(int(aAttr.x + 0.5), 0), 0).rgb;
+  vColor = base * ao * (seam ? 1.0 - uInterfaceDarken : 1.0);
 
   gl_Position = projectionMatrix * vec4(p, 1.0);
 }

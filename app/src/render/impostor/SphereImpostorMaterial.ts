@@ -1,10 +1,10 @@
-import { ShaderMaterial, Vector3, Vector4 } from "three";
+import { ShaderMaterial, Vector3, Vector4, type DataTexture } from "three";
 import fragmentShader from "./impostor.frag.glsl?raw";
 import vertexShader from "./impostor.vert.glsl?raw";
 
 export interface ImpostorStyle {
-  palette: [number, number, number][];
   outline: [number, number, number];
+  accent: [number, number, number];
   background: [number, number, number];
   haloPx: number;
   haloDepth: number; // Å
@@ -16,14 +16,14 @@ export interface ImpostorStyle {
 
 export const DISABLED_CLIP = new Vector4(0, 1, 0, 1e9);
 
-export function createSphereImpostorMaterial(style: ImpostorStyle): ShaderMaterial {
-  const palette = Array.from({ length: 16 }, (_, i) => new Vector3(...(style.palette[i] ?? [1, 0, 1])));
+export function createSphereImpostorMaterial(style: ImpostorStyle, table: DataTexture): ShaderMaterial {
   const mat = new ShaderMaterial({
     vertexShader,
     fragmentShader,
     uniforms: {
-      uPalette: { value: palette },
+      uTable: { value: table },
       uOutline: { value: new Vector3(...style.outline) },
+      uAccent: { value: new Vector3(...style.accent) },
       uBackground: { value: new Vector3(...style.background) },
       uViewportHeight: { value: 1 },
       uHaloPx: { value: style.haloPx },

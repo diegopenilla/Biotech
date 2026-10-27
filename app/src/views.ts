@@ -1,10 +1,10 @@
-import { Vector3, Vector4 } from "three";
-import type { ViewId } from "./content/schema";
-import type { Molecule } from "./useMolecule";
+import { MathUtils, Vector3, Vector4 } from "three";
+import type { MoleculeMeta, ResolvedView } from "./content/schema";
+import type { Cam } from "./state/codex";
 
-/** A canonical camera framing, in the molecule's frame (Å). */
+/** A camera framing in the molecule's frame (Å), resolved by the pipeline (views.py). */
 export interface ViewSpec {
-  id: ViewId;
+  id: string;
   target: Vector3;
   /** Unit vector from target towards the camera. */
   direction: Vector3;
@@ -13,64 +13,88 @@ export interface ViewSpec {
   extent: [number, number];
   /** Spheres with dot(xyz, n) > w are removed (Illustrate-style slab cut). */
   clip: Vector4 | null;
+  ink: string;
 }
 
-export const VIEW_IDS: ViewId[] = ["side", "top", "membrane"];
-export const VIEW_LABELS: Record<ViewId, string> = {
-  side: "Side",
-  top: "Slice through F1",
-  membrane: "Slice through membrane",
-};
-
-const MARGIN = 1.08;
-// Membrane slice keeps atoms below this height (Å above the c-ring centre)…
-const MEMBRANE_CUT = 8;
-// …and frames what lies within this many Å below the cut.
-const SLAB_DEPTH = 28;
-
-/** Bounding box (x/z) of atoms whose centres lie in [yLo, yHi]. */
-function slabBounds(m: Molecule, yLo: number, yHi: number) {
-  const a = m.lods[0].xyzr;
-  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-  for (let i = 0; i < a.length; i += 4) {
-    const y = a[i + 1];
-    if (y < yLo || y > yHi) continue;
-    const r = a[i + 3];
-    x0 = Math.min(x0, a[i] - r);
-    x1 = Math.max(x1, a[i] + r);
-    z0 = Math.min(z0, a[i + 2] - r);
-    z1 = Math.max(z1, a[i + 2] + r);
-  }
-  return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, size: Math.max(x1 - x0, z1 - z0) };
+export function allViews(meta: MoleculeMeta): ResolvedView[] {
+  return [...meta.views, ...meta.orbit];
 }
 
-function slice(id: ViewId, m: Molecule, cutY: number): ViewSpec {
-  const b = slabBounds(m, cutY - SLAB_DEPTH, cutY);
+export function viewSpec(meta: MoleculeMeta, id: string): ViewSpec {
+  const v = allViews(meta).find((x) => x.id === id) ?? meta.views[0];
   return {
-    id,
-    target: new Vector3(b.cx, cutY, b.cz),
-    direction: new Vector3(0, 1, 0),
-    up: new Vector3(0, 0, -1),
-    extent: [b.size * MARGIN, b.size * MARGIN],
-    clip: new Vector4(0, 1, 0, cutY),
+    id: v.id,
+    target: new Vector3(...v.target),
+    direction: new Vector3(...v.direction).normalize(),
+    up: new Vector3(...v.up),
+    extent: v.extent,
+    clip: v.clip ? new Vector4(...v.clip) : null,
+    ink: v.ink,
   };
 }
 
-export function viewSpec(id: ViewId, m: Molecule): ViewSpec {
-  const ms = m.meta.measures;
-  switch (id) {
-    case "side":
-      return {
-        id,
-        target: new Vector3(0, (ms.y_min + ms.y_max) / 2, 0),
-        direction: new Vector3(0, 0, 1),
-        up: new Vector3(0, 1, 0),
-        extent: [ms.height * MARGIN, m.radialExtent * 2 * MARGIN],
-        clip: null,
-      };
-    case "top":
-      return slice(id, m, ms.f1_center_y);
-    case "membrane":
-      return slice(id, m, MEMBRANE_CUT);
+/** Camera pose in Å: where it looks, from which direction, how far. */
+export interface Pose {
+  target: Vector3;
+  direction: Vector3;
+  dist: number;
+}
+
+/**
+ * The camera keeps up = +Y so orbiting stays level. Views looking straight down
+ * the Y axis are nudged a hair towards their own up vector, which makes three's
+ * lookAt produce exactly the screen orientation the pipeline's ink drawings use.
+ */
+export function cameraDirection(spec: ViewSpec): Vector3 {
+  const d = spec.direction.clone();
+  if (Math.abs(d.y) > 0.999) d.addScaledVector(spec.up, -2e-3).normalize();
+  return d;
+}
+
+export function presetPose(spec: ViewSpec, aspect: number, fovDeg: number): Pose {
+  const t = Math.tan(MathUtils.degToRad(fovDeg / 2));
+  const [h, w] = spec.extent;
+  return {
+    target: spec.target.clone(),
+    direction: cameraDirection(spec),
+    dist: Math.max(h / 2 / t, w / 2 / (t * aspect)),
+  };
+}
+
+export function poseFromCam(cam: Cam): Pose {
+  const az = MathUtils.degToRad(cam.az);
+  const el = MathUtils.degToRad(cam.el);
+  return {
+    target: new Vector3(...cam.target),
+    direction: new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)),
+    dist: cam.dist,
+  };
+}
+
+export function camFromPose(p: Pose): Cam {
+  const d = p.direction.clone().normalize();
+  return {
+    az: MathUtils.radToDeg(Math.atan2(d.x, d.z)),
+    el: MathUtils.radToDeg(Math.asin(MathUtils.clamp(d.y, -1, 1))),
+    dist: p.dist,
+    target: p.target.toArray() as [number, number, number],
+  };
+}
+
+/** Spherical interpolation of unit vectors (falls back to lerp when nearly parallel). */
+export function slerpDirection(a: Vector3, b: Vector3, t: number, out = new Vector3()): Vector3 {
+  const dot = MathUtils.clamp(a.dot(b), -1, 1);
+  const angle = Math.acos(dot);
+  if (angle < 1e-3) return out.copy(a).lerp(b, t).normalize();
+  if (Math.PI - angle < 1e-3) {
+    // Opposite directions: swing around +Y.
+    const axis = new Vector3(0, 1, 0);
+    return out.copy(a).applyAxisAngle(axis, Math.PI * t).normalize();
   }
+  const s = Math.sin(angle);
+  return out
+    .copy(a)
+    .multiplyScalar(Math.sin((1 - t) * angle) / s)
+    .addScaledVector(b, Math.sin(t * angle) / s)
+    .normalize();
 }

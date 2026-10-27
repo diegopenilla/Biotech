@@ -1,0 +1,68 @@
+import { useState } from "react";
+import type { CodexStore } from "../state/codex";
+import { useMolecule } from "../useMolecule";
+import { Ledger } from "./Ledger";
+import { Specimen } from "./Specimen";
+import { ControlsDock, OrbitStrip, ResetButton } from "./SpecimenChrome";
+
+const KEY_TURN: Record<string, [number, number]> = {
+  ArrowLeft: [-15, 0],
+  ArrowRight: [15, 0],
+  ArrowUp: [0, 10],
+  ArrowDown: [0, -10],
+};
+
+function usePackMolecule(store: CodexStore) {
+  const variant = store((s) => s.variant);
+  const entry = store((s) => s.entry);
+  const pack = entry.variants.find((v) => v.id === variant)?.pack ?? entry.variants[0].pack;
+  return useMolecule(pack);
+}
+
+/** A codex entry as a two-page spread: ledger on the left, living specimen on the right. */
+export function CodexPage({ store }: { store: CodexStore }) {
+  const { molecule, error } = usePackMolecule(store);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const turn = store((s) => s.turn);
+  return (
+    <div className="codex">
+      <main className="spread">
+        <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label="Ledger">
+          <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-expanded={sheetOpen}>
+            <span className="sr">{sheetOpen ? "Collapse notes" : "Expand notes"}</span>
+          </button>
+          <Ledger store={store} molecule={molecule} />
+        </section>
+        <section
+          className="page page-right"
+          aria-label="Specimen. Arrow keys turn it."
+          tabIndex={0}
+          onKeyDown={(e) => {
+            const d = KEY_TURN[e.key];
+            if (!d || e.target !== e.currentTarget) return;
+            e.preventDefault();
+            turn(d[0], d[1]);
+          }}
+        >
+          {molecule ? (
+            <Specimen store={store} molecule={molecule}>
+              <ControlsDock store={store} molecule={molecule} />
+              <ResetButton store={store} />
+              <OrbitStrip store={store} molecule={molecule} />
+            </Specimen>
+          ) : (
+            <div className="loading">{error ? `Could not load the specimen: ${error}` : "Inking the specimen…"}</div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+/** ?ui=0: the specimen alone, full window (used by the fidelity tests). */
+export function BareSpecimen({ store }: { store: CodexStore }) {
+  const { molecule, error } = usePackMolecule(store);
+  if (error) return <div className="error">{error}</div>;
+  return <div className="bare">{molecule && <Specimen store={store} molecule={molecule} />}</div>;
+}
+

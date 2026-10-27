@@ -1,0 +1,145 @@
+{
+ "schema": "atlas.entry/1",
+ "id": "ribosome",
+ "number": 60,
+ "title": "Ribosome",
+ "subtitle": "The machine that reads mRNA and builds proteins",
+ "types": [
+  "Molecular machine",
+  "Translation"
+ ],
+ "wonder": null,
+ "habitat": "Cytoplasm · every living cell",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "E. coli 70S",
+   "organism": "escherichia_coli",
+   "pdb": "7K00",
+   "pack": "packs/ribosome/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rrna-16s",
+   "name": "16S rRNA",
+   "note": "Small subunit: decodes the mRNA",
+   "label": true,
+   "color": "#e2869f"
+  },
+  {
+   "id": "proteins-30s",
+   "name": "small-subunit proteins",
+   "note": null,
+   "label": true,
+   "color": "#8d7cc0"
+  },
+  {
+   "id": "rrna-23s-5s",
+   "name": "23S + 5S rRNA",
+   "note": "Large subunit: forms peptide bonds",
+   "label": true,
+   "color": "#efb3c0"
+  },
+  {
+   "id": "proteins-50s",
+   "name": "large-subunit proteins",
+   "note": null,
+   "label": true,
+   "color": "#b9addc"
+  },
+  {
+   "id": "trnas",
+   "name": "tRNAs",
+   "note": "In the A, P and E sites",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "mrna",
+   "name": "mRNA",
+   "note": null,
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "paromomycin",
+   "name": "paromomycin",
+   "note": "An antibiotic bound at the decoding site",
+   "label": false,
+   "color": "#d9893b"
+  },
+  {
+   "id": "polyamines",
+   "name": "polyamines",
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "ions",
+   "name": "ions",
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "small-subunit",
+   "parts": [
+    "rrna-16s",
+    "proteins-30s"
+   ]
+  },
+  {
+   "id": "large-subunit",
+   "parts": [
+    "rrna-23s-5s",
+    "proteins-50s"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "label": "tRNAs bound",
+   "measure": "trna_count"
+  }
+ ],
+ "facts": {},
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "trna-slice",
+   "label": "Slice between the subunits"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Two subunits, mostly RNA",
+   "text": "The small subunit, built around {rrna-16s}, reads the {mrna}. The large subunit, built around {rrna-23s-5s}, joins amino acids delivered by {trnas}. Proteins such as {proteins-50s} sit mostly on the outside."
+  }
+ ]
+}

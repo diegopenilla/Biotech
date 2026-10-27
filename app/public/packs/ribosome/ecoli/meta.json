@@ -1,0 +1,4697 @@
+{
+ "schema": "atlas.molecule/2",
+ "id": "ribosome/ecoli",
+ "entry": "ribosome",
+ "variant": "ecoli",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   176.653,
+   176.345,
+   178.964
+  ],
+  "source_rotation": [
+   [
+    0.880422,
+    0.099866,
+    -0.463556
+   ],
+   [
+    -0.140932,
+    -0.878292,
+    -0.456883
+   ],
+   [
+    -0.452765,
+    0.467579,
+    -0.759193
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "7K00",
+  "title": "Structure of the Bacterial Ribosome at 2 Angstrom Resolution",
+  "organism": "escherichia_coli",
+  "method": "electron microscopy",
+  "resolution": 1.98,
+  "doi": "10.7554/eLife.60482",
+  "citation_title": "Structure of the bacterial ribosome at 2 angstrom resolution.",
+  "journal": "Elife",
+  "year": 2020,
+  "revision_date": "2026-09-23",
+  "sha256": "8d8b9af7a1c32db8c01782fa3c9a5f08643f3ea596c744fc0a14684fd140209e",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/7K00"
+ },
+ "roles": [
+  "rrna_small",
+  "rrna_large",
+  "rprotein_small",
+  "rprotein_large",
+  "trna",
+  "mrna",
+  "drug",
+  "small_molecule",
+  "ion"
+ ],
+ "parts": [
+  {
+   "id": "rrna-16s",
+   "roles": [
+    "rrna_small"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 32612,
+   "residues": 1519,
+   "centroid": [
+    -7.55,
+    -59.89,
+    -5.74
+   ],
+   "radius": 123.68,
+   "aabb": [
+    [
+     -112.98,
+     -119.27,
+     -98.73
+    ],
+    [
+     108.68,
+     -3.96,
+     73.04
+    ]
+   ],
+   "anchors": [
+    [
+     107.26,
+     -97.41,
+     13.21,
+     0.96,
+     -0.22,
+     0.2
+    ],
+    [
+     -111.48,
+     -16.07,
+     -30.62,
+     -0.93,
+     0.32,
+     -0.18
+    ],
+    [
+     -22.95,
+     -71.51,
+     68.23,
+     -0.6,
+     0.28,
+     0.75
+    ],
+    [
+     -11.83,
+     -102.84,
+     -60.12,
+     0.04,
+     -0.52,
+     -0.85
+    ],
+    [
+     -7.89,
+     -18.99,
+     -12.27,
+     0.42,
+     -0.62,
+     -0.66
+    ],
+    [
+     66.64,
+     -64.96,
+     -55.38,
+     0.02,
+     0.65,
+     -0.76
+    ],
+    [
+     -80.08,
+     -63.02,
+     -95.27,
+     -0.0,
+     -0.55,
+     -0.83
+    ],
+    [
+     -66.9,
+     -78.77,
+     -1.24,
+     -0.82,
+     -0.45,
+     -0.37
+    ],
+    [
+     35.56,
+     -17.35,
+     57.58,
+     0.79,
+     0.54,
+     0.27
+    ],
+    [
+     26.04,
+     -95.35,
+     10.0,
+     -0.1,
+     -0.88,
+     0.46
+    ],
+    [
+     75.8,
+     -36.12,
+     6.44,
+     0.07,
+     0.98,
+     -0.17
+    ],
+    [
+     -53.93,
+     -17.17,
+     -55.06,
+     0.21,
+     0.23,
+     -0.95
+    ]
+   ]
+  },
+  {
+   "id": "proteins-30s",
+   "roles": [
+    "rprotein_small"
+   ],
+   "chains": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U"
+   ],
+   "instances": 20,
+   "atoms": 19000,
+   "residues": 2410,
+   "centroid": [
+    10.94,
+    -71.8,
+    10.79
+   ],
+   "radius": 125.66,
+   "aabb": [
+    [
+     -103.19,
+     -129.64,
+     -59.56
+    ],
+    [
+     109.06,
+     -10.85,
+     91.03
+    ]
+   ],
+   "anchors": [
+    [
+     -101.55,
+     -25.07,
+     -12.52,
+     -0.63,
+     0.62,
+     -0.47
+    ],
+    [
+     95.13,
+     -87.2,
+     35.49,
+     0.99,
+     0.02,
+     0.13
+    ],
+    [
+     -15.94,
+     -27.28,
+     89.28,
+     -0.25,
+     0.09,
+     0.97
+    ],
+    [
+     -5.72,
+     -106.08,
+     -42.94,
+     0.23,
+     -0.96,
+     -0.17
+    ],
+    [
+     75.67,
+     -47.49,
+     -56.0,
+     0.3,
+     0.66,
+     -0.69
+    ],
+    [
+     -7.47,
+     -111.92,
+     50.64,
+     -0.17,
+     -0.93,
+     0.33
+    ],
+    [
+     31.2,
+     -45.09,
+     30.3,
+     -0.38,
+     -0.8,
+     0.46
+    ],
+    [
+     -39.98,
+     -61.17,
+     9.12,
+     -0.29,
+     0.46,
+     -0.84
+    ],
+    [
+     61.24,
+     -105.91,
+     -22.4,
+     0.92,
+     -0.24,
+     -0.3
+    ],
+    [
+     -76.28,
+     -94.91,
+     -36.55,
+     -0.4,
+     -0.9,
+     -0.18
+    ],
+    [
+     105.89,
+     -31.96,
+     0.89,
+     0.66,
+     0.32,
+     0.68
+    ],
+    [
+     -4.41,
+     -44.68,
+     -38.56,
+     0.53,
+     0.32,
+     -0.79
+    ]
+   ]
+  },
+  {
+   "id": "rrna-23s-5s",
+   "roles": [
+    "rrna_large"
+   ],
+   "chains": [
+    "a",
+    "b"
+   ],
+   "instances": 2,
+   "atoms": 61679,
+   "residues": 2872,
+   "centroid": [
+    -3.38,
+    38.53,
+    4.77
+   ],
+   "radius": 129.42,
+   "aabb": [
+    [
+     -99.44,
+     -46.57,
+     -104.53
+    ],
+    [
+     119.71,
+     129.33,
+     99.64
+    ]
+   ],
+   "anchors": [
+    [
+     118.29,
+     31.15,
+     -34.28,
+     0.94,
+     -0.19,
+     -0.29
+    ],
+    [
+     -91.5,
+     -5.36,
+     46.93,
+     -0.96,
+     -0.12,
+     0.26
+    ],
+    [
+     -38.6,
+     80.55,
+     -81.2,
+     -0.35,
+     0.76,
+     -0.55
+    ],
+    [
+     35.17,
+     66.78,
+     87.81,
+     0.92,
+     0.24,
+     0.32
+    ],
+    [
+     17.16,
+     -44.43,
+     -13.3,
+     -0.1,
+     0.74,
+     -0.66
+    ],
+    [
+     -18.09,
+     124.27,
+     14.45,
+     -0.56,
+     0.82,
+     -0.05
+    ],
+    [
+     40.77,
+     18.97,
+     -99.08,
+     0.59,
+     0.18,
+     -0.79
+    ],
+    [
+     28.85,
+     46.95,
+     -6.43,
+     -0.14,
+     -0.92,
+     -0.36
+    ],
+    [
+     -53.19,
+     8.23,
+     -34.0,
+     0.42,
+     0.39,
+     0.82
+    ],
+    [
+     -50.95,
+     64.97,
+     73.27,
+     -0.12,
+     0.92,
+     0.37
+    ],
+    [
+     -9.09,
+     -2.15,
+     50.87,
+     0.98,
+     -0.04,
+     0.2
+    ],
+    [
+     -61.36,
+     69.27,
+     0.4,
+     -0.71,
+     0.69,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "proteins-50s",
+   "roles": [
+    "rprotein_large"
+   ],
+   "chains": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ],
+   "instances": 29,
+   "atoms": 24768,
+   "residues": 3177,
+   "centroid": [
+    5.83,
+    40.47,
+    -10.67
+   ],
+   "radius": 137.58,
+   "aabb": [
+    [
+     -88.82,
+     -64.21,
+     -112.16
+    ],
+    [
+     122.71,
+     129.5,
+     96.24
+    ]
+   ],
+   "anchors": [
+    [
+     89.6,
+     -62.67,
+     -40.43,
+     0.74,
+     0.54,
+     -0.41
+    ],
+    [
+     -27.65,
+     127.07,
+     31.77,
+     -0.28,
+     0.95,
+     0.11
+    ],
+    [
+     -65.4,
+     -8.35,
+     -47.27,
+     -0.53,
+     -0.73,
+     -0.44
+    ],
+    [
+     22.24,
+     11.6,
+     93.37,
+     -0.03,
+     -0.74,
+     0.67
+    ],
+    [
+     73.32,
+     61.32,
+     -16.16,
+     0.24,
+     0.93,
+     -0.27
+    ],
+    [
+     13.95,
+     38.08,
+     -108.68,
+     0.44,
+     0.46,
+     -0.77
+    ],
+    [
+     -25.24,
+     36.93,
+     19.96,
+     -0.09,
+     -0.07,
+     -0.99
+    ],
+    [
+     5.15,
+     101.81,
+     -49.99,
+     -0.88,
+     0.37,
+     -0.3
+    ],
+    [
+     38.38,
+     -5.79,
+     -49.05,
+     0.25,
+     -0.59,
+     -0.77
+    ],
+    [
+     -70.64,
+     71.0,
+     -29.16,
+     -0.57,
+     0.63,
+     -0.52
+    ],
+    [
+     102.39,
+     -7.61,
+     8.31,
+     0.3,
+     0.31,
+     0.9
+    ],
+    [
+     52.21,
+     91.79,
+     42.95,
+     -0.38,
+     0.82,
+     0.42
+    ]
+   ]
+  },
+  {
+   "id": "trnas",
+   "roles": [
+    "trna"
+   ],
+   "chains": [
+    "5",
+    "Y",
+    "Z"
+   ],
+   "instances": 3,
+   "atoms": 3244,
+   "residues": 152,
+   "centroid": [
+    31.0,
+    -16.49,
+    -14.9
+   ],
+   "radius": 69.8,
+   "aabb": [
+    [
+     -6.88,
+     -66.09,
+     -51.87
+    ],
+    [
+     63.59,
+     36.25,
+     33.85
+    ]
+   ],
+   "anchors": [
+    [
+     29.49,
+     33.08,
+     31.85,
+     0.64,
+     -0.51,
+     0.58
+    ],
+    [
+     21.53,
+     -63.49,
+     -16.75,
+     0.2,
+     -0.67,
+     -0.72
+    ],
+    [
+     38.07,
+     -0.67,
+     -45.81,
+     0.85,
+     -0.16,
+     0.5
+    ],
+    [
+     43.04,
+     -17.44,
+     7.34,
+     0.48,
+     -0.19,
+     0.86
+    ],
+    [
+     -1.36,
+     22.19,
+     -13.05,
+     0.93,
+     0.35,
+     0.04
+    ],
+    [
+     15.59,
+     -24.47,
+     -24.82,
+     -0.88,
+     0.45,
+     -0.13
+    ],
+    [
+     54.26,
+     9.23,
+     -14.54,
+     0.53,
+     0.62,
+     -0.58
+    ],
+    [
+     37.82,
+     -52.68,
+     10.36,
+     -0.34,
+     -0.08,
+     0.94
+    ],
+    [
+     23.55,
+     5.03,
+     -2.91,
+     0.16,
+     0.1,
+     0.98
+    ],
+    [
+     7.74,
+     2.36,
+     -31.86,
+     -0.42,
+     0.01,
+     -0.91
+    ],
+    [
+     37.46,
+     -42.08,
+     -30.63,
+     0.87,
+     0.16,
+     -0.46
+    ],
+    [
+     36.23,
+     -36.21,
+     -7.0,
+     -0.58,
+     -0.41,
+     -0.71
+    ]
+   ]
+  },
+  {
+   "id": "mrna",
+   "roles": [
+    "mrna"
+   ],
+   "chains": [
+    "X"
+   ],
+   "instances": 1,
+   "atoms": 260,
+   "residues": 12,
+   "centroid": [
+    20.83,
+    -53.2,
+    3.05
+   ],
+   "radius": 28.9,
+   "aabb": [
+    [
+     7.92,
+     -74.32,
+     -13.52
+    ],
+    [
+     34.0,
+     -39.23,
+     30.34
+    ]
+   ],
+   "anchors": [
+    [
+     27.28,
+     -46.54,
+     28.92,
+     -0.56,
+     -0.67,
+     0.49
+    ],
+    [
+     19.04,
+     -72.44,
+     -7.93,
+     -0.55,
+     -0.77,
+     0.31
+    ],
+    [
+     20.93,
+     -46.18,
+     2.86,
+     -0.29,
+     -0.01,
+     -0.96
+    ],
+    [
+     11.22,
+     -56.64,
+     -9.14,
+     -0.62,
+     -0.21,
+     0.75
+    ],
+    [
+     26.07,
+     -43.3,
+     15.49,
+     0.86,
+     -0.09,
+     0.5
+    ],
+    [
+     22.34,
+     -53.51,
+     -9.17,
+     0.65,
+     -0.06,
+     0.76
+    ],
+    [
+     19.8,
+     -63.57,
+     -2.73,
+     0.57,
+     0.65,
+     0.5
+    ],
+    [
+     12.68,
+     -65.64,
+     -9.03,
+     -0.86,
+     -0.49,
+     -0.15
+    ],
+    [
+     26.78,
+     -53.09,
+     1.82,
+     -0.28,
+     -0.5,
+     -0.82
+    ],
+    [
+     32.36,
+     -45.98,
+     21.02,
+     0.83,
+     0.06,
+     -0.56
+    ],
+    [
+     15.93,
+     -50.5,
+     -4.63,
+     0.03,
+     0.04,
+     1.0
+    ],
+    [
+     26.11,
+     -50.95,
+     18.23,
+     0.69,
+     -0.68,
+     -0.24
+    ]
+   ]
+  },
+  {
+   "id": "paromomycin",
+   "roles": [
+    "drug"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 42,
+   "residues": 1,
+   "centroid": [
+    6.1,
+    -43.65,
+    -3.86
+   ],
+   "radius": 9.63,
+   "aabb": [
+    [
+     -2.62,
+     -47.87,
+     -12.04
+    ],
+    [
+     13.6,
+     -39.56,
+     3.63
+    ]
+   ],
+   "anchors": [
+    [
+     7.82,
+     -45.33,
+     -10.58,
+     0.27,
+     -0.33,
+     -0.91
+    ],
+    [
+     1.68,
+     -41.48,
+     1.47,
+     -0.72,
+     -0.21,
+     0.66
+    ],
+    [
+     11.96,
+     -43.02,
+     -1.94,
+     0.05,
+     -1.0,
+     0.05
+    ],
+    [
+     3.45,
+     -43.32,
+     -4.84,
+     0.33,
+     -0.55,
+     0.76
+    ],
+    [
+     -0.98,
+     -45.16,
+     -0.49,
+     0.62,
+     -0.44,
+     0.65
+    ],
+    [
+     6.09,
+     -41.02,
+     -1.83,
+     -0.74,
+     -0.67,
+     0.0
+    ],
+    [
+     8.48,
+     -44.33,
+     -6.16,
+     0.21,
+     -0.75,
+     0.62
+    ],
+    [
+     9.5,
+     -41.54,
+     -9.61,
+     -0.19,
+     -0.67,
+     -0.72
+    ],
+    [
+     4.2,
+     -44.16,
+     1.33,
+     -0.48,
+     -0.87,
+     0.13
+    ],
+    [
+     9.11,
+     -43.17,
+     -1.55,
+     -0.0,
+     -0.97,
+     -0.24
+    ],
+    [
+     5.86,
+     -46.41,
+     -8.87,
+     0.08,
+     -0.95,
+     0.3
+    ],
+    [
+     2.4,
+     -44.11,
+     -0.78,
+     0.04,
+     -0.7,
+     0.71
+    ]
+   ]
+  },
+  {
+   "id": "polyamines",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "A",
+    "a"
+   ],
+   "instances": 17,
+   "atoms": 174,
+   "residues": 17,
+   "centroid": [
+    -16.51,
+    27.73,
+    -0.19
+   ],
+   "radius": 133.49,
+   "aabb": [
+    [
+     -84.66,
+     -84.74,
+     -53.58
+    ],
+    [
+     53.45,
+     108.6,
+     51.16
+    ]
+   ],
+   "anchors": [
+    [
+     -72.98,
+     -80.66,
+     -49.03,
+     -0.06,
+     -0.69,
+     0.72
+    ],
+    [
+     -9.46,
+     106.96,
+     28.89,
+     -0.61,
+     -0.73,
+     -0.31
+    ],
+    [
+     4.85,
+     22.19,
+     -50.64,
+     0.1,
+     0.51,
+     -0.85
+    ],
+    [
+     -36.75,
+     15.46,
+     33.74,
+     0.15,
+     -0.44,
+     0.88
+    ],
+    [
+     39.18,
+     42.36,
+     32.03,
+     0.97,
+     -0.2,
+     0.17
+    ],
+    [
+     -79.94,
+     7.92,
+     -21.18,
+     0.43,
+     -0.9,
+     -0.09
+    ],
+    [
+     50.54,
+     32.06,
+     -21.55,
+     0.82,
+     0.21,
+     0.54
+    ],
+    [
+     -7.69,
+     0.23,
+     -5.25,
+     -0.39,
+     0.45,
+     -0.81
+    ],
+    [
+     -21.42,
+     69.3,
+     5.69,
+     -0.89,
+     -0.13,
+     0.43
+    ],
+    [
+     -31.15,
+     35.37,
+     -17.78,
+     0.69,
+     0.52,
+     0.51
+    ],
+    [
+     -2.58,
+     35.81,
+     13.27,
+     -0.9,
+     0.36,
+     -0.24
+    ],
+    [
+     -75.58,
+     -48.89,
+     -29.04,
+     -0.98,
+     0.18,
+     -0.05
+    ]
+   ]
+  },
+  {
+   "id": "ions",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "3",
+    "4",
+    "A",
+    "a",
+    "b",
+    "c",
+    "d",
+    "z"
+   ],
+   "instances": 311,
+   "atoms": 311,
+   "residues": 311,
+   "centroid": [
+    -3.51,
+    9.5,
+    -0.73
+   ],
+   "radius": 148.8,
+   "aabb": [
+    [
+     -100.24,
+     -98.51,
+     -86.44
+    ],
+    [
+     106.92,
+     115.23,
+     71.63
+    ]
+   ],
+   "anchors": [
+    [
+     96.5,
+     -96.78,
+     17.53,
+     0.32,
+     0.67,
+     0.67
+    ],
+    [
+     -14.11,
+     113.5,
+     15.54,
+     -0.06,
+     -0.37,
+     0.93
+    ],
+    [
+     -75.75,
+     -48.07,
+     -51.93,
+     0.93,
+     -0.28,
+     0.25
+    ],
+    [
+     87.06,
+     22.07,
+     -37.71,
+     0.61,
+     0.23,
+     0.76
+    ],
+    [
+     -7.13,
+     -18.72,
+     35.51,
+     0.42,
+     0.65,
+     -0.63
+    ],
+    [
+     -19.57,
+     32.05,
+     -47.79,
+     0.8,
+     -0.31,
+     0.52
+    ],
+    [
+     50.79,
+     52.5,
+     48.35,
+     0.23,
+     0.9,
+     -0.37
+    ],
+    [
+     -60.82,
+     47.99,
+     46.97,
+     -0.55,
+     -0.23,
+     0.8
+    ],
+    [
+     15.55,
+     -71.1,
+     -28.38,
+     0.76,
+     -0.64,
+     0.11
+    ],
+    [
+     -57.87,
+     -71.56,
+     16.92,
+     -0.5,
+     0.55,
+     -0.66
+    ],
+    [
+     68.22,
+     -36.63,
+     2.06,
+     -0.26,
+     0.96,
+     -0.09
+    ],
+    [
+     -70.28,
+     -3.15,
+     3.18,
+     0.63,
+     0.67,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "small-subunit",
+   "parts": [
+    "rrna-16s",
+    "proteins-30s"
+   ]
+  },
+  {
+   "id": "large-subunit",
+   "parts": [
+    "rrna-23s-5s",
+    "proteins-50s"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "16S rRNA",
+   "polymer": true,
+   "role": "rrna_small"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "30S ribosomal protein S2",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "30S ribosomal protein S3",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "4",
+   "description": "30S ribosomal protein S4",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "E",
+   "label_id": "E",
+   "entity": "5",
+   "description": "30S ribosomal protein S5",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "F",
+   "label_id": "F",
+   "entity": "6",
+   "description": "30S ribosomal protein S6",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "G",
+   "label_id": "G",
+   "entity": "7",
+   "description": "30S ribosomal protein S7",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "H",
+   "label_id": "H",
+   "entity": "8",
+   "description": "30S ribosomal protein S8",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "I",
+   "label_id": "I",
+   "entity": "9",
+   "description": "30S ribosomal protein S9",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "J",
+   "label_id": "J",
+   "entity": "10",
+   "description": "30S ribosomal protein S10",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "K",
+   "label_id": "K",
+   "entity": "11",
+   "description": "30S ribosomal protein S11",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "L",
+   "label_id": "L",
+   "entity": "12",
+   "description": "30S ribosomal protein S12",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "M",
+   "label_id": "M",
+   "entity": "13",
+   "description": "30S ribosomal protein S13",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "N",
+   "label_id": "N",
+   "entity": "14",
+   "description": "30S ribosomal protein S14",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "O",
+   "label_id": "O",
+   "entity": "15",
+   "description": "30S ribosomal protein S15",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "P",
+   "label_id": "P",
+   "entity": "16",
+   "description": "30S ribosomal protein S16",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "Q",
+   "label_id": "Q",
+   "entity": "17",
+   "description": "30S ribosomal protein S17",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "R",
+   "label_id": "R",
+   "entity": "18",
+   "description": "30S ribosomal protein S18",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "S",
+   "label_id": "S",
+   "entity": "19",
+   "description": "30S ribosomal protein S19",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "T",
+   "label_id": "T",
+   "entity": "20",
+   "description": "30S ribosomal protein S20",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "U",
+   "label_id": "U",
+   "entity": "21",
+   "description": "30S ribosomal protein S21",
+   "polymer": true,
+   "role": "rprotein_small"
+  },
+  {
+   "id": "a",
+   "label_id": "V",
+   "entity": "22",
+   "description": "23S rRNA",
+   "polymer": true,
+   "role": "rrna_large"
+  },
+  {
+   "id": "b",
+   "label_id": "W",
+   "entity": "23",
+   "description": "5S rRNA",
+   "polymer": true,
+   "role": "rrna_large"
+  },
+  {
+   "id": "c",
+   "label_id": "X",
+   "entity": "24",
+   "description": "50S ribosomal protein L2",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "d",
+   "label_id": "Y",
+   "entity": "25",
+   "description": "50S ribosomal protein L3",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "e",
+   "label_id": "Z",
+   "entity": "26",
+   "description": "50S ribosomal protein L4",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "f",
+   "label_id": "AA",
+   "entity": "27",
+   "description": "50S ribosomal protein L5",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "g",
+   "label_id": "BA",
+   "entity": "28",
+   "description": "50S ribosomal protein L6",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "h",
+   "label_id": "CA",
+   "entity": "29",
+   "description": "50S ribosomal protein L9",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "i",
+   "label_id": "DA",
+   "entity": "30",
+   "description": "50S ribosomal protein L13",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "j",
+   "label_id": "EA",
+   "entity": "31",
+   "description": "50S ribosomal protein L14",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "k",
+   "label_id": "FA",
+   "entity": "32",
+   "description": "50S ribosomal protein L15",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "l",
+   "label_id": "GA",
+   "entity": "33",
+   "description": "50S ribosomal protein L16",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "m",
+   "label_id": "HA",
+   "entity": "34",
+   "description": "50S ribosomal protein L17",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "n",
+   "label_id": "IA",
+   "entity": "35",
+   "description": "50S ribosomal protein L18",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "o",
+   "label_id": "JA",
+   "entity": "36",
+   "description": "50S ribosomal protein L19",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "p",
+   "label_id": "KA",
+   "entity": "37",
+   "description": "50S ribosomal protein L20",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "q",
+   "label_id": "LA",
+   "entity": "38",
+   "description": "50S ribosomal protein L21",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "r",
+   "label_id": "MA",
+   "entity": "39",
+   "description": "50S ribosomal protein L22",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "s",
+   "label_id": "NA",
+   "entity": "40",
+   "description": "50S ribosomal protein L23",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "t",
+   "label_id": "OA",
+   "entity": "41",
+   "description": "50S ribosomal protein L24",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "u",
+   "label_id": "PA",
+   "entity": "42",
+   "description": "50S ribosomal protein L25",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "v",
+   "label_id": "QA",
+   "entity": "43",
+   "description": "50S ribosomal protein L27",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "w",
+   "label_id": "RA",
+   "entity": "44",
+   "description": "50S ribosomal protein L28",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "x",
+   "label_id": "SA",
+   "entity": "45",
+   "description": "50S ribosomal protein L29",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "y",
+   "label_id": "TA",
+   "entity": "46",
+   "description": "50S ribosomal protein L30",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "z",
+   "label_id": "UA",
+   "entity": "47",
+   "description": "50S ribosomal protein L32",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "0",
+   "label_id": "VA",
+   "entity": "48",
+   "description": "50S ribosomal protein L33",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "1",
+   "label_id": "WA",
+   "entity": "49",
+   "description": "50S ribosomal protein L34",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "2",
+   "label_id": "XA",
+   "entity": "50",
+   "description": "50S ribosomal protein L35",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "3",
+   "label_id": "YA",
+   "entity": "51",
+   "description": "50S ribosomal protein L36",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "4",
+   "label_id": "ZA",
+   "entity": "52",
+   "description": "50S ribosomal protein L31",
+   "polymer": true,
+   "role": "rprotein_large"
+  },
+  {
+   "id": "X",
+   "label_id": "AB",
+   "entity": "53",
+   "description": "mRNA",
+   "polymer": true,
+   "role": "mrna"
+  },
+  {
+   "id": "Y",
+   "label_id": "BB",
+   "entity": "54",
+   "description": "A-site tRNA-val",
+   "polymer": true,
+   "role": "trna"
+  },
+  {
+   "id": "Z",
+   "label_id": "CB",
+   "entity": "55",
+   "description": "P-site tRNA-fMet",
+   "polymer": true,
+   "role": "trna"
+  },
+  {
+   "id": "5",
+   "label_id": "DB",
+   "entity": "56",
+   "description": "E-site tRNA",
+   "polymer": true,
+   "role": "trna"
+  },
+  {
+   "id": "A",
+   "label_id": "EB",
+   "entity": "57",
+   "description": "PAROMOMYCIN",
+   "polymer": false,
+   "role": "drug"
+  },
+  {
+   "id": "A",
+   "label_id": "FB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "GB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "HB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "IB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "JB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "KB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "LB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "MB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "NB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "OB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "PB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "QB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "RB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "SB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "TB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "UB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "VB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "WB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "XB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "YB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ZB",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "AC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "BC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "CC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "DC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "EC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "FC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "GC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "HC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "IC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "JC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "KC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "LC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "MC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "NC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "OC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "PC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "QC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "RC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "SC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "TC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "UC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "VC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "WC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "XC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "YC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ZC",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "AD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "BD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "CD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "DD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ED",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "FD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "GD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "HD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ID",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "JD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "KD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "LD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "MD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ND",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "OD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "PD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "QD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "RD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "SD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "TD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "UD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "VD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "WD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "XD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "YD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ZD",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "AE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "BE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "CE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "DE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "EE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "FE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "GE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "HE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "IE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "JE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "KE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "LE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "ME",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "NE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "OE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "PE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "QE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "RE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "SE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "TE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "UE",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "A",
+   "label_id": "VE",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "WE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZE",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZF",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZG",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZH",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "II",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZI",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZJ",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZK",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ML",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "XL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "YL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "ZL",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "AM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "BM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "CM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "DM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "EM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "FM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "GM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "HM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "IM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "JM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "KM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "LM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "MM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "NM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "OM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "PM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "QM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "RM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "SM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "TM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "UM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "VM",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "a",
+   "label_id": "WM",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "XM",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "YM",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "ZM",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "AN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "BN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "CN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "DN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "EN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "FN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "GN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "HN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "IN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "JN",
+   "entity": "59",
+   "description": "SPERMIDINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "a",
+   "label_id": "KN",
+   "entity": "60",
+   "description": "SPERMINE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "b",
+   "label_id": "LN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "b",
+   "label_id": "MN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "b",
+   "label_id": "NN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "b",
+   "label_id": "ON",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "b",
+   "label_id": "PN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "c",
+   "label_id": "QN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "d",
+   "label_id": "RN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "z",
+   "label_id": "SN",
+   "entity": "58",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "3",
+   "label_id": "TN",
+   "entity": "61",
+   "description": "ZINC ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "4",
+   "label_id": "UN",
+   "entity": "61",
+   "description": "ZINC ION",
+   "polymer": false,
+   "role": "ion"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 142090,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 10471,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 142090,
+  "exposed_atoms": 74017,
+  "residues": 10471,
+  "chains": 385
+ },
+ "measures": {
+  "height": {
+   "value": 259.1,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 235.7,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -129.6,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 129.5,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 152.8,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "trna_count": {
+   "value": 3,
+   "unit": "count",
+   "method": "chains in trnas"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "label": "Side",
+   "kind": "elevation",
+   "target": [
+    4.864,
+    -0.069,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    254.539
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "trna-slice",
+   "label": "Slice between the subunits",
+   "kind": "slice",
+   "target": [
+    0.295,
+    -16.488,
+    -0.427
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    197.546,
+    244.672
+   ],
+   "clip": [
+    0.0,
+    1.0,
+    0.0,
+    -16.488
+   ],
+   "ink": "ink/trna-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    4.864,
+    -0.069,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    254.539
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    1.188,
+    -0.069,
+    -1.188
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    237.346
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    -0.069,
+    -6.258
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    228.738
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -10.715,
+    -0.069,
+    -10.715
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    250.929
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    4.864,
+    -0.069,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    254.539
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    1.188,
+    -0.069,
+    -1.188
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    237.346
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    -0.069,
+    -6.258
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    228.738
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -10.715,
+    -0.069,
+    -10.715
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    279.873,
+    250.929
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/orbit-0.svg": "3341d95c39475b8cbaadbd2dcf0e903cc9b4e01273dd0be5f815c64587fa7254",
+  "ink/orbit-1.svg": "aab469396d4dd92fb975ded03d514191c3849ee11aa3c7baa323e96885f273d9",
+  "ink/orbit-2.svg": "c043fbaf22db88a81c63db8ef20a3c81fe57540fafb56492e4f1ec7930f3ea70",
+  "ink/orbit-3.svg": "604028450dfaf29a901310eb4cae0960ca9c6600bc47306eaea044be56dff3a5",
+  "ink/orbit-4.svg": "ab1708f7aa7b3aabb49a18d767f8b53313d8172edbea54e1266e79834e9e0f30",
+  "ink/orbit-5.svg": "d0ccda790501aea492151280f2cc530bb54ba176e2589b9a4dd0d26d50f87016",
+  "ink/orbit-6.svg": "6b764abe6fe07c4c2accd6682ef08c77df0750388a6aebe4343c65442826e0e8",
+  "ink/orbit-7.svg": "006e3d613c13215e192fe7c2b1d7e76d5bcd2c6dece323baafcfd1b1be5bac7b",
+  "ink/side.svg": "0a24fca18a388d22dd8538b777c3d2072a33a9dc4c874964b9c017cbef8211c7",
+  "ink/trna-slice.svg": "9400811623aef8f620a949fd243aaebda758c3d37df12c9c4ba4e22c7864da08",
+  "l0.spk": "dd9008dc7c79bb2bc9920340fb29e949a6526d31ed6da752ba86905375320cb3",
+  "l1.spk": "8c890ca5d37184cc4ac8c0eb6b01dc5c9c6d9de36d2e57d7a8e86066e47e2135"
+ }
+}

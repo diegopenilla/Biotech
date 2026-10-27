@@ -1,22 +1,33 @@
 # Biology Zoom Atlas
 
-A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (Campbell-aligned, AP/undergrad). One reusable pattern runs through every chapter:
+A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (Campbell-aligned, AP/undergrad). Every structure is a **Codex Entry**: a naturalist's-notebook page.
+- On the right, a living 3D specimen with handwritten leader labels and ink studies.
+- On the left, a ledger: entry №, live-word narrative, predict-then-reveal questions, cited measurements and parts.
 
-**Scene** (entities with levels of detail) → **Lenses** (Structure · Process · Scale · Evolution) → **Tour** (authored stops with predict-then-reveal).
+The pilot chapter is **The Powerhouse Zoom** (cell → mitochondrion → membrane → ATP synthase). Why it was chosen, and the audit of the Codex design, are in [docs/DECISION.md](docs/DECISION.md).
 
-The pilot chapter is **The Powerhouse Zoom** (cell → mitochondrion → membrane → ATP synthase). The reasons it was chosen are in [docs/DECISION.md](docs/DECISION.md).
+![ATP synthase codex entry](docs/codex/atp-synthase-side.png)
 
-![ATP synthase, side view](docs/m0/side.png)
+## A new entry is data, not code
+
+Add `content/entries/<id>/recipe.yaml` (which structures, roles, parts, frame, measures and views) and `entry.yaml` (title, narrative, stats, tour), then register it in `content/codex.yaml`.
+
+The pipeline compiles both into `app/public/codex/` and `app/public/packs/`. The app holds no molecule-specific code, and a test enforces it. The ribosome entry (PDB 7K00) was added this way.
 
 ## Layout
 
 ```
-content/      palette.yaml (semantic colours), facts/*.yaml (cited numbers), chapters/*/chapter.yaml
-assets-src/   cached source structures (PDB mmCIF, CC0) + SOURCES.yaml
-pipeline/     Python: mmCIF -> multi-LOD sphere packs (.spk) + meta.json, with fidelity tests
-app/          Vite + React + three.js / React Three Fiber + WebXR viewer
-  public/packs/   generated assets (committed; a test fails if they are stale)
-docs/         decision record, milestone screenshots
+content/
+  palette.yaml             semantic colours (never change between chapters)
+  codex.yaml               registry: entry numbers, available / locked, chapters
+  facts/*.yaml             cited numbers (the build refuses an unsourced fact)
+  entries/<id>/recipe.yaml pipeline: source PDBs, role rules, parts, frame, measures, views
+  entries/<id>/entry.yaml  page: title, wonder line, parts' names/notes, stats, tour
+assets-src/                cached source structures (PDB mmCIF, CC0)
+pipeline/atlas_pipeline/   mmCIF -> sphere packs (.spk), ink SVG studies, meta.json, codex JSON
+app/                       Vite + React + three.js / React Three Fiber + WebXR
+  public/codex, packs/     generated (committed; tests fail if they are stale)
+docs/                      decision record, codex screenshots
 ```
 
 ## Quick start
@@ -25,27 +36,28 @@ docs/         decision record, milestone screenshots
 # Pipeline
 python3 -m venv .venv && .venv/bin/pip install -e "pipeline[test]"
 cd pipeline
-../.venv/bin/python -m atlas_pipeline.fetch 6ZQM                     # only needed for new entries
-../.venv/bin/python -m atlas_pipeline.build_molecule 6ZQM --name atp_synthase
-../.venv/bin/python -m pytest                                        # fidelity tests
+../.venv/bin/python -m atlas_pipeline.fetch 7K00            # only for a new structure
+../.venv/bin/python -m atlas_pipeline.compile --build       # build every entry's packs + compile JSON
+../.venv/bin/python -m pytest                               # fidelity tests
 
 # App
 cd ../app && npm ci
 npm run dev          # http://localhost:5173
 npm run build        # typecheck + production build
-npm run test:e2e     # Playwright: silhouette, palette, outlines, views, emulated VR
+npm run test:e2e     # Playwright: fidelity, Codex interactions, pages, phone, emulated VR
 ```
 
-**Useful URL parameters:**
-- `?stop=0..2`: start at a tour stop.
-- `?entity=atp_synthase_ecoli`: start on another organism.
-- `?view=side|top|membrane`: pick the camera view.
-- `?lod=0|1`: atoms or residue beads.
+**The URL hash carries the shareable view** (`#e=…&v=…&view=…&lod=…&stop=…&sel=…&cam=…`); **Copy link** copies it.
+
+**Query flags for development and tests:**
+- `?entry=ribosome`, `?variant=ecoli`, `?view=f1-slice`, `?lod=1`, `?stop=2`: pick what the page opens on.
 - `?xremu=1`: emulated Meta Quest 3 (click **Enter VR**).
-- `?flat=1&ortho=1&ui=0`: the framing the tests use.
+- `?ui=0&flat=1&ortho=1`: the specimen alone, in the framing the fidelity tests use.
+- `?persist=0`: don't keep discoveries in localStorage.
 
 ## Data and licences
 
-- **Structures:** RCSB PDB, CC0 1.0. Each pack's `meta.json` records the PDB ID, DOI, revision date and SHA-256 of the source file.
+- **Structures:** RCSB PDB, CC0 1.0. Each pack's `meta.json` records the PDB ID, method, resolution, DOI, revision date and SHA-256 of the source file.
 - **Fact sheet values:** cited in `content/facts/`.
+- **Fonts:** EB Garamond, Inter and Caveat, self-hosted via `@fontsource` (OFL).
 - **XR controller and hand models:** a self-hosted subset of `@webxr-input-profiles/assets` (MIT).

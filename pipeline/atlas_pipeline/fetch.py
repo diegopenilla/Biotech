@@ -9,7 +9,7 @@ import argparse
 import urllib.request
 from pathlib import Path
 
-from .build_molecule import SOURCES
+from .content import SOURCES
 
 URL = "https://files.rcsb.org/download/{id}.cif.gz"
 

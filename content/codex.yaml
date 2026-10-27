@@ -1,0 +1,17 @@
+# The codex registry: every entry's stable number and whether it can be opened yet.
+# Locked entries appear as silhouettes ("not yet discovered") in related links and
+# zoom trails. An available entry needs content/entries/<id>/{entry,recipe}.yaml.
+
+entries:
+  - { id: cell, number: 1, title: "Animal cell", status: locked }
+  - { id: mitochondrion, number: 12, title: "Mitochondrion", status: locked }
+  - { id: crista, number: 13, title: "Crista", status: locked }
+  - { id: electron-transport-chain, number: 46, title: "Electron transport chain", status: locked }
+  - { id: atp-synthase, number: 47, title: "ATP synthase", status: available }
+  - { id: ribosome, number: 60, title: "Ribosome", status: available }
+  - { id: chloroplast, number: 88, title: "Chloroplast", status: locked }
+
+chapters:
+  - id: powerhouse
+    title: "The Powerhouse Zoom"
+    entries: [cell, mitochondrion, crista, atp-synthase]

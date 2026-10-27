@@ -1,0 +1,36 @@
+id: ribosome
+title: "Ribosome"
+subtitle: "The machine that reads mRNA and builds proteins"
+types: ["Molecular machine", "Translation"]
+habitat: "Cytoplasm · every living cell"
+related: [atp-synthase]
+
+default_variant: ecoli
+variants:
+  ecoli: { label: "E. coli 70S" }
+
+parts:
+  rrna-16s: { name: "16S rRNA", note: "Small subunit: decodes the mRNA" }
+  proteins-30s: { name: "small-subunit proteins" }
+  rrna-23s-5s: { name: "23S + 5S rRNA", note: "Large subunit: forms peptide bonds" }
+  proteins-50s: { name: "large-subunit proteins" }
+  trnas: { name: "tRNAs", note: "In the A, P and E sites" }
+  mrna: { name: "mRNA" }
+  paromomycin: { name: "paromomycin", note: "An antibiotic bound at the decoding site", label: false }
+  polyamines: { name: "polyamines", label: false }
+  ions: { name: "ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "tRNAs bound", measure: trna_count }
+
+default_view: side
+tour:
+  - id: two-subunits
+    view: side
+    lod: 0
+    title: "Two subunits, mostly RNA"
+    text: >-
+      The small subunit, built around {rrna-16s}, reads the {mrna}. The large
+      subunit, built around {rrna-23s-5s}, joins amino acids delivered by
+      {trnas}. Proteins such as {proteins-50s} sit mostly on the outside.

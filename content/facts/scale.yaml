@@ -1,0 +1,20 @@
+# Landmarks for the log-scale ruler. Molecules are measured from their own
+# models by the pipeline (cited by PDB entry), so only the larger, non-molecular
+# landmarks live here.
+
+facts:
+  human_hair_diameter:
+    range: [17, 181]
+    unit: micrometre
+    statement: "Human scalp hairs range from about 17 to 181 µm across."
+    source:
+      citation: "Ley B (1999) Diameter of a human hair. The Physics Factbook (ed. G. Elert), compiled from published measurements."
+      url: "https://hypertextbook.com/facts/1999/BrianLey.shtml"
+
+  hela_cell_diameter:
+    value: 21
+    unit: micrometre
+    statement: "A HeLa cell is about 21 µm across (radius 10.5 ± 2.2 µm, 24 cells)."
+    source:
+      citation: "BioNumbers BNID 103788 (Milo R et al. 2010, BioNumbers—the database of key numbers in molecular and cell biology. Nucleic Acids Res 38:D750–D753)."
+      url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103788"

@@ -1,15 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { parse } from "yaml";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { hexRgb, near, openView, pixel, readMeta, readPack, REPO, screenshotPng } from "./helpers";
+import { specimenColor255 } from "../src/content/style";
+import { codexIndex, hexRgb, near, openView, pixel, readMeta, readPack, screenshotPng } from "./helpers";
 
-const PACK = "atp_synthase_6zqm";
-const palette = parse(readFileSync(resolve(REPO, "content/palette.yaml"), "utf8")) as {
-  background: string;
-  outline: string;
-  keys: { id: string; color: string }[];
-};
+const PACK = "atp-synthase/bovine";
+const palette = codexIndex().palette as { background: string; outline: string; colors: Record<string, string> };
 const BG = hexRgb(palette.background);
 
 test.use({ viewport: { width: 900, height: 900 } });
@@ -20,7 +14,7 @@ test.use({ viewport: { width: 900, height: 900 } });
  * This checks the impostor ray-cast, transforms, radii and buried-atom culling.
  */
 test("impostor silhouette matches CPU rasterisation of the atoms", async ({ page }) => {
-  await openView(page, "view=side&ortho=1&flat=1&ui=0");
+  await openView(page, "entry=atp-synthase&view=side&ortho=1&flat=1&ui=0");
   const view = (await page.evaluate(() => (window as any).__atlas.view)) as {
     target: number[];
     halfHeightA: number;
@@ -62,15 +56,14 @@ test("impostor silhouette matches CPU rasterisation of the atoms", async ({ page
   expect(iou).toBeGreaterThanOrEqual(0.98);
 });
 
-test("flat render shows every major subunit role in its palette colour", async ({ page }) => {
-  await openView(page, "view=side&ortho=1&flat=1&ui=0");
+test("flat render shows every major role in its (desaturated) palette colour", async ({ page }) => {
+  await openView(page, "entry=atp-synthase&view=side&ortho=1&flat=1&ui=0");
   const png = await screenshotPng(page);
-  const roles = ["f1_alpha", "f1_beta", "rotor_stalk", "rotor_c_ring", "stator_peripheral", "proton_channel"];
-  const meta = readMeta(PACK);
-  const present = new Set(meta.chains.map((c: { role: string }) => c.role));
-  for (const id of roles) {
-    expect(present.has(id), `${id} in model`).toBe(true);
-    const rgb = hexRgb(palette.keys.find((k) => k.id === id)!.color);
+  const roles: string[] = readMeta(PACK).roles;
+  const major = ["f1_alpha", "f1_beta", "rotor_stalk", "rotor_c_ring", "stator_peripheral", "proton_channel"];
+  for (const id of major) {
+    expect(roles, `${id} in model`).toContain(id);
+    const rgb = specimenColor255(palette.colors[id]);
     let n = 0;
     for (let y = 0; y < png.height; y += 2) for (let x = 0; x < png.width; x += 2) if (near(pixel(png, x, y), rgb, 3)) n++;
     expect(n, `pixels of ${id}`).toBeGreaterThan(200);
@@ -78,7 +71,7 @@ test("flat render shows every major subunit role in its palette colour", async (
 });
 
 test("house style draws outlines", async ({ page }) => {
-  await openView(page, "view=side&ui=0");
+  await openView(page, "entry=atp-synthase&view=side&ui=0");
   const png = await screenshotPng(page);
   const ink = hexRgb(palette.outline);
   let molecule = 0, outline = 0;

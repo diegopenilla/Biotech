@@ -1,0 +1,75 @@
+# Pipeline recipe: how source structures become packs for this entry.
+# Everything molecule-specific lives here, so the pipeline and app stay generic.
+
+entry: atp-synthase
+
+variants:
+  - { id: bovine, pdb: 6ZQM, organism: bos_taurus, lineage: mitochondrial }
+  - { id: ecoli, pdb: 6OQR, organism: escherichia_coli, lineage: bacterial }
+  # Chloroplast subunits follow bacterial naming (δ is a stator subunit).
+  - { id: chloroplast, pdb: 6FKF, organism: spinacia_oleracea, lineage: bacterial }
+
+# Chain -> role (palette key). First match wins. `entity` is a regex on the
+# lower-cased entity description; `ligand` matches chemical component ids;
+# `when` limits a rule to one lineage. Unmatched chains stop the build.
+# Nomenclature trap: mitochondrial δ/ε are rotor subunits, while bacterial δ
+# (= mitochondrial OSCP, "subunit O") belongs to the stator.
+roles:
+  - { when: mitochondrial, entity: 'subunit delta\b', role: rotor_stalk }
+  - { when: mitochondrial, entity: 'subunit epsilon\b', role: rotor_stalk }
+  - { when: mitochondrial, entity: 'subunit o\b', role: stator_peripheral }
+  - { when: mitochondrial, entity: 'subunit d\b', role: stator_peripheral }
+  - { when: mitochondrial, entity: 'coupling factor 6', role: stator_peripheral }
+  - { when: mitochondrial, entity: 'protein 8\b|subunit [efgjk]\b|atp5mpl|dapit', role: membrane_accessory }
+  - { when: bacterial, entity: '\bdelta\b', role: stator_peripheral }
+  - { when: bacterial, entity: '\bepsilon\b', role: rotor_stalk }
+  - { entity: '\binhibitor\b', role: regulator }
+  - { entity: 'subunit alpha\b', role: f1_alpha }
+  - { entity: 'subunit beta\b', role: f1_beta }
+  - { entity: '\bgamma\b', role: rotor_stalk }
+  - { entity: 'subunit c\b|subunit c\d', role: rotor_c_ring }
+  - { entity: "subunit a\\b(?!')", role: proton_channel }
+  - { entity: "subunit b'|subunit b\\b|subunit b\\d", role: stator_peripheral }
+  - { ligand: [ATP, ADP, ANP], role: nucleotide }
+  - { ligand: [MG, PO4], role: ion }
+  - { ligand: [CDL, LHG, PGT, PGW, PEE, PCW, POV, 3PE], role: lipid }
+
+# Leaf parts: every atom belongs to exactly one. Groups nest leaf parts.
+parts:
+  - { id: c-ring, roles: [rotor_c_ring] }
+  - { id: central-stalk, roles: [rotor_stalk] }
+  - { id: alpha, roles: [f1_alpha] }
+  - { id: beta, roles: [f1_beta] }
+  - { id: subunit-a, roles: [proton_channel] }
+  - { id: peripheral-stalk, roles: [stator_peripheral] }
+  - { id: membrane-subunits, roles: [membrane_accessory] }
+  - { id: if1, roles: [regulator] }
+  - { id: nucleotides, roles: [nucleotide] }
+  - { id: lipids, roles: [lipid] }
+  - { id: ions, roles: [ion] }
+groups:
+  - { id: rotor, parts: [c-ring, central-stalk] }
+  - { id: f1-head, parts: [alpha, beta] }
+
+# Canonical frame: origin at the c-ring centre, +Y along the rotor axis towards
+# F1, +X towards subunit a (or the peripheral stalk when a is absent).
+frame:
+  strategy: ring_axis
+  ring: c-ring
+  up_toward: [alpha, beta]
+  x_toward: [subunit-a, peripheral-stalk]
+
+measures:
+  c_ring_subunits: { count_instances: c-ring }
+  # About the head's own pseudo-3-fold axis (it can tilt relative to the ring).
+  f1_diameter: { ring_diameter: [alpha, beta], pct: 99 }
+  f1_axis_tilt: { ring_tilt: [alpha, beta] }
+  f1_center_y: { centroid_y: [alpha, beta] }
+  c_ring_outer_diameter: { radial_diameter: [c-ring], pct: 99 }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: f1-slice, label: "Slice through F1", kind: slice, normal: [0, 1, 0], through: { centroid: [alpha, beta] }, depth: 28 }
+  - { id: membrane-slice, label: "Slice through membrane", kind: slice, normal: [0, 1, 0], through: { y: 8 }, depth: 28 }
+
+orbit: { steps: 8 }

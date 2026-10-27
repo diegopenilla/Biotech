@@ -62,7 +62,55 @@ The renderer is checked against the data:
 - **Outline test.** Outlines are present.
 - **VR test.** An emulated Meta Quest 3 session starts and renders the same scene.
 
-Screenshots are in [`docs/m0/`](m0/).
+(M0 screenshots were superseded by the Codex pages in [`docs/codex/`](codex/).)
+
+## The Living Codex (27 Oct 2026)
+
+@Camper's spec found the render strong but the page reading as a settings panel. It proposed wrapping each structure in a **Codex Entry**:
+- a Pokédex frame;
+- Leonardo-style studies and leader labels;
+- explorable-explanation links between words and parts.
+
+We adopted the direction, after fixing 14 points.
+
+**Science fixes:**
+- **Wonder line cited and reworded:** "your ATP synthases together…", per Dimroth et al. 2006.
+- **Rotation rate:** shown as 130–350 turns/s with the conditions: isolated F1 (Yasuda 2001) vs whole FoF1 at 37 °C (Ueno 2005).
+- **Proton path:** must go through two half-channels and ride the ring. A straight path through subunit a would teach a misconception.
+- **Rotation direction:** synthesis turns anticlockwise seen from the matrix.
+- **IF1:** the hero structures contain the inhibitor IF1, so it is hidden when synthesis is animated.
+- **No organism morph:** organisms have no atom correspondence, so switching cross-dissolves rather than morphing.
+
+**Architecture fixes:**
+- **Parts are defined by role rules,** not chain IDs.
+- **Views are framed relative to parts.**
+- **Stats point at cited facts.**
+- **The PDB entries are already resolved.**
+- **The "second entry with no code changes" criterion needed a Phase 0 the spec didn't list.** Today's ATP-specific code had to move into data.
+- **XR is kept working.**
+- **We render our own art and self-host fonts.**
+
+**Built (Phase 0 + 1):**
+- **Recipe-driven pipeline,** proved by a second entry: the E. coli 70S ribosome (7K00, 1.98 Å, 142k atoms), added as YAML only.
+- **Pipeline-drawn ink studies:** vector SVG, traced from a z-buffer of the atoms, IoU ≥ 0.97 against the atom silhouette.
+- **The Codex page:**
+  - live words, leader labels, parts list and model, all linked;
+  - orbit strip, log scale ruler and cited stats;
+  - Reset, a shareable hash, keyboard orbit, reduced motion, a phone bottom sheet.
+
+**Checks:**
+- **Pipeline:** 38 tests.
+- **Playwright:** 19 tests:
+  - fidelity, with silhouette IoU 0.991;
+  - a guard that the app has no molecule-specific code;
+  - label geometry: on its part, no overlaps, no crossings;
+  - linking, hash and keyboard;
+  - every entry's tour pages, phone and emulated VR.
+
+**Next, in the agreed order:**
+1. Motion-data spike: rotor angles measured from 6ZPO/6ZQM/6ZQN.
+2. Codex layer: discoveries and stamps, source drawer, export plate, related entries.
+3. Motion rendering: rotor, schematic proton path, slice line with hatched cap.
 
 ## Next milestones
 

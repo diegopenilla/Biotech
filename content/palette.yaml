@@ -1,15 +1,16 @@
-# House palette — semantic colors that never change across chapters.
+# House palette: semantic colors that never change across chapters.
 #
 # Each key has a `family` (what kind of molecule it is) and a `color`.
-# At far zoom levels the renderer may collapse keys to their family color;
-# at near zoom the per-key color is shown. Order matters: the pipeline writes
-# the index of each key into sphere packs, so only append new keys.
+# Packs store a pack-local table of the keys they use (meta.json `roles`),
+# so keys are looked up by name: order does not matter and there is no size cap.
 
-background: "#f3eee4"   # warm paper
-outline: "#1e1b18"
+background: "#f3ebdd"   # paper
+outline: "#2b2118"      # ink
+accent: "#a0412d"       # sanguine: slice lines, "?" marks, highlight halos
 
 families:
-  protein_energy: "#6f9fd0"     # energy transduction (ATP synthase, ETC)
+  protein_energy: "#6f9fd0"       # energy transduction (ATP synthase, ETC)
+  protein_translation: "#9d8ac7"  # ribosome, translation factors
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
   small_molecule: "#d65a7a"
@@ -49,11 +50,44 @@ keys:
     family: protein_energy
     color: "#b07cc6"
     label: "Inhibitor protein IF1"
+  # --- Ribosome roles -------------------------------------------------------
+  - id: rrna_small
+    family: nucleic_acid
+    color: "#e2869f"
+    label: "16S rRNA (small subunit)"
+  - id: rrna_large
+    family: nucleic_acid
+    color: "#efb3c0"
+    label: "23S and 5S rRNA (large subunit)"
+  - id: rprotein_small
+    family: protein_translation
+    color: "#8d7cc0"
+    label: "Small-subunit proteins"
+  - id: rprotein_large
+    family: protein_translation
+    color: "#b9addc"
+    label: "Large-subunit proteins"
+  - id: trna
+    family: nucleic_acid
+    color: "#c2456f"
+    label: "Transfer RNAs"
+  - id: mrna
+    family: nucleic_acid
+    color: "#7a2f4c"
+    label: "Messenger RNA"
+  - id: drug
+    family: small_molecule
+    color: "#d9893b"
+    label: "Antibiotic"
   # --- Shared molecule classes -----------------------------------------------
   - id: nucleotide
     family: small_molecule
     color: "#d65a7a"
     label: "Nucleotides (ATP / ADP)"
+  - id: small_molecule
+    family: small_molecule
+    color: "#c9a27e"
+    label: "Small molecules"
   - id: lipid
     family: lipid
     color: "#e6d79c"

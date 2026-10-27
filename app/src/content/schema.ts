@@ -1,53 +1,147 @@
 import { z } from "zod";
 
-const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected #rrggbb");
+/** Schemas for the JSON compiled by pipeline/atlas_pipeline/compile.py and build_molecule.py. */
 
-export const PaletteSchema = z
-  .object({
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected #rrggbb");
+const vec3 = z.tuple([z.number(), z.number(), z.number()]);
+
+const Source = z.object({
+  citation: z.string(),
+  doi: z.string().optional(),
+  pmid: z.number().optional(),
+  url: z.string().optional(),
+});
+
+export const FactSchema = z.object({
+  statement: z.string(),
+  unit: z.string().optional(),
+  value: z.number().optional(),
+  range: z.tuple([z.number(), z.number()]).optional(),
+  tolerance: z.number().optional(),
+  measure: z.string().optional(),
+  source: Source.optional(),
+  by_organism: z.record(z.string(), z.object({ value: z.number(), source: Source })).optional(),
+});
+export type Fact = z.infer<typeof FactSchema>;
+
+const RegistryRef = z.object({
+  id: z.string(),
+  number: z.number().int(),
+  title: z.string(),
+  status: z.enum(["available", "locked"]),
+});
+export type RegistryRef = z.infer<typeof RegistryRef>;
+
+export const CodexIndexSchema = z.object({
+  schema: z.literal("atlas.codex/1"),
+  palette: z.object({
     background: hex,
     outline: hex,
-    families: z.record(z.string(), hex),
-    keys: z
-      .array(z.object({ id: z.string(), family: z.string(), color: hex, label: z.string() }))
-      .max(16, "the impostor shader holds at most 16 palette entries"),
-  })
-  .superRefine((p, ctx) => {
-    for (const k of p.keys) {
-      if (!(k.family in p.families)) {
-        ctx.addIssue({ code: "custom", message: `palette key ${k.id}: unknown family ${k.family}` });
-      }
-    }
-  });
-export type Palette = z.infer<typeof PaletteSchema>;
+    accent: hex,
+    colors: z.record(z.string(), hex),
+    labels: z.record(z.string(), z.string()),
+  }),
+  entries: z.array(RegistryRef.extend({ thumbnail: z.string().optional() })),
+  chapters: z.array(z.object({ id: z.string(), title: z.string(), entries: z.array(z.string()) })),
+  scale: z.record(z.string(), FactSchema),
+});
+export type CodexIndex = z.infer<typeof CodexIndexSchema>;
 
-/** meta.json written by pipeline/atlas_pipeline/build_molecule.py */
-export const MoleculeMetaSchema = z.object({
-  schema: z.literal("atlas.molecule/1"),
+const Predict = z.object({
+  question: z.string(),
+  options: z.array(z.string()).min(2),
+  answer: z.number().int().min(0),
+  reveal: z.string(),
+});
+
+export const EntrySchema = z.object({
+  schema: z.literal("atlas.entry/1"),
   id: z.string(),
-  name: z.string(),
+  number: z.number().int(),
+  title: z.string(),
+  subtitle: z.string().nullish(),
+  types: z.array(z.string()),
+  wonder: z.object({ text: z.string(), fact: z.string() }).nullish(),
+  habitat: z.string().nullish(),
+  zoom_trail: z.array(RegistryRef),
+  related: z.array(RegistryRef),
+  default_variant: z.string(),
+  variants: z.array(
+    z.object({ id: z.string(), label: z.string(), organism: z.string(), pdb: z.string(), pack: z.string() }),
+  ),
+  parts: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      note: z.string().nullish(),
+      label: z.boolean(),
+      color: hex.nullable(),
+    }),
+  ),
+  groups: z.array(z.object({ id: z.string(), parts: z.array(z.string()) })),
+  stats: z.array(
+    z.object({ label: z.string(), measure: z.string().optional(), unit: z.string().optional(), fact: z.string().optional() }),
+  ),
+  facts: z.record(z.string(), FactSchema),
+  default_view: z.string(),
+  views: z.array(z.object({ id: z.string(), label: z.string() })),
+  tour: z.array(
+    z.object({
+      id: z.string(),
+      view: z.string(),
+      lod: z.number().int().min(0),
+      title: z.string(),
+      text: z.string(),
+      predict: Predict.optional(),
+    }),
+  ),
+});
+export type Entry = z.infer<typeof EntrySchema>;
+export type TourStop = Entry["tour"][number];
+
+const ResolvedView = z.object({
+  id: z.string(),
+  target: vec3,
+  direction: vec3,
+  up: vec3,
+  extent: z.tuple([z.number(), z.number()]),
+  clip: z.tuple([z.number(), z.number(), z.number(), z.number()]).nullable(),
+  ink: z.string(),
+});
+
+/** meta.json written per variant by build_molecule.py */
+export const MoleculeMetaSchema = z.object({
+  schema: z.literal("atlas.molecule/2"),
+  id: z.string(),
+  entry: z.string(),
+  variant: z.string(),
   units: z.literal("angstrom"),
-  frame: z.object({ description: z.string() }),
   source: z.object({
     pdb_id: z.string(),
     title: z.string(),
     organism: z.string(),
+    method: z.string(),
+    resolution: z.number().nullable(),
     doi: z.string(),
     citation_title: z.string(),
+    journal: z.string(),
     year: z.number(),
     revision_date: z.string(),
     sha256: z.string(),
     license: z.string(),
     url: z.string(),
   }),
-  palette_keys: z.array(z.string()),
-  chains: z.array(
+  roles: z.array(z.string()),
+  parts: z.array(
     z.object({
       id: z.string(),
-      label_id: z.string(),
-      entity: z.string(),
-      description: z.string(),
-      polymer: z.boolean(),
-      role: z.string(),
+      atoms: z.number().int(),
+      roles: z.array(z.string()).optional(),
+      chains: z.array(z.string()).optional(),
+      instances: z.number().int().optional(),
+      centroid: vec3.optional(),
+      radius: z.number().optional(),
+      anchors: z.array(z.array(z.number()).length(6)).optional(),
     }),
   ),
   lods: z.array(
@@ -60,58 +154,9 @@ export const MoleculeMetaSchema = z.object({
     }),
   ),
   counts: z.record(z.string(), z.number()),
-  measures: z.object({
-    c_ring_subunits: z.number(),
-    f1_diameter: z.number(),
-    f1_axis_tilt_deg: z.number(),
-    f1_center_y: z.number(),
-    c_ring_outer_diameter: z.number(),
-    height: z.number(),
-    y_min: z.number(),
-    y_max: z.number(),
-    bounding_radius: z.number(),
-  }),
-  completeness: z.record(z.string(), z.number()),
+  measures: z.record(z.string(), z.object({ value: z.number(), unit: z.string(), method: z.string() })),
+  views: z.array(ResolvedView.extend({ label: z.string(), kind: z.enum(["elevation", "slice"]) })),
+  orbit: z.array(ResolvedView.extend({ angle: z.number() })),
 });
 export type MoleculeMeta = z.infer<typeof MoleculeMetaSchema>;
-
-export const ViewId = z.enum(["side", "top", "membrane"]);
-export type ViewId = z.infer<typeof ViewId>;
-
-/** A chapter is a data pack: entities + an authored tour. New chapter = new YAML, not new code. */
-export const ChapterSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  audience: z.string(),
-  campbell_units: z.array(z.string()),
-  entities: z.array(
-    z.object({
-      id: z.string(),
-      label: z.string(),
-      kind: z.enum(["molecule", "membrane", "organelle", "cell"]),
-      scale_band: z.enum(["um", "nm", "angstrom"]),
-      pack: z.string(),
-      organism: z.string(),
-      facts: z.string().optional(),
-    }),
-  ),
-  tour: z.array(
-    z.object({
-      id: z.string(),
-      entity: z.string(),
-      view: ViewId,
-      lod: z.number().int().min(0),
-      title: z.string(),
-      body: z.string(),
-      predict: z
-        .object({
-          question: z.string(),
-          options: z.array(z.string()).min(2),
-          answer: z.number().int().min(0),
-          reveal: z.string(),
-        })
-        .optional(),
-    }),
-  ),
-});
-export type Chapter = z.infer<typeof ChapterSchema>;
+export type ResolvedView = z.infer<typeof ResolvedView>;

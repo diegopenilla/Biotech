@@ -1,22 +1,30 @@
+import { invalidate, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import {
   BufferAttribute,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
   Matrix4,
+  Ray,
   Sphere,
   Vector3,
   Vector4,
   type Camera,
+  type DataTexture,
+  type Intersection,
   type Mesh,
+  type Raycaster,
   type WebGLRenderer,
 } from "three";
 import type { SpherePack } from "../io/spherePack";
 import { createSphereImpostorMaterial, DISABLED_CLIP, type ImpostorStyle } from "./impostor/SphereImpostorMaterial";
+import { pickSphere } from "./pick";
 
 const QUAD = new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]);
 const _viewport = new Vector4();
 const _modelView = new Matrix4();
+const _inverse = new Matrix4();
+const _ray = new Ray();
 const _center = new Vector3();
 const _normal = new Vector3();
 
@@ -48,28 +56,63 @@ function buildGeometry(pack: SpherePack): InstancedBufferGeometry {
 
 export interface SpherePackMeshProps {
   pack: SpherePack;
+  /** Coarser pack used for picking (one bead per residue). */
+  pickPack: SpherePack;
   style: ImpostorStyle;
+  table: DataTexture;
   /** Model-space clip plane (Å); spheres with dot(xyz, n) > w are removed. */
   clip?: Vector4 | null;
   cullBuried?: boolean;
+  onPointerMove?: (e: ThreeEvent<PointerEvent>) => void;
+  onPointerOut?: (e: ThreeEvent<PointerEvent>) => void;
+  onClick?: (e: ThreeEvent<MouseEvent>) => void;
+  meshRef?: React.RefObject<Mesh | null>;
 }
 
-export function SpherePackMesh({ pack, style, clip = null, cullBuried = true }: SpherePackMeshProps) {
+export function SpherePackMesh({
+  pack,
+  pickPack,
+  style,
+  table,
+  clip = null,
+  cullBuried = true,
+  onPointerMove,
+  onPointerOut,
+  onClick,
+  meshRef: externalRef,
+}: SpherePackMeshProps) {
   const geometry = useMemo(() => buildGeometry(pack), [pack]);
-  const material = useMemo(() => createSphereImpostorMaterial(style), [style]);
+  const material = useMemo(() => createSphereImpostorMaterial(style, table), [style, table]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   useEffect(() => () => material.dispose(), [material]);
+  const localRef = useRef<Mesh>(null);
+  const meshRef = externalRef ?? localRef;
+  const cull = cullBuried && !clip; // a clip plane exposes the interior, so buried atoms must be drawn
 
   useEffect(() => {
     material.uniforms.uClip.value.copy(clip ?? DISABLED_CLIP);
-    // A clip plane exposes the interior, so buried atoms must be drawn.
-    material.uniforms.uCullBuried.value = cullBuried && !clip ? 1 : 0;
+    material.uniforms.uCullBuried.value = cull ? 1 : 0;
     // AO was baked for the intact molecule; on a cut face it only adds speckle, so slabs are drawn flat.
     material.uniforms.uAOStrength.value = clip ? 0 : style.aoStrength;
     material.uniforms.uShade.value = clip ? 0 : style.shade;
-  }, [material, clip, cullBuried, style]);
+    invalidate();
+  }, [material, clip, cull, style]);
 
-  const meshRef = useRef<Mesh>(null);
+  // Picking: R3F pointer events (and later XR controller rays) call this instead of
+  // testing the billboard quads. Uses the residue beads, respecting clip and culling.
+  useEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    mesh.raycast = (raycaster: Raycaster, intersects: Intersection[]) => {
+      _inverse.copy(mesh.matrixWorld).invert();
+      _ray.copy(raycaster.ray).applyMatrix4(_inverse);
+      const hit = pickSphere(pickPack, _ray.origin, _ray.direction, clip, cull);
+      if (!hit) return;
+      const point = _ray.at(hit.t, new Vector3()).applyMatrix4(mesh.matrixWorld);
+      intersects.push({ distance: raycaster.ray.origin.distanceTo(point), point, object: mesh, instanceId: hit.index });
+    };
+  }, [meshRef, pickPack, clip, cull]);
+
   const onBeforeRender = (renderer: WebGLRenderer, _scene: unknown, camera: Camera) => {
     const u = material.uniforms;
     renderer.getCurrentViewport(_viewport);
@@ -92,6 +135,14 @@ export function SpherePackMesh({ pack, style, clip = null, cullBuried = true }: 
   };
 
   return (
-    <mesh ref={meshRef} geometry={geometry} material={material} onBeforeRender={onBeforeRender} />
+    <mesh
+      ref={meshRef}
+      geometry={geometry}
+      material={material}
+      onBeforeRender={onBeforeRender}
+      onPointerMove={onPointerMove}
+      onPointerOut={onPointerOut}
+      onClick={onClick}
+    />
   );
 }
