@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
@@ -24,6 +24,14 @@ export function CodexPage({ store }: { store: CodexStore }) {
   const { molecule, error } = usePackMolecule(store);
   const [sheetOpen, setSheetOpen] = useState(false);
   const turn = store((s) => s.turn);
+  const select = store((s) => s.select);
+  useEffect(() => {
+    // Escape lets go of the selected part, wherever focus is (inside a dialog it closes the dialog instead).
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && !(e.target instanceof Element && e.target.closest("dialog")) && select(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [select]);
   return (
     <div className="codex">
       <main className="spread">

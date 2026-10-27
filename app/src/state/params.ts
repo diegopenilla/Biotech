@@ -43,3 +43,11 @@ export function readParams(search = window.location.search): Params {
 }
 
 export const params = readParams();
+
+/** Link to another entry: keeps this session's flags (persist, flat, …) but not this entry's view. */
+export function entryHref(id: string, search = window.location.search): string {
+  const q = new URLSearchParams(search);
+  for (const k of ["variant", "view", "lod", "stop"]) q.delete(k);
+  q.set("entry", id);
+  return `?${q.toString()}`;
+}

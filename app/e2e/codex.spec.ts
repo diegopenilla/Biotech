@@ -118,6 +118,74 @@ test("live words, labels, parts list and model are linked", async ({ page }) => 
   await expect(page.locator(".live-word[data-part='c-ring']")).toHaveClass(/lit/);
 });
 
+test("a selected part can be let go, so the whole model is in full colour again", async ({ page }) => {
+  await openView(page, "entry=atp-synthase");
+  await waitForLabels(page);
+  const { items, canvas } = await labels(page);
+  const ring = items.find((l) => l.part === "c-ring")!;
+  const row = page.locator(".part[data-part='c-ring']");
+  const selected = () => storeState<string | null>(page, "s.selected");
+
+  // Parts list: a second click lets go.
+  await row.click();
+  expect(await selected()).toBe("c-ring");
+  await expect(row).toHaveAttribute("aria-pressed", "true");
+  await row.click();
+  expect(await selected()).toBe(null);
+  await expect(row).toHaveAttribute("aria-pressed", "false");
+
+  // Margin label: same.
+  const label = page.locator("g.leader-label[data-part='c-ring'] text");
+  await label.click();
+  expect(await selected()).toBe("c-ring");
+  await label.click();
+  expect(await selected()).toBe(null);
+
+  // Model: a second click on the part lets go; dragging across it (an orbit) does not.
+  await page.mouse.click(canvas.x + ring.ax, canvas.y + ring.ay);
+  await expect.poll(selected).toBe("c-ring");
+  await page.mouse.move(canvas.x + ring.ax, canvas.y + ring.ay);
+  await page.mouse.down();
+  await page.mouse.move(canvas.x + ring.ax + 40, canvas.y + ring.ay, { steps: 4 });
+  await page.mouse.up();
+  expect(await selected()).toBe("c-ring");
+  await waitForLabels(page);
+  const { items: moved } = await labels(page);
+  const ringNow = moved.find((l) => l.part === "c-ring")!;
+  const other = moved.find((l) => l.part !== "c-ring")!;
+  await page.mouse.click(canvas.x + ringNow.ax, canvas.y + ringNow.ay);
+  await expect.poll(selected).toBe(null);
+
+  // A click on the bare paper lets go, and every part is back to full colour.
+  await row.click();
+  expect(await selected()).toBe("c-ring");
+  const paper = await page.evaluate(({ x0, y0, w, h }) => {
+    for (let y = 40; y < h - 40; y += 20) {
+      for (let x = w / 2 - 120; x < w / 2 + 120; x += 20) {
+        const el = document.elementFromPoint(x0 + x, y0 + y);
+        if (el?.tagName === "CANVAS" && (window as any).__atlas.pick(x, y) === null) return [x0 + x, y0 + y];
+      }
+    }
+    return null;
+  }, { x0: canvas.x, y0: canvas.y, w: canvas.w, h: canvas.h });
+  expect(paper, "a spot of bare paper beside the model").not.toBeNull();
+  await page.mouse.click(paper![0], paper![1]);
+  await expect.poll(selected).toBe(null);
+  await expect(page.locator("g.leader-label.dim")).toHaveCount(0);
+  await expect(page.locator(".part.lit")).toHaveCount(0);
+  await page.waitForTimeout(500);
+  const ink = inkAround(await screenshotPng(page), canvas.x + other.ax, canvas.y + other.ay);
+  await row.click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(500);
+  const dimmed = inkAround(await screenshotPng(page), canvas.x + other.ax, canvas.y + other.ay);
+  expect(dimmed, "selecting dims the other parts").toBeLessThan(ink * 0.75);
+
+  // Escape lets go too, wherever focus is.
+  await page.keyboard.press("Escape");
+  expect(await selected()).toBe(null);
+});
+
 test("studies, Reset and the shareable hash", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await expect(page.locator(".reset")).toHaveCount(0);
@@ -185,6 +253,46 @@ test("reduced motion: views change without camera flights", async ({ page }) => 
   await page.waitForTimeout(50);
   const cam = (await page.evaluate(() => (window as any).__atlas.camera())) as { az: number };
   expect(cam.az).toBeCloseTo(90, 0);
+});
+
+test("Contents lists every entry by name and opens the ready ones", async ({ page }) => {
+  await openView(page, "entry=atp-synthase");
+  const entries: { id: string; title: string; status: string }[] = codexIndex().entries;
+  await expect(page.locator(".related .locked").first()).not.toContainText("?"); // named, not a riddle
+  await page.locator(".part[data-part='c-ring']").click();
+
+  const open = page.getByRole("button", { name: "Contents" });
+  const dialog = page.getByRole("dialog", { name: "Contents" });
+  await open.click();
+  await expect(dialog).toBeVisible();
+  for (const e of entries) {
+    const card = dialog.locator(`.entry-card[data-entry='${e.id}']`);
+    await expect(card).toContainText(e.title);
+    expect(await card.evaluate((el) => el.tagName), `${e.id} opens only when ready`).toBe(e.status === "available" ? "A" : "DIV");
+  }
+  await expect(dialog.locator(".entry-card[aria-current='page']")).toHaveAttribute("data-entry", "atp-synthase");
+
+  // Search by name or number.
+  const search = dialog.getByRole("searchbox", { name: "Find an entry" });
+  await search.fill("ribo");
+  await expect(dialog.locator(".entry-card")).toHaveCount(1);
+  await search.fill("012");
+  await expect(dialog.locator(".entry-card")).toHaveText(/Mitochondrion/);
+  await search.fill("zzz");
+  await expect(dialog.locator(".empty")).toBeVisible();
+  await search.fill("");
+
+  // Escape closes the contents and leaves the selected part alone.
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect(await storeState(page, "s.selected")).toBe("c-ring");
+
+  // A ready entry opens, keeping the session's flags.
+  await open.click();
+  await dialog.locator(".entry-card[data-entry='ribosome']").click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator("h1")).toHaveText("Ribosome");
+  expect(new URL(page.url()).searchParams.get("persist")).toBe("0");
 });
 
 test("a second entry renders through the same components", async ({ page }) => {

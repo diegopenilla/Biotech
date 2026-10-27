@@ -105,6 +105,29 @@ a {
 
 /* ---- header ---------------------------------------------------------------- */
 
+.entry-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contents-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.contents-open:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
 .entry-number {
   font-family: var(--serif);
   font-size: 15px;
@@ -463,7 +486,191 @@ a {
 }
 
 .related .locked {
+  color: var(--ink-2);
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---- contents: every entry in the codex ------------------------------------------------- */
+
+dialog.contents {
+  width: min(880px, calc(100vw - 32px));
+  max-height: min(86vh, 860px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--grain), var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(60, 40, 20, 0.28);
+}
+
+dialog.contents::backdrop {
+  background: rgba(43, 33, 24, 0.32);
+}
+
+.contents-inner {
+  padding: 26px 30px 30px;
+}
+
+.contents header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+}
+
+.contents h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.contents header p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.contents .close {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink-2);
+}
+
+.contents .close:hover {
+  background: rgba(255, 250, 240, 0.7);
+  color: var(--ink);
+}
+
+.contents input[type="search"] {
+  width: 100%;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.6);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.contents input[type="search"]:focus-visible {
+  outline: 2px solid var(--sanguine);
+  outline-offset: 1px;
+}
+
+.contents section {
+  margin-top: 22px;
+}
+
+.contents h3 {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.contents ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-card {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(255, 250, 240, 0.45);
+}
+
+a.entry-card:hover {
+  border-color: var(--ink-2);
+  background: rgba(255, 250, 240, 0.85);
+}
+
+.entry-card.current {
+  border-color: var(--sanguine);
+}
+
+.entry-card .thumb {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 34px;
   color: var(--rule);
+}
+
+.entry-card .thumb img {
+  max-width: 100%;
+  max-height: 96px;
+  object-fit: contain;
+}
+
+.entry-card .number {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--sepia);
+}
+
+.entry-card .title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.entry-card .state {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.entry-card.current .state {
+  color: var(--sanguine);
+}
+
+.entry-card.locked {
+  border-style: dashed;
+  background: none;
+  cursor: default;
+}
+
+.entry-card.locked .thumb {
+  border: 1px dashed var(--rule);
+  border-radius: 8px;
+}
+
+.entry-card.locked .number,
+.entry-card.locked .title {
+  opacity: 0.55;
+}
+
+.contents .empty {
+  margin: 22px 0 0;
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--ink-2);
 }
 
 /* ---- specimen ------------------------------------------------------------------------- */
@@ -899,6 +1106,28 @@ a {
 
   .leader-label text {
     font-size: 15px;
+  }
+
+  dialog.contents {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .contents-inner {
+    padding: 18px 16px 28px;
+  }
+
+  .contents h2 {
+    font-size: 28px;
+  }
+
+  .contents ul {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
 

@@ -4,7 +4,7 @@ import { labelColumn, layoutLabels, type LabelInput } from "./labels";
 
 /**
  * Handwritten labels in the specimen's margins with ink leader lines to their parts.
- * Hovering a label lights the part (and its live words); clicking selects it.
+ * Hovering a label lights the part (and its live words); clicking selects it, clicking again lets go.
  */
 export function LeaderLabels({
   store,
@@ -29,7 +29,7 @@ export function LeaderLabels({
     [labels, width, height, narrow],
   );
   const lit = hovered ?? selected;
-  const { hover, select } = store.getState();
+  const { hover, toggle } = store.getState();
 
   return (
     <svg
@@ -49,7 +49,7 @@ export function LeaderLabels({
             data-side={l.side}
             onMouseEnter={() => hover(l.part)}
             onMouseLeave={() => hover(null)}
-            onClick={() => select(l.part)}
+            onClick={() => toggle(l.part)}
           >
             <line x1={l.x} y1={l.y} x2={l.ax} y2={l.ay} pathLength={1} />
             <circle cx={l.ax} cy={l.ay} r={2.4} />

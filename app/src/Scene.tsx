@@ -114,6 +114,7 @@ export function Scene(p: SceneProps) {
           }}
           onPointerOut={() => p.onHover(null)}
           onClick={(e) => {
+            if (e.delta > 2) return; // the end of an orbit drag, not a click
             const part = partAt(e);
             if (part) p.onSelect(part);
           }}

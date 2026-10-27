@@ -130,6 +130,8 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
         flat
         dpr={params.ortho ? 1 : [1, 2]}
         gl={{ antialias: true }}
+        // A click on the paper (not a drag) lets go of the selected part.
+        onPointerMissed={(e) => e.type === "click" && s.select(null)}
       >
         <PaperBackground hex={pal.background} />
         <XR store={xrStore}>
@@ -150,7 +152,7 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
             onCam={s.setCam}
             onOrbiting={s.setOrbiting}
             onHover={s.hover}
-            onSelect={s.select}
+            onSelect={s.toggle}
             onScale={params.ui ? onScale : undefined}
             onLabels={params.ui ? onLabels : undefined}
           />

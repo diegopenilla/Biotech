@@ -41,6 +41,8 @@ export interface CodexState extends ViewState {
   goToStop(i: number): void;
   hover(part: string | null): void;
   select(part: string | null): void;
+  /** Select a part, or clear the selection when that part is already selected. */
+  toggle(part: string): void;
   frame(part: string): void;
   toggleKey(open?: boolean): void;
   setOrbiting(o: boolean): void;
@@ -122,6 +124,7 @@ export function createCodexStore(index: CodexIndex, entry: Entry, initial: Parti
       if (next !== discovered) writePersisted(persist, next);
       set({ selected: part, discovered: next, pulse: { part, nonce: ++nonce } });
     },
+    toggle: (part) => get().select(get().selected === part ? null : part),
     frame: (part) => {
       get().select(part);
       set({ focus: { part, nonce: ++nonce } });

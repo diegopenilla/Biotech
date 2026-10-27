@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import type { Entry, Fact, TourStop } from "../content/schema";
 import type { CodexStore } from "../state/codex";
+import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
+import { Contents, entryNumber } from "./Contents";
 
 /** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   return (
     <div className="ledger">
-      <EntryHeader entry={entry} />
+      <EntryHeader store={store} entry={entry} />
       <TourRibbon store={store} />
       <Narrative store={store} />
       <StatsLedger entry={entry} molecule={molecule} />
@@ -26,12 +28,15 @@ function sourceHref(f: Fact): string | undefined {
   return src.url;
 }
 
-function EntryHeader({ entry }: { entry: Entry }) {
+function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
   const wonder = entry.wonder;
   const wonderFact = wonder ? entry.facts[wonder.fact] : undefined;
   return (
     <header className="entry-header">
-      <div className="entry-number">№ {String(entry.number).padStart(3, "0")}</div>
+      <div className="entry-topline">
+        <div className="entry-number">{entryNumber(entry.number)}</div>
+        <Contents store={store} />
+      </div>
       <h1>{entry.title}</h1>
       {entry.subtitle && <p className="subtitle">{entry.subtitle}</p>}
       <ul className="types" aria-label="Type">
@@ -209,8 +214,9 @@ function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | n
 function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const lit = store((s) => s.hovered ?? s.selected);
+  const selected = store((s) => s.selected);
   const found = store((s) => s.discovered[s.entry.id]);
-  const { hover, select } = store.getState();
+  const { hover, toggle } = store.getState();
   const present = new Set(molecule?.meta.parts.filter((p) => p.atoms > 0).map((p) => p.id) ?? []);
   const parts = entry.parts.filter((p) => present.has(p.id));
   const discovered = parts.filter((p) => found?.includes(p.id)).length;
@@ -251,8 +257,8 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
               onMouseLeave={() => hover(null)}
               onFocus={() => hover(p.id)}
               onBlur={() => hover(null)}
-              onClick={() => select(p.id)}
-              aria-pressed={lit === p.id}
+              onClick={() => toggle(p.id)}
+              aria-pressed={selected === p.id}
             >
               <span className="swatch" style={{ background: p.color ?? undefined }} aria-hidden />
               <span className="name">{p.name}</span>
@@ -284,12 +290,12 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
           <span>Related</span>
           {entry.related.map((r) =>
             r.status === "available" ? (
-              <a key={r.id} href={`?entry=${r.id}`}>
-                № {String(r.number).padStart(3, "0")} {r.title}
+              <a key={r.id} href={entryHref(r.id)}>
+                {entryNumber(r.number)} {r.title}
               </a>
             ) : (
               <span key={r.id} className="locked" title="Not yet in the codex">
-                № {String(r.number).padStart(3, "0")} ?
+                {entryNumber(r.number)} {r.title}
               </span>
             ),
           )}
