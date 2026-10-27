@@ -17,6 +17,7 @@ fell back to English. Packs (app/public/packs/) hold no text and serve every lan
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -25,6 +26,7 @@ import yaml
 
 from . import content
 from .build_molecule import OUT, build_variant
+from .i18n import PSEUDO, entry_units, index_units, pseudo_document
 from .content import (
     APP_PUBLIC, CONTENT, available_entries, codex, compiled_locales, entry_text, facts, locales, palette,
     palette_colors, recipe, stat_id, types_vocab,
@@ -49,10 +51,25 @@ def _stat(s: dict) -> dict:
     return out
 
 
+def _localize(doc: dict, lang: str, units) -> dict:
+    if lang == locales()["source"]:
+        return doc
+    if lang == PSEUDO:
+        doc = copy.deepcopy(doc)  # the source document shares cached content objects
+        return pseudo_document(doc, units(doc))
+    raise NotImplementedError(f"no translation overlays yet for {lang}")
+
+
 def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None) -> dict:
-    lang = lang or locales()["source"]
-    if lang != locales()["source"]:
-        raise NotImplementedError("translations are compiled from overlays (atlas_pipeline.i18n)")
+    return _localize(_source_entry(entry_id, packs_root), lang or locales()["source"], entry_units)
+
+
+def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
+    return _localize(_source_index(), lang or locales()["source"], index_units)
+
+
+def _source_entry(entry_id: str, packs_root: Path) -> dict:
+    lang = locales()["source"]
     rec = recipe(entry_id)
     text = entry_text(entry_id)
     colors = palette_colors()
@@ -110,10 +127,8 @@ def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None
     }
 
 
-def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
-    lang = lang or locales()["source"]
-    if lang != locales()["source"]:
-        raise NotImplementedError("translations are compiled from overlays (atlas_pipeline.i18n)")
+def _source_index() -> dict:
+    lang = locales()["source"]
     p = palette()
     entries = []
     for e in codex()["entries"]:
@@ -126,8 +141,9 @@ def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
         "schema": "atlas.codex/2",
         "lang": lang,
         "i18n": SOURCE_I18N,
+        # The language picker's choices.
         "locales": [{k: x[k] for k in ("id", "name", "dir", "visibility")}
-                    for x in locales()["locales"] if x["visibility"] != "hidden"],
+                    for x in locales()["locales"] if x["visibility"] in ("live", "beta")],
         "palette": {
             "background": p["background"],
             "outline": p["outline"],

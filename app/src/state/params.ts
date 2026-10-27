@@ -4,9 +4,11 @@
  *   ortho=1  ui=0 (specimen only)  flat=1 (no halo/AO/shade/fog/seams)  halo=0  cull=0
  *   xremu=1 (emulated Meta Quest 3)  persist=0 (no localStorage)  motion=0 (no camera flights)
  *   draft=1 (open a locked entry compiled with `compile --draft`, to preview it while writing)
+ *   lang=<id> (language; also chosen in the page's language menu, and kept on entry links)
  */
 export interface Params {
   entry: string | null;
+  lang: string | null;
   variant: string | null;
   view: string | null;
   lod: number | null;
@@ -29,6 +31,7 @@ export function readParams(search = window.location.search): Params {
   const flat = flag("flat", false);
   return {
     entry: q.get("entry"),
+    lang: q.get("lang"),
     variant: q.get("variant"),
     view: q.get("view"),
     lod: num("lod"),

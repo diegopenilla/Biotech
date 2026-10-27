@@ -2,12 +2,14 @@ import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../content/load";
 import type { CodexIndex } from "../content/schema";
+import { t } from "../i18n";
+import { fold, paddedNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 
 type IndexEntry = CodexIndex["entries"][number];
 
-export const entryNumber = (n: number) => `№ ${String(n).padStart(3, "0")}`;
+export const entryNumber = (n: number) => t("entry.number", { number: paddedNumber(n) });
 
 /**
  * The codex's table of contents: every registered entry, chapter by chapter (in zoom
@@ -29,13 +31,20 @@ export function Contents({ store }: { store: CodexStore }) {
         title: c.title,
         entries: c.entries.map((id) => byId.get(id)).filter((e) => e !== undefined),
       })),
-      ...(rest.length ? [{ id: "more", title: index.chapters.length ? "More entries" : "Entries", entries: rest }] : []),
+      ...(rest.length
+        ? [{ id: "more", title: t(index.chapters.length ? "contents.more" : "contents.all"), entries: rest }]
+        : []),
     ];
   }, [index]);
 
-  const q = query.trim().toLowerCase();
+  // Accent- and case-insensitive; a bare number finds its entry ("12" or "012").
+  const q = fold(query.trim());
+  const digits = /^\d+$/.test(q) ? Number(q) : null;
   const visible = groups
-    .map((g) => ({ ...g, entries: g.entries.filter((e) => `${entryNumber(e.number)} ${e.title}`.toLowerCase().includes(q)) }))
+    .map((g) => ({
+      ...g,
+      entries: g.entries.filter((e) => e.number === digits || fold(`${entryNumber(e.number)} ${e.title}`).includes(q)),
+    }))
     .filter((g) => g.entries.length);
   const ready = index.entries.filter((e) => e.status === "available").length;
   const close = () => dialog.current?.close();
@@ -46,7 +55,7 @@ export function Contents({ store }: { store: CodexStore }) {
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
           <path d="M2 3.5h10M2 7h10M2 10.5h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
-        Contents
+        {t("contents.open")}
       </button>
       {createPortal(
         <dialog
@@ -58,11 +67,9 @@ export function Contents({ store }: { store: CodexStore }) {
         >
           <div className="contents-inner">
             <header>
-              <h2 id="contents-title">Contents</h2>
-              <p>
-                {ready} of {index.entries.length} entries ready to open
-              </p>
-              <button className="close" onClick={close} aria-label="Close contents">
+              <h2 id="contents-title">{t("contents.title")}</h2>
+              <p>{t("contents.ready", { ready, total: index.entries.length })}</p>
+              <button className="close" onClick={close} aria-label={t("contents.close")}>
                 ×
               </button>
             </header>
@@ -70,8 +77,8 @@ export function Contents({ store }: { store: CodexStore }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find an entry by name or №"
-              aria-label="Find an entry"
+              placeholder={t("contents.search")}
+              aria-label={t("contents.searchLabel")}
             />
             {visible.map((g) => (
               <section key={g.id} aria-label={g.title}>
@@ -85,7 +92,7 @@ export function Contents({ store }: { store: CodexStore }) {
                 </ul>
               </section>
             ))}
-            {!visible.length && <p className="empty">No entry matches “{query.trim()}”.</p>}
+            {!visible.length && <p className="empty">{t("contents.empty", { query: query.trim() })}</p>}
           </div>
         </dialog>,
         document.body,
@@ -103,7 +110,7 @@ function EntryCard({ entry, current, onCurrent }: { entry: IndexEntry; current: 
       </span>
       <span className="number">{entryNumber(entry.number)}</span>
       <span className="title">{entry.title}</span>
-      {(current || locked) && <span className="state">{current ? "Open now" : "Not yet in the codex"}</span>}
+      {(current || locked) && <span className="state">{t(current ? "contents.current" : "contents.locked")}</span>}
     </>
   );
   if (locked) {

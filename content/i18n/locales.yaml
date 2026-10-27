@@ -6,6 +6,8 @@
 # visibility: live    offered in the language picker
 #             beta    offered, with a "translation in review" note
 #             hidden  not compiled or offered (work in progress)
+#             pseudo  compiled, never offered: open with ?lang=xx to test layout and find
+#                     untranslated text (atlas_pipeline/i18n.py)
 source: en
 locales:
   - { id: en, name: "English", dir: ltr, visibility: live }
@@ -13,3 +15,4 @@ locales:
   - { id: pt-BR, name: "Português (Brasil)", dir: ltr, visibility: hidden }
   - { id: fr, name: "Français", dir: ltr, visibility: hidden }
   - { id: de, name: "Deutsch", dir: ltr, visibility: hidden }
+  - { id: xx, name: "Pseudo", dir: ltr, visibility: pseudo }

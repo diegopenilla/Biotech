@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
+import { parse } from "yaml";
 
 /** The `/*` block of public/_headers (Cloudflare Pages' format), so `vite preview` serves what production does. */
 function siteHeaders(): Record<string, string> {
@@ -18,10 +19,21 @@ function siteHeaders(): Record<string, string> {
   return headers;
 }
 
+/** Languages the pipeline compiles (content/i18n/locales.yaml): the source first, never the hidden ones. */
+function compiledLocales() {
+  const file = parse(readFileSync(new URL("../content/i18n/locales.yaml", import.meta.url), "utf8"));
+  const all: { id: string; dir: string; visibility: string }[] = file.locales;
+  const source = all.find((l) => l.id === file.source)!;
+  return [source, ...all.filter((l) => l !== source)]
+    .filter((l) => l.visibility !== "hidden")
+    .map(({ id, dir, visibility }) => ({ id, dir, visibility }));
+}
+
 export default defineConfig({
   plugins: [react()],
   define: {
     __BUILD_ID__: JSON.stringify(process.env.CF_PAGES_COMMIT_SHA?.slice(0, 12) ?? Date.now().toString(36)),
+    __LOCALES__: JSON.stringify(compiledLocales()),
   },
   // The XR emulator (iwer devui/sem) and drei's stats-gl pin older three versions; force one copy.
   resolve: { dedupe: ["three"] },

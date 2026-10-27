@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
 import { loadEntry, loadIndex } from "./content/load";
+import { initI18n, t } from "./i18n";
+import { negotiate } from "./i18n/negotiate";
 import { createCodexStore, type CodexStore } from "./state/codex";
 import { params } from "./state/params";
 import { parseHash, syncHash } from "./state/urlHash";
@@ -11,7 +13,11 @@ import { parseHash, syncHash } from "./state/urlHash";
  * which molecule it is showing: every entry is data under public/codex and public/packs.
  */
 async function boot(): Promise<CodexStore> {
-  const lang = "en";
+  const locale = negotiate(params.lang, navigator.languages ?? [navigator.language]);
+  await initI18n(locale.id);
+  document.documentElement.lang = locale.id;
+  document.documentElement.dir = locale.dir;
+  const lang = locale.id;
   const index = await loadIndex(lang);
   const hash = parseHash();
   const available = index.entries.filter((e) => e.status === "available").map((e) => e.id);
@@ -19,6 +25,7 @@ async function boot(): Promise<CodexStore> {
   const known = params.draft ? index.entries.map((e) => e.id) : available;
   const entryId = requested && known.includes(requested) ? requested : available[0];
   const entry = await loadEntry(entryId, lang);
+  document.title = t("app.title", { title: entry.title });
 
   const fromHash = hash.entry === undefined || hash.entry === entryId ? hash : {};
   const variant = params.variant ?? fromHash.variant;
@@ -50,7 +57,7 @@ export function App() {
       .then((store) => setState({ store }))
       .catch((e: unknown) => setState({ error: String(e) }));
   }, []);
-  if (state.error) return <div className="error">Could not open the codex: {state.error}</div>;
-  if (!state.store) return <div className="loading">Opening the codex…</div>;
+  if (state.error) return <div className="error">{t("app.error", { error: state.error })}</div>;
+  if (!state.store) return <div className="loading">{t("app.loading")}</div>;
   return params.ui ? <CodexPage store={state.store} /> : <BareSpecimen store={state.store} />;
 }

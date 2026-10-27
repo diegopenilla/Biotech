@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../i18n";
 import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
@@ -35,15 +36,15 @@ export function CodexPage({ store }: { store: CodexStore }) {
   return (
     <div className="codex">
       <main className="spread">
-        <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label="Ledger">
+        <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label={t("page.ledger")}>
           <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-expanded={sheetOpen}>
-            <span className="sr">{sheetOpen ? "Collapse notes" : "Expand notes"}</span>
+            <span className="sr">{t(sheetOpen ? "page.notesCollapse" : "page.notesExpand")}</span>
           </button>
           <Ledger store={store} molecule={molecule} />
         </section>
         <section
           className="page page-right"
-          aria-label="Specimen. Arrow keys turn it."
+          aria-label={t("page.specimen")}
           tabIndex={0}
           onKeyDown={(e) => {
             const d = KEY_TURN[e.key];
@@ -59,7 +60,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
               <OrbitStrip store={store} molecule={molecule} />
             </Specimen>
           ) : (
-            <div className="loading">{error ? `Could not load the specimen: ${error}` : "Inking the specimen…"}</div>
+            <div className="loading">{error ? t("page.specimenError", { error }) : t("page.specimenLoading")}</div>
           )}
         </section>
       </main>

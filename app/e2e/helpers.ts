@@ -82,3 +82,61 @@ export function storeState<T>(page: Page, pick: string): Promise<T> {
     return new Function("s", `return ${expr}`)(s);
   }, pick) as Promise<T>;
 }
+
+export interface PlacedLabel {
+  part: string;
+  ax: number;
+  ay: number;
+  x1: number;
+  y1: number;
+  box: { x: number; y: number; w: number; h: number };
+}
+
+/** The leader labels as drawn: anchor, leader start and text box, in canvas px. */
+export async function labelGeometry(page: Page): Promise<{ items: PlacedLabel[]; canvas: { x: number; y: number; w: number; h: number } }> {
+  return page.evaluate(() => {
+    const svg = document.querySelector("svg.leaders") as SVGSVGElement;
+    const r = svg.getBoundingClientRect();
+    const items = [...svg.querySelectorAll("g.leader-label")].map((g) => {
+      const line = g.querySelector("line")!;
+      const circle = g.querySelector("circle")!;
+      const b = (g.querySelector("text") as SVGTextElement).getBBox();
+      return {
+        part: g.getAttribute("data-part")!,
+        ax: Number(circle.getAttribute("cx")),
+        ay: Number(circle.getAttribute("cy")),
+        x1: Number(line.getAttribute("x1")),
+        y1: Number(line.getAttribute("y1")),
+        box: { x: b.x, y: b.y, w: b.width, h: b.height },
+      };
+    });
+    return { items, canvas: { x: r.x, y: r.y, w: r.width, h: r.height } };
+  });
+}
+
+export function leadersCross(a: PlacedLabel, b: PlacedLabel): boolean {
+  const o = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) =>
+    Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+  return (
+    o(a.x1, a.y1, a.ax, a.ay, b.x1, b.y1) * o(a.x1, a.y1, a.ax, a.ay, b.ax, b.ay) < 0 &&
+    o(b.x1, b.y1, b.ax, b.ay, a.x1, a.y1) * o(b.x1, b.y1, b.ax, b.ay, a.ax, a.ay) < 0
+  );
+}
+
+/** Every label inside the canvas, no two text boxes overlapping, no two leaders crossing. */
+export function expectTidyLabels({ items, canvas }: Awaited<ReturnType<typeof labelGeometry>>) {
+  for (const l of items) {
+    expect(l.box.x, `${l.part} starts inside the canvas`).toBeGreaterThanOrEqual(0);
+    expect(l.box.y).toBeGreaterThanOrEqual(0);
+    expect(l.box.x + l.box.w, `${l.part} ends inside the canvas`).toBeLessThanOrEqual(canvas.w + 1);
+    expect(l.box.y + l.box.h).toBeLessThanOrEqual(canvas.h + 1);
+  }
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i].box, b = items[j].box;
+      const overlap = a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      expect(overlap, `${items[i].part} / ${items[j].part} overlap`).toBe(false);
+      expect(leadersCross(items[i], items[j]), `${items[i].part} / ${items[j].part} leaders cross`).toBe(false);
+    }
+  }
+}

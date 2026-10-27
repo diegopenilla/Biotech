@@ -453,7 +453,7 @@ function placeAnchors(
       const score = facing + 0.6 * outward;
       if (!best || score > best.score) best = { score, x, y };
     }
-    if (best) out.push({ part: part.id, text: part.name, ax: best.x, ay: best.y });
+    if (best) out.push({ part: part.id, text: part.name, short: part.short, ax: best.x, ay: best.y });
   }
   return out;
 }

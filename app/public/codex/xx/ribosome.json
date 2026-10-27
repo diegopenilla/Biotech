@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.molecular-machine.label",
+   "types.translation.label",
+   "variants.ecoli.label",
+   "views.side.label",
+   "views.trna-slice.label",
+   "parts.rrna-16s.name",
+   "parts.rrna-16s.note",
+   "parts.proteins-30s.name",
+   "parts.rrna-23s-5s.name",
+   "parts.rrna-23s-5s.note",
+   "parts.proteins-50s.name",
+   "parts.trnas.name",
+   "parts.trnas.note",
+   "parts.mrna.name",
+   "parts.paromomycin.name",
+   "parts.paromomycin.note",
+   "parts.polyamines.name",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.trna_count.label",
+   "tour.two-subunits.title",
+   "tour.two-subunits.text",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "ribosome",
+ "number": 60,
+ "title": "⦃Ŕíbóšómé~~~~⦄",
+ "subtitle": "⦃Ţhé máçhíñé ţháţ ŕéádš mŔÑÁ áñd búíldš pŕóţéíñš~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "translation",
+   "label": "⦃Ţŕáñšláţíóñ~~~~~⦄"
+  }
+ ],
+ "wonder": null,
+ "habitat": "⦃Çýţóplášm · évéŕý lívíñg çéll~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "⦃É. çólí 70Š~~~~~⦄",
+   "organism": "escherichia_coli",
+   "pdb": "7K00",
+   "pack": "packs/ribosome/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rrna-16s",
+   "name": "⦃16Š ŕŔÑÁ~~~~⦄",
+   "short": null,
+   "note": "⦃Šmáll šúbúñíţ: déçódéš ţhé mŔÑÁ~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e2869f"
+  },
+  {
+   "id": "proteins-30s",
+   "name": "⦃šmáll-šúbúñíţ pŕóţéíñš~~~~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#8d7cc0"
+  },
+  {
+   "id": "rrna-23s-5s",
+   "name": "⦃23Š + 5Š ŕŔÑÁ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Láŕgé šúbúñíţ: fóŕmš pépţídé bóñdš~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#efb3c0"
+  },
+  {
+   "id": "proteins-50s",
+   "name": "⦃láŕgé-šúbúñíţ pŕóţéíñš~~~~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#b9addc"
+  },
+  {
+   "id": "trnas",
+   "name": "⦃ţŔÑÁš~~⦄",
+   "short": null,
+   "note": "⦃Íñ ţhé Á, P áñd É šíţéš~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "mrna",
+   "name": "⦃mŔÑÁ~~⦄",
+   "short": null,
+   "note": null,
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "paromomycin",
+   "name": "⦃páŕómómýçíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Áñ áñţíbíóţíç bóúñd áţ ţhé déçódíñg šíţé~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#d9893b"
+  },
+  {
+   "id": "polyamines",
+   "name": "⦃pólýámíñéš~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "ions",
+   "name": "⦃íóñš~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "small-subunit",
+   "parts": [
+    "rrna-16s",
+    "proteins-30s"
+   ]
+  },
+  {
+   "id": "large-subunit",
+   "parts": [
+    "rrna-23s-5s",
+    "proteins-50s"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "trna_count",
+   "label": "⦃ţŔÑÁš bóúñd~~~~~⦄",
+   "measure": "trna_count"
+  }
+ ],
+ "facts": {},
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "trna-slice",
+   "label": "⦃Šlíçé béţwééñ ţhé šúbúñíţš~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó šúbúñíţš, móšţlý ŔÑÁ~~~~~~~~~~⦄",
+   "text": "⦃Ţhé šmáll šúbúñíţ, búílţ áŕóúñd {rrna-16s}, ŕéádš ţhé {mrna}. Ţhé láŕgé šúbúñíţ, búílţ áŕóúñd {rrna-23s-5s}, jóíñš ámíñó áçídš délívéŕéd bý {trnas}. Pŕóţéíñš šúçh áš {proteins-50s} šíţ móšţlý óñ ţhé óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

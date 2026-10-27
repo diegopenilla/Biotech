@@ -15,9 +15,15 @@ export function labelColumn(width: number): number {
 export interface LabelInput {
   part: string;
   text: string;
+  /** A shorter name to use when the full one does not fit its column. */
+  short?: string | null;
   /** Anchor on screen, px. */
   ax: number;
   ay: number;
+  /** Lines of text after fitting (fitLabel); one line of `text` if absent. */
+  lines?: string[];
+  /** Height of the drawn text, px (taller when wrapped); the gap minus 2 if absent. */
+  height?: number;
 }
 
 export interface PlacedLabel extends LabelInput {
@@ -25,6 +31,80 @@ export interface PlacedLabel extends LabelInput {
   /** Where the label text sits (x is the leader's end next to the text). */
   x: number;
   y: number;
+}
+
+export interface FittedLabel {
+  lines: string[];
+  /** Drawn smaller (CSS class "small", 85%) to fit. */
+  small: boolean;
+}
+
+const SMALL = 0.85;
+const SOFT_HYPHEN = "\u00ad";
+
+/**
+ * Fit a label's name into its margin column. Longer languages need this: German compounds,
+ * French and Portuguese phrases. In order, the first that fits wins:
+ *   1. the full name on one line
+ *   2. the short name (if the entry gives one) on one line
+ *   3. two lines, broken at spaces, hyphens or soft hyphens (U+00AD, shown as "-" only at a break)
+ *   4. the same at 85% size
+ *   5. one line at 85%, cut with an ellipsis (the full name stays in the label's tooltip)
+ * `measure` returns a string's width at full size, px.
+ */
+export function fitLabel(text: string, short: string | null | undefined, maxWidth: number,
+                         measure: (s: string) => number): FittedLabel {
+  const clean = (s: string) => s.replaceAll(SOFT_HYPHEN, "");
+  for (const name of short && short !== text ? [text, short] : [text]) {
+    if (measure(clean(name)) <= maxWidth) return { lines: [clean(name)], small: false };
+  }
+  const base = short || text;
+  for (const small of [false, true]) {
+    const width = small ? maxWidth / SMALL : maxWidth;
+    const lines = wrap(base, width, measure);
+    if (lines && lines.length <= 2) return { lines, small };
+  }
+  const width = maxWidth / SMALL;
+  let cut = clean(base);
+  while (cut.length > 1 && measure(`${cut}…`) > width) cut = cut.slice(0, -1);
+  return { lines: [`${cut.trimEnd()}…`], small: true };
+}
+
+/** Greedy line breaking at spaces, after hyphens and at soft hyphens; null if a piece is too wide. */
+function wrap(text: string, width: number, measure: (s: string) => number): string[] | null {
+  // Pieces end where a line may break; `sep` is what joins a piece to the next on one line.
+  const pieces: { text: string; sep: string }[] = [];
+  let cur = "";
+  for (const ch of text) {
+    if (ch === " ") {
+      if (cur) pieces.push({ text: cur, sep: " " });
+      cur = "";
+    } else if (ch === "-" || ch === SOFT_HYPHEN) {
+      pieces.push({ text: cur + (ch === "-" ? "-" : ""), sep: "" });
+      if (ch === SOFT_HYPHEN) pieces[pieces.length - 1].sep = SOFT_HYPHEN;
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur) pieces.push({ text: cur, sep: "" });
+
+  const lines: string[] = [];
+  let line = "";
+  let soft = false; // the line so far ends at a soft hyphen
+  for (const [i, p] of pieces.entries()) {
+    const join = i === 0 || !line ? "" : pieces[i - 1].sep === " " ? " " : "";
+    const candidate = line + join + p.text;
+    if (!line || measure(candidate) <= width) {
+      if (measure(p.text) > width) return null;
+      line = candidate;
+    } else {
+      if (measure(p.text) > width) return null;
+      lines.push(soft ? `${line}-` : line);
+      line = p.text;
+    }
+    soft = p.sep === SOFT_HYPHEN;
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
 export interface LayoutOptions {
@@ -45,16 +125,26 @@ function segmentsCross(a: PlacedLabel, b: PlacedLabel): boolean {
   return o1 * o2 < 0 && o3 * o4 < 0;
 }
 
-function stack(labels: PlacedLabel[], o: LayoutOptions) {
-  labels.sort((a, b) => a.ay - b.ay);
-  const top = o.margin;
-  const bottom = o.height - o.margin;
+const heightOf = (l: PlacedLabel, gap: number) => l.height ?? gap - 2;
+
+/** Centre-to-centre distance two neighbouring labels need: at least the gap, and never touching. */
+const spacing = (a: PlacedLabel, b: PlacedLabel, gap: number) =>
+  Math.max(gap, (heightOf(a, gap) + heightOf(b, gap)) / 2 + 2);
+
+/** Place labels in order of `target` (their anchors, or their current slots), keeping them apart. */
+function stack(labels: PlacedLabel[], o: LayoutOptions, target: (l: PlacedLabel) => number) {
+  labels.sort((a, b) => target(a) - target(b));
+  // Keep tall (wrapped) labels' edges, not just their centres, within the margins.
+  const half = (l: PlacedLabel) => Math.max(0, (heightOf(l, o.gap) - o.gap) / 2);
   labels.forEach((l, i) => {
-    l.y = Math.max(Math.min(Math.max(l.ay, top), bottom), i ? labels[i - 1].y + o.gap : top);
+    const top = o.margin + half(l);
+    const bottom = o.height - o.margin - half(l);
+    l.y = Math.max(Math.min(Math.max(target(l), top), bottom), i ? labels[i - 1].y + spacing(labels[i - 1], l, o.gap) : top);
   });
   for (let i = labels.length - 1; i >= 0; i--) {
-    const limit = i === labels.length - 1 ? bottom : labels[i + 1].y - o.gap;
-    if (labels[i].y > limit) labels[i].y = limit;
+    const l = labels[i];
+    const limit = i === labels.length - 1 ? o.height - o.margin - half(l) : labels[i + 1].y - spacing(l, labels[i + 1], o.gap);
+    if (l.y > limit) l.y = limit;
   }
 }
 
@@ -65,21 +155,27 @@ export function layoutLabels(inputs: LabelInput[], o: LayoutOptions): PlacedLabe
     sides[side].push({ ...l, side, x: side === "left" ? o.column : o.width - o.column, y: l.ay });
   }
   for (const group of Object.values(sides)) {
-    stack(group, o);
-    // Untangle: swap the slots of any two crossing leaders until none cross.
-    for (let pass = 0; pass < group.length * group.length; pass++) {
-      let swapped = false;
-      for (let i = 0; i < group.length; i++) {
-        for (let j = i + 1; j < group.length; j++) {
-          if (segmentsCross(group[i], group[j])) {
-            const y = group[i].y;
-            group[i].y = group[j].y;
-            group[j].y = y;
-            swapped = true;
+    stack(group, o, (l) => l.ay);
+    // Untangle: swap the slots of any two crossing leaders until none cross. Labels of
+    // different heights (wrapped names) then get re-spaced in their new order.
+    for (let round = 0; round < 4; round++) {
+      let swappedAny = false;
+      for (let pass = 0; pass < group.length * group.length; pass++) {
+        let swapped = false;
+        for (let i = 0; i < group.length; i++) {
+          for (let j = i + 1; j < group.length; j++) {
+            if (segmentsCross(group[i], group[j])) {
+              const y = group[i].y;
+              group[i].y = group[j].y;
+              group[j].y = y;
+              swapped = swappedAny = true;
+            }
           }
         }
+        if (!swapped) break;
       }
-      if (!swapped) break;
+      if (!swappedAny) break;
+      stack(group, o, (l) => l.y);
     }
   }
   return [...sides.left, ...sides.right];

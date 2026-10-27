@@ -73,6 +73,22 @@ CI (`.github/workflows/ci.yml`) runs the pipeline tests and the build + Playwrig
 
 Screenshots from a test run go to `app/test-results/shots/`; `docs/codex/` changes only with `UPDATE_DOCS=1`.
 
+## Languages
+
+English is the source; other languages overlay it (see `content/i18n/locales.yaml`).
+- **Interface text** lives in `app/src/i18n/catalogs/<lang>.json`, read with `t(key, vars)`. Messages use a small ICU subset: `{name}` and `{n, plural, one {…} other {…}}`. Numbers and units go through `Intl` (`app/src/i18n/format.ts`).
+- **Page text** is compiled per language into `app/public/codex/<lang>/`.
+- **Choosing a language:** the app takes `?lang=`, else the browser's language, else English. The menu next to Contents appears once more than one language is live.
+
+`?lang=xx` is a pseudo-locale for testing. Every interface string shows as `⟦…⟧` and every page string as `⦃…⦄`, 40% longer, accented, and with German number formatting. `e2e/i18n.spec.ts` fails if any text on the page escapes the brackets, or if longer labels overflow or tangle. A TypeScript-AST scan also fails on any hard-coded word in a component. Mark deliberate exceptions with `// i18n-ignore`, and provenance quoted as published with `translate="no"`.
+
+Leader labels fit their margin column in this order:
+1. the full name;
+2. the entry's `short` name;
+3. two lines, broken at spaces, hyphens or soft hyphens;
+4. 85% size;
+5. an ellipsis, with the full name in the tooltip.
+
 ## Privacy
 
 The free app is for every age, including children under 13, so it is private by construction:

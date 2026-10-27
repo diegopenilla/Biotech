@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import type { Entry, Fact, TourStop } from "../content/schema";
+import type { CodexIndex, Entry, Fact, TourStop } from "../content/schema";
+import { currentLang, t } from "../i18n";
+import { formatRange, quantity, formatNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
@@ -31,15 +33,22 @@ function sourceHref(f: Fact): string | undefined {
 function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
   const wonder = entry.wonder;
   const wonderFact = wonder ? entry.facts[wonder.fact] : undefined;
+  const index = store((s) => s.index);
   return (
     <header className="entry-header">
       <div className="entry-topline">
         <div className="entry-number">{entryNumber(entry.number)}</div>
+        <LanguageMenu index={index} />
         <Contents store={store} />
       </div>
+      {entry.i18n.status !== "source" && entry.i18n.status !== "reviewed" && (
+        <p className="review-badge" title={t("entry.reviewNote")}>
+          {t("entry.reviewBadge")}
+        </p>
+      )}
       <h1>{entry.title}</h1>
       {entry.subtitle && <p className="subtitle">{entry.subtitle}</p>}
-      <ul className="types" aria-label="Type">
+      <ul className="types" aria-label={t("entry.types")}>
         {entry.types.map((t) => (
           <li key={t.id}>{t.label}</li>
         ))}
@@ -48,15 +57,15 @@ function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
         <p className="wonder">
           {wonder.text}
           {wonderFact && (
-            <a className="cite" href={sourceHref(wonderFact)} target="_blank" rel="noreferrer" title={wonderFact.source?.citation}>
-              source
+            <a className="cite" data-cite href={sourceHref(wonderFact)} target="_blank" rel="noreferrer" title={wonderFact.source?.citation}>
+              {t("entry.source")}
             </a>
           )}
         </p>
       )}
       {entry.habitat && (
         <p className="habitat">
-          <span>Habitat</span> {entry.habitat}
+          <span>{t("entry.habitat")}</span> {entry.habitat}
         </p>
       )}
     </header>
@@ -69,20 +78,18 @@ function TourRibbon({ store }: { store: CodexStore }) {
   const goToStop = store((s) => s.goToStop);
   if (entry.tour.length < 2) return null;
   return (
-    <nav className="tour-ribbon" aria-label="Tour">
+    <nav className="tour-ribbon" aria-label={t("tour.nav")}>
       <ol>
-        {entry.tour.map((t, i) => (
-          <li key={t.id} className={i === stop ? "current" : i < stop ? "done" : ""}>
-            <button onClick={() => goToStop(i)} aria-current={i === stop ? "step" : undefined} title={t.title}>
+        {entry.tour.map((s, i) => (
+          <li key={s.id} className={i === stop ? "current" : i < stop ? "done" : ""}>
+            <button onClick={() => goToStop(i)} aria-current={i === stop ? "step" : undefined} title={s.title}>
               <span className="dot" />
-              <span className="sr">{`Stop ${i + 1}: ${t.title}`}</span>
+              <span className="sr">{t("tour.stop", { n: i + 1, title: s.title })}</span>
             </button>
           </li>
         ))}
       </ol>
-      <span className="tour-count">
-        {stop + 1} / {entry.tour.length}
-      </span>
+      <span className="tour-count">{t("tour.count", { n: stop + 1, total: entry.tour.length })}</span>
     </nav>
   );
 }
@@ -92,24 +99,24 @@ const LIVE = /\{([a-z0-9-]+)(?:\|([^}]*))?\}/g;
 function Narrative({ store }: { store: CodexStore }) {
   const entry = store((s) => s.entry);
   const stop = store((s) => s.stop);
-  const t = entry.tour[stop];
-  if (!t) return null;
+  const here = entry.tour[stop];
+  if (!here) return null;
   const pieces: (string | { part: string; text: string })[] = [];
   let last = 0;
-  for (const m of t.text.matchAll(LIVE)) {
-    pieces.push(t.text.slice(last, m.index));
+  for (const m of here.text.matchAll(LIVE)) {
+    pieces.push(here.text.slice(last, m.index));
     const part = entry.parts.find((p) => p.id === m[1]);
     pieces.push({ part: m[1], text: m[2] ?? part?.name ?? m[1] });
     last = m.index! + m[0].length;
   }
-  pieces.push(t.text.slice(last));
+  pieces.push(here.text.slice(last));
   return (
     <section className="narrative" aria-live="polite">
-      <h2>{t.title}</h2>
+      <h2>{here.title}</h2>
       <p>
         {pieces.map((p, i) => (typeof p === "string" ? p : <LiveWord key={i} store={store} part={p.part} text={p.text} />))}
       </p>
-      {t.predict && <MarginQuestion key={t.id} predict={t.predict} />}
+      {here.predict && <MarginQuestion key={here.id} predict={here.predict} />}
     </section>
   );
 }
@@ -128,7 +135,7 @@ function LiveWord({ store, part, text }: { store: CodexStore; part: string; text
       onFocus={() => hover(part)}
       onBlur={() => hover(null)}
       onClick={() => frame(part)}
-      aria-label={`${text}: show on the model`}
+      aria-label={t("tour.liveWord", { name: text })}
     >
       {text}
     </button>
@@ -146,10 +153,10 @@ function MarginQuestion({ predict }: { predict: NonNullable<TourStop["predict"]>
         </span>
         {predict.question}
       </p>
-      <div className="options" role="group" aria-label="Your prediction">
+      <div className="options" role="group" aria-label={t("tour.prediction")}>
         {predict.options.map((o, i) => (
           <button
-            key={o}
+            key={i}
             onClick={() => setChoice(i)}
             aria-pressed={choice === i}
             className={choice === null ? "" : i === predict.answer ? "right" : i === choice ? "wrong" : ""}
@@ -163,17 +170,18 @@ function MarginQuestion({ predict }: { predict: NonNullable<TourStop["predict"]>
   );
 }
 
+/** A measured or cited value. Measures are in Å; unit "nm" shows them in nanometres. */
 function formatValue(v: number, unit?: string): string {
-  if (unit === "nm") return `${(v / 10).toFixed(1)} nm`;
-  return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  if (unit === "nm") return quantity(v / 10, "nm", 1);
+  return formatNumber(v, Number.isInteger(v) ? 0 : 1);
 }
 
 function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
   if (!entry.stats.length) return null;
   const organism = molecule?.meta.source.organism;
   return (
-    <section className="stats" aria-label="Stats">
-      <h3>Measurements</h3>
+    <section className="stats" aria-label={t("stats.label")}>
+      <h3>{t("stats.label")}</h3>
       <table>
         <tbody>
           {entry.stats.map((s) => {
@@ -187,18 +195,18 @@ function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | n
               <tr key={s.id}>
                 <th>{s.label}</th>
                 <td className="value">
-                  {m ? formatValue(m.value, s.unit) : f?.range ? `${f.range[0]}–${f.range[1]} ${s.unit_label ?? ""}`.trim() : "—"}
+                  {m ? formatValue(m.value, s.unit) : f?.range ? formatRange(f.range[0], f.range[1], s.unit_label) : "—"}
                 </td>
                 <td className="lit">
                   {f && (
                     <a href={sourceHref(f)} target="_blank" rel="noreferrer" title={f.statement}>
-                      {lit !== undefined && m ? `lit. ${formatValue(lit, s.unit)}` : "source"}
-                      {ok === true && <span className="ok" aria-label="matches"> ✓</span>}
+                      {lit !== undefined && m ? t("stats.literature", { value: formatValue(lit, s.unit) }) : t("stats.source")}
+                      {ok === true && <span className="ok" aria-label={t("stats.matches")}> ✓</span>}
                     </a>
                   )}
                   {!f && m && molecule && (
-                    <a href={molecule.meta.source.url} target="_blank" rel="noreferrer" title={m.method}>
-                      model
+                    <a href={molecule.meta.source.url} target="_blank" rel="noreferrer" title={m.method} data-cite>
+                      {t("stats.model")}
                     </a>
                   )}
                 </td>
@@ -223,27 +231,27 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   const [confirming, setConfirming] = useState(false);
   const resetProgress = store((s) => s.resetProgress);
   return (
-    <section className="parts" aria-label="Parts">
+    <section className="parts" aria-label={t("parts.label")}>
       <h3>
-        Parts <span className="found">{discovered} of {parts.length} found</span>
+        {t("parts.label")} <span className="found">{t("parts.found", { found: discovered, total: parts.length })}</span>
       </h3>
       {discovered > 0 && (
         <div className="progress-reset">
           {confirming ? (
             <>
-              <span>Forget the parts you found on this device?</span>
+              <span>{t("parts.resetAsk")}</span>
               <button
                 onClick={() => {
                   resetProgress();
                   setConfirming(false);
                 }}
               >
-                Forget
+                {t("parts.resetForget")}
               </button>
-              <button onClick={() => setConfirming(false)}>Keep</button>
+              <button onClick={() => setConfirming(false)}>{t("parts.resetKeep")}</button>
             </>
           ) : (
-            <button onClick={() => setConfirming(true)}>Reset progress</button>
+            <button onClick={() => setConfirming(true)}>{t("parts.reset")}</button>
           )}
         </div>
       )}
@@ -277,24 +285,28 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
   return (
     <footer className="sources">
       <a href={s.url} target="_blank" rel="noreferrer">
-        PDB {s.pdb_id}
+        {t("sources.pdb", { id: s.pdb_id })}
       </a>{" "}
-      · {s.method}
-      {s.resolution ? `, ${s.resolution} Å` : ""} · {s.citation_title} ({s.journal}, {s.year}) ·{" "}
+      {/* Provenance is quoted as published, in English. */}
+      <span lang="en" translate="no">
+        · {s.method}
+        {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""} · {s.citation_title} ({s.journal}, {s.year})
+      </span>{" "}
+      ·{" "}
       <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
-        doi
+        {t("sources.doi")}
       </a>{" "}
-      · {s.license}
+      · <span lang="en" translate="no">{s.license}</span>
       {entry.related.length > 0 && (
         <div className="related">
-          <span>Related</span>
+          <span>{t("sources.related")}</span>
           {entry.related.map((r) =>
             r.status === "available" ? (
               <a key={r.id} href={entryHref(r.id)}>
                 {entryNumber(r.number)} {r.title}
               </a>
             ) : (
-              <span key={r.id} className="locked" title="Not yet in the codex">
+              <span key={r.id} className="locked" title={t("sources.locked")}>
                 {entryNumber(r.number)} {r.title}
               </span>
             ),
@@ -302,5 +314,30 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
         </div>
       )}
     </footer>
+  );
+}
+
+/** The languages on offer; choosing one reloads the page in it, keeping the entry and the view. */
+function LanguageMenu({ index }: { index: CodexIndex }) {
+  if (index.locales.length < 2) return null;
+  const lang = currentLang();
+  return (
+    <label className="language">
+      <span className="sr">{t("entry.language")}</span>
+      <select
+        value={index.locales.some((l) => l.id === lang) ? lang : index.locales[0].id}
+        onChange={(e) => {
+          const q = new URLSearchParams(window.location.search);
+          q.set("lang", e.target.value);
+          window.location.assign(`?${q.toString()}${window.location.hash}`);
+        }}
+      >
+        {index.locales.map((l) => (
+          <option key={l.id} value={l.id} lang={l.id} translate="no">
+            {l.name}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

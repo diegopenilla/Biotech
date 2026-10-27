@@ -99,7 +99,7 @@ def types_vocab() -> dict[str, str]:
     return _load(CONTENT / "types.yaml")["types"]
 
 
-VISIBILITY = ("live", "beta", "hidden")
+VISIBILITY = ("live", "beta", "hidden", "pseudo")
 
 
 @cache

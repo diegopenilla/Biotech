@@ -1,51 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { codexIndex, hexRgb, openView, pixel, screenshotPng, sourceFiles, storeState, waitForLabels } from "./helpers";
+import {
+  codexIndex, expectTidyLabels, hexRgb, labelGeometry, openView, pixel, screenshotPng, sourceFiles, storeState, waitForLabels,
+} from "./helpers";
 
 /** Interaction tests for the Codex page: everything that shows a part is linked to everything else. */
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
 const BG = hexRgb(codexIndex().palette.background);
-
-interface PlacedLabel {
-  part: string;
-  ax: number;
-  ay: number;
-  x1: number;
-  y1: number;
-  box: { x: number; y: number; w: number; h: number };
-}
-
-async function labels(page: Page): Promise<{ items: PlacedLabel[]; canvas: { x: number; y: number; w: number; h: number } }> {
-  return page.evaluate(() => {
-    const svg = document.querySelector("svg.leaders") as SVGSVGElement;
-    const r = svg.getBoundingClientRect();
-    const items = [...svg.querySelectorAll("g.leader-label")].map((g) => {
-      const line = g.querySelector("line")!;
-      const circle = g.querySelector("circle")!;
-      const b = (g.querySelector("text") as SVGTextElement).getBBox();
-      return {
-        part: g.getAttribute("data-part")!,
-        ax: Number(circle.getAttribute("cx")),
-        ay: Number(circle.getAttribute("cy")),
-        x1: Number(line.getAttribute("x1")),
-        y1: Number(line.getAttribute("y1")),
-        box: { x: b.x, y: b.y, w: b.width, h: b.height },
-      };
-    });
-    return { items, canvas: { x: r.x, y: r.y, w: r.width, h: r.height } };
-  });
-}
-
-function cross(a: PlacedLabel, b: PlacedLabel): boolean {
-  const o = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) =>
-    Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
-  return (
-    o(a.x1, a.y1, a.ax, a.ay, b.x1, b.y1) * o(a.x1, a.y1, a.ax, a.ay, b.ax, b.ay) < 0 &&
-    o(b.x1, b.y1, b.ax, b.ay, a.x1, a.y1) * o(b.x1, b.y1, b.ax, b.ay, a.ax, a.ay) < 0
-  );
-}
 
 /** Mean distance from the paper colour in a ring around a point (skips the anchor dot itself). */
 function inkAround(png: ReturnType<typeof Object>, x: number, y: number): number {
@@ -73,30 +36,19 @@ test("labels name visible parts, don't overlap or cross, and stay on screen", as
   await openView(page, "entry=atp-synthase");
   await waitForLabels(page);
   await expect(page.locator(".key")).toHaveCount(0); // no colour key needed by default
-  const { items, canvas } = await labels(page);
-  expect(items.length).toBeGreaterThanOrEqual(6);
-  for (const l of items) {
+  const geometry = await labelGeometry(page);
+  expect(geometry.items.length).toBeGreaterThanOrEqual(6);
+  for (const l of geometry.items) {
     // The anchor really is on that part: picking there returns it.
     expect(await page.evaluate(([x, y]) => (window as any).__atlas.pick(x, y), [l.ax, l.ay])).toBe(l.part);
-    expect(l.box.x).toBeGreaterThanOrEqual(0);
-    expect(l.box.y).toBeGreaterThanOrEqual(0);
-    expect(l.box.x + l.box.w).toBeLessThanOrEqual(canvas.w + 1);
-    expect(l.box.y + l.box.h).toBeLessThanOrEqual(canvas.h + 1);
   }
-  for (let i = 0; i < items.length; i++) {
-    for (let j = i + 1; j < items.length; j++) {
-      const a = items[i].box, b = items[j].box;
-      const overlap = a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-      expect(overlap, `${items[i].part} / ${items[j].part} overlap`).toBe(false);
-      expect(cross(items[i], items[j]), `${items[i].part} / ${items[j].part} leaders cross`).toBe(false);
-    }
-  }
+  expectTidyLabels(geometry);
 });
 
 test("live words, labels, parts list and model are linked", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await waitForLabels(page);
-  const { items, canvas } = await labels(page);
+  const { items, canvas } = await labelGeometry(page);
   const other = items.find((l) => l.part !== "c-ring")!;
   const before = inkAround(await screenshotPng(page), canvas.x + other.ax, canvas.y + other.ay);
 
@@ -121,7 +73,7 @@ test("live words, labels, parts list and model are linked", async ({ page }) => 
 test("a selected part can be let go, so the whole model is in full colour again", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await waitForLabels(page);
-  const { items, canvas } = await labels(page);
+  const { items, canvas } = await labelGeometry(page);
   const ring = items.find((l) => l.part === "c-ring")!;
   const row = page.locator(".part[data-part='c-ring']");
   const selected = () => storeState<string | null>(page, "s.selected");
@@ -150,7 +102,7 @@ test("a selected part can be let go, so the whole model is in full colour again"
   await page.mouse.up();
   expect(await selected()).toBe("c-ring");
   await waitForLabels(page);
-  const { items: moved } = await labels(page);
+  const { items: moved } = await labelGeometry(page);
   const ringNow = moved.find((l) => l.part === "c-ring")!;
   const other = moved.find((l) => l.part !== "c-ring")!;
   await page.mouse.click(canvas.x + ringNow.ax, canvas.y + ringNow.ay);

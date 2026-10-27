@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { asset } from "../content/load";
+import { t } from "../i18n";
+import { formatNumber } from "../i18n/format";
 import { isAtBaseline, type CodexStore } from "../state/codex";
 import type { Molecule } from "../useMolecule";
 import { xrStore } from "./Specimen";
@@ -12,10 +14,10 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
   const meta = molecule.meta;
   const studies = [
     ...meta.views.map((v) => ({ id: v.id, label: names.get(v.id) ?? v.id, ink: v.ink })),
-    ...meta.orbit.slice(1).map((v) => ({ id: v.id, label: `${v.angle}°`, ink: v.ink })),
+    ...meta.orbit.slice(1).map((v) => ({ id: v.id, label: t("studies.angle", { angle: formatNumber(v.angle) }), ink: v.ink })),
   ];
   return (
-    <nav className="orbit-strip" aria-label="Studies">
+    <nav className="orbit-strip" aria-label={t("studies.label")}>
       {studies.map((s) => (
         <button
           key={s.id}
@@ -47,14 +49,14 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      window.prompt("Copy this link", window.location.href);
+      window.prompt(t("dock.copyPrompt"), window.location.href);
     }
   };
   const roles = molecule?.meta.roles ?? [];
   return (
     <div className="dock">
       {entry.variants.length > 1 && (
-        <div className="seg" role="radiogroup" aria-label="Organism">
+        <div className="seg" role="radiogroup" aria-label={t("dock.organism")}>
           {entry.variants.map((v) => (
             <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
               {v.label}
@@ -62,23 +64,23 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
           ))}
         </div>
       )}
-      <div className="seg" role="radiogroup" aria-label="Detail">
-        <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title="Every atom, as in the deposited structure">
-          Atoms
+      <div className="seg" role="radiogroup" aria-label={t("dock.detail")}>
+        <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
+          {t("dock.atoms")}
         </button>
-        <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title="One bead per residue: the shape from further away">
-          Residues
+        <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
+          {t("dock.residues")}
         </button>
       </div>
       <div className="dock-row">
         <button data-action="key" onClick={() => toggleKey()} aria-expanded={keyOpen}>
-          Key
+          {t("dock.key")}
         </button>
-        <button data-action="copy" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
-        <button data-action="vr" onClick={() => xrStore.enterVR()}>Enter VR</button>
+        <button data-action="copy" onClick={copy}>{t(copied ? "dock.copied" : "dock.copy")}</button>
+        <button data-action="vr" onClick={() => xrStore.enterVR()}>{t("dock.vr")}</button>
       </div>
       {keyOpen && (
-        <ul className="key" aria-label="Colour key">
+        <ul className="key" aria-label={t("dock.colourKey")}>
           {roles.map((r) => (
             <li key={r}>
               <span className="swatch" style={{ background: index.palette.colors[r] }} />
@@ -97,7 +99,7 @@ export function ResetButton({ store }: { store: CodexStore }) {
   if (!changed) return null;
   return (
     <button className="reset" onClick={reset}>
-      Reset view
+      {t("dock.resetView")}
     </button>
   );
 }
