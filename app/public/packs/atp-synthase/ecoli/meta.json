@@ -1,5 +1,5 @@
 {
- "schema": "atlas.molecule/2",
+ "schema": "atlas.molecule/3",
  "id": "atp-synthase/ecoli",
  "entry": "atp-synthase",
  "variant": "ecoli",
@@ -43,7 +43,9 @@
   "sha256": "13eb41cc714aa5d2244b5bb89e0f358afe0293c978bd33fa00150dea67f92a2d",
   "license": "CC0-1.0",
   "url": "https://www.rcsb.org/structure/6OQR",
-  "chain_selection": null
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
  },
  "roles": [
   "f1_alpha",
@@ -1429,7 +1431,6 @@
  "views": [
   {
    "id": "side",
-   "label": "Side",
    "kind": "elevation",
    "target": [
     -0.678,
@@ -1455,7 +1456,6 @@
   },
   {
    "id": "f1-slice",
-   "label": "Slice through F1",
    "kind": "slice",
    "target": [
     0.02,
@@ -1486,7 +1486,6 @@
   },
   {
    "id": "membrane-slice",
-   "label": "Slice through membrane",
    "kind": "slice",
    "target": [
     15.311,

@@ -13,6 +13,7 @@ families:
   protein_translation: "#9d8ac7"  # ribosome, translation factors
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
+  protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
   small_molecule: "#d65a7a"
   ion: "#9aa5b1"
 
@@ -80,6 +81,10 @@ keys:
     color: "#d9893b"
     label: "Antibiotic"
   # --- Shared molecule classes -----------------------------------------------
+  - id: protein
+    family: protein
+    color: "#a9b7c6"
+    label: "Proteins"
   - id: nucleotide
     family: small_molecule
     color: "#d65a7a"

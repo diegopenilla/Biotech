@@ -12,6 +12,25 @@ The pilot chapter is **The Powerhouse Zoom** (cell → mitochondrion → membran
 
 Add `content/entries/<id>/recipe.yaml` (which structures, roles, parts, frame, measures and views) and `entry.yaml` (title, narrative, stats, tour), then register it in `content/codex.yaml`.
 
+The scaffolder writes all three from a PDB ID:
+
+```bash
+cd pipeline
+../.venv/bin/python -m atlas_pipeline.new 4HHB --id hemoglobin --number 23 --title "Haemoglobin"
+../.venv/bin/python -m atlas_pipeline.compile --build --entry hemoglobin --draft   # then open ?entry=hemoglobin&draft=1
+```
+
+What the scaffolder produces:
+- A **buildable recipe**, with generic roles, one part per entity, a principal-axes frame and a side view.
+- A **draft page**, with every line to write marked `TODO`.
+- A **registry entry** in `content/codex.yaml`, marked `locked`.
+
+The build refuses an entry whose text still says TODO, so a draft can be previewed but not shipped. Draft output in `app/public` fails the tests on purpose: delete it, or finish the entry, before committing.
+
+**Crystal structures often deposit only part of the molecule.** 1HHO is half a haemoglobin and 1J4N is one quarter of an aquaporin. For these, set `assembly: "1"` on the variant (or pass `--assembly 1`) to build the biological assembly. Each copy becomes its own chain instance, and `meta.json` records the assembly.
+
+Chains deposited as one atom per residue stop the build unless the variant sets `coarse: true`; such chains are then drawn as residue beads.
+
 The pipeline compiles both into `app/public/codex/` and `app/public/packs/`. The app holds no molecule-specific code, and a test enforces it. The ribosome entry (PDB 7K00) was added this way.
 
 ## Layout

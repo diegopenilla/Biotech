@@ -15,7 +15,8 @@ async function boot(): Promise<CodexStore> {
   const hash = parseHash();
   const available = index.entries.filter((e) => e.status === "available").map((e) => e.id);
   const requested = params.entry ?? hash.entry;
-  const entryId = requested && available.includes(requested) ? requested : available[0];
+  const known = params.draft ? index.entries.map((e) => e.id) : available;
+  const entryId = requested && known.includes(requested) ? requested : available[0];
   const entry = await loadEntry(entryId);
 
   const fromHash = hash.entry === undefined || hash.entry === entryId ? hash : {};

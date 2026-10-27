@@ -1,5 +1,5 @@
 {
- "schema": "atlas.molecule/2",
+ "schema": "atlas.molecule/3",
  "id": "ribosome/ecoli",
  "entry": "ribosome",
  "variant": "ecoli",
@@ -43,7 +43,9 @@
   "sha256": "8d8b9af7a1c32db8c01782fa3c9a5f08643f3ea596c744fc0a14684fd140209e",
   "license": "CC0-1.0",
   "url": "https://www.rcsb.org/structure/7K00",
-  "chain_selection": null
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
  },
  "roles": [
   "rrna_small",
@@ -4423,7 +4425,6 @@
  "views": [
   {
    "id": "side",
-   "label": "Side",
    "kind": "elevation",
    "target": [
     4.864,
@@ -4449,7 +4450,6 @@
   },
   {
    "id": "trna-slice",
-   "label": "Slice between the subunits",
    "kind": "slice",
    "target": [
     0.295,

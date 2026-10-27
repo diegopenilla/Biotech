@@ -11,7 +11,6 @@ import json
 import re
 from pathlib import Path
 
-import gemmi
 import numpy as np
 import pytest
 from scipy.spatial import cKDTree
@@ -21,9 +20,10 @@ from atlas_pipeline import ink
 from atlas_pipeline.build_molecule import build_variant
 from atlas_pipeline.compile import compile_entry, compile_index, expected_outputs
 from atlas_pipeline.content import (
-    APP_PUBLIC, SOURCES, ContentError, _check_sourced, available_entries, entry_text, facts, palette_colors, recipe,
+    APP_PUBLIC, ContentError, _check_sourced, available_entries, entry_text, facts, palette_colors, recipe,
 )
 from atlas_pipeline.spk import FLAG_BURIED, SpherePack
+from independent import independent_heavy_atoms
 
 VARIANTS = [(e, v.id) for e in available_entries() for v in recipe(e).variants]
 IDS = [f"{e}/{v}" for e, v in VARIANTS]
@@ -47,11 +47,8 @@ def load_pack(path: Path) -> SpherePack:
 @pytest.mark.parametrize("key", VARIANTS, ids=IDS)
 def test_heavy_atom_count_matches_independent_parser(built, key):
     meta, out = built[key]
-    st = gemmi.read_structure(str(SOURCES / "pdb" / f"{meta['source']['pdb_id']}.cif.gz"))
-    st.remove_hydrogens()
-    st.remove_waters()
-    st.remove_alternative_conformations()
-    expected = sum(1 for ch in st[0] for res in ch for _ in res)
+    src = meta["source"]
+    expected = independent_heavy_atoms(src["pdb_id"], (src["assembly"] or {}).get("id"), src["chain_selection"])
     assert meta["counts"]["heavy_atoms"] == expected
     assert len(load_pack(out / "l0.spk")) == expected
 

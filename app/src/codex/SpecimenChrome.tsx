@@ -8,9 +8,10 @@ import { xrStore } from "./Specimen";
 export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: Molecule }) {
   const view = store((s) => s.view);
   const setView = store((s) => s.setView);
+  const names = new Map(store((s) => s.entry.views).map((v) => [v.id, v.label]));
   const meta = molecule.meta;
   const studies = [
-    ...meta.views.map((v) => ({ id: v.id, label: v.label, ink: v.ink })),
+    ...meta.views.map((v) => ({ id: v.id, label: names.get(v.id) ?? v.id, ink: v.ink })),
     ...meta.orbit.slice(1).map((v) => ({ id: v.id, label: `${v.angle}°`, ink: v.ink })),
   ];
   return (

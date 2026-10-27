@@ -43,7 +43,7 @@ def resolve(views: list[dict], orbit: dict, xyz, radii, masks) -> tuple[list[dic
     for v in views:
         if v["kind"] == "elevation":
             target, extent = _frame(xyz, radii, v["direction"], v["up"])
-            out.append({"id": v["id"], "label": v["label"], "kind": "elevation", "target": _r(target),
+            out.append({"id": v["id"], "kind": "elevation", "target": _r(target),
                         "direction": _r(basis(v["direction"], v["up"])[2]), "up": _r(v["up"]),
                         "extent": _r(extent), "clip": None})
             continue
@@ -63,7 +63,7 @@ def resolve(views: list[dict], orbit: dict, xyz, radii, masks) -> tuple[list[dic
         slab = (h <= w) & (h >= w - v.get("depth", 28))
         up = (0.0, 0.0, -1.0) if abs(n[1]) > 0.99 else (0.0, 1.0, 0.0)
         target, extent = _frame(xyz[slab], radii[slab], n, up, plane_point=w)
-        out.append({"id": v["id"], "label": v["label"], "kind": "slice", "target": _r(target),
+        out.append({"id": v["id"], "kind": "slice", "target": _r(target),
                     "direction": _r(n), "up": _r(up), "extent": _r(extent), "clip": _r([*n, w])})
 
     turns = []

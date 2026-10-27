@@ -115,6 +115,55 @@ def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
     return radii
 
 
+def bead_radius(res_name: str, heavy_atoms: int) -> float:
+    """Radius of a sphere with the residue's volume, inflated so neighbouring beads overlap."""
+    vol = RESIDUE_VOLUME.get(res_name, heavy_atoms * HEAVY_ATOM_VOLUME)
+    return BEAD_INFLATION * (3.0 * vol / (4.0 * np.pi)) ** (1.0 / 3.0)
+
+
+def read_atoms(cif: pdbx.CIFFile, var, where: str) -> tuple[struc.AtomArray, np.ndarray]:
+    """Model 1 as deposited, or the variant's biological assembly; plus each atom's copy number."""
+    fields = dict(model=1, use_author_fields=False, altloc="first", extra_fields=["auth_seq_id"])
+    if not var.assembly:
+        atoms = pdbx.get_structure(cif, **fields)
+        return atoms, np.zeros(atoms.array_length(), dtype=np.int64)
+    known = pdbx.list_assemblies(cif)
+    if var.assembly not in known:
+        raise ContentError(f"{where}: assembly {var.assembly!r} is not in {var.pdb} (has {sorted(map(str, known))})")
+    atoms = pdbx.get_assembly(cif, assembly_id=var.assembly, **fields)
+    return atoms, atoms.sym_id.astype(np.int64)
+
+
+def assembly_info(block, assembly_id: str | None) -> dict | None:
+    if assembly_id is None:
+        return None
+    a = block["pdbx_struct_assembly"]
+    row = list(a["id"].as_array()).index(assembly_id)
+    return {
+        "id": assembly_id,
+        "details": _clean(a["details"].as_array()[row]),
+        "oligomeric_count": int(a["oligomeric_count"].as_array()[row]),
+    }
+
+
+COARSE_FRACTION = 0.9
+
+
+def coarse_chains(atoms: struc.AtomArray, chains: dict[str, Chain]) -> list[str]:
+    """Polymer chains deposited with one atom per residue (Cα or P traces only)."""
+    out = []
+    for c, ch in chains.items():
+        if not ch.polymer:
+            continue
+        sel = atoms.chain_id == c
+        if not sel.any():
+            continue
+        per_residue = np.diff(np.append(struc.get_residue_starts(atoms[sel]), sel.sum()))
+        if len(per_residue) >= 5 and np.mean(per_residue == 1) >= COARSE_FRACTION:
+            out.append(c)
+    return out
+
+
 def selector_mask(sel: dict, info: dict[str, np.ndarray]) -> np.ndarray:
     """Atoms matching one part selector; its keys are combined with AND.
 
@@ -219,12 +268,21 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         if not chains:
             raise ContentError(f"{entry_id}/{variant_id}: chain selection {var.chains} matches no chain")
 
-    atoms = pdbx.get_structure(cif, model=1, use_author_fields=False, altloc="first", extra_fields=["auth_seq_id"])
-    atoms = atoms[(atoms.element != "H") & (atoms.element != "D") & np.isin(atoms.chain_id, list(chains))]
+    atoms, copy = read_atoms(cif, var, f"{entry_id}/{variant_id}")
+    keep_atoms = (atoms.element != "H") & (atoms.element != "D") & np.isin(atoms.chain_id, list(chains))
+    atoms, copy = atoms[keep_atoms], copy[keep_atoms]
 
-    chain_ids = list(chains)
-    chain_index = {c: i for i, c in enumerate(chain_ids)}
-    chain_idx = np.array([chain_index[c] for c in atoms.chain_id], dtype=np.uint16)
+    # A chain instance is a deposited chain, or one symmetry copy of it in an assembly
+    # (copies share label_asym_id, so the copy number is part of the identity).
+    if var.assembly:
+        instances = [(c, k) for k in np.unique(copy).tolist() for c in chains
+                     if np.any((atoms.chain_id == c) & (copy == k))]
+    else:
+        instances = [(c, 0) for c in chains]
+    if len(instances) > np.iinfo(np.uint16).max:
+        raise ContentError(f"{entry_id}/{variant_id}: {len(instances)} chain instances exceed the pack format")
+    chain_index = {key: i for i, key in enumerate(instances)}
+    chain_idx = np.array([chain_index[key] for key in zip(atoms.chain_id.tolist(), copy.tolist())], dtype=np.uint16)
     role = np.array([chains[c].role for c in atoms.chain_id])
     auth = np.array([chains[c].auth_id for c in atoms.chain_id])
     hetero = ~np.array([chains[c].polymer for c in atoms.chain_id])
@@ -240,6 +298,14 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     part_ids = rec.part_ids()
 
     radii = atom_radii(atoms)
+    coarse = coarse_chains(atoms, chains)
+    if coarse and not var.coarse:
+        names = ", ".join(sorted({chains[c].auth_id for c in coarse}))
+        raise ContentError(f"{entry_id}/{variant_id}: chains {names} have one atom per residue (Cα-only); "
+                           "set `coarse: true` on the variant to draw them as residue beads")
+    if coarse:
+        sel = np.isin(atoms.chain_id, list(coarse))
+        radii[sel] = [bead_radius(r, 1) for r in atoms.res_name[sel]]
     src = atoms.coord.astype(np.float64)
     src_masks = {pid: part == k for k, pid in enumerate(part_ids)}
     origin, rot = canonical_frame(src, src_masks, chain_idx, rec.frame)
@@ -274,8 +340,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     bead_r = np.empty(len(starts), dtype=np.float32)
     for k, (s, e) in enumerate(zip(starts, ends)):
         bead_xyz[k] = xyz[s:e].mean(axis=0)
-        vol = RESIDUE_VOLUME.get(atoms.res_name[s], (e - s) * HEAVY_ATOM_VOLUME)
-        bead_r[k] = BEAD_INFLATION * (3.0 * vol / (4.0 * np.pi)) ** (1.0 / 3.0)
+        bead_r[k] = bead_radius(atoms.res_name[s], e - s)
     bead_exposed = np.logical_or.reduceat(exposed, starts)
     bead_flags = (
         np.where(bead_exposed, 0, FLAG_BURIED)
@@ -336,7 +401,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             resolution = float(block[cat][col].as_array()[0])
             break
     meta = {
-        "schema": "atlas.molecule/2",
+        "schema": "atlas.molecule/3",
         "id": f"{entry_id}/{variant_id}",
         "entry": entry_id,
         "variant": variant_id,
@@ -361,14 +426,17 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "license": "CC0-1.0",
             "url": f"https://www.rcsb.org/structure/{var.pdb}",
             "chain_selection": var.chains,
+            "assembly": assembly_info(block, var.assembly),
+            "coarse_chains": sorted({chains[c].auth_id for c in coarse}),
         },
         "roles": roles_used,
         "parts": parts_meta,
         "groups": rec.groups,
         "chains": [
-            {"id": ch.auth_id, "label_id": ch.label_id, "entity": ch.entity_id, "description": ch.description,
-             "polymer": ch.polymer, "role": ch.role}
-            for ch in chains.values()
+            {"id": chains[c].auth_id, "label_id": c, "entity": chains[c].entity_id,
+             "description": chains[c].description, "polymer": chains[c].polymer, "role": chains[c].role}
+            | ({"copy": k} if var.assembly else {})
+            for c, k in instances
         ],
         "lods": [
             {"level": 0, "file": "l0.spk", "count": len(l0), "method": "measured",
@@ -382,7 +450,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "heavy_atoms": int(atoms.array_length()),
             "exposed_atoms": int(exposed.sum()),
             "residues": int(len(starts)),
-            "chains": len(chains),
+            "chains": len(instances),
         },
         "measures": measures,
         "views": views,

@@ -3,6 +3,7 @@
     python -m atlas_pipeline.compile                 # compile all entries (reuse existing packs)
     python -m atlas_pipeline.compile --build         # rebuild every variant's packs first
     python -m atlas_pipeline.compile --build --entry ribosome [--variant ecoli]
+    python -m atlas_pipeline.compile --build --entry hemoglobin --draft   # preview a scaffolded draft
 
 Writes app/public/codex/index.json (registry + palette) and
 app/public/codex/<entry>.json (page text, parts, stats with resolved facts, tour).
@@ -17,6 +18,7 @@ from pathlib import Path
 from .build_molecule import OUT, build_variant
 import yaml
 
+from . import content
 from .content import (
     APP_PUBLIC, CONTENT, available_entries, codex, entry_text, facts, palette, palette_colors, recipe,
 )
@@ -117,10 +119,10 @@ def expected_outputs() -> tuple[set[str], set[str]]:
             {f"{e}/{v.id}" for e in entries for v in recipe(e).variants})
 
 
-def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT) -> list[Path]:
+def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT, also: list[str] = ()) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     written = []
-    for eid in available_entries():
+    for eid in [*available_entries(), *[e for e in also if e not in available_entries()]]:
         path = out / f"{eid}.json"
         path.write_text(json.dumps(compile_entry(eid, packs_root), indent=1, ensure_ascii=False) + "\n")
         written.append(path)
@@ -139,7 +141,14 @@ def main() -> None:
     ap.add_argument("--build", action="store_true", help="rebuild packs before compiling")
     ap.add_argument("--entry")
     ap.add_argument("--variant")
+    ap.add_argument("--draft", action="store_true",
+                    help="also compile --entry while it is locked and its text has TODOs, to preview it "
+                         "with ?entry=<id>&draft=1 (local only: tests fail while draft output is present)")
     args = ap.parse_args()
+    if args.draft:
+        if not args.entry:
+            ap.error("--draft needs --entry")
+        content.ALLOW_TODO = True
     if args.build:
         for eid in [args.entry] if args.entry else available_entries():
             for v in recipe(eid).variants:
@@ -148,7 +157,7 @@ def main() -> None:
                 meta = build_variant(eid, v.id)
                 print(f"built {meta['id']}: {meta['counts']['heavy_atoms']} atoms, "
                       f"{len(meta['views']) + len(meta['orbit'])} ink studies")
-    for path in write_all():
+    for path in write_all(also=[args.entry] if args.draft else []):
         print(f"wrote {path.relative_to(APP_PUBLIC.parent.parent)}")
 
 

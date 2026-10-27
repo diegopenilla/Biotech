@@ -4,7 +4,7 @@
  "properties": {
   "schema": {
    "type": "string",
-   "const": "atlas.molecule/2"
+   "const": "atlas.molecule/3"
   },
   "id": {
    "type": "string"
@@ -80,6 +80,41 @@
        "type": "null"
       }
      ]
+    },
+    "assembly": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "details": {
+         "type": "string"
+        },
+        "oligomeric_count": {
+         "type": "integer",
+         "minimum": -9007199254740991,
+         "maximum": 9007199254740991
+        }
+       },
+       "required": [
+        "id",
+        "details",
+        "oligomeric_count"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "coarse_chains": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "required": [
@@ -96,7 +131,9 @@
     "sha256",
     "license",
     "url",
-    "chain_selection"
+    "chain_selection",
+    "assembly",
+    "coarse_chains"
    ]
   },
   "roles": {
@@ -332,9 +369,6 @@
      "ink": {
       "type": "string"
      },
-     "label": {
-      "type": "string"
-     },
      "kind": {
       "type": "string",
       "enum": [
@@ -351,7 +385,6 @@
      "extent",
      "clip",
      "ink",
-     "label",
      "kind"
     ]
    }

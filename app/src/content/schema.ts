@@ -114,7 +114,7 @@ const ResolvedView = z.object({
 
 /** meta.json written per variant by build_molecule.py */
 export const MoleculeMetaSchema = z.object({
-  schema: z.literal("atlas.molecule/2"),
+  schema: z.literal("atlas.molecule/3"),
   id: z.string(),
   entry: z.string(),
   variant: z.string(),
@@ -134,6 +134,10 @@ export const MoleculeMetaSchema = z.object({
     license: z.string(),
     url: z.string(),
     chain_selection: z.array(z.string()).nullable(),
+    /** The biological assembly built, when the deposited coordinates are only part of the molecule. */
+    assembly: z.strictObject({ id: z.string(), details: z.string(), oligomeric_count: z.number().int() }).nullable(),
+    /** Author chain ids deposited as one atom per residue, drawn as residue beads. */
+    coarse_chains: z.array(z.string()),
   }),
   roles: z.array(z.string()),
   parts: z.array(
@@ -159,7 +163,8 @@ export const MoleculeMetaSchema = z.object({
   ),
   counts: z.record(z.string(), z.number()),
   measures: z.record(z.string(), z.object({ value: z.number(), unit: z.string(), method: z.string() })),
-  views: z.array(ResolvedView.extend({ label: z.string(), kind: z.enum(["elevation", "slice"]) })),
+  // Packs are language-neutral: view names come from the entry (Entry.views).
+  views: z.array(ResolvedView.extend({ kind: z.enum(["elevation", "slice"]) })),
   orbit: z.array(ResolvedView.extend({ angle: z.number() })),
 });
 export type MoleculeMeta = z.infer<typeof MoleculeMetaSchema>;

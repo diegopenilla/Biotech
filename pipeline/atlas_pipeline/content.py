@@ -25,6 +25,22 @@ class ContentError(ValueError):
     pass
 
 
+# `compile --draft` sets this to preview an entry whose text still has TODOs (never in CI).
+ALLOW_TODO = False
+
+
+def _check_no_todo(where: str, value, path: str = "") -> None:
+    """Scaffolded drafts mark unwritten text TODO; none may reach a compiled entry."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            _check_no_todo(where, v, f"{path}.{k}" if path else str(k))
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            _check_no_todo(where, v, f"{path}[{i}]")
+    elif isinstance(value, str) and "TODO" in value:
+        raise ContentError(f"{where}: {path} still says TODO: {value[:60]!r}")
+
+
 def _load(path: Path) -> dict:
     try:
         return yaml.safe_load(path.read_text())
@@ -70,8 +86,8 @@ def _check_sourced(fid: str, fact: dict, path: Path) -> None:
     for src in sources:
         if not src or not src.get("citation") or not (src.get("doi") or src.get("pmid") or src.get("url")):
             raise ContentError(f"{path.name}: fact {fid} needs source.citation and a doi, pmid or url")
-        if "TBD" in str(src):
-            raise ContentError(f"{path.name}: fact {fid} has an unresolved TBD source")
+        if "TBD" in str(src) or "TODO" in str(src):
+            raise ContentError(f"{path.name}: fact {fid} has an unresolved TBD/TODO source")
 
 
 # --- codex registry ---------------------------------------------------------------
@@ -121,6 +137,11 @@ class Variant:
     lineage: str
     # Author chain ids to keep (e.g. one copy of a multi-copy deposition); None keeps all.
     chains: list[str] | None = None
+    # Biological assembly to build (pdbx_struct_assembly id). Crystal structures often
+    # deposit a fragment (1HHO: half a haemoglobin); None uses the deposited coordinates.
+    assembly: str | None = None
+    # Allow chains deposited as one atom per residue (Cα-only); they are drawn as residue beads.
+    coarse: bool = False
 
 
 @dataclass
@@ -216,6 +237,10 @@ def recipe(entry_id: str) -> Recipe:
         sel = v.get("chains")
         if sel is not None and not (isinstance(sel, list) and sel and all(isinstance(c, str) for c in sel)):
             raise ContentError(f"{path.name} variant {v.get('id')}: chains must be a list of author chain ids")
+        if "assembly" in v and not isinstance(v["assembly"], str):
+            raise ContentError(f"{path.name} variant {v.get('id')}: assembly must be a quoted id, e.g. \"1\"")
+        if "coarse" in v and not isinstance(v["coarse"], bool):
+            raise ContentError(f"{path.name} variant {v.get('id')}: coarse must be true or false")
     return Recipe(
         entry=r["entry"],
         variants=[Variant(**v) for v in r["variants"]],
@@ -234,6 +259,8 @@ def entry_text(entry_id: str) -> dict:
     """entry.yaml: the page's words. Cross-checked against the recipe."""
     path = CONTENT / "entries" / entry_id / "entry.yaml"
     e = _load(path)
+    if not ALLOW_TODO:
+        _check_no_todo(f"{entry_id}/entry.yaml", e)
     rec = recipe(entry_id)
     parts = set(rec.part_ids())
     for pid in e.get("parts", {}):

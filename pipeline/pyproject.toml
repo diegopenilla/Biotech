@@ -12,6 +12,9 @@ dependencies = [
   "scikit-image>=0.24",
 ]
 
+[project.scripts]
+atlas-new = "atlas_pipeline.new:main"
+
 [project.optional-dependencies]
 test = ["pytest>=8", "jsonschema>=4.23"]
 

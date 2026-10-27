@@ -13,6 +13,8 @@ def _r(x: float, nd: int = 1) -> float:
 
 
 def generic(xyz: np.ndarray, radii: np.ndarray, polymer: np.ndarray) -> dict[str, dict]:
+    if not polymer.any():  # a small molecule on its own: measure all of it
+        polymer = np.ones(len(xyz), dtype=bool)
     p, r = xyz[polymer], radii[polymer]
     y_lo, y_hi = (p[:, 1] - r).min(), (p[:, 1] + r).max()
     width = max((p[:, 0] + r).max() - (p[:, 0] - r).min(), (p[:, 2] + r).max() - (p[:, 2] - r).min())

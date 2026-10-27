@@ -3,6 +3,7 @@
  *   entry=<id>  variant=<id>  view=<id>  lod=0|1  stop=<tour index>
  *   ortho=1  ui=0 (specimen only)  flat=1 (no halo/AO/shade/fog/seams)  halo=0  cull=0
  *   xremu=1 (emulated Meta Quest 3)  persist=0 (no localStorage)  motion=0 (no camera flights)
+ *   draft=1 (open a locked entry compiled with `compile --draft`, to preview it while writing)
  */
 export interface Params {
   entry: string | null;
@@ -18,6 +19,7 @@ export interface Params {
   xremu: boolean;
   persist: boolean;
   motion: boolean;
+  draft: boolean;
 }
 
 export function readParams(search = window.location.search): Params {
@@ -39,6 +41,7 @@ export function readParams(search = window.location.search): Params {
     xremu: flag("xremu", false),
     persist: flag("persist", true),
     motion: flag("motion", true),
+    draft: flag("draft", false),
   };
 }
 
