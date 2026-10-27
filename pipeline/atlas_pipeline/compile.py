@@ -110,6 +110,13 @@ def compile_index(packs_root: Path = OUT) -> dict:
     }
 
 
+def expected_outputs() -> tuple[set[str], set[str]]:
+    """What app/public must hold: codex JSON file names, and pack dirs as "<entry>/<variant>"."""
+    entries = available_entries()
+    return ({f"{e}.json" for e in entries} | {"index.json"},
+            {f"{e}/{v.id}" for e in entries for v in recipe(e).variants})
+
+
 def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     written = []
@@ -120,6 +127,10 @@ def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT) -> list[Path]:
     path = out / "index.json"
     path.write_text(json.dumps(compile_index(packs_root), indent=1, ensure_ascii=False) + "\n")
     written.append(path)
+    # An entry taken out of the codex must not linger in what the app serves.
+    for stale in out.glob("*.json"):
+        if stale not in written:
+            stale.unlink()
     return written
 
 

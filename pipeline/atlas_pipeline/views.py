@@ -3,6 +3,8 @@ camera framings in the canonical frame, so the app only applies numbers."""
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from .content import ContentError
@@ -10,12 +12,15 @@ from .content import ContentError
 MARGIN = 1.08
 
 
+def _unit(v: np.ndarray) -> np.ndarray:
+    # Not np.linalg.norm: its BLAS dot can differ in the last bit between platforms.
+    return v / math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+
+
 def basis(direction, up) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(right, screen_up, toward_camera) for a camera looking along -direction."""
-    d = np.asarray(direction, dtype=np.float64)
-    d /= np.linalg.norm(d)
-    right = np.cross(np.asarray(up, dtype=np.float64), d)
-    right /= np.linalg.norm(right)
+    d = _unit(np.asarray(direction, dtype=np.float64))
+    right = _unit(np.cross(np.asarray(up, dtype=np.float64), d))
     return right, np.cross(d, right), d
 
 

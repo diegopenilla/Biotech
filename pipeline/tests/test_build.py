@@ -19,7 +19,7 @@ from skimage.draw import polygon as fill_polygon
 
 from atlas_pipeline import ink
 from atlas_pipeline.build_molecule import build_variant
-from atlas_pipeline.compile import compile_entry, compile_index
+from atlas_pipeline.compile import compile_entry, compile_index, expected_outputs
 from atlas_pipeline.content import (
     APP_PUBLIC, SOURCES, ContentError, _check_sourced, available_entries, entry_text, facts, palette_colors, recipe,
 )
@@ -209,6 +209,14 @@ def test_committed_codex_json_is_current(packs_root):
         assert committed == json.loads(json.dumps(compile_entry(eid, packs_root))), eid
     committed = json.loads((APP_PUBLIC / "codex" / "index.json").read_text())
     assert committed == json.loads(json.dumps(compile_index(packs_root)))
+
+
+def test_app_serves_exactly_the_compiled_outputs():
+    """No leftover JSON or packs from an entry or variant that was removed or renamed."""
+    codex_files, pack_dirs = expected_outputs()
+    assert {p.name for p in (APP_PUBLIC / "codex").iterdir()} == codex_files
+    packs = APP_PUBLIC / "packs"
+    assert {f"{e.name}/{v.name}" for e in packs.iterdir() if e.is_dir() for v in e.iterdir() if v.is_dir()} == pack_dirs
 
 
 def test_every_entry_cross_checks():
