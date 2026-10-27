@@ -1,13 +1,28 @@
 {
- "schema": "atlas.entry/1",
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
  "id": "atp-synthase",
  "number": 47,
  "title": "ATP synthase",
  "subtitle": "The rotary motor that makes most of your ATP",
  "types": [
-  "Molecular machine",
-  "Membrane",
-  "Energy"
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
  ],
  "wonder": {
   "text": "Together, your ATP synthases make about your body weight in ATP every day.",
@@ -88,6 +103,7 @@
   {
    "id": "c-ring",
    "name": "c-ring",
+   "short": null,
    "note": "Turns one step for each proton that passes",
    "label": true,
    "color": "#f2a65a"
@@ -95,6 +111,7 @@
   {
    "id": "central-stalk",
    "name": "central stalk",
+   "short": null,
    "note": "The rotor's axle: γ, δ and ε",
    "label": true,
    "color": "#e27a3f"
@@ -102,6 +119,7 @@
   {
    "id": "alpha",
    "name": "α subunits",
+   "short": null,
    "note": "Bind nucleotides but do not make ATP",
    "label": true,
    "color": "#a9c8e8"
@@ -109,6 +127,7 @@
   {
    "id": "beta",
    "name": "β subunits",
+   "short": null,
    "note": "The three catalytic sites",
    "label": true,
    "color": "#5f8fc6"
@@ -116,6 +135,7 @@
   {
    "id": "subunit-a",
    "name": "subunit a",
+   "short": null,
    "note": "Two half-channels guide protons to and from the ring",
    "label": true,
    "color": "#3f9a63"
@@ -123,6 +143,7 @@
   {
    "id": "peripheral-stalk",
    "name": "peripheral stalk",
+   "short": null,
    "note": "Holds the head still while the rotor turns",
    "label": true,
    "color": "#93c29b"
@@ -130,6 +151,7 @@
   {
    "id": "membrane-subunits",
    "name": "membrane subunits",
+   "short": null,
    "note": "Small accessory subunits in the membrane",
    "label": true,
    "color": "#bccbb4"
@@ -137,6 +159,7 @@
   {
    "id": "if1",
    "name": "IF1 inhibitor",
+   "short": null,
    "note": "Bound in this structure: it stops the motor running in reverse",
    "label": true,
    "color": "#b07cc6"
@@ -144,6 +167,7 @@
   {
    "id": "nucleotides",
    "name": "ATP / ADP",
+   "short": null,
    "note": "Caught in the catalytic sites",
    "label": false,
    "color": "#d65a7a"
@@ -151,6 +175,7 @@
   {
    "id": "lipids",
    "name": "lipids",
+   "short": null,
    "note": null,
    "label": false,
    "color": "#e6d79c"
@@ -158,6 +183,7 @@
   {
    "id": "ions",
    "name": "Mg²⁺ ions",
+   "short": null,
    "note": null,
    "label": false,
    "color": "#9aa5b1"
@@ -181,25 +207,29 @@
  ],
  "stats": [
   {
+   "id": "height",
    "label": "Height",
    "measure": "height",
    "unit": "nm"
   },
   {
+   "id": "f1_diameter",
    "label": "F1 head",
    "measure": "f1_diameter",
    "unit": "nm",
    "fact": "f1_diameter"
   },
   {
+   "id": "c_ring_subunits",
    "label": "c subunits",
    "measure": "c_ring_subunits",
    "fact": "c_ring_subunits"
   },
   {
+   "id": "rotation_rate",
    "label": "Top speed",
-   "fact": "rotation_rate",
-   "unit": "turns/s"
+   "unit_label": "turns/s",
+   "fact": "rotation_rate"
   }
  ],
  "facts": {

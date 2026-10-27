@@ -41,7 +41,7 @@ function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
       {entry.subtitle && <p className="subtitle">{entry.subtitle}</p>}
       <ul className="types" aria-label="Type">
         {entry.types.map((t) => (
-          <li key={t}>{t}</li>
+          <li key={t.id}>{t.label}</li>
         ))}
       </ul>
       {wonder && (
@@ -184,10 +184,10 @@ function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | n
               ? Math.abs(m.value - lit) <= Math.max(lit * (f?.tolerance ?? 0), 1e-9)
               : undefined;
             return (
-              <tr key={s.label}>
+              <tr key={s.id}>
                 <th>{s.label}</th>
                 <td className="value">
-                  {m ? formatValue(m.value, s.unit) : f?.range ? `${f.range[0]}–${f.range[1]} ${s.unit ?? f.unit ?? ""}` : "—"}
+                  {m ? formatValue(m.value, s.unit) : f?.range ? `${f.range[0]}–${f.range[1]} ${s.unit_label ?? ""}`.trim() : "—"}
                 </td>
                 <td className="lit">
                   {f && (

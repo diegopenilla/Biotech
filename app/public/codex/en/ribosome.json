@@ -1,12 +1,24 @@
 {
- "schema": "atlas.entry/1",
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
  "id": "ribosome",
  "number": 60,
  "title": "Ribosome",
  "subtitle": "The machine that reads mRNA and builds proteins",
  "types": [
-  "Molecular machine",
-  "Translation"
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  }
  ],
  "wonder": null,
  "habitat": "Cytoplasm · every living cell",
@@ -33,6 +45,7 @@
   {
    "id": "rrna-16s",
    "name": "16S rRNA",
+   "short": null,
    "note": "Small subunit: decodes the mRNA",
    "label": true,
    "color": "#e2869f"
@@ -40,6 +53,7 @@
   {
    "id": "proteins-30s",
    "name": "small-subunit proteins",
+   "short": null,
    "note": null,
    "label": true,
    "color": "#8d7cc0"
@@ -47,6 +61,7 @@
   {
    "id": "rrna-23s-5s",
    "name": "23S + 5S rRNA",
+   "short": null,
    "note": "Large subunit: forms peptide bonds",
    "label": true,
    "color": "#efb3c0"
@@ -54,6 +69,7 @@
   {
    "id": "proteins-50s",
    "name": "large-subunit proteins",
+   "short": null,
    "note": null,
    "label": true,
    "color": "#b9addc"
@@ -61,6 +77,7 @@
   {
    "id": "trnas",
    "name": "tRNAs",
+   "short": null,
    "note": "In the A, P and E sites",
    "label": true,
    "color": "#c2456f"
@@ -68,6 +85,7 @@
   {
    "id": "mrna",
    "name": "mRNA",
+   "short": null,
    "note": null,
    "label": true,
    "color": "#7a2f4c"
@@ -75,6 +93,7 @@
   {
    "id": "paromomycin",
    "name": "paromomycin",
+   "short": null,
    "note": "An antibiotic bound at the decoding site",
    "label": false,
    "color": "#d9893b"
@@ -82,6 +101,7 @@
   {
    "id": "polyamines",
    "name": "polyamines",
+   "short": null,
    "note": null,
    "label": false,
    "color": "#c9a27e"
@@ -89,6 +109,7 @@
   {
    "id": "ions",
    "name": "ions",
+   "short": null,
    "note": null,
    "label": false,
    "color": "#9aa5b1"
@@ -112,11 +133,13 @@
  ],
  "stats": [
   {
+   "id": "height",
    "label": "Height",
    "measure": "height",
    "unit": "nm"
   },
   {
+   "id": "trna_count",
    "label": "tRNAs bound",
    "measure": "trna_count"
   }

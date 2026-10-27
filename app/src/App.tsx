@@ -11,13 +11,14 @@ import { parseHash, syncHash } from "./state/urlHash";
  * which molecule it is showing: every entry is data under public/codex and public/packs.
  */
 async function boot(): Promise<CodexStore> {
-  const index = await loadIndex();
+  const lang = "en";
+  const index = await loadIndex(lang);
   const hash = parseHash();
   const available = index.entries.filter((e) => e.status === "available").map((e) => e.id);
   const requested = params.entry ?? hash.entry;
   const known = params.draft ? index.entries.map((e) => e.id) : available;
   const entryId = requested && known.includes(requested) ? requested : available[0];
-  const entry = await loadEntry(entryId);
+  const entry = await loadEntry(entryId, lang);
 
   const fromHash = hash.entry === undefined || hash.entry === entryId ? hash : {};
   const variant = params.variant ?? fromHash.variant;

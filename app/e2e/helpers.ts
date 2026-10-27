@@ -18,9 +18,9 @@ export function hexRgb(hex: string): Rgb {
 
 const json = (path: string) => JSON.parse(readFileSync(resolve(APP, "public", path), "utf8"));
 
-/** The compiled codex: registry + palette (what the app itself loads). */
-export const codexIndex = () => json("codex/index.json");
-export const entryJson = (id: string) => json(`codex/${id}.json`);
+/** The compiled codex in a language: registry + palette (what the app itself loads). */
+export const codexIndex = (lang = "en") => json(`codex/${lang}/index.json`);
+export const entryJson = (id: string, lang = "en") => json(`codex/${lang}/${id}.json`);
 export const availableEntries = (): string[] =>
   codexIndex().entries.filter((e: { status: string }) => e.status === "available").map((e: { id: string }) => e.id);
 

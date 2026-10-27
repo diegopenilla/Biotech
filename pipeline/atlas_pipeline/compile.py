@@ -5,25 +5,33 @@
     python -m atlas_pipeline.compile --build --entry ribosome [--variant ecoli]
     python -m atlas_pipeline.compile --build --entry hemoglobin --draft   # preview a scaffolded draft
 
-Writes app/public/codex/index.json (registry + palette) and
-app/public/codex/<entry>.json (page text, parts, stats with resolved facts, tour).
+Writes, for every language that is not hidden (content/i18n/locales.yaml):
+    app/public/codex/<lang>/index.json    registry, palette, scale landmarks, languages
+    app/public/codex/<lang>/<entry>.json  page text, parts, stats with resolved facts, tour
+
+Each document is complete, so the app loads one file per page. Its `i18n` block says
+whether the text is the source, reviewed or a draft translation, and which fields
+fell back to English. Packs (app/public/packs/) hold no text and serve every language.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
-from .build_molecule import OUT, build_variant
 import yaml
 
 from . import content
+from .build_molecule import OUT, build_variant
 from .content import (
-    APP_PUBLIC, CONTENT, available_entries, codex, entry_text, facts, palette, palette_colors, recipe,
+    APP_PUBLIC, CONTENT, available_entries, codex, compiled_locales, entry_text, facts, locales, palette,
+    palette_colors, recipe, stat_id, types_vocab,
 )
 
 CODEX_OUT = APP_PUBLIC / "codex"
+SOURCE_I18N = {"status": "source", "fallback": [], "draft": []}
 
 
 def _registry_ref(eid: str) -> dict:
@@ -33,7 +41,18 @@ def _registry_ref(eid: str) -> dict:
     raise ValueError(f"unknown codex entry {eid}")
 
 
-def compile_entry(entry_id: str, packs_root: Path = OUT) -> dict:
+def _stat(s: dict) -> dict:
+    out = {"id": stat_id(s), "label": s["label"]}
+    for k in ("measure", "unit", "unit_label", "fact"):
+        if k in s:
+            out[k] = s[k]
+    return out
+
+
+def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None) -> dict:
+    lang = lang or locales()["source"]
+    if lang != locales()["source"]:
+        raise NotImplementedError("translations are compiled from overlays (atlas_pipeline.i18n)")
     rec = recipe(entry_id)
     text = entry_text(entry_id)
     colors = palette_colors()
@@ -50,6 +69,7 @@ def compile_entry(entry_id: str, packs_root: Path = OUT) -> dict:
         parts.append({
             "id": p["id"],
             "name": t.get("name", p["id"]),
+            "short": t.get("short"),
             "note": t.get("note"),
             "label": t.get("label", True),
             "color": colors[roles[0]] if roles else None,
@@ -59,14 +79,17 @@ def compile_entry(entry_id: str, packs_root: Path = OUT) -> dict:
     if text.get("wonder"):
         used_facts.add(text["wonder"]["fact"])
     all_facts = facts()
+    vocab = types_vocab()
 
     return {
-        "schema": "atlas.entry/1",
+        "schema": "atlas.entry/2",
+        "lang": lang,
+        "i18n": SOURCE_I18N,
         "id": entry_id,
         "number": reg["number"],
         "title": text["title"],
         "subtitle": text.get("subtitle"),
-        "types": text.get("types", []),
+        "types": [{"id": t, "label": vocab[t]} for t in text.get("types", [])],
         "wonder": text.get("wonder"),
         "habitat": text.get("habitat"),
         "zoom_trail": [_registry_ref(e) for e in text.get("zoom_trail", [])],
@@ -79,7 +102,7 @@ def compile_entry(entry_id: str, packs_root: Path = OUT) -> dict:
         ],
         "parts": parts,
         "groups": rec.groups,
-        "stats": text.get("stats", []),
+        "stats": [_stat(s) for s in text.get("stats", [])],
         "facts": {fid: all_facts[fid] for fid in sorted(used_facts)},
         "default_view": text["default_view"],
         "views": [{"id": v["id"], "label": v["label"]} for v in rec.views],
@@ -87,7 +110,10 @@ def compile_entry(entry_id: str, packs_root: Path = OUT) -> dict:
     }
 
 
-def compile_index(packs_root: Path = OUT) -> dict:
+def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
+    lang = lang or locales()["source"]
+    if lang != locales()["source"]:
+        raise NotImplementedError("translations are compiled from overlays (atlas_pipeline.i18n)")
     p = palette()
     entries = []
     for e in codex()["entries"]:
@@ -97,7 +123,11 @@ def compile_index(packs_root: Path = OUT) -> dict:
             item["thumbnail"] = f"packs/{e['id']}/{default}/ink/side.svg"
         entries.append(item)
     return {
-        "schema": "atlas.codex/1",
+        "schema": "atlas.codex/2",
+        "lang": lang,
+        "i18n": SOURCE_I18N,
+        "locales": [{k: x[k] for k in ("id", "name", "dir", "visibility")}
+                    for x in locales()["locales"] if x["visibility"] != "hidden"],
         "palette": {
             "background": p["background"],
             "outline": p["outline"],
@@ -113,26 +143,32 @@ def compile_index(packs_root: Path = OUT) -> dict:
 
 
 def expected_outputs() -> tuple[set[str], set[str]]:
-    """What app/public must hold: codex JSON file names, and pack dirs as "<entry>/<variant>"."""
+    """What app/public must hold: codex JSON paths under codex/, and pack dirs as "<entry>/<variant>"."""
     entries = available_entries()
-    return ({f"{e}.json" for e in entries} | {"index.json"},
-            {f"{e}/{v.id}" for e in entries for v in recipe(e).variants})
+    docs = {f"{lang}/{name}" for lang in compiled_locales() for name in [*(f"{e}.json" for e in entries), "index.json"]}
+    return docs, {f"{e}/{v.id}" for e in entries for v in recipe(e).variants}
 
 
-def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT, also: list[str] = ()) -> list[Path]:
-    out.mkdir(parents=True, exist_ok=True)
+def _write(path: Path, doc: dict) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return path
+
+
+def write_all(out: Path = CODEX_OUT, packs_root: Path = OUT, also: Sequence[str] = ()) -> list[Path]:
     written = []
-    for eid in [*available_entries(), *[e for e in also if e not in available_entries()]]:
-        path = out / f"{eid}.json"
-        path.write_text(json.dumps(compile_entry(eid, packs_root), indent=1, ensure_ascii=False) + "\n")
-        written.append(path)
-    path = out / "index.json"
-    path.write_text(json.dumps(compile_index(packs_root), indent=1, ensure_ascii=False) + "\n")
-    written.append(path)
-    # An entry taken out of the codex must not linger in what the app serves.
-    for stale in out.glob("*.json"):
+    ids = [*available_entries(), *[e for e in also if e not in available_entries()]]
+    for lang in compiled_locales():
+        for eid in ids:
+            written.append(_write(out / lang / f"{eid}.json", compile_entry(eid, packs_root, lang)))
+        written.append(_write(out / lang / "index.json", compile_index(packs_root, lang)))
+    # An entry or language taken out must not linger in what the app serves.
+    for stale in out.rglob("*.json"):
         if stale not in written:
             stale.unlink()
+    for d in sorted((p for p in out.rglob("*") if p.is_dir()), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
     return written
 
 

@@ -52,8 +52,7 @@ export const ScaleRuler = forwardRef<ScaleRulerHandle, { index: CodexIndex; meta
     for (const [id, f] of Object.entries(index.scale)) {
       const unit = UNIT_M[f.unit ?? ""] ?? 1;
       const [lo, hi] = f.range ?? [f.value ?? 0, f.value ?? 0];
-      const label = id.includes("hair") ? "hair" : id.includes("cell") ? "cell" : id;
-      out.push({ id, label, from: lo * unit, to: hi * unit, title: `${f.statement} (${f.source?.citation ?? ""})` });
+      out.push({ id, label: f.label ?? id, from: lo * unit, to: hi * unit, title: `${f.statement} (${f.source?.citation ?? ""})` });
     }
     return out;
   }, [index, meta]);

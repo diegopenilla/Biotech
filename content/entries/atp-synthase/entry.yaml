@@ -4,7 +4,7 @@
 id: atp-synthase
 title: "ATP synthase"
 subtitle: "The rotary motor that makes most of your ATP"
-types: ["Molecular machine", "Membrane", "Energy"]
+types: [molecular-machine, membrane, energy]
 wonder:
   text: "Together, your ATP synthases make about your body weight in ATP every day."
   fact: atp_turnover_per_day
@@ -35,7 +35,7 @@ stats:
   - { label: "Height", measure: height, unit: nm }
   - { label: "F1 head", measure: f1_diameter, unit: nm, fact: f1_diameter }
   - { label: "c subunits", measure: c_ring_subunits, fact: c_ring_subunits }
-  - { label: "Top speed", fact: rotation_rate, unit: "turns/s" }
+  - { label: "Top speed", fact: rotation_rate, unit_label: "turns/s" }
 
 default_view: side
 tour:

@@ -4,7 +4,77 @@
  "properties": {
   "schema": {
    "type": "string",
-   "const": "atlas.codex/1"
+   "const": "atlas.codex/2"
+  },
+  "lang": {
+   "type": "string"
+  },
+  "i18n": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "source",
+      "reviewed",
+      "draft",
+      "partial"
+     ]
+    },
+    "fallback": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "draft": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "status",
+    "fallback",
+    "draft"
+   ],
+   "additionalProperties": false
+  },
+  "locales": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "dir": {
+      "type": "string",
+      "enum": [
+       "ltr",
+       "rtl"
+      ]
+     },
+     "visibility": {
+      "type": "string",
+      "enum": [
+       "live",
+       "beta"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "dir",
+     "visibility"
+    ],
+    "additionalProperties": false
+   }
   },
   "palette": {
    "type": "object",
@@ -47,7 +117,8 @@
     "accent",
     "colors",
     "labels"
-   ]
+   ],
+   "additionalProperties": false
   },
   "entries": {
    "type": "array",
@@ -81,7 +152,8 @@
      "number",
      "title",
      "status"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "chapters": {
@@ -106,7 +178,8 @@
      "id",
      "title",
      "entries"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "scale": {
@@ -118,6 +191,9 @@
     "type": "object",
     "properties": {
      "statement": {
+      "type": "string"
+     },
+     "label": {
       "type": "string"
      },
      "unit": {
@@ -161,7 +237,8 @@
       },
       "required": [
        "citation"
-      ]
+      ],
+      "additionalProperties": false
      },
      "by_organism": {
       "type": "object",
@@ -192,27 +269,34 @@
          },
          "required": [
           "citation"
-         ]
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
         "value",
         "source"
-       ]
+       ],
+       "additionalProperties": false
       }
      }
     },
     "required": [
      "statement"
-    ]
+    ],
+    "additionalProperties": false
    }
   }
  },
  "required": [
   "schema",
+  "lang",
+  "i18n",
+  "locales",
   "palette",
   "entries",
   "chapters",
   "scale"
- ]
+ ],
+ "additionalProperties": false
 }

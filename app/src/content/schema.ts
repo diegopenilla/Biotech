@@ -8,26 +8,52 @@ z.config({ jitless: true });
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected #rrggbb");
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
 
-const Source = z.object({
+// Pages and the index are strict: a key the app does not know is a pipeline/app mismatch,
+// and the exported JSON Schema (additionalProperties: false) makes pytest catch it.
+
+const Source = z.strictObject({
   citation: z.string(),
   doi: z.string().optional(),
   pmid: z.number().optional(),
   url: z.string().optional(),
 });
 
-export const FactSchema = z.object({
+export const FactSchema = z.strictObject({
   statement: z.string(),
+  /** Short name where the fact is drawn as a landmark (the scale ruler's "hair", "cell"). */
+  label: z.string().optional(),
   unit: z.string().optional(),
   value: z.number().optional(),
   range: z.tuple([z.number(), z.number()]).optional(),
   tolerance: z.number().optional(),
   measure: z.string().optional(),
   source: Source.optional(),
-  by_organism: z.record(z.string(), z.object({ value: z.number(), source: Source })).optional(),
+  by_organism: z.record(z.string(), z.strictObject({ value: z.number(), source: Source })).optional(),
 });
 export type Fact = z.infer<typeof FactSchema>;
 
-const RegistryRef = z.object({
+/**
+ * How a document's text relates to the source language. `fallback` and `draft` list field
+ * paths ("parts.<id>.note", "tour.<stop>.predict.reveal") whose text is English
+ * (not yet translated) or an unreviewed translation.
+ */
+const I18n = z.strictObject({
+  status: z.enum(["source", "reviewed", "draft", "partial"]),
+  fallback: z.array(z.string()),
+  draft: z.array(z.string()),
+});
+export type I18nInfo = z.infer<typeof I18n>;
+
+const Locale = z.strictObject({
+  id: z.string(),
+  /** The language's own name for itself (endonym). */
+  name: z.string(),
+  dir: z.enum(["ltr", "rtl"]),
+  visibility: z.enum(["live", "beta"]),
+});
+export type Locale = z.infer<typeof Locale>;
+
+const RegistryRef = z.strictObject({
   id: z.string(),
   number: z.number().int(),
   title: z.string(),
@@ -35,9 +61,12 @@ const RegistryRef = z.object({
 });
 export type RegistryRef = z.infer<typeof RegistryRef>;
 
-export const CodexIndexSchema = z.object({
-  schema: z.literal("atlas.codex/1"),
-  palette: z.object({
+export const CodexIndexSchema = z.strictObject({
+  schema: z.literal("atlas.codex/2"),
+  lang: z.string(),
+  i18n: I18n,
+  locales: z.array(Locale),
+  palette: z.strictObject({
     background: hex,
     outline: hex,
     accent: hex,
@@ -45,51 +74,64 @@ export const CodexIndexSchema = z.object({
     labels: z.record(z.string(), z.string()),
   }),
   entries: z.array(RegistryRef.extend({ thumbnail: z.string().optional() })),
-  chapters: z.array(z.object({ id: z.string(), title: z.string(), entries: z.array(z.string()) })),
+  chapters: z.array(z.strictObject({ id: z.string(), title: z.string(), entries: z.array(z.string()) })),
   scale: z.record(z.string(), FactSchema),
 });
 export type CodexIndex = z.infer<typeof CodexIndexSchema>;
 
-const Predict = z.object({
+const Predict = z.strictObject({
   question: z.string(),
   options: z.array(z.string()).min(2),
   answer: z.number().int().min(0),
   reveal: z.string(),
 });
 
-export const EntrySchema = z.object({
-  schema: z.literal("atlas.entry/1"),
+export const EntrySchema = z.strictObject({
+  schema: z.literal("atlas.entry/2"),
+  lang: z.string(),
+  i18n: I18n,
   id: z.string(),
   number: z.number().int(),
   title: z.string(),
   subtitle: z.string().nullish(),
-  types: z.array(z.string()),
-  wonder: z.object({ text: z.string(), fact: z.string() }).nullish(),
+  types: z.array(z.strictObject({ id: z.string(), label: z.string() })),
+  wonder: z.strictObject({ text: z.string(), fact: z.string() }).nullish(),
   habitat: z.string().nullish(),
   zoom_trail: z.array(RegistryRef),
   related: z.array(RegistryRef),
   default_variant: z.string(),
   variants: z.array(
-    z.object({ id: z.string(), label: z.string(), organism: z.string(), pdb: z.string(), pack: z.string() }),
+    z.strictObject({ id: z.string(), label: z.string(), organism: z.string(), pdb: z.string(), pack: z.string() }),
   ),
   parts: z.array(
-    z.object({
+    z.strictObject({
       id: z.string(),
       name: z.string(),
+      /** A shorter name for tight places (leader labels on a phone). */
+      short: z.string().nullish(),
       note: z.string().nullish(),
       label: z.boolean(),
       color: hex.nullable(),
     }),
   ),
-  groups: z.array(z.object({ id: z.string(), parts: z.array(z.string()) })),
+  groups: z.array(z.strictObject({ id: z.string(), parts: z.array(z.string()) })),
   stats: z.array(
-    z.object({ label: z.string(), measure: z.string().optional(), unit: z.string().optional(), fact: z.string().optional() }),
+    z.strictObject({
+      id: z.string(),
+      label: z.string(),
+      measure: z.string().optional(),
+      /** Format code for the value: "nm" shows a measure (Å) in nanometres. Never translated. */
+      unit: z.enum(["nm"]).optional(),
+      /** Unit text shown after a cited value, e.g. "turns/s". Translated with the page. */
+      unit_label: z.string().optional(),
+      fact: z.string().optional(),
+    }),
   ),
   facts: z.record(z.string(), FactSchema),
   default_view: z.string(),
-  views: z.array(z.object({ id: z.string(), label: z.string() })),
+  views: z.array(z.strictObject({ id: z.string(), label: z.string() })),
   tour: z.array(
-    z.object({
+    z.strictObject({
       id: z.string(),
       view: z.string(),
       lod: z.number().int().min(0),

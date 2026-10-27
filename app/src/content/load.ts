@@ -20,12 +20,14 @@ async function getJson(path: string): Promise<unknown> {
   return res.json();
 }
 
-export async function loadIndex(): Promise<CodexIndex> {
-  return CodexIndexSchema.parse(await getJson("codex/index.json"));
+/** The codex in one language: registry, palette, scale landmarks and the languages on offer. */
+export async function loadIndex(lang: string): Promise<CodexIndex> {
+  return CodexIndexSchema.parse(await getJson(`codex/${lang}/index.json`));
 }
 
-export async function loadEntry(id: string): Promise<Entry> {
-  return EntrySchema.parse(await getJson(`codex/${id}.json`));
+/** One entry's page in one language (untranslated text falls back to English, listed in `i18n`). */
+export async function loadEntry(id: string, lang: string): Promise<Entry> {
+  return EntrySchema.parse(await getJson(`codex/${lang}/${id}.json`));
 }
 
 export async function loadMeta(packPath: string): Promise<MoleculeMeta> {

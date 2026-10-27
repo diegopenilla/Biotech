@@ -90,6 +90,39 @@ def _check_sourced(fid: str, fact: dict, path: Path) -> None:
             raise ContentError(f"{path.name}: fact {fid} has an unresolved TBD/TODO source")
 
 
+# --- vocabularies and languages ---------------------------------------------------
+
+
+@cache
+def types_vocab() -> dict[str, str]:
+    """Type-pill ids -> English names (content/types.yaml)."""
+    return _load(CONTENT / "types.yaml")["types"]
+
+
+VISIBILITY = ("live", "beta", "hidden")
+
+
+@cache
+def locales() -> dict:
+    """content/i18n/locales.yaml: the source language and every locale's id, name, dir, visibility."""
+    loc = _load(CONTENT / "i18n" / "locales.yaml")
+    ids = [x["id"] for x in loc["locales"]]
+    if len(ids) != len(set(ids)):
+        raise ContentError("i18n/locales.yaml: duplicate locale ids")
+    if loc["source"] not in ids:
+        raise ContentError(f"i18n/locales.yaml: source {loc['source']} is not a listed locale")
+    for x in loc["locales"]:
+        if x.get("visibility") not in VISIBILITY or x.get("dir") not in ("ltr", "rtl"):
+            raise ContentError(f"i18n/locales.yaml: {x['id']} needs dir ltr|rtl and visibility {'|'.join(VISIBILITY)}")
+    return loc
+
+
+def compiled_locales() -> list[str]:
+    """Languages the pipeline writes (source first): every one not hidden."""
+    loc = locales()
+    return [x["id"] for x in loc["locales"] if x["visibility"] != "hidden"]
+
+
 # --- codex registry ---------------------------------------------------------------
 
 
@@ -276,6 +309,25 @@ def entry_text(entry_id: str) -> dict:
         for pid in live.findall(stop["text"]):
             if pid not in parts:
                 raise ContentError(f"{entry_id}/entry.yaml: tour stop {stop['id']} links unknown part {{{pid}}}")
+    vocab = types_vocab()
+    for t in e.get("types", []):
+        if t not in vocab:
+            raise ContentError(f"{entry_id}/entry.yaml: type {t!r} is not in types.yaml")
+    for pid, part in e.get("parts", {}).items():
+        extra = set(part) - PART_KEYS
+        if extra:
+            raise ContentError(f"{entry_id}/entry.yaml: part {pid} has unknown keys {sorted(extra)}")
+    seen = set()
+    for st in e.get("stats", []):
+        sid = stat_id(st)
+        if sid is None:
+            raise ContentError(f"{entry_id}/entry.yaml: stat {st.get('label')!r} needs a measure or a fact")
+        if sid in seen:
+            raise ContentError(f"{entry_id}/entry.yaml: two stats share the id {sid!r}; give one an `id:`")
+        seen.add(sid)
+        if "unit" in st and st["unit"] not in UNIT_CODES:
+            raise ContentError(f"{entry_id}/entry.yaml: stat {sid}: unit is a format code ({sorted(UNIT_CODES)}); "
+                               "put display text such as 'turns/s' in unit_label")
     known_facts = facts()
     refs = [s["fact"] for s in e.get("stats", []) if "fact" in s]
     if e.get("wonder"):
@@ -291,3 +343,11 @@ def entry_text(entry_id: str) -> dict:
 
 
 GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}
+PART_KEYS = {"name", "note", "label", "short", "term"}
+# Formatting codes the app understands for a stat's value (measures are in Å; "nm" divides by 10).
+UNIT_CODES = {"nm"}
+
+
+def stat_id(stat: dict) -> str | None:
+    """A stat's stable id (it keys translations): explicit, else its measure, else its fact."""
+    return stat.get("id") or stat.get("measure") or stat.get("fact")

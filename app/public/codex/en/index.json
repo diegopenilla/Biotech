@@ -1,5 +1,19 @@
 {
- "schema": "atlas.codex/1",
+ "schema": "atlas.codex/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "locales": [
+  {
+   "id": "en",
+   "name": "English",
+   "dir": "ltr",
+   "visibility": "live"
+  }
+ ],
  "palette": {
   "background": "#f3ebdd",
   "outline": "#2b2118",
@@ -111,6 +125,7 @@
  ],
  "scale": {
   "human_hair_diameter": {
+   "label": "hair",
    "range": [
     17,
     181
@@ -123,6 +138,7 @@
    }
   },
   "hela_cell_diameter": {
+   "label": "cell",
    "value": 21,
    "unit": "micrometre",
    "statement": "A HeLa cell is about 21 µm across (radius 10.5 ± 2.2 µm, 24 cells).",

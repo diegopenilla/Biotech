@@ -4,7 +4,42 @@
  "properties": {
   "schema": {
    "type": "string",
-   "const": "atlas.entry/1"
+   "const": "atlas.entry/2"
+  },
+  "lang": {
+   "type": "string"
+  },
+  "i18n": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "source",
+      "reviewed",
+      "draft",
+      "partial"
+     ]
+    },
+    "fallback": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "draft": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "status",
+    "fallback",
+    "draft"
+   ],
+   "additionalProperties": false
   },
   "id": {
    "type": "string"
@@ -30,7 +65,20 @@
   "types": {
    "type": "array",
    "items": {
-    "type": "string"
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "label"
+    ],
+    "additionalProperties": false
    }
   },
   "wonder": {
@@ -48,7 +96,8 @@
      "required": [
       "text",
       "fact"
-     ]
+     ],
+     "additionalProperties": false
     },
     {
      "type": "null"
@@ -94,7 +143,8 @@
      "number",
      "title",
      "status"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "related": {
@@ -126,7 +176,8 @@
      "number",
      "title",
      "status"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "default_variant": {
@@ -159,7 +210,8 @@
      "organism",
      "pdb",
      "pack"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "parts": {
@@ -172,6 +224,16 @@
      },
      "name": {
       "type": "string"
+     },
+     "short": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "note": {
       "anyOf": [
@@ -203,7 +265,8 @@
      "name",
      "label",
      "color"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "groups": {
@@ -224,7 +287,8 @@
     "required": [
      "id",
      "parts"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "stats": {
@@ -232,6 +296,9 @@
    "items": {
     "type": "object",
     "properties": {
+     "id": {
+      "type": "string"
+     },
      "label": {
       "type": "string"
      },
@@ -239,6 +306,12 @@
       "type": "string"
      },
      "unit": {
+      "type": "string",
+      "enum": [
+       "nm"
+      ]
+     },
+     "unit_label": {
       "type": "string"
      },
      "fact": {
@@ -246,8 +319,10 @@
      }
     },
     "required": [
+     "id",
      "label"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "facts": {
@@ -259,6 +334,9 @@
     "type": "object",
     "properties": {
      "statement": {
+      "type": "string"
+     },
+     "label": {
       "type": "string"
      },
      "unit": {
@@ -302,7 +380,8 @@
       },
       "required": [
        "citation"
-      ]
+      ],
+      "additionalProperties": false
      },
      "by_organism": {
       "type": "object",
@@ -333,19 +412,22 @@
          },
          "required": [
           "citation"
-         ]
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
         "value",
         "source"
-       ]
+       ],
+       "additionalProperties": false
       }
      }
     },
     "required": [
      "statement"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "default_view": {
@@ -366,7 +448,8 @@
     "required": [
      "id",
      "label"
-    ]
+    ],
+    "additionalProperties": false
    }
   },
   "tour": {
@@ -418,7 +501,8 @@
        "options",
        "answer",
        "reveal"
-      ]
+      ],
+      "additionalProperties": false
      }
     },
     "required": [
@@ -427,12 +511,15 @@
      "lod",
      "title",
      "text"
-    ]
+    ],
+    "additionalProperties": false
    }
   }
  },
  "required": [
   "schema",
+  "lang",
+  "i18n",
   "id",
   "number",
   "title",
@@ -448,5 +535,6 @@
   "default_view",
   "views",
   "tour"
- ]
+ ],
+ "additionalProperties": false
 }

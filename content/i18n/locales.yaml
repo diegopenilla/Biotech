@@ -1,0 +1,15 @@
+# Languages of the Atlas. English is the source; every other language overlays it:
+#   content/i18n/<locale>/{codex,palette,facts,types}.yaml  shared text
+#   content/entries/<id>/i18n/<locale>.yaml                 one entry's text
+# Text a language has not translated yet falls back to English, marked as such.
+#
+# visibility: live    offered in the language picker
+#             beta    offered, with a "translation in review" note
+#             hidden  not compiled or offered (work in progress)
+source: en
+locales:
+  - { id: en, name: "English", dir: ltr, visibility: live }
+  - { id: es, name: "Español", dir: ltr, visibility: hidden }
+  - { id: pt-BR, name: "Português (Brasil)", dir: ltr, visibility: hidden }
+  - { id: fr, name: "Français", dir: ltr, visibility: hidden }
+  - { id: de, name: "Deutsch", dir: ltr, visibility: hidden }

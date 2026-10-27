@@ -20,7 +20,8 @@ from atlas_pipeline import ink
 from atlas_pipeline.build_molecule import build_variant
 from atlas_pipeline.compile import compile_entry, compile_index, expected_outputs
 from atlas_pipeline.content import (
-    APP_PUBLIC, ContentError, _check_sourced, available_entries, entry_text, facts, palette_colors, recipe,
+    APP_PUBLIC, ContentError, _check_sourced, available_entries, compiled_locales, entry_text, facts,
+    palette_colors, recipe,
 )
 from atlas_pipeline.spk import FLAG_BURIED, SpherePack
 from independent import independent_heavy_atoms
@@ -200,18 +201,20 @@ def test_committed_packs_are_current(built, key):
     assert json.loads((served / "meta.json").read_text()) == json.loads(json.dumps(meta))
 
 
-def test_committed_codex_json_is_current(packs_root):
+@pytest.mark.parametrize("lang", compiled_locales())
+def test_committed_codex_json_is_current(packs_root, lang):
     for eid in available_entries():
-        committed = json.loads((APP_PUBLIC / "codex" / f"{eid}.json").read_text())
-        assert committed == json.loads(json.dumps(compile_entry(eid, packs_root))), eid
-    committed = json.loads((APP_PUBLIC / "codex" / "index.json").read_text())
-    assert committed == json.loads(json.dumps(compile_index(packs_root)))
+        committed = json.loads((APP_PUBLIC / "codex" / lang / f"{eid}.json").read_text())
+        assert committed == json.loads(json.dumps(compile_entry(eid, packs_root, lang))), eid
+    committed = json.loads((APP_PUBLIC / "codex" / lang / "index.json").read_text())
+    assert committed == json.loads(json.dumps(compile_index(packs_root, lang)))
 
 
 def test_app_serves_exactly_the_compiled_outputs():
     """No leftover JSON or packs from an entry or variant that was removed or renamed."""
     codex_files, pack_dirs = expected_outputs()
-    assert {p.name for p in (APP_PUBLIC / "codex").iterdir()} == codex_files
+    codex = APP_PUBLIC / "codex"
+    assert {p.relative_to(codex).as_posix() for p in codex.rglob("*") if p.is_file()} == codex_files
     packs = APP_PUBLIC / "packs"
     assert {f"{e.name}/{v.name}" for e in packs.iterdir() if e.is_dir() for v in e.iterdir() if v.is_dir()} == pack_dirs
 
