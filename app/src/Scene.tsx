@@ -1,7 +1,7 @@
 import { OrbitControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useXR } from "@react-three/xr";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   MathUtils,
   Matrix4,
@@ -11,6 +11,7 @@ import {
   Raycaster,
   Vector2,
   Vector3,
+  Vector4,
   type Camera,
   type DataTexture,
   type Mesh,
@@ -18,9 +19,11 @@ import {
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { labelColumn, type LabelInput } from "./codex/labels";
 import type { Entry } from "./content/schema";
+import type { SpherePack } from "./io/spherePack";
+import { reaim, type Cut } from "./render/cut";
 import { pickSphere } from "./render/pick";
 import type { ImpostorStyle } from "./render/impostor/SphereImpostorMaterial";
-import { SpherePackMesh } from "./render/SpherePackMesh";
+import { SpherePackMesh, type Fade } from "./render/SpherePackMesh";
 import type { Cam } from "./state/codex";
 import { camEquals } from "./state/urlHash";
 import type { Molecule } from "./useMolecule";
@@ -32,6 +35,14 @@ const XR_SIZE_M = 0.25;
 const XR_ANCHOR = new Vector3(0, 1.25, -0.8);
 const FOV = 30;
 const FLIGHT_MS = 600;
+/** Atoms ↔ residues, or one organism or state to another: a short screen-door dissolve. */
+const FADE_MS = 250;
+
+/** Canvas px kept clear of the model at the top (the dock) and the bottom (scale ruler, cut slider). */
+export interface FrameReserve {
+  top: number;
+  bottom: number;
+}
 
 export interface SceneProps {
   molecule: Molecule;
@@ -39,20 +50,36 @@ export interface SceneProps {
   spec: ViewSpec;
   lod: number;
   cam: Cam | null;
+  /** The learner's cut (render/cut.ts); it replaces the view's own clip while set. */
+  cut: Cut | null;
   ortho: boolean;
   animate: boolean;
   style: ImpostorStyle;
+  /** Colour and part-state table of this molecule (each molecule has its own, so a fading one keeps its colours). */
   table: DataTexture;
   cullBuried: boolean;
   readyKey: string;
   focus: { part: string; nonce: number } | null;
   nudge?: { az: number; el: number; nonce: number } | null;
+  /** Space the framing keeps clear for controls drawn over the canvas. */
+  frame?: FrameReserve;
   onCam(cam: Cam): void;
+  /** The view turned while a cut is on: the same depth, re-aimed to face the camera. */
+  onCut?(cut: Cut): void;
   onOrbiting(on: boolean): void;
   onHover(part: string | null): void;
   onSelect(part: string): void;
   onScale?(pxPerAngstrom: number): void;
   onLabels?(labels: LabelInput[] | null, width: number, height: number): void;
+}
+
+/** Everything the probe and the anchors need: the props plus the clip actually drawn. */
+type ProbeProps = SceneProps & { clip: Vector4 | null; pickPack: SpherePack };
+
+interface Layer {
+  key: string;
+  pack: SpherePack;
+  table: DataTexture;
 }
 
 declare global {
@@ -64,9 +91,14 @@ declare global {
 export function Scene(p: SceneProps) {
   const inXR = useXR((s) => s.session != null);
   const { molecule, spec, lod } = p;
-  const pack = molecule.lods[Math.min(lod, molecule.lods.length - 1)];
+  const level = Math.min(lod, molecule.lods.length - 1);
+  const pack = molecule.lods[level];
   const pickPack = molecule.lods[Math.min(1, molecule.lods.length - 1)];
   const meshRef = useRef<Mesh>(null);
+  // The plane actually drawn: the learner's cut wins over a slice view's own clip. Picking and
+  // label anchors use the same one, so they work on the cut face.
+  const clip = useMemo(() => (p.cut ? new Vector4(...p.cut) : spec.clip), [p.cut, spec.clip]);
+  const { outgoing, fade } = useCrossFade({ key: `${molecule.path}|${level}`, pack, table: p.table }, p.animate);
   useEffect(() => {
     document.body.dataset.xr = inXR ? "1" : "0";
     // Margin labels are a desktop overlay; in a headset they would float meaninglessly.
@@ -99,15 +131,32 @@ export function Scene(p: SceneProps) {
         />
       )}
       {!inXR && <CameraRig {...p} />}
+      {!inXR && p.onCut && <CutAim cut={p.cut} pack={molecule.lods[0]} onCut={p.onCut} />}
       <group scale={scale} position={position}>
+        {outgoing && (
+          // Keyed by layer, so the mesh that was live keeps its geometry while it dissolves away.
+          <SpherePackMesh
+            key={outgoing.key}
+            pack={outgoing.pack}
+            pickPack={pickPack}
+            style={p.style}
+            table={outgoing.table}
+            clip={clip}
+            cullBuried={p.cullBuried}
+            fade={fade}
+            outgoing
+          />
+        )}
         <SpherePackMesh
+          key={`${molecule.path}|${level}`}
           meshRef={meshRef}
           pack={pack}
           pickPack={pickPack}
           style={p.style}
           table={p.table}
-          clip={spec.clip}
+          clip={clip}
           cullBuried={p.cullBuried}
+          fade={fade}
           onPointerMove={(e) => {
             e.stopPropagation();
             p.onHover(partAt(e));
@@ -120,14 +169,75 @@ export function Scene(p: SceneProps) {
           }}
         />
       </group>
-      {!inXR && <Probe {...p} meshRef={meshRef} pickPack={pickPack} />}
+      {!inXR && <Probe {...p} clip={clip} meshRef={meshRef} pickPack={pickPack} />}
       <ReadySignal readyKey={`${p.readyKey}|${inXR ? "xr" : "desktop"}`} needsRig={!inXR} />
     </>
   );
 }
 
-/** Shared with ReadySignal: the desktop camera has been put in place at least once. */
-const rig = { placed: false, flying: false };
+/**
+ * Cross-dissolve between what was drawn and what replaces it (atoms ↔ residues, another
+ * organism or state). The outgoing layer stays mounted for FADE_MS while both draw their
+ * complementary share of a screen-door; with reduced motion the swap is instant.
+ */
+function useCrossFade(layer: Layer, animate: boolean): { outgoing: Layer | null; fade: Fade } {
+  const [shown, setShown] = useState(layer);
+  const [outgoing, setOutgoing] = useState<Layer | null>(null);
+  const fade = useRef<Fade>({ value: 1 }).current;
+  const start = useRef(0);
+  if (shown.key !== layer.key) {
+    // Derived from the previous render (React's "adjusting state while rendering"): the next
+    // frame already draws both layers at their starting shares, so nothing flashes.
+    setShown(layer);
+    setOutgoing(animate ? shown : null);
+    fade.value = animate ? 0 : 1;
+    start.current = 0;
+    rig.fading = animate;
+  }
+  useFrame(({ invalidate }) => {
+    if (!outgoing) return;
+    const now = performance.now();
+    if (!start.current) start.current = now;
+    const t = Math.min((now - start.current) / FADE_MS, 1);
+    fade.value = t * t * (3 - 2 * t); // smoothstep
+    invalidate();
+    if (t >= 1) {
+      fade.value = 1;
+      rig.fading = false;
+      setOutgoing(null);
+    }
+  });
+  useEffect(() => () => void (rig.fading = false), []);
+  return { outgoing, fade };
+}
+
+const _dir = new Vector3();
+
+/**
+ * A cut faces the viewer: whenever the camera turns (an orbit, a flight to another view), the
+ * plane is re-aimed along the new viewing direction at the same depth. The first placement is
+ * not a turn, so a cut restored from a link stays exactly as it was shared.
+ */
+function CutAim({ cut, pack, onCut }: { cut: Cut | null; pack: SpherePack; onCut(cut: Cut): void }) {
+  const camera = useThree((s) => s.camera);
+  const last = useRef<Vector3 | null>(null);
+  useFrame(() => {
+    if (!rig.placed) return;
+    // The model group has no rotation on the desktop, so world directions are model directions.
+    const dir = camera.getWorldDirection(_dir).negate();
+    if (!last.current) {
+      last.current = dir.clone();
+      return;
+    }
+    if (1 - last.current.dot(dir) < 1e-8) return; // still (orbit controls jitter by float noise)
+    last.current.copy(dir);
+    if (cut) onCut(reaim(pack, cut, dir.toArray()));
+  });
+  return null;
+}
+
+/** Shared with ReadySignal: the desktop camera has been put in place at least once; a flight or dissolve is running. */
+const rig = { placed: false, flying: false, fading: false };
 
 /** Flies the camera to the view's framing or to a stored camera, and reports user orbits. */
 function CameraRig(p: SceneProps) {
@@ -141,14 +251,32 @@ function CameraRig(p: SceneProps) {
   // right after the controls are rebuilt (drei recreates them when the default camera mounts).
   const placedWith = useRef<OrbitControlsImpl | null>(null);
   const aspect = size.width / size.height;
-  // With labels on, presets frame the model between the two label columns.
+  // With labels on, presets frame the model between the two label columns, and below the dock
+  // and above the scale ruler: the drawing is centred in that free band (a view offset), not
+  // on the canvas, so a tall model never runs under the controls.
   const fitWidth = p.onLabels ? Math.max(size.width - 2 * labelColumn(size.width), size.width * 0.5) : size.width;
   const fitAspect = fitWidth / size.height;
+  const top = p.frame?.top ?? 0;
+  const bottom = p.frame?.bottom ?? 0;
+  const fitHeight = Math.max(size.height - top - bottom, size.height * 0.5);
+  const shift = Math.round((bottom - top) / 2);
 
   const desired = useMemo(
-    () => (p.cam ? poseFromCam(p.cam) : presetPose(p.spec, fitAspect, FOV)),
-    [p.cam, p.spec, fitAspect],
+    () => (p.cam ? poseFromCam(p.cam) : presetPose(p.spec, fitAspect, FOV, fitHeight / size.height)),
+    [p.cam, p.spec, fitAspect, fitHeight, size.height],
   );
+
+  useLayoutEffect(() => {
+    const cam = camera as PerspCam | OrthoCam;
+    if (shift) cam.setViewOffset(size.width, size.height, 0, shift, size.width, size.height);
+    else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    invalidate();
+    return () => {
+      cam.clearViewOffset();
+      cam.updateProjectionMatrix();
+    };
+  }, [camera, size.width, size.height, shift, invalidate]);
 
   const apply = (pose: Pose) => {
     const s = DESKTOP_SCALE;
@@ -158,7 +286,7 @@ function CameraRig(p: SceneProps) {
       // Orthographic: keep the camera far back and fit the framing with zoom.
       camera.position.copy(target).addScaledVector(pose.direction, 400);
       const [h, w] = p.cam ? [pose.dist * 0.5, pose.dist * 0.5 * aspect] : p.spec.extent;
-      camera.zoom = Math.min(size.height / (h * s), fitWidth / (w * s));
+      camera.zoom = Math.min((p.cam ? size.height : fitHeight) / (h * s), fitWidth / (w * s));
     } else {
       camera.position.copy(target).addScaledVector(pose.direction, pose.dist * s);
     }
@@ -276,7 +404,7 @@ const _v2 = new Vector2();
  * Per-frame probe: scale (px per Å at the target), label anchors once the camera
  * has settled, and the picking hook used by tests.
  */
-function Probe(p: SceneProps & { meshRef: RefObject<Mesh | null>; pickPack: Molecule["lods"][number] }) {
+function Probe(p: ProbeProps & { meshRef: RefObject<Mesh | null> }) {
   const lastScale = useRef(0);
   const lastLayoutKey = useRef("");
   const stillFrames = useRef(0);
@@ -285,7 +413,7 @@ function Probe(p: SceneProps & { meshRef: RefObject<Mesh | null>; pickPack: Mole
   const lastSize = useRef<[number, number]>([0, 0]);
   const camEpoch = useRef(0);
   const { camera, size } = useThree();
-  const clip = p.spec.clip;
+  const clip = p.clip;
   // Residue beads of each part: extra label-anchor candidates on big parts and on cut faces.
   const beadsByPart = useMemo(() => {
     const out: number[][] = p.molecule.meta.parts.map(() => []);
@@ -293,19 +421,22 @@ function Probe(p: SceneProps & { meshRef: RefObject<Mesh | null>; pickPack: Mole
     return out;
   }, [p.pickPack, p.molecule]);
 
-  const pickAt = (x: number, y: number): string | null => {
+  /** What a click at canvas px (x, y) hits: the part, and the residue bead (Å, model frame). */
+  const pickHit = (x: number, y: number): { part: string; bead: number[] } | null => {
     const mesh = p.meshRef.current;
     if (!mesh) return null;
     _raycaster.setFromCamera(_v2.set((x / size.width) * 2 - 1, -(y / size.height) * 2 + 1), camera);
     const hits = _raycaster.intersectObject(mesh, false);
     const i = hits[0]?.instanceId;
-    return i === undefined ? null : (p.molecule.meta.parts[p.pickPack.attr[i * 4 + 3]]?.id ?? null);
+    const part = i === undefined ? null : p.molecule.meta.parts[p.pickPack.attr[i * 4 + 3]]?.id;
+    return part ? { part, bead: [...p.pickPack.xyzr.subarray(i! * 4, i! * 4 + 3)] } : null;
   };
 
   useEffect(() => {
     window.__atlas = {
       ...window.__atlas,
-      pick: pickAt,
+      pick: (x: number, y: number) => pickHit(x, y)?.part ?? null,
+      pickHit,
       project: (part: string) => {
         const c = p.molecule.meta.parts.find((x) => x.id === part)?.centroid;
         const mesh = p.meshRef.current;
@@ -387,7 +518,7 @@ const CUT_DEPTH = 4; // Å below the cut plane that count as the cut face
  * line of sight is the same part, at that depth. Outward candidates win, so leaders stay short.
  */
 function placeAnchors(
-  p: SceneProps & { pickPack: Molecule["lods"][number] },
+  p: ProbeProps,
   beadsByPart: number[][],
   mesh: Mesh,
   camera: Camera,
@@ -395,7 +526,7 @@ function placeAnchors(
   height: number,
 ): LabelInput[] {
   const out: LabelInput[] = [];
-  const clip = p.spec.clip;
+  const clip = p.clip;
   const cull = p.cullBuried && !clip;
   const beads = p.pickPack.xyzr;
   _inv.copy(mesh.matrixWorld).invert();
@@ -470,7 +601,7 @@ function ReadySignal({ readyKey, needsRig }: { readyKey: string; needsRig: boole
     }
     if (frames.current < 3) invalidate();
     if (document.fonts && document.fonts.status !== "loaded") return;
-    if (needsRig && (!rig.placed || rig.flying)) return void invalidate();
+    if (rig.fading || (needsRig && (!rig.placed || rig.flying))) return void invalidate();
     if (++frames.current === 3) {
       document.body.dataset.ready = "1";
       document.body.dataset.readyKey = readyKey;

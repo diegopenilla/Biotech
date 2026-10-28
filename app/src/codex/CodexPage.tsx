@@ -5,7 +5,7 @@ import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
-import { ControlsDock, OrbitStrip } from "./SpecimenChrome";
+import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
 import { TopBar } from "./TopBar";
 
 const KEY_TURN: Record<string, [number, number]> = {
@@ -77,7 +77,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
           }}
         >
           {molecule ? (
-            <Specimen store={store} molecule={molecule}>
+            <Specimen store={store} molecule={molecule} overlay={<CutBar store={store} molecule={molecule} />}>
               <ControlsDock store={store} molecule={molecule} />
               <OrbitStrip store={store} molecule={molecule} />
             </Specimen>

@@ -26,6 +26,7 @@ const float DIM_FILL = 0.72;
 const float DIM_INK = 0.6;
 
 void main() {
+  screenDoor(); // dither.glsl, prepended: drops this layer's share of a cross-dissolve
   bool ortho = projectionMatrix[3][3] == 1.0;
   vec3 ro = ortho ? vec3(vQuad.xy, 0.0) : vec3(0.0);
   vec3 rd = ortho ? vec3(0.0, 0.0, -1.0) : normalize(vQuad);

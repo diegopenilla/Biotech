@@ -95,6 +95,31 @@ export const HeadsetIcon = (p: IconProps) => (
   </Icon>
 );
 
+/** A cut: the near half of a ball sliced away along a plane, the far half left. */
+export const CutIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8.5 2.5a5.5 5.5 0 0 1 0 11" />
+    <path d="M8.5 2.5a5.5 5.5 0 0 0 0 11" strokeDasharray="1.2 1.8" />
+    <path d="M8.5 1v14" />
+  </Icon>
+);
+
+/** Shaded style: a ball lit from the upper left, its shadow side filled. */
+export const ShadedIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="8" cy="8" r="5.5" />
+    <path d="M10.75 3.24A5.5 5.5 0 1 1 3.24 10.75A6.2 6.2 0 0 0 10.75 3.24Z" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+/** Illustration style: three atoms drawn as flat shapes in ink, the outline around them and the seams between. */
+export const IllustrationIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 2.4a3.2 3.2 0 0 1 2.9 4.6 3.2 3.2 0 1 1-2.9 5.6 3.2 3.2 0 1 1-2.9-5.6A3.2 3.2 0 0 1 8 2.4Z" />
+    <path d="M5.1 7a3.2 3.2 0 0 0 2.9 5.6M10.9 7A3.2 3.2 0 0 1 8 12.6" />
+  </Icon>
+);
+
 /** Back to the starting view. */
 export const ResetIcon = (p: IconProps) => (
   <Icon {...p}>

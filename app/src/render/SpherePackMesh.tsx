@@ -54,6 +54,11 @@ function buildGeometry(pack: SpherePack): InstancedBufferGeometry {
   return geo;
 }
 
+/** Progress of a cross-dissolve, shared by the two layers taking part (1 = not fading). */
+export interface Fade {
+  value: number;
+}
+
 export interface SpherePackMeshProps {
   pack: SpherePack;
   /** Coarser pack used for picking (one bead per residue). */
@@ -63,6 +68,10 @@ export interface SpherePackMeshProps {
   /** Model-space clip plane (Å); spheres with dot(xyz, n) > w are removed. */
   clip?: Vector4 | null;
   cullBuried?: boolean;
+  /** Cross-dissolve: this layer draws its share of a 4×4 screen-door (dither.glsl). */
+  fade?: Fade;
+  /** The layer being dissolved away: it keeps the pixels the incoming one leaves, and is never picked. */
+  outgoing?: boolean;
   onPointerMove?: (e: ThreeEvent<PointerEvent>) => void;
   onPointerOut?: (e: ThreeEvent<PointerEvent>) => void;
   onClick?: (e: ThreeEvent<MouseEvent>) => void;
@@ -76,6 +85,8 @@ export function SpherePackMesh({
   table,
   clip = null,
   cullBuried = true,
+  fade,
+  outgoing = false,
   onPointerMove,
   onPointerOut,
   onClick,
@@ -85,9 +96,17 @@ export function SpherePackMesh({
   const material = useMemo(() => createSphereImpostorMaterial(style, table), [style, table]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   useEffect(() => () => material.dispose(), [material]);
-  const localRef = useRef<Mesh>(null);
-  const meshRef = externalRef ?? localRef;
+  const meshRef = useRef<Mesh>(null);
   const cull = cullBuried && !clip; // a clip plane exposes the interior, so buried atoms must be drawn
+
+  // The caller's ref follows whichever layer is the live one (a layer keeps its mesh while it fades out).
+  useEffect(() => {
+    if (!externalRef) return;
+    externalRef.current = meshRef.current;
+    return () => {
+      if (externalRef.current === meshRef.current) externalRef.current = null;
+    };
+  }, [externalRef]);
 
   useEffect(() => {
     material.uniforms.uClip.value.copy(clip ?? DISABLED_CLIP);
@@ -95,15 +114,18 @@ export function SpherePackMesh({
     // AO was baked for the intact molecule; on a cut face it only adds speckle, so slabs are drawn flat.
     material.uniforms.uAOStrength.value = clip ? 0 : style.aoStrength;
     material.uniforms.uShade.value = clip ? 0 : style.shade;
+    material.uniforms.uFadeOut.value = outgoing ? 1 : 0;
     invalidate();
-  }, [material, clip, cull, style]);
+  }, [material, clip, cull, style, outgoing]);
 
   // Picking: R3F pointer events (and later XR controller rays) call this instead of
   // testing the billboard quads. Uses the residue beads, respecting clip and culling.
+  // A layer fading out is never hit: picking and labels belong to the incoming molecule.
   useEffect(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
     mesh.raycast = (raycaster: Raycaster, intersects: Intersection[]) => {
+      if (outgoing) return;
       _inverse.copy(mesh.matrixWorld).invert();
       _ray.copy(raycaster.ray).applyMatrix4(_inverse);
       const hit = pickSphere(pickPack, _ray.origin, _ray.direction, clip, cull);
@@ -111,12 +133,13 @@ export function SpherePackMesh({
       const point = _ray.at(hit.t, new Vector3()).applyMatrix4(mesh.matrixWorld);
       intersects.push({ distance: raycaster.ray.origin.distanceTo(point), point, object: mesh, instanceId: hit.index });
     };
-  }, [meshRef, pickPack, clip, cull]);
+  }, [pickPack, clip, cull, outgoing]);
 
   const onBeforeRender = (renderer: WebGLRenderer, _scene: unknown, camera: Camera) => {
     const u = material.uniforms;
     renderer.getCurrentViewport(_viewport);
     u.uViewportHeight.value = _viewport.w;
+    u.uFade.value = fade?.value ?? 1;
     // Depth fog spans the molecule's own depth range, whatever the zoom or scale band.
     const bs = geometry.boundingSphere!;
     _modelView.multiplyMatrices(camera.matrixWorldInverse, meshRef.current!.matrixWorld);
@@ -140,9 +163,9 @@ export function SpherePackMesh({
       geometry={geometry}
       material={material}
       onBeforeRender={onBeforeRender}
-      onPointerMove={onPointerMove}
-      onPointerOut={onPointerOut}
-      onClick={onClick}
+      onPointerMove={outgoing ? undefined : onPointerMove}
+      onPointerOut={outgoing ? undefined : onPointerOut}
+      onClick={outgoing ? undefined : onClick}
     />
   );
 }

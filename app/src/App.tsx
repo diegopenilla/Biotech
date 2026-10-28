@@ -45,6 +45,9 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
       lod: params.lod ?? fromHash.lod,
       stop: params.stop ?? fromHash.stop,
       cam: params.view ? null : (fromHash.cam ?? null),
+      // A cut faces the camera it was made from, so it goes wherever that camera goes.
+      cut: params.view ? null : (fromHash.cut ?? null),
+      look: fromHash.look,
       reviewing: params.review,
     },
     params.persist,

@@ -1,12 +1,13 @@
 import { Canvas, invalidate, useThree } from "@react-three/fiber";
 import { createXRStore, XR } from "@react-three/xr";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Color, LinearSRGBColorSpace } from "three";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Color, LinearSRGBColorSpace, type DataTexture } from "three";
+import type { CodexIndex, MoleculeMeta } from "../content/schema";
 import { hexToRgb } from "../content/style";
 import type { ImpostorStyle } from "../render/impostor/SphereImpostorMaterial";
 import { createTable, writePartStates, writeRoleColors } from "../render/table";
-import { Scene } from "../Scene";
-import type { CodexStore } from "../state/codex";
+import { Scene, type FrameReserve } from "../Scene";
+import type { CodexStore, Look } from "../state/codex";
 import { params } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { viewSpec } from "../views";
@@ -39,23 +40,93 @@ function PaperBackground({ hex }: { hex: string }) {
   return null;
 }
 
-export function Specimen({ store, molecule, children }: { store: CodexStore; molecule: Molecule; children?: React.ReactNode }) {
+/** House drawing styles. `?flat=1` (the fidelity tests) wins over the learner's choice: bare colour, no outline. */
+function impostorStyle(pal: CodexIndex["palette"], look: Look): ImpostorStyle {
+  const flat = params.flat || look === "illustration";
+  return {
+    outline: hexToRgb(pal.outline),
+    accent: hexToRgb(pal.accent),
+    background: hexToRgb(pal.background),
+    haloPx: params.halo ? 1.6 : 0,
+    haloDepth: 4,
+    aoStrength: flat ? 0 : 0.55,
+    shade: flat ? 0 : 0.5,
+    interfaceDarken: flat ? 0 : 0.12,
+    fogStrength: flat ? 0 : 0.45,
+  };
+}
+
+/** Space kept between the model and the controls drawn over it, px. */
+const CLEARANCE = 8;
+/** Height of the cut slider's row at the foot of the canvas (codex.css .cut-bar: 10px + 32px), px. */
+const CUT_ROW = 42;
+
+/**
+ * The canvas px a preset framing leaves free: under the dock, above the scale ruler and the
+ * cut slider's row. Measured, because the dock wraps and the ruler hides on small screens.
+ */
+function useFrameReserve(root: React.RefObject<HTMLDivElement | null>, stage: React.RefObject<HTMLDivElement | null>) {
+  const [frame, setFrame] = useState<FrameReserve | undefined>(undefined);
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!params.ui || !el || !root.current) return;
+    const measure = () => {
+      const s = el.getBoundingClientRect();
+      const dock = root.current?.querySelector(".dock")?.getBoundingClientRect();
+      const ruler = el.querySelector(".scale");
+      const r = ruler && getComputedStyle(ruler).display !== "none" ? ruler.getBoundingClientRect() : null;
+      const top = dock && dock.height ? Math.ceil(dock.bottom - s.top) + CLEARANCE : 0;
+      const bottom = Math.max(r ? Math.ceil(s.bottom - r.top) : 0, CUT_ROW) + CLEARANCE;
+      setFrame((f) => (f && f.top === top && f.bottom === bottom ? f : { top, bottom }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const dock = root.current.querySelector(".dock");
+    if (dock) ro.observe(dock);
+    return () => ro.disconnect();
+  }, [root, stage]);
+  return frame;
+}
+
+export function Specimen({
+  store,
+  molecule,
+  children,
+  overlay,
+}: {
+  store: CodexStore;
+  molecule: Molecule;
+  children?: React.ReactNode;
+  /** Controls drawn over the canvas itself (the cut slider), inside the framing's reserve. */
+  overlay?: React.ReactNode;
+}) {
   const index = store((s) => s.index);
   const entry = store((s) => s.entry);
   const view = store((s) => s.view);
   const lod = store((s) => s.lod);
   const cam = store((s) => s.cam);
+  const cut = store((s) => s.cut);
+  const look = store((s) => s.look);
   const focus = store((s) => s.focus);
   const nudge = store((s) => s.nudge);
   const meta = molecule.meta;
   const spec = useMemo(() => viewSpec(meta, view), [meta, view]);
   const pal = index.palette;
 
-  const table = useMemo(() => createTable(), []);
-  useEffect(() => {
-    writeRoleColors(table, meta.roles, pal.colors);
-    invalidate();
-  }, [table, meta, pal]);
+  // One colour table per molecule: while one organism or state dissolves into another, each
+  // layer keeps its own colours (roles are pack-local, so the same index can mean another role).
+  // They are 2 KB each and an entry has a handful of variants, so they live as long as the page.
+  const tables = useRef(new Map<MoleculeMeta, DataTexture>());
+  const table = useMemo(() => {
+    let tex = tables.current.get(meta);
+    if (!tex) {
+      tex = createTable();
+      writeRoleColors(tex, meta.roles, pal.colors);
+      tables.current.set(meta, tex);
+    }
+    return tex;
+  }, [meta, pal]);
 
   // Hover / selection / pulse -> per-part dim and highlight, written to the shader's table.
   useEffect(() => {
@@ -98,30 +169,19 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
     };
   }, [store, table, meta]);
 
-  const style = useMemo<ImpostorStyle>(
-    () => ({
-      outline: hexToRgb(pal.outline),
-      accent: hexToRgb(pal.accent),
-      background: hexToRgb(pal.background),
-      haloPx: params.halo ? 1.6 : 0,
-      haloDepth: 4,
-      aoStrength: params.flat ? 0 : 0.55,
-      shade: params.flat ? 0 : 0.5,
-      interfaceDarken: params.flat ? 0 : 0.12,
-      fogStrength: params.flat ? 0 : 0.45,
-    }),
-    [pal],
-  );
+  const style = useMemo(() => impostorStyle(pal, look), [pal, look]);
 
   const [labels, setLabels] = useState<{ items: LabelInput[] | null; w: number; h: number }>({ items: null, w: 0, h: 0 });
   const onLabels = useCallback((items: LabelInput[] | null, w: number, h: number) => setLabels({ items, w, h }), []);
   const ruler = useRef<ScaleRulerHandle>(null);
+  const root = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const onScale = useCallback((pxPerA: number) => ruler.current?.update(pxPerA, viewport.current?.clientWidth ?? 0), []);
+  const frame = useFrameReserve(root, viewport);
 
   const s = store.getState();
   return (
-    <div className="specimen">
+    <div className="specimen" ref={root} data-look={look}>
       <div className="specimen-stage" ref={viewport}>
       <Canvas
         className="specimen-canvas"
@@ -141,6 +201,7 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
             spec={spec}
             lod={lod}
             cam={cam}
+            cut={cut}
             ortho={params.ortho}
             animate={!reducedMotion()}
             style={style}
@@ -149,7 +210,9 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
             readyKey={`${meta.id}|${view}|${lod}`}
             focus={focus}
             nudge={nudge}
+            frame={frame}
             onCam={s.setCam}
+            onCut={s.setCut}
             onOrbiting={s.setOrbiting}
             onHover={s.hover}
             onSelect={s.toggle}
@@ -160,6 +223,7 @@ export function Specimen({ store, molecule, children }: { store: CodexStore; mol
       </Canvas>
       {params.ui && <LeaderLabels store={store} labels={labels.items} width={labels.w} height={labels.h} />}
       {params.ui && <ScaleRuler ref={ruler} index={index} meta={meta} />}
+      {overlay}
       </div>
       {children}
     </div>
