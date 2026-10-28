@@ -1,53 +1,58 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../content/load";
-import type { CodexIndex } from "../content/schema";
 import { t } from "../i18n";
 import { fold, paddedNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
-
-type IndexEntry = CodexIndex["entries"][number];
+import { ContentsIcon } from "./icons";
+import { chapterGroups, curriculumGroups, type IndexEntry } from "./nav";
 
 export const entryNumber = (n: number) => t("entry.number", { number: paddedNumber(n) });
 
+export interface ContentsHandle {
+  /** Open the contents; with a chapter id, at that chapter. */
+  open(chapter?: string): void;
+}
+
 /**
  * The codex's table of contents: every registered entry, chapter by chapter (in zoom
- * order), then the rest by number. Entries not drawn yet are listed by name but can't be opened.
+ * order), then the rest by number; or by a course's units ("Browse by"). Entries ready to
+ * open are cards; those not drawn yet are listed quietly by name. The entry open now and
+ * its chapter are marked, and each group says how many parts the learner has found there.
  */
-export function Contents({ store }: { store: CodexStore }) {
+export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<ContentsHandle> }) {
   const index = store((s) => s.index);
   const current = store((s) => s.entry.id);
+  const discovered = store((s) => s.progress.discovered);
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   // "chapters" or a course framework id: AP Biology units, NGSS, textbook chapters.
   const [by, setBy] = useState("chapters");
+  // Where to scroll once the dialog has rendered: a chapter, or (null) the entry open now.
+  const [scrollTo, setScrollTo] = useState<{ chapter: string | null } | null>(null);
+
+  const show = (chapter?: string) => {
+    if (chapter) setBy("chapters");
+    setScrollTo({ chapter: chapter ?? null });
+    dialog.current?.showModal();
+  };
+  useImperativeHandle(ref, () => ({ open: show }));
+
+  useEffect(() => {
+    if (!scrollTo || !dialog.current) return;
+    const d = dialog.current;
+    const target = scrollTo.chapter
+      ? d.querySelector(`[data-group="${CSS.escape(scrollTo.chapter)}"]`)
+      : d.querySelector(".entry-card[aria-current='page']");
+    target?.scrollIntoView({ block: scrollTo.chapter ? "start" : "nearest" });
+    setScrollTo(null);
+  }, [scrollTo]);
 
   const groups = useMemo(() => {
-    const byNumber = (a: IndexEntry, b: IndexEntry) => a.number - b.number;
-    const fw = index.curricula.find((c) => c.id === by);
-    if (fw) {
-      const tagged = fw.groups.map((g) => ({
-        id: g.id,
-        title: g.title,
-        entries: index.entries.filter((e) => e.curriculum?.[fw.id]?.includes(g.id)).sort(byNumber),
-      }));
-      const untagged = index.entries.filter((e) => !e.curriculum?.[fw.id]?.length).sort(byNumber);
-      return [...tagged, ...(untagged.length ? [{ id: "untagged", title: t("contents.untagged"), entries: untagged }] : [])];
-    }
-    const byId = new Map(index.entries.map((e) => [e.id, e]));
-    const inChapter = new Set(index.chapters.flatMap((c) => c.entries));
-    const rest = index.entries.filter((e) => !inChapter.has(e.id)).sort((a, b) => a.number - b.number);
-    return [
-      ...index.chapters.map((c) => ({
-        id: c.id,
-        title: c.title,
-        entries: c.entries.map((id) => byId.get(id)).filter((e) => e !== undefined),
-      })),
-      ...(rest.length
-        ? [{ id: "more", title: t(index.chapters.length ? "contents.more" : "contents.all"), entries: rest }]
-        : []),
-    ];
+    const fallback = (id: string) =>
+      t(id === "untagged" ? "contents.untagged" : index.chapters.length ? "contents.more" : "contents.all");
+    return (curriculumGroups(index, by) ?? chapterGroups(index)).map((g) => ({ ...g, title: g.title ?? fallback(g.id) }));
   }, [index, by]);
 
   // Accent- and case-insensitive; a bare number finds its entry ("12" or "012").
@@ -60,15 +65,14 @@ export function Contents({ store }: { store: CodexStore }) {
     }))
     .filter((g) => g.entries.length);
   const ready = index.entries.filter((e) => e.status === "available").length;
+  const found = (e: IndexEntry) => discovered[e.id]?.length ?? 0;
   const close = () => dialog.current?.close();
 
   return (
     <>
-      <button className="contents-open" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-          <path d="M2 3.5h10M2 7h10M2 10.5h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-        {t("contents.open")}
+      <button className="contents-open" onClick={() => show()} aria-haspopup="dialog">
+        <ContentsIcon />
+        <span className="label">{t("contents.open")}</span>
       </button>
       {createPortal(
         <dialog
@@ -79,45 +83,77 @@ export function Contents({ store }: { store: CodexStore }) {
           onClick={(e) => e.target === e.currentTarget && close()} // a click on the backdrop
         >
           <div className="contents-inner">
-            <header>
-              <h2 id="contents-title">{t("contents.title")}</h2>
-              <p>{t("contents.ready", { ready, total: index.entries.length })}</p>
+            <header className="contents-head">
+              <div>
+                <h2 id="contents-title">{t("contents.title")}</h2>
+                <p>{t("contents.ready", { ready, total: index.entries.length })}</p>
+              </div>
               <button className="close" onClick={close} aria-label={t("contents.close")}>
-                ×
+                <span aria-hidden>×</span>
               </button>
+              <div className="contents-tools">
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("contents.search")}
+                  aria-label={t("contents.searchLabel")}
+                />
+                {index.curricula.length > 0 && (
+                  <label className="contents-browse">
+                    <span>{t("contents.browse")}</span>
+                    <select value={by} onChange={(e) => setBy(e.target.value)}>
+                      <option value="chapters">{t("contents.byChapter")}</option>
+                      {index.curricula.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
             </header>
-            {index.curricula.length > 0 && (
-              <label className="contents-browse">
-                <span>{t("contents.browse")}</span>
-                <select value={by} onChange={(e) => setBy(e.target.value)}>
-                  <option value="chapters">{t("contents.byChapter")}</option>
-                  {index.curricula.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("contents.search")}
-              aria-label={t("contents.searchLabel")}
-            />
-            {visible.map((g) => (
-              <section key={g.id} aria-label={g.title}>
-                <h3>{g.title}</h3>
-                <ul>
-                  {g.entries.map((e) => (
-                    <li key={e.id}>
-                      <EntryCard entry={e} current={e.id === current} onCurrent={close} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {visible.map((g) => {
+              const open = g.entries.filter((e) => e.status === "available");
+              const later = g.entries.filter((e) => e.status !== "available");
+              const here = g.entries.some((e) => e.id === current);
+              const parts = g.entries.reduce((n, e) => n + found(e), 0);
+              return (
+                <section
+                  key={g.id}
+                  className={`contents-group${here ? " here" : ""}`}
+                  data-group={g.id}
+                  aria-labelledby={`contents-group-${g.id}`}
+                >
+                  <div className="group-head">
+                    <h3 id={`contents-group-${g.id}`}>{g.title}</h3>
+                    {parts > 0 && <span className="group-found">{t("contents.found", { n: parts })}</span>}
+                  </div>
+                  {open.length > 0 && (
+                    <ul className="cards">
+                      {open.map((e) => (
+                        <li key={e.id}>
+                          <EntryCard entry={e} current={e.id === current} found={found(e)} onCurrent={close} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {later.length > 0 && (
+                    <div className="later">
+                      <span className="later-label">{t("contents.locked")}</span>
+                      <ul>
+                        {later.map((e) => (
+                          <li key={e.id} className="entry-locked" data-entry={e.id}>
+                            <span className="number">{entryNumber(e.number)}</span> <span className="title">{e.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
             {!visible.length && <p className="empty">{t("contents.empty", { query: query.trim() })}</p>}
           </div>
         </dialog>,
@@ -127,25 +163,7 @@ export function Contents({ store }: { store: CodexStore }) {
   );
 }
 
-function EntryCard({ entry, current, onCurrent }: { entry: IndexEntry; current: boolean; onCurrent(): void }) {
-  const locked = entry.status === "locked";
-  const body = (
-    <>
-      <span className="thumb" aria-hidden>
-        {entry.thumbnail ? <img src={asset(entry.thumbnail)} alt="" draggable={false} /> : "?"}
-      </span>
-      <span className="number">{entryNumber(entry.number)}</span>
-      <span className="title">{entry.title}</span>
-      {(current || locked) && <span className="state">{t(current ? "contents.current" : "contents.locked")}</span>}
-    </>
-  );
-  if (locked) {
-    return (
-      <div className="entry-card locked" data-entry={entry.id}>
-        {body}
-      </div>
-    );
-  }
+function EntryCard({ entry, current, found, onCurrent }: { entry: IndexEntry; current: boolean; found: number; onCurrent(): void }) {
   return (
     <a
       className={`entry-card${current ? " current" : ""}`}
@@ -158,7 +176,15 @@ function EntryCard({ entry, current, onCurrent }: { entry: IndexEntry; current: 
         onCurrent();
       }}
     >
-      {body}
+      <span className="thumb" aria-hidden>
+        {entry.thumbnail && <img src={asset(entry.thumbnail)} alt="" draggable={false} />}
+      </span>
+      <span className="card-text">
+        <span className="number">{entryNumber(entry.number)}</span>
+        <span className="title">{entry.title}</span>
+        {current && <span className="state">{t("contents.current")}</span>}
+        {found > 0 && <span className="found">{t("contents.found", { n: found })}</span>}
+      </span>
     </a>
   );
 }
