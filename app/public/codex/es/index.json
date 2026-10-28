@@ -64,6 +64,8 @@
    "oxygen": "#4f9fd1",
    "myoglobin": "#e6b98a",
    "heme_histidine": "#4e9a6f",
+   "dna_strand": "#4f7cb5",
+   "dna_partner_strand": "#9dc0e4",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -93,6 +95,8 @@
    "oxygen": "Oxígeno (O₂)",
    "myoglobin": "Cadena de mioglobina",
    "heme_histidine": "Histidinas junto al hemo",
+   "dna_strand": "Cadena de ADN",
+   "dna_partner_strand": "Cadena complementaria de ADN",
    "protein": "Proteínas",
    "nucleotide": "Nucleótidos (ATP / ADP)",
    "small_molecule": "Moléculas pequeñas",
@@ -229,6 +233,45 @@
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1",
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "16"
+    ]
+   },
+   "thumbnail": "packs/dna/b-dna/ink/side.svg"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleosoma",
+   "status": "locked"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polimerasa II",
+   "status": "locked"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transferencia",
+   "status": "locked"
+  },
+  {
    "id": "ribosome",
    "number": 60,
    "title": "Ribosoma",
@@ -283,6 +326,17 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "central-dogma",
+   "title": "El dogma central",
+   "entries": [
+    "dna",
+    "nucleosome",
+    "rna-polymerase-ii",
+    "trna",
+    "ribosome"
    ]
   }
  ],
@@ -346,6 +400,10 @@
      "title": "Cap. 10 · Fotosíntesis"
     },
     {
+     "id": "16",
+     "title": "Cap. 16 · Las bases moleculares de la herencia"
+    },
+    {
      "id": "17",
      "title": "Cap. 17 · Del gen a la proteína"
     },
@@ -374,6 +432,10 @@
     {
      "id": "HS-LS1-7",
      "title": "HS-LS1-7 · La respiración celular libera la energía de los alimentos"
+    },
+    {
+     "id": "HS-LS3-1",
+     "title": "HS-LS3-1 · El ADN y los cromosomas llevan las instrucciones de los rasgos"
     }
    ]
   }

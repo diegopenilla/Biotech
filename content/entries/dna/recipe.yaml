@@ -1,0 +1,29 @@
+entry: dna
+
+variants:
+  # The Drew–Dickerson dodecamer: two copies of 5'-CGCGAATTCGCG-3', deposited whole.
+  - { id: b-dna, pdb: 1BNA, organism: synthetic_construct, lineage: synthetic }
+
+roles:
+  - { entity: '^dna', role: dna_strand }
+
+# The sequence pairs with itself, so both strands are one entity (one role): each part
+# sets its own colour so the two strands can be told apart.
+parts:
+  - { id: strand-1, chains: [A], role: dna_strand }
+  - { id: strand-2, chains: [B], role: dna_partner_strand }
+
+# Origin at the centroid; +Y along the helix axis (the longest principal axis). The
+# palindrome has no "top" end, so the axis's sign is fixed by the pipeline (skew).
+frame:
+  strategy: principal
+
+measures:
+  strand_count: { count_instances: [strand-1, strand-2] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: down-the-axis, label: "Down the axis", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  - { id: base-pair-slice, label: "Slice: two base pairs", kind: slice, normal: [0, 1, 0], through: { y: 3.4 }, depth: 7 }
+
+orbit: { steps: 8 }

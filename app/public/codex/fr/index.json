@@ -64,6 +64,8 @@
    "oxygen": "#4f9fd1",
    "myoglobin": "#e6b98a",
    "heme_histidine": "#4e9a6f",
+   "dna_strand": "#4f7cb5",
+   "dna_partner_strand": "#9dc0e4",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -93,6 +95,8 @@
    "oxygen": "Oxygène (O₂)",
    "myoglobin": "Chaîne de myoglobine",
    "heme_histidine": "Histidines près de l’hème",
+   "dna_strand": "Brin d’ADN",
+   "dna_partner_strand": "Brin d’ADN complémentaire",
    "protein": "Protéines",
    "nucleotide": "Nucléotides (ATP / ADP)",
    "small_molecule": "Petites molécules",
@@ -229,6 +233,45 @@
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1",
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "16"
+    ]
+   },
+   "thumbnail": "packs/dna/b-dna/ink/side.svg"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucléosome",
+   "status": "locked"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polymérase II",
+   "status": "locked"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transfert",
+   "status": "locked"
+  },
+  {
    "id": "ribosome",
    "number": 60,
    "title": "Ribosome",
@@ -283,6 +326,17 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "central-dogma",
+   "title": "Le dogme central",
+   "entries": [
+    "dna",
+    "nucleosome",
+    "rna-polymerase-ii",
+    "trna",
+    "ribosome"
    ]
   }
  ],
@@ -346,6 +400,10 @@
      "title": "Chap. 10 · Photosynthèse"
     },
     {
+     "id": "16",
+     "title": "Chap. 16 · Les bases moléculaires de l’hérédité"
+    },
+    {
      "id": "17",
      "title": "Chap. 17 · Du gène à la protéine"
     },
@@ -374,6 +432,10 @@
     {
      "id": "HS-LS1-7",
      "title": "HS-LS1-7 · La respiration cellulaire libère l’énergie des aliments"
+    },
+    {
+     "id": "HS-LS3-1",
+     "title": "HS-LS3-1 · L’ADN et les chromosomes portent les instructions des caractères"
     }
    ]
   }

@@ -1,0 +1,152 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "Double hélice d’ADN",
+ "subtitle": "Deux brins appariés qui stockent l’information génétique",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Acide nucléique"
+  }
+ ],
+ "wonder": {
+  "text": "Ce fragment d’ADN a donné le premier tour complet de la double hélice vu atome par atome, en 1980.",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "Toutes les cellules vivantes · dans le noyau des cellules végétales et animales",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucléosome",
+   "status": "locked"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polymérase II",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "ADN synthétique, 12 paires de bases",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "brin 1",
+   "short": null,
+   "note": "Lu de 5′ à 3′ : CGCGAATTCGCG",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "brin 2",
+   "short": null,
+   "note": "La même séquence, dans l’autre sens",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longueur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "Brins",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "Le dodécamère CGCGAATTCGCG a donné la première structure cristalline d’un tour complet d’ADN B, la forme de l’ADN dans les cellules (1980).",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "L’ADN est formé de deux chaînes hélicoïdales enroulées autour du même axe et orientées en sens opposés, les bases à l’intérieur et les phosphates à l’extérieur ; un résidu tous les 3,4 Å et un tour complet tous les 10 résidus (34 Å).",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "Le long de l’axe"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "Coupe : deux paires de bases"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "Deux brins, une hélice",
+   "text": "Le {strand-1} et le {strand-2} s’enroulent autour du même axe en une double hélice droite et vont en sens opposés. Leurs squelettes sucre-phosphate forment l’extérieur ; les espaces entre eux sont le grand et le petit sillon, où les protéines peuvent lire la séquence."
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "À l’intérieur de l’hélice",
+   "text": "Une coupe en travers de l’hélice, épaisse de deux paires de bases. Cherchez où le {strand-1} et le {strand-2} se rejoignent.",
+   "predict": {
+    "question": "En regardant le long de l’hélice, où se trouvent les bases A, T, G et C ?",
+    "options": [
+     "À l’extérieur, au contact de l’eau",
+     "Au centre, appariées d’un côté à l’autre de l’hélice",
+     "Toutes sur un seul brin",
+     "Elles dépassent des sillons"
+    ],
+    "answer": 1,
+    "reveal": "Au centre. Chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin, A avec T et G avec C, grâce à des liaisons hydrogène. Les squelettes restent à l’extérieur et les paires empilées remplissent le cœur : l’ADN est une tige pleine, pas un tube creux.",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "Un tour complet",
+   "text": "Vues dans l’axe, les douze paires de bases s’empilent en rosace. Chaque paire est tournée d’environ 36° par rapport à celle du dessous : une dizaine de paires font donc un tour complet, et ces douze en font un peu plus d’un."
+  }
+ ]
+}
