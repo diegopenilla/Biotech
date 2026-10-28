@@ -53,6 +53,11 @@ test("phone layout: specimen on top, notes as a bottom sheet", async ({ page }) 
   await waitForLabels(page);
   await screenshotPng(page, shotPath("phone"));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  // The top bar sits above the specimen, not over it.
+  const bar = (await page.locator(".topbar").boundingBox())!;
+  const specimen = (await page.locator(".page-right").boundingBox())!;
+  expect(bar.y).toBe(0);
+  expect(specimen.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
   const sheet = page.locator(".page-left");
   const closed = (await sheet.boundingBox())!.height;
   await page.locator(".sheet-handle").click();

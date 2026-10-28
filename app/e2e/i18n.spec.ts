@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import ts from "typescript";
-import { APP, expectTidyLabels, labelGeometry, openView, sourceFiles, waitForLabels } from "./helpers";
+import { APP, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels } from "./helpers";
 
 /**
  * Every word on the page is translatable, and longer languages still fit.
@@ -187,40 +187,86 @@ test("German on a phone: long words still fit", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test("the language menu switches language and keeps the entry and the view", async ({ page }) => {
+test("the language control switches language and keeps the entry and the view", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openView(page, "entry=ribosome");
-  const menu = page.locator(".language:not(.second) select");
-  await expect(menu.locator("option")).toHaveText(["English", "Español", "Português (Brasil)", "Français", "Deutsch"]);
+  const button = page.locator(".lang-button");
+  const panel = page.locator(".lang-panel");
+  await expect(button).toHaveAccessibleName("Language: English");
+  await expect(panel).toBeHidden();
   await expect(page.locator(".review-badge")).toHaveCount(0); // English is the source
-  await menu.selectOption("fr");
+
+  // A view other than the first, to see that it survives the switch (it lives in the hash).
+  const study = page.locator(".study").nth(2);
+  const view = await study.getAttribute("data-view");
+  await study.click();
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain(`view=${view}`);
+
+  await button.click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator(".lang-list a")).toHaveText(["English", "Español", "Português (Brasil)", "Français", "Deutsch"]);
+  await expect(panel.locator(".lang-list a[aria-current]")).toHaveAttribute("data-lang", "en");
+  await panel.locator(".lang-list a[data-lang='fr']").click();
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   expect(new URL(page.url()).searchParams.get("lang")).toBe("fr");
+  expect(new URL(page.url()).searchParams.get("persist")).toBe("0");
   await expect(page.locator("h1")).toHaveText("Ribosome");
   await expect(page.locator(".parts h3")).toContainText("Parties");
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("fr");
-  // Entry links carry the language.
+  expect(await storeState(page, "s.view")).toBe(view);
+  await expect(button).toHaveAccessibleName("Langue : Français");
+  // Entry links carry the language: the contents, and previous / next.
   await page.locator(".contents-open").click();
   expect(new URL(await page.locator(".entry-card[data-entry='atp-synthase']").getAttribute("href") ?? "", page.url()).searchParams.get("lang")).toBe("fr");
+  await page.keyboard.press("Escape");
+  for (const link of await page.locator(".pager-link[href]").all()) {
+    expect(new URL((await link.getAttribute("href"))!, page.url()).searchParams.get("lang")).toBe("fr");
+  }
 });
 
-test("bilingual mode: a second language's names beside the first, kept on this device", async ({ page }) => {
+test("bilingual mode: a second language's names beside the first, turned on and off in the language control", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?entry=atp-synthase");
   await page.evaluate(() => localStorage.clear());
   await openView(page, "entry=atp-synthase&lang=en", [], true);
-  await page.locator(".language.second select").selectOption("es");
+  const button = page.locator(".lang-button");
+  const panel = page.locator(".lang-panel");
+  await button.click();
+  await expect(panel.locator(".lang-chips input:checked")).toHaveValue(""); // none yet
+  await expect(panel.locator(".lang-chips input[value='en']")).toHaveCount(0); // not the page's own language
+  await panel.locator(".lang-chips input[value='es']").check();
   await expect(page.locator(".part[data-part='c-ring'] .alt")).toHaveText("anillo c");
   await expect(page.locator(".part[data-part='c-ring'] .alt")).toHaveAttribute("lang", "es");
+  await expect(button).toHaveAccessibleName("Language: English, part names also in Español");
+  await expect(button).toContainText("+ Español");
+
+  // Escape closes the panel, back on its button; a selected part stays selected.
+  await page.locator(".part[data-part='c-ring']").click();
+  await button.click();
+  await panel.locator(".lang-chips input[value='es']").focus();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
+  expect(await storeState(page, "s.selected")).toBe("c-ring");
+  await page.keyboard.press("Escape");
+  expect(await storeState(page, "s.selected")).toBe(null);
+
   await waitForLabels(page);
   await expect(page.locator("g.leader-label[data-part='c-ring'] tspan.alt")).toHaveText("anillo c");
   expectTidyLabels(await labelGeometry(page));
   await expect(page.locator(".live-word[data-part='c-ring']")).toHaveAttribute("title", "anillo c");
 
+  // Kept on this device; turned off the same way.
   await openView(page, "entry=atp-synthase", [], true);
   await expect(page.locator(".part[data-part='c-ring'] .alt")).toHaveText("anillo c");
-  await page.locator(".language.second select").selectOption("");
+  await button.click();
+  await expect(panel.locator(".lang-chips input:checked")).toHaveValue("es");
+  await panel.locator(".lang-chips input[value='']").check();
   await expect(page.locator(".part .alt")).toHaveCount(0);
+  await expect(button).toHaveAccessibleName("Language: English");
+  // A click elsewhere closes the panel.
+  await page.locator("h1").click();
+  await expect(panel).toBeHidden();
 });
 
 test("contents can be browsed by course unit", async ({ page }) => {

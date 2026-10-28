@@ -209,7 +209,8 @@ test("reduced motion: views change without camera flights", async ({ page }) => 
 
 test("Contents lists every entry by name and opens the ready ones", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
-  const entries: { id: string; title: string; status: string }[] = codexIndex().entries;
+  const index = codexIndex();
+  const entries: { id: string; title: string; status: string }[] = index.entries;
   await expect(page.locator(".related .locked").first()).not.toContainText("?"); // named, not a riddle
   await page.locator(".part[data-part='c-ring']").click();
 
@@ -218,18 +219,25 @@ test("Contents lists every entry by name and opens the ready ones", async ({ pag
   await open.click();
   await expect(dialog).toBeVisible();
   for (const e of entries) {
-    const card = dialog.locator(`.entry-card[data-entry='${e.id}']`);
-    await expect(card).toContainText(e.title);
-    expect(await card.evaluate((el) => el.tagName), `${e.id} opens only when ready`).toBe(e.status === "available" ? "A" : "DIV");
+    // Ready entries are cards that open; the others are named quietly and can't be opened.
+    const item = dialog.locator(`[data-entry='${e.id}']`).first();
+    await expect(item).toContainText(e.title);
+    expect(await item.evaluate((el) => el.tagName), `${e.id} opens only when ready`).toBe(e.status === "available" ? "A" : "LI");
+    await expect(item).toHaveClass(e.status === "available" ? /entry-card/ : /entry-locked/);
   }
   await expect(dialog.locator(".entry-card[aria-current='page']")).toHaveAttribute("data-entry", "atp-synthase");
+  // Where am I: the entry's chapter is marked, and it counts the part just found.
+  const chapter = index.chapters.find((c: { entries: string[] }) => c.entries.includes("atp-synthase"));
+  await expect(dialog.locator(".contents-group.here")).toHaveAttribute("data-group", chapter.id);
+  await expect(dialog.locator(".contents-group.here .group-found")).toHaveText("1 part found");
+  await expect(dialog.locator(".entry-card[aria-current='page'] .found")).toHaveText("1 part found");
 
   // Search by name or number.
   const search = dialog.getByRole("searchbox", { name: "Find an entry" });
   await search.fill("ribo");
-  await expect(dialog.locator(".entry-card")).toHaveCount(1);
+  await expect(dialog.locator("[data-entry]")).toHaveCount(1);
   await search.fill("012");
-  await expect(dialog.locator(".entry-card")).toHaveText(/Mitochondrion/);
+  await expect(dialog.locator("[data-entry]")).toHaveText(/Mitochondrion/);
   await search.fill("zzz");
   await expect(dialog.locator(".empty")).toBeVisible();
   await search.fill("");

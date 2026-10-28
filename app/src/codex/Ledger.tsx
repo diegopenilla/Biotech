@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import type { CodexIndex, Entry, Fact, TourStop } from "../content/schema";
-import { currentLang, t } from "../i18n";
+import type { Entry, Fact, TourStop } from "../content/schema";
+import { t } from "../i18n";
 import { formatRange, quantity, formatNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
-import { Contents, entryNumber } from "./Contents";
+import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewSession } from "./Journal";
 
 /** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
@@ -16,14 +16,14 @@ export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molec
     // Reviewing hides every part name on the page: the question is which part is lit up.
     return (
       <div className="ledger">
-        <EntryHeader store={store} entry={entry} />
+        <EntryHeader entry={entry} />
         <ReviewSession store={store} molecule={molecule} />
       </div>
     );
   }
   return (
     <div className="ledger">
-      <EntryHeader store={store} entry={entry} />
+      <EntryHeader entry={entry} />
       <TourRibbon store={store} />
       <Narrative store={store} />
       <StatsLedger entry={entry} molecule={molecule} />
@@ -42,17 +42,12 @@ function sourceHref(f: Fact): string | undefined {
   return src.url;
 }
 
-function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
+function EntryHeader({ entry }: { entry: Entry }) {
   const wonder = entry.wonder;
   const wonderFact = wonder ? entry.facts[wonder.fact] : undefined;
-  const index = store((s) => s.index);
   return (
     <header className="entry-header">
-      <div className="entry-topline">
-        <div className="entry-number">{entryNumber(entry.number)}</div>
-        <LanguageMenu store={store} index={index} />
-        <Contents store={store} />
-      </div>
+      <div className="entry-number">{entryNumber(entry.number)}</div>
       {entry.i18n.status !== "source" && entry.i18n.status !== "reviewed" && (
         <p className="review-badge" title={t("entry.reviewNote")}>
           {t("entry.reviewBadge")}
@@ -341,52 +336,6 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
         </div>
       )}
     </footer>
-  );
-}
-
-/**
- * The languages on offer; choosing one reloads the page in it, keeping the entry and the view.
- * "Also show" adds a second language's part names beside the first (bilingual mode), for
- * learners studying in a language that is not their own.
- */
-function LanguageMenu({ store, index }: { store: CodexStore; index: CodexIndex }) {
-  const second = store((s) => s.progress.settings.second ?? "");
-  const setSecond = store((s) => s.setSecondLanguage);
-  if (index.locales.length < 2) return null;
-  const lang = currentLang();
-  return (
-    <>
-    <label className="language second">
-      <span className="sr">{t("entry.second")}</span>
-      <select value={second} onChange={(e) => setSecond(e.target.value || null)} title={t("entry.second")}>
-        <option value="">{t("entry.secondNone")}</option>
-        {index.locales
-          .filter((l) => l.id !== lang)
-          .map((l) => (
-            <option key={l.id} value={l.id} lang={l.id} translate="no">
-              + {l.name}
-            </option>
-          ))}
-      </select>
-    </label>
-    <label className="language">
-      <span className="sr">{t("entry.language")}</span>
-      <select
-        value={index.locales.some((l) => l.id === lang) ? lang : index.locales[0].id}
-        onChange={(e) => {
-          const q = new URLSearchParams(window.location.search);
-          q.set("lang", e.target.value);
-          window.location.assign(`?${q.toString()}${window.location.hash}`);
-        }}
-      >
-        {index.locales.map((l) => (
-          <option key={l.id} value={l.id} lang={l.id} translate="no">
-            {l.name}
-          </option>
-        ))}
-      </select>
-    </label>
-    </>
   );
 }
 

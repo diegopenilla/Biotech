@@ -5,7 +5,8 @@ import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
-import { ControlsDock, OrbitStrip, ResetButton } from "./SpecimenChrome";
+import { ControlsDock, OrbitStrip } from "./SpecimenChrome";
+import { TopBar } from "./TopBar";
 
 const KEY_TURN: Record<string, [number, number]> = {
   ArrowLeft: [-15, 0],
@@ -47,7 +48,8 @@ export function CodexPage({ store }: { store: CodexStore }) {
   const turn = store((s) => s.turn);
   const select = store((s) => s.select);
   useEffect(() => {
-    // Escape lets go of the selected part, wherever focus is (inside a dialog it closes the dialog instead).
+    // Escape lets go of the selected part, wherever focus is (inside a dialog it closes the dialog instead;
+    // an open menu stops the key itself).
     const onKey = (e: KeyboardEvent) =>
       e.key === "Escape" && !(e.target instanceof Element && e.target.closest("dialog")) && select(null);
     window.addEventListener("keydown", onKey);
@@ -55,6 +57,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
   }, [select]);
   return (
     <div className="codex">
+      <TopBar store={store} />
       <main className="spread">
         <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label={t("page.ledger")}>
           <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-expanded={sheetOpen}>
@@ -76,7 +79,6 @@ export function CodexPage({ store }: { store: CodexStore }) {
           {molecule ? (
             <Specimen store={store} molecule={molecule}>
               <ControlsDock store={store} molecule={molecule} />
-              <ResetButton store={store} />
               <OrbitStrip store={store} molecule={molecule} />
             </Specimen>
           ) : (

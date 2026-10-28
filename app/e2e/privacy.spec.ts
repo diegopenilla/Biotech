@@ -56,12 +56,23 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   await page.locator(".contents-open").click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   await page.keyboard.press("Escape");
+  // Bilingual mode: the second language's page comes from this site too, and the choice is
+  // kept inside the one progress record.
+  await page.locator(".lang-button").click();
+  await page.locator(".lang-chips input[value='es']").check();
+  await expect(page.locator(".part .alt").first()).toBeVisible();
+  await page.keyboard.press("Escape");
 
-  // Then open a second entry from the contents.
+  // Then open a second entry from the contents, and turn a page from there.
   await page.locator(".contents-open").click();
   await page.locator(".entry-card[data-entry='ribosome']").click();
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await page.locator(".part").first().click();
+  const turn = page.locator(".pager-link[href]").first();
+  const next = await turn.getAttribute("data-entry");
+  await turn.click();
+  await page.waitForURL((url) => url.searchParams.get("entry") === next);
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
 
   expect(offsite, "requests to other origins").toEqual([]);
   expect(violations, "Content-Security-Policy violations").toEqual([]);

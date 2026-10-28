@@ -60,9 +60,11 @@ test("a discovered part comes back the next day as a review card", async ({ page
   await expect(page.locator(".journal-status")).toHaveText("1 card to review");
   await page.locator(".journal-review").click();
 
-  // Names are hidden while reviewing; the part is lit on the model.
+  // Names are hidden while reviewing; the part is lit on the model. The top bar stays, and names none.
   await expect(page.locator(".parts")).toHaveCount(0);
   await expect(page.locator("svg.leaders")).toHaveClass(/hidden/);
+  await expect(page.locator(".topbar .crumbs")).toBeVisible();
+  await expect(page.locator(".topbar")).not.toContainText("c-ring");
   expect(await storeState(page, "s.selected")).toBe("c-ring");
   await expect(page.locator(".review .q")).toHaveText("Which part is lit up?");
   await expect(page.locator(".review .options button")).toHaveCount(4);

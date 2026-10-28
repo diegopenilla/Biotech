@@ -4,6 +4,7 @@ import { t } from "../i18n";
 import { formatNumber } from "../i18n/format";
 import { isAtBaseline, type CodexStore } from "../state/codex";
 import type { Molecule } from "../useMolecule";
+import { CheckIcon, HeadsetIcon, KeyIcon, LinkIcon, ResetIcon } from "./icons";
 import { xrStore } from "./Specimen";
 
 /** Leonardo's turnaround: ink studies of the same model; each one is a camera preset. */
@@ -35,6 +36,11 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
   );
 }
 
+/**
+ * The specimen's controls, in one quiet row over the drawing: what is shown on the left
+ * (organism or state, atoms or residues), tools on the right (reset view, colour key,
+ * copy link, VR). The row lets clicks through to the model between its groups.
+ */
 export function ControlsDock({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const index = store((s) => s.index);
@@ -53,53 +59,73 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
     }
   };
   const roles = molecule?.meta.roles ?? [];
+  const copyLabel = t(copied ? "dock.copied" : "dock.copy");
   return (
     <div className="dock">
-      {entry.variants.length > 1 && (
-        <div className="seg" role="radiogroup" aria-label={t("dock.organism")}>
-          {entry.variants.map((v) => (
-            <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
-              {v.label}
-            </button>
-          ))}
+      <div className="dock-view">
+        {entry.variants.length > 1 && (
+          <div className="seg" role="radiogroup" aria-label={t("dock.organism")}>
+            {entry.variants.map((v) => (
+              <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="seg" role="radiogroup" aria-label={t("dock.detail")}>
+          <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
+            {t("dock.atoms")}
+          </button>
+          <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
+            {t("dock.residues")}
+          </button>
         </div>
-      )}
-      <div className="seg" role="radiogroup" aria-label={t("dock.detail")}>
-        <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
-          {t("dock.atoms")}
-        </button>
-        <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
-          {t("dock.residues")}
-        </button>
       </div>
-      <div className="dock-row">
-        <button data-action="key" onClick={() => toggleKey()} aria-expanded={keyOpen}>
-          {t("dock.key")}
+      <div className="dock-tools">
+        <ResetButton store={store} />
+        <button
+          className="tool"
+          data-action="key"
+          onClick={() => toggleKey()}
+          aria-expanded={keyOpen}
+          aria-label={t("dock.key")}
+          title={t("dock.colourKey")}
+        >
+          <KeyIcon />
         </button>
-        <button data-action="copy" onClick={copy}>{t(copied ? "dock.copied" : "dock.copy")}</button>
-        <button data-action="vr" onClick={() => xrStore.enterVR()}>{t("dock.vr")}</button>
+        <button className={`tool${copied ? " done" : ""}`} data-action="copy" onClick={copy} aria-label={copyLabel} title={copyLabel}>
+          {copied ? <CheckIcon /> : <LinkIcon />}
+        </button>
+        <button className="tool" data-action="vr" onClick={() => xrStore.enterVR()} aria-label={t("dock.vr")} title={t("dock.vr")}>
+          <HeadsetIcon />
+        </button>
+        <span className="tool-note" role="status">
+          {copied ? t("dock.copied") : ""}
+        </span>
+        {keyOpen && (
+          <ul className="key" aria-label={t("dock.colourKey")}>
+            {roles.map((r) => (
+              <li key={r}>
+                <span className="swatch" style={{ background: index.palette.colors[r] }} />
+                {index.palette.labels[r]}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {keyOpen && (
-        <ul className="key" aria-label={t("dock.colourKey")}>
-          {roles.map((r) => (
-            <li key={r}>
-              <span className="swatch" style={{ background: index.palette.colors[r] }} />
-              {index.palette.labels[r]}
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
 
-export function ResetButton({ store }: { store: CodexStore }) {
+/** Back to the current tour stop's framing; shown only once the view has changed. */
+function ResetButton({ store }: { store: CodexStore }) {
   const changed = store((s) => !isAtBaseline(s));
   const reset = store((s) => s.reset);
   if (!changed) return null;
   return (
-    <button className="reset" onClick={reset}>
-      {t("dock.resetView")}
+    <button className="reset" onClick={reset} title={t("dock.resetView")}>
+      <ResetIcon />
+      <span className="label">{t("dock.resetView")}</span>
     </button>
   );
 }
