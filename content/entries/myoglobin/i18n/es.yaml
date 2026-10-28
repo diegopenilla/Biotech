@@ -1,0 +1,58 @@
+title: Mioglobina
+subtitle: La proteína que almacena oxígeno en tus músculos
+habitat: Células musculares · corazón y músculo esquelético
+wonder:
+  text: La mioglobina fue la primera proteína cuya forma en 3D se pudo ver, en 1958.
+variants:
+  oxy:
+    label: Cachalote, con oxígeno
+views:
+  side:
+    label: Lateral
+  heme-slice:
+    label: Corte por el bolsillo del hemo
+parts:
+  globin:
+    name: cadena de globina
+    note: Una sola cadena de 153 aminoácidos, plegada en ocho hélices
+  heme:
+    name: grupo hemo
+    note: 'Un átomo de hierro en un anillo plano: une un O₂'
+  oxygen:
+    name: O₂
+    note: Unido al hierro del hemo
+  proximal-histidine:
+    name: histidina proximal
+    short: His93
+    note: 'Histidina 93: sostiene el hierro desde abajo'
+  distal-histidine:
+    name: histidina distal
+    short: His64
+    note: 'Histidina 64: está sobre el O₂ y lo sujeta con un puente de hidrógeno'
+  sulfate:
+    name: ion sulfato
+stats:
+  height:
+    label: Altura
+  heme_groups:
+    label: Grupos hemo
+  oxygen_bound:
+    label: O₂ unido
+tour:
+  one-chain:
+    title: Una cadena, un grupo hemo
+    text: 'La mioglobina es una sola {globin} enrollada alrededor de un {heme}, que se aloja en un bolsillo cerca de la superficie. Sus ocho hélices forman el mismo plegamiento que cada una de las cuatro cadenas de la hemoglobina: el plegamiento de globina.'
+  inside-the-pocket:
+    title: Dentro del bolsillo
+    text: 'Abierta por un corte junto al hemo: la {proximal-histidine} sostiene el hierro desde abajo, el {oxygen} se apoya encima y la {distal-histidine} se inclina sobre el O₂ y lo sujeta con un puente de hidrógeno.'
+  store-not-carrier:
+    title: Un almacén, no un transportador
+    text: 'Con un solo {heme}, la mioglobina no tiene cadenas compañeras: le falta el trabajo en equipo entre grupos hemo que tiene la hemoglobina. La hemoglobina de la sangre lleva el oxígeno hasta el músculo; la mioglobina guarda una pequeña reserva dentro de las células musculares.'
+    predict:
+      question: Dentro de un músculo que trabaja duro, el oxígeno escasea. ¿Qué proteína retiene allí su O₂ con más fuerza?
+      options:
+      - La hemoglobina, porque tiene cuatro grupos hemo
+      - La mioglobina
+      - Las dos lo retienen con la misma fuerza
+      - Ninguna une O₂ cuando hay tan poco
+      reveal: 'La mioglobina. Donde escasea el oxígeno, la mioglobina conserva mucho más O₂ que la hemoglobina, así que el oxígeno pasa de la sangre al músculo. Cuatro grupos hemo dan a la hemoglobina más capacidad, no un agarre más firme: sus grupos hemo cooperan para que pueda soltar el oxígeno en los tejidos.'

@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "myoglobin",
+ "number": 22,
+ "title": "Mioglobina",
+ "subtitle": "A proteína que armazena oxigênio nos seus músculos",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "A mioglobina foi a primeira proteína a ter a sua forma 3D revelada, em 1958.",
+  "fact": "myoglobin_first_structure"
+ },
+ "habitat": "Células musculares · coração e músculo esquelético",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "oxy",
+ "variants": [
+  {
+   "id": "oxy",
+   "label": "Cachalote, com oxigênio",
+   "organism": "physeter_catodon",
+   "pdb": "1MBO",
+   "pack": "packs/myoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "globin",
+   "name": "cadeia de globina",
+   "short": null,
+   "note": "Uma única cadeia de 153 aminoácidos, dobrada em oito hélices",
+   "label": true,
+   "color": "#e6b98a"
+  },
+  {
+   "id": "distal-histidine",
+   "name": "histidina distal",
+   "short": "His64",
+   "note": "Histidina 64: fica acima do O₂ e o prende com uma ligação de hidrogênio",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "proximal-histidine",
+   "name": "histidina proximal",
+   "short": "His93",
+   "note": "Histidina 93: segura o ferro por baixo",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "heme",
+   "name": "grupo heme",
+   "short": null,
+   "note": "Um átomo de ferro num anel plano: liga um O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Ligado ao ferro do heme",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "sulfate",
+   "name": "íon sulfato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_groups",
+   "label": "Grupos heme",
+   "measure": "heme_groups",
+   "fact": "myoglobin_heme"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "O₂ ligado",
+   "measure": "oxygen_bound"
+  }
+ ],
+ "facts": {
+  "myoglobin_first_structure": {
+   "statement": "A mioglobina de cachalote foi a primeira proteína cuja estrutura tridimensional foi determinada, por análise de raios X (1958).",
+   "source": {
+    "citation": "Kendrew JC, Bodo G, Dintzis HM, Parrish RG, Wyckoff H, Phillips DC (1958) A three-dimensional model of the myoglobin molecule obtained by X-ray analysis. Nature 181:662–666.",
+    "doi": "10.1038/181662a0",
+    "pmid": 13517261
+   }
+  },
+  "myoglobin_heme": {
+   "value": 1,
+   "unit": "count",
+   "measure": "heme_groups",
+   "statement": "A mioglobina de cachalote é uma única cadeia de globina com um grupo heme, cujo ferro liga uma molécula de O₂.",
+   "source": {
+    "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
+    "doi": "10.1016/0022-2836(80)90262-4",
+    "pmid": 7463482
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Corte pelo bolso do heme"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "side",
+   "lod": 0,
+   "title": "Uma cadeia, um heme",
+   "text": "A mioglobina é uma única {globin} enrolada em torno de um {heme}, que fica num bolso perto da superfície. Suas oito hélices formam a mesma dobra que cada uma das quatro cadeias da hemoglobina: a dobra da globina."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Dentro do bolso",
+   "text": "Aberta por um corte ao lado do heme: a {proximal-histidine} segura o ferro por baixo, o {oxygen} fica em cima dele e a {distal-histidine} se inclina sobre o O₂ e o prende com uma ligação de hidrogênio."
+  },
+  {
+   "id": "store-not-carrier",
+   "view": "side",
+   "lod": 0,
+   "title": "Um estoque, não um transportador",
+   "text": "Com um só {heme}, a mioglobina não tem cadeias parceiras: falta-lhe o trabalho em equipe entre hemes que a hemoglobina tem. A hemoglobina do sangue leva o oxigênio até o músculo; a mioglobina guarda um pequeno estoque dele dentro das células musculares.",
+   "predict": {
+    "question": "Num músculo que trabalha muito, o oxigênio fica escasso. Qual proteína segura o seu O₂ com mais força ali?",
+    "options": [
+     "A hemoglobina, porque tem quatro hemes",
+     "A mioglobina",
+     "As duas seguram com a mesma força",
+     "Nenhuma liga O₂ quando há tão pouco"
+    ],
+    "answer": 1,
+    "reveal": "A mioglobina. Onde o oxigênio é escasso, a mioglobina guarda muito mais O₂ do que a hemoglobina; assim, o oxigênio passa do sangue para o músculo. Quatro hemes dão à hemoglobina mais capacidade, não uma pegada mais firme: os seus hemes cooperam para que ela possa liberar oxigênio nos tecidos.",
+    "key": "08d690a9834a"
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+title: Myoglobin
+subtitle: Das Protein, das in deinen Muskeln Sauerstoff speichert
+habitat: Muskelzellen · Herz- und Skelettmuskel
+wonder:
+  text: Myoglobin war 1958 das erste Protein, dessen 3D-Form überhaupt jemand gesehen hat.
+variants:
+  oxy:
+    label: Pottwal, mit Sauerstoff
+views:
+  side:
+    label: Seitenansicht
+  heme-slice:
+    label: Schnitt durch die Hämtasche
+parts:
+  globin:
+    name: Globinkette
+    note: Eine einzige Kette aus 153 Aminosäuren, gefaltet zu acht Helices
+  heme:
+    name: Hämgruppe
+    note: 'Ein Eisenatom in einem flachen Ring: Es bindet ein O₂'
+  oxygen:
+    name: O₂
+    note: Am Häm-Eisen gebunden
+  proximal-histidine:
+    name: proximales Histidin
+    short: His93
+    note: 'Histidin 93: hält das Eisen von unten'
+  distal-histidine:
+    name: distales Histidin
+    short: His64
+    note: 'Histidin 64: sitzt über dem O₂ und hält es mit einer Wasserstoffbrücke fest'
+  sulfate:
+    name: Sulfat-Ion
+stats:
+  height:
+    label: Höhe
+  heme_groups:
+    label: Hämgruppen
+  oxygen_bound:
+    label: Gebundenes O₂
+tour:
+  one-chain:
+    title: Eine Kette, eine Hämgruppe
+    text: 'Myoglobin besteht aus einer einzigen {globin}, die eine {heme} umschließt; diese liegt in einer Tasche nahe der Oberfläche. Seine acht Helices bilden dieselbe Faltung wie jede der vier Ketten des Hämoglobins: die Globinfaltung.'
+  inside-the-pocket:
+    title: In der Tasche
+    text: 'Neben dem Häm aufgeschnitten: Das {proximal-histidine|proximale Histidin} hält das Eisen von unten, ein {oxygen|O₂-Molekül} liegt darauf, und das {distal-histidine|distale Histidin} beugt sich über das O₂ und hält es mit einer Wasserstoffbrücke fest.'
+  store-not-carrier:
+    title: Ein Speicher, kein Transporter
+    text: 'Mit nur einer {heme} hat Myoglobin keine Partnerketten: Ihm fehlt die Teamarbeit zwischen Hämgruppen, die das Hämoglobin auszeichnet. Hämoglobin im Blut bringt den Sauerstoff zum Muskel; Myoglobin hält in den Muskelzellen einen kleinen Vorrat davon bereit.'
+    predict:
+      question: In einem hart arbeitenden Muskel ist Sauerstoff knapp. Welches Protein hält dort sein O₂ fester?
+      options:
+      - Hämoglobin, weil es vier Hämgruppen hat
+      - Myoglobin
+      - Beide halten es gleich fest
+      - Keines bindet O₂, wenn so wenig da ist
+      reveal: 'Myoglobin. Wo Sauerstoff knapp ist, behält Myoglobin viel mehr O₂ als Hämoglobin, deshalb wandert der Sauerstoff aus dem Blut in den Muskel. Vier Hämgruppen geben dem Hämoglobin mehr Kapazität, aber keinen festeren Griff: Seine Hämgruppen arbeiten zusammen, damit es den Sauerstoff im Gewebe abgeben kann.'

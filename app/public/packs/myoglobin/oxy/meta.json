@@ -1,0 +1,954 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "myoglobin/oxy",
+ "entry": "myoglobin",
+ "variant": "oxy",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   13.841,
+   21.18,
+   7.872
+  ],
+  "source_rotation": [
+   [
+    -0.503943,
+    -0.46962,
+    0.724913
+   ],
+   [
+    0.846336,
+    -0.436094,
+    0.305839
+   ],
+   [
+    0.172502,
+    0.767646,
+    0.617222
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1MBO",
+  "title": "Structure and refinement of oxymyoglobin at 1.6 angstroms resolution",
+  "organism": "physeter_catodon",
+  "method": "x-ray diffraction",
+  "resolution": 1.6,
+  "doi": "10.1016/0022-2836(80)90262-4",
+  "citation_title": "Structure and refinement of oxymyoglobin at 1.6 A resolution.",
+  "journal": "J.Mol.Biol.",
+  "year": 1980,
+  "revision_date": "2026-08-12",
+  "sha256": "5826372cc95743747ae6659e8131c8291b9e1868ebd79041103a6bde3b2c6bb2",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1MBO",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "heme",
+  "oxygen",
+  "myoglobin",
+  "heme_histidine",
+  "small_molecule"
+ ],
+ "parts": [
+  {
+   "id": "globin",
+   "roles": [
+    "myoglobin"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1197,
+   "residues": 151,
+   "centroid": [
+    0.43,
+    0.11,
+    -0.26
+   ],
+   "radius": 28.83,
+   "aabb": [
+    [
+     -26.13,
+     -24.76,
+     -15.36
+    ],
+    [
+     25.02,
+     19.53,
+     15.69
+    ]
+   ],
+   "anchors": [
+    [
+     -24.49,
+     9.84,
+     -5.12,
+     -0.92,
+     0.04,
+     -0.4
+    ],
+    [
+     23.14,
+     -2.66,
+     3.58,
+     0.87,
+     -0.12,
+     0.48
+    ],
+    [
+     -7.08,
+     -20.98,
+     0.72,
+     -0.51,
+     -0.85,
+     0.12
+    ],
+    [
+     1.4,
+     15.66,
+     4.57,
+     -0.09,
+     0.96,
+     0.26
+    ],
+    [
+     0.99,
+     -4.69,
+     -12.41,
+     0.22,
+     -0.29,
+     -0.93
+    ],
+    [
+     6.1,
+     -11.82,
+     12.55,
+     0.06,
+     -0.37,
+     0.93
+    ],
+    [
+     -11.27,
+     1.56,
+     8.65,
+     -0.48,
+     -0.16,
+     0.86
+    ],
+    [
+     15.24,
+     9.65,
+     -8.67,
+     0.64,
+     0.36,
+     -0.68
+    ],
+    [
+     -9.04,
+     12.59,
+     -9.53,
+     0.05,
+     0.6,
+     -0.8
+    ],
+    [
+     9.64,
+     -15.62,
+     -4.19,
+     0.6,
+     -0.68,
+     -0.43
+    ],
+    [
+     9.59,
+     3.52,
+     10.81,
+     0.35,
+     0.11,
+     0.93
+    ],
+    [
+     -13.43,
+     -2.26,
+     -6.44,
+     -0.76,
+     -0.36,
+     -0.54
+    ]
+   ]
+  },
+  {
+   "id": "distal-histidine",
+   "roles": [
+    "heme_histidine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 10,
+   "residues": 1,
+   "centroid": [
+    -7.48,
+    2.93,
+    6.14
+   ],
+   "radius": 4.85,
+   "aabb": [
+    [
+     -10.46,
+     -1.38,
+     2.74
+    ],
+    [
+     -3.89,
+     7.35,
+     9.37
+    ]
+   ],
+   "anchors": [
+    [
+     -7.46,
+     4.35,
+     7.24,
+     -0.15,
+     -0.02,
+     0.99
+    ],
+    [
+     -8.07,
+     1.46,
+     6.64,
+     -0.23,
+     -0.27,
+     0.93
+    ]
+   ]
+  },
+  {
+   "id": "proximal-histidine",
+   "roles": [
+    "heme_histidine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 10,
+   "residues": 1,
+   "centroid": [
+    -6.22,
+    -8.26,
+    3.04
+   ],
+   "radius": 4.96,
+   "aabb": [
+    [
+     -9.55,
+     -12.44,
+     -0.33
+    ],
+    [
+     -3.66,
+     -3.66,
+     6.43
+    ]
+   ],
+   "anchors": [
+    [
+     -8.13,
+     -10.5,
+     1.09,
+     -0.9,
+     -0.44,
+     0.05
+    ],
+    [
+     -5.42,
+     -5.97,
+     4.67,
+     0.24,
+     0.41,
+     0.88
+    ],
+    [
+     -6.52,
+     -10.21,
+     4.27,
+     -0.47,
+     -0.33,
+     0.82
+    ],
+    [
+     -5.64,
+     -8.86,
+     2.29,
+     0.13,
+     0.14,
+     0.98
+    ],
+    [
+     -5.77,
+     -6.23,
+     2.44,
+     0.59,
+     0.35,
+     0.73
+    ],
+    [
+     -6.76,
+     -9.76,
+     2.89,
+     -0.5,
+     -0.37,
+     0.78
+    ],
+    [
+     -5.35,
+     -7.39,
+     4.38,
+     0.11,
+     0.22,
+     0.97
+    ],
+    [
+     -5.58,
+     -7.49,
+     2.99,
+     0.2,
+     0.18,
+     0.96
+    ],
+    [
+     -5.69,
+     -5.3,
+     3.46,
+     0.27,
+     0.66,
+     0.7
+    ],
+    [
+     -7.29,
+     -10.83,
+     1.93,
+     -0.77,
+     -0.56,
+     0.31
+    ]
+   ]
+  },
+  {
+   "id": "heme",
+   "roles": [
+    "heme"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 43,
+   "residues": 1,
+   "centroid": [
+    -6.49,
+    -3.12,
+    4.08
+   ],
+   "radius": 9.24,
+   "aabb": [
+    [
+     -14.95,
+     -7.99,
+     -4.66
+    ],
+    [
+     1.88,
+     0.27,
+     11.47
+    ]
+   ],
+   "anchors": [
+    [
+     0.18,
+     -1.49,
+     0.96,
+     0.84,
+     -0.53,
+     0.08
+    ],
+    [
+     -13.53,
+     -2.04,
+     7.04,
+     -0.63,
+     -0.14,
+     0.77
+    ],
+    [
+     -5.91,
+     -6.53,
+     8.29,
+     -0.09,
+     0.01,
+     1.0
+    ],
+    [
+     -11.39,
+     -3.47,
+     2.84,
+     -0.68,
+     -0.32,
+     0.66
+    ],
+    [
+     -3.33,
+     -3.1,
+     8.38,
+     -0.04,
+     -0.09,
+     1.0
+    ],
+    [
+     -6.48,
+     -3.31,
+     8.97,
+     -0.17,
+     -0.12,
+     0.98
+    ],
+    [
+     -10.96,
+     -3.2,
+     6.01,
+     -0.47,
+     -0.15,
+     0.87
+    ],
+    [
+     -8.01,
+     -6.21,
+     8.65,
+     -0.34,
+     -0.01,
+     0.94
+    ],
+    [
+     -12.05,
+     -1.19,
+     8.29,
+     -0.53,
+     -0.26,
+     0.81
+    ],
+    [
+     -6.32,
+     -4.72,
+     9.59,
+     -0.11,
+     0.0,
+     0.99
+    ],
+    [
+     -11.31,
+     -1.73,
+     6.17,
+     -0.53,
+     -0.16,
+     0.83
+    ],
+    [
+     -6.84,
+     -5.82,
+     8.64,
+     -0.18,
+     0.0,
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "oxygen",
+   "roles": [
+    "oxygen"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 2,
+   "residues": 1,
+   "centroid": [
+    -6.22,
+    -1.15,
+    3.04
+   ],
+   "radius": 2.03,
+   "aabb": [
+    [
+     -7.92,
+     -2.84,
+     1.16
+    ],
+    [
+     -4.51,
+     0.55,
+     4.92
+    ]
+   ],
+   "anchors": [
+    [
+     -6.5,
+     -0.87,
+     2.58,
+     0.63,
+     -0.43,
+     0.65
+    ]
+   ]
+  },
+  {
+   "id": "sulfate",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 5,
+   "residues": 1,
+   "centroid": [
+    -16.13,
+    11.23,
+    7.68
+   ],
+   "radius": 2.91,
+   "aabb": [
+    [
+     -18.91,
+     9.06,
+     4.98
+    ],
+    [
+     -13.74,
+     14.01,
+     10.05
+    ]
+   ],
+   "anchors": [
+    [
+     -16.09,
+     10.48,
+     6.4,
+     -0.71,
+     0.36,
+     0.6
+    ],
+    [
+     -15.16,
+     10.66,
+     8.63,
+     -0.64,
+     0.44,
+     0.64
+    ],
+    [
+     -17.49,
+     11.21,
+     8.22,
+     -0.76,
+     0.32,
+     0.57
+    ],
+    [
+     -15.79,
+     12.59,
+     7.43,
+     -0.66,
+     0.46,
+     0.59
+    ],
+    [
+     -16.14,
+     11.22,
+     7.71,
+     -0.67,
+     0.44,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "MYOGLOBIN",
+   "polymer": true,
+   "role": "myoglobin"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "SULFATE ION",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "3",
+   "description": "PROTOPORPHYRIN IX CONTAINING FE",
+   "polymer": false,
+   "role": "heme"
+  },
+  {
+   "id": "A",
+   "label_id": "D",
+   "entity": "4",
+   "description": "OXYGEN MOLECULE",
+   "polymer": false,
+   "role": "oxygen"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1267,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 156,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1267,
+  "exposed_atoms": 627,
+  "residues": 156,
+  "chains": 4
+ },
+ "measures": {
+  "height": {
+   "value": 44.3,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 51.1,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -24.8,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 19.5,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 28.9,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "heme_groups": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in heme"
+  },
+  "oxygen_bound": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in oxygen"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    -0.556,
+    -2.613,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    55.237
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "heme-slice",
+   "kind": "slice",
+   "target": [
+    -5.0,
+    -1.814,
+    0.838
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    46.105,
+    32.087
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    -5.0
+   ],
+   "ink": "ink/heme-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    -0.556,
+    -2.613,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    55.237
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.824,
+    -2.613,
+    -0.824
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    44.844
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    -2.613,
+    0.166
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    33.539
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -0.64,
+    -2.613,
+    -0.64
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    46.817
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    -0.556,
+    -2.613,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    55.237
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.824,
+    -2.613,
+    -0.824
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    44.844
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    -2.613,
+    0.166
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    33.539
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -0.64,
+    -2.613,
+    -0.64
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.83,
+    46.817
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/heme-slice.svg": "ee57fb8c7f81df6ac7699fd8c98227f3b8c098c3b10bbf7fd51f23a1e8f3de31",
+  "ink/orbit-0.svg": "ba74730bfb10a0ff6271fab6996fb754d18945a96f56c113f4b0b3d484a8b425",
+  "ink/orbit-1.svg": "b200dfc1d4af4e84b936e4b2df2593a2608258f219bb1356dfdd725db7f76fe6",
+  "ink/orbit-2.svg": "69cd204d65685b27aaf09fe174f85753bfe23fb6a087b214ad14cd4682919e66",
+  "ink/orbit-3.svg": "dc27a838eb464ec5cc85ecefc7cdba7bb1809a0a53074112e5311b1544f1fd32",
+  "ink/orbit-4.svg": "415c00e75baa9207cffa5122ee33170e85a2dfa095b4ee77a7be6ac967df6a88",
+  "ink/orbit-5.svg": "2bf404dbe108977688c385a815d90859b8365eed3d67f00acddf1a140f190dab",
+  "ink/orbit-6.svg": "c6dbbbb9434c9bccb66972c869bcb448bafc7c4c3d2cb8ca5e9cbe3739718b82",
+  "ink/orbit-7.svg": "4a04c7d54072790b7acc82b02e85f5203ade9a21bf4e09bc5076d1a08414b5a4",
+  "ink/side.svg": "7a96b5f6103a536b94f3abe2320cbcdaed0cc44bdf24d8e59e4c1f91ed4a94a0",
+  "l0.spk": "3ba746d4f7258105303e88ee5fff34bf177c2e5e376b55aab27bfde8e08af582",
+  "l1.spk": "a9d789f761717421312d491bb61627725c3c815387d1093d534acc6265446906"
+ }
+}

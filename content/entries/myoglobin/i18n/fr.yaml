@@ -1,0 +1,58 @@
+title: Myoglobine
+subtitle: La protéine qui stocke l’oxygène dans vos muscles
+habitat: Cellules musculaires · cœur et muscles squelettiques
+wonder:
+  text: La myoglobine est la première protéine dont on a vu la forme en 3D, en 1958.
+variants:
+  oxy:
+    label: Cachalot, avec oxygène
+views:
+  side:
+    label: Vue de côté
+  heme-slice:
+    label: Coupe à travers la poche de l’hème
+parts:
+  globin:
+    name: chaîne de globine
+    note: Une seule chaîne de 153 acides aminés, repliée en huit hélices
+  heme:
+    name: groupe hème
+    note: 'Un atome de fer dans un cycle plat : il fixe un O₂'
+  oxygen:
+    name: O₂
+    note: Fixé sur le fer de l’hème
+  proximal-histidine:
+    name: histidine proximale
+    short: His93
+    note: 'Histidine 93 : elle tient le fer par en dessous'
+  distal-histidine:
+    name: histidine distale
+    short: His64
+    note: 'Histidine 64 : placée au-dessus de l’O₂, elle le retient par une liaison hydrogène'
+  sulfate:
+    name: ion sulfate
+stats:
+  height:
+    label: Hauteur
+  heme_groups:
+    label: Groupes hème
+  oxygen_bound:
+    label: O₂ fixé
+tour:
+  one-chain:
+    title: Une chaîne, un hème
+    text: 'La myoglobine est une seule {globin} enroulée autour d’un {heme}, logé dans une poche près de la surface. Ses huit hélices forment le même repliement que chacune des quatre chaînes de l’hémoglobine : le repliement globine.'
+  inside-the-pocket:
+    title: Dans la poche
+    text: 'Ouverte par une coupe à côté de l’hème : l’{proximal-histidine} tient le fer par en dessous, l’{oxygen} est posé dessus, et l’{distal-histidine} se penche au-dessus de l’O₂ et le retient par une liaison hydrogène.'
+  store-not-carrier:
+    title: Une réserve, pas un transporteur
+    text: 'Avec un seul {heme}, la myoglobine n’a pas de chaînes partenaires : il lui manque le travail d’équipe entre hèmes de l’hémoglobine. L’hémoglobine du sang apporte l’oxygène au muscle ; la myoglobine en garde une petite réserve dans les cellules musculaires.'
+    predict:
+      question: Dans un muscle qui travaille dur, l’oxygène se fait rare. Quelle protéine y retient le plus fermement son O₂ ?
+      options:
+      - L’hémoglobine, parce qu’elle a quatre hèmes
+      - La myoglobine
+      - Les deux le retiennent aussi fermement
+      - Aucune ne fixe d’O₂ quand il y en a si peu
+      reveal: 'La myoglobine. Là où l’oxygène manque, la myoglobine garde bien plus d’O₂ que l’hémoglobine : l’oxygène passe donc du sang au muscle. Quatre hèmes donnent à l’hémoglobine plus de capacité, pas une prise plus ferme : ses hèmes coopèrent pour qu’elle puisse libérer l’oxygène dans les tissus.'

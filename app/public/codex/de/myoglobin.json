@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "myoglobin",
+ "number": 22,
+ "title": "Myoglobin",
+ "subtitle": "Das Protein, das in deinen Muskeln Sauerstoff speichert",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Myoglobin war 1958 das erste Protein, dessen 3D-Form überhaupt jemand gesehen hat.",
+  "fact": "myoglobin_first_structure"
+ },
+ "habitat": "Muskelzellen · Herz- und Skelettmuskel",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "oxy",
+ "variants": [
+  {
+   "id": "oxy",
+   "label": "Pottwal, mit Sauerstoff",
+   "organism": "physeter_catodon",
+   "pdb": "1MBO",
+   "pack": "packs/myoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "globin",
+   "name": "Globinkette",
+   "short": null,
+   "note": "Eine einzige Kette aus 153 Aminosäuren, gefaltet zu acht Helices",
+   "label": true,
+   "color": "#e6b98a"
+  },
+  {
+   "id": "distal-histidine",
+   "name": "distales Histidin",
+   "short": "His64",
+   "note": "Histidin 64: sitzt über dem O₂ und hält es mit einer Wasserstoffbrücke fest",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "proximal-histidine",
+   "name": "proximales Histidin",
+   "short": "His93",
+   "note": "Histidin 93: hält das Eisen von unten",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "heme",
+   "name": "Hämgruppe",
+   "short": null,
+   "note": "Ein Eisenatom in einem flachen Ring: Es bindet ein O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Am Häm-Eisen gebunden",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "sulfate",
+   "name": "Sulfat-Ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_groups",
+   "label": "Hämgruppen",
+   "measure": "heme_groups",
+   "fact": "myoglobin_heme"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "Gebundenes O₂",
+   "measure": "oxygen_bound"
+  }
+ ],
+ "facts": {
+  "myoglobin_first_structure": {
+   "statement": "Pottwal-Myoglobin war das erste Protein, dessen dreidimensionale Struktur durch Röntgenstrukturanalyse bestimmt wurde (1958).",
+   "source": {
+    "citation": "Kendrew JC, Bodo G, Dintzis HM, Parrish RG, Wyckoff H, Phillips DC (1958) A three-dimensional model of the myoglobin molecule obtained by X-ray analysis. Nature 181:662–666.",
+    "doi": "10.1038/181662a0",
+    "pmid": 13517261
+   }
+  },
+  "myoglobin_heme": {
+   "value": 1,
+   "unit": "count",
+   "measure": "heme_groups",
+   "statement": "Pottwal-Myoglobin ist eine einzige Globinkette mit einer Hämgruppe, deren Eisen ein O₂-Molekül bindet.",
+   "source": {
+    "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
+    "doi": "10.1016/0022-2836(80)90262-4",
+    "pmid": 7463482
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Schnitt durch die Hämtasche"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "side",
+   "lod": 0,
+   "title": "Eine Kette, eine Hämgruppe",
+   "text": "Myoglobin besteht aus einer einzigen {globin}, die eine {heme} umschließt; diese liegt in einer Tasche nahe der Oberfläche. Seine acht Helices bilden dieselbe Faltung wie jede der vier Ketten des Hämoglobins: die Globinfaltung."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "In der Tasche",
+   "text": "Neben dem Häm aufgeschnitten: Das {proximal-histidine|proximale Histidin} hält das Eisen von unten, ein {oxygen|O₂-Molekül} liegt darauf, und das {distal-histidine|distale Histidin} beugt sich über das O₂ und hält es mit einer Wasserstoffbrücke fest."
+  },
+  {
+   "id": "store-not-carrier",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Speicher, kein Transporter",
+   "text": "Mit nur einer {heme} hat Myoglobin keine Partnerketten: Ihm fehlt die Teamarbeit zwischen Hämgruppen, die das Hämoglobin auszeichnet. Hämoglobin im Blut bringt den Sauerstoff zum Muskel; Myoglobin hält in den Muskelzellen einen kleinen Vorrat davon bereit.",
+   "predict": {
+    "question": "In einem hart arbeitenden Muskel ist Sauerstoff knapp. Welches Protein hält dort sein O₂ fester?",
+    "options": [
+     "Hämoglobin, weil es vier Hämgruppen hat",
+     "Myoglobin",
+     "Beide halten es gleich fest",
+     "Keines bindet O₂, wenn so wenig da ist"
+    ],
+    "answer": 1,
+    "reveal": "Myoglobin. Wo Sauerstoff knapp ist, behält Myoglobin viel mehr O₂ als Hämoglobin, deshalb wandert der Sauerstoff aus dem Blut in den Muskel. Vier Hämgruppen geben dem Hämoglobin mehr Kapazität, aber keinen festeren Griff: Seine Hämgruppen arbeiten zusammen, damit es den Sauerstoff im Gewebe abgeben kann.",
+    "key": "08d690a9834a"
+   }
+  }
+ ]
+}

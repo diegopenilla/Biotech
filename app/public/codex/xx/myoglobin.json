@@ -1,0 +1,225 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.oxy.label",
+   "views.side.label",
+   "views.heme-slice.label",
+   "parts.globin.name",
+   "parts.globin.note",
+   "parts.distal-histidine.name",
+   "parts.distal-histidine.short",
+   "parts.distal-histidine.note",
+   "parts.proximal-histidine.name",
+   "parts.proximal-histidine.short",
+   "parts.proximal-histidine.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.sulfate.name",
+   "stats.height.label",
+   "stats.heme_groups.label",
+   "stats.oxygen_bound.label",
+   "tour.one-chain.title",
+   "tour.one-chain.text",
+   "tour.inside-the-pocket.title",
+   "tour.inside-the-pocket.text",
+   "tour.store-not-carrier.title",
+   "tour.store-not-carrier.text",
+   "tour.store-not-carrier.predict.question",
+   "tour.store-not-carrier.predict.options.0",
+   "tour.store-not-carrier.predict.options.1",
+   "tour.store-not-carrier.predict.options.2",
+   "tour.store-not-carrier.predict.options.3",
+   "tour.store-not-carrier.predict.reveal",
+   "facts.myoglobin_first_structure.statement",
+   "facts.myoglobin_heme.statement",
+   "related.hemoglobin.title"
+  ]
+ },
+ "id": "myoglobin",
+ "number": 22,
+ "title": "⦃Mýóglóbíñ~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ šţóŕéš óxýgéñ íñ ýóúŕ múšçléš~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Mýóglóbíñ wáš ţhé fíŕšţ pŕóţéíñ whóšé 3D šhápé áñýóñé évéŕ šáw, íñ 1958.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "myoglobin_first_structure"
+ },
+ "habitat": "⦃Múšçlé çéllš · héáŕţ áñd škéléţál múšçlé~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "oxy",
+ "variants": [
+  {
+   "id": "oxy",
+   "label": "⦃Špéŕm whálé, wíţh óxýgéñ~~~~~~~~~~⦄",
+   "organism": "physeter_catodon",
+   "pdb": "1MBO",
+   "pack": "packs/myoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "globin",
+   "name": "⦃glóbíñ çháíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé çháíñ óf 153 ámíñó áçídš, fóldéd íñţó éíghţ hélíçéš~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e6b98a"
+  },
+  {
+   "id": "distal-histidine",
+   "name": "⦃díšţál híšţídíñé~~~~~~~⦄",
+   "short": "⦃Híš64~~⦄",
+   "note": "⦃Híšţídíñé 64: šíţš ábóvé ţhé Ó₂ áñd hóldš íţ wíţh á hýdŕógéñ bóñd~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "proximal-histidine",
+   "name": "⦃pŕóxímál híšţídíñé~~~~~~~~⦄",
+   "short": "⦃Híš93~~⦄",
+   "note": "⦃Híšţídíñé 93: hóldš ţhé íŕóñ fŕóm bélów~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "heme",
+   "name": "⦃hémé gŕóúp~~~~⦄",
+   "short": null,
+   "note": "⦃Áñ íŕóñ áţóm íñ á fláţ ŕíñg: íţ bíñdš óñé Ó₂~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "⦃Ó₂~⦄",
+   "short": null,
+   "note": "⦃Bóúñd ţó ţhé hémé íŕóñ~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "sulfate",
+   "name": "⦃šúlfáţé íóñ~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_groups",
+   "label": "⦃Hémé gŕóúpš~~~~~⦄",
+   "measure": "heme_groups",
+   "fact": "myoglobin_heme"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "⦃Ó₂ bóúñd~~~~⦄",
+   "measure": "oxygen_bound"
+  }
+ ],
+ "facts": {
+  "myoglobin_first_structure": {
+   "statement": "⦃Špéŕm whálé mýóglóbíñ wáš ţhé fíŕšţ pŕóţéíñ whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd, bý X-ŕáý áñálýšíš (1958).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kendrew JC, Bodo G, Dintzis HM, Parrish RG, Wyckoff H, Phillips DC (1958) A three-dimensional model of the myoglobin molecule obtained by X-ray analysis. Nature 181:662–666.",
+    "doi": "10.1038/181662a0",
+    "pmid": 13517261
+   }
+  },
+  "myoglobin_heme": {
+   "value": 1,
+   "unit": "count",
+   "measure": "heme_groups",
+   "statement": "⦃Špéŕm whálé mýóglóbíñ íš á šíñglé glóbíñ çháíñ hóldíñg óñé hémé gŕóúp, whóšé íŕóñ bíñdš óñé Ó₂ móléçúlé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
+    "doi": "10.1016/0022-2836(80)90262-4",
+    "pmid": 7463482
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "heme-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé hémé póçkéţ~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óñé çháíñ, óñé hémé~~~~~~~~⦄",
+   "text": "⦃Mýóglóbíñ íš á šíñglé {globin} wŕáppéd áŕóúñd óñé {heme}, whíçh šíţš íñ á póçkéţ ñéáŕ ţhé šúŕfáçé. Íţš éíghţ hélíçéš fóld ţhé šámé wáý áš éáçh óf hémóglóbíñ'š fóúŕ çháíñš: ţhé glóbíñ fóld.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé póçkéţ~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ béšídé ţhé hémé: ţhé {proximal-histidine} hóldš ţhé íŕóñ fŕóm bélów, ţhé {oxygen} šíţš óñ ţóp óf íţ, áñd ţhé {distal-histidine} léáñš óvéŕ ţhé Ó₂ áñd hóldš íţ wíţh á hýdŕógéñ bóñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "store-not-carrier",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á šţóŕé, ñóţ á çáŕŕíéŕ~~~~~~~~~⦄",
+   "text": "⦃Wíţh óñlý óñé {heme}, mýóglóbíñ háš ñó páŕţñéŕ çháíñš, šó ţhéŕé íš ñóñé óf ţhé ţéámwóŕk béţwééñ héméš ţháţ hémóglóbíñ háš. Hémóglóbíñ íñ ţhé blóód bŕíñgš óxýgéñ ţó ţhé múšçlé; mýóglóbíñ kéépš á šmáll šţóŕé óf íţ íñšídé ţhé múšçlé çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Íñšídé á háŕd-wóŕkíñg múšçlé, óxýgéñ íš šçáŕçé. Whíçh pŕóţéíñ hóldš óñ ţó íţš Ó₂ móŕé ţíghţlý ţhéŕé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Hémóglóbíñ, béçáúšé íţ háš fóúŕ héméš~~~~~~~~~~~~~~~⦄",
+     "⦃Mýóglóbíñ~~~~⦄",
+     "⦃Bóţh hóld íţ éqúállý ţíghţlý~~~~~~~~~~~~⦄",
+     "⦃Ñéíţhéŕ bíñdš áñý Ó₂ áţ lów lévélš~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Mýóglóbíñ. Whéŕé óxýgéñ íš šçáŕçé, mýóglóbíñ kéépš fáŕ móŕé óf íţš Ó₂ ţháñ hémóglóbíñ dóéš, šó óxýgéñ páššéš fŕóm ţhé blóód íñţó ţhé múšçlé. Fóúŕ héméš gívé hémóglóbíñ móŕé çápáçíţý, ñóţ á ţíghţéŕ gŕíp: íţš héméš çóópéŕáţé šó ţháţ íţ çáñ ŕéléášé óxýgéñ íñ ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "08d690a9834a"
+   }
+  }
+ ]
+}

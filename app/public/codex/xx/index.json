@@ -6,6 +6,7 @@
   "fallback": [],
   "draft": [
    "entries.hemoglobin.title",
+   "entries.myoglobin.title",
    "entries.cell.title",
    "entries.mitochondrion.title",
    "entries.crista.title",
@@ -34,6 +35,8 @@
    "palette.labels.globin_beta",
    "palette.labels.heme",
    "palette.labels.oxygen",
+   "palette.labels.myoglobin",
+   "palette.labels.heme_histidine",
    "palette.labels.protein",
    "palette.labels.nucleotide",
    "palette.labels.small_molecule",
@@ -123,6 +126,8 @@
    "globin_beta": "#c2665a",
    "heme": "#6e1f2e",
    "oxygen": "#4f9fd1",
+   "myoglobin": "#e6b98a",
+   "heme_histidine": "#4e9a6f",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -150,6 +155,8 @@
    "globin_beta": "⦃β glóbíñ çháíñš~~~~~~⦄",
    "heme": "⦃Hémé gŕóúpš (íŕóñ póŕphýŕíñ)~~~~~~~~~~~~⦄",
    "oxygen": "⦃Óxýgéñ (Ó₂)~~~~~⦄",
+   "myoglobin": "⦃Mýóglóbíñ çháíñ~~~~~~⦄",
+   "heme_histidine": "⦃Híšţídíñéš áţ ţhé hémé~~~~~~~~~⦄",
    "protein": "⦃Pŕóţéíñš~~~~⦄",
    "nucleotide": "⦃Ñúçléóţídéš (ÁŢP / ÁDP)~~~~~~~~~~⦄",
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
@@ -177,6 +184,25 @@
     ]
    },
    "thumbnail": "packs/hemoglobin/deoxy/ink/side.svg"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "42"
+    ]
+   },
+   "thumbnail": "packs/myoglobin/oxy/ink/side.svg"
   },
   {
    "id": "cell",
@@ -309,6 +335,7 @@
    "id": "breath",
    "title": "⦃Bŕéáţh~~~⦄",
    "entries": [
+    "myoglobin",
     "hemoglobin"
    ]
   },
