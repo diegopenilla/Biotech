@@ -147,8 +147,9 @@ def _source_index() -> dict:
         if e.get("curriculum"):
             item["curriculum"] = {fw: [str(g) for g in groups] for fw, groups in e["curriculum"].items()}
         if e["status"] == "available":
-            default = entry_text(e["id"])["default_variant"]
-            item["thumbnail"] = f"packs/{e['id']}/{default}/ink/side.svg"
+            text = entry_text(e["id"])
+            # The ink study of the view the page opens on (every recipe view is drawn as ink/<view>.svg).
+            item["thumbnail"] = f"packs/{e['id']}/{text['default_variant']}/ink/{text['default_view']}.svg"
         entries.append(item)
     return {
         "schema": "atlas.codex/2",

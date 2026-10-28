@@ -324,6 +324,8 @@ def entry_text(entry_id: str) -> dict:
     for vid in e.get("variants", {}):
         rec.variant(vid)
     view_ids = {v["id"] for v in rec.views}
+    if e.get("default_view") not in view_ids:
+        raise ContentError(f"{entry_id}/entry.yaml: default_view {e.get('default_view')!r} is not a view in recipe.yaml")
     live = re.compile(r"\{([a-z0-9-]+)(?:\|[^}]*)?\}")
     for stop in e.get("tour", []):
         if stop["view"] not in view_ids:

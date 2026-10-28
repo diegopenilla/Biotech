@@ -226,6 +226,15 @@ test("Contents lists every entry by name and opens the ready ones", async ({ pag
     await expect(item).toHaveClass(e.status === "available" ? /entry-card/ : /entry-locked/);
   }
   await expect(dialog.locator(".entry-card[aria-current='page']")).toHaveAttribute("data-entry", "atp-synthase");
+  // Every card's ink study really loads (a missing file comes back as the app's HTML, status 200).
+  const thumbs = dialog.locator(".entry-card img");
+  await expect(thumbs).toHaveCount(entries.filter((e) => e.status === "available").length);
+  for (const img of await thumbs.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth), {
+      message: (await img.getAttribute("src")) ?? "",
+    }).toBeGreaterThan(0);
+  }
   // Where am I: the entry's chapter is marked, and it counts the part just found.
   const chapter = index.chapters.find((c: { entries: string[] }) => c.entries.includes("atp-synthase"));
   await expect(dialog.locator(".contents-group.here")).toHaveAttribute("data-group", chapter.id);

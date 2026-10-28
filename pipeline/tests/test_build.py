@@ -210,6 +210,16 @@ def test_committed_codex_json_is_current(packs_root, lang):
     assert committed == json.loads(json.dumps(compile_index(packs_root, lang)))
 
 
+@pytest.mark.parametrize("lang", compiled_locales())
+def test_contents_thumbnails_exist(lang):
+    """Every entry ready to open shows an ink study that is really served; planned ones show none."""
+    index = json.loads((APP_PUBLIC / "codex" / lang / "index.json").read_text())
+    for e in index["entries"]:
+        assert ("thumbnail" in e) == (e["status"] == "available"), e["id"]
+        if "thumbnail" in e:
+            assert (APP_PUBLIC / e["thumbnail"]).is_file(), e["thumbnail"]
+
+
 def test_app_serves_exactly_the_compiled_outputs():
     """No leftover JSON or packs from an entry or variant that was removed or renamed."""
     codex_files, pack_dirs = expected_outputs()
