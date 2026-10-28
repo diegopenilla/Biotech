@@ -12,6 +12,8 @@ families:
   protein_energy: "#6f9fd0"       # energy transduction (ATP synthase, ETC)
   protein_translation: "#9d8ac7"  # ribosome, translation factors
   protein_transport: "#d98a7a"    # oxygen and other carriers (hemoglobin, myoglobin)
+  protein_chromatin: "#e9b44c"    # histones and other DNA-packaging proteins
+  protein_transcription: "#e8cf9e" # RNA polymerases and transcription factors
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
   protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
@@ -98,6 +100,95 @@ keys:
     family: small_molecule
     color: "#4f9fd1"
     label: "Oxygen (O₂)"
+  # --- Myoglobin roles --------------------------------------------------------
+  - id: myoglobin
+    family: protein_transport
+    color: "#e6b98a"
+    label: "Myoglobin chain"
+  - id: heme_histidine
+    family: protein_transport
+    color: "#4e9a6f"
+    label: "Histidines at the heme"
+  # --- DNA roles (blues: DNA; RNA keeps the pinks) ------------------------------
+  - id: dna_strand
+    family: nucleic_acid
+    color: "#4f7cb5"
+    label: "DNA strand"
+  - id: dna_partner_strand
+    family: nucleic_acid
+    color: "#9dc0e4"
+    label: "Partner DNA strand"
+  - id: dna_template
+    family: nucleic_acid
+    color: "#2c5a92"
+    label: "Template DNA strand"
+  - id: dna_nontemplate
+    family: nucleic_acid
+    color: "#8db4dc"
+    label: "Non-template (coding) DNA strand"
+  # --- Nucleosome roles ---------------------------------------------------------
+  - id: histone_h3
+    family: protein_chromatin
+    color: "#e9b44c"
+    label: "Histone H3"
+  - id: histone_h4
+    family: protein_chromatin
+    color: "#8cbf6a"
+    label: "Histone H4"
+  - id: histone_h2a
+    family: protein_chromatin
+    color: "#e0796a"
+    label: "Histone H2A"
+  - id: histone_h2b
+    family: protein_chromatin
+    color: "#c792c0"
+    label: "Histone H2B"
+  # --- RNA polymerase II roles (muted, so the DNA and RNA stand out) --------------
+  - id: polymerase_largest
+    family: protein_transcription
+    color: "#e8cf9e"
+    label: "Largest subunit (Rpb1)"
+  - id: polymerase_second
+    family: protein_transcription
+    color: "#a9c4a0"
+    label: "Second-largest subunit (Rpb2)"
+  - id: polymerase_stalk
+    family: protein_transcription
+    color: "#c6b5dc"
+    label: "Stalk (Rpb4 and Rpb7)"
+  - id: polymerase_small
+    family: protein_transcription
+    color: "#d3cbc0"
+    label: "Smaller subunits"
+  # --- Transfer RNA roles (the arms of one chain) ----------------------------------
+  - id: trna_acceptor_stem
+    family: nucleic_acid
+    color: "#d65f7e"
+    label: "Acceptor stem"
+  - id: trna_cca_end
+    family: nucleic_acid
+    color: "#2f7f6f"
+    label: "CCA end (amino-acid site)"
+  - id: trna_d_arm
+    family: nucleic_acid
+    color: "#f2b6c6"
+    label: "D arm"
+  - id: trna_anticodon_arm
+    family: nucleic_acid
+    color: "#a77bc9"
+    label: "Anticodon arm"
+  - id: anticodon
+    family: nucleic_acid
+    color: "#3b2a8a"
+    label: "Anticodon"
+  - id: trna_variable_loop
+    family: nucleic_acid
+    color: "#c9c0b4"
+    label: "Variable loop"
+  - id: trna_t_arm
+    family: nucleic_acid
+    color: "#e9a23b"
+    label: "T arm"
   # --- Shared molecule classes -----------------------------------------------
   - id: protein
     family: protein

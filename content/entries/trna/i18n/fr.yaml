@@ -1,0 +1,60 @@
+title: ARN de transfert
+subtitle: L’adaptateur qui associe chaque codon à son acide aminé
+habitat: Cytoplasme · toutes les cellules vivantes
+wonder:
+  text: Cet ARNt de levure est le premier ARN dont la forme en 3D a été établie atome par atome, en 1974.
+variants:
+  yeast-phe:
+    label: ARNt de levure pour la phénylalanine
+views:
+  side:
+    label: Vue de côté
+  down-the-top-arm:
+    label: Dans l’axe du bras supérieur
+parts:
+  acceptor-stem:
+    name: tige acceptrice
+    note: Les deux extrémités de la chaîne, appariées
+  cca-end:
+    name: extrémité CCA
+    note: L’acide aminé est fixé sur le dernier A
+  d-arm:
+    name: bras D
+    note: Doit son nom à la dihydrouridine, une base inhabituelle de sa boucle
+  anticodon-arm:
+    name: bras de l’anticodon
+    note: Porte l’anticodon à son extrémité
+  anticodon:
+    name: anticodon
+    note: 'Ici GAA : il s’apparie aux codons UUC et UUU, ceux de la phénylalanine'
+  variable-loop:
+    name: boucle variable
+    note: Sa longueur varie d’un ARNt à l’autre
+  t-arm:
+    name: bras T
+    note: Doit son nom à la ribothymidine (T), une base inhabituelle de sa boucle
+  ions:
+    name: ions métalliques
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+tour:
+  not-a-cloverleaf:
+    title: Trèfle ou L ?
+    text: 'Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat.'
+    predict:
+      question: Quelle forme a un vrai ARNt en trois dimensions ?
+      options:
+      - Un trèfle à plat
+      - Un L
+      - Un bâtonnet droit
+      - Un anneau fermé
+      reveal: Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin.
+  two-ends:
+    title: Deux extrémités clés
+    text: 'En bas, l’{anticodon} s’apparie à un codon de l’ARNm. Au bout de la barre du haut, l’{cca-end} porte l’acide aminé. Le L les tient à environ 7 nm l’un de l’autre : un seul ARNt va ainsi de la petite sous-unité du ribosome, où les codons sont lus, à la grande sous-unité, où se forment les liaisons peptidiques.'
+  one-long-helix:
+    title: Une longue hélice
+    text: 'Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous.'

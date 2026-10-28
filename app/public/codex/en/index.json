@@ -62,6 +62,27 @@
    "globin_beta": "#c2665a",
    "heme": "#6e1f2e",
    "oxygen": "#4f9fd1",
+   "myoglobin": "#e6b98a",
+   "heme_histidine": "#4e9a6f",
+   "dna_strand": "#4f7cb5",
+   "dna_partner_strand": "#9dc0e4",
+   "dna_template": "#2c5a92",
+   "dna_nontemplate": "#8db4dc",
+   "histone_h3": "#e9b44c",
+   "histone_h4": "#8cbf6a",
+   "histone_h2a": "#e0796a",
+   "histone_h2b": "#c792c0",
+   "polymerase_largest": "#e8cf9e",
+   "polymerase_second": "#a9c4a0",
+   "polymerase_stalk": "#c6b5dc",
+   "polymerase_small": "#d3cbc0",
+   "trna_acceptor_stem": "#d65f7e",
+   "trna_cca_end": "#2f7f6f",
+   "trna_d_arm": "#f2b6c6",
+   "trna_anticodon_arm": "#a77bc9",
+   "anticodon": "#3b2a8a",
+   "trna_variable_loop": "#c9c0b4",
+   "trna_t_arm": "#e9a23b",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -89,6 +110,27 @@
    "globin_beta": "β globin chains",
    "heme": "Heme groups (iron porphyrin)",
    "oxygen": "Oxygen (O₂)",
+   "myoglobin": "Myoglobin chain",
+   "heme_histidine": "Histidines at the heme",
+   "dna_strand": "DNA strand",
+   "dna_partner_strand": "Partner DNA strand",
+   "dna_template": "Template DNA strand",
+   "dna_nontemplate": "Non-template (coding) DNA strand",
+   "histone_h3": "Histone H3",
+   "histone_h4": "Histone H4",
+   "histone_h2a": "Histone H2A",
+   "histone_h2b": "Histone H2B",
+   "polymerase_largest": "Largest subunit (Rpb1)",
+   "polymerase_second": "Second-largest subunit (Rpb2)",
+   "polymerase_stalk": "Stalk (Rpb4 and Rpb7)",
+   "polymerase_small": "Smaller subunits",
+   "trna_acceptor_stem": "Acceptor stem",
+   "trna_cca_end": "CCA end (amino-acid site)",
+   "trna_d_arm": "D arm",
+   "trna_anticodon_arm": "Anticodon arm",
+   "anticodon": "Anticodon",
+   "trna_variable_loop": "Variable loop",
+   "trna_t_arm": "T arm",
    "protein": "Proteins",
    "nucleotide": "Nucleotides (ATP / ADP)",
    "small_molecule": "Small molecules",
@@ -116,6 +158,25 @@
     ]
    },
    "thumbnail": "packs/hemoglobin/deoxy/ink/side.svg"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "42"
+    ]
+   },
+   "thumbnail": "packs/myoglobin/oxy/ink/side.svg"
   },
   {
    "id": "cell",
@@ -206,6 +267,83 @@
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1",
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "16"
+    ]
+   },
+   "thumbnail": "packs/dna/b-dna/ink/side.svg"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleosome",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "16",
+     "18"
+    ]
+   },
+   "thumbnail": "packs/nucleosome/xenopus/ink/side.svg"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polymerase II",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
+   "thumbnail": "packs/rna-polymerase-ii/bovine/ink/side.svg"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "Transfer RNA",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
+   "thumbnail": "packs/trna/yeast-phe/ink/side.svg"
+  },
+  {
    "id": "ribosome",
    "number": 60,
    "title": "Ribosome",
@@ -248,6 +386,7 @@
    "id": "breath",
    "title": "Breath",
    "entries": [
+    "myoglobin",
     "hemoglobin"
    ]
   },
@@ -259,6 +398,17 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "central-dogma",
+   "title": "The Central Dogma",
+   "entries": [
+    "dna",
+    "nucleosome",
+    "rna-polymerase-ii",
+    "trna",
+    "ribosome"
    ]
   }
  ],
@@ -322,6 +472,14 @@
      "title": "Ch. 10 · Photosynthesis"
     },
     {
+     "id": "16",
+     "title": "Ch. 16 · The molecular basis of inheritance"
+    },
+    {
+     "id": "18",
+     "title": "Ch. 18 · Regulation of gene expression"
+    },
+    {
      "id": "17",
      "title": "Ch. 17 · From gene to protein"
     },
@@ -350,6 +508,10 @@
     {
      "id": "HS-LS1-7",
      "title": "HS-LS1-7 · Cellular respiration releases energy from food"
+    },
+    {
+     "id": "HS-LS3-1",
+     "title": "HS-LS3-1 · DNA and chromosomes carry the instructions for traits"
     }
    ]
   }

@@ -1,0 +1,49 @@
+entry: rna-polymerase-ii
+
+variants:
+  # Transcribing mammalian Pol II (cryo-EM, 3.4 Å; Bernecky et al. 2016), deposited whole:
+  # all 12 subunits from cow thymus, plus the template strand (T), the non-template
+  # strand (N) and the RNA (P) of a synthetic elongation scaffold. Chosen over the apo
+  # enzyme 1I50 and over 1I6H, whose 10-subunit yeast complex has no non-template strand.
+  - { id: bovine, pdb: 5FLM, organism: bos_taurus, lineage: eukaryotic }
+
+roles:
+  - { entity: '^dna-directed rna polymerase$', role: polymerase_largest }
+  - { entity: 'subunit rpb2$', role: polymerase_second }
+  - { entity: 'subunit rpb4$|subunit rpb7$', role: polymerase_stalk }
+  - { entity: 'subunit rp', role: polymerase_small }
+  - { entity: '^dna, dna-rna', role: dna_template }
+  - { entity: '^rna, dna-rna', role: mrna }
+  - { ligand: [ZN, MG], role: ion }
+
+# Both DNA strands are deposited under one description, so the parts set the colours by chain.
+parts:
+  - { id: rpb1, roles: [polymerase_largest] }
+  - { id: rpb2, roles: [polymerase_second] }
+  - { id: stalk, roles: [polymerase_stalk] }
+  - { id: small-subunits, roles: [polymerase_small] }
+  - { id: template-strand, chains: [T], role: dna_template }
+  - { id: nontemplate-strand, chains: [N], role: dna_nontemplate }
+  - { id: rna, roles: [mrna] }
+  - { id: magnesium, ligand: [MG] }
+  - { id: zinc, ligand: [ZN] }
+groups:
+  - { id: dna, parts: [template-strand, nontemplate-strand] }
+
+# Origin at the centroid; +Y from the smaller subunits towards Rpb1 and Rpb2, so the cleft
+# opens upwards. The DNA then runs along Z: downstream DNA towards +Z, upstream towards -Z.
+frame:
+  strategy: principal
+  up_from: [small-subunits]
+  up_toward: [rpb1, rpb2]
+
+measures:
+  subunit_count: { count_instances: [rpb1, rpb2, stalk, small-subunits] }
+
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # Seen from +X, downstream DNA enters on the left and upstream DNA leaves at the top right.
+  - { id: cutaway, label: "Slice along the DNA", kind: slice, normal: [1, 0, 0], through: { centroid: [template-strand] }, depth: 30 }
+
+orbit: { steps: 8 }

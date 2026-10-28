@@ -1,0 +1,70 @@
+title: ARN polimerasa II
+subtitle: La enzima que copia los genes en ARN mensajero
+habitat: Núcleo celular · plantas, animales y hongos
+wonder:
+  text: La enzima de vaca que ves aquí se diferencia de la tuya en solo siete de sus aminoácidos.
+variants:
+  bovine:
+    label: Timo de vaca, en plena transcripción
+views:
+  front:
+    label: De frente
+  top:
+    label: Desde arriba
+  cutaway:
+    label: Corte a lo largo del ADN
+parts:
+  rpb1:
+    name: subunidad mayor (Rpb1)
+    short: Rpb1
+    note: Une el magnesio del sitio activo y forma la mayor parte de la pinza
+  rpb2:
+    name: segunda subunidad mayor (Rpb2)
+    short: Rpb2
+    note: Forma el otro lado de la hendidura
+  stalk:
+    name: tallo (Rpb4/7)
+    short: tallo
+    note: Rpb4 y Rpb7, que sobresalen del núcleo de la enzima
+  small-subunits:
+    name: subunidades menores
+    note: Rpb3, 5, 6, 8, 9, 10, 11 y 12
+  template-strand:
+    name: cadena molde
+    note: La cadena de ADN que se lee
+  nontemplate-strand:
+    name: cadena codificante
+    short: codificante
+    note: 'También llamada cadena no molde: la misma secuencia que el ARN, con T en lugar de U'
+  rna:
+    name: transcrito de ARN
+    note: El ARN nuevo, que crece por su extremo 3′
+  magnesium:
+    name: ion magnesio
+    short: Mg²⁺
+    note: En el sitio activo, donde se une cada nucleótido
+  zinc:
+    name: iones de zinc
+stats:
+  height:
+    label: Altura
+  subunit_count:
+    label: Subunidades
+tour:
+  twelve-subunits:
+    title: Doce subunidades
+    text: Las dos mayores de sus doce subunidades, la {rpb1} y la {rpb2}, forman entre ellas una hendidura profunda. El {stalk} sobresale hacia un lado y las {small-subunits} mantienen unida la base.
+  dna-in-the-cleft:
+    title: ADN en la hendidura
+    text: 'Desde arriba: el ADN está en la hendidura entre {rpb1|Rpb1} y {rpb2|Rpb2}. Una pinza móvil, formada sobre todo por Rpb1, se ha cerrado sobre él, lo que ayuda a la enzima a no soltarse del ADN a lo largo de todo un gen.'
+  reading-the-template:
+    title: Leer la cadena molde
+    text: 'Cortada a lo largo del ADN: la doble hélice entra por la izquierda y se abre en una burbuja. La {template-strand} gira bruscamente hacia el sitio activo, donde el {magnesium} ayuda a unir cada nucleótido nuevo al {rna}. El ARN sigue emparejado con la cadena molde durante unas nueve bases y luego se separa; detrás de la enzima, el ADN vuelve a cerrarse.'
+    predict:
+      question: ¿Qué cadena de ADN lee la ARN polimerasa para construir el ARN?
+      options:
+      - Las dos cadenas a la vez
+      - La cadena molde
+      - La cadena no molde (codificante)
+      - La cadena que quede arriba
+      reveal: La cadena molde. El ARN se construye emparejado con ella, así que el ARN nuevo tiene la misma secuencia que la cadena no molde, con U donde el ADN tiene T. Por eso a la cadena no molde también se la llama cadena codificante.

@@ -234,17 +234,25 @@ def _check_selector(where: str, sel: dict, palette_keys: set[str]) -> None:
             raise ContentError(f"{where}: residues must be [first, last] author numbers")
 
 
+# Keys of a part that are not selectors: its id, and `role`, a palette key that recolours
+# the part's atoms (e.g. one strand of a self-complementary duplex, whose two strands are
+# one entity and so share the entity's role).
+PART_OWN_KEYS = {"id", "role"}
+
+
 def _check_part(file: str, part: dict, palette_keys: set[str]) -> None:
     where = f"{file} part {part.get('id', '?')}"
     if "id" not in part:
         raise ContentError(f"{file}: every part needs an id")
+    if "role" in part and part["role"] not in palette_keys:
+        raise ContentError(f"{where}: unknown palette role {part['role']}")
     if "any" in part:
-        if set(part) - {"id", "any"} or not part["any"]:
+        if set(part) - PART_OWN_KEYS - {"any"} or not part["any"]:
             raise ContentError(f"{where}: use either `any:` or selector keys, not both")
         for sel in part["any"]:
             _check_selector(where, sel, palette_keys)
     else:
-        _check_selector(where, {k: v for k, v in part.items() if k != "id"}, palette_keys)
+        _check_selector(where, {k: v for k, v in part.items() if k not in PART_OWN_KEYS}, palette_keys)
 
 
 @cache

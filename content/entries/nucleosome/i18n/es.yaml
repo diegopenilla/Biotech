@@ -1,0 +1,54 @@
+title: Nucleosoma
+subtitle: ADN enrollado en un carrete de proteínas, las histonas
+habitat: Núcleo celular · plantas, animales y hongos
+variants:
+  xenopus:
+    label: Histonas de rana, 147 pares de bases de ADN
+views:
+  face:
+    label: De frente
+  edge:
+    label: De canto
+  dyad-slice:
+    label: Corte por el centro
+parts:
+  dna:
+    name: ADN
+    note: 147 pares de bases, enrollados unas 1,7 veces
+  h3:
+    name: histona H3
+    note: Dos copias; sus largas colas salen de la partícula
+  h4:
+    name: histona H4
+    note: Dos copias; H3 y H4 forman el centro del carrete
+  h2a:
+    name: histona H2A
+    note: Dos copias, cada una emparejada con una H2B
+  h2b:
+    name: histona H2B
+    note: Dos copias, cada una emparejada con una H2A
+  ions:
+    name: iones
+stats:
+  width:
+    label: Anchura
+  histone_count:
+    label: Proteínas histonas
+tour:
+  a-spool:
+    title: Un carrete de ocho proteínas
+    text: 'El {dna} se enrolla alrededor de un carrete de ocho histonas, dos copias de cada una: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, rodea el carrete en una espiral levógira.'
+  two-coils:
+    title: Dos vueltas, una junto a otra
+    text: 'Puesto de canto, el {dna} forma dos vueltas, una junto a otra: sus 147 pares de bases dan unas 1,7 vueltas en total. Los filamentos que sobresalen son colas de histonas, como las de la {h3}: las células les añaden marcas químicas que ayudan a encender y apagar genes.'
+  what-holds-it:
+    title: ¿Qué lo mantiene unido?
+    text: En un corte por el centro, el {dna} aparece cortado una vez arriba y dos veces abajo, donde sus dos vueltas quedan una junto a otra alrededor de las histonas.
+    predict:
+      question: ¿Qué mantiene el ADN sujeto al carrete de histonas?
+      options:
+      - Enlaces covalentes entre el ADN y la proteína
+      - 'Cargas opuestas: las histonas son positivas y el ADN, negativo'
+      - Pares de bases entre el ADN y las histonas
+      - Un nudo hecho en el ADN
+      reveal: Cargas opuestas. Las histonas son ricas en lisina y arginina, que llevan carga positiva, y el esqueleto de fosfatos del ADN es negativo. Muchos contactos débiles, no enlaces covalentes, mantienen unido el carrete, así que la célula puede aflojar el ADN cuando hay que leer un gen.

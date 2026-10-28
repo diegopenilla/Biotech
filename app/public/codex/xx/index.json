@@ -6,15 +6,21 @@
   "fallback": [],
   "draft": [
    "entries.hemoglobin.title",
+   "entries.myoglobin.title",
    "entries.cell.title",
    "entries.mitochondrion.title",
    "entries.crista.title",
    "entries.electron-transport-chain.title",
    "entries.atp-synthase.title",
+   "entries.dna.title",
+   "entries.nucleosome.title",
+   "entries.rna-polymerase-ii.title",
+   "entries.trna.title",
    "entries.ribosome.title",
    "entries.chloroplast.title",
    "chapters.breath.title",
    "chapters.powerhouse.title",
+   "chapters.central-dogma.title",
    "palette.labels.f1_alpha",
    "palette.labels.f1_beta",
    "palette.labels.rotor_stalk",
@@ -34,6 +40,27 @@
    "palette.labels.globin_beta",
    "palette.labels.heme",
    "palette.labels.oxygen",
+   "palette.labels.myoglobin",
+   "palette.labels.heme_histidine",
+   "palette.labels.dna_strand",
+   "palette.labels.dna_partner_strand",
+   "palette.labels.dna_template",
+   "palette.labels.dna_nontemplate",
+   "palette.labels.histone_h3",
+   "palette.labels.histone_h4",
+   "palette.labels.histone_h2a",
+   "palette.labels.histone_h2b",
+   "palette.labels.polymerase_largest",
+   "palette.labels.polymerase_second",
+   "palette.labels.polymerase_stalk",
+   "palette.labels.polymerase_small",
+   "palette.labels.trna_acceptor_stem",
+   "palette.labels.trna_cca_end",
+   "palette.labels.trna_d_arm",
+   "palette.labels.trna_anticodon_arm",
+   "palette.labels.anticodon",
+   "palette.labels.trna_variable_loop",
+   "palette.labels.trna_t_arm",
    "palette.labels.protein",
    "palette.labels.nucleotide",
    "palette.labels.small_molecule",
@@ -58,13 +85,16 @@
    "curricula.campbell-12e.groups.6",
    "curricula.campbell-12e.groups.9",
    "curricula.campbell-12e.groups.10",
+   "curricula.campbell-12e.groups.16",
+   "curricula.campbell-12e.groups.18",
    "curricula.campbell-12e.groups.17",
    "curricula.campbell-12e.groups.42",
    "curricula.ngss.name",
    "curricula.ngss.groups.HS-LS1-1",
    "curricula.ngss.groups.HS-LS1-2",
    "curricula.ngss.groups.HS-LS1-5",
-   "curricula.ngss.groups.HS-LS1-7"
+   "curricula.ngss.groups.HS-LS1-7",
+   "curricula.ngss.groups.HS-LS3-1"
   ]
  },
  "locales": [
@@ -123,6 +153,27 @@
    "globin_beta": "#c2665a",
    "heme": "#6e1f2e",
    "oxygen": "#4f9fd1",
+   "myoglobin": "#e6b98a",
+   "heme_histidine": "#4e9a6f",
+   "dna_strand": "#4f7cb5",
+   "dna_partner_strand": "#9dc0e4",
+   "dna_template": "#2c5a92",
+   "dna_nontemplate": "#8db4dc",
+   "histone_h3": "#e9b44c",
+   "histone_h4": "#8cbf6a",
+   "histone_h2a": "#e0796a",
+   "histone_h2b": "#c792c0",
+   "polymerase_largest": "#e8cf9e",
+   "polymerase_second": "#a9c4a0",
+   "polymerase_stalk": "#c6b5dc",
+   "polymerase_small": "#d3cbc0",
+   "trna_acceptor_stem": "#d65f7e",
+   "trna_cca_end": "#2f7f6f",
+   "trna_d_arm": "#f2b6c6",
+   "trna_anticodon_arm": "#a77bc9",
+   "anticodon": "#3b2a8a",
+   "trna_variable_loop": "#c9c0b4",
+   "trna_t_arm": "#e9a23b",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -150,6 +201,27 @@
    "globin_beta": "⦃β glóbíñ çháíñš~~~~~~⦄",
    "heme": "⦃Hémé gŕóúpš (íŕóñ póŕphýŕíñ)~~~~~~~~~~~~⦄",
    "oxygen": "⦃Óxýgéñ (Ó₂)~~~~~⦄",
+   "myoglobin": "⦃Mýóglóbíñ çháíñ~~~~~~⦄",
+   "heme_histidine": "⦃Híšţídíñéš áţ ţhé hémé~~~~~~~~~⦄",
+   "dna_strand": "⦃DÑÁ šţŕáñd~~~~⦄",
+   "dna_partner_strand": "⦃Páŕţñéŕ DÑÁ šţŕáñd~~~~~~~~⦄",
+   "dna_template": "⦃Ţémpláţé DÑÁ šţŕáñd~~~~~~~~⦄",
+   "dna_nontemplate": "⦃Ñóñ-ţémpláţé (çódíñg) DÑÁ šţŕáñd~~~~~~~~~~~~~⦄",
+   "histone_h3": "⦃Híšţóñé H3~~~~⦄",
+   "histone_h4": "⦃Híšţóñé H4~~~~⦄",
+   "histone_h2a": "⦃Híšţóñé H2Á~~~~~⦄",
+   "histone_h2b": "⦃Híšţóñé H2B~~~~~⦄",
+   "polymerase_largest": "⦃Láŕgéšţ šúbúñíţ (Ŕpb1)~~~~~~~~~⦄",
+   "polymerase_second": "⦃Šéçóñd-láŕgéšţ šúbúñíţ (Ŕpb2)~~~~~~~~~~~~⦄",
+   "polymerase_stalk": "⦃Šţálk (Ŕpb4 áñd Ŕpb7)~~~~~~~~~⦄",
+   "polymerase_small": "⦃Šmálléŕ šúbúñíţš~~~~~~~⦄",
+   "trna_acceptor_stem": "⦃Áççépţóŕ šţém~~~~~~⦄",
+   "trna_cca_end": "⦃ÇÇÁ éñd (ámíñó-áçíd šíţé)~~~~~~~~~~⦄",
+   "trna_d_arm": "⦃D áŕm~~⦄",
+   "trna_anticodon_arm": "⦃Áñţíçódóñ áŕm~~~~~~⦄",
+   "anticodon": "⦃Áñţíçódóñ~~~~⦄",
+   "trna_variable_loop": "⦃Váŕíáblé lóóp~~~~~~⦄",
+   "trna_t_arm": "⦃Ţ áŕm~~⦄",
    "protein": "⦃Pŕóţéíñš~~~~⦄",
    "nucleotide": "⦃Ñúçléóţídéš (ÁŢP / ÁDP)~~~~~~~~~~⦄",
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
@@ -177,6 +249,25 @@
     ]
    },
    "thumbnail": "packs/hemoglobin/deoxy/ink/side.svg"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "42"
+    ]
+   },
+   "thumbnail": "packs/myoglobin/oxy/ink/side.svg"
   },
   {
    "id": "cell",
@@ -267,6 +358,83 @@
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1",
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "16"
+    ]
+   },
+   "thumbnail": "packs/dna/b-dna/ink/side.svg"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "⦃Ñúçléóšómé~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "16",
+     "18"
+    ]
+   },
+   "thumbnail": "packs/nucleosome/xenopus/ink/side.svg"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
+   "thumbnail": "packs/rna-polymerase-ii/bovine/ink/side.svg"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "⦃Ţŕáñšféŕ ŔÑÁ~~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
+   "thumbnail": "packs/trna/yeast-phe/ink/side.svg"
+  },
+  {
    "id": "ribosome",
    "number": 60,
    "title": "⦃Ŕíbóšómé~~~~⦄",
@@ -309,6 +477,7 @@
    "id": "breath",
    "title": "⦃Bŕéáţh~~~⦄",
    "entries": [
+    "myoglobin",
     "hemoglobin"
    ]
   },
@@ -320,6 +489,17 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "central-dogma",
+   "title": "⦃Ţhé Çéñţŕál Dógmá~~~~~~~⦄",
+   "entries": [
+    "dna",
+    "nucleosome",
+    "rna-polymerase-ii",
+    "trna",
+    "ribosome"
    ]
   }
  ],
@@ -383,6 +563,14 @@
      "title": "⦃Çh. 10 · Phóţóšýñţhéšíš~~~~~~~~~~⦄"
     },
     {
+     "id": "16",
+     "title": "⦃Çh. 16 · Ţhé móléçúláŕ bášíš óf íñhéŕíţáñçé~~~~~~~~~~~~~~~~~~⦄"
+    },
+    {
+     "id": "18",
+     "title": "⦃Çh. 18 · Ŕégúláţíóñ óf géñé éxpŕéššíóñ~~~~~~~~~~~~~~~~⦄"
+    },
+    {
      "id": "17",
      "title": "⦃Çh. 17 · Fŕóm géñé ţó pŕóţéíñ~~~~~~~~~~~~⦄"
     },
@@ -411,6 +599,10 @@
     {
      "id": "HS-LS1-7",
      "title": "⦃HŠ-LŠ1-7 · Çéllúláŕ ŕéšpíŕáţíóñ ŕéléášéš éñéŕgý fŕóm fóód~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    },
+    {
+     "id": "HS-LS3-1",
+     "title": "⦃HŠ-LŠ3-1 · DÑÁ áñd çhŕómóšóméš çáŕŕý ţhé íñšţŕúçţíóñš fóŕ ţŕáíţš~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
     }
    ]
   }

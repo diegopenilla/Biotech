@@ -1,0 +1,54 @@
+title: Nucleossomo
+subtitle: DNA enrolado num carretel de proteínas, as histonas
+habitat: Núcleo celular · plantas, animais e fungos
+variants:
+  xenopus:
+    label: Histonas de rã, 147 pares de bases de DNA
+views:
+  face:
+    label: De frente
+  edge:
+    label: De perfil
+  dyad-slice:
+    label: Corte pelo meio
+parts:
+  dna:
+    name: DNA
+    note: 147 pares de bases, enrolados cerca de 1,7 vez
+  h3:
+    name: histona H3
+    note: Duas cópias; suas longas caudas saem da partícula
+  h4:
+    name: histona H4
+    note: Duas cópias; H3 e H4 formam o meio do carretel
+  h2a:
+    name: histona H2A
+    note: Duas cópias, cada uma pareada com uma H2B
+  h2b:
+    name: histona H2B
+    note: Duas cópias, cada uma pareada com uma H2A
+  ions:
+    name: íons
+stats:
+  width:
+    label: Largura
+  histone_count:
+    label: Proteínas histonas
+tour:
+  a-spool:
+    title: Um carretel de oito proteínas
+    text: 'O {dna} se enrola em torno de um carretel de oito histonas, duas cópias de cada: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, ele circunda o carretel numa espiral levógira.'
+  two-coils:
+    title: Duas voltas, lado a lado
+    text: 'Visto de perfil, o {dna} forma duas voltas lado a lado: seus 147 pares de bases dão cerca de 1,7 volta no total. Os fios que se projetam para fora são caudas de histonas, como as da {h3}: as células acrescentam a elas marcas químicas que ajudam a ligar e desligar genes.'
+  what-holds-it:
+    title: O que mantém tudo unido?
+    text: Num corte pelo meio, o {dna} aparece cortado uma vez em cima e duas vezes embaixo, onde suas duas voltas ficam lado a lado em torno das histonas.
+    predict:
+      question: O que prende o DNA ao carretel de histonas?
+      options:
+      - Ligações covalentes entre o DNA e a proteína
+      - 'Cargas opostas: as histonas são positivas e o DNA é negativo'
+      - Pares de bases entre o DNA e as histonas
+      - Um nó dado no DNA
+      reveal: Cargas opostas. As histonas são ricas em lisina e arginina, que têm carga positiva, e o esqueleto de fosfatos do DNA é negativo. Muitos contatos fracos, e não ligações covalentes, mantêm o carretel unido; assim, a célula pode afrouxar o DNA quando um gene precisa ser lido.

@@ -1,0 +1,45 @@
+title: DNA-Doppelhelix
+subtitle: Zwei gepaarte Stränge, die die Erbinformation speichern
+habitat: Jede lebende Zelle · im Zellkern von Pflanzen- und Tierzellen
+wonder:
+  text: An diesem DNA-Stück sah man 1980 zum ersten Mal eine volle Windung der Doppelhelix Atom für Atom.
+variants:
+  b-dna:
+    label: Synthetische DNA, 12 Basenpaare
+views:
+  side:
+    label: Seitenansicht
+  down-the-axis:
+    label: Entlang der Achse
+  base-pair-slice:
+    label: 'Schnitt: zwei Basenpaare'
+parts:
+  strand-1:
+    name: Strang 1
+    note: 'Von 5′ nach 3′ gelesen: CGCGAATTCGCG'
+  strand-2:
+    name: Strang 2
+    note: Dieselbe Sequenz, in Gegenrichtung
+stats:
+  height:
+    label: Länge
+  strand_count:
+    label: Stränge
+tour:
+  two-strands:
+    title: Zwei Stränge, eine Helix
+    text: '{strand-1} und {strand-2} winden sich um dieselbe Achse zu einer rechtsgängigen Doppelhelix und laufen in entgegengesetzte Richtungen. Ihre Zucker-Phosphat-Rückgrate bilden die Außenseite; die Lücken dazwischen sind die große und die kleine Furche, in denen Proteine die Sequenz lesen können.'
+  inside-the-helix:
+    title: Im Inneren der Helix
+    text: Ein Schnitt quer durch die Helix, zwei Basenpaare dick. Finde die Stelle, an der sich {strand-1} und {strand-2} treffen.
+    predict:
+      question: 'Wenn du entlang der Helix schaust: Wo liegen die Basen A, T, G und C?'
+      options:
+      - Außen, im Kontakt mit dem Wasser
+      - In der Mitte, quer durch die Helix gepaart
+      - Alle auf einem Strang
+      - Sie ragen aus den Furchen heraus
+      reveal: 'In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre.'
+  one-turn:
+    title: Eine volle Windung
+    text: Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine.

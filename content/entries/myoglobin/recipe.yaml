@@ -1,0 +1,41 @@
+entry: myoglobin
+
+variants:
+  # Oxymyoglobin from sperm whale muscle (Phillips 1980), deposited whole: one chain, one heme, one O₂.
+  # Better resolved than Kendrew's 1MBN (1.6 vs 2.0 Å), with O₂ bound and a DOI for its paper.
+  - { id: oxy, pdb: 1MBO, organism: physeter_catodon, lineage: eukaryotic }
+
+roles:
+  - { entity: 'myoglobin', role: myoglobin }
+  - { ligand: [HEM], role: heme }
+  - { ligand: [OXY], role: oxygen }
+  - { ligand: [SO4], role: small_molecule }
+
+# His93 (F8) holds the heme iron from below; His64 (E7) sits above the bound O₂.
+parts:
+  - { id: globin, any: [{ roles: [myoglobin], residues: [1, 63] }, { roles: [myoglobin], residues: [65, 92] },
+                        { roles: [myoglobin], residues: [94, 153] }] }
+  - { id: distal-histidine, roles: [myoglobin], residues: [64, 64], role: heme_histidine }
+  - { id: proximal-histidine, roles: [myoglobin], residues: [93, 93], role: heme_histidine }
+  - { id: heme, roles: [heme] }
+  - { id: oxygen, roles: [oxygen] }
+  - { id: sulfate, roles: [small_molecule] }
+
+# Origin at the centroid; +Y from the proximal histidine through the iron to the O₂, so the
+# heme lies flat with its oxygen on top (as hemoglobin's hemes are drawn in textbooks).
+frame:
+  strategy: principal
+  up_from: [proximal-histidine]
+  up_toward: [oxygen]
+
+measures:
+  heme_groups: { count_instances: heme }
+  oxygen_bound: { count_instances: oxygen }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Cut just in front of the heme (it lies near x = -6.5), so the heme, the O₂ and both
+  # histidines stay whole on the far side of the cut.
+  - { id: heme-slice, label: "Slice through the heme pocket", kind: slice, normal: [1, 0, 0], through: { y: -5 }, depth: 12 }
+
+orbit: { steps: 8 }

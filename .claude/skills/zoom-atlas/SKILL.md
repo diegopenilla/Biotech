@@ -121,7 +121,7 @@ The app's URL flags:
 
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
 
-- **M6 Catalog:** Breath (hemoglobin ✓; myoglobin 1MBN; sickle-cell 2HBS, pick one tetramer with `chains:`), Central Dogma (1BNA, 1KX5, 1I50, 1EHZ, 1AON, 1RYP; ribosome ✓), Powerhouse (1BGY, 1OCC). Gates & Signals, Light to Sugar, Defenders & Invaders, Motors, Tools of Biotech come after.
+- **M6 Catalog:** Breath (myoglobin 1MBO ✓, hemoglobin ✓; next sickle-cell 2HBS, pick one tetramer with `chains:`), Central Dogma (DNA 1BNA ✓, nucleosome 1KX5 ✓, RNA polymerase II 5FLM ✓, tRNA 1EHZ ✓, ribosome ✓; next GroEL 1AON, proteasome 1RYP), Powerhouse (1BGY, 1OCC). Gates & Signals, Light to Sugar, Defenders & Invaders, Motors, Tools of Biotech come after.
 - **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
 - **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
 - **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.

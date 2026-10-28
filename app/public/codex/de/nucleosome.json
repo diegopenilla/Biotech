@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "Nukleosom",
+ "subtitle": "DNA, aufgewickelt auf eine Spule aus Histon-Proteinen",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "Chromatin"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Zellkern · Pflanzen, Tiere und Pilze",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA-Polymerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "Frosch-Histone, 147 Basenpaare DNA",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "DNA",
+   "short": null,
+   "note": "147 Basenpaare, etwa 1,7-mal herumgewickelt",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "Histon H3",
+   "short": null,
+   "note": "Zwei Kopien; ihre langen Schwänze ragen aus dem Partikel heraus",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "Histon H4",
+   "short": null,
+   "note": "Zwei Kopien; H3 und H4 bilden die Mitte der Spule",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "Histon H2A",
+   "short": null,
+   "note": "Zwei Kopien, jede mit einem H2B gepaart",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "Histon H2B",
+   "short": null,
+   "note": "Zwei Kopien, jede mit einem H2A gepaart",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "Histon-Proteine",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "Das Kernpartikel des Nukleosoms ist ein Histon-Oktamer aus je zwei H2A, H2B, H3 und H4, um das etwa 146 Basenpaare DNA als Superhelix gewunden sind.",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "Von vorn"
+  },
+  {
+   "id": "edge",
+   "label": "Von der Kante"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "Schnitt durch die Mitte"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "Eine Spule aus acht Proteinen",
+   "text": "Die {dna} wickelt sich um eine Spule aus acht Histonen, je zwei Kopien von {h3}, {h4}, {h2a} und {h2b}. Von vorn gesehen umläuft sie die Spule in einer linksgängigen Windung."
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "Zwei Windungen nebeneinander",
+   "text": "Hochkant gedreht liegt die {dna} in zwei Windungen nebeneinander: Ihre 147 Basenpaare ergeben insgesamt etwa 1,7 Umläufe. Die herausragenden Fäden sind Histonschwänze, etwa die von {h3}: Zellen hängen chemische Markierungen daran, die helfen, Gene an- und abzuschalten."
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "Was hält es zusammen?",
+   "text": "Im Schnitt durch die Mitte ist die {dna} oben einmal und unten zweimal getroffen, wo ihre beiden Windungen nebeneinander um die Histone liegen.",
+   "predict": {
+    "question": "Was hält die DNA auf der Histon-Spule fest?",
+    "options": [
+     "Kovalente Bindungen zwischen DNA und Protein",
+     "Entgegengesetzte Ladungen: Die Histone sind positiv, die DNA ist negativ",
+     "Basenpaare zwischen DNA und Histonen",
+     "Ein Knoten in der DNA"
+    ],
+    "answer": 1,
+    "reveal": "Entgegengesetzte Ladungen. Histone sind reich an Lysin und Arginin, die positiv geladen sind, und das Phosphat-Rückgrat der DNA ist negativ. Viele schwache Kontakte, keine kovalenten Bindungen, halten die Spule zusammen, deshalb kann die Zelle die DNA lockern, wenn ein Gen abgelesen werden muss.",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}

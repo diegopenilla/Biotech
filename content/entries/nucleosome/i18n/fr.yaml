@@ -1,0 +1,54 @@
+title: Nucléosome
+subtitle: De l’ADN enroulé autour d’une bobine de protéines, les histones
+habitat: Noyau cellulaire · plantes, animaux et champignons
+variants:
+  xenopus:
+    label: Histones de grenouille, 147 paires de bases d’ADN
+views:
+  face:
+    label: De face
+  edge:
+    label: Par la tranche
+  dyad-slice:
+    label: Coupe par le milieu
+parts:
+  dna:
+    name: ADN
+    note: 147 paires de bases, enroulées environ 1,7 fois
+  h3:
+    name: histone H3
+    note: Deux exemplaires ; leurs longues queues sortent de la particule
+  h4:
+    name: histone H4
+    note: Deux exemplaires ; H3 et H4 forment le milieu de la bobine
+  h2a:
+    name: histone H2A
+    note: Deux exemplaires, chacun associé à une H2B
+  h2b:
+    name: histone H2B
+    note: Deux exemplaires, chacun associé à une H2A
+  ions:
+    name: ions
+stats:
+  width:
+    label: Largeur
+  histone_count:
+    label: Protéines histones
+tour:
+  a-spool:
+    title: Une bobine de huit protéines
+    text: 'L’{dna} s’enroule autour d’une bobine de huit histones, deux exemplaires de chacune : {h3}, {h4}, {h2a} et {h2b}. Vu de face, il fait le tour de la bobine en une spirale gauche.'
+  two-coils:
+    title: Deux tours côte à côte
+    text: 'Vu par la tranche, l’{dna} forme deux tours côte à côte : ses 147 paires de bases font environ 1,7 tour en tout. Les filaments qui dépassent sont des queues d’histones, comme celles de l’{h3} : les cellules y ajoutent des marques chimiques qui aident à allumer et éteindre les gènes.'
+  what-holds-it:
+    title: Qu’est-ce qui tient l’ensemble ?
+    text: Coupé par le milieu, l’{dna} apparaît tranché une fois en haut et deux fois en bas, là où ses deux tours sont côte à côte autour des histones.
+    predict:
+      question: Qu’est-ce qui retient l’ADN sur la bobine d’histones ?
+      options:
+      - Des liaisons covalentes entre l’ADN et la protéine
+      - 'Des charges opposées : les histones sont positives, l’ADN est négatif'
+      - Des paires de bases entre l’ADN et les histones
+      - Un nœud fait dans l’ADN
+      reveal: 'Des charges opposées. Les histones sont riches en lysine et en arginine, chargées positivement, et le squelette phosphate de l’ADN est négatif. De nombreux contacts faibles, et non des liaisons covalentes, maintiennent la bobine : la cellule peut donc desserrer l’ADN quand un gène doit être lu.'

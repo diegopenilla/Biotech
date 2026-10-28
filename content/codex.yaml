@@ -5,18 +5,27 @@
 
 entries:
   - { id: hemoglobin, number: 23, title: "Hemoglobin", status: available, curriculum: { ap-bio: ["1"], ngss: [HS-LS1-1], campbell-12e: ["5", "42"] } }
+  - { id: myoglobin, number: 22, title: "Myoglobin", status: available, curriculum: { ap-bio: ["1"], ngss: [HS-LS1-1], campbell-12e: ["5", "42"] } }
   - { id: cell, number: 1, title: "Animal cell", status: locked, curriculum: { ap-bio: ["2"], ngss: [HS-LS1-2], campbell-12e: ["6"] } }
   - { id: mitochondrion, number: 12, title: "Mitochondrion", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-7], campbell-12e: ["6", "9"] } }
   - { id: crista, number: 13, title: "Crista", status: locked, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
   - { id: electron-transport-chain, number: 46, title: "Electron transport chain", status: locked, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
   - { id: atp-synthase, number: 47, title: "ATP synthase", status: available, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
+  - { id: dna, number: 50, title: "DNA double helix", status: available, curriculum: { ap-bio: ["1", "6"], ngss: [HS-LS1-1, HS-LS3-1], campbell-12e: ["5", "16"] } }
+  - { id: nucleosome, number: 52, title: "Nucleosome", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1, HS-LS3-1], campbell-12e: ["16", "18"] } }
+  - { id: rna-polymerase-ii, number: 54, title: "RNA polymerase II", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1], campbell-12e: ["17"] } }
+  - { id: trna, number: 58, title: "Transfer RNA", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1], campbell-12e: ["17"] } }
   - { id: ribosome, number: 60, title: "Ribosome", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1], campbell-12e: ["17"] } }
   - { id: chloroplast, number: 88, title: "Chloroplast", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-5], campbell-12e: ["6", "10"] } }
 
 chapters:
   - id: breath
     title: "Breath"
-    entries: [hemoglobin]
+    entries: [myoglobin, hemoglobin]
   - id: powerhouse
     title: "The Powerhouse Zoom"
     entries: [cell, mitochondrion, crista, atp-synthase]
+  # From the gene to the protein: DNA, how it is packed, read and translated.
+  - id: central-dogma
+    title: "The Central Dogma"
+    entries: [dna, nucleosome, rna-polymerase-ii, trna, ribosome]

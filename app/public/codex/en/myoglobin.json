@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "myoglobin",
+ "number": 22,
+ "title": "Myoglobin",
+ "subtitle": "The protein that stores oxygen in your muscles",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "Myoglobin was the first protein whose 3D shape anyone ever saw, in 1958.",
+  "fact": "myoglobin_first_structure"
+ },
+ "habitat": "Muscle cells · heart and skeletal muscle",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "oxy",
+ "variants": [
+  {
+   "id": "oxy",
+   "label": "Sperm whale, with oxygen",
+   "organism": "physeter_catodon",
+   "pdb": "1MBO",
+   "pack": "packs/myoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "globin",
+   "name": "globin chain",
+   "short": null,
+   "note": "One chain of 153 amino acids, folded into eight helices",
+   "label": true,
+   "color": "#e6b98a"
+  },
+  {
+   "id": "distal-histidine",
+   "name": "distal histidine",
+   "short": "His64",
+   "note": "Histidine 64: sits above the O₂ and holds it with a hydrogen bond",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "proximal-histidine",
+   "name": "proximal histidine",
+   "short": "His93",
+   "note": "Histidine 93: holds the iron from below",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "heme",
+   "name": "heme group",
+   "short": null,
+   "note": "An iron atom in a flat ring: it binds one O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Bound to the heme iron",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "sulfate",
+   "name": "sulfate ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_groups",
+   "label": "Heme groups",
+   "measure": "heme_groups",
+   "fact": "myoglobin_heme"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "O₂ bound",
+   "measure": "oxygen_bound"
+  }
+ ],
+ "facts": {
+  "myoglobin_first_structure": {
+   "statement": "Sperm whale myoglobin was the first protein whose three-dimensional structure was determined, by X-ray analysis (1958).",
+   "source": {
+    "citation": "Kendrew JC, Bodo G, Dintzis HM, Parrish RG, Wyckoff H, Phillips DC (1958) A three-dimensional model of the myoglobin molecule obtained by X-ray analysis. Nature 181:662–666.",
+    "doi": "10.1038/181662a0",
+    "pmid": 13517261
+   }
+  },
+  "myoglobin_heme": {
+   "value": 1,
+   "unit": "count",
+   "measure": "heme_groups",
+   "statement": "Sperm whale myoglobin is a single globin chain holding one heme group, whose iron binds one O₂ molecule.",
+   "source": {
+    "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
+    "doi": "10.1016/0022-2836(80)90262-4",
+    "pmid": 7463482
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Slice through the heme pocket"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "side",
+   "lod": 0,
+   "title": "One chain, one heme",
+   "text": "Myoglobin is a single {globin} wrapped around one {heme}, which sits in a pocket near the surface. Its eight helices fold the same way as each of hemoglobin's four chains: the globin fold."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Inside the pocket",
+   "text": "Sliced open beside the heme: the {proximal-histidine} holds the iron from below, the {oxygen} sits on top of it, and the {distal-histidine} leans over the O₂ and holds it with a hydrogen bond."
+  },
+  {
+   "id": "store-not-carrier",
+   "view": "side",
+   "lod": 0,
+   "title": "A store, not a carrier",
+   "text": "With only one {heme}, myoglobin has no partner chains, so there is none of the teamwork between hemes that hemoglobin has. Hemoglobin in the blood brings oxygen to the muscle; myoglobin keeps a small store of it inside the muscle cells.",
+   "predict": {
+    "question": "Inside a hard-working muscle, oxygen is scarce. Which protein holds on to its O₂ more tightly there?",
+    "options": [
+     "Hemoglobin, because it has four hemes",
+     "Myoglobin",
+     "Both hold it equally tightly",
+     "Neither binds any O₂ at low levels"
+    ],
+    "answer": 1,
+    "reveal": "Myoglobin. Where oxygen is scarce, myoglobin keeps far more of its O₂ than hemoglobin does, so oxygen passes from the blood into the muscle. Four hemes give hemoglobin more capacity, not a tighter grip: its hemes cooperate so that it can release oxygen in the tissues.",
+    "key": "08d690a9834a"
+   }
+  }
+ ]
+}

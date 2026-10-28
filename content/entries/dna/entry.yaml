@@ -1,0 +1,64 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: dna
+title: "DNA double helix"
+subtitle: "Two paired strands that store genetic information"
+types: [nucleic-acid]
+wonder:
+  text: "This piece of DNA gave the first full turn of the double helix ever seen atom by atom, in 1980."
+  fact: dna_first_turn
+habitat: "Every living cell · in the nucleus of plant and animal cells"
+related: [nucleosome, rna-polymerase-ii]
+
+default_variant: b-dna
+variants:
+  b-dna: { label: "Synthetic DNA, 12 base pairs" }
+
+parts:
+  strand-1: { name: "strand 1", note: "Read from 5′ to 3′: CGCGAATTCGCG" }
+  strand-2: { name: "strand 2", note: "The same sequence, running the opposite way" }
+
+stats:
+  - { label: "Length", measure: height, unit: nm }
+  - { label: "Strands", measure: strand_count, fact: dna_two_strands }
+
+default_view: side
+tour:
+  - id: two-strands
+    view: side
+    lod: 0
+    title: "Two strands, one helix"
+    text: >-
+      {strand-1} and {strand-2} wind around the same axis in a right-handed
+      double helix, running in opposite directions. Their sugar–phosphate
+      backbones form the outside; the gaps between them are the major and
+      minor grooves, where proteins can read the sequence.
+  - id: inside-the-helix
+    view: base-pair-slice
+    lod: 0
+    title: "Inside the helix"
+    text: >-
+      A slice straight across the helix, two base pairs deep. Find where
+      {strand-1} and {strand-2} meet.
+    predict:
+      question: "Looking down the helix, where are the bases A, T, G and C?"
+      options:
+        - "On the outside, facing the water"
+        - "In the middle, paired across the helix"
+        - "All on one strand"
+        - "Sticking out of the grooves"
+      answer: 1
+      reveal: >-
+        In the middle. Each base reaches inward and pairs with a base on the
+        other strand, A with T and G with C, held by hydrogen bonds. The
+        backbones stay outside, and the stacked pairs fill the core: DNA is a
+        solid rod, not a hollow tube.
+  - id: one-turn
+    view: down-the-axis
+    lod: 0
+    title: "One full turn"
+    text: >-
+      Seen end-on, all twelve base pairs stack into a rosette. Each pair is
+      turned about 36° from the one below, so about ten pairs make one full
+      turn; these twelve make just over one.

@@ -1,0 +1,152 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "DNA double helix",
+ "subtitle": "Two paired strands that store genetic information",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  }
+ ],
+ "wonder": {
+  "text": "This piece of DNA gave the first full turn of the double helix ever seen atom by atom, in 1980.",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "Every living cell · in the nucleus of plant and animal cells",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleosome",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polymerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "Synthetic DNA, 12 base pairs",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "strand 1",
+   "short": null,
+   "note": "Read from 5′ to 3′: CGCGAATTCGCG",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "strand 2",
+   "short": null,
+   "note": "The same sequence, running the opposite way",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Length",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "Strands",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "The dodecamer CGCGAATTCGCG gave the first crystal structure of a complete turn of B-DNA, the form of DNA in cells (1980).",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "DNA is two helical chains coiled round the same axis and running in opposite directions, with the bases inside and the phosphates outside; a residue every 3.4 Å, a full turn every 10 residues (34 Å).",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "Down the axis"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "Slice: two base pairs"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "Two strands, one helix",
+   "text": "{strand-1} and {strand-2} wind around the same axis in a right-handed double helix, running in opposite directions. Their sugar–phosphate backbones form the outside; the gaps between them are the major and minor grooves, where proteins can read the sequence."
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "Inside the helix",
+   "text": "A slice straight across the helix, two base pairs deep. Find where {strand-1} and {strand-2} meet.",
+   "predict": {
+    "question": "Looking down the helix, where are the bases A, T, G and C?",
+    "options": [
+     "On the outside, facing the water",
+     "In the middle, paired across the helix",
+     "All on one strand",
+     "Sticking out of the grooves"
+    ],
+    "answer": 1,
+    "reveal": "In the middle. Each base reaches inward and pairs with a base on the other strand, A with T and G with C, held by hydrogen bonds. The backbones stay outside, and the stacked pairs fill the core: DNA is a solid rod, not a hollow tube.",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "One full turn",
+   "text": "Seen end-on, all twelve base pairs stack into a rosette. Each pair is turned about 36° from the one below, so about ten pairs make one full turn; these twelve make just over one."
+  }
+ ]
+}

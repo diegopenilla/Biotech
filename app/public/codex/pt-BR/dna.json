@@ -1,0 +1,152 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "Dupla hélice de DNA",
+ "subtitle": "Duas fitas pareadas que guardam a informação genética",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  }
+ ],
+ "wonder": {
+  "text": "Este pedaço de DNA deu a primeira volta completa da dupla hélice vista átomo por átomo, em 1980.",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "Todas as células vivas · no núcleo das células de plantas e animais",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleossomo",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polimerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "DNA sintético, 12 pares de bases",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "fita 1",
+   "short": null,
+   "note": "Lida de 5′ para 3′: CGCGAATTCGCG",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "fita 2",
+   "short": null,
+   "note": "A mesma sequência, no sentido oposto",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Comprimento",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "Fitas",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "O dodecâmero CGCGAATTCGCG deu a primeira estrutura cristalina de uma volta completa de DNA B, a forma do DNA nas células (1980).",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "O DNA é formado por duas cadeias helicoidais enroladas em torno do mesmo eixo e que correm em sentidos opostos, com as bases dentro e os fosfatos fora; um resíduo a cada 3,4 Å e uma volta completa a cada 10 resíduos (34 Å).",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "Ao longo do eixo"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "Corte: dois pares de bases"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "Duas fitas, uma hélice",
+   "text": "A {strand-1} e a {strand-2} se enrolam em torno do mesmo eixo numa dupla hélice dextrógira e correm em sentidos opostos. Seus esqueletos de açúcar e fosfato formam o lado de fora; os espaços entre eles são os sulcos maior e menor, onde proteínas podem ler a sequência."
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "Dentro da hélice",
+   "text": "Um corte transversal da hélice, com dois pares de bases de espessura. Procure onde a {strand-1} e a {strand-2} se encontram.",
+   "predict": {
+    "question": "Olhando ao longo da hélice, onde ficam as bases A, T, G e C?",
+    "options": [
+     "Do lado de fora, em contato com a água",
+     "No meio, pareadas de um lado ao outro da hélice",
+     "Todas numa única fita",
+     "Saindo pelos sulcos"
+    ],
+    "answer": 1,
+    "reveal": "No meio. Cada base aponta para dentro e se pareia com uma base da outra fita, A com T e G com C, unidas por ligações de hidrogênio. Os esqueletos ficam do lado de fora e os pares empilhados preenchem o centro: o DNA é um bastão maciço, não um tubo oco.",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "Uma volta completa",
+   "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma."
+  }
+ ]
+}

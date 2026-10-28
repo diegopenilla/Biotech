@@ -36,7 +36,9 @@ Numbers must be unique; group them sensibly near related entries. **Delete draft
   - Add specific roles to `content/palette.yaml` under a sensible `family`.
   - Never recolour existing keys; colours are semantic across the codex.
 - **Parts:** what a student should name. Combine selectors (`roles`, `chains`, `entity`, `ligand`, `residues`) with AND, or OR them with `any:`. Every atom must belong to exactly one part.
+  - Colours follow roles, and roles follow entities. When one entity holds parts that need different colours (the two strands of a self-complementary DNA, the arms of a tRNA), give the part its own palette key with `role:`.
 - **Frame:** `principal` with `up_from`/`up_toward` parts, or `ring_axis`. Make different states or organisms face the same way.
+  - Without `up_toward`, +Y is the longest principal axis with its sign fixed by skew (for molecules with no natural "top", such as a palindromic DNA).
 - **Measures:** `count_instances`, `centroid_y`, `ring_diameter`, `radial_diameter`. Generic `height`, `width` etc. are always there.
 - **Views:** `elevation` (direction, up), or `slice` (normal, `through: {centroid: [parts]}` or `{y:}`, depth).
 

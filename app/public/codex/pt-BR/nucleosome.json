@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "Nucleossomo",
+ "subtitle": "DNA enrolado num carretel de proteínas, as histonas",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "Cromatina"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Núcleo celular · plantas, animais e fungos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Dupla hélice de DNA",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polimerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "Histonas de rã, 147 pares de bases de DNA",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "DNA",
+   "short": null,
+   "note": "147 pares de bases, enrolados cerca de 1,7 vez",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "histona H3",
+   "short": null,
+   "note": "Duas cópias; suas longas caudas saem da partícula",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "histona H4",
+   "short": null,
+   "note": "Duas cópias; H3 e H4 formam o meio do carretel",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "histona H2A",
+   "short": null,
+   "note": "Duas cópias, cada uma pareada com uma H2B",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "histona H2B",
+   "short": null,
+   "note": "Duas cópias, cada uma pareada com uma H2A",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "íons",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "Proteínas histonas",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "A partícula central do nucleossomo é um octâmero de histonas, duas de cada uma de H2A, H2B, H3 e H4, com cerca de 146 pares de bases de DNA enrolados em volta dele numa super-hélice.",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "De frente"
+  },
+  {
+   "id": "edge",
+   "label": "De perfil"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "Corte pelo meio"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "Um carretel de oito proteínas",
+   "text": "O {dna} se enrola em torno de um carretel de oito histonas, duas cópias de cada: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, ele circunda o carretel numa espiral levógira."
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "Duas voltas, lado a lado",
+   "text": "Visto de perfil, o {dna} forma duas voltas lado a lado: seus 147 pares de bases dão cerca de 1,7 volta no total. Os fios que se projetam para fora são caudas de histonas, como as da {h3}: as células acrescentam a elas marcas químicas que ajudam a ligar e desligar genes."
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "O que mantém tudo unido?",
+   "text": "Num corte pelo meio, o {dna} aparece cortado uma vez em cima e duas vezes embaixo, onde suas duas voltas ficam lado a lado em torno das histonas.",
+   "predict": {
+    "question": "O que prende o DNA ao carretel de histonas?",
+    "options": [
+     "Ligações covalentes entre o DNA e a proteína",
+     "Cargas opostas: as histonas são positivas e o DNA é negativo",
+     "Pares de bases entre o DNA e as histonas",
+     "Um nó dado no DNA"
+    ],
+    "answer": 1,
+    "reveal": "Cargas opostas. As histonas são ricas em lisina e arginina, que têm carga positiva, e o esqueleto de fosfatos do DNA é negativo. Muitos contatos fracos, e não ligações covalentes, mantêm o carretel unido; assim, a célula pode afrouxar o DNA quando um gene precisa ser lido.",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}

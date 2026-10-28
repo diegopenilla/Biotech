@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from atlas_pipeline import build_molecule
-from atlas_pipeline.build_molecule import assign_parts, part_mask
+from atlas_pipeline.build_molecule import assign_parts, part_mask, recolour
 from atlas_pipeline.content import ContentError, _check_part, palette_colors, recipe
 
 INFO = {
@@ -49,6 +49,24 @@ def test_every_atom_needs_exactly_one_part():
         assign_parts(overlap, INFO)
 
 
+def test_a_part_can_recolour_its_atoms():
+    """One entity, two colours: e.g. the two strands of a self-complementary DNA duplex."""
+    rec = dataclasses.replace(recipe("atp-synthase"), parts=[
+        {"id": "beta-d", "chains": ["D"], "roles": ["f1_beta"], "role": "f1_alpha"},
+        {"id": "beta-e", "chains": ["E"]},
+        {"id": "small", "any": [{"ligand": ["ATP"]}, {"ligand": ["MG"]}], "role": "small_molecule"},
+        {"id": "stalk", "roles": ["rotor_stalk"]},
+    ])
+    part = assign_parts(rec, INFO)
+    assert part.tolist() == [0, 0, 1, 2, 2, 3]
+    assert recolour(rec, part, INFO["role"]).tolist() == [
+        "f1_alpha", "f1_alpha", "f1_beta", "small_molecule", "small_molecule", "rotor_stalk"]
+    plain = dataclasses.replace(rec, parts=[{k: v for k, v in p.items() if k != "role"} for p in rec.parts])
+    assert recolour(plain, part, INFO["role"]) is INFO["role"]
+    for p in rec.parts:
+        _check_part("recipe.yaml", p, set(palette_colors()))
+
+
 @pytest.mark.parametrize("part", [
     {"id": "x"},
     {"id": "x", "colour": "red"},
@@ -56,6 +74,8 @@ def test_every_atom_needs_exactly_one_part():
     {"id": "x", "entity": "("},
     {"id": "x", "residues": [10, 1]},
     {"id": "x", "any": [{"roles": ["f1_beta"]}], "chains": ["A"]},
+    {"id": "x", "chains": ["A"], "role": "not_a_role"},
+    {"id": "x", "role": "f1_beta"},
 ])
 def test_bad_selectors_are_rejected(part):
     with pytest.raises(ContentError):

@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: rna-polymerase-ii
+title: "RNA polymerase II"
+subtitle: "The enzyme that copies genes into messenger RNA"
+types: [molecular-machine, transcription]
+wonder:
+  text: "The cow enzyme shown here differs from yours in only seven of its amino acids."
+  fact: polymerase_ii_bovine_human
+habitat: "Cell nucleus · plants, animals and fungi"
+related: [dna, nucleosome, trna, ribosome]
+
+default_variant: bovine
+variants:
+  bovine: { label: "Cow thymus, caught transcribing" }
+
+parts:
+  rpb1: { name: "largest subunit (Rpb1)", short: "Rpb1", note: "Binds the active-site magnesium and forms most of the clamp" }
+  rpb2: { name: "second-largest subunit (Rpb2)", short: "Rpb2", note: "Forms the other side of the cleft" }
+  stalk: { name: "stalk (Rpb4/7)", short: "stalk", note: "Rpb4 and Rpb7, sticking out from the core" }
+  small-subunits: { name: "smaller subunits", note: "Rpb3, 5, 6, 8, 9, 10, 11 and 12" }
+  template-strand: { name: "template strand", term: template-strand, note: "The DNA strand that is read" }
+  nontemplate-strand: { name: "non-template strand", short: "non-template", term: nontemplate-strand,
+                        note: "Also called the coding strand: same sequence as the RNA, with T for U" }
+  rna: { name: "RNA transcript", note: "The new RNA, growing at its 3′ end" }
+  magnesium: { name: "magnesium ion", short: "Mg²⁺", note: "In the active site, where each nucleotide is joined on" }
+  zinc: { name: "zinc ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Subunits", measure: subunit_count }
+
+default_view: front
+tour:
+  - id: twelve-subunits
+    view: front
+    lod: 0
+    title: "Twelve subunits"
+    text: >-
+      The two biggest of its twelve subunits, {rpb1} and {rpb2}, form a deep
+      cleft between them. The {stalk} sticks out to one side, and the
+      {small-subunits} hold the base together.
+  - id: dna-in-the-cleft
+    view: top
+    lod: 0
+    title: "DNA in the cleft"
+    text: >-
+      From above: the DNA lies in the cleft between {rpb1|Rpb1} and
+      {rpb2|Rpb2}. A mobile clamp, mostly made of Rpb1, has swung shut over
+      it, which helps the enzyme stay on the DNA along a whole gene.
+  - id: reading-the-template
+    view: cutaway
+    lod: 0
+    title: "Reading the template"
+    text: >-
+      Sliced along the DNA: the double helix enters on the left and opens
+      into a bubble. The {template-strand} turns sharply into the active
+      site, where the {magnesium} helps join each new nucleotide to the {rna}.
+      The RNA stays paired with the template for about nine bases, then peels
+      away, and behind the enzyme the DNA closes up again.
+    predict:
+      question: "Which DNA strand does RNA polymerase read to build the RNA?"
+      options:
+        - "Both strands at once"
+        - "The template strand"
+        - "The non-template (coding) strand"
+        - "Whichever strand is on top"
+      answer: 1
+      reveal: >-
+        The template strand. The RNA is built to pair with it, so the new RNA
+        has the same sequence as the non-template strand, with U where the DNA
+        has T. That is why the non-template strand is also called the coding
+        strand.

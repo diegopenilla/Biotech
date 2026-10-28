@@ -1,0 +1,60 @@
+title: Transfer-RNA
+subtitle: Der Adapter, der jedem Codon seine Aminosäure zuordnet
+habitat: Cytoplasma · jede lebende Zelle
+wonder:
+  text: Genau diese tRNA aus Hefe war 1974 die erste RNA, deren 3D-Form Atom für Atom aufgeklärt wurde.
+variants:
+  yeast-phe:
+    label: Hefe-tRNA für Phenylalanin
+views:
+  side:
+    label: Seitenansicht
+  down-the-top-arm:
+    label: Entlang des oberen Arms
+parts:
+  acceptor-stem:
+    name: Akzeptorstamm
+    note: Die beiden Enden der Kette, miteinander gepaart
+  cca-end:
+    name: CCA-Ende
+    note: Die Aminosäure hängt am letzten A
+  d-arm:
+    name: D-Arm
+    note: Benannt nach Dihydrouridin, einer ungewöhnlichen Base in seiner Schleife
+  anticodon-arm:
+    name: Anticodonarm
+    note: Trägt das Anticodon an seiner Spitze
+  anticodon:
+    name: Anticodon
+    note: 'Hier GAA: Es paart sich mit den Codons UUC und UUU für Phenylalanin'
+  variable-loop:
+    name: variable Schleife
+    note: Ihre Länge ist von tRNA zu tRNA verschieden
+  t-arm:
+    name: T-Arm
+    note: Benannt nach Ribothymidin (T), einer ungewöhnlichen Base in seiner Schleife
+  ions:
+    name: Metallionen
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+tour:
+  not-a-cloverleaf:
+    title: Kleeblatt oder L?
+    text: 'Eine einzige Kette aus 76 Nukleotiden faltet sich zu vier Armen zurück: dem {acceptor-stem}, dem {d-arm}, dem {anticodon-arm} und dem {t-arm}. Lehrbücher zeichnen sie oft als flaches Kleeblatt.'
+    predict:
+      question: Welche Form hat eine echte tRNA in drei Dimensionen?
+      options:
+      - Ein flaches Kleeblatt
+      - Ein L
+      - Ein gerader Stab
+      - Ein geschlossener Ring
+      reveal: Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander.
+  two-ends:
+    title: Zwei wichtige Enden
+    text: Unten paart sich das {anticodon} mit einem Codon der mRNA. Am Ende des oberen Balkens trägt das {cca-end} die Aminosäure. Das L hält beide etwa 7 nm auseinander, so reicht eine einzige tRNA von der kleinen Untereinheit des Ribosoms, wo Codons gelesen werden, bis zur großen Untereinheit, wo Peptidbindungen entstehen.
+  one-long-helix:
+    title: Eine lange Helix
+    text: 'Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}.'

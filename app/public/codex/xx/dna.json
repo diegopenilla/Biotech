@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.nucleic-acid.label",
+   "variants.b-dna.label",
+   "views.side.label",
+   "views.down-the-axis.label",
+   "views.base-pair-slice.label",
+   "parts.strand-1.name",
+   "parts.strand-1.note",
+   "parts.strand-2.name",
+   "parts.strand-2.note",
+   "stats.height.label",
+   "stats.strand_count.label",
+   "tour.two-strands.title",
+   "tour.two-strands.text",
+   "tour.inside-the-helix.title",
+   "tour.inside-the-helix.text",
+   "tour.inside-the-helix.predict.question",
+   "tour.inside-the-helix.predict.options.0",
+   "tour.inside-the-helix.predict.options.1",
+   "tour.inside-the-helix.predict.options.2",
+   "tour.inside-the-helix.predict.options.3",
+   "tour.inside-the-helix.predict.reveal",
+   "tour.one-turn.title",
+   "tour.one-turn.text",
+   "facts.dna_first_turn.statement",
+   "facts.dna_two_strands.statement",
+   "related.nucleosome.title",
+   "related.rna-polymerase-ii.title"
+  ]
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+ "subtitle": "⦃Ţwó páíŕéd šţŕáñdš ţháţ šţóŕé géñéţíç íñfóŕmáţíóñ~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "⦃Ñúçléíç áçíd~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš píéçé óf DÑÁ gávé ţhé fíŕšţ fúll ţúŕñ óf ţhé dóúblé hélíx évéŕ šééñ áţóm bý áţóm, íñ 1980.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "⦃Évéŕý lívíñg çéll · íñ ţhé ñúçléúš óf pláñţ áñd áñímál çéllš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "⦃Ñúçléóšómé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "⦃Šýñţhéţíç DÑÁ, 12 bášé páíŕš~~~~~~~~~~~~⦄",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "⦃šţŕáñd 1~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéád fŕóm 5′ ţó 3′: ÇGÇGÁÁŢŢÇGÇG~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "⦃šţŕáñd 2~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šámé šéqúéñçé, ŕúññíñg ţhé óppóšíţé wáý~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Léñgţh~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "⦃Šţŕáñdš~~~⦄",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "⦃Ţhé dódéçáméŕ ÇGÇGÁÁŢŢÇGÇG gávé ţhé fíŕšţ çŕýšţál šţŕúçţúŕé óf á çómpléţé ţúŕñ óf B-DÑÁ, ţhé fóŕm óf DÑÁ íñ çéllš (1980).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "⦃DÑÁ íš ţwó hélíçál çháíñš çóíléd ŕóúñd ţhé šámé áxíš áñd ŕúññíñg íñ óppóšíţé díŕéçţíóñš, wíţh ţhé bášéš íñšídé áñd ţhé phóšpháţéš óúţšídé; á ŕéšídúé évéŕý 3.4 Å, á fúll ţúŕñ évéŕý 10 ŕéšídúéš (34 Å).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "⦃Dówñ ţhé áxíš~~~~~~⦄"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "⦃Šlíçé: ţwó bášé páíŕš~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó šţŕáñdš, óñé hélíx~~~~~~~~~⦄",
+   "text": "⦃{strand-1} áñd {strand-2} wíñd áŕóúñd ţhé šámé áxíš íñ á ŕíghţ-háñdéd dóúblé hélíx, ŕúññíñg íñ óppóšíţé díŕéçţíóñš. Ţhéíŕ šúgáŕ–phóšpháţé báçkbóñéš fóŕm ţhé óúţšídé; ţhé gápš béţwééñ ţhém áŕé ţhé májóŕ áñd míñóŕ gŕóóvéš, whéŕé pŕóţéíñš çáñ ŕéád ţhé šéqúéñçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé hélíx~~~~~~~⦄",
+   "text": "⦃Á šlíçé šţŕáíghţ áçŕóšš ţhé hélíx, ţwó bášé páíŕš déép. Fíñd whéŕé {strand-1} áñd {strand-2} mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Lóókíñg dówñ ţhé hélíx, whéŕé áŕé ţhé bášéš Á, Ţ, G áñd Ç?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Óñ ţhé óúţšídé, fáçíñg ţhé wáţéŕ~~~~~~~~~~~~~⦄",
+     "⦃Íñ ţhé míddlé, páíŕéd áçŕóšš ţhé hélíx~~~~~~~~~~~~~~~~⦄",
+     "⦃Áll óñ óñé šţŕáñd~~~~~~~⦄",
+     "⦃Šţíçkíñg óúţ óf ţhé gŕóóvéš~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íñ ţhé míddlé. Éáçh bášé ŕéáçhéš íñwáŕd áñd páíŕš wíţh á bášé óñ ţhé óţhéŕ šţŕáñd, Á wíţh Ţ áñd G wíţh Ç, héld bý hýdŕógéñ bóñdš. Ţhé báçkbóñéš šţáý óúţšídé, áñd ţhé šţáçkéd páíŕš fíll ţhé çóŕé: DÑÁ íš á šólíd ŕód, ñóţ á hóllów ţúbé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "⦃Óñé fúll ţúŕñ~~~~~~⦄",
+   "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

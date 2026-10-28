@@ -1,0 +1,152 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "DNA-Doppelhelix",
+ "subtitle": "Zwei gepaarte Stränge, die die Erbinformation speichern",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  }
+ ],
+ "wonder": {
+  "text": "An diesem DNA-Stück sah man 1980 zum ersten Mal eine volle Windung der Doppelhelix Atom für Atom.",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "Jede lebende Zelle · im Zellkern von Pflanzen- und Tierzellen",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nukleosom",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA-Polymerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "Synthetische DNA, 12 Basenpaare",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "Strang 1",
+   "short": null,
+   "note": "Von 5′ nach 3′ gelesen: CGCGAATTCGCG",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "Strang 2",
+   "short": null,
+   "note": "Dieselbe Sequenz, in Gegenrichtung",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Länge",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "Stränge",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "Das Dodecamer CGCGAATTCGCG lieferte die erste Kristallstruktur einer vollständigen Windung von B-DNA, der Form der DNA in Zellen (1980).",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "DNA besteht aus zwei helikalen Ketten, die um dieselbe Achse gewunden sind und in entgegengesetzte Richtungen laufen, mit den Basen innen und den Phosphaten außen; alle 3,4 Å ein Baustein, alle 10 Bausteine (34 Å) eine volle Windung.",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "Entlang der Achse"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "Schnitt: zwei Basenpaare"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei Stränge, eine Helix",
+   "text": "{strand-1} und {strand-2} winden sich um dieselbe Achse zu einer rechtsgängigen Doppelhelix und laufen in entgegengesetzte Richtungen. Ihre Zucker-Phosphat-Rückgrate bilden die Außenseite; die Lücken dazwischen sind die große und die kleine Furche, in denen Proteine die Sequenz lesen können."
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "Im Inneren der Helix",
+   "text": "Ein Schnitt quer durch die Helix, zwei Basenpaare dick. Finde die Stelle, an der sich {strand-1} und {strand-2} treffen.",
+   "predict": {
+    "question": "Wenn du entlang der Helix schaust: Wo liegen die Basen A, T, G und C?",
+    "options": [
+     "Außen, im Kontakt mit dem Wasser",
+     "In der Mitte, quer durch die Helix gepaart",
+     "Alle auf einem Strang",
+     "Sie ragen aus den Furchen heraus"
+    ],
+    "answer": 1,
+    "reveal": "In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre.",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "Eine volle Windung",
+   "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine."
+  }
+ ]
+}

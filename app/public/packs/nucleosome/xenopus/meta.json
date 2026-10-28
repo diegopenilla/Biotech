@@ -1,0 +1,1430 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "nucleosome/xenopus",
+ "entry": "nucleosome",
+ "variant": "xenopus",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   46.719,
+   90.224,
+   6.515
+  ],
+  "source_rotation": [
+   [
+    0.98928,
+    -0.117249,
+    -0.087055
+   ],
+   [
+    0.109313,
+    0.989839,
+    -0.090934
+   ],
+   [
+    0.096832,
+    0.080443,
+    0.992045
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1KX5",
+  "title": "X-Ray Structure of the Nucleosome Core Particle, NCP147, at 1.9 A Resolution",
+  "organism": "xenopus_laevis",
+  "method": "x-ray diffraction",
+  "resolution": 1.94,
+  "doi": "10.1016/S0022-2836(02)00386-8",
+  "citation_title": "Solvent Mediated Interactions in the Structure of the Nucleosome Core Particle at 1.9 A Resolution",
+  "journal": "J.Mol.Biol.",
+  "year": 2002,
+  "revision_date": "2023-08-16",
+  "sha256": "a8fa3d8942f94ec03b11b089d0a3e55d8cf02dbf1134b6773444ac86f1c306f8",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1KX5",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "dna_strand",
+  "dna_partner_strand",
+  "histone_h3",
+  "histone_h4",
+  "histone_h2a",
+  "histone_h2b",
+  "ion"
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "roles": [
+    "dna_strand",
+    "dna_partner_strand"
+   ],
+   "chains": [
+    "I",
+    "J"
+   ],
+   "instances": 2,
+   "atoms": 6021,
+   "residues": 294,
+   "centroid": [
+    -0.53,
+    -1.15,
+    -0.11
+   ],
+   "radius": 65.3,
+   "aabb": [
+    [
+     -55.08,
+     -52.71,
+     -29.07
+    ],
+    [
+     53.71,
+     53.3,
+     29.72
+    ]
+   ],
+   "anchors": [
+    [
+     38.81,
+     45.13,
+     -19.86,
+     0.83,
+     0.41,
+     -0.38
+    ],
+    [
+     -43.69,
+     -32.59,
+     10.19,
+     -0.71,
+     -0.63,
+     0.32
+    ],
+    [
+     40.41,
+     -33.67,
+     -4.24,
+     0.89,
+     -0.45,
+     -0.13
+    ],
+    [
+     -29.96,
+     44.67,
+     22.31,
+     0.69,
+     0.29,
+     0.67
+    ],
+    [
+     -35.03,
+     12.74,
+     -22.25,
+     0.28,
+     -0.03,
+     -0.96
+    ],
+    [
+     31.72,
+     16.55,
+     22.35,
+     0.27,
+     0.29,
+     0.92
+    ],
+    [
+     -6.52,
+     -39.38,
+     -24.2,
+     -0.02,
+     -0.15,
+     -0.99
+    ],
+    [
+     1.96,
+     -33.33,
+     23.28,
+     -0.38,
+     0.36,
+     0.85
+    ],
+    [
+     -2.38,
+     40.47,
+     -10.37,
+     0.29,
+     -0.14,
+     -0.95
+    ],
+    [
+     -51.62,
+     7.33,
+     18.22,
+     -0.8,
+     -0.13,
+     0.59
+    ],
+    [
+     50.17,
+     6.28,
+     -13.02,
+     0.99,
+     -0.07,
+     -0.11
+    ],
+    [
+     30.15,
+     -15.95,
+     25.66,
+     -0.08,
+     -0.27,
+     0.96
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "roles": [
+    "histone_h3"
+   ],
+   "chains": [
+    "A",
+    "E"
+   ],
+   "instances": 2,
+   "atoms": 2148,
+   "residues": 270,
+   "centroid": [
+    0.98,
+    23.09,
+    0.64
+   ],
+   "radius": 90.18,
+   "aabb": [
+    [
+     -53.4,
+     -15.26,
+     -30.05
+    ],
+    [
+     67.75,
+     93.7,
+     29.37
+    ]
+   ],
+   "anchors": [
+    [
+     -49.56,
+     91.99,
+     23.84,
+     -0.72,
+     0.69,
+     -0.1
+    ],
+    [
+     61.82,
+     39.69,
+     -15.37,
+     0.69,
+     -0.43,
+     -0.58
+    ],
+    [
+     -28.79,
+     -12.68,
+     -19.79,
+     0.54,
+     0.65,
+     -0.53
+    ],
+    [
+     28.45,
+     -9.32,
+     21.83,
+     -0.17,
+     0.26,
+     0.95
+    ],
+    [
+     -37.4,
+     40.15,
+     0.17,
+     -0.43,
+     0.01,
+     -0.9
+    ],
+    [
+     10.76,
+     30.32,
+     -1.91,
+     -0.0,
+     0.7,
+     -0.72
+    ],
+    [
+     -16.75,
+     11.19,
+     0.89,
+     0.53,
+     -0.69,
+     0.5
+    ],
+    [
+     39.97,
+     45.29,
+     9.51,
+     -0.53,
+     0.27,
+     0.81
+    ],
+    [
+     -27.73,
+     69.38,
+     15.85,
+     0.99,
+     -0.13,
+     -0.05
+    ],
+    [
+     25.04,
+     6.48,
+     -4.76,
+     0.97,
+     -0.04,
+     0.23
+    ],
+    [
+     3.95,
+     9.92,
+     10.26,
+     -0.4,
+     -0.44,
+     0.8
+    ],
+    [
+     65.2,
+     47.17,
+     5.59,
+     0.55,
+     0.41,
+     0.73
+    ]
+   ]
+  },
+  {
+   "id": "h4",
+   "roles": [
+    "histone_h4"
+   ],
+   "chains": [
+    "B",
+    "F"
+   ],
+   "instances": 2,
+   "atoms": 1584,
+   "residues": 204,
+   "centroid": [
+    -0.32,
+    4.82,
+    -0.66
+   ],
+   "radius": 61.01,
+   "aabb": [
+    [
+     -42.29,
+     -24.42,
+     -38.39
+    ],
+    [
+     44.14,
+     40.65,
+     35.54
+    ]
+   ],
+   "anchors": [
+    [
+     42.14,
+     35.24,
+     27.56,
+     0.8,
+     0.52,
+     0.3
+    ],
+    [
+     -40.65,
+     -21.71,
+     -30.09,
+     -0.66,
+     -0.41,
+     -0.63
+    ],
+    [
+     -18.62,
+     29.07,
+     4.48,
+     0.38,
+     0.49,
+     0.79
+    ],
+    [
+     11.75,
+     -21.22,
+     19.75,
+     0.1,
+     -0.05,
+     0.99
+    ],
+    [
+     -6.4,
+     -3.08,
+     -17.49,
+     0.43,
+     0.48,
+     -0.77
+    ],
+    [
+     13.82,
+     15.0,
+     14.87,
+     -0.48,
+     0.19,
+     0.86
+    ],
+    [
+     21.45,
+     -5.77,
+     -0.73,
+     0.75,
+     -0.45,
+     0.48
+    ],
+    [
+     -29.47,
+     4.16,
+     -28.54,
+     -0.76,
+     0.42,
+     -0.5
+    ],
+    [
+     15.8,
+     30.1,
+     -5.95,
+     0.15,
+     0.68,
+     -0.72
+    ],
+    [
+     -14.3,
+     -5.23,
+     6.81,
+     0.75,
+     0.16,
+     0.64
+    ],
+    [
+     -14.5,
+     18.6,
+     -17.06,
+     0.22,
+     0.32,
+     -0.92
+    ],
+    [
+     30.95,
+     15.16,
+     30.13,
+     0.25,
+     0.11,
+     0.96
+    ]
+   ]
+  },
+  {
+   "id": "h2a",
+   "roles": [
+    "histone_h2a"
+   ],
+   "chains": [
+    "C",
+    "G"
+   ],
+   "instances": 2,
+   "atoms": 1956,
+   "residues": 256,
+   "centroid": [
+    -0.17,
+    -7.02,
+    -0.47
+   ],
+   "radius": 62.42,
+   "aabb": [
+    [
+     -37.31,
+     -56.44,
+     -35.26
+    ],
+    [
+     36.65,
+     51.69,
+     32.02
+    ]
+   ],
+   "anchors": [
+    [
+     18.92,
+     -51.38,
+     -33.38,
+     0.45,
+     -0.24,
+     -0.86
+    ],
+    [
+     -20.19,
+     49.19,
+     9.76,
+     -0.52,
+     0.71,
+     0.48
+    ],
+    [
+     -15.91,
+     -31.82,
+     28.06,
+     -0.54,
+     0.1,
+     0.84
+    ],
+    [
+     31.81,
+     10.04,
+     -22.33,
+     0.51,
+     0.36,
+     -0.78
+    ],
+    [
+     -25.24,
+     3.06,
+     0.13,
+     -0.96,
+     -0.26,
+     0.12
+    ],
+    [
+     13.38,
+     -22.24,
+     -0.71,
+     0.48,
+     -0.19,
+     0.86
+    ],
+    [
+     8.36,
+     37.03,
+     -10.47,
+     -0.64,
+     0.77,
+     -0.01
+    ],
+    [
+     3.51,
+     -0.3,
+     -20.55,
+     -0.57,
+     0.64,
+     -0.51
+    ],
+    [
+     -4.53,
+     0.3,
+     20.35,
+     0.47,
+     0.72,
+     0.51
+    ],
+    [
+     -9.72,
+     -54.47,
+     13.07,
+     -0.21,
+     -0.81,
+     -0.55
+    ],
+    [
+     -13.4,
+     -23.79,
+     1.64,
+     -0.22,
+     -0.2,
+     -0.96
+    ],
+    [
+     -12.16,
+     24.05,
+     13.05,
+     0.48,
+     0.07,
+     0.88
+    ]
+   ]
+  },
+  {
+   "id": "h2b",
+   "roles": [
+    "histone_h2b"
+   ],
+   "chains": [
+    "D",
+    "H"
+   ],
+   "instances": 2,
+   "atoms": 1898,
+   "residues": 244,
+   "centroid": [
+    1.04,
+    -19.27,
+    0.67
+   ],
+   "radius": 67.72,
+   "aabb": [
+    [
+     -50.41,
+     -53.04,
+     -32.33
+    ],
+    [
+     61.45,
+     1.2,
+     32.22
+    ]
+   ],
+   "anchors": [
+    [
+     57.99,
+     -44.35,
+     22.17,
+     0.28,
+     -0.67,
+     0.69
+    ],
+    [
+     -48.77,
+     -34.36,
+     3.38,
+     -0.89,
+     -0.15,
+     0.43
+    ],
+    [
+     23.03,
+     -2.51,
+     -23.53,
+     -0.14,
+     0.22,
+     -0.96
+    ],
+    [
+     -4.58,
+     -2.05,
+     26.09,
+     0.12,
+     0.56,
+     0.82
+    ],
+    [
+     -6.24,
+     -29.29,
+     -7.07,
+     -0.44,
+     -0.32,
+     0.84
+    ],
+    [
+     30.13,
+     -23.51,
+     7.07,
+     0.35,
+     0.72,
+     -0.6
+    ],
+    [
+     -7.45,
+     -36.94,
+     28.64,
+     0.7,
+     -0.51,
+     0.5
+    ],
+    [
+     -28.7,
+     -2.15,
+     0.86,
+     -0.83,
+     -0.06,
+     -0.56
+    ],
+    [
+     13.69,
+     -38.08,
+     -27.56,
+     -0.3,
+     0.02,
+     -0.96
+    ],
+    [
+     -24.61,
+     -50.85,
+     5.7,
+     0.03,
+     -0.97,
+     0.24
+    ],
+    [
+     -32.48,
+     -6.35,
+     26.14,
+     -0.64,
+     0.1,
+     0.76
+    ],
+    [
+     7.72,
+     -11.79,
+     4.11,
+     -0.09,
+     -0.12,
+     -0.99
+    ]
+   ]
+  },
+  {
+   "id": "ions",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A",
+    "D",
+    "E",
+    "H",
+    "I",
+    "J"
+   ],
+   "instances": 18,
+   "atoms": 18,
+   "residues": 18,
+   "centroid": [
+    -3.49,
+    1.99,
+    -2.7
+   ],
+   "radius": 49.81,
+   "aabb": [
+    [
+     -40.28,
+     -38.6,
+     -29.01
+    ],
+    [
+     38.64,
+     47.0,
+     25.15
+    ]
+   ],
+   "anchors": [
+    [
+     15.43,
+     44.95,
+     6.12,
+     0.34,
+     0.93,
+     0.14
+    ],
+    [
+     -12.11,
+     -36.55,
+     -9.77,
+     -0.38,
+     -0.15,
+     0.91
+    ],
+    [
+     -35.3,
+     20.25,
+     -18.39,
+     0.17,
+     0.1,
+     -0.98
+    ],
+    [
+     28.39,
+     -19.4,
+     23.1,
+     -0.05,
+     -0.11,
+     0.99
+    ],
+    [
+     36.59,
+     10.93,
+     -11.39,
+     -0.95,
+     0.29,
+     0.08
+    ],
+    [
+     29.87,
+     -26.06,
+     -12.05,
+     0.25,
+     0.2,
+     -0.95
+    ],
+    [
+     -38.23,
+     8.99,
+     10.4,
+     0.96,
+     0.29,
+     -0.04
+    ],
+    [
+     -6.72,
+     24.72,
+     -11.2,
+     0.58,
+     0.43,
+     -0.69
+    ],
+    [
+     -29.22,
+     -27.32,
+     12.81,
+     -0.27,
+     0.24,
+     0.93
+    ],
+    [
+     -0.11,
+     -25.5,
+     17.29,
+     0.59,
+     -0.34,
+     0.73
+    ],
+    [
+     -17.5,
+     1.81,
+     -26.96,
+     0.42,
+     0.22,
+     -0.88
+    ],
+    [
+     -28.07,
+     -22.57,
+     -22.73,
+     0.31,
+     -0.46,
+     -0.83
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "I",
+   "label_id": "A",
+   "entity": "1",
+   "description": "DNA (5'(ATCAATATCCACCTGCAGATACTACCAAAAGTGTATTTGGAAACTGCTCCATCAAAAGGCATGTTCAGCTGGAATCCAGCTGAACATGCCTTTTGATGGAGCAGTTTCCAAATACACTTTTGGTAGTATCTGCAGGTGGATATTGAT)3')",
+   "polymer": true,
+   "role": "dna_strand"
+  },
+  {
+   "id": "J",
+   "label_id": "B",
+   "entity": "2",
+   "description": "DNA (5'(ATCAATATCCACCTGCAGATACTACCAAAAGTGTATTTGGAAACTGCTCCATCAAAAGGCATGTTCAGCTGGATTCCAGCTGAACATGCCTTTTGATGGAGCAGTTTCCAAATACACTTTTGGTAGTATCTGCAGGTGGATATTGAT)3')",
+   "polymer": true,
+   "role": "dna_partner_strand"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "3",
+   "description": "histone H3",
+   "polymer": true,
+   "role": "histone_h3"
+  },
+  {
+   "id": "B",
+   "label_id": "D",
+   "entity": "4",
+   "description": "histone H4",
+   "polymer": true,
+   "role": "histone_h4"
+  },
+  {
+   "id": "C",
+   "label_id": "E",
+   "entity": "5",
+   "description": "histone H2A.1",
+   "polymer": true,
+   "role": "histone_h2a"
+  },
+  {
+   "id": "D",
+   "label_id": "F",
+   "entity": "6",
+   "description": "histone H2B.2",
+   "polymer": true,
+   "role": "histone_h2b"
+  },
+  {
+   "id": "E",
+   "label_id": "G",
+   "entity": "3",
+   "description": "histone H3",
+   "polymer": true,
+   "role": "histone_h3"
+  },
+  {
+   "id": "F",
+   "label_id": "H",
+   "entity": "4",
+   "description": "histone H4",
+   "polymer": true,
+   "role": "histone_h4"
+  },
+  {
+   "id": "G",
+   "label_id": "I",
+   "entity": "5",
+   "description": "histone H2A.1",
+   "polymer": true,
+   "role": "histone_h2a"
+  },
+  {
+   "id": "H",
+   "label_id": "J",
+   "entity": "6",
+   "description": "histone H2B.2",
+   "polymer": true,
+   "role": "histone_h2b"
+  },
+  {
+   "id": "I",
+   "label_id": "K",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "L",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "M",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "N",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "O",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "P",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "I",
+   "label_id": "Q",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "R",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "S",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "T",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "U",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "V",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "J",
+   "label_id": "W",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "X",
+   "entity": "8",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "D",
+   "label_id": "Y",
+   "entity": "8",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "E",
+   "label_id": "Z",
+   "entity": "7",
+   "description": "MANGANESE (II) ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "E",
+   "label_id": "AA",
+   "entity": "8",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "H",
+   "label_id": "BA",
+   "entity": "8",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 13625,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 1286,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 13625,
+  "exposed_atoms": 8013,
+  "residues": 1286,
+  "chains": 28
+ },
+ "measures": {
+  "height": {
+   "value": 150.1,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 122.8,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -56.4,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 93.7,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 109.2,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "histone_count": {
+   "value": 8,
+   "unit": "count",
+   "method": "chains in ['h3', 'h4', 'h2a', 'h2b']"
+  }
+ },
+ "views": [
+  {
+   "id": "face",
+   "kind": "elevation",
+   "target": [
+    6.332,
+    18.632,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    132.656
+   ],
+   "clip": null,
+   "ink": "ink/face.svg"
+  },
+  {
+   "id": "edge",
+   "kind": "elevation",
+   "target": [
+    0.0,
+    18.632,
+    -1.425
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    79.842
+   ],
+   "clip": null,
+   "ink": "ink/edge.svg"
+  },
+  {
+   "id": "dyad-slice",
+   "kind": "slice",
+   "target": [
+    0.428,
+    -1.731,
+    3.302
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    118.164,
+    62.471
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    0.428
+   ],
+   "ink": "ink/dyad-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    6.332,
+    18.632,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    132.656
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    2.117,
+    18.632,
+    -2.117
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    127.096
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    18.632,
+    -1.425
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    79.842
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    1.735,
+    18.632,
+    1.735
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    121.825
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    6.332,
+    18.632,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    132.656
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    2.117,
+    18.632,
+    -2.117
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    127.096
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    18.632,
+    -1.425
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    79.842
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    1.735,
+    18.632,
+    1.735
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    162.147,
+    121.825
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/dyad-slice.svg": "1b4bdf8bcc27fa7ce571f814f9852cc621b1ed01b6fada1329c47111113b7f35",
+  "ink/edge.svg": "1a8679576d676d6a44f7f1aa22689d0a4ed3719a225a338a0d97a7614020fd80",
+  "ink/face.svg": "0199ac1a4f1d6d6c37e2fcec419c4a11b9f4ea1f2f0a5c4650a92d99dc34eb22",
+  "ink/orbit-0.svg": "f6be0ae0bb82db60320e2ee9fc1cc479d80ffb09cdc1d0cee8d12144f3942a8a",
+  "ink/orbit-1.svg": "06169cebbdbd145ce3573b3b5d8e0092a85176efa85559715a08e05e1988cc56",
+  "ink/orbit-2.svg": "2c1f0ffcc03810e86c3dfc6737cbe8d4e32bbdfaad1c38023512f0439ed9c2e1",
+  "ink/orbit-3.svg": "1f02095189f02ef372b763d0a9fcbec2f4e013a2e6aaf9ef361f62dab1ad76ed",
+  "ink/orbit-4.svg": "40ea822ba161ca09800edd27f4118aa17ddb411698cf8c27316eded6b1dbfcd5",
+  "ink/orbit-5.svg": "c243f5dd5d95ed51c845ee31c8e371f163e724e74baeff5c12149429d73790d3",
+  "ink/orbit-6.svg": "82ceb346ae7e72b5250b047e9a57ec04314fe7b8b73ecba8b264586f3226eff7",
+  "ink/orbit-7.svg": "792c43ad9df12baa95c014e051e0edc2a76d66b111288399a4449ad4d15b94de",
+  "l0.spk": "8a5d97d29bc8ba8779d87de11ff3e8f754a8fc5d9c472f16634c937e8fbec322",
+  "l1.spk": "6de44775c97518eeccd257c6767a970c389e8bfcfb2ae4e723ade946b17ce82b"
+ }
+}

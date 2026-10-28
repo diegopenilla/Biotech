@@ -1,0 +1,152 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "dna",
+ "number": 50,
+ "title": "Doble hélice de ADN",
+ "subtitle": "Dos cadenas emparejadas que guardan la información genética",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  }
+ ],
+ "wonder": {
+  "text": "Este fragmento de ADN dio la primera vuelta completa de la doble hélice vista átomo por átomo, en 1980.",
+  "fact": "dna_first_turn"
+ },
+ "habitat": "Todas las células vivas · en el núcleo de las células de plantas y animales",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleosoma",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polimerasa II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "b-dna",
+ "variants": [
+  {
+   "id": "b-dna",
+   "label": "ADN sintético, 12 pares de bases",
+   "organism": "synthetic_construct",
+   "pdb": "1BNA",
+   "pack": "packs/dna/b-dna/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "cadena 1",
+   "short": null,
+   "note": "Leída de 5′ a 3′: CGCGAATTCGCG",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "cadena 2",
+   "short": null,
+   "note": "La misma secuencia, en sentido contrario",
+   "label": true,
+   "color": "#9dc0e4"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longitud",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "strand_count",
+   "label": "Cadenas",
+   "measure": "strand_count",
+   "fact": "dna_two_strands"
+  }
+ ],
+ "facts": {
+  "dna_first_turn": {
+   "statement": "El dodecámero CGCGAATTCGCG dio la primera estructura cristalina de una vuelta completa de ADN B, la forma del ADN en las células (1980).",
+   "source": {
+    "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
+    "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_two_strands": {
+   "value": 2,
+   "unit": "count",
+   "measure": "strand_count",
+   "statement": "El ADN está formado por dos cadenas helicoidales enrolladas alrededor del mismo eje y que van en sentidos opuestos, con las bases dentro y los fosfatos fuera; un residuo cada 3,4 Å y una vuelta completa cada 10 residuos (34 Å).",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "down-the-axis",
+   "label": "A lo largo del eje"
+  },
+  {
+   "id": "base-pair-slice",
+   "label": "Corte: dos pares de bases"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-strands",
+   "view": "side",
+   "lod": 0,
+   "title": "Dos cadenas, una hélice",
+   "text": "La {strand-1} y la {strand-2} se enrollan alrededor del mismo eje en una doble hélice dextrógira y van en sentidos opuestos. Sus esqueletos de azúcar y fosfato forman el exterior; los huecos entre ellos son los surcos mayor y menor, donde las proteínas pueden leer la secuencia."
+  },
+  {
+   "id": "inside-the-helix",
+   "view": "base-pair-slice",
+   "lod": 0,
+   "title": "Dentro de la hélice",
+   "text": "Un corte transversal de la hélice, de dos pares de bases de grosor. Busca dónde se encuentran la {strand-1} y la {strand-2}.",
+   "predict": {
+    "question": "Mirando a lo largo de la hélice, ¿dónde están las bases A, T, G y C?",
+    "options": [
+     "Por fuera, en contacto con el agua",
+     "En el centro, emparejadas de un lado a otro de la hélice",
+     "Todas en una sola cadena",
+     "Asomando por los surcos"
+    ],
+    "answer": 1,
+    "reveal": "En el centro. Cada base se dirige hacia dentro y se empareja con una base de la otra cadena, A con T y G con C, unidas por puentes de hidrógeno. Los esqueletos quedan por fuera y los pares apilados llenan el centro: el ADN es una varilla maciza, no un tubo hueco.",
+    "key": "ae3031c4be9f"
+   }
+  },
+  {
+   "id": "one-turn",
+   "view": "down-the-axis",
+   "lod": 0,
+   "title": "Una vuelta completa",
+   "text": "Vistos de frente, los doce pares de bases se apilan formando una roseta. Cada par está girado unos 36° respecto al de abajo, así que unos diez pares dan una vuelta completa; estos doce dan algo más de una."
+  }
+ ]
+}
