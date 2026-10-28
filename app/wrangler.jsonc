@@ -1,0 +1,10 @@
+// Cloudflare deploy: a static-assets Worker serving the built app (dist/).
+// Workers Builds runs `npm run build` then `npx wrangler deploy` from this folder.
+// public/_headers (copied into dist/) sets the Content-Security-Policy and caching.
+{
+  "name": "biotech",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

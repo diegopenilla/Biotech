@@ -111,22 +111,14 @@ The free app is for every age, including children under 13, so it is private by 
 
 `app/public/_headers` enforces this in production with a Content-Security-Policy, and `e2e/privacy.spec.ts` checks it against the production build (`vite preview` serves the same headers).
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare)
 
-Connect the repository in Cloudflare Pages with these settings:
-- **root directory:** `app`
+The site is a static-assets Worker. `app/wrangler.jsonc` serves `dist/`, and `public/_headers`, copied into `dist/`, sets the security policy. Connect the repository in Cloudflare (Workers & Pages → Create → Import a repository) with these settings:
+- **root directory:** `app` (under Advanced settings)
 - **build command:** `npm run build`
-- **output:** `dist`
+- **deploy command:** `npx wrangler deploy`
 
-Node comes from `app/.nvmrc`. The compiled codex and packs are committed, so the deploy needs no Python. `CF_PAGES_COMMIT_SHA` becomes the build id that cache-busts content fetches.
-
-**The URL hash carries the shareable view** (`#e=…&v=…&view=…&lod=…&stop=…&sel=…&cam=…`); **Copy link** copies it.
-
-**Query flags for development and tests:**
-- `?entry=ribosome`, `?variant=ecoli`, `?view=f1-slice`, `?lod=1`, `?stop=2`: pick what the page opens on.
-- `?xremu=1`: emulated Meta Quest 3 (click **Enter VR**).
-- `?ui=0&flat=1&ortho=1`: the specimen alone, in the framing the fidelity tests use.
-- `?persist=0`: don't keep discoveries in localStorage.
+The Worker name must match `name` in `wrangler.jsonc` (`biotech`). The compiled codex and packs are committed, so the deploy needs no Python. The deploy's commit (`WORKERS_CI_COMMIT_SHA`) becomes the build id that cache-busts content fetches.
 
 ## Data and licences
 

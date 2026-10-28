@@ -32,7 +32,10 @@ function compiledLocales() {
 export default defineConfig({
   plugins: [react()],
   define: {
-    __BUILD_ID__: JSON.stringify(process.env.CF_PAGES_COMMIT_SHA?.slice(0, 12) ?? Date.now().toString(36)),
+    // The deploy's commit (Cloudflare Workers Builds or Pages), else the build time.
+    __BUILD_ID__: JSON.stringify(
+      (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA)?.slice(0, 12) ?? Date.now().toString(36),
+    ),
     __LOCALES__: JSON.stringify(compiledLocales()),
   },
   // The XR emulator (iwer devui/sem) and drei's stats-gl pin older three versions; force one copy.
