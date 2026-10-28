@@ -132,12 +132,22 @@ def curricula() -> dict[str, dict]:
     return {p.stem: _load(p) for p in sorted((CONTENT / "curricula").glob("*.yaml"))}
 
 
+PDB_ID = re.compile(r"[1-9][a-z0-9]{3}", re.I)
+
+
 @cache
 def codex() -> dict:
     c = _load(CONTENT / "codex.yaml")
     numbers = [e["number"] for e in c["entries"]]
     if len(numbers) != len(set(numbers)):
         raise ContentError("codex.yaml: entry numbers must be unique")
+    entry_ids = [e["id"] for e in c["entries"]]
+    if len(entry_ids) != len(set(entry_ids)):
+        raise ContentError("codex.yaml: entry ids must be unique")
+    for e in c["entries"]:
+        # The structure a planned entry will be built from (an all-digit ID must be quoted).
+        if "pdb" in e and not (isinstance(e["pdb"], str) and PDB_ID.fullmatch(e["pdb"])):
+            raise ContentError(f"codex.yaml: {e['id']}: pdb {e['pdb']!r} is not a PDB ID")
     frameworks = curricula()
     for e in c["entries"]:
         for fw, groups in (e.get("curriculum") or {}).items():

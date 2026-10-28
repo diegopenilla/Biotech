@@ -18,17 +18,25 @@ An entry is data only: `content/entries/<id>/{recipe,entry}.yaml`, cited facts, 
 
 ## 2. Scaffold
 
+Most entries are already **planned** in `content/codex.yaml`: a `locked` line with its number, title, curriculum and `pdb:`, already listed in a chapter. Scaffold one by its id alone:
+
 ```bash
 cd pipeline
-../.venv/bin/python -m atlas_pipeline.new 1MBN --id myoglobin --number 22 --title "Myoglobin" [--assembly 1]
-../.venv/bin/python -m atlas_pipeline.compile --build --entry myoglobin --draft     # then open ?entry=myoglobin&draft=1
+../.venv/bin/python -m atlas_pipeline.new --id sickle-cell-hemoglobin [--assembly 1]     # uses the line's pdb:
+../.venv/bin/python -m atlas_pipeline.compile --build --entry sickle-cell-hemoglobin --draft   # then open ?entry=…&draft=1
 ```
 
-The scaffolder writes these, with a `locked` line in `content/codex.yaml`:
+Something new that isn't planned needs everything, and goes at the end of a chapter:
+
+```bash
+../.venv/bin/python -m atlas_pipeline.new 1MBN --id myoglobin --number 22 --title "Myoglobin" --chapter breath
+```
+
+Either way the scaffolder writes:
 - a buildable `recipe.yaml`: generic roles, one part per entity, principal frame, side view;
 - an `entry.yaml` full of `TODO`.
 
-Numbers must be unique; group them sensibly near related entries. **Delete draft output before committing** (`--draft` output in `app/public` fails the tests on purpose), or finish the entry.
+It checks the registry before writing anything. It refuses an id that is already available, and a number, title, chapter or PDB that contradicts the planned line; change the line first if the plan changed. Numbers must be unique; group them sensibly near related entries. **Delete draft output before committing** (`--draft` output in `app/public` fails the tests on purpose), or finish the entry.
 
 ## 3. Recipe (geometry)
 
@@ -67,7 +75,7 @@ Numbers must be unique; group them sensibly near related entries. **Delete draft
 In `content/codex.yaml`:
 - set `status: available`;
 - add `curriculum: { ap-bio: [...], ngss: [...], campbell-12e: [...] }`, with ids from `content/curricula/*.yaml` (add groups if needed, with translations);
-- add the entry to a chapter, in zoom order.
+- check the entry sits in the right chapter, in zoom order (every entry belongs to exactly one chapter).
 
 ## 6. Build, translate, review
 

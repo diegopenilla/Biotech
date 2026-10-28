@@ -43,10 +43,11 @@ def polymer_instances(meta: dict) -> list[dict]:
 
 
 def test_scaffold_writes_a_buildable_draft_that_cannot_ship(sandbox, tmp_path):
-    scaffold("4HHB", "globin-draft", 901, "Haemoglobin")
+    scaffold("4HHB", "globin-draft", 901, "Haemoglobin", chapter="breath")
 
     reg = content.codex()
-    assert {"id": "globin-draft", "number": 901, "title": "Haemoglobin", "status": "locked"} in reg["entries"]
+    assert {"id": "globin-draft", "number": 901, "title": "Haemoglobin", "status": "locked", "pdb": "4HHB"} in reg["entries"]
+    assert next(c for c in reg["chapters"] if c["id"] == "breath")["entries"][-1] == "globin-draft"
     assert (sandbox / "codex.yaml").read_text().startswith("# The codex registry"), "comments are kept"
 
     rec = content.recipe("globin-draft")
@@ -63,12 +64,13 @@ def test_scaffold_writes_a_buildable_draft_that_cannot_ship(sandbox, tmp_path):
     with pytest.raises(ContentError, match="TODO"):
         content.entry_text("globin-draft")
     with pytest.raises(ContentError, match="already"):
-        scaffold("4HHB", "globin-draft-2", 901, "Again")
+        scaffold("4HHB", "globin-draft-2", 901, "Again", chapter="breath")
+    assert not (sandbox / "entries" / "globin-draft-2").exists(), "nothing is written when the registry says no"
 
 
 def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, tmp_path):
-    scaffold("1HHO", "oxy-fragment", 90, "Deposited half")
-    scaffold("1HHO", "oxy", 91, "Oxyhaemoglobin", assembly="1")
+    scaffold("1HHO", "oxy-fragment", 90, "Deposited half", chapter="breath")
+    scaffold("1HHO", "oxy", 91, "Oxyhaemoglobin", assembly="1", chapter="breath")
 
     half = build_variant("oxy-fragment", "human", tmp_path / "packs")
     assert len(polymer_instances(half)) == 2, "1HHO deposits one α and one β"
@@ -89,7 +91,7 @@ def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, t
 
 
 def test_aquaporin_is_a_tetramer(sandbox, tmp_path):
-    scaffold("1J4N", "aquaporin", 92, "Aquaporin-1", assembly="1")
+    scaffold("1J4N", "aquaporin", 92, "Aquaporin-1", assembly="1", chapter="breath")
     meta = build_variant("aquaporin", content.recipe("aquaporin").variants[0].id, tmp_path / "packs")
     assert len(polymer_instances(meta)) == 4
     assert meta["counts"]["heavy_atoms"] == independent_heavy_atoms("1J4N", "1")
@@ -97,7 +99,48 @@ def test_aquaporin_is_a_tetramer(sandbox, tmp_path):
 
 def test_unknown_assembly_is_rejected(sandbox):
     with pytest.raises(ContentError, match="no assembly"):
-        scaffold("1HHO", "oxy", 93, "Oxyhaemoglobin", assembly="7")
+        scaffold("1HHO", "oxy", 93, "Oxyhaemoglobin", assembly="7", chapter="breath")
+
+
+def _plan(sandbox, line: str, chapter: str = "breath"):
+    """Add a planned (locked) line to the sandbox registry and list it in a chapter."""
+    path = sandbox / "codex.yaml"
+    text = path.read_text().replace("\nchapters:\n", f"\n{line}\nchapters:\n", 1)
+    entry_id = yaml.safe_load(line.strip().removeprefix("- "))["id"]
+    lines = text.splitlines(keepends=True)
+    head = lines.index(f"  - id: {chapter}\n")
+    at = next(i for i in range(head, len(lines)) if lines[i].lstrip().startswith("entries:"))
+    lines[at] = lines[at].replace("]", f", {entry_id}]", 1)
+    path.write_text("".join(lines))
+    content.codex.cache_clear()
+
+
+def test_a_planned_entry_keeps_its_registry_line(sandbox):
+    _plan(sandbox, '  - { id: deoxy-plan, number: 902, title: "Deoxyhaemoglobin", status: locked, pdb: 4HHB }')
+    before = (sandbox / "codex.yaml").read_text()
+    r = scaffold(None, "deoxy-plan")
+    assert (r.pdb, r.number, r.title, r.planned) == ("4HHB", 902, "Deoxyhaemoglobin", True)
+    assert (sandbox / "codex.yaml").read_text() == before, "the planned line and its chapter are kept as they are"
+    assert content.recipe("deoxy-plan").variants[0].pdb == "4HHB"
+
+
+def test_a_planned_entry_rejects_a_different_number_or_structure(sandbox):
+    _plan(sandbox, '  - { id: deoxy-plan, number: 902, title: "Deoxyhaemoglobin", status: locked, pdb: 4HHB }')
+    with pytest.raises(ContentError, match="902"):
+        scaffold(None, "deoxy-plan", 903)
+    with pytest.raises(ContentError, match="4HHB"):
+        scaffold("1HHO", "deoxy-plan")
+    assert not (sandbox / "entries" / "deoxy-plan").exists()
+
+
+def test_an_available_entry_or_an_unplaced_new_one_is_refused(sandbox):
+    with pytest.raises(ContentError, match="already available"):
+        scaffold("4HHB", "hemoglobin")
+    with pytest.raises(ContentError, match="--chapter"):
+        scaffold("4HHB", "globin-draft", 901, "Haemoglobin")
+    with pytest.raises(ContentError, match="no chapter"):
+        scaffold("4HHB", "globin-draft", 901, "Haemoglobin", chapter="nowhere")
+    assert not (sandbox / "entries" / "globin-draft").exists()
 
 
 def test_calpha_only_chains_are_detected():
@@ -109,7 +152,7 @@ def test_calpha_only_chains_are_detected():
 
 
 def test_recipe_rejects_a_bad_assembly_or_coarse_value(sandbox):
-    scaffold("4HHB", "globin-draft", 901, "Haemoglobin")
+    scaffold("4HHB", "globin-draft", 901, "Haemoglobin", chapter="breath")
     path = sandbox / "entries" / "globin-draft" / "recipe.yaml"
     rec = yaml.safe_load(path.read_text())
     rec["variants"][0]["assembly"] = 1

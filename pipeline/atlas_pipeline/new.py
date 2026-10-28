@@ -1,10 +1,13 @@
 """Scaffold a new codex entry from a PDB ID: a buildable recipe and a draft page.
 
-    python -m atlas_pipeline.new 4HHB --id hemoglobin --number 23 --title "Haemoglobin"
-    python -m atlas_pipeline.new 1HHO --id hemoglobin-oxy --number 24 --title "Oxyhaemoglobin" --assembly 1
+    python -m atlas_pipeline.new --id sickle-cell-hemoglobin            # a planned entry (its pdb: is in codex.yaml)
+    python -m atlas_pipeline.new 4HHB --id hemoglobin --number 23 --title "Haemoglobin" --chapter breath
+    python -m atlas_pipeline.new 1HHO --id hemoglobin-oxy --number 24 --title "Oxyhaemoglobin" --chapter breath --assembly 1
 
-Writes content/entries/<id>/{recipe,entry}.yaml and registers the entry in
-content/codex.yaml as `locked`. The recipe uses generic roles (protein, nucleic acid,
+Writes content/entries/<id>/{recipe,entry}.yaml. An entry already planned in
+content/codex.yaml (a `locked` line, usually with its `pdb:`) keeps its line: number,
+title, chapter and curriculum. A new one is registered as `locked` and added to the end
+of a chapter. The recipe uses generic roles (protein, nucleic acid,
 ligands, ions), one part per entity, a principal-axes frame and a side view, so
 `python -m atlas_pipeline.compile --build --entry <id>` works at once.
 
@@ -205,53 +208,107 @@ def draft_entry(entry_id: str, title: str, block, recipe_text: str) -> str:
     ])
 
 
-def register(entry_id: str, number: int, title: str) -> None:
-    """Add a locked entry to codex.yaml, keeping the file's comments and layout."""
-    path = content.CONTENT / "codex.yaml"
+@dataclass
+class Registration:
+    """What the registry says (or will say) about the entry being scaffolded."""
+    pdb: str
+    number: int
+    title: str
+    chapter: str | None  # set only for a new entry, which register() adds to this chapter
+    planned: bool
+
+
+def plan(pdb_id: str | None, entry_id: str, number: int | None, title: str | None,
+         chapter: str | None) -> Registration:
+    """Check the registry before anything is written: reuse a planned line, or vet a new one."""
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", entry_id):
+        raise ContentError(f"entry id {entry_id!r}: use lower-case words joined by hyphens")
     reg = content.codex()
-    if any(e["id"] == entry_id for e in reg["entries"]):
-        raise ContentError(f"codex.yaml already has an entry {entry_id}")
+    line = next((e for e in reg["entries"] if e["id"] == entry_id), None)
+    if line is not None:
+        if line["status"] != "locked":
+            raise ContentError(f"codex.yaml: {entry_id} is already {line['status']}")
+        if number is not None and number != line["number"]:
+            raise ContentError(f"codex.yaml plans {entry_id} as number {line['number']}, not {number}")
+        if title is not None and title != line["title"]:
+            raise ContentError(f"codex.yaml names {entry_id} {line['title']!r}; change it there first")
+        home = next((c["id"] for c in reg.get("chapters", []) if entry_id in c["entries"]), None)
+        if chapter is not None and chapter != home:
+            raise ContentError(f"codex.yaml puts {entry_id} in chapter {home}, not {chapter}")
+        planned_pdb = line.get("pdb")
+        if pdb_id and planned_pdb and pdb_id.upper() != planned_pdb.upper():
+            raise ContentError(f"codex.yaml plans {entry_id} from {planned_pdb}; change its pdb: there first")
+        pdb = pdb_id or planned_pdb
+        if not pdb:
+            raise ContentError(f"codex.yaml has no pdb: for {entry_id}; give the PDB ID")
+        return Registration(pdb.upper(), line["number"], line["title"], None, True)
+    missing = [flag for flag, v in (("PDB ID", pdb_id), ("--number", number), ("--title", title),
+                                     ("--chapter", chapter)) if v is None]
+    if missing:
+        raise ContentError(f"{entry_id} is not planned in codex.yaml, so it needs {', '.join(missing)}")
     if any(e["number"] == number for e in reg["entries"]):
         raise ContentError(f"codex.yaml already uses number {number}")
+    if not any(c["id"] == chapter for c in reg.get("chapters", [])):
+        raise ContentError(f"codex.yaml has no chapter {chapter!r}")
+    return Registration(pdb_id.upper(), number, title, chapter, False)
+
+
+def register(entry_id: str, r: Registration) -> None:
+    """Add a new entry to codex.yaml as locked, at the end of its chapter, keeping comments and layout."""
+    path = content.CONTENT / "codex.yaml"
     lines = path.read_text().splitlines(keepends=True)
-    last = max(i for i, line in enumerate(lines) if line.lstrip().startswith("- { id:") and i < _chapters_at(lines))
-    lines.insert(last + 1, f"  - {{ id: {entry_id}, number: {number}, title: {_quote(title)}, status: locked }}\n")
+    start = next(i for i, line in enumerate(lines) if line.startswith("entries:"))
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"[A-Za-z_]", lines[i])), len(lines))
+    last = max(i for i in range(start, end) if lines[i].lstrip().startswith("- { id:"))
+    lines.insert(last + 1, f"  - {{ id: {entry_id}, number: {r.number}, title: {_quote(r.title)}, "
+                           f"status: locked, pdb: {_quote(r.pdb) if r.pdb.isdigit() else r.pdb} }}\n")
+    # The chapter's one-line `entries: [...]` gains the new id at the end.
+    head = next((i for i, line in enumerate(lines) if re.fullmatch(rf"  - id: {re.escape(r.chapter)}\s*", line)), None)
+    at = next((i for i in range(head + 1, len(lines)) if lines[i].lstrip().startswith("entries:")), None) if head else None
+    listed = re.fullmatch(r"(\s*entries: \[)(.*)\](\s*)", lines[at]) if at else None
+    if not listed:
+        raise ContentError(f"codex.yaml: keep chapter {r.chapter}'s entries on one line, as [a, b, c]")
+    lines[at] = f"{listed[1]}{listed[2]}, {entry_id}]{listed[3]}" if listed[2].strip() else f"{listed[1]}{entry_id}]{listed[3]}"
     path.write_text("".join(lines))
     content.codex.cache_clear()
 
 
-def _chapters_at(lines: list[str]) -> int:
-    return next((i for i, line in enumerate(lines) if line.startswith("chapters:")), len(lines))
-
-
-def scaffold(pdb_id: str, entry_id: str, number: int, title: str, assembly: str | None = None) -> None:
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", entry_id):
-        raise ContentError(f"entry id {entry_id!r}: use lower-case words joined by hyphens")
+def scaffold(pdb_id: str | None, entry_id: str, number: int | None = None, title: str | None = None,
+             assembly: str | None = None, chapter: str | None = None) -> Registration:
+    r = plan(pdb_id, entry_id, number, title, chapter)
     folder = content.CONTENT / "entries" / entry_id
     if folder.exists():
         raise ContentError(f"{folder} already exists")
-    with gzip.open(fetch(pdb_id.upper()), "rt") as fh:
+    pdb_id = r.pdb
+    with gzip.open(fetch(pdb_id), "rt") as fh:
         cif = pdbx.CIFFile.read(fh)
     block = cif.block
     if assembly is not None and assembly not in pdbx.list_assemblies(cif):
         raise ContentError(f"{pdb_id}: no assembly {assembly!r} (has {sorted(map(str, pdbx.list_assemblies(cif)))})")
-    recipe_text = draft_recipe(entry_id, pdb_id.upper(), block, assembly)
+    recipe_text = draft_recipe(entry_id, pdb_id, block, assembly)
     folder.mkdir(parents=True)
     (folder / "recipe.yaml").write_text(recipe_text)
-    (folder / "entry.yaml").write_text(draft_entry(entry_id, title, block, recipe_text))
-    register(entry_id, number, title)
+    (folder / "entry.yaml").write_text(draft_entry(entry_id, r.title, block, recipe_text))
+    if not r.planned:
+        register(entry_id, r)
+    return r
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("pdb")
+    ap.add_argument("pdb", nargs="?", help="PDB ID; a planned entry's pdb: in codex.yaml is used when omitted")
     ap.add_argument("--id", required=True, help="entry id, e.g. hemoglobin")
-    ap.add_argument("--number", required=True, type=int, help="codex number (unique)")
-    ap.add_argument("--title", required=True, help="the name a student knows, e.g. Haemoglobin")
+    ap.add_argument("--number", type=int, help="codex number (unique); planned entries keep theirs")
+    ap.add_argument("--title", help="the name a student knows, e.g. Haemoglobin; planned entries keep theirs")
+    ap.add_argument("--chapter", help="chapter id for an entry that isn't planned yet")
     ap.add_argument("--assembly", help="biological assembly id to build (see the PDB entry's page)")
     args = ap.parse_args()
-    scaffold(args.pdb, args.id, args.number, args.title, args.assembly)
-    print(f"wrote content/entries/{args.id}/{{recipe,entry}}.yaml and registered №{args.number} as locked")
+    r = scaffold(args.pdb, args.id, args.number, args.title, args.assembly, args.chapter)
+    if r.planned:
+        print(f"wrote content/entries/{args.id}/{{recipe,entry}}.yaml for planned №{r.number} ({r.pdb})")
+    else:
+        print(f"wrote content/entries/{args.id}/{{recipe,entry}}.yaml and registered №{r.number} as locked "
+              f"in chapter {r.chapter}")
     print(f"next: python -m atlas_pipeline.compile --build --entry {args.id}")
 
 
