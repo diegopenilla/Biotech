@@ -24,7 +24,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 from . import ink
-from .content import APP_PUBLIC, SOURCES, ContentError, palette, palette_colors, recipe
+from .content import APP_PUBLIC, PART_OWN_KEYS, SOURCES, ContentError, palette, palette_colors, recipe
 from .frames import canonical_frame
 from .measures import generic, recipe_measures
 from .spk import FLAG_BURIED, FLAG_HETERO, FLAG_INTERFACE, SpherePack
@@ -192,7 +192,7 @@ def selector_mask(sel: dict, info: dict[str, np.ndarray]) -> np.ndarray:
 
 def part_mask(part: dict, info: dict[str, np.ndarray]) -> np.ndarray:
     """A part is one selector, or several under `any:` (combined with OR)."""
-    selectors = part["any"] if "any" in part else [{k: v for k, v in part.items() if k != "id"}]
+    selectors = part["any"] if "any" in part else [{k: v for k, v in part.items() if k not in PART_OWN_KEYS}]
     m = np.zeros(len(info["role"]), dtype=bool)
     for sel in selectors:
         m |= selector_mask(sel, info)
@@ -215,6 +215,14 @@ def assign_parts(rec, info: dict[str, np.ndarray]) -> np.ndarray:
         both = sorted({rec.parts[k]["id"] for k in part[hits > 1]})
         raise ContentError(f"{rec.entry}: some atoms match more than one part (last match: {both})")
     return part
+
+
+def recolour(rec, part: np.ndarray, role: np.ndarray) -> np.ndarray:
+    """Per-atom roles after parts that set their own `role` have recoloured their atoms."""
+    own = {k: p["role"] for k, p in enumerate(rec.parts) if "role" in p}
+    if not own:
+        return role
+    return np.array([own.get(k, r) for k, r in zip(part.tolist(), role.tolist())])
 
 
 def ao_from_neighbours(xyz: np.ndarray, radius: float, exposed: np.ndarray) -> np.ndarray:
@@ -295,6 +303,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         "polymer": ~hetero,
         "resnum": resnum,
     })
+    role = recolour(rec, part, role)
     part_ids = rec.part_ids()
 
     radii = atom_radii(atoms)

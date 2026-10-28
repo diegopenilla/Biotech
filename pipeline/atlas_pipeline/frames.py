@@ -54,7 +54,8 @@ def ring_axis(xyz: np.ndarray, part_masks: dict[str, np.ndarray], chain_idx: np.
 
 def principal(xyz: np.ndarray, part_masks: dict[str, np.ndarray], chain_idx: np.ndarray, spec: dict):
     """Origin at the centroid; +Y from `up_from` towards `up_toward` (or the longest
-    principal axis); +X the largest remaining principal axis, sign fixed by skew."""
+    principal axis, sign fixed by skew); +X the largest remaining principal axis, sign
+    fixed by skew."""
     origin = xyz.mean(axis=0)
     centered = xyz - origin
     axes = np.linalg.svd(centered, full_matrices=False)[2]
@@ -65,7 +66,10 @@ def principal(xyz: np.ndarray, part_masks: dict[str, np.ndarray], chain_idx: np.
         y = xyz[b].mean(axis=0) - start
         y /= np.linalg.norm(y)
     else:
+        # An SVD axis has no fixed sign (it may differ between LAPACK builds): fix it by skew.
         y = axes[0]
+        if np.mean((centered @ y) ** 3) < 0:
+            y = -y
     # Largest-variance direction perpendicular to y.
     perp = centered - np.outer(centered @ y, y)
     x = np.linalg.svd(perp, full_matrices=False)[2][0]
