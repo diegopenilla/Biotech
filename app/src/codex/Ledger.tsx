@@ -7,6 +7,7 @@ import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewSession } from "./Journal";
+import { LiveText } from "./LiveText";
 
 /** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
@@ -101,53 +102,19 @@ function TourRibbon({ store }: { store: CodexStore }) {
   );
 }
 
-const LIVE = /\{([a-z0-9-]+)(?:\|([^}]*))?\}/g;
-
 function Narrative({ store }: { store: CodexStore }) {
   const entry = store((s) => s.entry);
   const stop = store((s) => s.stop);
   const here = entry.tour[stop];
   if (!here) return null;
-  const pieces: (string | { part: string; text: string })[] = [];
-  let last = 0;
-  for (const m of here.text.matchAll(LIVE)) {
-    pieces.push(here.text.slice(last, m.index));
-    const part = entry.parts.find((p) => p.id === m[1]);
-    pieces.push({ part: m[1], text: m[2] ?? part?.name ?? m[1] });
-    last = m.index! + m[0].length;
-  }
-  pieces.push(here.text.slice(last));
   return (
     <section className="narrative" aria-live="polite">
       <h2>{here.title}</h2>
       <p>
-        {pieces.map((p, i) => (typeof p === "string" ? p : <LiveWord key={i} store={store} part={p.part} text={p.text} />))}
+        <LiveText store={store} text={here.text} />
       </p>
       {here.predict && <MarginQuestion key={here.id} store={store} stop={here.id} predict={here.predict} />}
     </section>
-  );
-}
-
-function LiveWord({ store, part, text }: { store: CodexStore; part: string; text: string }) {
-  const lit = store((s) => (s.hovered ?? s.selected) === part);
-  const alt = store((s) => s.alt?.parts.find((p) => p.id === part)?.name);
-  const color = store((s) => s.entry.parts.find((p) => p.id === part)?.color ?? "#2b2118");
-  const { hover, frame } = store.getState();
-  return (
-    <button
-      className={`live-word${lit ? " lit" : ""}`}
-      data-part={part}
-      style={{ "--part": color } as React.CSSProperties}
-      onMouseEnter={() => hover(part)}
-      onMouseLeave={() => hover(null)}
-      onFocus={() => hover(part)}
-      onBlur={() => hover(null)}
-      onClick={() => frame(part)}
-      aria-label={t("tour.liveWord", { name: text })}
-      title={alt}
-    >
-      {text}
-    </button>
   );
 }
 
