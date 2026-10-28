@@ -1,0 +1,122 @@
+---
+name: zoom-atlas
+description: How the Biology Zoom Atlas repo works and the rules for changing it. Covers the PDB → pipeline → codex JSON → React/three.js app flow, adding entries, translations (5 languages), the learning features, privacy rules, tests, and deploy. Load before any work in this repo, whether adding an entry, changing the app UI, the pipeline or translations, or deploying.
+---
+
+# Biology Zoom Atlas
+
+A free, multilingual, web-first (WebXR-ready) atlas of biology structures for students aged about 10 through college.
+- Each structure is a **Codex Entry**, a naturalist's-notebook page: a ledger (text) on the left and a living 3D specimen on the right.
+- The 3D models are built from real PDB atomic coordinates.
+- Every number on a page cites its source.
+- Live site: https://biotech.jdchipox.workers.dev (a Cloudflare Worker serving static files; every push to the default branch redeploys it).
+
+Read these before changing things:
+- [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
+- [reference/app.md](reference/app.md): the React app (state, i18n, layout, tests).
+- [docs/TRANSLATING.md](../../../docs/TRANSLATING.md): the translation tooling in depth.
+- `README.md` and `docs/DECISION.md`: the original design record.
+
+## Product rules (decided by the owner; don't change them without asking)
+
+- **Free forever, no ads.** Every entry, language and learning feature stays free. Later, teachers and schools will pay for classroom tools: classes, assignments, progress. That backend is planned on Neon Postgres + Stripe and isn't built yet.
+- **Safe for under-13s by construction.**
+  - No accounts in the free app, no personal data, no cookies.
+  - **Zero requests to any other origin.** `app/public/_headers` sets a CSP, and `app/e2e/privacy.spec.ts` checks the production build. Never add analytics, CDNs, web fonts from Google, or third-party embeds.
+  - Progress lives only in `localStorage` key `codex:v2`.
+- **Languages:** English is the source; es, pt-BR, fr and de are live. **Claude translates and reviews** (`i18n review --by claude`); there are no human reviewers. Check science terms against published sources in each language and keep to `content/glossary.yaml`.
+- **Differentiation:** notebook loop (predict → observe → collect → review), bilingual mode, curriculum alignment (AP Bio, NGSS, Campbell), citations everywhere. **No AI chat tutor.**
+- **Content honesty:**
+  - Every stat and wonder line cites a real source with a DOI, PMID or URL, and the build refuses one without.
+  - **Never invent a citation.** Prefer the structure's own primary citation, read from the mmCIF (`_citation`).
+  - Tour text must be scientifically correct; when unsure, say less.
+- **Don't reproduce copyrighted text:** Campbell, OpenStax (now NC), PDB-101 article text. Avoid KEGG and Allen Cell data (non-commercial terms).
+
+## Repo map
+
+```
+content/                 everything that is data (YAML), the only place molecule-specific things live
+  codex.yaml             registry: id, number, title, status (available|locked), curriculum tags; chapters
+  entries/<id>/          recipe.yaml (pipeline), entry.yaml (page text), i18n/<lang>.yaml (translations)
+  facts/*.yaml           cited numbers (the build refuses an unsourced fact)
+  palette.yaml           semantic colours per role (never change existing ones)
+  types.yaml, glossary.yaml, curricula/*.yaml
+  i18n/locales.yaml      languages + visibility (live|beta|hidden|pseudo)
+  i18n/<lang>/           shared translations (codex, palette, facts, types, curricula, glossary) + lock.yaml
+  schema/*.schema.json   JSON Schema exported from the app's zod schemas (npm run schema)
+assets-src/pdb/          cached mmCIF files (CC0); CI has no network, so commit new ones
+pipeline/atlas_pipeline/ Python: fetch, new (scaffolder), build_molecule, compile, i18n, ink, views, measures
+app/                     Vite + React 19 + three.js/R3F + @react-three/xr + zustand + zod
+  public/codex/<lang>/   compiled pages (committed; tests fail if stale)
+  public/packs/<e>/<v>/  sphere packs l0/l1 .spk, ink/*.svg, meta.json (committed, hash-checked)
+  src/                   no molecule-specific code allowed (a test greps for it)
+.claude/skills/zoom-atlas/ this skill
+```
+
+## Setup and everyday commands
+
+```bash
+# Python 3.11+ (CI uses 3.13). The venv lives at the repo root.
+python3.13 -m venv .venv && .venv/bin/pip install -c pipeline/requirements-lock.txt -e "pipeline[test]"
+cd pipeline
+../.venv/bin/python -m atlas_pipeline.compile --build            # rebuild all packs + compile every language
+../.venv/bin/python -m atlas_pipeline.compile                    # recompile JSON only (text changes)
+../.venv/bin/python -m atlas_pipeline.i18n status                # translation state per language
+../.venv/bin/python -m pytest -q                                 # ~130 tests, ~30 s
+
+cd ../app && npm ci
+npm run dev            # http://localhost:5280 (BROWSER=none to skip opening a tab)
+npm run build          # tsc + vite build
+npm run test:e2e       # Playwright, ~10 min: "dev" project + "prod" project (privacy, on vite preview)
+npm run schema         # after editing src/content/schema.ts
+```
+
+The app's URL flags:
+- `?entry=` `&lang=` `&variant=` `&view=` `&lod=` `&stop=`
+- `?persist=0`: don't save progress.
+- `?review=1`: open the journal review.
+- `?teacher=1`: decode completion slips.
+- `?draft=1`: preview a locked entry compiled with `--draft`.
+- `?lang=xx`: the pseudo-locale.
+- `?xremu=1`: emulated Quest.
+- `?ui=0&flat=1&ortho=1`: the bare specimen, as the fidelity tests use it.
+
+## Invariants that tests enforce (know them before you edit)
+
+- **Generated files are committed and must be current.**
+  - After content changes, run `compile`. After recipe or pipeline changes, run `compile --build`.
+  - `test_committed_packs_are_current` compares SHA-256 hashes.
+  - `test_app_serves_exactly_the_compiled_outputs` forbids leftover files.
+- **The pipeline is bit-identical across platforms.** Don't put BLAS (`@`, `np.dot`, `np.linalg.norm`), libm transcendental functions or SIMD-sensitive maths into `ink.py` or the view basis. A pack built on macOS must match the Linux CI.
+- **No molecule-specific code in `app/src/`.**
+  - `e2e/codex.spec.ts` fails if any `src` file matches `/c[-_]ring|f1[-_ ]|\batp\b|synthase|ribosom|bovine|6zqm|7k00/i`.
+  - That includes comments and the i18n catalogs.
+- **Strict schemas.** `atlas.entry/2`, `atlas.codex/2` and `atlas.molecule/3` are zod `strictObject`s.
+  - A new field must be added in `app/src/content/schema.ts`, then `npm run schema`, or pytest (JSON Schema) fails.
+  - `e2e/schema.spec.ts` fails if the export is stale.
+- **Every visible word is translatable.**
+  - `e2e/i18n.spec.ts` scans the TSX AST for hard-coded words and readable attributes (`// i18n-ignore` to exempt a line).
+  - It also sweeps `?lang=xx` for text outside ⟦⟧ or ⦃⦄. Provenance quoted as published carries `translate="no" lang="en"`.
+  - Every catalog in `app/src/i18n/catalogs/*.json` must have every key of `en.json`, with the same placeholders.
+- **Labels must fit.** Leader labels stay inside the canvas, don't overlap and don't cross (tested in en, xx, de; 1440 and 390 px).
+- **Privacy** (`privacy.spec.ts`, prod build): no request to another origin, no CSP violation, no cookies, only `codex:v2` in localStorage.
+- **Translations.**
+  - A translated unit needs a line in `content/i18n/<lang>/lock.yaml` (`i18n sync`).
+  - Its `{live-word}` ids must match the English, and every option of a question must be translated.
+  - Reviewed part names must use the glossary word.
+
+## Git, CI, deploy
+
+- The default branch on GitHub is `claude/inspiring-goldberg-s4y5xq`; PR #1 targets `main`.
+- CI runs on pull requests and pushes to `main`: pytest, then build + Playwright. It also writes an i18n status table to the job summary.
+- **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
+- **Deploy:** Cloudflare Workers Builds, configured by `app/wrangler.jsonc` (static assets from `dist/`). Root directory `app`, build `npm run build`, deploy `npx wrangler deploy`. The Worker name `biotech` must match the config. A custom domain is planned later.
+- Commit messages end with the `Co-Authored-By` line the session gives you.
+
+## Roadmap (the approved plan: M0–M5 done, M6 started)
+
+- **M6 Catalog:** Breath (hemoglobin ✓; myoglobin 1MBN; sickle-cell 2HBS, pick one tetramer with `chains:`), Central Dogma (1BNA, 1KX5, 1I50, 1EHZ, 1AON, 1RYP; ribosome ✓), Powerhouse (1BGY, 1OCC). Gates & Signals, Light to Sugar, Defenders & Invaders, Motors, Tools of Biotech come after.
+- **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
+- **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
+- **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.
+- **Navigation and UI polish** (requested 2026-10-28): see [reference/app.md](reference/app.md#known-ui-issues).

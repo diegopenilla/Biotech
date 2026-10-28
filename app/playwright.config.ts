@@ -1,5 +1,10 @@
 import { defineConfig } from "@playwright/test";
 
+// E2E_PORT lets two checkouts (git worktrees) run the suite at the same time: the dev server
+// uses E2E_PORT, the production preview E2E_PORT + 1. Servers are reused only on those ports.
+const DEV = Number(process.env.E2E_PORT ?? 4173);
+const PROD = DEV + 1;
+
 // WebGL runs on SwiftShader (CPU) in CI/containers: slow but deterministic.
 export default defineConfig({
   testDir: "e2e",
@@ -9,7 +14,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL: `http://localhost:${DEV}`,
     deviceScaleFactor: 1,
     // Pinned so a test machine's language never changes what the app shows.
     locale: "en-US",
@@ -22,18 +27,18 @@ export default defineConfig({
     // Everything else runs on the dev server.
     { name: "dev", testIgnore: /privacy\.spec/ },
     // The privacy guarantee is checked on the production build, with the production headers.
-    { name: "prod", testMatch: /privacy\.spec/, use: { baseURL: "http://localhost:4174" } },
+    { name: "prod", testMatch: /privacy\.spec/, use: { baseURL: `http://localhost:${PROD}` } },
   ],
   webServer: [
     {
-      command: "npx vite --port 4173 --strictPort",
-      url: "http://localhost:4173",
+      command: `npx vite --port ${DEV} --strictPort`,
+      url: `http://localhost:${DEV}`,
       reuseExistingServer: true,
       timeout: 60_000,
     },
     {
-      command: "npx vite build --logLevel warn && npx vite preview --port 4174 --strictPort",
-      url: "http://localhost:4174",
+      command: `npx vite build --logLevel warn && npx vite preview --port ${PROD} --strictPort`,
+      url: `http://localhost:${PROD}`,
       reuseExistingServer: true,
       timeout: 240_000,
     },

@@ -1,5 +1,7 @@
 # Biology Zoom Atlas
 
+> Working on this repo with an AI agent? Start with the project skill `.claude/skills/zoom-atlas/`: the setup, the rules and the workflows.
+
 A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (Campbell-aligned, AP/undergrad). Every structure is a **Codex Entry**: a naturalist's-notebook page.
 - On the right, a living 3D specimen with handwritten leader labels and ink studies.
 - On the left, a ledger: entry №, live-word narrative, predict-then-reveal questions, cited measurements and parts.
