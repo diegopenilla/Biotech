@@ -111,6 +111,12 @@ The app's URL flags:
 - CI runs on pull requests and pushes to `main`: pytest, then build + Playwright. It also writes an i18n status table to the job summary.
 - **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
 - **Deploy:** Cloudflare Workers Builds, configured by `app/wrangler.jsonc` (static assets from `dist/`). Root directory `app`, build `npm run build`, deploy `npx wrangler deploy`. The Worker name `biotech` must match the config. A custom domain is planned later.
+- **Cloudflare CLI:** wrangler is logged in on the owner's Mac (OAuth, account jdchipox@gmail.com). From `app/` you can run:
+  - `npx wrangler deployments list` (history);
+  - `npx wrangler rollback` (undo a bad deploy);
+  - `npx wrangler tail biotech` (live logs).
+  
+  A future custom domain goes in `wrangler.jsonc` `routes` (`custom_domain: true`). Don't run `wrangler deploy` by hand: pushes deploy through Workers Builds.
 - Commit messages end with the `Co-Authored-By` line the session gives you.
 
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
