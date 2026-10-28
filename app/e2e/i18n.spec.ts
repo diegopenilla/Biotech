@@ -113,6 +113,7 @@ for (const entry of ["atp-synthase", "ribosome", "hemoglobin"]) {
     await openView(page, `entry=${entry}&lang=xx`, errors);
     await waitForLabels(page);
     expect(await page.evaluate(() => document.documentElement.lang)).toBe("xx");
+    await expect(page.locator(".review-badge")).toBeVisible(); // pseudo text counts as an unreviewed draft
     await revealEverything(page);
     const { text, attributes } = await pageText(page);
     expect(untranslated(text), "visible text outside ⟦⟧ / ⦃⦄").toBe("");
@@ -164,7 +165,7 @@ const TRANSLATED = [
 ];
 
 for (const { lang, title, contents } of TRANSLATED) {
-  test(`${lang}: the page and interface are in ${lang}, marked as a draft, and the labels fit`, async ({ page }) => {
+  test(`${lang}: the page and interface are in ${lang}, reviewed, and the labels fit`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors: string[] = [];
     await openView(page, `entry=atp-synthase&lang=${lang}`, errors);
@@ -172,7 +173,7 @@ for (const { lang, title, contents } of TRANSLATED) {
     expect(await page.evaluate(() => document.documentElement.lang)).toBe(lang);
     await expect(page.locator("h1")).toHaveText(title);
     await expect(page.locator(".contents-open")).toHaveText(contents);
-    await expect(page.locator(".review-badge")).toBeVisible();
+    await expect(page.locator(".review-badge")).toHaveCount(0); // every unit reviewed
     expectTidyLabels(await labelGeometry(page));
     expect(errors).toEqual([]);
   });

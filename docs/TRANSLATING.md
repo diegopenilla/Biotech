@@ -4,10 +4,21 @@ English is the source. Every other language overlays it and stays in sync throug
 
 | Language | Status | Files |
 |---|---|---|
-| Español (`es`) | beta: drafts, in review | `content/i18n/es/`, `content/entries/*/i18n/es.yaml`, `app/src/i18n/catalogs/es.json` |
-| Português (Brasil) (`pt-BR`) | beta | same pattern |
-| Français (`fr`) | beta | same pattern |
-| Deutsch (`de`) | beta | same pattern |
+| Español (`es`) | live, reviewed | `content/i18n/es/`, `content/entries/*/i18n/es.yaml`, `app/src/i18n/catalogs/es.json` |
+| Português (Brasil) (`pt-BR`) | live, reviewed | same pattern |
+| Français (`fr`) | live, reviewed | same pattern |
+| Deutsch (`de`) | live, reviewed | same pattern |
+
+**Who reviews:** Claude drafts and reviews every translation; there are no human reviewers.
+
+**Review pass:**
+- Read each unit against the English and the glossary, and check the grammar of every live word in context (articles, German case).
+- Check the science terms against published sources in that language: Wikipedia, textbooks, reviews.
+- Mark the units with `i18n review --by claude`.
+
+**Still guaranteed by the tooling:**
+- Text that changes after review becomes a draft again.
+- Text whose English changes falls back to English until it is translated again.
 
 `python -m atlas_pipeline.i18n status` (run from `pipeline/`) prints the current state of each language.
 
@@ -51,7 +62,7 @@ The tool writes this file; never edit it by hand.
 | **stale**: the English changed after translating | **The English**, until someone translates the new text. An outdated science statement is never shown. |
 | **missing** | The English |
 
-## Reviewing (for biologists)
+## Reviewing
 
 1. Open the page in the app with `?lang=<lang>`: `npm run dev`, then for example `http://localhost:5280/?entry=atp-synthase&lang=es`. Read it as a student would, next to the English (`?lang=en`).
 2. Fix wording directly in the YAML or JSON files.
