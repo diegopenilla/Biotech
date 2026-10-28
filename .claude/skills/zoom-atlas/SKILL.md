@@ -119,4 +119,4 @@ The app's URL flags:
 - **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
 - **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
 - **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.
-- **Navigation and UI polish** (requested 2026-10-28): see [reference/app.md](reference/app.md#known-ui-issues).
+- **Navigation and UI polish** (requested 2026-10-28): top bar, language control, Contents and dock reworked; what is left is in [reference/app.md](reference/app.md#known-ui-issues).

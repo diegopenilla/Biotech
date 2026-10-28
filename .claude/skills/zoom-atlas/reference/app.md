@@ -33,13 +33,21 @@
 
 ## Page layout
 
-`codex/CodexPage.tsx` is the spread:
+`codex/CodexPage.tsx` is a top bar over the spread:
+- **`TopBar.tsx`** (`.topbar`, a running head across both pages):
+  - the wordmark (`app.name`);
+  - the breadcrumb, chapter › № entry (`.crumbs`; the chapter is a button that opens Contents at that chapter; an entry in no chapter shows only itself);
+  - previous / next (`.pager-link[data-action=prev|next]`): links via `entryHref()` through the reading order from `nav.ts` (chapters in zoom order, then unchaptered entries by number), skipping locked entries and carrying on across chapters; a dim stub (`aria-disabled`) at either end;
+  - the Contents button;
+  - **`LanguageMenu.tsx`:** one button (`.lang-button`, globe + current language, "+ second" when bilingual) opening `.lang-panel`: language links (`a[data-lang]`, reload keeping the hash) and "Also show part names in" radio chips (`.lang-chips input[value]`, `""` = off) for bilingual mode. Escape and a click elsewhere close it.
+  - ≤ 900 px the breadcrumb stacks (chapter over entry, both ellipsized); ≤ 640 px the wordmark and the Contents label become screen-reader only and the language shows as a code (DE +ES).
 - `.page-left`: the `Ledger`.
-- `.page-right`: the `Specimen` canvas, with `ControlsDock`, `ResetButton` and `OrbitStrip`.
+- `.page-right`: the `Specimen` canvas, with `ControlsDock` and `OrbitStrip`. The dock is one row: `.dock-view` (variant and detail segmented controls) on the left, `.dock-tools` on the right (Reset view, then icon buttons Key, Copy link, VR with `data-action` and translated `aria-label`s; the colour key drops below). Clicks pass through the empty middle to the model. On phones `.dock-view` scrolls sideways.
 - On phones (≤ 900 px) the specimen sits on top and the ledger is a bottom sheet.
+- Icons are inline SVG in `icons.tsx` (decorative; the control carries the name).
 
 `Ledger.tsx` contains, top to bottom:
-- **EntryHeader:** number, LanguageMenu (the "also show" second-language select, then the language select), Contents button, review badge, h1, subtitle, type pills, wonder, habitat.
+- **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills, wonder, habitat.
 - **TourRibbon:** dots.
 - **Narrative:** live words + MarginQuestion.
 - **StatsLedger.**
@@ -50,7 +58,7 @@
 While reviewing, the ledger shows only the header and `ReviewSession`, and labels are hidden.
 
 Other components:
-- **`Contents.tsx`:** a `<dialog>` grouping entries by chapter, or by curriculum framework ("Browse by"). Search is accent-folded and matches numbers.
+- **`Contents.tsx`:** a `<dialog>` grouping entries by chapter, or by curriculum framework ("Browse by"); groups come from `nav.ts`. Ready entries are responsive cards (`a.entry-card[data-entry]`, titles wrap and hyphenate); locked ones are quiet chips (`li.entry-locked[data-entry]`). The open entry has `aria-current="page"`, its group `.contents-group.here`, and each group and card shows parts found (`progress.discovered`). The head (title, search, browse by) is sticky. Search is accent-folded and matches numbers. Opening scrolls to the current entry, or to a chapter (`ContentsHandle.open(id)`).
 - **`LeaderLabels.tsx` + `labels.ts`:** an SVG overlay. `fitLabel` tries the full name, then `short`, then two lines, then 85%, then an ellipsis. The layout stacks labels by measured height and untangles crossing leaders. Column width is fixed (176 px, or 112 px under 560 px), because camera framing reserves it (`Scene.tsx`).
 - **`Scene.tsx`:** three.js/R3F, sphere impostors, picking, camera rig, XR. Labels are off in XR, and there is no in-scene text yet.
 
@@ -72,9 +80,10 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | Spec | Checks |
 |---|---|
 | `codex.spec.ts` | the molecule-code guard; labels; linking; selection; hash; keyboard; Contents; second entry |
+| `nav.spec.ts` | previous/next through the reading order; breadcrumb; Contents titles never overlap (de, xx; 1440 and 390 px); nothing wider than a 390 px phone |
 | `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98); role colours; outlines |
 | `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`); phone layout; emulated VR |
-| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit; each language; menu; bilingual; browse by unit; provenance |
+| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit; each language; language control; bilingual on/off; browse by unit; provenance |
 | `journal.spec.ts` | slips; migration and corrupt backup; review cards (frozen clock); first answer + teacher page; export/import |
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers` |
 | `schema.spec.ts` | the JSON Schema export is fresh |
@@ -83,9 +92,8 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 
 ## Known UI issues
 
-Reported by the owner on 2026-10-28, from the German page:
-- **Header crowding:** the top line holds the number, two selects and Contents. At German or French lengths, "Nr. 023" wraps onto two lines. The "Eine Sprache" (second language) select is confusing as a bare pill. The app needs proper navigation: app identity, chapter, previous/next entry, and a clear language control.
-- **Contents dialog:** cards have a fixed width, so long titles ("Elektronentransportkette") overflow and the next card overlaps them. Locked cards dominate. The grouping and the current position are weak.
-- **The specimen's top-right** carries many pills (variant, detail, Key, Copy link, VR) and the reset button sits top-left. It could be calmer.
+The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Still open:
+- Contents cards can't say "3 of 9 parts found": the index has no part count per entry (it would need a field in `atlas.codex/2`).
+- Previous/next are icon buttons (named by their tooltip and `aria-label`); there is no keyboard shortcut for them.
 
-Keep while fixing these: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.
+Keep while changing the chrome: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.
