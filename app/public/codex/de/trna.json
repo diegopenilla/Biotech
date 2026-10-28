@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna",
+ "number": 58,
+ "title": "Transfer-RNA",
+ "subtitle": "Der Adapter, der jedem Codon seine Aminosäure zuordnet",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  }
+ ],
+ "wonder": {
+  "text": "Genau diese tRNA aus Hefe war 1974 die erste RNA, deren 3D-Form Atom für Atom aufgeklärt wurde.",
+  "fact": "trna_first_rna_structure"
+ },
+ "habitat": "Cytoplasma · jede lebende Zelle",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA-Polymerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "yeast-phe",
+ "variants": [
+  {
+   "id": "yeast-phe",
+   "label": "Hefe-tRNA für Phenylalanin",
+   "organism": "saccharomyces_cerevisiae",
+   "pdb": "1EHZ",
+   "pack": "packs/trna/yeast-phe/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "acceptor-stem",
+   "name": "Akzeptorstamm",
+   "short": null,
+   "note": "Die beiden Enden der Kette, miteinander gepaart",
+   "label": true,
+   "color": "#d65f7e"
+  },
+  {
+   "id": "cca-end",
+   "name": "CCA-Ende",
+   "short": null,
+   "note": "Die Aminosäure hängt am letzten A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "d-arm",
+   "name": "D-Arm",
+   "short": null,
+   "note": "Benannt nach Dihydrouridin, einer ungewöhnlichen Base in seiner Schleife",
+   "label": true,
+   "color": "#f2b6c6"
+  },
+  {
+   "id": "anticodon-arm",
+   "name": "Anticodonarm",
+   "short": null,
+   "note": "Trägt das Anticodon an seiner Spitze",
+   "label": true,
+   "color": "#a77bc9"
+  },
+  {
+   "id": "anticodon",
+   "name": "Anticodon",
+   "short": null,
+   "note": "Hier GAA: Es paart sich mit den Codons UUC und UUU für Phenylalanin",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "variable-loop",
+   "name": "variable Schleife",
+   "short": null,
+   "note": "Ihre Länge ist von tRNA zu tRNA verschieden",
+   "label": true,
+   "color": "#c9c0b4"
+  },
+  {
+   "id": "t-arm",
+   "name": "T-Arm",
+   "short": null,
+   "note": "Benannt nach Ribothymidin (T), einer ungewöhnlichen Base in seiner Schleife",
+   "label": true,
+   "color": "#e9a23b"
+  },
+  {
+   "id": "ions",
+   "name": "Metallionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "trna_first_rna_structure": {
+   "statement": "Die Phenylalanin-tRNA der Hefe war die erste RNA, deren dreidimensionale Struktur atomgenau bestimmt wurde (1974): ein L-förmiges Molekül.",
+   "source": {
+    "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
+    "doi": "10.1126/science.185.4149.435"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "down-the-top-arm",
+   "label": "Entlang des oberen Arms"
+  }
+ ],
+ "tour": [
+  {
+   "id": "not-a-cloverleaf",
+   "view": "side",
+   "lod": 0,
+   "title": "Kleeblatt oder L?",
+   "text": "Eine einzige Kette aus 76 Nukleotiden faltet sich zu vier Armen zurück: dem {acceptor-stem}, dem {d-arm}, dem {anticodon-arm} und dem {t-arm}. Lehrbücher zeichnen sie oft als flaches Kleeblatt.",
+   "predict": {
+    "question": "Welche Form hat eine echte tRNA in drei Dimensionen?",
+    "options": [
+     "Ein flaches Kleeblatt",
+     "Ein L",
+     "Ein gerader Stab",
+     "Ein geschlossener Ring"
+    ],
+    "answer": 1,
+    "reveal": "Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander.",
+    "key": "c0856ae224d1"
+   }
+  },
+  {
+   "id": "two-ends",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei wichtige Enden",
+   "text": "Unten paart sich das {anticodon} mit einem Codon der mRNA. Am Ende des oberen Balkens trägt das {cca-end} die Aminosäure. Das L hält beide etwa 7 nm auseinander, so reicht eine einzige tRNA von der kleinen Untereinheit des Ribosoms, wo Codons gelesen werden, bis zur großen Untereinheit, wo Peptidbindungen entstehen."
+  },
+  {
+   "id": "one-long-helix",
+   "view": "down-the-top-arm",
+   "lod": 0,
+   "title": "Eine lange Helix",
+   "text": "Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}."
+  }
+ ]
+}

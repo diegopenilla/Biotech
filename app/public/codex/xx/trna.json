@@ -1,0 +1,231 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.nucleic-acid.label",
+   "types.translation.label",
+   "variants.yeast-phe.label",
+   "views.side.label",
+   "views.down-the-top-arm.label",
+   "parts.acceptor-stem.name",
+   "parts.acceptor-stem.note",
+   "parts.cca-end.name",
+   "parts.cca-end.note",
+   "parts.d-arm.name",
+   "parts.d-arm.note",
+   "parts.anticodon-arm.name",
+   "parts.anticodon-arm.note",
+   "parts.anticodon.name",
+   "parts.anticodon.note",
+   "parts.variable-loop.name",
+   "parts.variable-loop.note",
+   "parts.t-arm.name",
+   "parts.t-arm.note",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.width.label",
+   "tour.not-a-cloverleaf.title",
+   "tour.not-a-cloverleaf.text",
+   "tour.not-a-cloverleaf.predict.question",
+   "tour.not-a-cloverleaf.predict.options.0",
+   "tour.not-a-cloverleaf.predict.options.1",
+   "tour.not-a-cloverleaf.predict.options.2",
+   "tour.not-a-cloverleaf.predict.options.3",
+   "tour.not-a-cloverleaf.predict.reveal",
+   "tour.two-ends.title",
+   "tour.two-ends.text",
+   "tour.one-long-helix.title",
+   "tour.one-long-helix.text",
+   "facts.trna_first_rna_structure.statement",
+   "related.ribosome.title",
+   "related.rna-polymerase-ii.title"
+  ]
+ },
+ "id": "trna",
+ "number": 58,
+ "title": "⦃Ţŕáñšféŕ ŔÑÁ~~~~~⦄",
+ "subtitle": "⦃Ţhé ádápţéŕ ţháţ máţçhéš éáçh çódóñ ţó íţš ámíñó áçíd~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "⦃Ñúçléíç áçíd~~~~~⦄"
+  },
+  {
+   "id": "translation",
+   "label": "⦃Ţŕáñšláţíóñ~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš véŕý ţŔÑÁ, fŕóm ýéášţ, wáš ţhé fíŕšţ ŔÑÁ whóšé 3D šhápé wáš wóŕkéd óúţ áţóm bý áţóm, íñ 1974.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "trna_first_rna_structure"
+ },
+ "habitat": "⦃Çýţóplášm · évéŕý lívíñg çéll~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "yeast-phe",
+ "variants": [
+  {
+   "id": "yeast-phe",
+   "label": "⦃Ýéášţ ţŔÑÁ fóŕ phéñýláláñíñé~~~~~~~~~~~~⦄",
+   "organism": "saccharomyces_cerevisiae",
+   "pdb": "1EHZ",
+   "pack": "packs/trna/yeast-phe/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "acceptor-stem",
+   "name": "⦃áççépţóŕ šţém~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ţwó éñdš óf ţhé çháíñ, páíŕéd ţógéţhéŕ~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d65f7e"
+  },
+  {
+   "id": "cca-end",
+   "name": "⦃ÇÇÁ éñd~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ámíñó áçíd íš áţţáçhéd ţó ţhé lášţ Á~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "d-arm",
+   "name": "⦃D áŕm~~⦄",
+   "short": null,
+   "note": "⦃Ñáméd áfţéŕ díhýdŕóúŕídíñé, áñ úñúšúál bášé íñ íţš lóóp~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2b6c6"
+  },
+  {
+   "id": "anticodon-arm",
+   "name": "⦃áñţíçódóñ áŕm~~~~~~⦄",
+   "short": null,
+   "note": "⦃Çáŕŕíéš ţhé áñţíçódóñ áţ íţš ţíp~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a77bc9"
+  },
+  {
+   "id": "anticodon",
+   "name": "⦃áñţíçódóñ~~~~⦄",
+   "short": null,
+   "note": "⦃GÁÁ héŕé: íţ páíŕš wíţh ţhé çódóñš ÚÚÇ áñd ÚÚÚ, fóŕ phéñýláláñíñé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "variable-loop",
+   "name": "⦃váŕíáblé lóóp~~~~~~⦄",
+   "short": null,
+   "note": "⦃Íţš léñgţh dífféŕš fŕóm óñé ţŔÑÁ ţó áñóţhéŕ~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c9c0b4"
+  },
+  {
+   "id": "t-arm",
+   "name": "⦃Ţ áŕm~~⦄",
+   "short": null,
+   "note": "⦃Ñáméd áfţéŕ ŕíbóţhýmídíñé (Ţ), áñ úñúšúál bášé íñ íţš lóóp~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e9a23b"
+  },
+  {
+   "id": "ions",
+   "name": "⦃méţál íóñš~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "trna_first_rna_structure": {
+   "statement": "⦃Ýéášţ phéñýláláñíñé ţŔÑÁ wáš ţhé fíŕšţ ŔÑÁ whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd íñ áţómíç déţáíl (1974): áñ L-šhápéd móléçúlé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
+    "doi": "10.1126/science.185.4149.435"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "down-the-top-arm",
+   "label": "⦃Dówñ ţhé ţóp áŕm~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "not-a-cloverleaf",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Çlóvéŕléáf óŕ L?~~~~~~~⦄",
+   "text": "⦃Óñé çháíñ óf 76 ñúçléóţídéš fóldš báçk óñ íţšélf íñţó fóúŕ áŕmš: ţhé {acceptor-stem}, ţhé {d-arm}, ţhé {anticodon-arm} áñd ţhé {t-arm}. Ţéxţbóókš ófţéñ dŕáw ţhém áš á fláţ çlóvéŕléáf.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Wháţ šhápé dóéš á ŕéál ţŔÑÁ hávé íñ ţhŕéé díméñšíóñš?~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Á fláţ çlóvéŕléáf~~~~~~~⦄",
+     "⦃Áñ L~~⦄",
+     "⦃Á šţŕáíghţ ŕód~~~~~~⦄",
+     "⦃Á çlóšéd ŕíñg~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Áñ L. Ţhé çlóvéŕléáf íš á máp óf whíçh bášéš páíŕ. Íñ 3D ţhé áççépţóŕ šţém šţáçkš óñ ţhé Ţ áŕm ţó máké óñé báŕ óf ţhé L, ţhé D áŕm šţáçkš óñ ţhé áñţíçódóñ áŕm ţó máké ţhé óţhéŕ, áñd ţhé D áñd Ţ lóópš lóçk ţógéţhéŕ áţ ţhé çóŕñéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "c0856ae224d1"
+   }
+  },
+  {
+   "id": "two-ends",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó búšíñéšš éñdš~~~~~~~⦄",
+   "text": "⦃Áţ ţhé bóţţóm, ţhé {anticodon} páíŕš wíţh á çódóñ óñ ţhé mŔÑÁ. Áţ ţhé éñd óf ţhé ţóp báŕ, ţhé {cca-end} çáŕŕíéš ţhé ámíñó áçíd. Ţhé L hóldš ţhém ábóúţ 7 ñm ápáŕţ, šó óñé ţŔÑÁ çáñ ŕéáçh fŕóm ţhé ŕíbóšómé'š šmáll šúbúñíţ, whéŕé çódóñš áŕé ŕéád, ţó ţhé láŕgé šúbúñíţ, whéŕé pépţídé bóñdš fóŕm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "one-long-helix",
+   "view": "down-the-top-arm",
+   "lod": 0,
+   "title": "⦃Óñé lóñg hélíx~~~~~~⦄",
+   "text": "⦃Lóókíñg dówñ ţhé ţóp báŕ fŕóm ţhé {cca-end}: ţhé {acceptor-stem} áñd ţhé {t-arm} šţáçk éñd ţó éñd íñţó óñé çóñţíñúóúš dóúblé hélíx, wíţh ţhé {anticodon-arm} háñgíñg bélów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

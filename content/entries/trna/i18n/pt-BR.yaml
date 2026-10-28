@@ -1,0 +1,60 @@
+title: RNA transportador
+subtitle: O adaptador que liga cada códon ao seu aminoácido
+habitat: Citoplasma · todas as células vivas
+wonder:
+  text: Este mesmo RNAt de levedura foi o primeiro RNA cuja forma 3D foi determinada átomo por átomo, em 1974.
+variants:
+  yeast-phe:
+    label: RNAt de levedura para fenilalanina
+views:
+  side:
+    label: Lateral
+  down-the-top-arm:
+    label: Ao longo do braço de cima
+parts:
+  acceptor-stem:
+    name: braço aceptor
+    note: As duas pontas da cadeia, pareadas
+  cca-end:
+    name: extremidade CCA
+    note: O aminoácido se liga ao A final
+  d-arm:
+    name: braço D
+    note: Recebe o nome da di-hidrouridina, uma base incomum da sua alça
+  anticodon-arm:
+    name: braço do anticódon
+    note: Leva o anticódon na ponta
+  anticodon:
+    name: anticódon
+    note: 'Aqui, GAA: pareia com os códons UUC e UUU, os da fenilalanina'
+  variable-loop:
+    name: alça variável
+    note: Seu comprimento varia de um RNAt para outro
+  t-arm:
+    name: braço T
+    note: Recebe o nome da ribotimidina (T), uma base incomum da sua alça
+  ions:
+    name: íons metálicos
+stats:
+  height:
+    label: Altura
+  width:
+    label: Largura
+tour:
+  not-a-cloverleaf:
+    title: Trevo ou L?
+    text: 'Uma única cadeia de 76 nucleotídeos se dobra sobre si mesma em quatro braços: o {acceptor-stem}, o {d-arm}, o {anticodon-arm} e o {t-arm}. Os livros didáticos costumam desenhá-los como um trevo achatado.'
+    predict:
+      question: Que forma tem um RNAt de verdade em três dimensões?
+      options:
+      - Um trevo achatado
+      - Um L
+      - Um bastão reto
+      - Um anel fechado
+      reveal: Um L. O trevo é um mapa de quais bases se pareiam. Em 3D, o braço aceptor se empilha sobre o braço T e forma uma barra do L; o braço D se empilha sobre o braço do anticódon e forma a outra, e as alças D e T se encaixam no canto.
+  two-ends:
+    title: Duas pontas-chave
+    text: Embaixo, o {anticodon} pareia com um códon do RNAm. Na ponta da barra de cima, a {cca-end} carrega o aminoácido. O L os mantém a cerca de 7 nm de distância; assim, um único RNAt alcança da subunidade menor do ribossomo, onde os códons são lidos, até a subunidade maior, onde se formam as ligações peptídicas.
+  one-long-helix:
+    title: Uma hélice comprida
+    text: 'Olhando ao longo da barra de cima a partir da {cca-end}: o {acceptor-stem} e o {t-arm} se empilham ponta com ponta numa única dupla hélice contínua, com o {anticodon-arm} pendurado embaixo.'

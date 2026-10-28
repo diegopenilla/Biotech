@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna",
+ "number": 58,
+ "title": "Transfer RNA",
+ "subtitle": "The adapter that matches each codon to its amino acid",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  }
+ ],
+ "wonder": {
+  "text": "This very tRNA, from yeast, was the first RNA whose 3D shape was worked out atom by atom, in 1974.",
+  "fact": "trna_first_rna_structure"
+ },
+ "habitat": "Cytoplasm · every living cell",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polymerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "yeast-phe",
+ "variants": [
+  {
+   "id": "yeast-phe",
+   "label": "Yeast tRNA for phenylalanine",
+   "organism": "saccharomyces_cerevisiae",
+   "pdb": "1EHZ",
+   "pack": "packs/trna/yeast-phe/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "acceptor-stem",
+   "name": "acceptor stem",
+   "short": null,
+   "note": "The two ends of the chain, paired together",
+   "label": true,
+   "color": "#d65f7e"
+  },
+  {
+   "id": "cca-end",
+   "name": "CCA end",
+   "short": null,
+   "note": "The amino acid is attached to the last A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "d-arm",
+   "name": "D arm",
+   "short": null,
+   "note": "Named after dihydrouridine, an unusual base in its loop",
+   "label": true,
+   "color": "#f2b6c6"
+  },
+  {
+   "id": "anticodon-arm",
+   "name": "anticodon arm",
+   "short": null,
+   "note": "Carries the anticodon at its tip",
+   "label": true,
+   "color": "#a77bc9"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticodon",
+   "short": null,
+   "note": "GAA here: it pairs with the codons UUC and UUU, for phenylalanine",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "variable-loop",
+   "name": "variable loop",
+   "short": null,
+   "note": "Its length differs from one tRNA to another",
+   "label": true,
+   "color": "#c9c0b4"
+  },
+  {
+   "id": "t-arm",
+   "name": "T arm",
+   "short": null,
+   "note": "Named after ribothymidine (T), an unusual base in its loop",
+   "label": true,
+   "color": "#e9a23b"
+  },
+  {
+   "id": "ions",
+   "name": "metal ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "trna_first_rna_structure": {
+   "statement": "Yeast phenylalanine tRNA was the first RNA whose three-dimensional structure was determined in atomic detail (1974): an L-shaped molecule.",
+   "source": {
+    "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
+    "doi": "10.1126/science.185.4149.435"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "down-the-top-arm",
+   "label": "Down the top arm"
+  }
+ ],
+ "tour": [
+  {
+   "id": "not-a-cloverleaf",
+   "view": "side",
+   "lod": 0,
+   "title": "Cloverleaf or L?",
+   "text": "One chain of 76 nucleotides folds back on itself into four arms: the {acceptor-stem}, the {d-arm}, the {anticodon-arm} and the {t-arm}. Textbooks often draw them as a flat cloverleaf.",
+   "predict": {
+    "question": "What shape does a real tRNA have in three dimensions?",
+    "options": [
+     "A flat cloverleaf",
+     "An L",
+     "A straight rod",
+     "A closed ring"
+    ],
+    "answer": 1,
+    "reveal": "An L. The cloverleaf is a map of which bases pair. In 3D the acceptor stem stacks on the T arm to make one bar of the L, the D arm stacks on the anticodon arm to make the other, and the D and T loops lock together at the corner.",
+    "key": "c0856ae224d1"
+   }
+  },
+  {
+   "id": "two-ends",
+   "view": "side",
+   "lod": 0,
+   "title": "Two business ends",
+   "text": "At the bottom, the {anticodon} pairs with a codon on the mRNA. At the end of the top bar, the {cca-end} carries the amino acid. The L holds them about 7 nm apart, so one tRNA can reach from the ribosome's small subunit, where codons are read, to the large subunit, where peptide bonds form."
+  },
+  {
+   "id": "one-long-helix",
+   "view": "down-the-top-arm",
+   "lod": 0,
+   "title": "One long helix",
+   "text": "Looking down the top bar from the {cca-end}: the {acceptor-stem} and the {t-arm} stack end to end into one continuous double helix, with the {anticodon-arm} hanging below."
+  }
+ ]
+}

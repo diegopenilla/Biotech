@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna",
+ "number": 58,
+ "title": "RNA transportador",
+ "subtitle": "O adaptador que liga cada códon ao seu aminoácido",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "translation",
+   "label": "Tradução"
+  }
+ ],
+ "wonder": {
+  "text": "Este mesmo RNAt de levedura foi o primeiro RNA cuja forma 3D foi determinada átomo por átomo, em 1974.",
+  "fact": "trna_first_rna_structure"
+ },
+ "habitat": "Citoplasma · todas as células vivas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribossomo",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polimerase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "yeast-phe",
+ "variants": [
+  {
+   "id": "yeast-phe",
+   "label": "RNAt de levedura para fenilalanina",
+   "organism": "saccharomyces_cerevisiae",
+   "pdb": "1EHZ",
+   "pack": "packs/trna/yeast-phe/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "acceptor-stem",
+   "name": "braço aceptor",
+   "short": null,
+   "note": "As duas pontas da cadeia, pareadas",
+   "label": true,
+   "color": "#d65f7e"
+  },
+  {
+   "id": "cca-end",
+   "name": "extremidade CCA",
+   "short": null,
+   "note": "O aminoácido se liga ao A final",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "d-arm",
+   "name": "braço D",
+   "short": null,
+   "note": "Recebe o nome da di-hidrouridina, uma base incomum da sua alça",
+   "label": true,
+   "color": "#f2b6c6"
+  },
+  {
+   "id": "anticodon-arm",
+   "name": "braço do anticódon",
+   "short": null,
+   "note": "Leva o anticódon na ponta",
+   "label": true,
+   "color": "#a77bc9"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticódon",
+   "short": null,
+   "note": "Aqui, GAA: pareia com os códons UUC e UUU, os da fenilalanina",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "variable-loop",
+   "name": "alça variável",
+   "short": null,
+   "note": "Seu comprimento varia de um RNAt para outro",
+   "label": true,
+   "color": "#c9c0b4"
+  },
+  {
+   "id": "t-arm",
+   "name": "braço T",
+   "short": null,
+   "note": "Recebe o nome da ribotimidina (T), uma base incomum da sua alça",
+   "label": true,
+   "color": "#e9a23b"
+  },
+  {
+   "id": "ions",
+   "name": "íons metálicos",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "trna_first_rna_structure": {
+   "statement": "O RNAt de fenilalanina de levedura foi o primeiro RNA cuja estrutura tridimensional foi determinada em detalhe atômico (1974): uma molécula em forma de L.",
+   "source": {
+    "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
+    "doi": "10.1126/science.185.4149.435"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "down-the-top-arm",
+   "label": "Ao longo do braço de cima"
+  }
+ ],
+ "tour": [
+  {
+   "id": "not-a-cloverleaf",
+   "view": "side",
+   "lod": 0,
+   "title": "Trevo ou L?",
+   "text": "Uma única cadeia de 76 nucleotídeos se dobra sobre si mesma em quatro braços: o {acceptor-stem}, o {d-arm}, o {anticodon-arm} e o {t-arm}. Os livros didáticos costumam desenhá-los como um trevo achatado.",
+   "predict": {
+    "question": "Que forma tem um RNAt de verdade em três dimensões?",
+    "options": [
+     "Um trevo achatado",
+     "Um L",
+     "Um bastão reto",
+     "Um anel fechado"
+    ],
+    "answer": 1,
+    "reveal": "Um L. O trevo é um mapa de quais bases se pareiam. Em 3D, o braço aceptor se empilha sobre o braço T e forma uma barra do L; o braço D se empilha sobre o braço do anticódon e forma a outra, e as alças D e T se encaixam no canto.",
+    "key": "c0856ae224d1"
+   }
+  },
+  {
+   "id": "two-ends",
+   "view": "side",
+   "lod": 0,
+   "title": "Duas pontas-chave",
+   "text": "Embaixo, o {anticodon} pareia com um códon do RNAm. Na ponta da barra de cima, a {cca-end} carrega o aminoácido. O L os mantém a cerca de 7 nm de distância; assim, um único RNAt alcança da subunidade menor do ribossomo, onde os códons são lidos, até a subunidade maior, onde se formam as ligações peptídicas."
+  },
+  {
+   "id": "one-long-helix",
+   "view": "down-the-top-arm",
+   "lod": 0,
+   "title": "Uma hélice comprida",
+   "text": "Olhando ao longo da barra de cima a partir da {cca-end}: o {acceptor-stem} e o {t-arm} se empilham ponta com ponta numa única dupla hélice contínua, com o {anticodon-arm} pendurado embaixo."
+  }
+ ]
+}

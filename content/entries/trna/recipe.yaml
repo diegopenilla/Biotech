@@ -1,0 +1,41 @@
+entry: trna
+
+variants:
+  # Yeast tRNA-Phe at 1.93 Å (Shi & Moore 2000), deposited whole: one 76-nucleotide chain.
+  - { id: yeast-phe, pdb: 1EHZ, organism: saccharomyces_cerevisiae, lineage: eukaryotic }
+
+roles:
+  - { entity: 'transfer rna', role: trna }
+  - { ligand: [MG, MN], role: ion }
+
+# Arms by the standard tRNA numbering (1–76). One chain, so each part sets its own colour.
+# Linkers are folded into a neighbour: 8–9 into the D arm, 26 into the anticodon arm,
+# the unpaired 73 into the acceptor stem. The anticodon of tRNA-Phe is Gm34–A35–A36.
+parts:
+  - { id: acceptor-stem, any: [{ roles: [trna], residues: [1, 7] }, { roles: [trna], residues: [66, 73] }],
+      role: trna_acceptor_stem }
+  - { id: cca-end, roles: [trna], residues: [74, 76], role: trna_cca_end }
+  - { id: d-arm, roles: [trna], residues: [8, 25], role: trna_d_arm }
+  - { id: anticodon-arm, any: [{ roles: [trna], residues: [26, 33] }, { roles: [trna], residues: [37, 43] }],
+      role: trna_anticodon_arm }
+  - { id: anticodon, roles: [trna], residues: [34, 36], role: anticodon }
+  - { id: variable-loop, roles: [trna], residues: [44, 48], role: trna_variable_loop }
+  - { id: t-arm, roles: [trna], residues: [49, 65], role: trna_t_arm }
+  - { id: ions, roles: [ion] }
+
+# Origin at the centroid; +Y from the anticodon up the anticodon arm to the elbow, where
+# the D and T loops meet: the L stands on its anticodon, the acceptor arm across the top.
+frame:
+  strategy: principal
+  up_from: [anticodon]
+  up_toward: [d-arm, t-arm]
+
+measures: {}
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # From the CCA end, down the top bar of the L, tilted 17° from above: head-on, the
+  # CCA end is nearest the camera and perspective pushed it out of the frame.
+  - { id: down-the-top-arm, label: "Down the top arm", kind: elevation, direction: [1, 0.3, 0], up: [0, 1, 0] }
+
+orbit: { steps: 8 }

@@ -1,0 +1,60 @@
+title: ARN de transferencia
+subtitle: El adaptador que une cada codón con su aminoácido
+habitat: Citoplasma · todas las células vivas
+wonder:
+  text: Este mismo ARNt de levadura fue el primer ARN cuya forma en 3D se determinó átomo por átomo, en 1974.
+variants:
+  yeast-phe:
+    label: ARNt de levadura para la fenilalanina
+views:
+  side:
+    label: Lateral
+  down-the-top-arm:
+    label: A lo largo del brazo superior
+parts:
+  acceptor-stem:
+    name: brazo aceptor
+    note: Los dos extremos de la cadena, emparejados
+  cca-end:
+    name: extremo CCA
+    note: El aminoácido se une a la última A
+  d-arm:
+    name: brazo D
+    note: Debe su nombre a la dihidrouridina, una base poco común de su bucle
+  anticodon-arm:
+    name: brazo del anticodón
+    note: Lleva el anticodón en la punta
+  anticodon:
+    name: anticodón
+    note: 'Aquí, GAA: se empareja con los codones UUC y UUU, los de la fenilalanina'
+  variable-loop:
+    name: bucle variable
+    note: Su longitud cambia de un ARNt a otro
+  t-arm:
+    name: brazo T
+    note: Debe su nombre a la ribotimidina (T), una base poco común de su bucle
+  ions:
+    name: iones metálicos
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+tour:
+  not-a-cloverleaf:
+    title: ¿Trébol o L?
+    text: 'Una sola cadena de 76 nucleótidos se pliega sobre sí misma en cuatro brazos: el {acceptor-stem}, el {d-arm}, el {anticodon-arm} y el {t-arm}. Los libros de texto suelen dibujarlos como un trébol plano.'
+    predict:
+      question: ¿Qué forma tiene un ARNt real en tres dimensiones?
+      options:
+      - Un trébol plano
+      - Una L
+      - Una varilla recta
+      - Un anillo cerrado
+      reveal: Una L. El trébol es un mapa de qué bases se emparejan. En 3D, el brazo aceptor se apila sobre el brazo T y forma una barra de la L; el brazo D se apila sobre el del anticodón y forma la otra, y los bucles D y T se traban en la esquina.
+  two-ends:
+    title: Dos extremos clave
+    text: Abajo, el {anticodon} se empareja con un codón del ARNm. Al final de la barra superior, el {cca-end} lleva el aminoácido. La L los mantiene a unos 7 nm de distancia, así que un solo ARNt llega desde la subunidad pequeña del ribosoma, donde se leen los codones, hasta la subunidad grande, donde se forman los enlaces peptídicos.
+  one-long-helix:
+    title: Una hélice larga
+    text: 'Mirando a lo largo de la barra superior desde el {cca-end}: el {acceptor-stem} y el {t-arm} se apilan uno tras otro en una sola doble hélice continua, con el {anticodon-arm} colgando debajo.'

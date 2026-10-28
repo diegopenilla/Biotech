@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna",
+ "number": 58,
+ "title": "ARN de transfert",
+ "subtitle": "L’adaptateur qui associe chaque codon à son acide aminé",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Acide nucléique"
+  },
+  {
+   "id": "translation",
+   "label": "Traduction"
+  }
+ ],
+ "wonder": {
+  "text": "Cet ARNt de levure est le premier ARN dont la forme en 3D a été établie atome par atome, en 1974.",
+  "fact": "trna_first_rna_structure"
+ },
+ "habitat": "Cytoplasme · toutes les cellules vivantes",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polymérase II",
+   "status": "available"
+  }
+ ],
+ "default_variant": "yeast-phe",
+ "variants": [
+  {
+   "id": "yeast-phe",
+   "label": "ARNt de levure pour la phénylalanine",
+   "organism": "saccharomyces_cerevisiae",
+   "pdb": "1EHZ",
+   "pack": "packs/trna/yeast-phe/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "acceptor-stem",
+   "name": "tige acceptrice",
+   "short": null,
+   "note": "Les deux extrémités de la chaîne, appariées",
+   "label": true,
+   "color": "#d65f7e"
+  },
+  {
+   "id": "cca-end",
+   "name": "extrémité CCA",
+   "short": null,
+   "note": "L’acide aminé est fixé sur le dernier A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "d-arm",
+   "name": "bras D",
+   "short": null,
+   "note": "Doit son nom à la dihydrouridine, une base inhabituelle de sa boucle",
+   "label": true,
+   "color": "#f2b6c6"
+  },
+  {
+   "id": "anticodon-arm",
+   "name": "bras de l’anticodon",
+   "short": null,
+   "note": "Porte l’anticodon à son extrémité",
+   "label": true,
+   "color": "#a77bc9"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticodon",
+   "short": null,
+   "note": "Ici GAA : il s’apparie aux codons UUC et UUU, ceux de la phénylalanine",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "variable-loop",
+   "name": "boucle variable",
+   "short": null,
+   "note": "Sa longueur varie d’un ARNt à l’autre",
+   "label": true,
+   "color": "#c9c0b4"
+  },
+  {
+   "id": "t-arm",
+   "name": "bras T",
+   "short": null,
+   "note": "Doit son nom à la ribothymidine (T), une base inhabituelle de sa boucle",
+   "label": true,
+   "color": "#e9a23b"
+  },
+  {
+   "id": "ions",
+   "name": "ions métalliques",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "trna_first_rna_structure": {
+   "statement": "L’ARNt de la phénylalanine de levure est le premier ARN dont la structure tridimensionnelle a été déterminée à l’échelle atomique (1974) : une molécule en forme de L.",
+   "source": {
+    "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
+    "doi": "10.1126/science.185.4149.435"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "down-the-top-arm",
+   "label": "Dans l’axe du bras supérieur"
+  }
+ ],
+ "tour": [
+  {
+   "id": "not-a-cloverleaf",
+   "view": "side",
+   "lod": 0,
+   "title": "Trèfle ou L ?",
+   "text": "Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat.",
+   "predict": {
+    "question": "Quelle forme a un vrai ARNt en trois dimensions ?",
+    "options": [
+     "Un trèfle à plat",
+     "Un L",
+     "Un bâtonnet droit",
+     "Un anneau fermé"
+    ],
+    "answer": 1,
+    "reveal": "Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin.",
+    "key": "c0856ae224d1"
+   }
+  },
+  {
+   "id": "two-ends",
+   "view": "side",
+   "lod": 0,
+   "title": "Deux extrémités clés",
+   "text": "En bas, l’{anticodon} s’apparie à un codon de l’ARNm. Au bout de la barre du haut, l’{cca-end} porte l’acide aminé. Le L les tient à environ 7 nm l’un de l’autre : un seul ARNt va ainsi de la petite sous-unité du ribosome, où les codons sont lus, à la grande sous-unité, où se forment les liaisons peptidiques."
+  },
+  {
+   "id": "one-long-helix",
+   "view": "down-the-top-arm",
+   "lod": 0,
+   "title": "Une longue hélice",
+   "text": "Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous."
+  }
+ ]
+}
