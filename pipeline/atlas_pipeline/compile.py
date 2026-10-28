@@ -61,6 +61,16 @@ def _localize(doc: dict, lang: str, kind: str, units) -> dict:
     return i18n.localize(doc, lang, kind, units)
 
 
+def _stop(stop: dict) -> dict:
+    """A tour stop; a question gets a key that identifies it in every language (the hash of its
+    English), so a learner's answer stays attached to the same question across languages."""
+    stop = dict(stop)
+    if stop.get("predict"):
+        pr = stop["predict"]
+        stop["predict"] = {**pr, "key": i18n.h("\x1f".join([pr["question"], *pr["options"], str(pr["answer"])]))}
+    return stop
+
+
 def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None) -> dict:
     return _localize(_source_entry(entry_id, packs_root), lang or locales()["source"], "entry", entry_units)
 
@@ -124,7 +134,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "facts": {fid: all_facts[fid] for fid in sorted(used_facts)},
         "default_view": text["default_view"],
         "views": [{"id": v["id"], "label": v["label"]} for v in rec.views],
-        "tour": text.get("tour", []),
+        "tour": [_stop(t) for t in text.get("tour", [])],
     }
 
 
@@ -134,6 +144,8 @@ def _source_index() -> dict:
     entries = []
     for e in codex()["entries"]:
         item = {"id": e["id"], "number": e["number"], "title": e["title"], "status": e["status"]}
+        if e.get("curriculum"):
+            item["curriculum"] = {fw: [str(g) for g in groups] for fw, groups in e["curriculum"].items()}
         if e["status"] == "available":
             default = entry_text(e["id"])["default_variant"]
             item["thumbnail"] = f"packs/{e['id']}/{default}/ink/side.svg"
@@ -154,6 +166,9 @@ def _source_index() -> dict:
         },
         "entries": entries,
         "chapters": codex().get("chapters", []),
+        # Course frameworks to browse the codex by (AP Biology units, NGSS, textbook chapters).
+        "curricula": [{"id": fw, "name": c["name"], "groups": [{"id": str(g), "title": t} for g, t in c["groups"].items()]}
+                      for fw, c in content.curricula().items()],
         # Landmarks for the log-scale ruler (molecules are measured from their own models).
         "scale": {fid: facts()[fid] for fid in yaml.safe_load((CONTENT / "facts" / "scale.yaml").read_text())["facts"]},
     }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
+import { TeacherSlips } from "./codex/TeacherSlips";
+import type { CodexIndex } from "./content/schema";
 import { loadEntry, loadIndex } from "./content/load";
 import { initI18n, t } from "./i18n";
 import { negotiate } from "./i18n/negotiate";
@@ -12,13 +14,17 @@ import { parseHash, syncHash } from "./state/urlHash";
  * restore the shared view from the hash, and render the page. Nothing here knows
  * which molecule it is showing: every entry is data under public/codex and public/packs.
  */
-async function boot(): Promise<CodexStore> {
+async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   const locale = negotiate(params.lang, navigator.languages ?? [navigator.language]);
   await initI18n(locale.id);
   document.documentElement.lang = locale.id;
   document.documentElement.dir = locale.dir;
   const lang = locale.id;
   const index = await loadIndex(lang);
+  if (params.teacher) {
+    document.title = t("app.title", { title: t("teacher.title") });
+    return { index };
+  }
   const hash = parseHash();
   const available = index.entries.filter((e) => e.status === "available").map((e) => e.id);
   const requested = params.entry ?? hash.entry;
@@ -39,6 +45,7 @@ async function boot(): Promise<CodexStore> {
       lod: params.lod ?? fromHash.lod,
       stop: params.stop ?? fromHash.stop,
       cam: params.view ? null : (fromHash.cam ?? null),
+      reviewing: params.review,
     },
     params.persist,
   );
@@ -47,17 +54,18 @@ async function boot(): Promise<CodexStore> {
   }
   if (params.ui) syncHash(store);
   (window.__atlas ??= {}).store = store;
-  return store;
+  return { store };
 }
 
 export function App() {
-  const [state, setState] = useState<{ store?: CodexStore; error?: string }>({});
+  const [state, setState] = useState<{ store?: CodexStore; index?: CodexIndex; error?: string }>({});
   useEffect(() => {
     boot()
-      .then((store) => setState({ store }))
+      .then((booted) => setState(booted))
       .catch((e: unknown) => setState({ error: String(e) }));
   }, []);
   if (state.error) return <div className="error">{t("app.error", { error: state.error })}</div>;
+  if (state.index && !state.store) return <TeacherSlips index={state.index} />;
   if (!state.store) return <div className="loading">{t("app.loading")}</div>;
   return params.ui ? <CodexPage store={state.store} /> : <BareSpecimen store={state.store} />;
 }

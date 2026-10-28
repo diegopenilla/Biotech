@@ -20,8 +20,21 @@ export function Contents({ store }: { store: CodexStore }) {
   const current = store((s) => s.entry.id);
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
+  // "chapters" or a course framework id: AP Biology units, NGSS, textbook chapters.
+  const [by, setBy] = useState("chapters");
 
   const groups = useMemo(() => {
+    const byNumber = (a: IndexEntry, b: IndexEntry) => a.number - b.number;
+    const fw = index.curricula.find((c) => c.id === by);
+    if (fw) {
+      const tagged = fw.groups.map((g) => ({
+        id: g.id,
+        title: g.title,
+        entries: index.entries.filter((e) => e.curriculum?.[fw.id]?.includes(g.id)).sort(byNumber),
+      }));
+      const untagged = index.entries.filter((e) => !e.curriculum?.[fw.id]?.length).sort(byNumber);
+      return [...tagged, ...(untagged.length ? [{ id: "untagged", title: t("contents.untagged"), entries: untagged }] : [])];
+    }
     const byId = new Map(index.entries.map((e) => [e.id, e]));
     const inChapter = new Set(index.chapters.flatMap((c) => c.entries));
     const rest = index.entries.filter((e) => !inChapter.has(e.id)).sort((a, b) => a.number - b.number);
@@ -35,7 +48,7 @@ export function Contents({ store }: { store: CodexStore }) {
         ? [{ id: "more", title: t(index.chapters.length ? "contents.more" : "contents.all"), entries: rest }]
         : []),
     ];
-  }, [index]);
+  }, [index, by]);
 
   // Accent- and case-insensitive; a bare number finds its entry ("12" or "012").
   const q = fold(query.trim());
@@ -73,6 +86,19 @@ export function Contents({ store }: { store: CodexStore }) {
                 ×
               </button>
             </header>
+            {index.curricula.length > 0 && (
+              <label className="contents-browse">
+                <span>{t("contents.browse")}</span>
+                <select value={by} onChange={(e) => setBy(e.target.value)}>
+                  <option value="chapters">{t("contents.byChapter")}</option>
+                  {index.curricula.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <input
               type="search"
               value={query}

@@ -94,31 +94,88 @@
    "id": "cell",
    "number": 1,
    "title": "Animal cell",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2"
+    ],
+    "ngss": [
+     "HS-LS1-2"
+    ],
+    "campbell-12e": [
+     "6"
+    ]
+   }
   },
   {
    "id": "mitochondrion",
    "number": 12,
    "title": "Mitochondrion",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "6",
+     "9"
+    ]
+   }
   },
   {
    "id": "crista",
    "number": 13,
    "title": "Crista",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "electron-transport-chain",
    "number": 46,
    "title": "Electron transport chain",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "atp-synthase",
    "number": 47,
    "title": "ATP synthase",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   },
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
@@ -126,13 +183,37 @@
    "number": 60,
    "title": "Ribosome",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
    "thumbnail": "packs/ribosome/ecoli/ink/side.svg"
   },
   {
    "id": "chloroplast",
    "number": 88,
    "title": "Chloroplast",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-5"
+    ],
+    "campbell-12e": [
+     "6",
+     "10"
+    ]
+   }
   }
  ],
  "chapters": [
@@ -144,6 +225,90 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  }
+ ],
+ "curricula": [
+  {
+   "id": "ap-bio",
+   "name": "AP Biology",
+   "groups": [
+    {
+     "id": "1",
+     "title": "Unit 1 · Chemistry of life"
+    },
+    {
+     "id": "2",
+     "title": "Unit 2 · Cell structure and function"
+    },
+    {
+     "id": "3",
+     "title": "Unit 3 · Cellular energetics"
+    },
+    {
+     "id": "4",
+     "title": "Unit 4 · Cell communication and cell cycle"
+    },
+    {
+     "id": "5",
+     "title": "Unit 5 · Heredity"
+    },
+    {
+     "id": "6",
+     "title": "Unit 6 · Gene expression and regulation"
+    },
+    {
+     "id": "7",
+     "title": "Unit 7 · Natural selection"
+    },
+    {
+     "id": "8",
+     "title": "Unit 8 · Ecology"
+    }
+   ]
+  },
+  {
+   "id": "campbell-12e",
+   "name": "Campbell Biology (12th ed.)",
+   "groups": [
+    {
+     "id": "6",
+     "title": "Ch. 6 · A tour of the cell"
+    },
+    {
+     "id": "9",
+     "title": "Ch. 9 · Cellular respiration"
+    },
+    {
+     "id": "10",
+     "title": "Ch. 10 · Photosynthesis"
+    },
+    {
+     "id": "17",
+     "title": "Ch. 17 · From gene to protein"
+    }
+   ]
+  },
+  {
+   "id": "ngss",
+   "name": "NGSS",
+   "groups": [
+    {
+     "id": "HS-LS1-1",
+     "title": "HS-LS1-1 · DNA codes for the proteins that do the cell's work"
+    },
+    {
+     "id": "HS-LS1-2",
+     "title": "HS-LS1-2 · Levels of organisation, from molecules to organisms"
+    },
+    {
+     "id": "HS-LS1-5",
+     "title": "HS-LS1-5 · Photosynthesis stores light energy in sugar"
+    },
+    {
+     "id": "HS-LS1-7",
+     "title": "HS-LS1-7 · Cellular respiration releases energy from food"
+    }
    ]
   }
  ],

@@ -37,7 +37,26 @@
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
-   "scale.hela_cell_diameter.label"
+   "scale.hela_cell_diameter.label",
+   "curricula.ap-bio.name",
+   "curricula.ap-bio.groups.1",
+   "curricula.ap-bio.groups.2",
+   "curricula.ap-bio.groups.3",
+   "curricula.ap-bio.groups.4",
+   "curricula.ap-bio.groups.5",
+   "curricula.ap-bio.groups.6",
+   "curricula.ap-bio.groups.7",
+   "curricula.ap-bio.groups.8",
+   "curricula.campbell-12e.name",
+   "curricula.campbell-12e.groups.6",
+   "curricula.campbell-12e.groups.9",
+   "curricula.campbell-12e.groups.10",
+   "curricula.campbell-12e.groups.17",
+   "curricula.ngss.name",
+   "curricula.ngss.groups.HS-LS1-1",
+   "curricula.ngss.groups.HS-LS1-2",
+   "curricula.ngss.groups.HS-LS1-5",
+   "curricula.ngss.groups.HS-LS1-7"
   ]
  },
  "locales": [
@@ -128,31 +147,88 @@
    "id": "cell",
    "number": 1,
    "title": "Cellule animale",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2"
+    ],
+    "ngss": [
+     "HS-LS1-2"
+    ],
+    "campbell-12e": [
+     "6"
+    ]
+   }
   },
   {
    "id": "mitochondrion",
    "number": 12,
    "title": "Mitochondrie",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "6",
+     "9"
+    ]
+   }
   },
   {
    "id": "crista",
    "number": 13,
    "title": "Crête",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "electron-transport-chain",
    "number": 46,
    "title": "Chaîne de transport des électrons",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "atp-synthase",
    "number": 47,
    "title": "ATP synthase",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   },
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
@@ -160,13 +236,37 @@
    "number": 60,
    "title": "Ribosome",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
    "thumbnail": "packs/ribosome/ecoli/ink/side.svg"
   },
   {
    "id": "chloroplast",
    "number": 88,
    "title": "Chloroplaste",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-5"
+    ],
+    "campbell-12e": [
+     "6",
+     "10"
+    ]
+   }
   }
  ],
  "chapters": [
@@ -178,6 +278,90 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  }
+ ],
+ "curricula": [
+  {
+   "id": "ap-bio",
+   "name": "AP Biology",
+   "groups": [
+    {
+     "id": "1",
+     "title": "Unité 1 · Chimie du vivant"
+    },
+    {
+     "id": "2",
+     "title": "Unité 2 · Structure et fonction de la cellule"
+    },
+    {
+     "id": "3",
+     "title": "Unité 3 · Énergétique cellulaire"
+    },
+    {
+     "id": "4",
+     "title": "Unité 4 · Communication cellulaire et cycle cellulaire"
+    },
+    {
+     "id": "5",
+     "title": "Unité 5 · Hérédité"
+    },
+    {
+     "id": "6",
+     "title": "Unité 6 · Expression et régulation des gènes"
+    },
+    {
+     "id": "7",
+     "title": "Unité 7 · Sélection naturelle"
+    },
+    {
+     "id": "8",
+     "title": "Unité 8 · Écologie"
+    }
+   ]
+  },
+  {
+   "id": "campbell-12e",
+   "name": "Campbell Biology (12e éd.)",
+   "groups": [
+    {
+     "id": "6",
+     "title": "Chap. 6 · Visite de la cellule"
+    },
+    {
+     "id": "9",
+     "title": "Chap. 9 · Respiration cellulaire"
+    },
+    {
+     "id": "10",
+     "title": "Chap. 10 · Photosynthèse"
+    },
+    {
+     "id": "17",
+     "title": "Chap. 17 · Du gène à la protéine"
+    }
+   ]
+  },
+  {
+   "id": "ngss",
+   "name": "NGSS",
+   "groups": [
+    {
+     "id": "HS-LS1-1",
+     "title": "HS-LS1-1 · L’ADN code les protéines qui font le travail de la cellule"
+    },
+    {
+     "id": "HS-LS1-2",
+     "title": "HS-LS1-2 · Niveaux d’organisation, des molécules aux organismes"
+    },
+    {
+     "id": "HS-LS1-5",
+     "title": "HS-LS1-5 · La photosynthèse stocke l’énergie lumineuse dans les sucres"
+    },
+    {
+     "id": "HS-LS1-7",
+     "title": "HS-LS1-7 · La respiration cellulaire libère l’énergie des aliments"
+    }
    ]
   }
  ],

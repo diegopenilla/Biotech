@@ -4,6 +4,8 @@ import { fitLabel, labelColumn, layoutLabels, type LabelInput } from "./labels";
 
 /** Space kept between a label and the canvas edge, px. */
 const EDGE = 8;
+/** Size of the second-language line relative to the label. */
+const ALT_SCALE = 0.8;
 
 /**
  * Handwritten labels in the specimen's margins with ink leader lines to their parts.
@@ -23,6 +25,8 @@ export function LeaderLabels({
   const hovered = store((s) => s.hovered);
   const selected = store((s) => s.selected);
   const orbiting = store((s) => s.orbiting);
+  const reviewing = store((s) => s.reviewing);
+  const alt = store((s) => s.alt);
   const narrow = width < 560;
   // Names are measured with the labels' own font (a hidden probe label), once fonts have loaded.
   const probe = useRef<SVGTextElement>(null);
@@ -36,25 +40,35 @@ export function LeaderLabels({
     const lineBox = el ? ((el.textContent = "Hg"), el.getBBox().height) : 0;
     const fontSize = el ? parseFloat(getComputedStyle(el).fontSize) : 0;
     const fitted = labels.map((l) => {
-      if (!el) return { ...l, lines: [l.text], small: false };
+      if (!el) return { ...l, lines: [l.text], small: false, altLine: null };
       const measure = (s: string) => ((el.textContent = s), el.getComputedTextLength());
       const fit = fitLabel(l.text, l.short, column - EDGE - 4, measure);
-      const height = (lineBox + (fit.lines.length - 1) * 1.1 * fontSize) * (fit.small ? 0.85 : 1);
-      return { ...l, ...fit, height };
+      let height = (lineBox + (fit.lines.length - 1) * 1.1 * fontSize) * (fit.small ? 0.85 : 1);
+      // Bilingual mode: the second language's name on one more, smaller line (cut to fit).
+      const second = alt?.parts.find((p) => p.id === l.part);
+      let altLine: string | null = null;
+      if (second) {
+        const max = (column - EDGE - 4) / ALT_SCALE;
+        altLine = second.short && measure(second.name) > max ? second.short : second.name;
+        while (altLine.length > 1 && measure(altLine) > max) altLine = `${altLine.slice(0, -2)}…`;
+        height += 1.1 * fontSize * ALT_SCALE;
+      }
+      return { ...l, ...fit, height, lines: altLine ? [...fit.lines, altLine] : fit.lines, altLine };
     });
-    const small = new Map(fitted.map((l) => [l.part, l.small]));
+    const extras = new Map(fitted.map((l) => [l.part, { small: l.small, alt: l.altLine !== null }]));
     return layoutLabels(fitted, { width, height, column, gap: narrow ? 20 : 24, margin: 56 }).map((l) => ({
       ...l,
-      small: small.get(l.part) ?? false,
+      small: extras.get(l.part)?.small ?? false,
+      alt: extras.get(l.part)?.alt ?? false,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- fontsReady: re-measure once fonts load
-  }, [labels, width, height, narrow, fontsReady]);
+  }, [labels, width, height, narrow, fontsReady, alt]);
   const lit = hovered ?? selected;
   const { hover, toggle } = store.getState();
 
   return (
     <svg
-      className={`leaders${orbiting || !labels ? " hidden" : ""}`}
+      className={`leaders${orbiting || reviewing || !labels ? " hidden" : ""}`}
       width={width}
       height={height}
       data-labels={labels ? placed.length : ""}
@@ -79,13 +93,22 @@ export function LeaderLabels({
             <line x1={l.x} y1={l.y} x2={l.ax} y2={l.ay} pathLength={1} />
             <circle cx={l.ax} cy={l.ay} r={2.4} />
             <text x={tx} y={l.y} textAnchor={l.side === "left" ? "end" : "start"} className={l.small ? "small" : undefined}>
-              {lines.map((line, i) => (
+              {lines.map((line, i) => {
+                const isAlt = l.alt && i === lines.length - 1;
                 // Lines are centred on the anchor height: 1.1em apart, 0.32em puts the middle on y.
-                <tspan key={i} x={tx} dy={i === 0 ? `${0.32 - (lines.length - 1) * 0.55}em` : "1.1em"}>
-                  {line}
-                </tspan>
-              ))}
-              {lines.join(" ") !== l.text && <title>{l.text}</title>}
+                return (
+                  <tspan
+                    key={i}
+                    x={tx}
+                    dy={i === 0 ? `${0.32 - (lines.length - 1) * 0.55}em` : "1.1em"}
+                    className={isAlt ? "alt" : undefined}
+                    lang={isAlt ? alt?.lang : undefined}
+                  >
+                    {line}
+                  </tspan>
+                );
+              })}
+              {(l.alt ? lines.slice(0, -1) : lines).join(" ") !== l.text && <title>{l.text}</title>}
             </text>
           </g>
         );

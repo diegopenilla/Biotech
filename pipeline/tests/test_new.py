@@ -21,7 +21,7 @@ from atlas_pipeline.measures import generic
 from atlas_pipeline.new import scaffold
 from independent import independent_heavy_atoms
 
-CACHES = (content.palette, content.facts, content.codex, content.recipe, content.entry_text)
+CACHES = (content.palette, content.facts, content.codex, content.recipe, content.entry_text, content.curricula)
 
 
 @pytest.fixture

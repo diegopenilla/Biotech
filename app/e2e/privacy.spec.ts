@@ -12,7 +12,7 @@ import { openView } from "./helpers";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-const ALLOWED_KEYS = ["codex:v1"];
+const ALLOWED_KEYS = ["codex:v2"];
 
 function watch(page: Page) {
   const offsite: string[] = [];

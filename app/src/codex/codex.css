@@ -471,7 +471,7 @@ a {
 }
 
 .part .swatch {
-  grid-row: span 2;
+  grid-row: span 3;
   margin-top: 4px;
 }
 
@@ -1188,4 +1188,280 @@ a.entry-card:hover {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+}
+
+/* ---- field journal -------------------------------------------------------------- */
+
+.journal {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.journal h3 {
+  margin: 0 0 6px;
+}
+
+.journal-status {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+
+.journal button,
+.review button.review-next,
+.review button.review-back {
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.journal button.journal-review,
+.review button.review-next {
+  border-color: var(--sanguine);
+  color: var(--sanguine);
+}
+
+.journal-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.journal-file label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.journal-file input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.journal-file label:focus-within {
+  outline: 2px solid var(--sanguine);
+  outline-offset: 2px;
+}
+
+.journal-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.slip {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--ink-2);
+  border-radius: 6px;
+}
+
+.slip p {
+  margin: 0;
+}
+
+.slip code {
+  display: block;
+  margin: 6px 0;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+
+.slip .hint {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.review h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.review-count {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.review .q {
+  font-family: var(--hand);
+  font-size: 22px;
+  margin: 8px 0 12px;
+}
+
+.review .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review .options button {
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.review .options button.right {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+.review .options button.wrong {
+  border-color: var(--sanguine);
+  background: color-mix(in srgb, var(--sanguine) 12%, transparent);
+}
+
+.review-feedback {
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.review .reveal {
+  font-family: var(--hand);
+  font-size: 19px;
+}
+
+.review button.review-back.quiet {
+  display: block;
+  margin-top: 24px;
+  border: none;
+  padding: 0;
+  color: var(--ink-2);
+  text-decoration: underline;
+}
+
+/* ---- teacher page ---------------------------------------------------------------- */
+
+.teacher {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.teacher h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.teacher-paste {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+}
+
+.teacher-paste textarea {
+  width: 100%;
+  font: 15px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.teacher table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.teacher caption {
+  text-align: start;
+  color: var(--ink-2);
+  padding-bottom: 6px;
+}
+
+.teacher th,
+.teacher td {
+  text-align: start;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.teacher tr.invalid td {
+  color: var(--sanguine);
+}
+
+/* ---- bilingual mode ------------------------------------------------------------- */
+
+.part .alt {
+  grid-column: 2;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--sepia);
+}
+
+.leader-label tspan.alt {
+  font-size: 0.8em;
+  fill: var(--sepia);
+}
+
+.language.second select {
+  max-width: 9.5em;
+  text-overflow: ellipsis;
+}
+
+/* ---- contents: browse by course ------------------------------------------------------ */
+
+.contents-browse {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.contents-browse select {
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+}
+
+/* ---- how do we know? ---------------------------------------------------------- */
+
+.provenance {
+  margin-top: 10px;
+}
+
+.provenance summary {
+  cursor: pointer;
+  color: var(--sanguine);
+}
+
+.provenance h4 {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.provenance p,
+.provenance ul {
+  margin: 4px 0;
+}
+
+.provenance ul {
+  padding-inline-start: 18px;
 }

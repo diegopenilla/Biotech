@@ -18,7 +18,7 @@ from atlas_pipeline.compile import compile_entry, compile_index
 from atlas_pipeline.content import ContentError
 
 CACHES = (content.palette, content.facts, content.codex, content.recipe, content.entry_text, content.types_vocab,
-          content.locales, i18n.source_units, i18n.translations)
+          content.locales, content.curricula, i18n.source_units, i18n.translations)
 LANGS = i18n.translated_locales()
 
 

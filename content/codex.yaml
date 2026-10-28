@@ -1,15 +1,16 @@
 # The codex registry: every entry's stable number and whether it can be opened yet.
 # Locked entries are listed by name but greyed out (not yet openable) in the Contents
 # and related links. An available entry needs content/entries/<id>/{entry,recipe}.yaml.
+# `curriculum` lists the course units an entry supports (frameworks in content/curricula/).
 
 entries:
-  - { id: cell, number: 1, title: "Animal cell", status: locked }
-  - { id: mitochondrion, number: 12, title: "Mitochondrion", status: locked }
-  - { id: crista, number: 13, title: "Crista", status: locked }
-  - { id: electron-transport-chain, number: 46, title: "Electron transport chain", status: locked }
-  - { id: atp-synthase, number: 47, title: "ATP synthase", status: available }
-  - { id: ribosome, number: 60, title: "Ribosome", status: available }
-  - { id: chloroplast, number: 88, title: "Chloroplast", status: locked }
+  - { id: cell, number: 1, title: "Animal cell", status: locked, curriculum: { ap-bio: ["2"], ngss: [HS-LS1-2], campbell-12e: ["6"] } }
+  - { id: mitochondrion, number: 12, title: "Mitochondrion", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-7], campbell-12e: ["6", "9"] } }
+  - { id: crista, number: 13, title: "Crista", status: locked, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
+  - { id: electron-transport-chain, number: 46, title: "Electron transport chain", status: locked, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
+  - { id: atp-synthase, number: 47, title: "ATP synthase", status: available, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
+  - { id: ribosome, number: 60, title: "Ribosome", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1], campbell-12e: ["17"] } }
+  - { id: chloroplast, number: 88, title: "Chloroplast", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-5], campbell-12e: ["6", "10"] } }
 
 chapters:
   - id: powerhouse

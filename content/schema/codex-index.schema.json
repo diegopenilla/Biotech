@@ -145,6 +145,18 @@
      },
      "thumbnail": {
       "type": "string"
+     },
+     "curriculum": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string"
+      },
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
      }
     },
     "required": [
@@ -178,6 +190,45 @@
      "id",
      "title",
      "entries"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "curricula": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "groups": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "title"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "groups"
     ],
     "additionalProperties": false
    }
@@ -296,6 +347,7 @@
   "palette",
   "entries",
   "chapters",
+  "curricula",
   "scale"
  ],
  "additionalProperties": false

@@ -89,11 +89,24 @@ Leader labels fit their margin column in this order:
 4. 85% size;
 5. an ellipsis, with the full name in the tooltip.
 
+## Learning on the page
+
+- **Field journal.** Every part a learner finds, and every question they answer, becomes a review card. Cards come back on a Leitner schedule: the same day, then 1, 3, 7 and 21 days. "Which part is lit up?" hides the names and lights the part, with distractors drawn from the same entry. No authoring is needed. `?review=1` opens the review.
+- **Completion slip.** Finishing a tour gives a 20-character code holding the entry, stops, right answers, parts found and the day, with no name. A teacher pastes codes into `?teacher=1` to read them; nothing leaves the device.
+- **Bilingual mode.** "Also show a second language" puts the second language's part names under the first, in the parts list, the leader labels and the live-word tooltips.
+- **How do we know?** Each entry's sources line opens a drawer: the experiment, what was measured on the model (and how), and every cited paper.
+- **Browse by course.** Contents groups entries by AP Biology unit, NGSS performance expectation or Campbell chapter (`content/curricula/`, tagged in `codex.yaml`).
+- **Progress stays on the device** (`localStorage` `codex:v2`; `app/src/state/progress.ts`):
+  - each part is validated separately;
+  - unreadable data is backed up before anything overwrites it;
+  - writes merge with other tabs;
+  - "Save progress to a file" and "Load progress from a file" move it to another device without an account.
+
 ## Privacy
 
 The free app is for every age, including children under 13, so it is private by construction:
 - It makes no request to any other origin.
-- It sets no cookies and keeps only discoveries in `localStorage` (none with `?persist=0`).
+- It sets no cookies and keeps only the learner's progress in `localStorage` (none with `?persist=0`).
 - It sends no referrer with outbound citation links.
 
 `app/public/_headers` enforces this in production with a Content-Security-Policy, and `e2e/privacy.spec.ts` checks it against the production build (`vite preview` serves the same headers).

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { t } from "../i18n";
+import { loadEntry } from "../content/load";
+import { currentLang, t } from "../i18n";
 import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
@@ -20,9 +21,28 @@ function usePackMolecule(store: CodexStore) {
   return useMolecule(pack);
 }
 
+/** Bilingual mode: fetch this entry in the learner's second language, if they chose one. */
+function useSecondLanguage(store: CodexStore) {
+  const second = store((s) => s.progress.settings.second);
+  const offered = store((s) => s.index.locales.some((l) => l.id === second));
+  const id = store((s) => s.entry.id);
+  const setAlt = store((s) => s.setAlt);
+  useEffect(() => {
+    if (!second || !offered || second === currentLang()) return setAlt(null);
+    let live = true;
+    loadEntry(id, second)
+      .then((alt) => live && setAlt(alt))
+      .catch(() => live && setAlt(null));
+    return () => {
+      live = false;
+    };
+  }, [second, offered, id, setAlt]);
+}
+
 /** A codex entry as a two-page spread: ledger on the left, living specimen on the right. */
 export function CodexPage({ store }: { store: CodexStore }) {
   const { molecule, error } = usePackMolecule(store);
+  useSecondLanguage(store);
   const [sheetOpen, setSheetOpen] = useState(false);
   const turn = store((s) => s.turn);
   const select = store((s) => s.select);

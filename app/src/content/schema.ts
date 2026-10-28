@@ -73,8 +73,17 @@ export const CodexIndexSchema = z.strictObject({
     colors: z.record(z.string(), hex),
     labels: z.record(z.string(), z.string()),
   }),
-  entries: z.array(RegistryRef.extend({ thumbnail: z.string().optional() })),
+  entries: z.array(
+    RegistryRef.extend({
+      thumbnail: z.string().optional(),
+      /** Course units the entry supports, by framework id ("ap-bio": ["3"]). */
+      curriculum: z.record(z.string(), z.array(z.string())).optional(),
+    }),
+  ),
   chapters: z.array(z.strictObject({ id: z.string(), title: z.string(), entries: z.array(z.string()) })),
+  curricula: z.array(
+    z.strictObject({ id: z.string(), name: z.string(), groups: z.array(z.strictObject({ id: z.string(), title: z.string() })) }),
+  ),
   scale: z.record(z.string(), FactSchema),
 });
 export type CodexIndex = z.infer<typeof CodexIndexSchema>;
@@ -84,6 +93,8 @@ const Predict = z.strictObject({
   options: z.array(z.string()).min(2),
   answer: z.number().int().min(0),
   reveal: z.string(),
+  /** Identifies the question in every language (a hash of its English): answers are stored by it. */
+  key: z.string(),
 });
 
 export const EntrySchema = z.strictObject({

@@ -37,7 +37,26 @@
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
-   "scale.hela_cell_diameter.label"
+   "scale.hela_cell_diameter.label",
+   "curricula.ap-bio.name",
+   "curricula.ap-bio.groups.1",
+   "curricula.ap-bio.groups.2",
+   "curricula.ap-bio.groups.3",
+   "curricula.ap-bio.groups.4",
+   "curricula.ap-bio.groups.5",
+   "curricula.ap-bio.groups.6",
+   "curricula.ap-bio.groups.7",
+   "curricula.ap-bio.groups.8",
+   "curricula.campbell-12e.name",
+   "curricula.campbell-12e.groups.6",
+   "curricula.campbell-12e.groups.9",
+   "curricula.campbell-12e.groups.10",
+   "curricula.campbell-12e.groups.17",
+   "curricula.ngss.name",
+   "curricula.ngss.groups.HS-LS1-1",
+   "curricula.ngss.groups.HS-LS1-2",
+   "curricula.ngss.groups.HS-LS1-5",
+   "curricula.ngss.groups.HS-LS1-7"
   ]
  },
  "locales": [
@@ -128,31 +147,88 @@
    "id": "cell",
    "number": 1,
    "title": "Tierische Zelle",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2"
+    ],
+    "ngss": [
+     "HS-LS1-2"
+    ],
+    "campbell-12e": [
+     "6"
+    ]
+   }
   },
   {
    "id": "mitochondrion",
    "number": 12,
    "title": "Mitochondrium",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "6",
+     "9"
+    ]
+   }
   },
   {
    "id": "crista",
    "number": 13,
    "title": "Crista",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "electron-transport-chain",
    "number": 46,
    "title": "Elektronentransportkette",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   }
   },
   {
    "id": "atp-synthase",
    "number": 47,
    "title": "ATP-Synthase",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-7"
+    ],
+    "campbell-12e": [
+     "9"
+    ]
+   },
    "thumbnail": "packs/atp-synthase/bovine/ink/side.svg"
   },
   {
@@ -160,13 +236,37 @@
    "number": 60,
    "title": "Ribosom",
    "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "17"
+    ]
+   },
    "thumbnail": "packs/ribosome/ecoli/ink/side.svg"
   },
   {
    "id": "chloroplast",
    "number": 88,
    "title": "Chloroplast",
-   "status": "locked"
+   "status": "locked",
+   "curriculum": {
+    "ap-bio": [
+     "2",
+     "3"
+    ],
+    "ngss": [
+     "HS-LS1-5"
+    ],
+    "campbell-12e": [
+     "6",
+     "10"
+    ]
+   }
   }
  ],
  "chapters": [
@@ -178,6 +278,90 @@
     "mitochondrion",
     "crista",
     "atp-synthase"
+   ]
+  }
+ ],
+ "curricula": [
+  {
+   "id": "ap-bio",
+   "name": "AP Biology",
+   "groups": [
+    {
+     "id": "1",
+     "title": "Einheit 1 · Chemie des Lebens"
+    },
+    {
+     "id": "2",
+     "title": "Einheit 2 · Bau und Funktion der Zelle"
+    },
+    {
+     "id": "3",
+     "title": "Einheit 3 · Energiestoffwechsel der Zelle"
+    },
+    {
+     "id": "4",
+     "title": "Einheit 4 · Zellkommunikation und Zellzyklus"
+    },
+    {
+     "id": "5",
+     "title": "Einheit 5 · Vererbung"
+    },
+    {
+     "id": "6",
+     "title": "Einheit 6 · Genexpression und Genregulation"
+    },
+    {
+     "id": "7",
+     "title": "Einheit 7 · Natürliche Selektion"
+    },
+    {
+     "id": "8",
+     "title": "Einheit 8 · Ökologie"
+    }
+   ]
+  },
+  {
+   "id": "campbell-12e",
+   "name": "Campbell Biologie (12. Aufl.)",
+   "groups": [
+    {
+     "id": "6",
+     "title": "Kap. 6 · Ein Rundgang durch die Zelle"
+    },
+    {
+     "id": "9",
+     "title": "Kap. 9 · Zellatmung"
+    },
+    {
+     "id": "10",
+     "title": "Kap. 10 · Fotosynthese"
+    },
+    {
+     "id": "17",
+     "title": "Kap. 17 · Vom Gen zum Protein"
+    }
+   ]
+  },
+  {
+   "id": "ngss",
+   "name": "NGSS",
+   "groups": [
+    {
+     "id": "HS-LS1-1",
+     "title": "HS-LS1-1 · Die DNA codiert die Proteine, die die Arbeit der Zelle leisten"
+    },
+    {
+     "id": "HS-LS1-2",
+     "title": "HS-LS1-2 · Organisationsebenen, von Molekülen bis zu Organismen"
+    },
+    {
+     "id": "HS-LS1-5",
+     "title": "HS-LS1-5 · Die Fotosynthese speichert Lichtenergie in Zucker"
+    },
+    {
+     "id": "HS-LS1-7",
+     "title": "HS-LS1-7 · Die Zellatmung setzt Energie aus der Nahrung frei"
+    }
    ]
   }
  ],

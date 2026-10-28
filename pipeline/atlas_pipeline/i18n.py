@@ -17,6 +17,7 @@ Translations overlay the English source, keyed by *source unit*: "<doc>:<path>",
     palette      content/i18n/<lang>/palette.yaml       labels.<role>
     facts        content/i18n/<lang>/facts.yaml         <fact>.statement, <fact>.label
     types        content/i18n/<lang>/types.yaml         <type>
+    curricula    content/i18n/<lang>/curricula.yaml     <framework>.name, <framework>.groups.<id>
 
 content/i18n/<lang>/lock.yaml records, per translated unit, a hash of the English it was
 translated from (src), of the translation (tgt), its status and reviewer. Compiling:
@@ -106,6 +107,10 @@ def index_units(doc: dict) -> Iterator[Unit]:
         yield f"palette.labels.{key}", doc["palette"]["labels"], key
     for fid, fact in doc["scale"].items():
         yield from _fact_units(f"scale.{fid}", fact)
+    for fw in doc.get("curricula", []):
+        yield f"curricula.{fw['id']}.name", fw, "name"
+        for g in fw["groups"]:
+            yield f"curricula.{fw['id']}.groups.{g['id']}", g, "title"
 
 
 def _fact_units(prefix: str, fact: dict) -> Iterator[Unit]:
@@ -210,6 +215,9 @@ def source_units() -> dict[str, str]:
         if isinstance(f.get("label"), str):
             units[f"facts:{fid}.label"] = f["label"]
     units |= {f"types:{tid}": label for tid, label in content.types_vocab().items()}
+    for fw, c in content.curricula().items():
+        units[f"curricula:{fw}.name"] = c["name"]
+        units |= {f"curricula:{fw}.groups.{g}": title for g, title in c["groups"].items()}
     return units
 
 
@@ -230,6 +238,8 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
         return f"palette:{rest}"
     if head == "scale":
         return f"facts:{rest}"
+    if head == "curricula":
+        return f"curricula:{rest}"
     raise KeyError(path)
 
 
@@ -239,7 +249,7 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
 def _overlay_files(lang: str) -> dict[str, Path]:
     files = {f"entry/{eid}": content.CONTENT / "entries" / eid / "i18n" / f"{lang}.yaml"
              for eid in content.available_entries()}
-    for doc in ("codex", "palette", "facts", "types"):
+    for doc in ("codex", "palette", "facts", "types", "curricula"):
         files[doc] = content.CONTENT / "i18n" / lang / f"{doc}.yaml"
     return files
 

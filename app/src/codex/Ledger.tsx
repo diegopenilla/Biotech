@@ -6,10 +6,21 @@ import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { Contents, entryNumber } from "./Contents";
+import { FieldJournal, ReviewSession } from "./Journal";
 
 /** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
+  const reviewing = store((s) => s.reviewing);
+  if (reviewing) {
+    // Reviewing hides every part name on the page: the question is which part is lit up.
+    return (
+      <div className="ledger">
+        <EntryHeader store={store} entry={entry} />
+        <ReviewSession store={store} molecule={molecule} />
+      </div>
+    );
+  }
   return (
     <div className="ledger">
       <EntryHeader store={store} entry={entry} />
@@ -17,6 +28,7 @@ export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molec
       <Narrative store={store} />
       <StatsLedger entry={entry} molecule={molecule} />
       <PartsList store={store} molecule={molecule} />
+      <FieldJournal store={store} molecule={molecule} />
       <Sources entry={entry} molecule={molecule} />
     </div>
   );
@@ -38,7 +50,7 @@ function EntryHeader({ store, entry }: { store: CodexStore; entry: Entry }) {
     <header className="entry-header">
       <div className="entry-topline">
         <div className="entry-number">{entryNumber(entry.number)}</div>
-        <LanguageMenu index={index} />
+        <LanguageMenu store={store} index={index} />
         <Contents store={store} />
       </div>
       {entry.i18n.status !== "source" && entry.i18n.status !== "reviewed" && (
@@ -116,13 +128,14 @@ function Narrative({ store }: { store: CodexStore }) {
       <p>
         {pieces.map((p, i) => (typeof p === "string" ? p : <LiveWord key={i} store={store} part={p.part} text={p.text} />))}
       </p>
-      {here.predict && <MarginQuestion key={here.id} predict={here.predict} />}
+      {here.predict && <MarginQuestion key={here.id} store={store} stop={here.id} predict={here.predict} />}
     </section>
   );
 }
 
 function LiveWord({ store, part, text }: { store: CodexStore; part: string; text: string }) {
   const lit = store((s) => (s.hovered ?? s.selected) === part);
+  const alt = store((s) => s.alt?.parts.find((p) => p.id === part)?.name);
   const color = store((s) => s.entry.parts.find((p) => p.id === part)?.color ?? "#2b2118");
   const { hover, frame } = store.getState();
   return (
@@ -136,15 +149,19 @@ function LiveWord({ store, part, text }: { store: CodexStore; part: string; text
       onBlur={() => hover(null)}
       onClick={() => frame(part)}
       aria-label={t("tour.liveWord", { name: text })}
+      title={alt}
     >
       {text}
     </button>
   );
 }
 
-function MarginQuestion({ predict }: { predict: NonNullable<TourStop["predict"]> }) {
-  const [choice, setChoice] = useState<number | null>(null);
-  useEffect(() => setChoice(null), [predict]);
+function MarginQuestion({ store, stop, predict }: { store: CodexStore; stop: string; predict: NonNullable<TourStop["predict"]> }) {
+  // A question already answered on this device opens with that first answer shown.
+  const first = store((s) => s.progress.answers[s.entry.id]?.[stop]);
+  const answer = store((s) => s.answer);
+  const [choice, setChoice] = useState<number | null>(first?.key === predict.key ? first.choice : null);
+  useEffect(() => setChoice(first?.key === predict.key ? first.choice : null), [predict]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <aside className="margin-question">
       <p className="q">
@@ -157,7 +174,10 @@ function MarginQuestion({ predict }: { predict: NonNullable<TourStop["predict"]>
         {predict.options.map((o, i) => (
           <button
             key={i}
-            onClick={() => setChoice(i)}
+            onClick={() => {
+              setChoice(i);
+              answer(stop, predict.key, i, i === predict.answer);
+            }}
             aria-pressed={choice === i}
             className={choice === null ? "" : i === predict.answer ? "right" : i === choice ? "wrong" : ""}
           >
@@ -223,13 +243,14 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   const entry = store((s) => s.entry);
   const lit = store((s) => s.hovered ?? s.selected);
   const selected = store((s) => s.selected);
-  const found = store((s) => s.discovered[s.entry.id]);
+  const found = store((s) => s.progress.discovered[s.entry.id]);
   const { hover, toggle } = store.getState();
   const present = new Set(molecule?.meta.parts.filter((p) => p.atoms > 0).map((p) => p.id) ?? []);
   const parts = entry.parts.filter((p) => present.has(p.id));
   const discovered = parts.filter((p) => found?.includes(p.id)).length;
   const [confirming, setConfirming] = useState(false);
   const resetProgress = store((s) => s.resetProgress);
+  const alt = store((s) => s.alt);
   return (
     <section className="parts" aria-label={t("parts.label")}>
       <h3>
@@ -270,6 +291,11 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
             >
               <span className="swatch" style={{ background: p.color ?? undefined }} aria-hidden />
               <span className="name">{p.name}</span>
+              {alt && (
+                <span className="alt" lang={alt.lang}>
+                  {alt.parts.find((a) => a.id === p.id)?.name}
+                </span>
+              )}
               {p.note && <span className="note">{p.note}</span>}
             </button>
           </li>
@@ -297,6 +323,7 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
         {t("sources.doi")}
       </a>{" "}
       · <span lang="en" translate="no">{s.license}</span>
+      <Provenance entry={entry} molecule={molecule} />
       {entry.related.length > 0 && (
         <div className="related">
           <span>{t("sources.related")}</span>
@@ -317,11 +344,31 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
   );
 }
 
-/** The languages on offer; choosing one reloads the page in it, keeping the entry and the view. */
-function LanguageMenu({ index }: { index: CodexIndex }) {
+/**
+ * The languages on offer; choosing one reloads the page in it, keeping the entry and the view.
+ * "Also show" adds a second language's part names beside the first (bilingual mode), for
+ * learners studying in a language that is not their own.
+ */
+function LanguageMenu({ store, index }: { store: CodexStore; index: CodexIndex }) {
+  const second = store((s) => s.progress.settings.second ?? "");
+  const setSecond = store((s) => s.setSecondLanguage);
   if (index.locales.length < 2) return null;
   const lang = currentLang();
   return (
+    <>
+    <label className="language second">
+      <span className="sr">{t("entry.second")}</span>
+      <select value={second} onChange={(e) => setSecond(e.target.value || null)} title={t("entry.second")}>
+        <option value="">{t("entry.secondNone")}</option>
+        {index.locales
+          .filter((l) => l.id !== lang)
+          .map((l) => (
+            <option key={l.id} value={l.id} lang={l.id} translate="no">
+              + {l.name}
+            </option>
+          ))}
+      </select>
+    </label>
     <label className="language">
       <span className="sr">{t("entry.language")}</span>
       <select
@@ -339,5 +386,63 @@ function LanguageMenu({ index }: { index: CodexIndex }) {
         ))}
       </select>
     </label>
+    </>
+  );
+}
+
+/** "How do we know?": where the structure and every number on the page come from. */
+function Provenance({ entry, molecule }: { entry: Entry; molecule: Molecule }) {
+  const s = molecule.meta.source;
+  const measured = entry.stats.filter((st) => st.measure && molecule.meta.measures[st.measure]);
+  const cited = Object.entries(entry.facts);
+  return (
+    <details className="provenance">
+      <summary>{t("sources.how")}</summary>
+      <p>{t("sources.howModel")}</p>
+      <h4>{t("sources.howStructure")}</h4>
+      <p>
+        <a href={s.url} target="_blank" rel="noreferrer">
+          {t("sources.pdb", { id: s.pdb_id })}
+        </a>{" "}
+        <span lang="en" translate="no">
+          · {s.method}
+          {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""} · {s.citation_title} ({s.journal}, {s.year})
+        </span>
+        {s.assembly && <> · {t("sources.howAssembly", { n: s.assembly.oligomeric_count })}</>}
+      </p>
+      {measured.length > 0 && (
+        <>
+          <h4>{t("sources.howMeasured")}</h4>
+          <ul>
+            {measured.map((st) => {
+              const m = molecule.meta.measures[st.measure!];
+              return (
+                <li key={st.id}>
+                  {st.label}: {formatValue(m.value, st.unit)}{" "}
+                  <span lang="en" translate="no">
+                    ({m.method})
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      {cited.length > 0 && (
+        <>
+          <h4>{t("sources.howCited")}</h4>
+          <ul>
+            {cited.map(([id, f]) => (
+              <li key={id}>
+                {f.statement}{" "}
+                <a href={sourceHref(f)} target="_blank" rel="noreferrer" lang="en" translate="no">
+                  {(f.source ?? Object.values(f.by_organism ?? {})[0]?.source)?.citation.split(/\(\d{4}\)/)[0].trim()}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </details>
   );
 }

@@ -1,6 +1,8 @@
 import { create } from "zustand";
-import { z } from "zod";
 import type { CodexIndex, Entry } from "../content/schema";
+import {
+  commitProgress, INTERVALS, mergeProgress, partCard, predictCard, PROGRESS_KEY, readProgress, today, type Progress,
+} from "./progress";
 
 /** Camera relative to a target, in the molecule's frame: degrees and Ångström. */
 export interface Cam {
@@ -27,7 +29,12 @@ export interface CodexState extends ViewState {
   focus: { part: string; nonce: number } | null;
   /** Bumped when a part should pulse twice. */
   pulse: { part: string; nonce: number } | null;
-  discovered: Record<string, string[]>;
+  /** What the learner has done on this device (state/progress.ts). */
+  progress: Progress;
+  /** The field journal's review session is open (labels and part names are hidden). */
+  reviewing: boolean;
+  /** This entry in the learner's second language (bilingual mode), or null. */
+  alt: Entry | null;
   keyOpen: boolean;
   /** True while the user drags the camera; labels hide and re-ink when it settles. */
   orbiting: boolean;
@@ -48,33 +55,21 @@ export interface CodexState extends ViewState {
   setOrbiting(o: boolean): void;
   turn(az: number, el: number): void;
   reset(): void;
-  /** Forget this entry's discoveries (here and in this device's storage). */
+  /** Forget this entry's discoveries, answers and review cards (here and in this device's storage). */
   resetProgress(): void;
+  /** Record the first answer to a tour stop's question (later answers don't replace it). */
+  answer(stop: string, key: string, choice: number, correct: boolean): void;
+  /** Move a review card to its next box (right) or back to the first (wrong). */
+  grade(card: string, correct: boolean): void;
+  setReviewing(on: boolean): void;
+  /** Add another device's progress (from an exported file) to this one's. */
+  mergeProgress(p: Progress): void;
+  /** The second language shown beside the page's (null: none). */
+  setSecondLanguage(lang: string | null): void;
+  setAlt(alt: Entry | null): void;
 }
 
 export type CodexStore = ReturnType<typeof createCodexStore>;
-
-const STORAGE_KEY = "codex:v1";
-const Persisted = z.object({ discovered: z.record(z.string(), z.array(z.string())) });
-
-function readPersisted(enabled: boolean): Record<string, string[]> {
-  if (!enabled) return {};
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? Persisted.parse(JSON.parse(raw)).discovered : {};
-  } catch {
-    return {};
-  }
-}
-
-function writePersisted(enabled: boolean, discovered: Record<string, string[]>) {
-  if (!enabled) return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ discovered }));
-  } catch {
-    // storage unavailable (private mode, blocked): discoveries just aren't kept
-  }
-}
 
 /** The framing a learner returns to with Reset: the current tour stop, default organism. */
 export function baseline(entry: Entry, stop: number): ViewState {
@@ -87,11 +82,23 @@ export function isAtBaseline(s: CodexState): boolean {
   return s.variant === b.variant && s.view === b.view && s.lod === b.lod && s.cam === null && s.selected === null;
 }
 
-export function createCodexStore(index: CodexIndex, entry: Entry, initial: Partial<ViewState & { stop: number }>, persist: boolean) {
+export function createCodexStore(
+  index: CodexIndex,
+  entry: Entry,
+  initial: Partial<ViewState & { stop: number; reviewing: boolean }>,
+  persist: boolean,
+) {
   let nonce = 0;
   const stop = Math.min(Math.max(initial.stop ?? 0, 0), Math.max(entry.tour.length - 1, 0));
   const base = baseline(entry, stop);
-  return create<CodexState>()((set, get) => ({
+  const visit = (p: Progress, i: number): Progress => {
+    const id = entry.tour[i]?.id;
+    const seen = p.visited[entry.id] ?? [];
+    return !id || seen.includes(id) ? p : { ...p, visited: { ...p.visited, [entry.id]: [...seen, id] } };
+  };
+  const store = create<CodexState>()((set, get) => {
+    const commit = (change: (p: Progress) => Progress) => set({ progress: commitProgress(persist, get().progress, change) });
+    return {
     index,
     entry,
     stop,
@@ -103,7 +110,9 @@ export function createCodexStore(index: CodexIndex, entry: Entry, initial: Parti
     selected: null,
     focus: null,
     pulse: null,
-    discovered: readPersisted(persist),
+    progress: readProgress(persist),
+    reviewing: initial.reviewing ?? false,
+    alt: null,
     keyOpen: false,
     orbiting: false,
     nudge: null,
@@ -112,17 +121,29 @@ export function createCodexStore(index: CodexIndex, entry: Entry, initial: Parti
     setView: (view) => set({ view, cam: null }),
     setLod: (lod) => set({ lod }),
     setCam: (cam) => set({ cam }),
-    goToStop: (i) => set({ stop: i, ...baseline(get().entry, i), selected: null }),
+    goToStop: (i) => {
+      set({ stop: i, ...baseline(get().entry, i), selected: null });
+      commit((p) => visit(p, i));
+    },
     hover: (part) => {
       if (get().hovered !== part) set({ hovered: part });
     },
     select: (part) => {
-      const { entry, discovered } = get();
       if (!part) return set({ selected: null });
-      const found = discovered[entry.id] ?? [];
-      const next = found.includes(part) ? discovered : { ...discovered, [entry.id]: [...found, part] };
-      if (next !== discovered) writePersisted(persist, next);
-      set({ selected: part, discovered: next, pulse: { part, nonce: ++nonce } });
+      set({ selected: part, pulse: { part, nonce: ++nonce } });
+      if (get().reviewing || get().progress.discovered[entry.id]?.includes(part)) return;
+      // A discovery also starts a field-journal card for that part (if it is one with a label).
+      const labelled = entry.parts.find((p) => p.id === part)?.label ?? false;
+      commit((p) => {
+        const found = p.discovered[entry.id] ?? [];
+        if (found.includes(part)) return p;
+        const id = partCard(entry.id, part);
+        return {
+          ...p,
+          discovered: { ...p.discovered, [entry.id]: [...found, part] },
+          cards: labelled && !p.cards[id] ? { ...p.cards, [id]: { box: 0, due: today() + 1 } } : p.cards,
+        };
+      });
     },
     toggle: (part) => get().select(get().selected === part ? null : part),
     frame: (part) => {
@@ -134,11 +155,49 @@ export function createCodexStore(index: CodexIndex, entry: Entry, initial: Parti
     turn: (az, el) => set({ nudge: { az, el, nonce: ++nonce } }),
     reset: () => set({ ...baseline(get().entry, get().stop), selected: null, hovered: null }),
     resetProgress: () => {
-      const { entry, discovered } = get();
-      const next = { ...discovered };
-      delete next[entry.id];
-      writePersisted(persist, next);
-      set({ discovered: next, selected: null });
+      commit((p) => {
+        const drop = <T,>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => k !== entry.id));
+        const mine = (id: string) => id.split(":")[1] === entry.id;
+        return {
+          ...p,
+          discovered: drop(p.discovered),
+          visited: drop(p.visited),
+          answers: drop(p.answers),
+          cards: Object.fromEntries(Object.entries(p.cards).filter(([id]) => !mine(id))),
+        };
+      });
+      set({ selected: null });
     },
-  }));
+    answer: (stopId, key, choice, correct) =>
+      commit((p) => {
+        const mine = p.answers[entry.id] ?? {};
+        if (mine[stopId]?.key === key) return p; // the first answer is the one that counts
+        const id = predictCard(entry.id, stopId);
+        return {
+          ...p,
+          answers: { ...p.answers, [entry.id]: { ...mine, [stopId]: { key, choice, correct, day: today() } } },
+          cards: { ...p.cards, [id]: { box: correct ? 1 : 0, due: today() + (correct ? INTERVALS[1] : 1) } },
+        };
+      }),
+    grade: (card, correct) =>
+      commit((p) => {
+        const box = correct ? Math.min((p.cards[card]?.box ?? 0) + 1, INTERVALS.length - 1) : 0;
+        return { ...p, cards: { ...p.cards, [card]: { box, due: today() + (correct ? INTERVALS[box] : 0) } } };
+      }),
+    setReviewing: (reviewing) => set({ reviewing, selected: null, hovered: null }),
+    mergeProgress: (other) => commit((p) => mergeProgress(p, other)),
+    setSecondLanguage: (lang) =>
+      commit((p) => ({ ...p, settings: lang ? { ...p.settings, second: lang } : {} })),
+    setAlt: (alt) => set({ alt }),
+    };
+  });
+  // The page counts as visiting the stop it opens on.
+  store.setState({ progress: commitProgress(persist, store.getState().progress, (p) => visit(p, stop)) });
+  // Another tab changed this device's progress: show it here too.
+  if (persist) {
+    window.addEventListener("storage", (e) => {
+      if (e.key === PROGRESS_KEY) store.setState({ progress: readProgress(true) });
+    });
+  }
+  return store;
 }

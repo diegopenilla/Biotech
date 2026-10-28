@@ -5,6 +5,7 @@
  *   xremu=1 (emulated Meta Quest 3)  persist=0 (no localStorage)  motion=0 (no camera flights)
  *   draft=1 (open a locked entry compiled with `compile --draft`, to preview it while writing)
  *   lang=<id> (language; also chosen in the page's language menu, and kept on entry links)
+ *   review=1 (open the field journal's review)   teacher=1 (decode students' completion slips)
  */
 export interface Params {
   entry: string | null;
@@ -22,6 +23,8 @@ export interface Params {
   persist: boolean;
   motion: boolean;
   draft: boolean;
+  review: boolean;
+  teacher: boolean;
 }
 
 export function readParams(search = window.location.search): Params {
@@ -45,6 +48,8 @@ export function readParams(search = window.location.search): Params {
     persist: flag("persist", true),
     motion: flag("motion", true),
     draft: flag("draft", false),
+    review: flag("review", false),
+    teacher: flag("teacher", false),
   };
 }
 

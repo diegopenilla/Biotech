@@ -127,11 +127,25 @@ def compiled_locales() -> list[str]:
 
 
 @cache
+def curricula() -> dict[str, dict]:
+    """Course frameworks an entry can be tagged with (content/curricula/<id>.yaml): name and groups."""
+    return {p.stem: _load(p) for p in sorted((CONTENT / "curricula").glob("*.yaml"))}
+
+
+@cache
 def codex() -> dict:
     c = _load(CONTENT / "codex.yaml")
     numbers = [e["number"] for e in c["entries"]]
     if len(numbers) != len(set(numbers)):
         raise ContentError("codex.yaml: entry numbers must be unique")
+    frameworks = curricula()
+    for e in c["entries"]:
+        for fw, groups in (e.get("curriculum") or {}).items():
+            if fw not in frameworks:
+                raise ContentError(f"codex.yaml: {e['id']} uses unknown curriculum {fw!r}")
+            for g in groups:
+                if str(g) not in frameworks[fw]["groups"]:
+                    raise ContentError(f"codex.yaml: {e['id']}: {fw} has no group {g!r}")
     ids = {e["id"] for e in c["entries"]}
     for ch in c.get("chapters", []):
         for eid in ch["entries"]:
