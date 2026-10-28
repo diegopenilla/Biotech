@@ -94,6 +94,18 @@ def test_every_option_of_a_question_is_translated(sandbox):
     assert any("options" in e for e in i18n.check("es").errors)
 
 
+def test_list_units_are_matched_by_the_end_of_their_path(monkeypatch):
+    """Every item of a LIST_UNITS list is translated together; lists are found by path suffix."""
+    assert i18n._list_item().match("entry/dna:tour.one-turn.predict.options.2").groups() == (
+        "entry/dna:tour.one-turn.predict.options", "2")
+    monkeypatch.setattr(i18n, "LIST_UNITS", {"predict.options", "recap"})
+    item = i18n._list_item()
+    assert item.match("entry/dna:recap.0").groups() == ("entry/dna:recap", "0")
+    assert item.match("entry/dna:tour.one-turn.predict.options.1") is not None
+    assert item.match("entry/dna:tour.one-turn.text") is None
+    assert item.match("entry/dna:notrecap.0") is None  # whole path segments only
+
+
 def test_text_must_be_nfc_and_finished(sandbox):
     path, data = overlay(sandbox)
     data["subtitle"] = unicodedata.normalize("NFD", "El motor rotatorio más pequeño")

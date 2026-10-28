@@ -307,6 +307,16 @@ def unit_state(lang: str, key: str) -> str:
 
 STOP_WORDS = ("TODO", "TBD")
 
+# Lists of text whose items must be translated all together or not at all, by the end of their
+# path ("tour.<stop>.predict.options" ends in "predict.options"; a top-level "recap" is itself).
+LIST_UNITS = {"predict.options"}
+
+
+def _list_item() -> re.Pattern:
+    """Matches an item of a LIST_UNITS list: (the list's key, the item's index)."""
+    ends = "|".join(re.escape(s) for s in sorted(LIST_UNITS))
+    return re.compile(rf"(.+[.:](?:{ends}))\.(\d+)$")
+
 
 @dataclass
 class Report:
@@ -337,16 +347,19 @@ def check(lang: str) -> Report:
         if set(LIVE.findall(text)) != set(LIVE.findall(en)):
             rep.errors.append(f"{lang}: {key} links parts {sorted(set(LIVE.findall(text)))}, "
                               f"English links {sorted(set(LIVE.findall(en)))}")
-    # A translated multiple-choice question translates every option, so the answer index holds.
-    options: dict[str, set[str]] = {}
+    # A translated list (LIST_UNITS) translates every item: a question's options are stored by
+    # position, so a half-translated list would shift the answer.
+    lists: dict[str, set[str]] = {}
+    item = _list_item()
     for key in tr.units:
-        m = re.match(r"(.+\.predict\.options)\.(\d+)$", key)
+        m = item.match(key)
         if m:
-            options.setdefault(m[1], set()).add(m[2])
-    for prefix, got in options.items():
+            lists.setdefault(m[1], set()).add(m[2])
+    for prefix, got in lists.items():
         want = {k.rsplit(".", 1)[1] for k in src if k.startswith(prefix + ".")}
         if got != want:
-            rep.errors.append(f"{lang}: {prefix} translates options {sorted(got)} of {sorted(want)}")
+            name = re.split(r"[.:]", prefix)[-1]  # "options"
+            rep.errors.append(f"{lang}: {prefix} translates {name} {sorted(got)} of {sorted(want)}")
     for key in tr.lock:
         if key not in tr.units:
             rep.errors.append(f"{lang}: lock.yaml lists {key}, which is not translated; run sync")
