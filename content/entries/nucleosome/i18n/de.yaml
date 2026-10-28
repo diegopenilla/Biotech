@@ -1,0 +1,54 @@
+title: Nukleosom
+subtitle: DNA, aufgewickelt auf eine Spule aus Histon-Proteinen
+habitat: Zellkern · Pflanzen, Tiere und Pilze
+variants:
+  xenopus:
+    label: Frosch-Histone, 147 Basenpaare DNA
+views:
+  face:
+    label: Von vorn
+  edge:
+    label: Von der Kante
+  dyad-slice:
+    label: Schnitt durch die Mitte
+parts:
+  dna:
+    name: DNA
+    note: 147 Basenpaare, etwa 1,7-mal herumgewickelt
+  h3:
+    name: Histon H3
+    note: Zwei Kopien; ihre langen Schwänze ragen aus dem Partikel heraus
+  h4:
+    name: Histon H4
+    note: Zwei Kopien; H3 und H4 bilden die Mitte der Spule
+  h2a:
+    name: Histon H2A
+    note: Zwei Kopien, jede mit einem H2B gepaart
+  h2b:
+    name: Histon H2B
+    note: Zwei Kopien, jede mit einem H2A gepaart
+  ions:
+    name: Ionen
+stats:
+  width:
+    label: Breite
+  histone_count:
+    label: Histon-Proteine
+tour:
+  a-spool:
+    title: Eine Spule aus acht Proteinen
+    text: Die {dna} wickelt sich um eine Spule aus acht Histonen, je zwei Kopien von {h3}, {h4}, {h2a} und {h2b}. Von vorn gesehen umläuft sie die Spule in einer linksgängigen Windung.
+  two-coils:
+    title: Zwei Windungen nebeneinander
+    text: 'Hochkant gedreht liegt die {dna} in zwei Windungen nebeneinander: Ihre 147 Basenpaare ergeben insgesamt etwa 1,7 Umläufe. Die herausragenden Fäden sind Histonschwänze, etwa die von {h3}: Zellen hängen chemische Markierungen daran, die helfen, Gene an- und abzuschalten.'
+  what-holds-it:
+    title: Was hält es zusammen?
+    text: Im Schnitt durch die Mitte ist die {dna} oben einmal und unten zweimal getroffen, wo ihre beiden Windungen nebeneinander um die Histone liegen.
+    predict:
+      question: Was hält die DNA auf der Histon-Spule fest?
+      options:
+      - Kovalente Bindungen zwischen DNA und Protein
+      - 'Entgegengesetzte Ladungen: Die Histone sind positiv, die DNA ist negativ'
+      - Basenpaare zwischen DNA und Histonen
+      - Ein Knoten in der DNA
+      reveal: Entgegengesetzte Ladungen. Histone sind reich an Lysin und Arginin, die positiv geladen sind, und das Phosphat-Rückgrat der DNA ist negativ. Viele schwache Kontakte, keine kovalenten Bindungen, halten die Spule zusammen, deshalb kann die Zelle die DNA lockern, wenn ein Gen abgelesen werden muss.

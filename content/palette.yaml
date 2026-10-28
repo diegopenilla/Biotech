@@ -12,6 +12,7 @@ families:
   protein_energy: "#6f9fd0"       # energy transduction (ATP synthase, ETC)
   protein_translation: "#9d8ac7"  # ribosome, translation factors
   protein_transport: "#d98a7a"    # oxygen and other carriers (hemoglobin, myoglobin)
+  protein_chromatin: "#e9b44c"    # histones and other DNA-packaging proteins
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
   protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
@@ -116,6 +117,23 @@ keys:
     family: nucleic_acid
     color: "#9dc0e4"
     label: "Partner DNA strand"
+  # --- Nucleosome roles ---------------------------------------------------------
+  - id: histone_h3
+    family: protein_chromatin
+    color: "#e9b44c"
+    label: "Histone H3"
+  - id: histone_h4
+    family: protein_chromatin
+    color: "#8cbf6a"
+    label: "Histone H4"
+  - id: histone_h2a
+    family: protein_chromatin
+    color: "#e0796a"
+    label: "Histone H2A"
+  - id: histone_h2b
+    family: protein_chromatin
+    color: "#c792c0"
+    label: "Histone H2B"
   # --- Shared molecule classes -----------------------------------------------
   - id: protein
     family: protein

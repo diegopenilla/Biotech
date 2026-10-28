@@ -1,0 +1,45 @@
+entry: nucleosome
+
+variants:
+  # Nucleosome core particle with 147 bp of DNA (Davey et al. 2002), deposited whole:
+  # two copies each of H3, H4, H2A and H2B (Xenopus laevis) and both DNA strands.
+  - { id: xenopus, pdb: 1KX5, organism: xenopus_laevis, lineage: eukaryotic }
+
+# The 147-bp sequence is a near-palindrome: its two strands differ only near the middle
+# (GGAATCC / GGATTCC), so that is what tells the two DNA entities apart.
+roles:
+  - { entity: 'histone h3', role: histone_h3 }
+  - { entity: 'histone h4', role: histone_h4 }
+  - { entity: 'histone h2a', role: histone_h2a }
+  - { entity: 'histone h2b', role: histone_h2b }
+  - { entity: '^dna .*ggaatcc', role: dna_strand }
+  - { entity: '^dna .*ggattcc', role: dna_partner_strand }
+  - { ligand: [MN, CL], role: ion }
+
+parts:
+  - { id: dna, roles: [dna_strand, dna_partner_strand] }
+  - { id: h3, roles: [histone_h3] }
+  - { id: h4, roles: [histone_h4] }
+  - { id: h2a, roles: [histone_h2a] }
+  - { id: h2b, roles: [histone_h2b] }
+  - { id: ions, roles: [ion] }
+groups:
+  - { id: histone-octamer, parts: [h3, h4, h2a, h2b] }
+
+# Origin at the centroid; +Y from the two H2A–H2B dimers towards the (H3–H4)₂ tetramer,
+# which is roughly along the dyad: the disc stands on its edge with the dyad up.
+frame:
+  strategy: principal
+  up_from: [h2a, h2b]
+  up_toward: [h3, h4]
+
+measures:
+  histone_count: { count_instances: [h3, h4, h2a, h2b] }
+
+views:
+  - { id: face, label: "Face on", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: edge, label: "Edge on", kind: elevation, direction: [1, 0, 0], up: [0, 1, 0] }
+  # The plane of the dyad: it cuts the DNA once at the top and twice at the bottom.
+  - { id: dyad-slice, label: "Slice through the middle", kind: slice, normal: [1, 0, 0], through: { centroid: [h3, h4, h2a, h2b] }, depth: 10 }
+
+orbit: { steps: 8 }

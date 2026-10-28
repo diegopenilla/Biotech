@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "Nucleosoma",
+ "subtitle": "ADN enrollado en un carrete de proteínas, las histonas",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "Cromatina"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Núcleo celular · plantas, animales y hongos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polimerasa II",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "Histonas de rana, 147 pares de bases de ADN",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "ADN",
+   "short": null,
+   "note": "147 pares de bases, enrollados unas 1,7 veces",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "histona H3",
+   "short": null,
+   "note": "Dos copias; sus largas colas salen de la partícula",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "histona H4",
+   "short": null,
+   "note": "Dos copias; H3 y H4 forman el centro del carrete",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "histona H2A",
+   "short": null,
+   "note": "Dos copias, cada una emparejada con una H2B",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "histona H2B",
+   "short": null,
+   "note": "Dos copias, cada una emparejada con una H2A",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "iones",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "Proteínas histonas",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "La partícula central del nucleosoma es un octámero de histonas, dos de cada una de H2A, H2B, H3 y H4, con unos 146 pares de bases de ADN enrollados a su alrededor en una superhélice.",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "De frente"
+  },
+  {
+   "id": "edge",
+   "label": "De canto"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "Corte por el centro"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "Un carrete de ocho proteínas",
+   "text": "El {dna} se enrolla alrededor de un carrete de ocho histonas, dos copias de cada una: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, rodea el carrete en una espiral levógira."
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "Dos vueltas, una junto a otra",
+   "text": "Puesto de canto, el {dna} forma dos vueltas, una junto a otra: sus 147 pares de bases dan unas 1,7 vueltas en total. Los filamentos que sobresalen son colas de histonas, como las de la {h3}: las células les añaden marcas químicas que ayudan a encender y apagar genes."
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "¿Qué lo mantiene unido?",
+   "text": "En un corte por el centro, el {dna} aparece cortado una vez arriba y dos veces abajo, donde sus dos vueltas quedan una junto a otra alrededor de las histonas.",
+   "predict": {
+    "question": "¿Qué mantiene el ADN sujeto al carrete de histonas?",
+    "options": [
+     "Enlaces covalentes entre el ADN y la proteína",
+     "Cargas opuestas: las histonas son positivas y el ADN, negativo",
+     "Pares de bases entre el ADN y las histonas",
+     "Un nudo hecho en el ADN"
+    ],
+    "answer": 1,
+    "reveal": "Cargas opuestas. Las histonas son ricas en lisina y arginina, que llevan carga positiva, y el esqueleto de fosfatos del ADN es negativo. Muchos contactos débiles, no enlaces covalentes, mantienen unido el carrete, así que la célula puede aflojar el ADN cuando hay que leer un gen.",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}

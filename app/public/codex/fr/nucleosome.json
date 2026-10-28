@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "Nucléosome",
+ "subtitle": "De l’ADN enroulé autour d’une bobine de protéines, les histones",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "Chromatine"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Noyau cellulaire · plantes, animaux et champignons",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polymérase II",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "Histones de grenouille, 147 paires de bases d’ADN",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "ADN",
+   "short": null,
+   "note": "147 paires de bases, enroulées environ 1,7 fois",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "histone H3",
+   "short": null,
+   "note": "Deux exemplaires ; leurs longues queues sortent de la particule",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "histone H4",
+   "short": null,
+   "note": "Deux exemplaires ; H3 et H4 forment le milieu de la bobine",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "histone H2A",
+   "short": null,
+   "note": "Deux exemplaires, chacun associé à une H2B",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "histone H2B",
+   "short": null,
+   "note": "Deux exemplaires, chacun associé à une H2A",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "Protéines histones",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "La particule cœur du nucléosome est un octamère d’histones, deux exemplaires de chacune des histones H2A, H2B, H3 et H4, autour duquel s’enroulent environ 146 paires de bases d’ADN en superhélice.",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "De face"
+  },
+  {
+   "id": "edge",
+   "label": "Par la tranche"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "Coupe par le milieu"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "Une bobine de huit protéines",
+   "text": "L’{dna} s’enroule autour d’une bobine de huit histones, deux exemplaires de chacune : {h3}, {h4}, {h2a} et {h2b}. Vu de face, il fait le tour de la bobine en une spirale gauche."
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "Deux tours côte à côte",
+   "text": "Vu par la tranche, l’{dna} forme deux tours côte à côte : ses 147 paires de bases font environ 1,7 tour en tout. Les filaments qui dépassent sont des queues d’histones, comme celles de l’{h3} : les cellules y ajoutent des marques chimiques qui aident à allumer et éteindre les gènes."
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "Qu’est-ce qui tient l’ensemble ?",
+   "text": "Coupé par le milieu, l’{dna} apparaît tranché une fois en haut et deux fois en bas, là où ses deux tours sont côte à côte autour des histones.",
+   "predict": {
+    "question": "Qu’est-ce qui retient l’ADN sur la bobine d’histones ?",
+    "options": [
+     "Des liaisons covalentes entre l’ADN et la protéine",
+     "Des charges opposées : les histones sont positives, l’ADN est négatif",
+     "Des paires de bases entre l’ADN et les histones",
+     "Un nœud fait dans l’ADN"
+    ],
+    "answer": 1,
+    "reveal": "Des charges opposées. Les histones sont riches en lysine et en arginine, chargées positivement, et le squelette phosphate de l’ADN est négatif. De nombreux contacts faibles, et non des liaisons covalentes, maintiennent la bobine : la cellule peut donc desserrer l’ADN quand un gène doit être lu.",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}

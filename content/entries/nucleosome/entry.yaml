@@ -1,0 +1,65 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: nucleosome
+title: "Nucleosome"
+subtitle: "DNA wrapped around a spool of histone proteins"
+types: [chromatin]
+habitat: "Cell nucleus · plants, animals and fungi"
+related: [dna, rna-polymerase-ii]
+
+default_variant: xenopus
+variants:
+  xenopus: { label: "Frog histones, 147 base pairs of DNA" }
+
+parts:
+  dna: { name: "DNA", note: "147 base pairs, wrapped about 1.7 times" }
+  h3: { name: "histone H3", term: histone-h3, note: "Two copies; their long tails reach out of the particle" }
+  h4: { name: "histone H4", term: histone-h4, note: "Two copies; H3 and H4 form the middle of the spool" }
+  h2a: { name: "histone H2A", term: histone-h2a, note: "Two copies, each paired with an H2B" }
+  h2b: { name: "histone H2B", term: histone-h2b, note: "Two copies, each paired with an H2A" }
+  ions: { name: "ions", label: false }
+
+stats:
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Histone proteins", measure: histone_count, fact: nucleosome_histones }
+
+default_view: face
+tour:
+  - id: a-spool
+    view: face
+    lod: 0
+    title: "A spool of eight proteins"
+    text: >-
+      The {dna} wraps around a spool of eight histones: two each of {h3},
+      {h4}, {h2a} and {h2b}. Seen face on, it circles the spool in a
+      left-handed coil.
+  - id: two-coils
+    view: edge
+    lod: 0
+    title: "Two coils, side by side"
+    text: >-
+      Turned on edge, the {dna} lies in two coils side by side: its 147 base
+      pairs make about 1.7 turns in all. The strands sticking out are histone
+      tails, like those of {h3}: cells add chemical tags to them that help
+      switch genes on and off.
+  - id: what-holds-it
+    view: dyad-slice
+    lod: 0
+    title: "What holds it together?"
+    text: >-
+      Sliced through the middle, the {dna} is cut once at the top and twice
+      at the bottom, where its two coils lie side by side around the histones.
+    predict:
+      question: "What holds the DNA onto the histone spool?"
+      options:
+        - "Covalent bonds between DNA and protein"
+        - "Opposite charges: the histones are positive, the DNA is negative"
+        - "Base pairs between the DNA and the histones"
+        - "A knot tied in the DNA"
+      answer: 1
+      reveal: >-
+        Opposite charges. Histones are rich in lysine and arginine, which carry
+        positive charges, and the DNA's phosphate backbone is negative. Many
+        weak contacts, not covalent bonds, hold the spool together, so the
+        cell can loosen the DNA when a gene has to be read.

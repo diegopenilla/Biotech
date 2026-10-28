@@ -44,6 +44,10 @@
    "palette.labels.heme_histidine",
    "palette.labels.dna_strand",
    "palette.labels.dna_partner_strand",
+   "palette.labels.histone_h3",
+   "palette.labels.histone_h4",
+   "palette.labels.histone_h2a",
+   "palette.labels.histone_h2b",
    "palette.labels.protein",
    "palette.labels.nucleotide",
    "palette.labels.small_molecule",
@@ -69,6 +73,7 @@
    "curricula.campbell-12e.groups.9",
    "curricula.campbell-12e.groups.10",
    "curricula.campbell-12e.groups.16",
+   "curricula.campbell-12e.groups.18",
    "curricula.campbell-12e.groups.17",
    "curricula.campbell-12e.groups.42",
    "curricula.ngss.name",
@@ -139,6 +144,10 @@
    "heme_histidine": "#4e9a6f",
    "dna_strand": "#4f7cb5",
    "dna_partner_strand": "#9dc0e4",
+   "histone_h3": "#e9b44c",
+   "histone_h4": "#8cbf6a",
+   "histone_h2a": "#e0796a",
+   "histone_h2b": "#c792c0",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -170,6 +179,10 @@
    "heme_histidine": "⦃Híšţídíñéš áţ ţhé hémé~~~~~~~~~⦄",
    "dna_strand": "⦃DÑÁ šţŕáñd~~~~⦄",
    "dna_partner_strand": "⦃Páŕţñéŕ DÑÁ šţŕáñd~~~~~~~~⦄",
+   "histone_h3": "⦃Híšţóñé H3~~~~⦄",
+   "histone_h4": "⦃Híšţóñé H4~~~~⦄",
+   "histone_h2a": "⦃Híšţóñé H2Á~~~~~⦄",
+   "histone_h2b": "⦃Híšţóñé H2B~~~~~⦄",
    "protein": "⦃Pŕóţéíñš~~~~⦄",
    "nucleotide": "⦃Ñúçléóţídéš (ÁŢP / ÁDP)~~~~~~~~~~⦄",
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
@@ -330,7 +343,21 @@
    "id": "nucleosome",
    "number": 52,
    "title": "⦃Ñúçléóšómé~~~~⦄",
-   "status": "locked"
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ],
+    "campbell-12e": [
+     "16",
+     "18"
+    ]
+   },
+   "thumbnail": "packs/nucleosome/xenopus/ink/side.svg"
   },
   {
    "id": "rna-polymerase-ii",
@@ -475,6 +502,10 @@
     {
      "id": "16",
      "title": "⦃Çh. 16 · Ţhé móléçúláŕ bášíš óf íñhéŕíţáñçé~~~~~~~~~~~~~~~~~~⦄"
+    },
+    {
+     "id": "18",
+     "title": "⦃Çh. 18 · Ŕégúláţíóñ óf géñé éxpŕéššíóñ~~~~~~~~~~~~~~~~⦄"
     },
     {
      "id": "17",

@@ -1,0 +1,184 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "Nucleosome",
+ "subtitle": "DNA wrapped around a spool of histone proteins",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "Chromatin"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Cell nucleus · plants, animals and fungi",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polymerase II",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "Frog histones, 147 base pairs of DNA",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "DNA",
+   "short": null,
+   "note": "147 base pairs, wrapped about 1.7 times",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "histone H3",
+   "short": null,
+   "note": "Two copies; their long tails reach out of the particle",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "histone H4",
+   "short": null,
+   "note": "Two copies; H3 and H4 form the middle of the spool",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "histone H2A",
+   "short": null,
+   "note": "Two copies, each paired with an H2B",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "histone H2B",
+   "short": null,
+   "note": "Two copies, each paired with an H2A",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "Histone proteins",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "The nucleosome core particle is a histone protein octamer, two each of H2A, H2B, H3 and H4, with about 146 base pairs of DNA wrapped around it in a superhelix.",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "Face on"
+  },
+  {
+   "id": "edge",
+   "label": "Edge on"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "Slice through the middle"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "A spool of eight proteins",
+   "text": "The {dna} wraps around a spool of eight histones: two each of {h3}, {h4}, {h2a} and {h2b}. Seen face on, it circles the spool in a left-handed coil."
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "Two coils, side by side",
+   "text": "Turned on edge, the {dna} lies in two coils side by side: its 147 base pairs make about 1.7 turns in all. The strands sticking out are histone tails, like those of {h3}: cells add chemical tags to them that help switch genes on and off."
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "What holds it together?",
+   "text": "Sliced through the middle, the {dna} is cut once at the top and twice at the bottom, where its two coils lie side by side around the histones.",
+   "predict": {
+    "question": "What holds the DNA onto the histone spool?",
+    "options": [
+     "Covalent bonds between DNA and protein",
+     "Opposite charges: the histones are positive, the DNA is negative",
+     "Base pairs between the DNA and the histones",
+     "A knot tied in the DNA"
+    ],
+    "answer": 1,
+    "reveal": "Opposite charges. Histones are rich in lysine and arginine, which carry positive charges, and the DNA's phosphate backbone is negative. Many weak contacts, not covalent bonds, hold the spool together, so the cell can loosen the DNA when a gene has to be read.",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.chromatin.label",
+   "variants.xenopus.label",
+   "views.face.label",
+   "views.edge.label",
+   "views.dyad-slice.label",
+   "parts.dna.name",
+   "parts.dna.note",
+   "parts.h3.name",
+   "parts.h3.note",
+   "parts.h4.name",
+   "parts.h4.note",
+   "parts.h2a.name",
+   "parts.h2a.note",
+   "parts.h2b.name",
+   "parts.h2b.note",
+   "parts.ions.name",
+   "stats.width.label",
+   "stats.histone_count.label",
+   "tour.a-spool.title",
+   "tour.a-spool.text",
+   "tour.two-coils.title",
+   "tour.two-coils.text",
+   "tour.what-holds-it.title",
+   "tour.what-holds-it.text",
+   "tour.what-holds-it.predict.question",
+   "tour.what-holds-it.predict.options.0",
+   "tour.what-holds-it.predict.options.1",
+   "tour.what-holds-it.predict.options.2",
+   "tour.what-holds-it.predict.options.3",
+   "tour.what-holds-it.predict.reveal",
+   "facts.nucleosome_histones.statement",
+   "related.dna.title",
+   "related.rna-polymerase-ii.title"
+  ]
+ },
+ "id": "nucleosome",
+ "number": 52,
+ "title": "⦃Ñúçléóšómé~~~~⦄",
+ "subtitle": "⦃DÑÁ wŕáppéd áŕóúñd á špóól óf híšţóñé pŕóţéíñš~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "chromatin",
+   "label": "⦃Çhŕómáţíñ~~~~⦄"
+  }
+ ],
+ "wonder": null,
+ "habitat": "⦃Çéll ñúçléúš · pláñţš, áñímálš áñd fúñgí~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "xenopus",
+ "variants": [
+  {
+   "id": "xenopus",
+   "label": "⦃Fŕóg híšţóñéš, 147 bášé páíŕš óf DÑÁ~~~~~~~~~~~~~~~⦄",
+   "organism": "xenopus_laevis",
+   "pdb": "1KX5",
+   "pack": "packs/nucleosome/xenopus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "dna",
+   "name": "⦃DÑÁ~~⦄",
+   "short": null,
+   "note": "⦃147 bášé páíŕš, wŕáppéd ábóúţ 1.7 ţíméš~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "h3",
+   "name": "⦃híšţóñé H3~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó çópíéš; ţhéíŕ lóñg ţáílš ŕéáçh óúţ óf ţhé páŕţíçlé~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e9b44c"
+  },
+  {
+   "id": "h4",
+   "name": "⦃híšţóñé H4~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó çópíéš; H3 áñd H4 fóŕm ţhé míddlé óf ţhé špóól~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8cbf6a"
+  },
+  {
+   "id": "h2a",
+   "name": "⦃híšţóñé H2Á~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó çópíéš, éáçh páíŕéd wíţh áñ H2B~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e0796a"
+  },
+  {
+   "id": "h2b",
+   "name": "⦃híšţóñé H2B~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó çópíéš, éáçh páíŕéd wíţh áñ H2Á~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c792c0"
+  },
+  {
+   "id": "ions",
+   "name": "⦃íóñš~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "histone-octamer",
+   "parts": [
+    "h3",
+    "h4",
+    "h2a",
+    "h2b"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "histone_count",
+   "label": "⦃Híšţóñé pŕóţéíñš~~~~~~~⦄",
+   "measure": "histone_count",
+   "fact": "nucleosome_histones"
+  }
+ ],
+ "facts": {
+  "nucleosome_histones": {
+   "value": 8,
+   "unit": "count",
+   "measure": "histone_count",
+   "statement": "⦃Ţhé ñúçléóšómé çóŕé páŕţíçlé íš á híšţóñé pŕóţéíñ óçţáméŕ, ţwó éáçh óf H2Á, H2B, H3 áñd H4, wíţh ábóúţ 146 bášé páíŕš óf DÑÁ wŕáppéd áŕóúñd íţ íñ á šúpéŕhélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
+    "doi": "10.1038/38444",
+    "pmid": 9305837
+   }
+  }
+ },
+ "default_view": "face",
+ "views": [
+  {
+   "id": "face",
+   "label": "⦃Fáçé óñ~~~⦄"
+  },
+  {
+   "id": "edge",
+   "label": "⦃Édgé óñ~~~⦄"
+  },
+  {
+   "id": "dyad-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé míddlé~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-spool",
+   "view": "face",
+   "lod": 0,
+   "title": "⦃Á špóól óf éíghţ pŕóţéíñš~~~~~~~~~~⦄",
+   "text": "⦃Ţhé {dna} wŕápš áŕóúñd á špóól óf éíghţ híšţóñéš: ţwó éáçh óf {h3}, {h4}, {h2a} áñd {h2b}. Šééñ fáçé óñ, íţ çíŕçléš ţhé špóól íñ á léfţ-háñdéd çóíl.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "two-coils",
+   "view": "edge",
+   "lod": 0,
+   "title": "⦃Ţwó çóílš, šídé bý šídé~~~~~~~~~~⦄",
+   "text": "⦃Ţúŕñéd óñ édgé, ţhé {dna} líéš íñ ţwó çóílš šídé bý šídé: íţš 147 bášé páíŕš máké ábóúţ 1.7 ţúŕñš íñ áll. Ţhé šţŕáñdš šţíçkíñg óúţ áŕé híšţóñé ţáílš, líké ţhóšé óf {h3}: çéllš ádd çhémíçál ţágš ţó ţhém ţháţ hélp šwíţçh géñéš óñ áñd óff.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "what-holds-it",
+   "view": "dyad-slice",
+   "lod": 0,
+   "title": "⦃Wháţ hóldš íţ ţógéţhéŕ?~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {dna} íš çúţ óñçé áţ ţhé ţóp áñd ţwíçé áţ ţhé bóţţóm, whéŕé íţš ţwó çóílš líé šídé bý šídé áŕóúñd ţhé híšţóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Wháţ hóldš ţhé DÑÁ óñţó ţhé híšţóñé špóól?~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Çóváléñţ bóñdš béţwééñ DÑÁ áñd pŕóţéíñ~~~~~~~~~~~~~~~~⦄",
+     "⦃Óppóšíţé çháŕgéš: ţhé híšţóñéš áŕé póšíţívé, ţhé DÑÁ íš ñégáţívé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bášé páíŕš béţwééñ ţhé DÑÁ áñd ţhé híšţóñéš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Á kñóţ ţíéd íñ ţhé DÑÁ~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Óppóšíţé çháŕgéš. Híšţóñéš áŕé ŕíçh íñ lýšíñé áñd áŕgíñíñé, whíçh çáŕŕý póšíţívé çháŕgéš, áñd ţhé DÑÁ'š phóšpháţé báçkbóñé íš ñégáţívé. Máñý wéák çóñţáçţš, ñóţ çóváléñţ bóñdš, hóld ţhé špóól ţógéţhéŕ, šó ţhé çéll çáñ lóóšéñ ţhé DÑÁ whéñ á géñé háš ţó bé ŕéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "4577dac9c90f"
+   }
+  }
+ ]
+}
