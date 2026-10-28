@@ -1,4 +1,4 @@
-"""Page text: what a tour stop may hold, and question keys that never drift.
+"""Page text: what a tour stop may hold, question keys that never drift, and the index's counts.
 
 Negative cases run in a copy of content/ (never the real one), with one thing broken.
 """
@@ -13,6 +13,7 @@ import yaml
 
 import atlas_pipeline.content as content
 from atlas_pipeline import i18n
+from atlas_pipeline.compile import compile_entry, compile_index
 from atlas_pipeline.content import APP_PUBLIC, ContentError, available_entries, compiled_locales
 
 CACHES = (content.palette, content.facts, content.codex, content.recipe, content.entry_text, content.types_vocab,
@@ -105,3 +106,27 @@ def test_the_answer_must_be_an_option(sandbox, answer):
     edit_tour(sandbox, "dna", lambda tour: tour["inside-the-helix"]["predict"].update(answer=answer))
     with pytest.raises(ContentError, match=r"tour stop inside-the-helix: predict answer must be the index of an option, 0 to 3"):
         content.entry_text("dna")
+
+
+# --- the index's counts --------------------------------------------------------------------------
+
+
+def test_index_counts_each_ready_entry():
+    index = {e["id"]: e for e in compile_index()["entries"]}
+    for eid, item in index.items():
+        if item["status"] != "available":
+            assert "counts" not in item, eid
+            continue
+        page = compile_entry(eid)
+        assert item["counts"] == {
+            "parts": sum(p["label"] for p in page["parts"]),
+            "stops": len(page["tour"]),
+            "checks": len(questions(page)),
+        }, eid
+
+
+def test_index_counts_known_values():
+    counts = {e["id"]: e.get("counts") for e in compile_index()["entries"]}
+    # ATP synthase: 11 parts, of which nucleotides, lipids and ions carry no label.
+    assert counts["atp-synthase"] == {"parts": 8, "stops": 3, "checks": 1}
+    assert counts["ribosome"] == {"parts": 6, "stops": 1, "checks": 0}

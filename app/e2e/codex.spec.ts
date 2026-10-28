@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import {
-  codexIndex, expectTidyLabels, hexRgb, labelGeometry, openView, pixel, screenshotPng, sourceFiles, storeState, waitForLabels,
+  codexIndex, entryJson, expectTidyLabels, hexRgb, labelGeometry, openView, pixel, screenshotPng, sourceFiles, storeState,
+  waitForLabels,
 } from "./helpers";
 
 /** Interaction tests for the Codex page: everything that shows a part is linked to everything else. */
@@ -210,8 +211,11 @@ test("reduced motion: views change without camera flights", async ({ page }) => 
 test("Contents lists every entry by name and opens the ready ones", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   const index = codexIndex();
-  const entries: { id: string; title: string; status: string }[] = index.entries;
+  const entries: { id: string; title: string; status: string; counts?: { parts: number } }[] = index.entries;
   await expect(page.locator(".related .locked").first()).not.toContainText("?"); // named, not a riddle
+  // Found: a part without a label (an ion, say) doesn't count; a labelled one does.
+  const unlabelled = entryJson("atp-synthase").parts.find((p: { label: boolean }) => !p.label).id;
+  await page.locator(`.part[data-part='${unlabelled}']`).click();
   await page.locator(".part[data-part='c-ring']").click();
 
   const open = page.getByRole("button", { name: "Contents" });
@@ -235,11 +239,16 @@ test("Contents lists every entry by name and opens the ready ones", async ({ pag
       message: (await img.getAttribute("src")) ?? "",
     }).toBeGreaterThan(0);
   }
-  // Where am I: the entry's chapter is marked, and it counts the part just found.
+  // Where am I: the entry's chapter is marked, and it counts the labelled part just found out
+  // of all the labelled parts there (the index's counts).
   const chapter = index.chapters.find((c: { entries: string[] }) => c.entries.includes("atp-synthase"));
+  const labelled = (id: string): number => entries.find((e) => e.id === id)?.counts?.parts ?? 0;
+  const inChapter = chapter.entries.reduce((n: number, id: string) => n + labelled(id), 0);
+  expect(labelled("atp-synthase")).toBe(entryJson("atp-synthase").parts.filter((p: { label: boolean }) => p.label).length);
   await expect(dialog.locator(".contents-group.here")).toHaveAttribute("data-group", chapter.id);
-  await expect(dialog.locator(".contents-group.here .group-found")).toHaveText("1 part found");
-  await expect(dialog.locator(".entry-card[aria-current='page'] .found")).toHaveText("1 part found");
+  await expect(dialog.locator(".contents-group.here .group-found")).toHaveText(`1 of ${inChapter} parts found`);
+  await expect(dialog.locator(".entry-card[aria-current='page'] .found")).toHaveText(`1 of ${labelled("atp-synthase")} parts found`);
+  await expect(dialog.locator(".entry-card:not([aria-current]) .found")).toHaveCount(0);
 
   // Search by name or number.
   const search = dialog.getByRole("searchbox", { name: "Find an entry" });
