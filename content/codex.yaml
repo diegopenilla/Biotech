@@ -1,7 +1,14 @@
 # The codex registry: every entry's stable number and whether it can be opened yet.
-# Locked entries are listed by name but greyed out (not yet openable) in the Contents
-# and related links. An available entry needs content/entries/<id>/{entry,recipe}.yaml.
-# `curriculum` lists the course units an entry supports (frameworks in content/curricula/).
+# Locked entries are planned: listed by name but greyed out (not yet openable) in the
+# Contents and related links; `pdb:` names the structure a planned entry will be built from
+# (`python -m atlas_pipeline.new --id <id>` scaffolds it). An available entry needs
+# content/entries/<id>/{entry,recipe}.yaml. `curriculum` lists the course units an entry
+# supports (frameworks in content/curricula/). Numbers are permanent (completion slips
+# carry them); the reading order comes from units and chapters below, not from numbers.
+#
+# Every entry sits in exactly one chapter (a story, in zoom order) and every chapter in
+# exactly one unit. Units follow the order of a general biology course (Campbell Biology's
+# eight units), with our own titles; chapter titles and summaries are our own words.
 
 entries:
   - { id: hemoglobin, number: 23, title: "Hemoglobin", status: available, curriculum: { ap-bio: ["1"], ngss: [HS-LS1-1], campbell-12e: ["5", "42"] } }
@@ -21,11 +28,30 @@ entries:
 chapters:
   - id: breath
     title: "Breath"
+    summary: "Carrying oxygen from the lungs to every cell, and carbon dioxide back."
     entries: [myoglobin, hemoglobin]
   - id: powerhouse
     title: "The Powerhouse Zoom"
-    entries: [cell, mitochondrion, crista, atp-synthase]
+    summary: "From a whole cell down to the rotary motor that makes its ATP."
+    entries: [cell, mitochondrion, crista, electron-transport-chain, atp-synthase]
+  - id: light-to-sugar
+    title: "Light to Sugar"
+    summary: "Catching sunlight, and turning carbon dioxide into sugar."
+    entries: [chloroplast]
   # From the gene to the protein: DNA, how it is packed, read and translated.
   - id: central-dogma
     title: "The Central Dogma"
+    summary: "How the DNA of a gene is packed, read and turned into protein."
     entries: [dna, nucleosome, rna-polymerase-ii, trna, ribosome]
+
+# Units, in course order: each lists its chapters in reading order.
+units:
+  - id: living-cell
+    title: "The living cell"
+    chapters: [powerhouse, light-to-sugar]
+  - id: genes-at-work
+    title: "Genes at work"
+    chapters: [central-dogma]
+  - id: animals
+    title: "How animals work"
+    chapters: [breath]

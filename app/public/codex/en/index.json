@@ -1,5 +1,5 @@
 {
- "schema": "atlas.codex/2",
+ "schema": "atlas.codex/3",
  "lang": "en",
  "i18n": {
   "status": "source",
@@ -381,34 +381,70 @@
    }
   }
  ],
- "chapters": [
+ "units": [
   {
-   "id": "breath",
-   "title": "Breath",
-   "entries": [
-    "myoglobin",
-    "hemoglobin"
+   "id": "living-cell",
+   "title": "The living cell",
+   "chapters": [
+    "powerhouse",
+    "light-to-sugar"
    ]
   },
   {
+   "id": "genes-at-work",
+   "title": "Genes at work",
+   "chapters": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "How animals work",
+   "chapters": [
+    "breath"
+   ]
+  }
+ ],
+ "chapters": [
+  {
    "id": "powerhouse",
    "title": "The Powerhouse Zoom",
+   "summary": "From a whole cell down to the rotary motor that makes its ATP.",
    "entries": [
     "cell",
     "mitochondrion",
     "crista",
+    "electron-transport-chain",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "light-to-sugar",
+   "title": "Light to Sugar",
+   "summary": "Catching sunlight, and turning carbon dioxide into sugar.",
+   "entries": [
+    "chloroplast"
    ]
   },
   {
    "id": "central-dogma",
    "title": "The Central Dogma",
+   "summary": "How the DNA of a gene is packed, read and turned into protein.",
    "entries": [
     "dna",
     "nucleosome",
     "rna-polymerase-ii",
     "trna",
     "ribosome"
+   ]
+  },
+  {
+   "id": "breath",
+   "title": "Breath",
+   "summary": "Carrying oxygen from the lungs to every cell, and carbon dioxide back.",
+   "entries": [
+    "myoglobin",
+    "hemoglobin"
    ]
   }
  ],

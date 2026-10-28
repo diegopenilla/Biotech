@@ -1,5 +1,5 @@
 {
- "schema": "atlas.codex/2",
+ "schema": "atlas.codex/3",
  "lang": "xx",
  "i18n": {
   "status": "draft",
@@ -18,9 +18,17 @@
    "entries.trna.title",
    "entries.ribosome.title",
    "entries.chloroplast.title",
-   "chapters.breath.title",
+   "units.living-cell.title",
+   "units.genes-at-work.title",
+   "units.animals.title",
    "chapters.powerhouse.title",
+   "chapters.powerhouse.summary",
+   "chapters.light-to-sugar.title",
+   "chapters.light-to-sugar.summary",
    "chapters.central-dogma.title",
+   "chapters.central-dogma.summary",
+   "chapters.breath.title",
+   "chapters.breath.summary",
    "palette.labels.f1_alpha",
    "palette.labels.f1_beta",
    "palette.labels.rotor_stalk",
@@ -472,34 +480,70 @@
    }
   }
  ],
- "chapters": [
+ "units": [
   {
-   "id": "breath",
-   "title": "⦃Bŕéáţh~~~⦄",
-   "entries": [
-    "myoglobin",
-    "hemoglobin"
+   "id": "living-cell",
+   "title": "⦃Ţhé lívíñg çéll~~~~~~⦄",
+   "chapters": [
+    "powerhouse",
+    "light-to-sugar"
    ]
   },
   {
+   "id": "genes-at-work",
+   "title": "⦃Géñéš áţ wóŕk~~~~~~⦄",
+   "chapters": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "⦃Hów áñímálš wóŕk~~~~~~~⦄",
+   "chapters": [
+    "breath"
+   ]
+  }
+ ],
+ "chapters": [
+  {
    "id": "powerhouse",
    "title": "⦃Ţhé Pówéŕhóúšé Zóóm~~~~~~~~⦄",
+   "summary": "⦃Fŕóm á whólé çéll dówñ ţó ţhé ŕóţáŕý móţóŕ ţháţ mákéš íţš ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "entries": [
     "cell",
     "mitochondrion",
     "crista",
+    "electron-transport-chain",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "light-to-sugar",
+   "title": "⦃Líghţ ţó Šúgáŕ~~~~~~⦄",
+   "summary": "⦃Çáţçhíñg šúñlíghţ, áñd ţúŕñíñg çáŕbóñ díóxídé íñţó šúgáŕ.~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "entries": [
+    "chloroplast"
    ]
   },
   {
    "id": "central-dogma",
    "title": "⦃Ţhé Çéñţŕál Dógmá~~~~~~~⦄",
+   "summary": "⦃Hów ţhé DÑÁ óf á géñé íš páçkéd, ŕéád áñd ţúŕñéd íñţó pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "entries": [
     "dna",
     "nucleosome",
     "rna-polymerase-ii",
     "trna",
     "ribosome"
+   ]
+  },
+  {
+   "id": "breath",
+   "title": "⦃Bŕéáţh~~~⦄",
+   "summary": "⦃Çáŕŕýíñg óxýgéñ fŕóm ţhé lúñgš ţó évéŕý çéll, áñd çáŕbóñ díóxídé báçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "entries": [
+    "myoglobin",
+    "hemoglobin"
    ]
   }
  ],

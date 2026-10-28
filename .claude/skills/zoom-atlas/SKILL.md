@@ -36,7 +36,8 @@ Read these before changing things:
 
 ```
 content/                 everything that is data (YAML), the only place molecule-specific things live
-  codex.yaml             registry: id, number, title, status (available|locked), curriculum tags; chapters
+  codex.yaml             registry: entries (id, number, title, status available|locked, curriculum, pdb for planned
+                         ones); chapters (story, zoom order, one-line summary); units (course-shaped, Campbell's order)
   entries/<id>/          recipe.yaml (pipeline), entry.yaml (page text), i18n/<lang>.yaml (translations)
   facts/*.yaml           cited numbers (the build refuses an unsourced fact)
   palette.yaml           semantic colours per role (never change existing ones)
@@ -91,7 +92,7 @@ The app's URL flags:
 - **No molecule-specific code in `app/src/`.**
   - `e2e/codex.spec.ts` fails if any `src` file matches `/c[-_]ring|f1[-_ ]|\batp\b|synthase|ribosom|bovine|6zqm|7k00/i`.
   - That includes comments and the i18n catalogs.
-- **Strict schemas.** `atlas.entry/2`, `atlas.codex/2` and `atlas.molecule/3` are zod `strictObject`s.
+- **Strict schemas.** `atlas.entry/2`, `atlas.codex/3` and `atlas.molecule/3` are zod `strictObject`s.
   - A new field must be added in `app/src/content/schema.ts`, then `npm run schema`, or pytest (JSON Schema) fails.
   - `e2e/schema.spec.ts` fails if the export is stale.
 - **Every visible word is translatable.**

@@ -13,7 +13,7 @@ never by position: "title", "parts.c-ring.note", "tour.count-the-ring.predict.op
 Translations overlay the English source, keyed by *source unit*: "<doc>:<path>", where
 <doc> is the file the English lives in:
     entry/<id>   content/entries/<id>/i18n/<lang>.yaml   page text (mirrors entry.yaml)
-    codex        content/i18n/<lang>/codex.yaml         entries.<id>, chapters.<id>
+    codex        content/i18n/<lang>/codex.yaml         entries.<id>, chapters.<id>, summaries.<chapter>, units.<id>
     palette      content/i18n/<lang>/palette.yaml       labels.<role>
     facts        content/i18n/<lang>/facts.yaml         <fact>.statement, <fact>.label
     types        content/i18n/<lang>/types.yaml         <type>
@@ -101,8 +101,12 @@ def index_units(doc: dict) -> Iterator[Unit]:
     """Every translatable string of a compiled codex index."""
     for e in doc["entries"]:
         yield f"entries.{e['id']}.title", e, "title"
+    for u in doc["units"]:
+        yield f"units.{u['id']}.title", u, "title"
     for c in doc["chapters"]:
         yield f"chapters.{c['id']}.title", c, "title"
+        if _str(c, "summary"):
+            yield f"chapters.{c['id']}.summary", c, "summary"
     for key in doc["palette"]["labels"]:
         yield f"palette.labels.{key}", doc["palette"]["labels"], key
     for fid, fact in doc["scale"].items():
@@ -209,6 +213,8 @@ def source_units() -> dict[str, str]:
     reg = content.codex()
     units |= {f"codex:entries.{e['id']}": e["title"] for e in reg["entries"]}
     units |= {f"codex:chapters.{c['id']}": c["title"] for c in reg.get("chapters", [])}
+    units |= {f"codex:summaries.{c['id']}": c["summary"] for c in reg.get("chapters", []) if c.get("summary")}
+    units |= {f"codex:units.{u['id']}": u["title"] for u in reg.get("units", [])}
     units |= {f"palette:labels.{k['id']}": k["label"] for k in content.palette()["keys"]}
     for fid, f in content.facts().items():
         units[f"facts:{fid}.statement"] = f["statement"]
@@ -232,7 +238,9 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
         if head in ("zoom_trail", "related"):
             return f"codex:entries.{rest.rsplit('.', 1)[0]}"
         return f"entry/{doc_id}:{path}"
-    if head in ("entries", "chapters"):
+    if head == "chapters" and rest.endswith(".summary"):
+        return f"codex:summaries.{rest.rsplit('.', 1)[0]}"  # before the generic case, which drops the field
+    if head in ("entries", "chapters", "units"):
         return f"codex:{head}.{rest.rsplit('.', 1)[0]}"
     if head == "palette":
         return f"palette:{rest}"

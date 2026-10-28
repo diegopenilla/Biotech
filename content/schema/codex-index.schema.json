@@ -4,7 +4,7 @@
  "properties": {
   "schema": {
    "type": "string",
-   "const": "atlas.codex/2"
+   "const": "atlas.codex/3"
   },
   "lang": {
    "type": "string"
@@ -168,6 +168,32 @@
     "additionalProperties": false
    }
   },
+  "units": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "chapters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "chapters"
+    ],
+    "additionalProperties": false
+   }
+  },
   "chapters": {
    "type": "array",
    "items": {
@@ -177,6 +203,9 @@
       "type": "string"
      },
      "title": {
+      "type": "string"
+     },
+     "summary": {
       "type": "string"
      },
      "entries": {
@@ -346,6 +375,7 @@
   "locales",
   "palette",
   "entries",
+  "units",
   "chapters",
   "curricula",
   "scale"

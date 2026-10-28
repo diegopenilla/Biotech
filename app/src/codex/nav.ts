@@ -6,27 +6,58 @@ export interface EntryGroup {
   id: string;
   /** The chapter's (or course unit's) title; null for the entries outside every chapter. */
   title: string | null;
+  /** A chapter's one-line summary. */
+  summary?: string;
   entries: IndexEntry[];
+}
+
+export interface UnitGroup {
+  id: string;
+  title: string;
+  /** 1-based position in the course. */
+  number: number;
+  chapters: EntryGroup[];
 }
 
 const byNumber = (a: IndexEntry, b: IndexEntry) => a.number - b.number;
 
 /**
- * The codex in reading order: each chapter in zoom order, then the entries no chapter holds,
- * by number. The Contents lists it this way, and previous/next pages through it.
+ * The codex's units in course order, each with its chapters, each chapter's entries in zoom
+ * order. The pipeline places every entry in exactly one chapter and every chapter in one unit.
+ */
+export function unitGroups(index: CodexIndex): UnitGroup[] {
+  const byId = new Map(index.entries.map((e) => [e.id, e]));
+  const chapters = new Map(index.chapters.map((c) => [c.id, c]));
+  return index.units.map((u, i) => ({
+    id: u.id,
+    title: u.title,
+    number: i + 1,
+    chapters: u.chapters
+      .map((id) => chapters.get(id))
+      .filter((c) => c !== undefined)
+      .map((c) => ({
+        id: c.id,
+        title: c.title,
+        summary: c.summary,
+        entries: c.entries.map((id) => byId.get(id)).filter((e) => e !== undefined),
+      })),
+  }));
+}
+
+/**
+ * The codex in reading order: unit by unit, each chapter in zoom order, then any entries no
+ * chapter holds, by number. The Contents lists it this way, and previous/next pages through it.
  */
 export function chapterGroups(index: CodexIndex): EntryGroup[] {
-  const byId = new Map(index.entries.map((e) => [e.id, e]));
-  const inChapter = new Set(index.chapters.flatMap((c) => c.entries));
-  const rest = index.entries.filter((e) => !inChapter.has(e.id)).sort(byNumber);
-  return [
-    ...index.chapters.map((c) => ({
-      id: c.id,
-      title: c.title,
-      entries: c.entries.map((id) => byId.get(id)).filter((e) => e !== undefined),
-    })),
-    ...(rest.length ? [{ id: "more", title: null, entries: rest }] : []),
-  ];
+  const groups = unitGroups(index).flatMap((u) => u.chapters);
+  const placed = new Set(groups.flatMap((g) => g.entries.map((e) => e.id)));
+  const rest = index.entries.filter((e) => !placed.has(e.id)).sort(byNumber);
+  return [...groups, ...(rest.length ? [{ id: "more", title: null, entries: rest }] : [])];
+}
+
+/** The unit a chapter belongs to. */
+export function unitOf(index: CodexIndex, chapter: string): UnitGroup | undefined {
+  return unitGroups(index).find((u) => u.chapters.some((c) => c.id === chapter));
 }
 
 /** Entries grouped by a course framework's units, then the ones not tagged for it. */

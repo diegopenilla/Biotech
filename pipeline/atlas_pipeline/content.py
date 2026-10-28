@@ -133,17 +133,37 @@ def curricula() -> dict[str, dict]:
 
 
 PDB_ID = re.compile(r"[1-9][a-z0-9]{3}", re.I)
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+# Ids the app uses for its own groups, and words YAML reads as booleans.
+RESERVED_IDS = {"more", "untagged", "y", "yes", "n", "no", "on", "off", "true", "false"}
+REGISTRY_KEYS = {
+    "entries": ({"id", "number", "title", "status"}, {"curriculum", "pdb"}),
+    "chapters": ({"id", "title", "entries"}, {"summary"}),
+    "units": ({"id", "title", "chapters"}, set()),
+}
 
 
 @cache
 def codex() -> dict:
+    """codex.yaml: every entry (available or planned), the story chapters that order them, and
+    the units (shaped like a biology course) that order the chapters. Every entry sits in exactly
+    one chapter and every chapter in exactly one unit, so the reading order is total."""
     c = _load(CONTENT / "codex.yaml")
+    seen: dict[str, str] = {}
+    for kind, (required, optional) in REGISTRY_KEYS.items():
+        for item in c.get(kind) or []:
+            where = f"codex.yaml: {kind} {item.get('id')!r}"
+            if not required <= set(item) or set(item) - required - optional:
+                raise ContentError(f"{where}: needs {sorted(required)}, may have {sorted(optional)}; has {sorted(item)}")
+            if not isinstance(item["id"], str) or not SLUG.fullmatch(item["id"]) or item["id"].isdigit() \
+                    or item["id"] in RESERVED_IDS:
+                raise ContentError(f"{where}: ids are lower-case words joined by hyphens (not {sorted(RESERVED_IDS)})")
+            if item["id"] in seen:
+                raise ContentError(f"{where}: the id is already used by {seen[item['id']]}")
+            seen[item["id"]] = kind
     numbers = [e["number"] for e in c["entries"]]
     if len(numbers) != len(set(numbers)):
         raise ContentError("codex.yaml: entry numbers must be unique")
-    entry_ids = [e["id"] for e in c["entries"]]
-    if len(entry_ids) != len(set(entry_ids)):
-        raise ContentError("codex.yaml: entry ids must be unique")
     for e in c["entries"]:
         # The structure a planned entry will be built from (an all-digit ID must be quoted).
         if "pdb" in e and not (isinstance(e["pdb"], str) and PDB_ID.fullmatch(e["pdb"])):
@@ -156,12 +176,31 @@ def codex() -> dict:
             for g in groups:
                 if str(g) not in frameworks[fw]["groups"]:
                     raise ContentError(f"codex.yaml: {e['id']}: {fw} has no group {g!r}")
-    ids = {e["id"] for e in c["entries"]}
-    for ch in c.get("chapters", []):
-        for eid in ch["entries"]:
-            if eid not in ids:
-                raise ContentError(f"codex.yaml: chapter {ch['id']} lists unknown entry {eid}")
+    _check_placed(c, "chapters", "entries", [e["id"] for e in c["entries"]])
+    _check_placed(c, "units", "chapters", [ch["id"] for ch in c.get("chapters") or []])
+    for ch in c.get("chapters") or []:
+        summary = ch.get("summary")
+        if summary is not None and (not isinstance(summary, str) or "\n" in summary.strip() or "{" in summary
+                                    or (not ALLOW_TODO and "TODO" in summary)):
+            raise ContentError(f"codex.yaml: chapter {ch['id']}: a summary is one plain line of text")
     return c
+
+
+def _check_placed(c: dict, kind: str, field: str, members: list[str]) -> None:
+    """Every member (entry or chapter) is listed by exactly one of the `kind` groups, once."""
+    home: dict[str, str] = {}
+    for group in c.get(kind) or []:
+        if not group[field]:
+            raise ContentError(f"codex.yaml: {kind} {group['id']} lists no {field}")
+        for m in group[field]:
+            if m not in members:
+                raise ContentError(f"codex.yaml: {kind} {group['id']} lists unknown {field} {m!r}")
+            if m in home:
+                raise ContentError(f"codex.yaml: {m} is listed by {home[m]} and {group['id']}; keep it in one")
+            home[m] = group["id"]
+    loose = [m for m in members if m not in home]
+    if loose:
+        raise ContentError(f"codex.yaml: {', '.join(loose)} must be listed in one of the {kind}")
 
 
 def available_entries() -> list[str]:

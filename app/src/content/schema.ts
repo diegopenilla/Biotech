@@ -62,7 +62,7 @@ const RegistryRef = z.strictObject({
 export type RegistryRef = z.infer<typeof RegistryRef>;
 
 export const CodexIndexSchema = z.strictObject({
-  schema: z.literal("atlas.codex/2"),
+  schema: z.literal("atlas.codex/3"),
   lang: z.string(),
   i18n: I18n,
   locales: z.array(Locale),
@@ -80,7 +80,12 @@ export const CodexIndexSchema = z.strictObject({
       curriculum: z.record(z.string(), z.array(z.string())).optional(),
     }),
   ),
-  chapters: z.array(z.strictObject({ id: z.string(), title: z.string(), entries: z.array(z.string()) })),
+  /** Units shaped like a biology course, in its order; each lists its chapters in reading order. */
+  units: z.array(z.strictObject({ id: z.string(), title: z.string(), chapters: z.array(z.string()) })),
+  /** Story chapters in reading order, each listing its entries in zoom order. */
+  chapters: z.array(
+    z.strictObject({ id: z.string(), title: z.string(), summary: z.string().optional(), entries: z.array(z.string()) }),
+  ),
   curricula: z.array(
     z.strictObject({ id: z.string(), name: z.string(), groups: z.array(z.strictObject({ id: z.string(), title: z.string() })) }),
   ),

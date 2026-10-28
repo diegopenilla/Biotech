@@ -40,7 +40,7 @@ The pipeline compiles both into `app/public/codex/` and `app/public/packs/`. The
 ```
 content/
   palette.yaml             semantic colours (never change between chapters)
-  codex.yaml               registry: entry numbers, available / locked, chapters
+  codex.yaml               registry: entry numbers, available / planned, chapters, course-shaped units
   facts/*.yaml             cited numbers (the build refuses an unsourced fact)
   entries/<id>/recipe.yaml pipeline: source PDBs, role rules, parts, frame, measures, views
   entries/<id>/entry.yaml  page: title, wonder line, parts' names/notes, stats, tour

@@ -1,5 +1,5 @@
 {
- "schema": "atlas.codex/2",
+ "schema": "atlas.codex/3",
  "lang": "de",
  "i18n": {
   "status": "reviewed",
@@ -381,34 +381,70 @@
    }
   }
  ],
- "chapters": [
+ "units": [
   {
-   "id": "breath",
-   "title": "Atmung",
-   "entries": [
-    "myoglobin",
-    "hemoglobin"
+   "id": "living-cell",
+   "title": "Die lebende Zelle",
+   "chapters": [
+    "powerhouse",
+    "light-to-sugar"
    ]
   },
   {
+   "id": "genes-at-work",
+   "title": "Gene bei der Arbeit",
+   "chapters": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Wie Tiere funktionieren",
+   "chapters": [
+    "breath"
+   ]
+  }
+ ],
+ "chapters": [
+  {
    "id": "powerhouse",
    "title": "Zoom ins Kraftwerk der Zelle",
+   "summary": "Von der ganzen Zelle bis zum Drehmotor, der ihr ATP herstellt.",
    "entries": [
     "cell",
     "mitochondrion",
     "crista",
+    "electron-transport-chain",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "light-to-sugar",
+   "title": "Vom Licht zum Zucker",
+   "summary": "Sonnenlicht einfangen und Kohlendioxid in Zucker verwandeln.",
+   "entries": [
+    "chloroplast"
    ]
   },
   {
    "id": "central-dogma",
    "title": "Das zentrale Dogma",
+   "summary": "Wie die DNA eines Gens verpackt, abgelesen und in Protein umgesetzt wird.",
    "entries": [
     "dna",
     "nucleosome",
     "rna-polymerase-ii",
     "trna",
     "ribosome"
+   ]
+  },
+  {
+   "id": "breath",
+   "title": "Atmung",
+   "summary": "Sauerstoff von der Lunge zu jeder Zelle bringen – und Kohlendioxid zurück.",
+   "entries": [
+    "myoglobin",
+    "hemoglobin"
    ]
   }
  ],

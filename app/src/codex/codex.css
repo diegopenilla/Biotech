@@ -818,7 +818,7 @@ a {
 /* ---- contents: every entry in the codex ------------------------------------------------- */
 
 dialog.contents {
-  width: min(920px, calc(100vw - 32px));
+  width: min(1080px, calc(100vw - 32px));
   max-height: min(88vh, 900px);
   padding: 0;
   border: 1px solid var(--rule);
@@ -907,7 +907,149 @@ dialog.contents::backdrop {
 
 .contents-group {
   margin-top: 26px;
-  scroll-margin-top: 150px; /* clear of the sticky head when scrolled to */
+  scroll-margin-top: calc(var(--head-h, 150px) + 12px); /* clear of the sticky head when scrolled to */
+}
+
+/* ---- contents: units (course-shaped), each holding its story chapters ---------------------- */
+
+.contents-body.with-rail {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 30px;
+}
+
+.contents-list {
+  min-width: 0;
+}
+
+/* The rail jumps between units; it stays put under the sticky head while the list scrolls. */
+.unit-rail {
+  position: sticky;
+  top: var(--head-h, 150px);
+  max-height: calc(min(88vh, 900px) - var(--head-h, 150px));
+  overflow-y: auto;
+  padding: 22px 0 12px;
+  scrollbar-width: thin;
+}
+
+.unit-rail ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-rail button {
+  display: grid;
+  width: 100%;
+  padding: 6px 10px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0 8px 8px 0;
+  text-align: start;
+}
+
+.unit-rail button:hover {
+  background: rgba(255, 250, 240, 0.7);
+}
+
+.unit-rail .unit-number,
+.unit-head .unit-number {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.unit-rail .unit-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.unit-rail .unit-ready {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* The unit you are in. */
+.unit-rail button.here {
+  border-inline-start-color: var(--sanguine);
+}
+
+.unit-rail button.here .unit-number,
+.contents-unit.here .unit-head .unit-number {
+  color: var(--sanguine);
+}
+
+.contents-unit {
+  margin-top: 36px;
+  scroll-margin-top: calc(var(--head-h, 150px) + 12px);
+}
+
+.contents-list > .contents-unit:first-child {
+  margin-top: 22px;
+}
+
+.unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.contents-unit.here .unit-head {
+  border-bottom-color: var(--sanguine);
+}
+
+.unit-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.unit-head .unit-number {
+  display: block;
+  font-family: var(--sans);
+}
+
+.unit-found {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.unit-found > span + span::before {
+  content: " · ";
+  color: var(--ink-2);
+}
+
+.unit-found .unit-parts {
+  color: var(--ok);
+}
+
+.contents-unit .contents-group {
+  margin-top: 22px;
+}
+
+.group-summary {
+  margin: -4px 0 12px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-2);
 }
 
 .group-head {
@@ -921,7 +1063,7 @@ dialog.contents::backdrop {
   border-bottom: 1px solid var(--rule);
 }
 
-.group-head h3 {
+.group-head :is(h3, h4) {
   margin: 0;
   font-size: 11px;
   font-weight: 600;
@@ -935,11 +1077,11 @@ dialog.contents::backdrop {
   border-bottom-color: var(--sanguine);
 }
 
-.contents-group.here .group-head h3 {
+.contents-group.here .group-head :is(h3, h4) {
   color: var(--sanguine);
 }
 
-.contents-group.here .group-head h3::before {
+.contents-group.here .group-head :is(h3, h4)::before {
   content: "";
   display: inline-block;
   width: 7px;
@@ -1706,6 +1848,59 @@ a.entry-card:hover {
 
   .contents-tools {
     gap: 8px 12px;
+  }
+
+  /* Units as a row of chips under the head, scrolling sideways on their own. */
+  .contents-body.with-rail {
+    display: block;
+  }
+
+  .unit-rail {
+    z-index: 1;
+    max-height: none;
+    margin: 0 -16px;
+    padding: 8px 16px;
+    overflow: auto hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--grain), var(--paper);
+    scrollbar-width: none;
+  }
+
+  .unit-rail ol {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+  }
+
+  .unit-rail button {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .unit-rail button.here {
+    border-color: var(--sanguine);
+  }
+
+  .unit-rail .unit-title {
+    font-size: 14px;
+  }
+
+  .unit-rail .unit-ready {
+    display: none;
+  }
+
+  .contents-group,
+  .contents-unit {
+    scroll-margin-top: calc(var(--head-h, 150px) + 56px);
+  }
+
+  .unit-head h3 {
+    font-size: 22px;
   }
 
   .entry-card {

@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../content/load";
 import { t } from "../i18n";
@@ -6,7 +6,7 @@ import { fold, paddedNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import { ContentsIcon } from "./icons";
-import { chapterGroups, curriculumGroups, type IndexEntry } from "./nav";
+import { chapterGroups, curriculumGroups, unitGroups, type EntryGroup, type IndexEntry, type UnitGroup } from "./nav";
 
 export const entryNumber = (n: number) => t("entry.number", { number: paddedNumber(n) });
 
@@ -16,10 +16,11 @@ export interface ContentsHandle {
 }
 
 /**
- * The codex's table of contents: every registered entry, chapter by chapter (in zoom
- * order), then the rest by number; or by a course's units ("Browse by"). Entries ready to
- * open are cards; those not drawn yet are listed quietly by name. The entry open now and
- * its chapter are marked, and each group says how many parts the learner has found there.
+ * The codex's table of contents: every registered entry, unit by unit (shaped like a biology
+ * course), chapter by chapter (in zoom order), with a rail to jump between units; or by a
+ * course's units ("Browse by"). Entries ready to open are cards; those not drawn yet are
+ * listed quietly by name. The entry open now, its chapter and its unit are marked, and each
+ * group says how many parts the learner has found there.
  */
 export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<ContentsHandle> }) {
   const index = store((s) => s.index);
@@ -49,24 +50,87 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
     setScrollTo(null);
   }, [scrollTo]);
 
+  // The sticky head's height, so the unit rail and scrolled-to sections stay clear of it.
+  const head = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const h = head.current;
+    const d = dialog.current;
+    if (!h || !d || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => d.style.setProperty("--head-h", `${h.offsetHeight}px`));
+    ro.observe(h);
+    return () => ro.disconnect();
+  }, []);
+
+  const byUnits = by === "chapters";
+  const units = useMemo(() => (byUnits ? unitGroups(index) : []), [index, byUnits]);
+  // Course modes list flat groups; the chapters mode lists units, plus any entry no chapter holds.
   const groups = useMemo(() => {
     const fallback = (id: string) =>
       t(id === "untagged" ? "contents.untagged" : index.chapters.length ? "contents.more" : "contents.all");
-    return (curriculumGroups(index, by) ?? chapterGroups(index)).map((g) => ({ ...g, title: g.title ?? fallback(g.id) }));
+    const flat = curriculumGroups(index, by) ?? chapterGroups(index).filter((g) => g.id === "more");
+    return flat.map((g) => ({ ...g, title: g.title ?? fallback(g.id) }));
   }, [index, by]);
 
   // Accent- and case-insensitive; a bare number finds its entry ("12" or "012").
   const q = fold(query.trim());
   const digits = /^\d+$/.test(q) ? Number(q) : null;
-  const visible = groups
-    .map((g) => ({
-      ...g,
-      entries: g.entries.filter((e) => e.number === digits || fold(`${entryNumber(e.number)} ${e.title}`).includes(q)),
-    }))
-    .filter((g) => g.entries.length);
+  const matching = (g: EntryGroup) => ({
+    ...g,
+    entries: g.entries.filter((e) => e.number === digits || fold(`${entryNumber(e.number)} ${e.title}`).includes(q)),
+  });
+  const visible = groups.map(matching).filter((g) => g.entries.length);
+  const visibleUnits = units
+    .map((u) => ({ ...u, chapters: u.chapters.map(matching).filter((g) => g.entries.length) }))
+    .filter((u) => u.chapters.length);
   const ready = index.entries.filter((e) => e.status === "available").length;
   const found = (e: IndexEntry) => discovered[e.id]?.length ?? 0;
   const close = () => dialog.current?.close();
+  const entriesOf = (u: UnitGroup) => u.chapters.flatMap((g) => g.entries);
+  const hereUnit = units.find((u) => entriesOf(u).some((e) => e.id === current))?.id;
+  const jump = (unit: string) =>
+    dialog.current?.querySelector(`.contents-unit[data-unit="${CSS.escape(unit)}"]`)?.scrollIntoView({ block: "start" });
+
+  const group = (g: EntryGroup, Heading: "h3" | "h4") => {
+    const open = g.entries.filter((e) => e.status === "available");
+    const later = g.entries.filter((e) => e.status !== "available");
+    const here = g.entries.some((e) => e.id === current);
+    const parts = g.entries.reduce((n, e) => n + found(e), 0);
+    return (
+      <section
+        key={g.id}
+        className={`contents-group${here ? " here" : ""}`}
+        data-group={g.id}
+        aria-labelledby={`contents-group-${g.id}`}
+      >
+        <div className="group-head">
+          <Heading id={`contents-group-${g.id}`}>{g.title}</Heading>
+          {parts > 0 && <span className="group-found">{t("contents.found", { n: parts })}</span>}
+        </div>
+        {g.summary && <p className="group-summary">{g.summary}</p>}
+        {open.length > 0 && (
+          <ul className="cards">
+            {open.map((e) => (
+              <li key={e.id}>
+                <EntryCard entry={e} current={e.id === current} found={found(e)} onCurrent={close} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {later.length > 0 && (
+          <div className="later">
+            <span className="later-label">{t("contents.locked")}</span>
+            <ul>
+              {later.map((e) => (
+                <li key={e.id} className="entry-locked" data-entry={e.id}>
+                  <span className="number">{entryNumber(e.number)}</span> <span className="title">{e.title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    );
+  };
 
   return (
     <>
@@ -83,7 +147,7 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
           onClick={(e) => e.target === e.currentTarget && close()} // a click on the backdrop
         >
           <div className="contents-inner">
-            <header className="contents-head">
+            <header className="contents-head" ref={head}>
               <div>
                 <h2 id="contents-title">{t("contents.title")}</h2>
                 <p>{t("contents.ready", { ready, total: index.entries.length })}</p>
@@ -114,47 +178,71 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
                 )}
               </div>
             </header>
-            {visible.map((g) => {
-              const open = g.entries.filter((e) => e.status === "available");
-              const later = g.entries.filter((e) => e.status !== "available");
-              const here = g.entries.some((e) => e.id === current);
-              const parts = g.entries.reduce((n, e) => n + found(e), 0);
-              return (
-                <section
-                  key={g.id}
-                  className={`contents-group${here ? " here" : ""}`}
-                  data-group={g.id}
-                  aria-labelledby={`contents-group-${g.id}`}
-                >
-                  <div className="group-head">
-                    <h3 id={`contents-group-${g.id}`}>{g.title}</h3>
-                    {parts > 0 && <span className="group-found">{t("contents.found", { n: parts })}</span>}
-                  </div>
-                  {open.length > 0 && (
-                    <ul className="cards">
-                      {open.map((e) => (
-                        <li key={e.id}>
-                          <EntryCard entry={e} current={e.id === current} found={found(e)} onCurrent={close} />
+            <div className={`contents-body${byUnits && !q ? " with-rail" : ""}`}>
+              {byUnits && !q && (
+                <nav className="unit-rail" aria-label={t("contents.units")}>
+                  <ol>
+                    {units.map((u) => {
+                      const all = entriesOf(u);
+                      return (
+                        <li key={u.id}>
+                          <button
+                            className={u.id === hereUnit ? "here" : undefined}
+                            data-unit={u.id}
+                            aria-current={u.id === hereUnit ? "location" : undefined}
+                            onClick={() => jump(u.id)}
+                          >
+                            <span className="unit-number">{t("contents.unit", { number: u.number })}</span>
+                            <span className="unit-title">{u.title}</span>
+                            <span className="unit-ready">
+                              {t("contents.unitReady", {
+                                ready: all.filter((e) => e.status === "available").length,
+                                total: all.length,
+                              })}
+                            </span>
+                          </button>
                         </li>
-                      ))}
-                    </ul>
-                  )}
-                  {later.length > 0 && (
-                    <div className="later">
-                      <span className="later-label">{t("contents.locked")}</span>
-                      <ul>
-                        {later.map((e) => (
-                          <li key={e.id} className="entry-locked" data-entry={e.id}>
-                            <span className="number">{entryNumber(e.number)}</span> <span className="title">{e.title}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </section>
-              );
-            })}
-            {!visible.length && <p className="empty">{t("contents.empty", { query: query.trim() })}</p>}
+                      );
+                    })}
+                  </ol>
+                </nav>
+              )}
+              <div className="contents-list">
+                {visibleUnits.map((u) => {
+                  const all = entriesOf(units.find((x) => x.id === u.id)!);
+                  const parts = all.reduce((n, e) => n + found(e), 0);
+                  return (
+                    <section
+                      key={u.id}
+                      className={`contents-unit${u.id === hereUnit ? " here" : ""}`}
+                      data-unit={u.id}
+                      aria-labelledby={`contents-unit-${u.id}`}
+                    >
+                      <div className="unit-head">
+                        <h3 id={`contents-unit-${u.id}`}>
+                          <span className="unit-number">{t("contents.unit", { number: u.number })}</span>{" "}
+                          <span className="unit-title">{u.title}</span>
+                        </h3>
+                        <span className="unit-found">
+                          <span>
+                            {t("contents.unitReady", {
+                              ready: all.filter((e) => e.status === "available").length,
+                              total: all.length,
+                            })}
+                          </span>
+                          {parts > 0 && <span className="unit-parts">{t("contents.found", { n: parts })}</span>}
+                        </span>
+                      </div>
+                      {u.chapters.map((g) => group(g, "h4"))}
+                    </section>
+                  );
+                })}
+                {visible.map((g) => group(g, "h3"))}
+                {!visible.length && !visibleUnits.length && (
+                  <p className="empty">{t("contents.empty", { query: query.trim() })}</p>
+                )}
+              </div>
+            </div>
           </div>
         </dialog>,
         document.body,

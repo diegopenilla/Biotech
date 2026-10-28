@@ -1,5 +1,5 @@
 {
- "schema": "atlas.codex/2",
+ "schema": "atlas.codex/3",
  "lang": "es",
  "i18n": {
   "status": "reviewed",
@@ -381,34 +381,70 @@
    }
   }
  ],
- "chapters": [
+ "units": [
   {
-   "id": "breath",
-   "title": "Respiración",
-   "entries": [
-    "myoglobin",
-    "hemoglobin"
+   "id": "living-cell",
+   "title": "La célula viva",
+   "chapters": [
+    "powerhouse",
+    "light-to-sugar"
    ]
   },
   {
+   "id": "genes-at-work",
+   "title": "Los genes en acción",
+   "chapters": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Cómo funcionan los animales",
+   "chapters": [
+    "breath"
+   ]
+  }
+ ],
+ "chapters": [
+  {
    "id": "powerhouse",
    "title": "Zoom a la central energética",
+   "summary": "De una célula entera al motor giratorio que fabrica su ATP.",
    "entries": [
     "cell",
     "mitochondrion",
     "crista",
+    "electron-transport-chain",
     "atp-synthase"
+   ]
+  },
+  {
+   "id": "light-to-sugar",
+   "title": "De la luz al azúcar",
+   "summary": "Captar la luz del sol y convertir el dióxido de carbono en azúcar.",
+   "entries": [
+    "chloroplast"
    ]
   },
   {
    "id": "central-dogma",
    "title": "El dogma central",
+   "summary": "Cómo el ADN de un gen se empaqueta, se lee y se convierte en proteína.",
    "entries": [
     "dna",
     "nucleosome",
     "rna-polymerase-ii",
     "trna",
     "ribosome"
+   ]
+  },
+  {
+   "id": "breath",
+   "title": "Respiración",
+   "summary": "Llevar oxígeno de los pulmones a cada célula, y dióxido de carbono de vuelta.",
+   "entries": [
+    "myoglobin",
+    "hemoglobin"
    ]
   }
  ],

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import ts from "typescript";
-import { APP, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels } from "./helpers";
+import { APP, codexIndex, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels } from "./helpers";
 
 /**
  * Every word on the page is translatable, and longer languages still fit.
@@ -279,7 +279,12 @@ test("contents can be browsed by course unit", async ({ page }) => {
   const unit6 = page.locator("dialog.contents section", { has: page.locator("h3", { hasText: "Unit 6" }) });
   await expect(unit6.locator(".entry-card[data-entry='ribosome']")).toHaveCount(1);
   await page.locator(".contents-browse select").selectOption("chapters");
-  await expect(page.locator("dialog.contents h3")).toContainText(["Breath", "The Powerhouse Zoom"]);
+  // Back to the atlas's own shape: units in course order (h3), their story chapters (h4).
+  const index = codexIndex();
+  await expect(page.locator("dialog.contents .unit-head h3")).toHaveText(
+    index.units.map((u: { title: string }, i: number) => `Unit ${i + 1} ${u.title}`),
+  );
+  await expect(page.locator("dialog.contents .group-head h4")).toHaveText(index.chapters.map((c: { title: string }) => c.title));
 });
 
 test("“How do we know?” names the experiment and every number's source", async ({ page }) => {

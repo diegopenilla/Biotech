@@ -151,8 +151,10 @@ def _source_index() -> dict:
             # The ink study of the view the page opens on (every recipe view is drawn as ink/<view>.svg).
             item["thumbnail"] = f"packs/{e['id']}/{text['default_variant']}/ink/{text['default_view']}.svg"
         entries.append(item)
+    reg = codex()
+    chapters = {c["id"]: c for c in reg["chapters"]}
     return {
-        "schema": "atlas.codex/2",
+        "schema": "atlas.codex/3",
         "lang": lang,
         "i18n": SOURCE_I18N,
         # The language picker's choices.
@@ -166,7 +168,11 @@ def _source_index() -> dict:
             "labels": {k["id"]: k["label"] for k in p["keys"]},
         },
         "entries": entries,
-        "chapters": codex().get("chapters", []),
+        # Units in course order, each listing its chapters; chapters in that same reading order.
+        "units": [{"id": u["id"], "title": u["title"], "chapters": list(u["chapters"])} for u in reg["units"]],
+        "chapters": [{"id": c["id"], "title": c["title"], **({"summary": c["summary"]} if c.get("summary") else {}),
+                      "entries": list(c["entries"])}
+                     for u in reg["units"] for c in (chapters[cid] for cid in u["chapters"])],
         # Course frameworks to browse the codex by (AP Biology units, NGSS, textbook chapters).
         "curricula": [{"id": fw, "name": c["name"], "groups": [{"id": str(g), "title": t} for g, t in c["groups"].items()]}
                       for fw, c in content.curricula().items()],

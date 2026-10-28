@@ -14,15 +14,14 @@ interface IndexEntry {
   status: string;
 }
 
-/** The codex in reading order (chapters in zoom order, then the rest by number), ready entries only. */
+/** The codex in reading order (units in course order, their chapters in zoom order), ready entries only. */
 function readingOrder(lang = "en"): string[] {
   const index = codexIndex(lang);
   const entries: IndexEntry[] = index.entries;
-  const chapters: { entries: string[] }[] = index.chapters;
-  const inChapter = new Set(chapters.flatMap((c) => c.entries));
-  const rest = entries.filter((e) => !inChapter.has(e.id)).sort((a, b) => a.number - b.number).map((e) => e.id);
+  const chapters = new Map<string, string[]>(index.chapters.map((c: { id: string; entries: string[] }) => [c.id, c.entries]));
+  const order = index.units.flatMap((u: { chapters: string[] }) => u.chapters.flatMap((id) => chapters.get(id)!));
   const ready = new Set(entries.filter((e) => e.status === "available").map((e) => e.id));
-  return [...new Set([...chapters.flatMap((c) => c.entries), ...rest])].filter((id) => ready.has(id));
+  return order.filter((id: string) => ready.has(id));
 }
 
 async function turnTo(page: Page, dir: "prev" | "next") {
@@ -96,16 +95,29 @@ test("the breadcrumb names the chapter and the entry, and opens the contents at 
   const group = dialog.locator(`.contents-group[data-group='${chapter.id}']`);
   await expect(group).toHaveClass(/here/);
   await expect(group).toBeInViewport();
+  // …inside its unit, which is marked too, in the list and in the rail.
+  const unit = index.units.find((u: { chapters: string[] }) => u.chapters.includes(chapter.id));
+  await expect(dialog.locator(".contents-unit.here")).toHaveAttribute("data-unit", unit.id);
+  await expect(dialog.locator(".unit-rail [aria-current='location']")).toHaveAttribute("data-unit", unit.id);
+});
 
-  // An entry outside every chapter: the breadcrumb is just the entry.
-  const loose: IndexEntry | undefined = index.entries.find(
-    (e: IndexEntry) => e.status === "available" && !index.chapters.some((c: { entries: string[] }) => c.entries.includes(e.id)),
-  );
-  if (loose) {
-    await openView(page, `entry=${loose.id}`);
-    await expect(crumbs.locator(".crumb-chapter")).toHaveCount(0);
-    await expect(crumbs.locator("[aria-current='page']")).toContainText(loose.title);
+test("the unit rail jumps to each unit of the contents", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const units: { id: string; title: string }[] = codexIndex().units;
+  await openView(page, `entry=${readingOrder()[0]}`);
+  await page.locator(".contents-open").click();
+  const dialog = page.getByRole("dialog", { name: "Contents" });
+  const rail = dialog.getByRole("navigation", { name: "Units" });
+  await expect(rail.locator("button")).toHaveCount(units.length);
+  for (const u of [units[units.length - 1], units[0]]) {
+    await rail.locator(`button[data-unit='${u.id}']`).click();
+    const section = dialog.locator(`.contents-unit[data-unit='${u.id}']`);
+    await expect(section.locator(".unit-head h3")).toContainText(u.title);
+    await expect(section.locator(".unit-head")).toBeInViewport();
   }
+  // Searching hides the rail, and units with no match.
+  await dialog.getByRole("searchbox").fill("zzz");
+  await expect(rail).toHaveCount(0);
 });
 
 /** No two contents items overlap, and every title stays inside its own item. */

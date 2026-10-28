@@ -28,7 +28,7 @@ English is the source. Every other language overlays it and stays in sync throug
 |---|---|
 | Buttons, menus and messages | `app/src/i18n/catalogs/<lang>.json`, same keys as `en.json` |
 | An entry's page: title, tour, part names and notes, stats | `content/entries/<id>/i18n/<lang>.yaml`, same shape as `entry.yaml` |
-| Entry and chapter titles | `content/i18n/<lang>/codex.yaml` |
+| Entry, chapter and unit titles, chapter summaries | `content/i18n/<lang>/codex.yaml` (`entries:`, `chapters:`, `units:`, `summaries:`) |
 | Colour-key labels | `content/i18n/<lang>/palette.yaml` |
 | Cited facts (tooltips, scale landmarks) | `content/i18n/<lang>/facts.yaml` |
 | Type pills | `content/i18n/<lang>/types.yaml` |
