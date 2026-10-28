@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.deoxy.label",
+   "variants.oxy.label",
+   "views.side.label",
+   "views.top.label",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.phosphate.name",
+   "stats.height.label",
+   "stats.heme_count.label",
+   "stats.oxygen_count.label",
+   "tour.four-chains.title",
+   "tour.four-chains.text",
+   "tour.t-to-r.title",
+   "tour.t-to-r.text",
+   "tour.how-much-oxygen.title",
+   "tour.how-much-oxygen.text",
+   "tour.how-much-oxygen.predict.question",
+   "tour.how-much-oxygen.predict.options.0",
+   "tour.how-much-oxygen.predict.options.1",
+   "tour.how-much-oxygen.predict.options.2",
+   "tour.how-much-oxygen.predict.options.3",
+   "tour.how-much-oxygen.predict.reveal",
+   "facts.hemoglobin_hemes.statement",
+   "related.atp-synthase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "hemoglobin",
+ "number": 23,
+ "title": "Hemoglobina",
+ "subtitle": "La proteína que transporta el oxígeno en tu sangre",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Glóbulos rojos · cerca de un tercio del peso de cada célula",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintasa",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "deoxy",
+ "variants": [
+  {
+   "id": "deoxy",
+   "label": "Sin oxígeno (estado T)",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/hemoglobin/deoxy/"
+  },
+  {
+   "id": "oxy",
+   "label": "Con oxígeno (estado R)",
+   "organism": "homo_sapiens",
+   "pdb": "1HHO",
+   "pack": "packs/hemoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "cadenas α",
+   "short": null,
+   "note": "Dos de las cuatro cadenas de globina",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "cadenas β",
+   "short": null,
+   "note": "Las otras dos; la anemia falciforme cambia aquí un aminoácido",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "heme",
+   "name": "grupos hemo",
+   "short": null,
+   "note": "Un átomo de hierro en un anillo plano: cada uno une un O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Sobre cada hierro del hemo, en la forma que transporta oxígeno",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "phosphate",
+   "name": "iones fosfato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Grupos hemo",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "oxygen_count",
+   "label": "O₂ unido",
+   "measure": "oxygen_count"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "La hemoglobina humana es un tetrámero de dos cadenas de globina α y dos β, cada una con un grupo hemo.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "top",
+   "label": "Desde arriba"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Cuatro cadenas, cuatro hemos",
+   "text": "Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno."
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "El oxígeno cambia su forma",
+   "text": "Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R."
+  },
+  {
+   "id": "how-much-oxygen",
+   "view": "top",
+   "lod": 0,
+   "title": "¿Cuánto oxígeno?",
+   "text": "Vistos desde arriba, los cuatro {heme|hemos} están en bolsillos cerca de la superficie, lejos unos de otros.",
+   "predict": {
+    "question": "Una hemoglobina tiene cuatro hemos. ¿Cuántas moléculas de O₂ puede transportar como máximo?",
+    "options": [
+     "1",
+     "2",
+     "4",
+     "8"
+    ],
+    "answer": 2,
+    "reveal": "Cuatro, una por cada hierro del hemo. Cada O₂ que se une facilita la unión del siguiente (cooperatividad), así que la hemoglobina se llena en los pulmones y se vacía en los tejidos, donde escasea el oxígeno.",
+    "key": "0a461bacc85b"
+   }
+  }
+ ]
+}

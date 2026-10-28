@@ -1,0 +1,53 @@
+title: Hemoglobina
+subtitle: A proteína que transporta o oxigênio no seu sangue
+habitat: Hemácias · cerca de um terço do peso de cada célula
+variants:
+  deoxy:
+    label: Sem oxigênio (estado T)
+  oxy:
+    label: Com oxigênio (estado R)
+views:
+  side:
+    label: Lateral
+  top:
+    label: Vista de cima
+parts:
+  alpha:
+    name: cadeias α
+    note: Duas das quatro cadeias de globina
+  beta:
+    name: cadeias β
+    note: As outras duas; a anemia falciforme muda um aminoácido aqui
+  heme:
+    name: grupos heme
+    note: 'Um átomo de ferro num anel plano: cada um liga um O₂'
+  oxygen:
+    name: O₂
+    note: Em cada ferro do heme, na forma que transporta oxigênio
+  phosphate:
+    name: íons fosfato
+stats:
+  height:
+    label: Altura
+  heme_count:
+    label: Grupos heme
+  oxygen_count:
+    label: O₂ ligado
+tour:
+  four-chains:
+    title: Quatro cadeias, quatro hemes
+    text: 'Duas {alpha} e duas {beta} se dobram quase do mesmo jeito, uma semelhança de família chamada dobra da globina. Cada cadeia abriga um {heme|grupo heme}: um anel plano com um átomo de ferro no centro, onde se liga uma molécula de oxigênio.'
+  t-to-r:
+    title: O oxigênio muda a sua forma
+    text: 'Alterne entre as duas formas acima. Quando o {oxygen} se liga, cada ferro se move para o plano do seu {heme|anel heme} e um par α–β gira cerca de 15° em relação ao outro: é a passagem do estado T para o estado R.'
+  how-much-oxygen:
+    title: Quanto oxigênio?
+    text: Vistos de cima, os quatro {heme|hemes} ficam em bolsos perto da superfície, longe uns dos outros.
+    predict:
+      question: Uma hemoglobina tem quatro hemes. Quantas moléculas de O₂ ela pode transportar no máximo?
+      options:
+      - '1'
+      - '2'
+      - '4'
+      - '8'
+      reveal: Quatro, uma por ferro do heme. Cada O₂ que se liga facilita a ligação do próximo (cooperatividade); assim, a hemoglobina se enche nos pulmões e se esvazia nos tecidos, onde há pouco oxigênio.

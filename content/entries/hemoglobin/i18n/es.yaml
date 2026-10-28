@@ -1,0 +1,53 @@
+title: Hemoglobina
+subtitle: La proteína que transporta el oxígeno en tu sangre
+habitat: Glóbulos rojos · cerca de un tercio del peso de cada célula
+variants:
+  deoxy:
+    label: Sin oxígeno (estado T)
+  oxy:
+    label: Con oxígeno (estado R)
+views:
+  side:
+    label: Lateral
+  top:
+    label: Desde arriba
+parts:
+  alpha:
+    name: cadenas α
+    note: Dos de las cuatro cadenas de globina
+  beta:
+    name: cadenas β
+    note: Las otras dos; la anemia falciforme cambia aquí un aminoácido
+  heme:
+    name: grupos hemo
+    note: 'Un átomo de hierro en un anillo plano: cada uno une un O₂'
+  oxygen:
+    name: O₂
+    note: Sobre cada hierro del hemo, en la forma que transporta oxígeno
+  phosphate:
+    name: iones fosfato
+stats:
+  height:
+    label: Altura
+  heme_count:
+    label: Grupos hemo
+  oxygen_count:
+    label: O₂ unido
+tour:
+  four-chains:
+    title: Cuatro cadenas, cuatro hemos
+    text: 'Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno.'
+  t-to-r:
+    title: El oxígeno cambia su forma
+    text: 'Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R.'
+  how-much-oxygen:
+    title: ¿Cuánto oxígeno?
+    text: Vistos desde arriba, los cuatro {heme|hemos} están en bolsillos cerca de la superficie, lejos unos de otros.
+    predict:
+      question: Una hemoglobina tiene cuatro hemos. ¿Cuántas moléculas de O₂ puede transportar como máximo?
+      options:
+      - '1'
+      - '2'
+      - '4'
+      - '8'
+      reveal: Cuatro, una por cada hierro del hemo. Cada O₂ que se une facilita la unión del siguiente (cooperatividad), así que la hemoglobina se llena en los pulmones y se vacía en los tejidos, donde escasea el oxígeno.

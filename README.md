@@ -31,7 +31,7 @@ The build refuses an entry whose text still says TODO, so a draft can be preview
 
 Chains deposited as one atom per residue stop the build unless the variant sets `coarse: true`; such chains are then drawn as residue beads.
 
-The pipeline compiles both into `app/public/codex/` and `app/public/packs/`. The app holds no molecule-specific code, and a test enforces it. The ribosome entry (PDB 7K00) was added this way.
+The pipeline compiles both into `app/public/codex/` and `app/public/packs/`. The app holds no molecule-specific code, and a test enforces it. The ribosome (PDB 7K00) and hemoglobin entries were added this way. Hemoglobin shows two states as variants: deoxy (4HHB) and oxy (1HHO). The oxy state is built from its biological assembly, because the file deposits only half the tetramer.
 
 ## Layout
 

@@ -10,9 +10,12 @@ const BG = hexRgb(codexIndex().palette.background);
 const SHOTS: { name: string; query: string }[] = [];
 for (const id of availableEntries()) {
   const entry = entryJson(id);
-  entry.tour.forEach((stop: { view: string }, i: number) =>
-    SHOTS.push({ name: `${id}-${stop.view}`, query: `entry=${id}&stop=${i}` }),
-  );
+  const views = new Set<string>();
+  entry.tour.forEach((stop: { id: string; view: string }, i: number) => {
+    // Named by view; a second stop on the same view is named by its stop id.
+    SHOTS.push({ name: `${id}-${views.has(stop.view) ? stop.id : stop.view}`, query: `entry=${id}&stop=${i}` });
+    views.add(stop.view);
+  });
 }
 SHOTS.push(
   { name: "atp-synthase-ecoli-membrane-slice", query: "entry=atp-synthase&stop=2&variant=ecoli" },

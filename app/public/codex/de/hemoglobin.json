@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.deoxy.label",
+   "variants.oxy.label",
+   "views.side.label",
+   "views.top.label",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.phosphate.name",
+   "stats.height.label",
+   "stats.heme_count.label",
+   "stats.oxygen_count.label",
+   "tour.four-chains.title",
+   "tour.four-chains.text",
+   "tour.t-to-r.title",
+   "tour.t-to-r.text",
+   "tour.how-much-oxygen.title",
+   "tour.how-much-oxygen.text",
+   "tour.how-much-oxygen.predict.question",
+   "tour.how-much-oxygen.predict.options.0",
+   "tour.how-much-oxygen.predict.options.1",
+   "tour.how-much-oxygen.predict.options.2",
+   "tour.how-much-oxygen.predict.options.3",
+   "tour.how-much-oxygen.predict.reveal",
+   "facts.hemoglobin_hemes.statement",
+   "related.atp-synthase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "hemoglobin",
+ "number": 23,
+ "title": "Hämoglobin",
+ "subtitle": "Das Protein, das den Sauerstoff in deinem Blut transportiert",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Rote Blutkörperchen · etwa ein Drittel des Gewichts jeder Zelle",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "deoxy",
+ "variants": [
+  {
+   "id": "deoxy",
+   "label": "Ohne Sauerstoff (T-Zustand)",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/hemoglobin/deoxy/"
+  },
+  {
+   "id": "oxy",
+   "label": "Mit Sauerstoff (R-Zustand)",
+   "organism": "homo_sapiens",
+   "pdb": "1HHO",
+   "pack": "packs/hemoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "α-Ketten",
+   "short": null,
+   "note": "Zwei der vier Globinketten",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "β-Ketten",
+   "short": null,
+   "note": "Die anderen beiden; bei der Sichelzellanämie ist hier eine Aminosäure verändert",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "heme",
+   "name": "Hämgruppen",
+   "short": null,
+   "note": "Ein Eisenatom in einem flachen Ring: Jede bindet ein O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "An jedem Häm-Eisen, in der sauerstofftragenden Form",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "phosphate",
+   "name": "Phosphat-Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Hämgruppen",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "oxygen_count",
+   "label": "Gebundenes O₂",
+   "measure": "oxygen_count"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Menschliches Hämoglobin ist ein Tetramer aus zwei α- und zwei β-Globinketten, jede mit einer Hämgruppe.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Vier Ketten, vier Häm",
+   "text": "Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet."
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "Sauerstoff verändert seine Form",
+   "text": "Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand."
+  },
+  {
+   "id": "how-much-oxygen",
+   "view": "top",
+   "lod": 0,
+   "title": "Wie viel Sauerstoff?",
+   "text": "Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt.",
+   "predict": {
+    "question": "Ein Hämoglobin hat vier Hämgruppen. Wie viele O₂-Moleküle kann es höchstens tragen?",
+    "options": [
+     "1",
+     "2",
+     "4",
+     "8"
+    ],
+    "answer": 2,
+    "reveal": "Vier, eines pro Häm-Eisen. Jedes gebundene O₂ erleichtert die Bindung des nächsten (Kooperativität). So belädt sich Hämoglobin in der Lunge und gibt den Sauerstoff im Gewebe ab, wo er knapp ist.",
+    "key": "0a461bacc85b"
+   }
+  }
+ ]
+}

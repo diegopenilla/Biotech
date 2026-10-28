@@ -1,0 +1,178 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hemoglobin",
+ "number": 23,
+ "title": "Hemoglobin",
+ "subtitle": "The protein that carries oxygen in your blood",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Red blood cells · about a third of each cell's weight",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "deoxy",
+ "variants": [
+  {
+   "id": "deoxy",
+   "label": "Without oxygen (T state)",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/hemoglobin/deoxy/"
+  },
+  {
+   "id": "oxy",
+   "label": "With oxygen (R state)",
+   "organism": "homo_sapiens",
+   "pdb": "1HHO",
+   "pack": "packs/hemoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "α chains",
+   "short": null,
+   "note": "Two of the four globin chains",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "β chains",
+   "short": null,
+   "note": "The other two; sickle-cell disease changes one amino acid here",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "heme",
+   "name": "heme groups",
+   "short": null,
+   "note": "An iron atom in a flat ring: each binds one O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "On each heme iron, in the oxygen-carrying form",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "phosphate",
+   "name": "phosphate ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Heme groups",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "oxygen_count",
+   "label": "O₂ bound",
+   "measure": "oxygen_count"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Human hemoglobin is a tetramer of two α and two β globin chains, each holding one heme group.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Four chains, four hemes",
+   "text": "Two {alpha} and two {beta} fold in nearly the same way, a family likeness called the globin fold. Each chain cradles a {heme|heme group}: a flat ring with an iron atom at its centre, where one oxygen molecule binds."
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "Oxygen changes its shape",
+   "text": "Switch between the two forms above. When {oxygen} binds, each iron moves into the plane of its {heme|heme ring}, and one α–β pair turns by about 15° against the other: the switch from the T state to the R state."
+  },
+  {
+   "id": "how-much-oxygen",
+   "view": "top",
+   "lod": 0,
+   "title": "How much oxygen?",
+   "text": "Seen from above, the four {heme|hemes} sit in pockets near the surface, far apart from each other.",
+   "predict": {
+    "question": "One hemoglobin has four hemes. How many O₂ molecules can it carry at most?",
+    "options": [
+     "1",
+     "2",
+     "4",
+     "8"
+    ],
+    "answer": 2,
+    "reveal": "Four, one per heme iron. Each O₂ that binds makes the next one bind more easily (cooperativity), so hemoglobin fills up in the lungs and empties in the tissues, where oxygen is scarce.",
+    "key": "0a461bacc85b"
+   }
+  }
+ ]
+}

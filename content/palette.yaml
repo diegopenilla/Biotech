@@ -11,6 +11,7 @@ accent: "#a0412d"       # sanguine: slice lines, "?" marks, highlight halos
 families:
   protein_energy: "#6f9fd0"       # energy transduction (ATP synthase, ETC)
   protein_translation: "#9d8ac7"  # ribosome, translation factors
+  protein_transport: "#d98a7a"    # oxygen and other carriers (hemoglobin, myoglobin)
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
   protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
@@ -80,6 +81,23 @@ keys:
     family: small_molecule
     color: "#d9893b"
     label: "Antibiotic"
+  # --- Hemoglobin roles -----------------------------------------------------
+  - id: globin_alpha
+    family: protein_transport
+    color: "#e8a593"
+    label: "α globin chains"
+  - id: globin_beta
+    family: protein_transport
+    color: "#c2665a"
+    label: "β globin chains"
+  - id: heme
+    family: small_molecule
+    color: "#6e1f2e"
+    label: "Heme groups (iron porphyrin)"
+  - id: oxygen
+    family: small_molecule
+    color: "#4f9fd1"
+    label: "Oxygen (O₂)"
   # --- Shared molecule classes -----------------------------------------------
   - id: protein
     family: protein

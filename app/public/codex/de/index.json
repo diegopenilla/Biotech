@@ -5,6 +5,7 @@
   "status": "draft",
   "fallback": [],
   "draft": [
+   "entries.hemoglobin.title",
    "entries.cell.title",
    "entries.mitochondrion.title",
    "entries.crista.title",
@@ -12,6 +13,7 @@
    "entries.atp-synthase.title",
    "entries.ribosome.title",
    "entries.chloroplast.title",
+   "chapters.breath.title",
    "chapters.powerhouse.title",
    "palette.labels.f1_alpha",
    "palette.labels.f1_beta",
@@ -28,6 +30,10 @@
    "palette.labels.trna",
    "palette.labels.mrna",
    "palette.labels.drug",
+   "palette.labels.globin_alpha",
+   "palette.labels.globin_beta",
+   "palette.labels.heme",
+   "palette.labels.oxygen",
    "palette.labels.protein",
    "palette.labels.nucleotide",
    "palette.labels.small_molecule",
@@ -48,10 +54,12 @@
    "curricula.ap-bio.groups.7",
    "curricula.ap-bio.groups.8",
    "curricula.campbell-12e.name",
+   "curricula.campbell-12e.groups.5",
    "curricula.campbell-12e.groups.6",
    "curricula.campbell-12e.groups.9",
    "curricula.campbell-12e.groups.10",
    "curricula.campbell-12e.groups.17",
+   "curricula.campbell-12e.groups.42",
    "curricula.ngss.name",
    "curricula.ngss.groups.HS-LS1-1",
    "curricula.ngss.groups.HS-LS1-2",
@@ -111,6 +119,10 @@
    "trna": "#c2456f",
    "mrna": "#7a2f4c",
    "drug": "#d9893b",
+   "globin_alpha": "#e8a593",
+   "globin_beta": "#c2665a",
+   "heme": "#6e1f2e",
+   "oxygen": "#4f9fd1",
    "protein": "#a9b7c6",
    "nucleotide": "#d65a7a",
    "small_molecule": "#c9a27e",
@@ -134,6 +146,10 @@
    "trna": "Transfer-RNAs",
    "mrna": "Boten-RNA",
    "drug": "Antibiotikum",
+   "globin_alpha": "α-Globinketten",
+   "globin_beta": "β-Globinketten",
+   "heme": "Hämgruppen (Eisen-Porphyrin)",
+   "oxygen": "Sauerstoff (O₂)",
    "protein": "Proteine",
    "nucleotide": "Nukleotide (ATP / ADP)",
    "small_molecule": "Kleine Moleküle",
@@ -143,6 +159,25 @@
   }
  },
  "entries": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "1"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ],
+    "campbell-12e": [
+     "5",
+     "42"
+    ]
+   },
+   "thumbnail": "packs/hemoglobin/deoxy/ink/side.svg"
+  },
   {
    "id": "cell",
    "number": 1,
@@ -271,6 +306,13 @@
  ],
  "chapters": [
   {
+   "id": "breath",
+   "title": "Atmung",
+   "entries": [
+    "hemoglobin"
+   ]
+  },
+  {
    "id": "powerhouse",
    "title": "Zoom ins Kraftwerk der Zelle",
    "entries": [
@@ -325,6 +367,10 @@
    "name": "Campbell Biologie (12. Aufl.)",
    "groups": [
     {
+     "id": "5",
+     "title": "Kap. 5 · Große biologische Moleküle"
+    },
+    {
      "id": "6",
      "title": "Kap. 6 · Ein Rundgang durch die Zelle"
     },
@@ -339,6 +385,10 @@
     {
      "id": "17",
      "title": "Kap. 17 · Vom Gen zum Protein"
+    },
+    {
+     "id": "42",
+     "title": "Kap. 42 · Kreislauf und Gasaustausch"
     }
    ]
   },

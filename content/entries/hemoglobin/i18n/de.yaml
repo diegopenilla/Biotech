@@ -1,0 +1,53 @@
+title: Hämoglobin
+subtitle: Das Protein, das den Sauerstoff in deinem Blut transportiert
+habitat: Rote Blutkörperchen · etwa ein Drittel des Gewichts jeder Zelle
+variants:
+  deoxy:
+    label: Ohne Sauerstoff (T-Zustand)
+  oxy:
+    label: Mit Sauerstoff (R-Zustand)
+views:
+  side:
+    label: Seitenansicht
+  top:
+    label: Von oben
+parts:
+  alpha:
+    name: α-Ketten
+    note: Zwei der vier Globinketten
+  beta:
+    name: β-Ketten
+    note: Die anderen beiden; bei der Sichelzellanämie ist hier eine Aminosäure verändert
+  heme:
+    name: Hämgruppen
+    note: 'Ein Eisenatom in einem flachen Ring: Jede bindet ein O₂'
+  oxygen:
+    name: O₂
+    note: An jedem Häm-Eisen, in der sauerstofftragenden Form
+  phosphate:
+    name: Phosphat-Ionen
+stats:
+  height:
+    label: Höhe
+  heme_count:
+    label: Hämgruppen
+  oxygen_count:
+    label: Gebundenes O₂
+tour:
+  four-chains:
+    title: Vier Ketten, vier Häm
+    text: 'Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet.'
+  t-to-r:
+    title: Sauerstoff verändert seine Form
+    text: 'Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand.'
+  how-much-oxygen:
+    title: Wie viel Sauerstoff?
+    text: Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt.
+    predict:
+      question: Ein Hämoglobin hat vier Hämgruppen. Wie viele O₂-Moleküle kann es höchstens tragen?
+      options:
+      - '1'
+      - '2'
+      - '4'
+      - '8'
+      reveal: Vier, eines pro Häm-Eisen. Jedes gebundene O₂ erleichtert die Bindung des nächsten (Kooperativität). So belädt sich Hämoglobin in der Lunge und gibt den Sauerstoff im Gewebe ab, wo er knapp ist.

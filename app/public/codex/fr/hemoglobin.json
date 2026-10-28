@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.deoxy.label",
+   "variants.oxy.label",
+   "views.side.label",
+   "views.top.label",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.phosphate.name",
+   "stats.height.label",
+   "stats.heme_count.label",
+   "stats.oxygen_count.label",
+   "tour.four-chains.title",
+   "tour.four-chains.text",
+   "tour.t-to-r.title",
+   "tour.t-to-r.text",
+   "tour.how-much-oxygen.title",
+   "tour.how-much-oxygen.text",
+   "tour.how-much-oxygen.predict.question",
+   "tour.how-much-oxygen.predict.options.0",
+   "tour.how-much-oxygen.predict.options.1",
+   "tour.how-much-oxygen.predict.options.2",
+   "tour.how-much-oxygen.predict.options.3",
+   "tour.how-much-oxygen.predict.reveal",
+   "facts.hemoglobin_hemes.statement",
+   "related.atp-synthase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "hemoglobin",
+ "number": 23,
+ "title": "Hémoglobine",
+ "subtitle": "La protéine qui transporte l’oxygène dans votre sang",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": null,
+ "habitat": "Globules rouges · environ un tiers du poids de chaque cellule",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "deoxy",
+ "variants": [
+  {
+   "id": "deoxy",
+   "label": "Sans oxygène (état T)",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/hemoglobin/deoxy/"
+  },
+  {
+   "id": "oxy",
+   "label": "Avec oxygène (état R)",
+   "organism": "homo_sapiens",
+   "pdb": "1HHO",
+   "pack": "packs/hemoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "chaînes α",
+   "short": null,
+   "note": "Deux des quatre chaînes de globine",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "chaînes β",
+   "short": null,
+   "note": "Les deux autres ; la drépanocytose y change un acide aminé",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "heme",
+   "name": "groupes hème",
+   "short": null,
+   "note": "Un atome de fer dans un cycle plat : chacun fixe un O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Sur chaque fer de l’hème, dans la forme qui transporte l’oxygène",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "phosphate",
+   "name": "ions phosphate",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Groupes hème",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "oxygen_count",
+   "label": "O₂ fixé",
+   "measure": "oxygen_count"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "L’hémoglobine humaine est un tétramère de deux chaînes de globine α et deux β, chacune portant un groupe hème.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Quatre chaînes, quatre hèmes",
+   "text": "Deux {alpha} et deux {beta} se replient presque de la même façon, un air de famille appelé repliement globine. Chaque chaîne abrite un {heme|groupe hème} : un cycle plat avec un atome de fer en son centre, où se fixe une molécule d’oxygène."
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "L’oxygène change sa forme",
+   "text": "Passez d’une forme à l’autre ci-dessus. Quand l’{oxygen} se fixe, chaque fer rejoint le plan de son {heme|cycle hème} et une paire α–β tourne d’environ 15° par rapport à l’autre : c’est le passage de l’état T à l’état R."
+  },
+  {
+   "id": "how-much-oxygen",
+   "view": "top",
+   "lod": 0,
+   "title": "Combien d’oxygène ?",
+   "text": "Vus du dessus, les quatre {heme|hèmes} logent dans des poches proches de la surface, loin les uns des autres.",
+   "predict": {
+    "question": "Une hémoglobine a quatre hèmes. Combien de molécules d’O₂ peut-elle transporter au maximum ?",
+    "options": [
+     "1",
+     "2",
+     "4",
+     "8"
+    ],
+    "answer": 2,
+    "reveal": "Quatre, une par fer d’hème. Chaque O₂ fixé facilite la fixation du suivant (coopérativité) : l’hémoglobine se charge dans les poumons et se décharge dans les tissus, où l’oxygène manque.",
+    "key": "0a461bacc85b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.deoxy.label",
+   "variants.oxy.label",
+   "views.side.label",
+   "views.top.label",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.phosphate.name",
+   "stats.height.label",
+   "stats.heme_count.label",
+   "stats.oxygen_count.label",
+   "tour.four-chains.title",
+   "tour.four-chains.text",
+   "tour.t-to-r.title",
+   "tour.t-to-r.text",
+   "tour.how-much-oxygen.title",
+   "tour.how-much-oxygen.text",
+   "tour.how-much-oxygen.predict.question",
+   "tour.how-much-oxygen.predict.options.0",
+   "tour.how-much-oxygen.predict.options.1",
+   "tour.how-much-oxygen.predict.options.2",
+   "tour.how-much-oxygen.predict.options.3",
+   "tour.how-much-oxygen.predict.reveal",
+   "facts.hemoglobin_hemes.statement",
+   "related.atp-synthase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "hemoglobin",
+ "number": 23,
+ "title": "⦃Hémóglóbíñ~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ íñ ýóúŕ blóód~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": null,
+ "habitat": "⦃Ŕéd blóód çéllš · ábóúţ á ţhíŕd óf éáçh çéll'š wéíghţ~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "deoxy",
+ "variants": [
+  {
+   "id": "deoxy",
+   "label": "⦃Wíţhóúţ óxýgéñ (Ţ šţáţé)~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/hemoglobin/deoxy/"
+  },
+  {
+   "id": "oxy",
+   "label": "⦃Wíţh óxýgéñ (Ŕ šţáţé)~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1HHO",
+   "pack": "packs/hemoglobin/oxy/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "⦃α çháíñš~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó óf ţhé fóúŕ glóbíñ çháíñš~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "⦃β çháíñš~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé óţhéŕ ţwó; šíçklé-çéll díšéášé çháñgéš óñé ámíñó áçíd héŕé~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "heme",
+   "name": "⦃hémé gŕóúpš~~~~~⦄",
+   "short": null,
+   "note": "⦃Áñ íŕóñ áţóm íñ á fláţ ŕíñg: éáçh bíñdš óñé Ó₂~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "oxygen",
+   "name": "⦃Ó₂~⦄",
+   "short": null,
+   "note": "⦃Óñ éáçh hémé íŕóñ, íñ ţhé óxýgéñ-çáŕŕýíñg fóŕm~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "phosphate",
+   "name": "⦃phóšpháţé íóñš~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "⦃Hémé gŕóúpš~~~~~⦄",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "oxygen_count",
+   "label": "⦃Ó₂ bóúñd~~~~⦄",
+   "measure": "oxygen_count"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "⦃Húmáñ hémóglóbíñ íš á ţéţŕáméŕ óf ţwó α áñd ţwó β glóbíñ çháíñš, éáçh hóldíñg óñé hémé gŕóúp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Fóúŕ çháíñš, fóúŕ héméš~~~~~~~~~~⦄",
+   "text": "⦃Ţwó {alpha} áñd ţwó {beta} fóld íñ ñéáŕlý ţhé šámé wáý, á fámílý líkéñéšš çálléd ţhé glóbíñ fóld. Éáçh çháíñ çŕádléš á {heme|hémé gŕóúp}: á fláţ ŕíñg wíţh áñ íŕóñ áţóm áţ íţš çéñţŕé, whéŕé óñé óxýgéñ móléçúlé bíñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óxýgéñ çháñgéš íţš šhápé~~~~~~~~~~⦄",
+   "text": "⦃Šwíţçh béţwééñ ţhé ţwó fóŕmš ábóvé. Whéñ {oxygen} bíñdš, éáçh íŕóñ móvéš íñţó ţhé pláñé óf íţš {heme|hémé ŕíñg}, áñd óñé α–β páíŕ ţúŕñš bý ábóúţ 15° ágáíñšţ ţhé óţhéŕ: ţhé šwíţçh fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "how-much-oxygen",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Hów múçh óxýgéñ?~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ábóvé, ţhé fóúŕ {heme|héméš} šíţ íñ póçkéţš ñéáŕ ţhé šúŕfáçé, fáŕ ápáŕţ fŕóm éáçh óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Óñé hémóglóbíñ háš fóúŕ héméš. Hów máñý Ó₂ móléçúléš çáñ íţ çáŕŕý áţ móšţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃1~⦄",
+     "⦃2~⦄",
+     "⦃4~⦄",
+     "⦃8~⦄"
+    ],
+    "answer": 2,
+    "reveal": "⦃Fóúŕ, óñé péŕ hémé íŕóñ. Éáçh Ó₂ ţháţ bíñdš mákéš ţhé ñéxţ óñé bíñd móŕé éášílý (çóópéŕáţívíţý), šó hémóglóbíñ fíllš úp íñ ţhé lúñgš áñd émpţíéš íñ ţhé ţíššúéš, whéŕé óxýgéñ íš šçáŕçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "0a461bacc85b"
+   }
+  }
+ ]
+}

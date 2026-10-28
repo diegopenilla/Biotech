@@ -1,0 +1,37 @@
+entry: hemoglobin
+
+variants:
+  # Deoxyhemoglobin (T state), deposited whole.
+  - { id: deoxy, pdb: 4HHB, organism: homo_sapiens, lineage: eukaryotic }
+  # Oxyhemoglobin (R state): 1HHO deposits one α and one β, so build the biological assembly.
+  - { id: oxy, pdb: 1HHO, organism: homo_sapiens, lineage: eukaryotic, assembly: "1" }
+
+roles:
+  - { entity: 'subunit alpha|alpha chain', role: globin_alpha }
+  - { entity: 'subunit beta|beta chain', role: globin_beta }
+  - { ligand: [HEM], role: heme }
+  - { ligand: [OXY], role: oxygen }
+  - { ligand: [PO4], role: small_molecule }
+
+parts:
+  - { id: alpha, roles: [globin_alpha] }
+  - { id: beta, roles: [globin_beta] }
+  - { id: heme, roles: [heme] }
+  - { id: oxygen, roles: [oxygen] }
+  - { id: phosphate, roles: [small_molecule] }
+
+# Origin at the centroid; +Y from the α chains towards the β chains, so both states face the same way.
+frame:
+  strategy: principal
+  up_from: [alpha]
+  up_toward: [beta]
+
+measures:
+  heme_count: { count_instances: heme }
+  oxygen_count: { count_instances: oxygen }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+
+orbit: { steps: 8 }

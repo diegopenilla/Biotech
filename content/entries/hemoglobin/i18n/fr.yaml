@@ -1,0 +1,53 @@
+title: Hémoglobine
+subtitle: La protéine qui transporte l’oxygène dans votre sang
+habitat: Globules rouges · environ un tiers du poids de chaque cellule
+variants:
+  deoxy:
+    label: Sans oxygène (état T)
+  oxy:
+    label: Avec oxygène (état R)
+views:
+  side:
+    label: Vue de côté
+  top:
+    label: Vue de dessus
+parts:
+  alpha:
+    name: chaînes α
+    note: Deux des quatre chaînes de globine
+  beta:
+    name: chaînes β
+    note: Les deux autres ; la drépanocytose y change un acide aminé
+  heme:
+    name: groupes hème
+    note: 'Un atome de fer dans un cycle plat : chacun fixe un O₂'
+  oxygen:
+    name: O₂
+    note: Sur chaque fer de l’hème, dans la forme qui transporte l’oxygène
+  phosphate:
+    name: ions phosphate
+stats:
+  height:
+    label: Hauteur
+  heme_count:
+    label: Groupes hème
+  oxygen_count:
+    label: O₂ fixé
+tour:
+  four-chains:
+    title: Quatre chaînes, quatre hèmes
+    text: 'Deux {alpha} et deux {beta} se replient presque de la même façon, un air de famille appelé repliement globine. Chaque chaîne abrite un {heme|groupe hème} : un cycle plat avec un atome de fer en son centre, où se fixe une molécule d’oxygène.'
+  t-to-r:
+    title: L’oxygène change sa forme
+    text: 'Passez d’une forme à l’autre ci-dessus. Quand l’{oxygen} se fixe, chaque fer rejoint le plan de son {heme|cycle hème} et une paire α–β tourne d’environ 15° par rapport à l’autre : c’est le passage de l’état T à l’état R.'
+  how-much-oxygen:
+    title: Combien d’oxygène ?
+    text: Vus du dessus, les quatre {heme|hèmes} logent dans des poches proches de la surface, loin les uns des autres.
+    predict:
+      question: Une hémoglobine a quatre hèmes. Combien de molécules d’O₂ peut-elle transporter au maximum ?
+      options:
+      - '1'
+      - '2'
+      - '4'
+      - '8'
+      reveal: 'Quatre, une par fer d’hème. Chaque O₂ fixé facilite la fixation du suivant (coopérativité) : l’hémoglobine se charge dans les poumons et se décharge dans les tissus, où l’oxygène manque.'

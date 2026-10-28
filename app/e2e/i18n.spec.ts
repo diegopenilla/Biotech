@@ -106,7 +106,7 @@ async function revealEverything(page: Page) {
   await page.locator(".contents input").fill("zzz"); // the empty-search message
 }
 
-for (const entry of ["atp-synthase", "ribosome"]) {
+for (const entry of ["atp-synthase", "ribosome", "hemoglobin"]) {
   test(`pseudo-locale: no untranslated text on the ${entry} page`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors: string[] = [];
@@ -232,7 +232,7 @@ test("contents can be browsed by course unit", async ({ page }) => {
   const unit6 = page.locator("dialog.contents section", { has: page.locator("h3", { hasText: "Unit 6" }) });
   await expect(unit6.locator(".entry-card[data-entry='ribosome']")).toHaveCount(1);
   await page.locator(".contents-browse select").selectOption("chapters");
-  await expect(page.locator("dialog.contents h3").first()).toHaveText("The Powerhouse Zoom");
+  await expect(page.locator("dialog.contents h3")).toContainText(["Breath", "The Powerhouse Zoom"]);
 });
 
 test("“How do we know?” names the experiment and every number's source", async ({ page }) => {

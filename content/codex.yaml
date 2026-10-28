@@ -4,6 +4,7 @@
 # `curriculum` lists the course units an entry supports (frameworks in content/curricula/).
 
 entries:
+  - { id: hemoglobin, number: 23, title: "Hemoglobin", status: available, curriculum: { ap-bio: ["1"], ngss: [HS-LS1-1], campbell-12e: ["5", "42"] } }
   - { id: cell, number: 1, title: "Animal cell", status: locked, curriculum: { ap-bio: ["2"], ngss: [HS-LS1-2], campbell-12e: ["6"] } }
   - { id: mitochondrion, number: 12, title: "Mitochondrion", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-7], campbell-12e: ["6", "9"] } }
   - { id: crista, number: 13, title: "Crista", status: locked, curriculum: { ap-bio: ["3"], ngss: [HS-LS1-7], campbell-12e: ["9"] } }
@@ -13,6 +14,9 @@ entries:
   - { id: chloroplast, number: 88, title: "Chloroplast", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-5], campbell-12e: ["6", "10"] } }
 
 chapters:
+  - id: breath
+    title: "Breath"
+    entries: [hemoglobin]
   - id: powerhouse
     title: "The Powerhouse Zoom"
     entries: [cell, mitochondrion, crista, atp-synthase]

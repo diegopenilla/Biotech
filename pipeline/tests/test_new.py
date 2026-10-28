@@ -43,16 +43,16 @@ def polymer_instances(meta: dict) -> list[dict]:
 
 
 def test_scaffold_writes_a_buildable_draft_that_cannot_ship(sandbox, tmp_path):
-    scaffold("4HHB", "hemoglobin", 23, "Haemoglobin")
+    scaffold("4HHB", "globin-draft", 901, "Haemoglobin")
 
     reg = content.codex()
-    assert {"id": "hemoglobin", "number": 23, "title": "Haemoglobin", "status": "locked"} in reg["entries"]
+    assert {"id": "globin-draft", "number": 901, "title": "Haemoglobin", "status": "locked"} in reg["entries"]
     assert (sandbox / "codex.yaml").read_text().startswith("# The codex registry"), "comments are kept"
 
-    rec = content.recipe("hemoglobin")
+    rec = content.recipe("globin-draft")
     assert [v.id for v in rec.variants] == ["human"]
     assert rec.variants[0].organism == "homo_sapiens"
-    meta = build_variant("hemoglobin", "human", tmp_path / "packs")
+    meta = build_variant("globin-draft", "human", tmp_path / "packs")
     assert len(polymer_instances(meta)) == 4
     assert meta["counts"]["heavy_atoms"] == independent_heavy_atoms("4HHB", None)
     parts = {p["id"]: p for p in meta["parts"]}
@@ -61,9 +61,9 @@ def test_scaffold_writes_a_buildable_draft_that_cannot_ship(sandbox, tmp_path):
     assert parts["protoporphyrin-ix-containing-fe"]["instances"] == 4  # one haem per chain
 
     with pytest.raises(ContentError, match="TODO"):
-        content.entry_text("hemoglobin")
+        content.entry_text("globin-draft")
     with pytest.raises(ContentError, match="already"):
-        scaffold("4HHB", "hemoglobin-2", 23, "Again")
+        scaffold("4HHB", "globin-draft-2", 901, "Again")
 
 
 def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, tmp_path):
@@ -109,20 +109,20 @@ def test_calpha_only_chains_are_detected():
 
 
 def test_recipe_rejects_a_bad_assembly_or_coarse_value(sandbox):
-    scaffold("4HHB", "hemoglobin", 23, "Haemoglobin")
-    path = sandbox / "entries" / "hemoglobin" / "recipe.yaml"
+    scaffold("4HHB", "globin-draft", 901, "Haemoglobin")
+    path = sandbox / "entries" / "globin-draft" / "recipe.yaml"
     rec = yaml.safe_load(path.read_text())
     rec["variants"][0]["assembly"] = 1
     path.write_text(yaml.safe_dump(rec))
     content.recipe.cache_clear()
     with pytest.raises(ContentError, match="assembly"):
-        content.recipe("hemoglobin")
+        content.recipe("globin-draft")
     rec["variants"][0]["assembly"] = "1"
     rec["variants"][0]["coarse"] = "yes"
     path.write_text(yaml.safe_dump(rec))
     content.recipe.cache_clear()
     with pytest.raises(ContentError, match="coarse"):
-        content.recipe("hemoglobin")
+        content.recipe("globin-draft")
 
 
 def test_a_ligand_on_its_own_is_measured():
