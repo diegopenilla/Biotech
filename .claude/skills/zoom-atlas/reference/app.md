@@ -20,16 +20,37 @@
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
 **Store:** view state (variant, view, lod, cam), stop, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
-- `select(part)` records a discovery and starts a journal card.
-- `answer()` records the first answer to a stop's question, keyed by `predict.key`, a hash of the English.
+- `select(part)` records a discovery and, for a labelled part, starts a journal card.
+- `goToStop(i)` and opening an entry mark the stop visited and record it as `last`.
+- `answer()` records the first answer to a stop's question, keyed by `predict.key`, a hash of the English (question + options + answer; pinned in `pipeline/tests/test_content.py`).
 - `grade()` moves a card between Leitner boxes. Intervals: 0, 1, 3, 7, 21 days.
 
-**Progress:** `codex:v2` in localStorage.
-- Each part is parsed separately; corrupt data is backed up to `codex:v2:corrupt`.
+**Progress:** `codex:v2` in localStorage, `{ v: 2, ...slices }`:
+
+| Slice | Shape | Written by |
+|---|---|---|
+| `discovered` | `{ [entry]: partId[] }` | `select` (any part, labelled or not) |
+| `visited` | `{ [entry]: stopId[] }` | opening an entry, `goToStop` |
+| `answers` | `{ [entry]: { [stopId]: { key, choice, correct, day, conf?, picks?, tries? } } }` | `answer` |
+| `cards` | `{ "part:<entry>:<part>" \| "predict:<entry>:<stop>": { box, due } }` | `select` (labelled parts), `answer`, `grade` |
+| `done` | `{ [entry]: day }`: the day the entry's recap was first reached | nothing yet (the lesson arc) |
+| `last` | `{ entry, stop, day }`: where the learner was last (stop id) | opening an entry, `goToStop` |
+| `settings` | `{ second?, level?: "plain" \| "standard" \| "deep", coach? }` | `setSecondLanguage` (level and coach: nothing yet) |
+
+Days are UTC days since 1970 (`today()`). `choice` stays an integer: checks that aren't one choice store `choice: -1` and their picks in `picks`. `conf` is the confidence given (0 guessing, 1 fairly sure, 2 certain).
+
+**Never drop unknown data.** A tab still running an older build must not erase what a newer one stored:
+- A slice the code doesn't know is kept verbatim and written back. Answers, cards, `last` and `settings` are `z.looseObject`s, so unknown fields inside them survive too.
+- Every change spreads what it was given (`{ ...p, cards: { ...p.cards, [id]: { ...p.cards[id], box } } }`), never rebuilds a slice or an object from known fields only.
+- A new field must be optional; never change the type of an existing one (e.g. `choice` from a number), or older code finds the slice damaged and drops it.
+- `e2e/journal.spec.ts` seeds unknown slices and fields and checks they survive a write.
+
+Otherwise:
+- Each known slice is parsed separately; a slice that fails is dropped and the raw record is backed up to `codex:v2:corrupt`.
 - Writes re-read storage first (safe across tabs); a `storage` event updates other tabs.
 - v1 is migrated.
 - `?persist=0` keeps everything in memory.
-- Export/import file format: `atlas.progress/1`.
+- Export/import file format: `atlas.progress/1`. Importing merges (`mergeProgress`): lists are unioned, this device's answers and settings win, a card keeps the higher box, `done` keeps the earliest day, `last` the most recent; an unknown slice is kept from this device, else from the file.
 
 ## Page layout
 
@@ -49,7 +70,7 @@
 `Ledger.tsx` contains, top to bottom:
 - **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills, wonder, habitat.
 - **TourRibbon:** dots.
-- **Narrative:** live words + MarginQuestion.
+- **Narrative:** the stop's text through `LiveText` + MarginQuestion. `LiveText.tsx` turns `{part}` / `{part|words}` into live-word buttons (lit with the part, click frames it); use it for any page text that may name parts.
 - **StatsLedger.**
 - **PartsList:** found count, reset, alt names.
 - **FieldJournal** (`Journal.tsx`): due cards, review, completion slip, save/load progress.
@@ -58,7 +79,7 @@
 While reviewing, the ledger shows only the header and `ReviewSession`, and labels are hidden.
 
 Other components:
-- **`Contents.tsx`:** a `<dialog>` listing the codex's units (`section.contents-unit[data-unit]`, h3 "Unit N · title", "n of m ready") and their chapters (`section.contents-group[data-group]`, h4 + one-line summary), with a unit rail (`nav.unit-rail`, `button[data-unit]`; a sticky column on desktop, a sideways-scrolling row of chips ≤ 900 px; hidden while searching); or flat groups by curriculum framework ("Browse by", h3). Groups come from `nav.ts` (`unitGroups`, `chapterGroups`, `curriculumGroups`). Ready entries are responsive cards (`a.entry-card[data-entry]`, titles wrap and hyphenate); locked ones are quiet chips (`li.entry-locked[data-entry]`). The open entry has `aria-current="page"`, its group `.contents-group.here`, its unit `.contents-unit.here` (and `aria-current="location"` in the rail), and each group and card shows parts found (`progress.discovered`). The head (title, search, browse by) is sticky. Search is accent-folded and matches numbers. Opening scrolls to the current entry, or to a chapter (`ContentsHandle.open(id)`).
+- **`Contents.tsx`:** a `<dialog>` listing the codex's units (`section.contents-unit[data-unit]`, h3 "Unit N · title", "n of m ready") and their chapters (`section.contents-group[data-group]`, h4 + one-line summary), with a unit rail (`nav.unit-rail`, `button[data-unit]`; a sticky column on desktop, a sideways-scrolling row of chips ≤ 900 px; hidden while searching); or flat groups by curriculum framework ("Browse by", h3). Groups come from `nav.ts` (`unitGroups`, `chapterGroups`, `curriculumGroups`). Ready entries are responsive cards (`a.entry-card[data-entry]`, titles wrap and hyphenate); locked ones are quiet chips (`li.entry-locked[data-entry]`). The open entry has `aria-current="page"`, its group `.contents-group.here`, its unit `.contents-unit.here` (and `aria-current="location"` in the rail), and each unit, group and card shows "3 of 9 parts found": labelled parts found (`labelledFound`: discoveries with a part card, which only labelled parts get) out of the index's `entries[].counts.parts`. The head (title, search, browse by) is sticky. Search is accent-folded and matches numbers. Opening scrolls to the current entry, or to a chapter (`ContentsHandle.open(id)`).
 - **`LeaderLabels.tsx` + `labels.ts`:** an SVG overlay. `fitLabel` tries the full name, then `short`, then two lines, then 85%, then an ellipsis. The layout stacks labels by measured height and untangles crossing leaders. Column width is fixed (176 px, or 112 px under 560 px), because camera framing reserves it (`Scene.tsx`).
 - **`Scene.tsx`:** three.js/R3F, sphere impostors, picking, camera rig, XR. Labels are off in XR, and there is no in-scene text yet.
 
@@ -84,7 +105,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98); role colours; outlines |
 | `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`); phone layout; emulated VR |
 | `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit; each language; language control; bilingual on/off; browse by unit; provenance |
-| `journal.spec.ts` | slips; migration and corrupt backup; review cards (frozen clock); first answer + teacher page; export/import |
+| `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers` |
 | `schema.spec.ts` | the JSON Schema export is fresh |
 
@@ -92,8 +113,8 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 
 ## Known UI issues
 
-The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Still open:
-- Contents cards can't say "3 of 9 parts found": the index has no part count per entry (it would need a field in `atlas.codex/3`).
+The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Contents now says "3 of 9 parts found" (index `counts`). Still open:
+- The ledger's parts list counts every part present ("3 of 11 found", ions included), while Contents counts labelled parts only.
 - Previous/next are icon buttons (named by their tooltip and `aria-label`); there is no keyboard shortcut for them.
 
 Keep while changing the chrome: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.

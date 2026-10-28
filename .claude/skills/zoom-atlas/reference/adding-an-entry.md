@@ -65,6 +65,8 @@ It checks the registry before writing anything. It refuses an id that is already
   - Two to four stops, each with view, lod, title, text.
   - In the text, `{part-id}` becomes a live word; `{part-id|other words}` sets its wording.
   - At least one `predict` question (options, answer index, reveal) aimed at a known misconception.
+  - The build rejects any other key on a stop (`STOP_KEYS` in `content.py`) or a question (`PREDICT_KEYS`), and an `answer` that isn't the index of an option.
+  - Rewording a published question's English, options or answer gives it a new key, which detaches the answers learners saved; `test_content.py` pins the published keys.
 
 **Facts** (`content/facts/<topic>.yaml`):
 - Each fact has a statement, value or range, unit, an optional `measure` + `tolerance` to check the model against literature, and a source (citation + doi or pmid or url).
