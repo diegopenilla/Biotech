@@ -1,0 +1,70 @@
+title: RNA polimerase II
+subtitle: A enzima que copia genes em RNA mensageiro
+habitat: Núcleo celular · plantas, animais e fungos
+wonder:
+  text: A enzima de vaca mostrada aqui difere da sua em apenas sete dos seus aminoácidos.
+variants:
+  bovine:
+    label: Timo de vaca, em plena transcrição
+views:
+  front:
+    label: De frente
+  top:
+    label: Vista de cima
+  cutaway:
+    label: Corte ao longo do DNA
+parts:
+  rpb1:
+    name: subunidade maior (Rpb1)
+    short: Rpb1
+    note: Liga o magnésio do sítio ativo e forma a maior parte da pinça
+  rpb2:
+    name: segunda maior subunidade (Rpb2)
+    short: Rpb2
+    note: Forma o outro lado da fenda
+  stalk:
+    name: haste (Rpb4/7)
+    short: haste
+    note: Rpb4 e Rpb7, que se projetam do núcleo da enzima
+  small-subunits:
+    name: subunidades menores
+    note: Rpb3, 5, 6, 8, 9, 10, 11 e 12
+  template-strand:
+    name: fita molde
+    note: A fita de DNA que é lida
+  nontemplate-strand:
+    name: fita codificadora
+    short: codificadora
+    note: 'Também chamada fita não molde: a mesma sequência do RNA, com T no lugar de U'
+  rna:
+    name: transcrito de RNA
+    note: O RNA novo, que cresce pela extremidade 3′
+  magnesium:
+    name: íon magnésio
+    short: Mg²⁺
+    note: No sítio ativo, onde cada nucleotídeo é acrescentado
+  zinc:
+    name: íons de zinco
+stats:
+  height:
+    label: Altura
+  subunit_count:
+    label: Subunidades
+tour:
+  twelve-subunits:
+    title: Doze subunidades
+    text: As duas maiores das suas doze subunidades, a {rpb1} e a {rpb2}, formam uma fenda profunda entre elas. A {stalk} se projeta para um lado, e as {small-subunits} mantêm a base unida.
+  dna-in-the-cleft:
+    title: DNA na fenda
+    text: 'Vista de cima: o DNA fica na fenda entre {rpb1|Rpb1} e {rpb2|Rpb2}. Uma pinça móvel, formada principalmente por Rpb1, fechou-se sobre ele, o que ajuda a enzima a se manter no DNA ao longo de um gene inteiro.'
+  reading-the-template:
+    title: Lendo a fita molde
+    text: 'Cortada ao longo do DNA: a dupla hélice entra pela esquerda e se abre numa bolha. A {template-strand} faz uma curva fechada para dentro do sítio ativo, onde o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna}. O RNA fica pareado com a fita molde por cerca de nove bases e depois se solta; atrás da enzima, o DNA volta a se fechar.'
+    predict:
+      question: Qual fita de DNA a RNA polimerase lê para construir o RNA?
+      options:
+      - As duas fitas ao mesmo tempo
+      - A fita molde
+      - A fita não molde (codificadora)
+      - A fita que estiver por cima
+      reveal: A fita molde. O RNA é construído pareando com ela, então o RNA novo tem a mesma sequência da fita não molde, com U onde o DNA tem T. Por isso a fita não molde também é chamada de fita codificadora.

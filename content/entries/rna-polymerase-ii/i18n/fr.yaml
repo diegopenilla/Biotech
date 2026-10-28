@@ -1,0 +1,70 @@
+title: ARN polymérase II
+subtitle: L’enzyme qui copie les gènes en ARN messager
+habitat: Noyau cellulaire · plantes, animaux et champignons
+wonder:
+  text: L’enzyme de vache montrée ici ne diffère de la vôtre que par sept de ses acides aminés.
+variants:
+  bovine:
+    label: Thymus bovin, en pleine transcription
+views:
+  front:
+    label: De face
+  top:
+    label: Vue de dessus
+  cutaway:
+    label: Coupe le long de l’ADN
+parts:
+  rpb1:
+    name: plus grande sous-unité (Rpb1)
+    short: Rpb1
+    note: Fixe le magnésium du site actif et forme l’essentiel de la pince
+  rpb2:
+    name: deuxième plus grande sous-unité (Rpb2)
+    short: Rpb2
+    note: Forme l’autre côté de la fente
+  stalk:
+    name: tige (Rpb4/7)
+    short: tige
+    note: Rpb4 et Rpb7, qui dépassent du cœur de l’enzyme
+  small-subunits:
+    name: petites sous-unités
+    note: Rpb3, 5, 6, 8, 9, 10, 11 et 12
+  template-strand:
+    name: brin matrice
+    note: Le brin d’ADN qui est lu
+  nontemplate-strand:
+    name: brin codant
+    short: codant
+    note: 'Aussi appelé brin non matrice : même séquence que l’ARN, avec T à la place de U'
+  rna:
+    name: transcrit d’ARN
+    note: Le nouvel ARN, qui s’allonge par son extrémité 3′
+  magnesium:
+    name: ion magnésium
+    short: Mg²⁺
+    note: Dans le site actif, où chaque nucléotide est ajouté
+  zinc:
+    name: ions zinc
+stats:
+  height:
+    label: Hauteur
+  subunit_count:
+    label: Sous-unités
+tour:
+  twelve-subunits:
+    title: Douze sous-unités
+    text: Les deux plus grandes de ses douze sous-unités, la {rpb1} et la {rpb2}, forment entre elles une fente profonde. La {stalk} dépasse d’un côté, et les {small-subunits} maintiennent la base.
+  dna-in-the-cleft:
+    title: L’ADN dans la fente
+    text: 'Vu de dessus : l’ADN est couché dans la fente entre {rpb1|Rpb1} et {rpb2|Rpb2}. Une pince mobile, formée surtout par Rpb1, s’est refermée sur lui, ce qui aide l’enzyme à rester sur l’ADN tout le long d’un gène.'
+  reading-the-template:
+    title: La lecture du brin matrice
+    text: 'Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache ; derrière l’enzyme, l’ADN se referme.'
+    predict:
+      question: Quel brin d’ADN l’ARN polymérase lit-elle pour fabriquer l’ARN ?
+      options:
+      - Les deux brins à la fois
+      - Le brin matrice
+      - Le brin non matrice (codant)
+      - Le brin qui se trouve au-dessus
+      reveal: 'Le brin matrice. L’ARN est construit en s’appariant avec lui : le nouvel ARN a donc la même séquence que le brin non matrice, avec U là où l’ADN a T. C’est pourquoi le brin non matrice est aussi appelé brin codant.'

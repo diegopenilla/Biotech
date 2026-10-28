@@ -13,6 +13,7 @@ families:
   protein_translation: "#9d8ac7"  # ribosome, translation factors
   protein_transport: "#d98a7a"    # oxygen and other carriers (hemoglobin, myoglobin)
   protein_chromatin: "#e9b44c"    # histones and other DNA-packaging proteins
+  protein_transcription: "#e8cf9e" # RNA polymerases and transcription factors
   lipid: "#e6d79c"
   nucleic_acid: "#e48aa8"
   protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
@@ -117,6 +118,14 @@ keys:
     family: nucleic_acid
     color: "#9dc0e4"
     label: "Partner DNA strand"
+  - id: dna_template
+    family: nucleic_acid
+    color: "#2c5a92"
+    label: "Template DNA strand"
+  - id: dna_nontemplate
+    family: nucleic_acid
+    color: "#8db4dc"
+    label: "Non-template (coding) DNA strand"
   # --- Nucleosome roles ---------------------------------------------------------
   - id: histone_h3
     family: protein_chromatin
@@ -134,6 +143,23 @@ keys:
     family: protein_chromatin
     color: "#c792c0"
     label: "Histone H2B"
+  # --- RNA polymerase II roles (muted, so the DNA and RNA stand out) --------------
+  - id: polymerase_largest
+    family: protein_transcription
+    color: "#e8cf9e"
+    label: "Largest subunit (Rpb1)"
+  - id: polymerase_second
+    family: protein_transcription
+    color: "#a9c4a0"
+    label: "Second-largest subunit (Rpb2)"
+  - id: polymerase_stalk
+    family: protein_transcription
+    color: "#c6b5dc"
+    label: "Stalk (Rpb4 and Rpb7)"
+  - id: polymerase_small
+    family: protein_transcription
+    color: "#d3cbc0"
+    label: "Smaller subunits"
   # --- Shared molecule classes -----------------------------------------------
   - id: protein
     family: protein

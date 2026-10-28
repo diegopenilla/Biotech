@@ -1,0 +1,273 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.transcription.label",
+   "variants.bovine.label",
+   "views.front.label",
+   "views.top.label",
+   "views.cutaway.label",
+   "parts.rpb1.name",
+   "parts.rpb1.short",
+   "parts.rpb1.note",
+   "parts.rpb2.name",
+   "parts.rpb2.short",
+   "parts.rpb2.note",
+   "parts.stalk.name",
+   "parts.stalk.short",
+   "parts.stalk.note",
+   "parts.small-subunits.name",
+   "parts.small-subunits.note",
+   "parts.template-strand.name",
+   "parts.template-strand.note",
+   "parts.nontemplate-strand.name",
+   "parts.nontemplate-strand.short",
+   "parts.nontemplate-strand.note",
+   "parts.rna.name",
+   "parts.rna.note",
+   "parts.magnesium.name",
+   "parts.magnesium.short",
+   "parts.magnesium.note",
+   "parts.zinc.name",
+   "stats.height.label",
+   "stats.subunit_count.label",
+   "tour.twelve-subunits.title",
+   "tour.twelve-subunits.text",
+   "tour.dna-in-the-cleft.title",
+   "tour.dna-in-the-cleft.text",
+   "tour.reading-the-template.title",
+   "tour.reading-the-template.text",
+   "tour.reading-the-template.predict.question",
+   "tour.reading-the-template.predict.options.0",
+   "tour.reading-the-template.predict.options.1",
+   "tour.reading-the-template.predict.options.2",
+   "tour.reading-the-template.predict.options.3",
+   "tour.reading-the-template.predict.reveal",
+   "facts.polymerase_ii_bovine_human.statement",
+   "related.dna.title",
+   "related.nucleosome.title",
+   "related.trna.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "rna-polymerase-ii",
+ "number": 54,
+ "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ çópíéš géñéš íñţó méššéñgéŕ ŔÑÁ~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "transcription",
+   "label": "⦃Ţŕáñšçŕípţíóñ~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhé çów éñzýmé šhówñ héŕé dífféŕš fŕóm ýóúŕš íñ óñlý šévéñ óf íţš ámíñó áçídš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "polymerase_ii_bovine_human"
+ },
+ "habitat": "⦃Çéll ñúçléúš · pláñţš, áñímálš áñd fúñgí~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "⦃Ñúçléóšómé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "⦃Ţŕáñšféŕ ŔÑÁ~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "⦃Çów ţhýmúš, çáúghţ ţŕáñšçŕíbíñg~~~~~~~~~~~~~⦄",
+   "organism": "bos_taurus",
+   "pdb": "5FLM",
+   "pack": "packs/rna-polymerase-ii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rpb1",
+   "name": "⦃láŕgéšţ šúbúñíţ (Ŕpb1)~~~~~~~~~⦄",
+   "short": "⦃Ŕpb1~~⦄",
+   "note": "⦃Bíñdš ţhé áçţívé-šíţé mágñéšíúm áñd fóŕmš móšţ óf ţhé çlámp~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e8cf9e"
+  },
+  {
+   "id": "rpb2",
+   "name": "⦃šéçóñd-láŕgéšţ šúbúñíţ (Ŕpb2)~~~~~~~~~~~~⦄",
+   "short": "⦃Ŕpb2~~⦄",
+   "note": "⦃Fóŕmš ţhé óţhéŕ šídé óf ţhé çléfţ~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a9c4a0"
+  },
+  {
+   "id": "stalk",
+   "name": "⦃šţálk (Ŕpb4/7)~~~~~~⦄",
+   "short": "⦃šţálk~~⦄",
+   "note": "⦃Ŕpb4 áñd Ŕpb7, šţíçkíñg óúţ fŕóm ţhé çóŕé~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c6b5dc"
+  },
+  {
+   "id": "small-subunits",
+   "name": "⦃šmálléŕ šúbúñíţš~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕpb3, 5, 6, 8, 9, 10, 11 áñd 12~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d3cbc0"
+  },
+  {
+   "id": "template-strand",
+   "name": "⦃ţémpláţé šţŕáñd~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé DÑÁ šţŕáñd ţháţ íš ŕéád~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2c5a92"
+  },
+  {
+   "id": "nontemplate-strand",
+   "name": "⦃ñóñ-ţémpláţé šţŕáñd~~~~~~~~⦄",
+   "short": "⦃ñóñ-ţémpláţé~~~~~⦄",
+   "note": "⦃Álšó çálléd ţhé çódíñg šţŕáñd: šámé šéqúéñçé áš ţhé ŔÑÁ, wíţh Ţ fóŕ Ú~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8db4dc"
+  },
+  {
+   "id": "rna",
+   "name": "⦃ŔÑÁ ţŕáñšçŕípţ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ñéw ŔÑÁ, gŕówíñg áţ íţš 3′ éñd~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "magnesium",
+   "name": "⦃mágñéšíúm íóñ~~~~~~⦄",
+   "short": "⦃Mg²⁺~~⦄",
+   "note": "⦃Íñ ţhé áçţívé šíţé, whéŕé éáçh ñúçléóţídé íš jóíñéd óñ~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "zinc",
+   "name": "⦃zíñç íóñš~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "dna",
+   "parts": [
+    "template-strand",
+    "nontemplate-strand"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunit_count",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "subunit_count"
+  }
+ ],
+ "facts": {
+  "polymerase_ii_bovine_human": {
+   "statement": "⦃Bóvíñé ŔÑÁ pólýméŕášé ÍÍ, úšéd fóŕ ţhíš ţŕáñšçŕíbíñg-çómpléx šţŕúçţúŕé, íš ídéñţíçál ţó ţhé húmáñ éñzýmé éxçépţ fóŕ šévéñ ámíñó-áçíd ŕéšídúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "cutaway",
+   "label": "⦃Šlíçé álóñg ţhé DÑÁ~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-subunits",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwélvé šúbúñíţš~~~~~~⦄",
+   "text": "⦃Ţhé ţwó bíggéšţ óf íţš ţwélvé šúbúñíţš, {rpb1} áñd {rpb2}, fóŕm á déép çléfţ béţwééñ ţhém. Ţhé {stalk} šţíçkš óúţ ţó óñé šídé, áñd ţhé {small-subunits} hóld ţhé bášé ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "dna-in-the-cleft",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃DÑÁ íñ ţhé çléfţ~~~~~~~⦄",
+   "text": "⦃Fŕóm ábóvé: ţhé DÑÁ líéš íñ ţhé çléfţ béţwééñ {rpb1|Ŕpb1} áñd {rpb2|Ŕpb2}. Á móbílé çlámp, móšţlý mádé óf Ŕpb1, háš šwúñg šhúţ óvéŕ íţ, whíçh hélpš ţhé éñzýmé šţáý óñ ţhé DÑÁ álóñg á whólé géñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "reading-the-template",
+   "view": "cutaway",
+   "lod": 0,
+   "title": "⦃Ŕéádíñg ţhé ţémpláţé~~~~~~~~⦄",
+   "text": "⦃Šlíçéd álóñg ţhé DÑÁ: ţhé dóúblé hélíx éñţéŕš óñ ţhé léfţ áñd ópéñš íñţó á búbblé. Ţhé {template-strand} ţúŕñš šháŕplý íñţó ţhé áçţívé šíţé, whéŕé ţhé {magnesium} hélpš jóíñ éáçh ñéw ñúçléóţídé ţó ţhé {rna}. Ţhé ŔÑÁ šţáýš páíŕéd wíţh ţhé ţémpláţé fóŕ ábóúţ ñíñé bášéš, ţhéñ péélš áwáý, áñd béhíñd ţhé éñzýmé ţhé DÑÁ çlóšéš úp ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Whíçh DÑÁ šţŕáñd dóéš ŔÑÁ pólýméŕášé ŕéád ţó búíld ţhé ŔÑÁ?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Bóţh šţŕáñdš áţ óñçé~~~~~~~~⦄",
+     "⦃Ţhé ţémpláţé šţŕáñd~~~~~~~~⦄",
+     "⦃Ţhé ñóñ-ţémpláţé (çódíñg) šţŕáñd~~~~~~~~~~~~~⦄",
+     "⦃Whíçhévéŕ šţŕáñd íš óñ ţóp~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ţhé ţémpláţé šţŕáñd. Ţhé ŔÑÁ íš búílţ ţó páíŕ wíţh íţ, šó ţhé ñéw ŔÑÁ háš ţhé šámé šéqúéñçé áš ţhé ñóñ-ţémpláţé šţŕáñd, wíţh Ú whéŕé ţhé DÑÁ háš Ţ. Ţháţ íš whý ţhé ñóñ-ţémpláţé šţŕáñd íš álšó çálléd ţhé çódíñg šţŕáñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "8748848161b2"
+   }
+  }
+ ]
+}

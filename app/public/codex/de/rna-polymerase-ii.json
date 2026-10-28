@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "rna-polymerase-ii",
+ "number": 54,
+ "title": "RNA-Polymerase II",
+ "subtitle": "Das Enzym, das Gene in mRNA umschreibt",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "transcription",
+   "label": "Transkription"
+  }
+ ],
+ "wonder": {
+  "text": "Das hier gezeigte Rinderenzym unterscheidet sich von deinem nur in sieben seiner Aminosäuren.",
+  "fact": "polymerase_ii_bovine_human"
+ },
+ "habitat": "Zellkern · Pflanzen, Tiere und Pilze",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nukleosom",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "Transfer-RNA",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Rinderthymus, mitten in der Transkription",
+   "organism": "bos_taurus",
+   "pdb": "5FLM",
+   "pack": "packs/rna-polymerase-ii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rpb1",
+   "name": "größte Untereinheit (Rpb1)",
+   "short": "Rpb1",
+   "note": "Bindet das Magnesium des aktiven Zentrums und bildet den Großteil der Klammer",
+   "label": true,
+   "color": "#e8cf9e"
+  },
+  {
+   "id": "rpb2",
+   "name": "zweitgrößte Untereinheit (Rpb2)",
+   "short": "Rpb2",
+   "note": "Bildet die andere Seite des Spalts",
+   "label": true,
+   "color": "#a9c4a0"
+  },
+  {
+   "id": "stalk",
+   "name": "Stiel (Rpb4/7)",
+   "short": "Stiel",
+   "note": "Rpb4 und Rpb7, die aus dem Kern des Enzyms herausragen",
+   "label": true,
+   "color": "#c6b5dc"
+  },
+  {
+   "id": "small-subunits",
+   "name": "kleinere Untereinheiten",
+   "short": null,
+   "note": "Rpb3, 5, 6, 8, 9, 10, 11 und 12",
+   "label": true,
+   "color": "#d3cbc0"
+  },
+  {
+   "id": "template-strand",
+   "name": "Matrizenstrang",
+   "short": null,
+   "note": "Der DNA-Strang, der abgelesen wird",
+   "label": true,
+   "color": "#2c5a92"
+  },
+  {
+   "id": "nontemplate-strand",
+   "name": "codierender Strang",
+   "short": "codierend",
+   "note": "Auch Nicht-Matrizenstrang genannt: gleiche Sequenz wie die RNA, mit T statt U",
+   "label": true,
+   "color": "#8db4dc"
+  },
+  {
+   "id": "rna",
+   "name": "RNA-Transkript",
+   "short": null,
+   "note": "Die neue RNA, die an ihrem 3′-Ende wächst",
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesium-Ion",
+   "short": "Mg²⁺",
+   "note": "Im aktiven Zentrum, wo jedes Nukleotid angehängt wird",
+   "label": true,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "zinc",
+   "name": "Zink-Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "dna",
+   "parts": [
+    "template-strand",
+    "nontemplate-strand"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunit_count",
+   "label": "Untereinheiten",
+   "measure": "subunit_count"
+  }
+ ],
+ "facts": {
+  "polymerase_ii_bovine_human": {
+   "statement": "Die RNA-Polymerase II des Rindes, die für diese Struktur eines transkribierenden Komplexes verwendet wurde, ist bis auf sieben Aminosäurereste mit dem menschlichen Enzym identisch.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Von vorn"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "cutaway",
+   "label": "Schnitt entlang der DNA"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-subunits",
+   "view": "front",
+   "lod": 0,
+   "title": "Zwölf Untereinheiten",
+   "text": "Die beiden größten ihrer zwölf Untereinheiten, die {rpb1} und die {rpb2}, bilden zwischen sich einen tiefen Spalt. Der {stalk} ragt zur Seite heraus, und die {small-subunits|kleineren Untereinheiten} halten die Basis zusammen."
+  },
+  {
+   "id": "dna-in-the-cleft",
+   "view": "top",
+   "lod": 0,
+   "title": "DNA im Spalt",
+   "text": "Von oben: Die DNA liegt im Spalt zwischen {rpb1|Rpb1} und {rpb2|Rpb2}. Eine bewegliche Klammer, die größtenteils aus Rpb1 besteht, hat sich über ihr geschlossen; das hilft dem Enzym, entlang eines ganzen Gens auf der DNA zu bleiben."
+  },
+  {
+   "id": "reading-the-template",
+   "view": "cutaway",
+   "lod": 0,
+   "title": "Den Matrizenstrang ablesen",
+   "text": "Entlang der DNA aufgeschnitten: Die Doppelhelix tritt links ein und öffnet sich zu einer Blase. Der {template-strand} biegt scharf ins aktive Zentrum ab, wo das {magnesium} hilft, jedes neue Nukleotid an das {rna} zu hängen. Die RNA bleibt etwa neun Basen lang mit der Matrize gepaart und löst sich dann ab; hinter dem Enzym schließt sich die DNA wieder.",
+   "predict": {
+    "question": "Welchen DNA-Strang liest die RNA-Polymerase, um die RNA zu bauen?",
+    "options": [
+     "Beide Stränge gleichzeitig",
+     "Den Matrizenstrang",
+     "Den Nicht-Matrizenstrang (codierenden Strang)",
+     "Den Strang, der gerade oben liegt"
+    ],
+    "answer": 1,
+    "reveal": "Den Matrizenstrang. Die RNA wird passend zu ihm gebaut, daher hat die neue RNA dieselbe Sequenz wie der Nicht-Matrizenstrang, mit U, wo die DNA T hat. Deshalb heißt der Nicht-Matrizenstrang auch codierender Strang.",
+    "key": "8748848161b2"
+   }
+  }
+ ]
+}

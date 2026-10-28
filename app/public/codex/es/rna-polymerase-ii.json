@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "rna-polymerase-ii",
+ "number": 54,
+ "title": "ARN polimerasa II",
+ "subtitle": "La enzima que copia los genes en ARN mensajero",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "transcription",
+   "label": "Transcripción"
+  }
+ ],
+ "wonder": {
+  "text": "La enzima de vaca que ves aquí se diferencia de la tuya en solo siete de sus aminoácidos.",
+  "fact": "polymerase_ii_bovine_human"
+ },
+ "habitat": "Núcleo celular · plantas, animales y hongos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleosoma",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transferencia",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Timo de vaca, en plena transcripción",
+   "organism": "bos_taurus",
+   "pdb": "5FLM",
+   "pack": "packs/rna-polymerase-ii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rpb1",
+   "name": "subunidad mayor (Rpb1)",
+   "short": "Rpb1",
+   "note": "Une el magnesio del sitio activo y forma la mayor parte de la pinza",
+   "label": true,
+   "color": "#e8cf9e"
+  },
+  {
+   "id": "rpb2",
+   "name": "segunda subunidad mayor (Rpb2)",
+   "short": "Rpb2",
+   "note": "Forma el otro lado de la hendidura",
+   "label": true,
+   "color": "#a9c4a0"
+  },
+  {
+   "id": "stalk",
+   "name": "tallo (Rpb4/7)",
+   "short": "tallo",
+   "note": "Rpb4 y Rpb7, que sobresalen del núcleo de la enzima",
+   "label": true,
+   "color": "#c6b5dc"
+  },
+  {
+   "id": "small-subunits",
+   "name": "subunidades menores",
+   "short": null,
+   "note": "Rpb3, 5, 6, 8, 9, 10, 11 y 12",
+   "label": true,
+   "color": "#d3cbc0"
+  },
+  {
+   "id": "template-strand",
+   "name": "cadena molde",
+   "short": null,
+   "note": "La cadena de ADN que se lee",
+   "label": true,
+   "color": "#2c5a92"
+  },
+  {
+   "id": "nontemplate-strand",
+   "name": "cadena codificante",
+   "short": "codificante",
+   "note": "También llamada cadena no molde: la misma secuencia que el ARN, con T en lugar de U",
+   "label": true,
+   "color": "#8db4dc"
+  },
+  {
+   "id": "rna",
+   "name": "transcrito de ARN",
+   "short": null,
+   "note": "El ARN nuevo, que crece por su extremo 3′",
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "magnesium",
+   "name": "ion magnesio",
+   "short": "Mg²⁺",
+   "note": "En el sitio activo, donde se une cada nucleótido",
+   "label": true,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "zinc",
+   "name": "iones de zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "dna",
+   "parts": [
+    "template-strand",
+    "nontemplate-strand"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunit_count",
+   "label": "Subunidades",
+   "measure": "subunit_count"
+  }
+ ],
+ "facts": {
+  "polymerase_ii_bovine_human": {
+   "statement": "La ARN polimerasa II bovina, usada para esta estructura de un complejo en plena transcripción, es idéntica a la enzima humana salvo en siete aminoácidos.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "top",
+   "label": "Desde arriba"
+  },
+  {
+   "id": "cutaway",
+   "label": "Corte a lo largo del ADN"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-subunits",
+   "view": "front",
+   "lod": 0,
+   "title": "Doce subunidades",
+   "text": "Las dos mayores de sus doce subunidades, la {rpb1} y la {rpb2}, forman entre ellas una hendidura profunda. El {stalk} sobresale hacia un lado y las {small-subunits} mantienen unida la base."
+  },
+  {
+   "id": "dna-in-the-cleft",
+   "view": "top",
+   "lod": 0,
+   "title": "ADN en la hendidura",
+   "text": "Desde arriba: el ADN está en la hendidura entre {rpb1|Rpb1} y {rpb2|Rpb2}. Una pinza móvil, formada sobre todo por Rpb1, se ha cerrado sobre él, lo que ayuda a la enzima a no soltarse del ADN a lo largo de todo un gen."
+  },
+  {
+   "id": "reading-the-template",
+   "view": "cutaway",
+   "lod": 0,
+   "title": "Leer la cadena molde",
+   "text": "Cortada a lo largo del ADN: la doble hélice entra por la izquierda y se abre en una burbuja. La {template-strand} gira bruscamente hacia el sitio activo, donde el {magnesium} ayuda a unir cada nucleótido nuevo al {rna}. El ARN sigue emparejado con la cadena molde durante unas nueve bases y luego se separa; detrás de la enzima, el ADN vuelve a cerrarse.",
+   "predict": {
+    "question": "¿Qué cadena de ADN lee la ARN polimerasa para construir el ARN?",
+    "options": [
+     "Las dos cadenas a la vez",
+     "La cadena molde",
+     "La cadena no molde (codificante)",
+     "La cadena que quede arriba"
+    ],
+    "answer": 1,
+    "reveal": "La cadena molde. El ARN se construye emparejado con ella, así que el ARN nuevo tiene la misma secuencia que la cadena no molde, con U donde el ADN tiene T. Por eso a la cadena no molde también se la llama cadena codificante.",
+    "key": "8748848161b2"
+   }
+  }
+ ]
+}

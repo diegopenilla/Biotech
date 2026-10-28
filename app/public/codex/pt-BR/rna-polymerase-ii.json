@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "rna-polymerase-ii",
+ "number": 54,
+ "title": "RNA polimerase II",
+ "subtitle": "A enzima que copia genes em RNA mensageiro",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "transcription",
+   "label": "Transcrição"
+  }
+ ],
+ "wonder": {
+  "text": "A enzima de vaca mostrada aqui difere da sua em apenas sete dos seus aminoácidos.",
+  "fact": "polymerase_ii_bovine_human"
+ },
+ "habitat": "Núcleo celular · plantas, animais e fungos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Dupla hélice de DNA",
+   "status": "available"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucleossomo",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "RNA transportador",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribossomo",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Timo de vaca, em plena transcrição",
+   "organism": "bos_taurus",
+   "pdb": "5FLM",
+   "pack": "packs/rna-polymerase-ii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rpb1",
+   "name": "subunidade maior (Rpb1)",
+   "short": "Rpb1",
+   "note": "Liga o magnésio do sítio ativo e forma a maior parte da pinça",
+   "label": true,
+   "color": "#e8cf9e"
+  },
+  {
+   "id": "rpb2",
+   "name": "segunda maior subunidade (Rpb2)",
+   "short": "Rpb2",
+   "note": "Forma o outro lado da fenda",
+   "label": true,
+   "color": "#a9c4a0"
+  },
+  {
+   "id": "stalk",
+   "name": "haste (Rpb4/7)",
+   "short": "haste",
+   "note": "Rpb4 e Rpb7, que se projetam do núcleo da enzima",
+   "label": true,
+   "color": "#c6b5dc"
+  },
+  {
+   "id": "small-subunits",
+   "name": "subunidades menores",
+   "short": null,
+   "note": "Rpb3, 5, 6, 8, 9, 10, 11 e 12",
+   "label": true,
+   "color": "#d3cbc0"
+  },
+  {
+   "id": "template-strand",
+   "name": "fita molde",
+   "short": null,
+   "note": "A fita de DNA que é lida",
+   "label": true,
+   "color": "#2c5a92"
+  },
+  {
+   "id": "nontemplate-strand",
+   "name": "fita codificadora",
+   "short": "codificadora",
+   "note": "Também chamada fita não molde: a mesma sequência do RNA, com T no lugar de U",
+   "label": true,
+   "color": "#8db4dc"
+  },
+  {
+   "id": "rna",
+   "name": "transcrito de RNA",
+   "short": null,
+   "note": "O RNA novo, que cresce pela extremidade 3′",
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "magnesium",
+   "name": "íon magnésio",
+   "short": "Mg²⁺",
+   "note": "No sítio ativo, onde cada nucleotídeo é acrescentado",
+   "label": true,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "zinc",
+   "name": "íons de zinco",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "dna",
+   "parts": [
+    "template-strand",
+    "nontemplate-strand"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunit_count",
+   "label": "Subunidades",
+   "measure": "subunit_count"
+  }
+ ],
+ "facts": {
+  "polymerase_ii_bovine_human": {
+   "statement": "A RNA polimerase II bovina, usada nesta estrutura de um complexo em plena transcrição, é idêntica à enzima humana, exceto por sete resíduos de aminoácidos.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "top",
+   "label": "Vista de cima"
+  },
+  {
+   "id": "cutaway",
+   "label": "Corte ao longo do DNA"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-subunits",
+   "view": "front",
+   "lod": 0,
+   "title": "Doze subunidades",
+   "text": "As duas maiores das suas doze subunidades, a {rpb1} e a {rpb2}, formam uma fenda profunda entre elas. A {stalk} se projeta para um lado, e as {small-subunits} mantêm a base unida."
+  },
+  {
+   "id": "dna-in-the-cleft",
+   "view": "top",
+   "lod": 0,
+   "title": "DNA na fenda",
+   "text": "Vista de cima: o DNA fica na fenda entre {rpb1|Rpb1} e {rpb2|Rpb2}. Uma pinça móvel, formada principalmente por Rpb1, fechou-se sobre ele, o que ajuda a enzima a se manter no DNA ao longo de um gene inteiro."
+  },
+  {
+   "id": "reading-the-template",
+   "view": "cutaway",
+   "lod": 0,
+   "title": "Lendo a fita molde",
+   "text": "Cortada ao longo do DNA: a dupla hélice entra pela esquerda e se abre numa bolha. A {template-strand} faz uma curva fechada para dentro do sítio ativo, onde o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna}. O RNA fica pareado com a fita molde por cerca de nove bases e depois se solta; atrás da enzima, o DNA volta a se fechar.",
+   "predict": {
+    "question": "Qual fita de DNA a RNA polimerase lê para construir o RNA?",
+    "options": [
+     "As duas fitas ao mesmo tempo",
+     "A fita molde",
+     "A fita não molde (codificadora)",
+     "A fita que estiver por cima"
+    ],
+    "answer": 1,
+    "reveal": "A fita molde. O RNA é construído pareando com ela, então o RNA novo tem a mesma sequência da fita não molde, com U onde o DNA tem T. Por isso a fita não molde também é chamada de fita codificadora.",
+    "key": "8748848161b2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "rna-polymerase-ii",
+ "number": 54,
+ "title": "ARN polymérase II",
+ "subtitle": "L’enzyme qui copie les gènes en ARN messager",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  },
+  {
+   "id": "transcription",
+   "label": "Transcription"
+  }
+ ],
+ "wonder": {
+  "text": "L’enzyme de vache montrée ici ne diffère de la vôtre que par sept de ses acides aminés.",
+  "fact": "polymerase_ii_bovine_human"
+ },
+ "habitat": "Noyau cellulaire · plantes, animaux et champignons",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "nucleosome",
+   "number": 52,
+   "title": "Nucléosome",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transfert",
+   "status": "locked"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Thymus bovin, en pleine transcription",
+   "organism": "bos_taurus",
+   "pdb": "5FLM",
+   "pack": "packs/rna-polymerase-ii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rpb1",
+   "name": "plus grande sous-unité (Rpb1)",
+   "short": "Rpb1",
+   "note": "Fixe le magnésium du site actif et forme l’essentiel de la pince",
+   "label": true,
+   "color": "#e8cf9e"
+  },
+  {
+   "id": "rpb2",
+   "name": "deuxième plus grande sous-unité (Rpb2)",
+   "short": "Rpb2",
+   "note": "Forme l’autre côté de la fente",
+   "label": true,
+   "color": "#a9c4a0"
+  },
+  {
+   "id": "stalk",
+   "name": "tige (Rpb4/7)",
+   "short": "tige",
+   "note": "Rpb4 et Rpb7, qui dépassent du cœur de l’enzyme",
+   "label": true,
+   "color": "#c6b5dc"
+  },
+  {
+   "id": "small-subunits",
+   "name": "petites sous-unités",
+   "short": null,
+   "note": "Rpb3, 5, 6, 8, 9, 10, 11 et 12",
+   "label": true,
+   "color": "#d3cbc0"
+  },
+  {
+   "id": "template-strand",
+   "name": "brin matrice",
+   "short": null,
+   "note": "Le brin d’ADN qui est lu",
+   "label": true,
+   "color": "#2c5a92"
+  },
+  {
+   "id": "nontemplate-strand",
+   "name": "brin codant",
+   "short": "codant",
+   "note": "Aussi appelé brin non matrice : même séquence que l’ARN, avec T à la place de U",
+   "label": true,
+   "color": "#8db4dc"
+  },
+  {
+   "id": "rna",
+   "name": "transcrit d’ARN",
+   "short": null,
+   "note": "Le nouvel ARN, qui s’allonge par son extrémité 3′",
+   "label": true,
+   "color": "#7a2f4c"
+  },
+  {
+   "id": "magnesium",
+   "name": "ion magnésium",
+   "short": "Mg²⁺",
+   "note": "Dans le site actif, où chaque nucléotide est ajouté",
+   "label": true,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "zinc",
+   "name": "ions zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [
+  {
+   "id": "dna",
+   "parts": [
+    "template-strand",
+    "nontemplate-strand"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunit_count",
+   "label": "Sous-unités",
+   "measure": "subunit_count"
+  }
+ ],
+ "facts": {
+  "polymerase_ii_bovine_human": {
+   "statement": "L’ARN polymérase II bovine, utilisée pour cette structure d’un complexe en pleine transcription, est identique à l’enzyme humaine à sept acides aminés près.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  },
+  {
+   "id": "cutaway",
+   "label": "Coupe le long de l’ADN"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-subunits",
+   "view": "front",
+   "lod": 0,
+   "title": "Douze sous-unités",
+   "text": "Les deux plus grandes de ses douze sous-unités, la {rpb1} et la {rpb2}, forment entre elles une fente profonde. La {stalk} dépasse d’un côté, et les {small-subunits} maintiennent la base."
+  },
+  {
+   "id": "dna-in-the-cleft",
+   "view": "top",
+   "lod": 0,
+   "title": "L’ADN dans la fente",
+   "text": "Vu de dessus : l’ADN est couché dans la fente entre {rpb1|Rpb1} et {rpb2|Rpb2}. Une pince mobile, formée surtout par Rpb1, s’est refermée sur lui, ce qui aide l’enzyme à rester sur l’ADN tout le long d’un gène."
+  },
+  {
+   "id": "reading-the-template",
+   "view": "cutaway",
+   "lod": 0,
+   "title": "La lecture du brin matrice",
+   "text": "Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache ; derrière l’enzyme, l’ADN se referme.",
+   "predict": {
+    "question": "Quel brin d’ADN l’ARN polymérase lit-elle pour fabriquer l’ARN ?",
+    "options": [
+     "Les deux brins à la fois",
+     "Le brin matrice",
+     "Le brin non matrice (codant)",
+     "Le brin qui se trouve au-dessus"
+    ],
+    "answer": 1,
+    "reveal": "Le brin matrice. L’ARN est construit en s’appariant avec lui : le nouvel ARN a donc la même séquence que le brin non matrice, avec U là où l’ADN a T. C’est pourquoi le brin non matrice est aussi appelé brin codant.",
+    "key": "8748848161b2"
+   }
+  }
+ ]
+}
