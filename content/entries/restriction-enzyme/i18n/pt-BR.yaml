@@ -1,0 +1,61 @@
+title: Enzima de restrição
+subtitle: Tesouras moleculares que cortam o DNA em uma única sequência de seis letras
+habitat: Bactérias (E. coli) · hoje, uma ferramenta comum nos laboratórios de DNA
+wonder:
+  text: Antes de cortar, a EcoRV dobra seu DNA em cerca de 50°, bem no meio do sítio de seis letras.
+variants:
+  ecorv:
+    label: EcoRV de E. coli, presa ao seu sítio no DNA
+views:
+  end-on:
+    label: Ao longo do DNA
+  site-slice:
+    label: Corte através do sítio
+  dna-slice:
+    label: Corte ao longo do DNA
+parts:
+  subunit-a:
+    name: subunidade A
+    note: Uma das duas metades idênticas da enzima
+  subunit-b:
+    name: subunidade B
+    note: Sua parceira idêntica, girada meia volta em torno do DNA
+  recognition-loops:
+    name: alças de reconhecimento
+    short: alças
+    note: 'Aminoácidos 182–186 de cada subunidade: leem as bases no sulco maior'
+  cutting-residues:
+    name: resíduos de corte
+    note: 'Asp74, Asp90 e Lys92 de cada subunidade: com magnésio, cortam o esqueleto do DNA'
+  strand-1:
+    name: fita 1
+    note: AAAGATATCTT, lida de 5′ para 3′
+  strand-2:
+    name: fita 2
+    note: A mesma sequência, no sentido oposto
+  recognition-site:
+    name: sítio de reconhecimento
+    note: 'GATATC: igual nas duas fitas quando lidas de 5′ para 3′'
+stats:
+  height:
+    label: Altura
+  ecorv_subunit_count:
+    label: Subunidades
+tour:
+  a-clamp-for-dna:
+    title: Uma pinça para o DNA
+    text: 'As bactérias produzem enzimas de restrição para picotar o DNA dos vírus que as invadem. A EcoRV é formada por duas metades idênticas, a {subunit-a} e a {subunit-b}, que se fecham em torno da dupla hélice como duas mãos. Ela só corta onde encontra seis letras seguidas, GATATC: o seu {recognition-site}.'
+    predict:
+      question: Para procurar GATATC, a EcoRV precisa separar as duas fitas do DNA?
+      options:
+      - 'Sim: ela abre o DNA como um zíper para ler as bases'
+      - 'Não: ela lê as bordas dos pares de bases a partir de um sulco'
+      - 'Não: ela lê só o esqueleto de açúcar e fosfato'
+      - 'Sim: ela lê uma fita de cada vez'
+      reveal: Não. As bordas dos pares de bases ficam expostas nos sulcos do DNA. Uma alça curta de cada subunidade entra no sulco maior e faz ligações de hidrogênio com as bases de GATATC, enquanto as duas fitas continuam pareadas. Muitas proteínas que se ligam ao DNA o leem assim.
+  reading-without-unzipping:
+    title: Ler sem abrir
+    text: 'Um corte fino pelo meio do sítio. Cada subunidade enfia sua {recognition-loops|alça de reconhecimento} no sulco maior, onde ela toca as bases do {recognition-site}. GATATC é um palíndromo: lidas de 5′ para 3′, as duas fitas dizem o mesmo, então cada subunidade idêntica lê uma metade.'
+  kinked-then-cut:
+    title: Dobrado, depois cortado
+    text: 'Num corte ao longo do DNA dá para ver a dobra: a EcoRV dobra a dupla hélice em cerca de 50° no meio do {recognition-site}. O esqueleto de cada fita fica então encostado nos {cutting-residues}, que, com magnésio, cortam as duas fitas entre o T e o A, deixando extremidades cegas. A bactéria marca seus próprios sítios GATATC com grupos metil, por isso só o DNA estranho é cortado.'

@@ -88,7 +88,29 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "restriction_enzyme_subunit": "#dcc28e",
+   "restriction_enzyme_partner": "#b3cba6",
+   "restriction_loop": "#1f7480",
+   "restriction_active_site": "#6b2d8f",
+   "restriction_site": "#ef8d2b",
+   "taq_fingers": "#6f9fd8",
+   "taq_palm": "#e2735a",
+   "taq_thumb": "#6fae6a",
+   "taq_active_site": "#6b2d8f",
+   "taq_nuclease": "#e6cf9a",
+   "taq_exo_remnant": "#c9bcd9",
+   "cas9_rec_lobe": "#d8c597",
+   "cas9_ruvc": "#82b878",
+   "cas9_hnh": "#e8954a",
+   "cas9_pi": "#9f8bc6",
+   "guide_rna_spacer": "#c42f6a",
+   "guide_rna_scaffold": "#eeb0c5",
+   "trastuzumab_light": "#f2cf86",
+   "trastuzumab_heavy": "#d99a4e",
+   "trastuzumab_loops": "#1f7480",
+   "her2_receptor": "#bfaedb",
+   "her2_domain_iv": "#7d63b8"
   },
   "labels": {
    "f1_alpha": "F1 α subunits (non-catalytic)",
@@ -136,7 +158,29 @@
    "small_molecule": "Small molecules",
    "lipid": "Lipids",
    "ion": "Ions",
-   "nucleic_acid": "DNA / RNA"
+   "nucleic_acid": "DNA / RNA",
+   "restriction_enzyme_subunit": "Restriction enzyme subunit",
+   "restriction_enzyme_partner": "Partner subunit of the restriction enzyme",
+   "restriction_loop": "Recognition loop (reads the DNA bases)",
+   "restriction_active_site": "Cutting residues (restriction enzyme active site)",
+   "restriction_site": "Recognition site on the DNA",
+   "taq_fingers": "Polymerase fingers",
+   "taq_palm": "Polymerase palm",
+   "taq_thumb": "Polymerase thumb",
+   "taq_active_site": "Catalytic residues (polymerase active site)",
+   "taq_nuclease": "5′ nuclease domain",
+   "taq_exo_remnant": "Inactive proofreading domain",
+   "cas9_rec_lobe": "Cas9 recognition lobe",
+   "cas9_ruvc": "Cas9 RuvC nuclease domain",
+   "cas9_hnh": "Cas9 HNH nuclease domain",
+   "cas9_pi": "Cas9 PAM-interacting domain",
+   "guide_rna_spacer": "Guide sequence (pairs with the target DNA)",
+   "guide_rna_scaffold": "Guide RNA scaffold",
+   "trastuzumab_light": "Antibody light chain",
+   "trastuzumab_heavy": "Antibody heavy chain",
+   "trastuzumab_loops": "Antibody binding loops (CDRs)",
+   "her2_receptor": "HER2 receptor",
+   "her2_domain_iv": "HER2 domain IV (next to the membrane)"
   }
  },
  "entries": [
@@ -1152,7 +1196,7 @@
    "id": "restriction-enzyme",
    "number": 190,
    "title": "Restriction enzyme",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1163,7 +1207,8 @@
     "campbell-12e": [
      "20"
     ]
-   }
+   },
+   "thumbnail": "packs/restriction-enzyme/ecorv/ink/end-on.svg"
   },
   {
    "id": "taq-polymerase",

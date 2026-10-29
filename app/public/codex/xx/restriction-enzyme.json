@@ -1,0 +1,275 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.biotechnology.label",
+   "types.nucleic-acid.label",
+   "variants.ecorv.label",
+   "views.end-on.label",
+   "views.site-slice.label",
+   "views.dna-slice.label",
+   "parts.subunit-a.name",
+   "parts.subunit-a.note",
+   "parts.subunit-b.name",
+   "parts.subunit-b.note",
+   "parts.recognition-loops.name",
+   "parts.recognition-loops.short",
+   "parts.recognition-loops.note",
+   "parts.cutting-residues.name",
+   "parts.cutting-residues.note",
+   "parts.strand-1.name",
+   "parts.strand-1.note",
+   "parts.strand-2.name",
+   "parts.strand-2.note",
+   "parts.recognition-site.name",
+   "parts.recognition-site.note",
+   "stats.height.label",
+   "stats.ecorv_subunit_count.label",
+   "tour.a-clamp-for-dna.title",
+   "tour.a-clamp-for-dna.text",
+   "tour.a-clamp-for-dna.predict.question",
+   "tour.a-clamp-for-dna.predict.options.0",
+   "tour.a-clamp-for-dna.predict.options.1",
+   "tour.a-clamp-for-dna.predict.options.2",
+   "tour.a-clamp-for-dna.predict.options.3",
+   "tour.a-clamp-for-dna.predict.reveal",
+   "tour.reading-without-unzipping.title",
+   "tour.reading-without-unzipping.text",
+   "tour.kinked-then-cut.title",
+   "tour.kinked-then-cut.text",
+   "facts.ecorv_dimer.statement",
+   "facts.ecorv_dna_kink.statement",
+   "related.dna.title",
+   "related.dna-ligase.title",
+   "related.cas9.title",
+   "related.taq-polymerase.title"
+  ]
+ },
+ "id": "restriction-enzyme",
+ "number": 190,
+ "title": "⦃Ŕéšţŕíçţíóñ éñzýmé~~~~~~~~⦄",
+ "subtitle": "⦃Móléçúláŕ šçíššóŕš ţháţ çúţ DÑÁ áţ óñé šíx-léţţéŕ šéqúéñçé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "⦃Ñúçléíç áçíd~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Béfóŕé íţ çúţš, ÉçóŔV kíñkš íţš DÑÁ bý ábóúţ 50°, ŕíghţ íñ ţhé míddlé óf ţhé šíx-léţţéŕ šíţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "ecorv_dna_kink"
+ },
+ "habitat": "⦃Báçţéŕíá (É. çólí) · ñów á šţáñdáŕd ţóól íñ DÑÁ lábš~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "dna-ligase",
+   "number": 162,
+   "title": "⦃DÑÁ lígášé~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "⦃Çáš9~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "⦃Ţáq pólýméŕášé~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecorv",
+ "variants": [
+  {
+   "id": "ecorv",
+   "label": "⦃ÉçóŔV fŕóm É. çólí, hóldíñg íţš DÑÁ šíţé~~~~~~~~~~~~~~~~⦄",
+   "organism": "escherichia_coli",
+   "pdb": "1RVA",
+   "pack": "packs/restriction-enzyme/ecorv/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "name": "⦃šúbúñíţ Á~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé óf ţhé ţwó ídéñţíçál hálvéš óf ţhé éñzýmé~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#dcc28e"
+  },
+  {
+   "id": "subunit-b",
+   "name": "⦃šúbúñíţ B~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ídéñţíçál páŕţñéŕ, ţúŕñéd hálf á ţúŕñ áŕóúñd ţhé DÑÁ~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b3cba6"
+  },
+  {
+   "id": "recognition-loops",
+   "name": "⦃ŕéçógñíţíóñ lóópš~~~~~~~⦄",
+   "short": "⦃lóópš~~⦄",
+   "note": "⦃Ámíñó áçídš 182–186 óf éáçh šúbúñíţ: ţhéý ŕéád ţhé bášéš íñ ţhé májóŕ gŕóóvé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "cutting-residues",
+   "name": "⦃çúţţíñg ŕéšídúéš~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ášp74, Ášp90 áñd Lýš92 óf éáçh šúbúñíţ: wíţh mágñéšíúm, ţhéý çúţ ţhé báçkbóñé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "strand-1",
+   "name": "⦃šţŕáñd 1~~~~⦄",
+   "short": null,
+   "note": "⦃ÁÁÁGÁŢÁŢÇŢŢ, ŕéád fŕóm 5′ ţó 3′~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "⦃šţŕáñd 2~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šámé šéqúéñçé, ŕúññíñg ţhé óppóšíţé wáý~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9dc0e4"
+  },
+  {
+   "id": "recognition-site",
+   "name": "⦃ŕéçógñíţíóñ šíţé~~~~~~~⦄",
+   "short": null,
+   "note": "⦃GÁŢÁŢÇ: ţhé šámé óñ bóţh šţŕáñdš whéñ ŕéád 5′ ţó 3′~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#ef8d2b"
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ecorv_subunit_count",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "ecorv_subunit_count",
+   "fact": "ecorv_dimer"
+  }
+ ],
+ "facts": {
+  "ecorv_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "ecorv_subunit_count",
+   "statement": "⦃ÉçóŔV bíñdš íţš DÑÁ šíţé áš á díméŕ óf ţwó ídéñţíçál šúbúñíţš.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696.",
+    "doi": "10.1021/bi00002a036",
+    "pmid": 7819264
+   }
+  },
+  "ecorv_dna_kink": {
+   "value": 50,
+   "unit": "degree",
+   "statement": "⦃Íñ ţhé çómpléx wíţh íţš çógñáţé DÑÁ, ÉçóŔV kíñkš ţhé DÑÁ bý ábóúţ 50° áţ ţhé çéñţŕál ŢÁ šţép óf GÁŢÁŢÇ, çómpŕéššíñg ţhé májóŕ gŕóóvé; áll bášé-špéçífíç çóñţáçţš çómé fŕóm óñé šhóŕţ šúŕfáçé lóóp (ŕéšídúéš 182–186).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795.",
+    "doi": "10.1002/j.1460-2075.1993.tb05826.x",
+    "pmid": 8491171
+   }
+  }
+ },
+ "default_view": "end-on",
+ "views": [
+  {
+   "id": "end-on",
+   "label": "⦃Dówñ ţhé DÑÁ~~~~~⦄"
+  },
+  {
+   "id": "site-slice",
+   "label": "⦃Šlíçé áçŕóšš ţhé šíţé~~~~~~~~~⦄"
+  },
+  {
+   "id": "dna-slice",
+   "label": "⦃Šlíçé álóñg ţhé DÑÁ~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-clamp-for-dna",
+   "view": "end-on",
+   "lod": 0,
+   "title": "⦃Á çlámp fóŕ DÑÁ~~~~~~⦄",
+   "text": "⦃Báçţéŕíá máké ŕéšţŕíçţíóñ éñzýméš ţó çhóp úp ţhé DÑÁ óf víŕúšéš ţháţ íñvádé ţhém. ÉçóŔV íš búílţ fŕóm ţwó ídéñţíçál hálvéš, {subunit-a} áñd {subunit-b}, whíçh çlóšé áŕóúñd ţhé dóúblé hélíx líké ţwó háñdš. Íţ çúţš óñlý whéŕé íţ fíñdš šíx léţţéŕš íñ á ŕów, GÁŢÁŢÇ: íţš {recognition-site}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ţó çhéçk fóŕ GÁŢÁŢÇ, dóéš ÉçóŔV hávé ţó púll ţhé ţwó DÑÁ šţŕáñdš ápáŕţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ýéš: íţ úñzípš ţhé DÑÁ ţó ŕéád ţhé bášéš~~~~~~~~~~~~~~~~⦄",
+     "⦃Ñó: íţ ŕéádš ţhé édgéš óf ţhé bášé páíŕš fŕóm á gŕóóvé~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ñó: íţ ŕéádš óñlý ţhé šúgáŕ–phóšpháţé báçkbóñé~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: íţ ŕéádš óñé šţŕáñd áţ á ţímé~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ñó. Ţhé édgéš óf ţhé bášé páíŕš áŕé ópéñ ţó ţhé óúţšídé íñ ţhé DÑÁ'š gŕóóvéš. Á šhóŕţ lóóp fŕóm éáçh šúbúñíţ ŕéáçhéš íñţó ţhé májóŕ gŕóóvé áñd fóŕmš hýdŕógéñ bóñdš wíţh ţhé bášéš óf GÁŢÁŢÇ, whílé ţhé ţwó šţŕáñdš šţáý páíŕéd. Máñý pŕóţéíñš ţháţ bíñd DÑÁ ŕéád íţ ţhíš wáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "ba5a4ceaea9e"
+   }
+  },
+  {
+   "id": "reading-without-unzipping",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "⦃Ŕéádíñg wíţhóúţ úñzíppíñg~~~~~~~~~~⦄",
+   "text": "⦃Á ţhíñ šlíçé áçŕóšš ţhé míddlé óf ţhé šíţé. Éáçh šúbúñíţ púšhéš íţš {recognition-loops|ŕéçógñíţíóñ lóóp} íñţó ţhé májóŕ gŕóóvé, whéŕé íţ ţóúçhéš ţhé bášéš óf ţhé {recognition-site}. GÁŢÁŢÇ íš á pálíñdŕómé: ŕéád fŕóm 5′ ţó 3′, bóţh šţŕáñdš šáý ţhé šámé, šó éáçh ídéñţíçál šúbúñíţ ŕéádš óñé hálf.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "kinked-then-cut",
+   "view": "dna-slice",
+   "lod": 0,
+   "title": "⦃Kíñkéd, ţhéñ çúţ~~~~~~~⦄",
+   "text": "⦃Šlíçéd álóñg ţhé DÑÁ, ýóú çáñ šéé íţ béñţ: ÉçóŔV kíñkš ţhé dóúblé hélíx bý ábóúţ 50° íñ ţhé míddlé óf ţhé {recognition-site}. Ţhé báçkbóñé óf éáçh šţŕáñd ţhéñ líéš ágáíñšţ ţhé {cutting-residues}, whíçh, wíţh mágñéšíúm, çúţ bóţh šţŕáñdš béţwééñ Ţ áñd Á, léávíñg blúñţ éñdš. Ţhé báçţéŕíúm ţágš íţš ówñ GÁŢÁŢÇ šíţéš wíţh méţhýl gŕóúpš, šó óñlý fóŕéígñ DÑÁ íš çúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

@@ -1,0 +1,1371 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "restriction-enzyme/ecorv",
+ "entry": "restriction-enzyme",
+ "variant": "ecorv",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   -0.675,
+   -0.69,
+   -0.124
+  ],
+  "source_rotation": [
+   [
+    -0.101656,
+    -0.086902,
+    0.991017
+   ],
+   [
+    0.733996,
+    0.665868,
+    0.133682
+   ],
+   [
+    -0.671503,
+    0.740992,
+    -0.003904
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1RVA",
+  "title": "MG2+ BINDING TO THE ACTIVE SITE OF ECO RV ENDONUCLEASE: A CRYSTALLOGRAPHIC STUDY OF COMPLEXES WITH SUBSTRATE AND PRODUCT DNA AT 2 ANGSTROMS RESOLUTION",
+  "organism": "escherichia_coli",
+  "method": "x-ray diffraction",
+  "resolution": 2.0,
+  "doi": "10.1021/bi00002a036",
+  "citation_title": "Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 A resolution.",
+  "journal": "Biochemistry",
+  "year": 1995,
+  "revision_date": "2024-02-14",
+  "sha256": "4d2cb85d52b6d95b2c2d72923cf75e03d8bec35c842e37f762c5bbb9d9a68e86",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1RVA",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "dna_strand",
+  "dna_partner_strand",
+  "restriction_enzyme_subunit",
+  "restriction_enzyme_partner",
+  "restriction_loop",
+  "restriction_active_site",
+  "restriction_site"
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "roles": [
+    "restriction_enzyme_subunit"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1969,
+   "residues": 236,
+   "centroid": [
+    13.7,
+    1.4,
+    1.89
+   ],
+   "radius": 39.48,
+   "aabb": [
+    [
+     -17.07,
+     -35.65,
+     -23.0
+    ],
+    [
+     36.25,
+     35.03,
+     28.04
+    ]
+   ],
+   "anchors": [
+    [
+     -5.91,
+     33.39,
+     6.22,
+     -0.31,
+     0.95,
+     0.0
+    ],
+    [
+     26.98,
+     -33.77,
+     1.89,
+     0.21,
+     -0.92,
+     -0.33
+    ],
+    [
+     24.58,
+     9.02,
+     -20.78,
+     0.02,
+     0.41,
+     -0.91
+    ],
+    [
+     16.99,
+     1.01,
+     19.94,
+     0.39,
+     -0.12,
+     0.91
+    ],
+    [
+     8.22,
+     -13.59,
+     -10.61,
+     -0.25,
+     -0.74,
+     -0.62
+    ],
+    [
+     19.71,
+     24.82,
+     5.88,
+     0.55,
+     0.83,
+     0.07
+    ],
+    [
+     -2.48,
+     8.03,
+     4.82,
+     -0.34,
+     -0.71,
+     0.61
+    ],
+    [
+     29.2,
+     -9.92,
+     2.03,
+     0.98,
+     0.13,
+     -0.11
+    ],
+    [
+     7.36,
+     -23.3,
+     10.16,
+     -0.55,
+     -0.55,
+     0.63
+    ],
+    [
+     30.16,
+     9.83,
+     -1.76,
+     0.98,
+     -0.18,
+     0.05
+    ],
+    [
+     -14.76,
+     19.03,
+     16.22,
+     -0.38,
+     0.44,
+     0.81
+    ],
+    [
+     8.11,
+     12.48,
+     -9.96,
+     -0.28,
+     -0.1,
+     -0.95
+    ]
+   ]
+  },
+  {
+   "id": "subunit-b",
+   "roles": [
+    "restriction_enzyme_partner"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 1969,
+   "residues": 236,
+   "centroid": [
+    -13.7,
+    1.05,
+    -1.89
+   ],
+   "radius": 39.72,
+   "aabb": [
+    [
+     -33.48,
+     -35.77,
+     -28.82
+    ],
+    [
+     14.79,
+     35.61,
+     23.24
+    ]
+   ],
+   "anchors": [
+    [
+     4.85,
+     33.16,
+     -4.86,
+     0.3,
+     0.94,
+     0.18
+    ],
+    [
+     -31.36,
+     -32.23,
+     -8.53,
+     -0.7,
+     -0.62,
+     -0.37
+    ],
+    [
+     -28.71,
+     6.85,
+     20.98,
+     -0.57,
+     0.36,
+     0.73
+    ],
+    [
+     -15.2,
+     1.99,
+     -21.84,
+     -0.38,
+     -0.03,
+     -0.92
+    ],
+    [
+     0.44,
+     2.04,
+     9.59,
+     -0.86,
+     0.34,
+     0.37
+    ],
+    [
+     -4.95,
+     -22.35,
+     -4.08,
+     0.76,
+     -0.55,
+     0.36
+    ],
+    [
+     11.14,
+     10.19,
+     -21.54,
+     0.45,
+     0.37,
+     -0.81
+    ],
+    [
+     -20.37,
+     21.61,
+     -3.85,
+     -0.62,
+     0.78,
+     0.08
+    ],
+    [
+     -28.45,
+     -5.69,
+     -2.19,
+     -0.91,
+     0.29,
+     0.29
+    ],
+    [
+     -13.39,
+     -13.92,
+     14.43,
+     0.14,
+     -0.75,
+     0.65
+    ],
+    [
+     -2.9,
+     17.11,
+     -12.38,
+     -0.22,
+     0.47,
+     -0.85
+    ],
+    [
+     -10.89,
+     -4.21,
+     -5.79,
+     -0.46,
+     0.19,
+     -0.87
+    ]
+   ]
+  },
+  {
+   "id": "recognition-loops",
+   "roles": [
+    "restriction_loop"
+   ],
+   "chains": [
+    "A",
+    "B"
+   ],
+   "instances": 2,
+   "atoms": 58,
+   "residues": 10,
+   "centroid": [
+    -0.03,
+    -12.03,
+    -0.01
+   ],
+   "radius": 13.96,
+   "aabb": [
+    [
+     -12.09,
+     -16.46,
+     -8.59
+    ],
+    [
+     12.0,
+     -7.45,
+     8.66
+    ]
+   ],
+   "anchors": [
+    [
+     -9.78,
+     -9.71,
+     -6.7,
+     -0.22,
+     0.44,
+     -0.87
+    ],
+    [
+     9.65,
+     -9.55,
+     6.78,
+     0.43,
+     0.46,
+     0.78
+    ],
+    [
+     -1.09,
+     -12.86,
+     2.99,
+     -0.18,
+     -0.98,
+     0.07
+    ],
+    [
+     6.22,
+     -11.0,
+     -0.34,
+     0.42,
+     -0.9,
+     -0.05
+    ],
+    [
+     -4.13,
+     -14.58,
+     -3.67,
+     0.2,
+     -0.67,
+     0.71
+    ],
+    [
+     4.67,
+     -14.34,
+     5.04,
+     -0.38,
+     -0.74,
+     -0.55
+    ],
+    [
+     -6.28,
+     -10.99,
+     0.31,
+     -0.33,
+     -0.94,
+     0.07
+    ],
+    [
+     1.03,
+     -12.81,
+     -3.13,
+     0.17,
+     -0.98,
+     -0.06
+    ],
+    [
+     -6.34,
+     -10.97,
+     -5.61,
+     -0.37,
+     -0.91,
+     -0.18
+    ],
+    [
+     6.29,
+     -10.94,
+     5.61,
+     0.32,
+     -0.91,
+     0.25
+    ],
+    [
+     2.21,
+     -14.51,
+     2.14,
+     -0.08,
+     -0.96,
+     -0.27
+    ],
+    [
+     -2.71,
+     -14.04,
+     0.11,
+     0.15,
+     -0.99,
+     -0.02
+    ]
+   ]
+  },
+  {
+   "id": "cutting-residues",
+   "roles": [
+    "restriction_active_site"
+   ],
+   "chains": [
+    "A",
+    "B"
+   ],
+   "instances": 2,
+   "atoms": 50,
+   "residues": 6,
+   "centroid": [
+    0.07,
+    2.03,
+    -0.02
+   ],
+   "radius": 17.5,
+   "aabb": [
+    [
+     -17.04,
+     -4.0,
+     -9.99
+    ],
+    [
+     17.24,
+     6.8,
+     10.04
+    ]
+   ],
+   "anchors": [
+    [
+     11.88,
+     5.38,
+     -8.57,
+     -0.91,
+     0.25,
+     -0.34
+    ],
+    [
+     -11.57,
+     5.03,
+     8.62,
+     0.85,
+     0.22,
+     0.47
+    ],
+    [
+     12.13,
+     -1.75,
+     0.8,
+     -0.64,
+     -0.63,
+     -0.45
+    ],
+    [
+     -12.23,
+     -0.99,
+     2.51,
+     0.95,
+     -0.01,
+     0.3
+    ],
+    [
+     12.34,
+     0.81,
+     -4.15,
+     -0.84,
+     0.5,
+     0.22
+    ],
+    [
+     -9.44,
+     2.74,
+     4.99,
+     0.87,
+     0.42,
+     0.28
+    ],
+    [
+     9.7,
+     2.93,
+     -5.08,
+     -0.98,
+     0.2,
+     -0.05
+    ],
+    [
+     -12.07,
+     2.08,
+     6.77,
+     0.58,
+     0.8,
+     -0.13
+    ],
+    [
+     11.6,
+     4.33,
+     -5.52,
+     -0.97,
+     -0.03,
+     -0.22
+    ],
+    [
+     -11.38,
+     4.06,
+     5.47,
+     0.9,
+     0.29,
+     0.31
+    ],
+    [
+     12.24,
+     -0.62,
+     -2.49,
+     -0.94,
+     -0.16,
+     -0.31
+    ],
+    [
+     -10.63,
+     3.42,
+     3.29,
+     0.86,
+     -0.37,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "strand-1",
+   "roles": [
+    "dna_strand"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 100,
+   "residues": 5,
+   "centroid": [
+    -3.21,
+    -12.81,
+    -1.27
+   ],
+   "radius": 21.99,
+   "aabb": [
+    [
+     -13.16,
+     -23.73,
+     -19.0
+    ],
+    [
+     6.43,
+     0.18,
+     20.42
+    ]
+   ],
+   "anchors": [
+    [
+     -2.0,
+     -5.72,
+     17.96,
+     -0.05,
+     -0.18,
+     0.98
+    ],
+    [
+     -9.43,
+     -16.32,
+     -16.03,
+     -0.41,
+     -0.18,
+     -0.9
+    ],
+    [
+     0.42,
+     -19.03,
+     -8.23,
+     0.53,
+     -0.84,
+     -0.16
+    ],
+    [
+     4.44,
+     -8.88,
+     11.26,
+     0.42,
+     0.23,
+     0.88
+    ],
+    [
+     -4.64,
+     -11.54,
+     -9.78,
+     -0.4,
+     0.17,
+     -0.9
+    ],
+    [
+     -6.06,
+     -18.02,
+     -10.05,
+     0.24,
+     -0.83,
+     -0.51
+    ],
+    [
+     -2.57,
+     -12.28,
+     18.65,
+     -0.58,
+     -0.44,
+     0.68
+    ],
+    [
+     -3.83,
+     -13.29,
+     -17.36,
+     -0.02,
+     -0.17,
+     -0.99
+    ],
+    [
+     1.87,
+     -2.26,
+     14.07,
+     0.32,
+     -0.06,
+     0.94
+    ],
+    [
+     3.38,
+     -7.69,
+     17.01,
+     0.17,
+     0.15,
+     0.97
+    ],
+    [
+     -11.0,
+     -19.41,
+     -11.81,
+     0.04,
+     -0.18,
+     -0.98
+    ],
+    [
+     1.16,
+     -12.45,
+     15.15,
+     -0.2,
+     -0.26,
+     0.94
+    ]
+   ]
+  },
+  {
+   "id": "strand-2",
+   "roles": [
+    "dna_partner_strand"
+   ],
+   "chains": [
+    "D"
+   ],
+   "instances": 1,
+   "atoms": 100,
+   "residues": 5,
+   "centroid": [
+    3.34,
+    -12.77,
+    1.33
+   ],
+   "radius": 21.76,
+   "aabb": [
+    [
+     -6.51,
+     -23.69,
+     -19.68
+    ],
+    [
+     13.19,
+     0.27,
+     19.12
+    ]
+   ],
+   "anchors": [
+    [
+     1.9,
+     -6.22,
+     -17.84,
+     0.06,
+     -0.18,
+     -0.98
+    ],
+    [
+     4.08,
+     -12.93,
+     17.48,
+     0.06,
+     -0.16,
+     0.98
+    ],
+    [
+     5.68,
+     -20.63,
+     7.94,
+     -0.72,
+     -0.67,
+     0.2
+    ],
+    [
+     -4.5,
+     -9.09,
+     -11.29,
+     -0.55,
+     0.22,
+     -0.8
+    ],
+    [
+     10.64,
+     -17.23,
+     13.29,
+     0.18,
+     -0.03,
+     0.98
+    ],
+    [
+     4.54,
+     -11.45,
+     9.68,
+     0.48,
+     0.09,
+     0.87
+    ],
+    [
+     -2.26,
+     -2.66,
+     -14.16,
+     -0.32,
+     -0.03,
+     -0.95
+    ],
+    [
+     -0.48,
+     -12.68,
+     -14.63,
+     0.27,
+     -0.26,
+     -0.93
+    ],
+    [
+     -0.26,
+     -19.09,
+     8.32,
+     -0.54,
+     -0.83,
+     0.17
+    ],
+    [
+     -2.89,
+     -8.15,
+     -16.94,
+     -0.05,
+     0.19,
+     -0.98
+    ],
+    [
+     3.71,
+     -12.21,
+     -17.64,
+     0.29,
+     -0.53,
+     -0.8
+    ],
+    [
+     3.86,
+     -15.26,
+     12.92,
+     -0.0,
+     -0.63,
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "recognition-site",
+   "roles": [
+    "restriction_site"
+   ],
+   "chains": [
+    "C",
+    "D"
+   ],
+   "instances": 2,
+   "atoms": 246,
+   "residues": 12,
+   "centroid": [
+    -0.06,
+    -6.84,
+    -0.02
+   ],
+   "radius": 16.96,
+   "aabb": [
+    [
+     -11.22,
+     -21.62,
+     -13.5
+    ],
+    [
+     10.79,
+     3.13,
+     13.34
+    ]
+   ],
+   "anchors": [
+    [
+     2.45,
+     -20.14,
+     -7.47,
+     0.31,
+     -0.93,
+     -0.18
+    ],
+    [
+     6.29,
+     -1.03,
+     9.36,
+     0.14,
+     -0.64,
+     0.76
+    ],
+    [
+     -6.42,
+     -1.2,
+     -9.44,
+     -0.12,
+     -0.82,
+     -0.57
+    ],
+    [
+     -6.39,
+     -15.1,
+     8.65,
+     0.13,
+     -0.75,
+     0.65
+    ],
+    [
+     7.4,
+     -2.93,
+     -4.52,
+     -0.71,
+     0.7,
+     -0.05
+    ],
+    [
+     -9.8,
+     -2.15,
+     3.3,
+     0.54,
+     0.83,
+     0.13
+    ],
+    [
+     0.23,
+     -9.52,
+     -9.27,
+     0.29,
+     -0.4,
+     -0.87
+    ],
+    [
+     1.15,
+     -3.56,
+     2.43,
+     0.2,
+     0.84,
+     -0.5
+    ],
+    [
+     -0.23,
+     -9.42,
+     9.22,
+     -0.33,
+     -0.54,
+     0.77
+    ],
+    [
+     -0.74,
+     -19.12,
+     5.86,
+     -0.38,
+     -0.92,
+     -0.08
+    ],
+    [
+     6.54,
+     -12.75,
+     -7.54,
+     -0.05,
+     -0.77,
+     -0.64
+    ],
+    [
+     -4.07,
+     -8.59,
+     2.84,
+     -0.72,
+     0.14,
+     0.68
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "C",
+   "label_id": "A",
+   "entity": "1",
+   "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
+   "polymer": true,
+   "role": "dna_strand"
+  },
+  {
+   "id": "D",
+   "label_id": "B",
+   "entity": "1",
+   "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
+   "polymer": true,
+   "role": "dna_strand"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "2",
+   "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
+   "polymer": true,
+   "role": "restriction_enzyme_subunit"
+  },
+  {
+   "id": "B",
+   "label_id": "D",
+   "entity": "2",
+   "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
+   "polymer": true,
+   "role": "restriction_enzyme_subunit"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 4492,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 510,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 4492,
+  "exposed_atoms": 2111,
+  "residues": 510,
+  "chains": 4
+ },
+ "measures": {
+  "height": {
+   "value": 71.4,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 69.7,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -35.8,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 35.6,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 47.6,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "ecorv_subunit_count": {
+   "value": 2,
+   "unit": "count",
+   "method": "chains in ['subunit-a', 'subunit-b']"
+  }
+ },
+ "views": [
+  {
+   "id": "end-on",
+   "kind": "elevation",
+   "target": [
+    1.385,
+    -0.084,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    75.31
+   ],
+   "clip": null,
+   "ink": "ink/end-on.svg"
+  },
+  {
+   "id": "site-slice",
+   "kind": "slice",
+   "target": [
+    -0.415,
+    0.54,
+    -0.022
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    75.742,
+    71.421
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    -0.022
+   ],
+   "ink": "ink/site-slice.svg"
+  },
+  {
+   "id": "dna-slice",
+   "kind": "slice",
+   "target": [
+    -0.055,
+    -0.372,
+    -2.792
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.47,
+    56.224
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    -0.055
+   ],
+   "ink": "ink/dna-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    1.385,
+    -0.084,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    75.31
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.039,
+    -0.084,
+    -0.039
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    80.077
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    -0.084,
+    -0.393
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    61.406
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.123,
+    -0.084,
+    0.123
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    72.994
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    1.385,
+    -0.084,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    75.31
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.039,
+    -0.084,
+    -0.039
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    80.077
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    -0.084,
+    -0.393
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    61.406
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.123,
+    -0.084,
+    0.123
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    77.09,
+    72.994
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/dna-slice.svg": "61c0c94d8a1898121334440ccc964b830b46199846f5e7ed3a33c2bada9899fe",
+  "ink/end-on.svg": "f6999f4ef8606e3234c98bc0c06f1b292173956f113eba033eedc59f30a83883",
+  "ink/orbit-0.svg": "14bc7ae34ad770911ce46906918069f6861ada33711d165fe3260f59472c62fe",
+  "ink/orbit-1.svg": "f541fa1ec13855a8dc2f61dfaf193f17728b007c056842c2662b07e4435e23fc",
+  "ink/orbit-2.svg": "448d20340e0fa24d32f50dd7dfb32c2d98f71a0030b2d264f599606e54d50b41",
+  "ink/orbit-3.svg": "c9f562a181410b60d30f6a0954e076c6bef8d197a51d926c160c2c036fe63fca",
+  "ink/orbit-4.svg": "c378c4949192fcfd36ac82353bac3d6eeb6c1c14ab00f25d9a97a5c8b8df8368",
+  "ink/orbit-5.svg": "6b0b8c084fe6259eb33492f1ac8380ef855ecf344fa8276d0da1caf40cdd55ae",
+  "ink/orbit-6.svg": "c3b6a31ceb766ca414de8c7ecbe4344261bc0cc770d6098b0f0cb3b1cd5414d8",
+  "ink/orbit-7.svg": "c52792bb2cf10e7258ca501d96fac53de8e0322bffbcc2efc87536b94142ed9e",
+  "ink/site-slice.svg": "3d474231f89918f5056f43228b3ddcc6996524fed5f467668640d607781ad5fb",
+  "l0.spk": "d683faf60efc50441c90c3d9a3e9340d69a7a9bee65b778b2cc1dc7abf2945c1",
+  "l1.spk": "ab70e1c7812ad091c8aaf7a0de4d273fbd34916913c1cb58f7df3bc78f4321e3"
+ }
+}

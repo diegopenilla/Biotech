@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "restriction-enzyme",
+ "number": 190,
+ "title": "Enzyme de restriction",
+ "subtitle": "Des ciseaux moléculaires qui coupent l’ADN à une seule séquence de six lettres",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Acide nucléique"
+  }
+ ],
+ "wonder": {
+  "text": "Avant de couper, EcoRV coude son ADN d’environ 50°, en plein milieu du site de six lettres.",
+  "fact": "ecorv_dna_kink"
+ },
+ "habitat": "Bactéries (E. coli) · aujourd’hui un outil courant des laboratoires d’ADN",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "dna-ligase",
+   "number": 162,
+   "title": "ADN ligase",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "locked"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polymérase",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecorv",
+ "variants": [
+  {
+   "id": "ecorv",
+   "label": "EcoRV d’E. coli, fixée sur son site d’ADN",
+   "organism": "escherichia_coli",
+   "pdb": "1RVA",
+   "pack": "packs/restriction-enzyme/ecorv/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "name": "sous-unité A",
+   "short": null,
+   "note": "L’une des deux moitiés identiques de l’enzyme",
+   "label": true,
+   "color": "#dcc28e"
+  },
+  {
+   "id": "subunit-b",
+   "name": "sous-unité B",
+   "short": null,
+   "note": "Sa partenaire identique, tournée d’un demi-tour autour de l’ADN",
+   "label": true,
+   "color": "#b3cba6"
+  },
+  {
+   "id": "recognition-loops",
+   "name": "boucles de reconnaissance",
+   "short": "boucles",
+   "note": "Acides aminés 182–186 de chaque sous-unité : elles lisent les bases dans le grand sillon",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "cutting-residues",
+   "name": "résidus de coupure",
+   "short": null,
+   "note": "Asp74, Asp90 et Lys92 de chaque sous-unité : avec le magnésium, ils coupent le squelette de l’ADN",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "strand-1",
+   "name": "brin 1",
+   "short": null,
+   "note": "AAAGATATCTT, lu de 5′ à 3′",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "brin 2",
+   "short": null,
+   "note": "La même séquence, dans l’autre sens",
+   "label": true,
+   "color": "#9dc0e4"
+  },
+  {
+   "id": "recognition-site",
+   "name": "site de reconnaissance",
+   "short": null,
+   "note": "GATATC : identique sur les deux brins lus de 5′ à 3′",
+   "label": true,
+   "color": "#ef8d2b"
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ecorv_subunit_count",
+   "label": "Sous-unités",
+   "measure": "ecorv_subunit_count",
+   "fact": "ecorv_dimer"
+  }
+ ],
+ "facts": {
+  "ecorv_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "ecorv_subunit_count",
+   "statement": "EcoRV se lie à son site sur l’ADN sous forme de dimère de deux sous-unités identiques.",
+   "source": {
+    "citation": "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696.",
+    "doi": "10.1021/bi00002a036",
+    "pmid": 7819264
+   }
+  },
+  "ecorv_dna_kink": {
+   "value": 50,
+   "unit": "degree",
+   "statement": "Dans le complexe avec son ADN spécifique, EcoRV coude l’ADN d’environ 50° au pas TA central de GATATC, en comprimant le grand sillon ; tous les contacts spécifiques des bases proviennent d’une seule courte boucle de surface (résidus 182–186).",
+   "source": {
+    "citation": "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795.",
+    "doi": "10.1002/j.1460-2075.1993.tb05826.x",
+    "pmid": 8491171
+   }
+  }
+ },
+ "default_view": "end-on",
+ "views": [
+  {
+   "id": "end-on",
+   "label": "Dans l’axe de l’ADN"
+  },
+  {
+   "id": "site-slice",
+   "label": "Coupe à travers le site"
+  },
+  {
+   "id": "dna-slice",
+   "label": "Coupe le long de l’ADN"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-clamp-for-dna",
+   "view": "end-on",
+   "lod": 0,
+   "title": "Une pince pour l’ADN",
+   "text": "Les bactéries fabriquent des enzymes de restriction pour découper l’ADN des virus qui les envahissent. EcoRV est faite de deux moitiés identiques, la {subunit-a} et la {subunit-b}, qui se referment autour de la double hélice comme deux mains. Elle ne coupe que là où elle trouve six lettres à la suite, GATATC : son {recognition-site}.",
+   "predict": {
+    "question": "Pour repérer GATATC, EcoRV doit-elle séparer les deux brins de l’ADN ?",
+    "options": [
+     "Oui : elle ouvre l’ADN comme une fermeture éclair pour lire les bases",
+     "Non : elle lit les bords des paires de bases depuis un sillon",
+     "Non : elle ne lit que le squelette sucre-phosphate",
+     "Oui : elle lit un brin à la fois"
+    ],
+    "answer": 1,
+    "reveal": "Non. Les bords des paires de bases sont accessibles dans les sillons de l’ADN. Une courte boucle de chaque sous-unité s’enfonce dans le grand sillon et forme des liaisons hydrogène avec les bases de GATATC, tandis que les deux brins restent appariés. Beaucoup de protéines qui se lient à l’ADN le lisent ainsi.",
+    "key": "ba5a4ceaea9e"
+   }
+  },
+  {
+   "id": "reading-without-unzipping",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Lire sans ouvrir",
+   "text": "Une fine coupe au milieu du site. Chaque sous-unité enfonce sa {recognition-loops|boucle de reconnaissance} dans le grand sillon, où elle touche les bases du {recognition-site}. GATATC est un palindrome : lus de 5′ à 3′, les deux brins disent la même chose, donc chaque sous-unité identique lit une moitié."
+  },
+  {
+   "id": "kinked-then-cut",
+   "view": "dna-slice",
+   "lod": 0,
+   "title": "Coudé, puis coupé",
+   "text": "Coupé dans sa longueur, l’ADN apparaît coudé : EcoRV le plie d’environ 50° au milieu du {recognition-site}. Le squelette de chaque brin se trouve alors contre les {cutting-residues}, qui, avec le magnésium, coupent les deux brins entre le T et le A, en laissant des extrémités franches. La bactérie marque ses propres sites GATATC avec des groupes méthyle, si bien que seul l’ADN étranger est coupé."
+  }
+ ]
+}

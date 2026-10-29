@@ -88,7 +88,29 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "restriction_enzyme_subunit": "#dcc28e",
+   "restriction_enzyme_partner": "#b3cba6",
+   "restriction_loop": "#1f7480",
+   "restriction_active_site": "#6b2d8f",
+   "restriction_site": "#ef8d2b",
+   "taq_fingers": "#6f9fd8",
+   "taq_palm": "#e2735a",
+   "taq_thumb": "#6fae6a",
+   "taq_active_site": "#6b2d8f",
+   "taq_nuclease": "#e6cf9a",
+   "taq_exo_remnant": "#c9bcd9",
+   "cas9_rec_lobe": "#d8c597",
+   "cas9_ruvc": "#82b878",
+   "cas9_hnh": "#e8954a",
+   "cas9_pi": "#9f8bc6",
+   "guide_rna_spacer": "#c42f6a",
+   "guide_rna_scaffold": "#eeb0c5",
+   "trastuzumab_light": "#f2cf86",
+   "trastuzumab_heavy": "#d99a4e",
+   "trastuzumab_loops": "#1f7480",
+   "her2_receptor": "#bfaedb",
+   "her2_domain_iv": "#7d63b8"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -136,7 +158,29 @@
    "small_molecule": "Moléculas pequeñas",
    "lipid": "Lípidos",
    "ion": "Iones",
-   "nucleic_acid": "ADN / ARN"
+   "nucleic_acid": "ADN / ARN",
+   "restriction_enzyme_subunit": "Subunidad de la enzima de restricción",
+   "restriction_enzyme_partner": "Subunidad compañera de la enzima de restricción",
+   "restriction_loop": "Bucle de reconocimiento (lee las bases del ADN)",
+   "restriction_active_site": "Residuos de corte (sitio activo de la enzima de restricción)",
+   "restriction_site": "Sitio de reconocimiento en el ADN",
+   "taq_fingers": "Dedos de la polimerasa",
+   "taq_palm": "Palma de la polimerasa",
+   "taq_thumb": "Pulgar de la polimerasa",
+   "taq_active_site": "Residuos catalíticos (sitio activo de la polimerasa)",
+   "taq_nuclease": "Dominio nucleasa 5′",
+   "taq_exo_remnant": "Dominio corrector inactivo",
+   "cas9_rec_lobe": "Lóbulo de reconocimiento de Cas9",
+   "cas9_ruvc": "Dominio nucleasa RuvC de Cas9",
+   "cas9_hnh": "Dominio nucleasa HNH de Cas9",
+   "cas9_pi": "Dominio de interacción con el PAM de Cas9",
+   "guide_rna_spacer": "Secuencia guía (se empareja con el ADN diana)",
+   "guide_rna_scaffold": "Andamio del ARN guía",
+   "trastuzumab_light": "Cadena ligera del anticuerpo",
+   "trastuzumab_heavy": "Cadena pesada del anticuerpo",
+   "trastuzumab_loops": "Bucles de unión del anticuerpo (CDR)",
+   "her2_receptor": "Receptor HER2",
+   "her2_domain_iv": "Dominio IV de HER2 (junto a la membrana)"
   }
  },
  "entries": [
@@ -1152,7 +1196,7 @@
    "id": "restriction-enzyme",
    "number": 190,
    "title": "Enzima de restricción",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1163,7 +1207,8 @@
     "campbell-12e": [
      "20"
     ]
-   }
+   },
+   "thumbnail": "packs/restriction-enzyme/ecorv/ink/end-on.svg"
   },
   {
    "id": "taq-polymerase",

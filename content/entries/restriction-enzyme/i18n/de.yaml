@@ -1,0 +1,61 @@
+title: Restriktionsenzym
+subtitle: Eine molekulare Schere, die DNA an einer einzigen Folge aus sechs Buchstaben schneidet
+habitat: Bakterien (E. coli) · heute ein Standardwerkzeug in DNA-Laboren
+wonder:
+  text: Bevor EcoRV schneidet, knickt es seine DNA um etwa 50°, genau in der Mitte der Erkennungssequenz aus sechs Buchstaben.
+variants:
+  ecorv:
+    label: EcoRV aus E. coli, an seiner DNA-Stelle
+views:
+  end-on:
+    label: Entlang der DNA
+  site-slice:
+    label: Schnitt quer durch die Stelle
+  dna-slice:
+    label: Schnitt entlang der DNA
+parts:
+  subunit-a:
+    name: Untereinheit A
+    note: Eine der beiden identischen Hälften des Enzyms
+  subunit-b:
+    name: Untereinheit B
+    note: Ihr identisches Gegenstück, um eine halbe Drehung um die DNA versetzt
+  recognition-loops:
+    name: Erkennungsschleifen
+    short: Schleifen
+    note: 'Aminosäuren 182–186 jeder Untereinheit: Sie lesen die Basen in der großen Furche'
+  cutting-residues:
+    name: katalytische Reste
+    note: 'Asp74, Asp90 und Lys92 jeder Untereinheit: Mit Magnesium schneiden sie das DNA-Rückgrat'
+  strand-1:
+    name: Strang 1
+    note: AAAGATATCTT, von 5′ nach 3′ gelesen
+  strand-2:
+    name: Strang 2
+    note: Dieselbe Sequenz, in Gegenrichtung
+  recognition-site:
+    name: Erkennungssequenz
+    note: 'GATATC: auf beiden Strängen gleich, jeweils von 5′ nach 3′ gelesen'
+stats:
+  height:
+    label: Höhe
+  ecorv_subunit_count:
+    label: Untereinheiten
+tour:
+  a-clamp-for-dna:
+    title: Eine Klammer für DNA
+    text: 'Bakterien bilden Restriktionsenzyme, um die DNA eindringender Viren zu zerschneiden. EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}.'
+    predict:
+      question: Muss EcoRV die beiden DNA-Stränge trennen, um GATATC zu finden?
+      options:
+      - 'Ja: Es öffnet die DNA wie einen Reißverschluss, um die Basen zu lesen'
+      - 'Nein: Es liest die Kanten der Basenpaare von einer Furche aus'
+      - 'Nein: Es liest nur das Zucker-Phosphat-Rückgrat'
+      - 'Ja: Es liest einen Strang nach dem anderen'
+      reveal: Nein. Die Kanten der Basenpaare liegen in den Furchen der DNA offen. Eine kurze Schleife jeder Untereinheit greift in die große Furche und bildet Wasserstoffbrücken mit den Basen von GATATC, während die beiden Stränge gepaart bleiben. Viele DNA-bindende Proteine lesen DNA auf diese Weise.
+  reading-without-unzipping:
+    title: Lesen, ohne zu öffnen
+    text: 'Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte.'
+  kinked-then-cut:
+    title: Geknickt, dann geschnitten
+    text: 'Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird.'

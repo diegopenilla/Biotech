@@ -214,3 +214,99 @@ keys:
     family: nucleic_acid
     color: "#e48aa8"
     label: "DNA / RNA"
+  # --- biotech-tools roles (catalog round 1) ---
+  # (No family fits these tools yet, so the proteins use the generic `protein` family.)
+  # Restriction enzyme EcoRV: the two halves of the dimer, the loops that read the bases,
+  # the cutting residues, and the six-letter site on the DNA (the strands keep the DNA blues).
+  - id: restriction_enzyme_subunit
+    family: protein
+    color: "#dcc28e"
+    label: "Restriction enzyme subunit"
+  - id: restriction_enzyme_partner
+    family: protein
+    color: "#b3cba6"
+    label: "Partner subunit of the restriction enzyme"
+  - id: restriction_loop
+    family: protein
+    color: "#1f7480"
+    label: "Recognition loop (reads the DNA bases)"
+  - id: restriction_active_site
+    family: protein
+    color: "#6b2d8f"
+    label: "Cutting residues (restriction enzyme active site)"
+  - id: restriction_site
+    family: nucleic_acid
+    color: "#ef8d2b"
+    label: "Recognition site on the DNA"
+  # Taq DNA polymerase: the hand (fingers, palm, thumb) and its two other domains.
+  - id: taq_fingers
+    family: protein
+    color: "#6f9fd8"
+    label: "Polymerase fingers"
+  - id: taq_palm
+    family: protein
+    color: "#e2735a"
+    label: "Polymerase palm"
+  - id: taq_thumb
+    family: protein
+    color: "#6fae6a"
+    label: "Polymerase thumb"
+  - id: taq_active_site
+    family: protein
+    color: "#6b2d8f"
+    label: "Catalytic residues (polymerase active site)"
+  - id: taq_nuclease
+    family: protein
+    color: "#e6cf9a"
+    label: "5′ nuclease domain"
+  - id: taq_exo_remnant
+    family: protein
+    color: "#c9bcd9"
+    label: "Inactive proofreading domain"
+  # Cas9: the recognition lobe, the three domains of the nuclease lobe, and the guide RNA
+  # (pinks, as RNA); the target DNA strand keeps dna_strand.
+  - id: cas9_rec_lobe
+    family: protein
+    color: "#d8c597"
+    label: "Cas9 recognition lobe"
+  - id: cas9_ruvc
+    family: protein
+    color: "#82b878"
+    label: "Cas9 RuvC nuclease domain"
+  - id: cas9_hnh
+    family: protein
+    color: "#e8954a"
+    label: "Cas9 HNH nuclease domain"
+  - id: cas9_pi
+    family: protein
+    color: "#9f8bc6"
+    label: "Cas9 PAM-interacting domain"
+  - id: guide_rna_spacer
+    family: nucleic_acid
+    color: "#c42f6a"
+    label: "Guide sequence (pairs with the target DNA)"
+  - id: guide_rna_scaffold
+    family: nucleic_acid
+    color: "#eeb0c5"
+    label: "Guide RNA scaffold"
+  # Trastuzumab (Herceptin) Fab and its target, HER2.
+  - id: trastuzumab_light
+    family: protein
+    color: "#f2cf86"
+    label: "Antibody light chain"
+  - id: trastuzumab_heavy
+    family: protein
+    color: "#d99a4e"
+    label: "Antibody heavy chain"
+  - id: trastuzumab_loops
+    family: protein
+    color: "#1f7480"
+    label: "Antibody binding loops (CDRs)"
+  - id: her2_receptor
+    family: protein
+    color: "#bfaedb"
+    label: "HER2 receptor"
+  - id: her2_domain_iv
+    family: protein
+    color: "#7d63b8"
+    label: "HER2 domain IV (next to the membrane)"

@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "restriction-enzyme",
+ "number": 190,
+ "title": "Restriction enzyme",
+ "subtitle": "Molecular scissors that cut DNA at one six-letter sequence",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  }
+ ],
+ "wonder": {
+  "text": "Before it cuts, EcoRV kinks its DNA by about 50°, right in the middle of the six-letter site.",
+  "fact": "ecorv_dna_kink"
+ },
+ "habitat": "Bacteria (E. coli) · now a standard tool in DNA labs",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "dna-ligase",
+   "number": 162,
+   "title": "DNA ligase",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "locked"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polymerase",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecorv",
+ "variants": [
+  {
+   "id": "ecorv",
+   "label": "EcoRV from E. coli, holding its DNA site",
+   "organism": "escherichia_coli",
+   "pdb": "1RVA",
+   "pack": "packs/restriction-enzyme/ecorv/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "name": "subunit A",
+   "short": null,
+   "note": "One of the two identical halves of the enzyme",
+   "label": true,
+   "color": "#dcc28e"
+  },
+  {
+   "id": "subunit-b",
+   "name": "subunit B",
+   "short": null,
+   "note": "The identical partner, turned half a turn around the DNA",
+   "label": true,
+   "color": "#b3cba6"
+  },
+  {
+   "id": "recognition-loops",
+   "name": "recognition loops",
+   "short": "loops",
+   "note": "Amino acids 182–186 of each subunit: they read the bases in the major groove",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "cutting-residues",
+   "name": "cutting residues",
+   "short": null,
+   "note": "Asp74, Asp90 and Lys92 of each subunit: with magnesium, they cut the backbone",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "strand-1",
+   "name": "strand 1",
+   "short": null,
+   "note": "AAAGATATCTT, read from 5′ to 3′",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "strand 2",
+   "short": null,
+   "note": "The same sequence, running the opposite way",
+   "label": true,
+   "color": "#9dc0e4"
+  },
+  {
+   "id": "recognition-site",
+   "name": "recognition site",
+   "short": null,
+   "note": "GATATC: the same on both strands when read 5′ to 3′",
+   "label": true,
+   "color": "#ef8d2b"
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ecorv_subunit_count",
+   "label": "Subunits",
+   "measure": "ecorv_subunit_count",
+   "fact": "ecorv_dimer"
+  }
+ ],
+ "facts": {
+  "ecorv_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "ecorv_subunit_count",
+   "statement": "EcoRV binds its DNA site as a dimer of two identical subunits.",
+   "source": {
+    "citation": "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696.",
+    "doi": "10.1021/bi00002a036",
+    "pmid": 7819264
+   }
+  },
+  "ecorv_dna_kink": {
+   "value": 50,
+   "unit": "degree",
+   "statement": "In the complex with its cognate DNA, EcoRV kinks the DNA by about 50° at the central TA step of GATATC, compressing the major groove; all base-specific contacts come from one short surface loop (residues 182–186).",
+   "source": {
+    "citation": "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795.",
+    "doi": "10.1002/j.1460-2075.1993.tb05826.x",
+    "pmid": 8491171
+   }
+  }
+ },
+ "default_view": "end-on",
+ "views": [
+  {
+   "id": "end-on",
+   "label": "Down the DNA"
+  },
+  {
+   "id": "site-slice",
+   "label": "Slice across the site"
+  },
+  {
+   "id": "dna-slice",
+   "label": "Slice along the DNA"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-clamp-for-dna",
+   "view": "end-on",
+   "lod": 0,
+   "title": "A clamp for DNA",
+   "text": "Bacteria make restriction enzymes to chop up the DNA of viruses that invade them. EcoRV is built from two identical halves, {subunit-a} and {subunit-b}, which close around the double helix like two hands. It cuts only where it finds six letters in a row, GATATC: its {recognition-site}.",
+   "predict": {
+    "question": "To check for GATATC, does EcoRV have to pull the two DNA strands apart?",
+    "options": [
+     "Yes: it unzips the DNA to read the bases",
+     "No: it reads the edges of the base pairs from a groove",
+     "No: it reads only the sugar–phosphate backbone",
+     "Yes: it reads one strand at a time"
+    ],
+    "answer": 1,
+    "reveal": "No. The edges of the base pairs are open to the outside in the DNA's grooves. A short loop from each subunit reaches into the major groove and forms hydrogen bonds with the bases of GATATC, while the two strands stay paired. Many proteins that bind DNA read it this way.",
+    "key": "ba5a4ceaea9e"
+   }
+  },
+  {
+   "id": "reading-without-unzipping",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Reading without unzipping",
+   "text": "A thin slice across the middle of the site. Each subunit pushes its {recognition-loops|recognition loop} into the major groove, where it touches the bases of the {recognition-site}. GATATC is a palindrome: read from 5′ to 3′, both strands say the same, so each identical subunit reads one half."
+  },
+  {
+   "id": "kinked-then-cut",
+   "view": "dna-slice",
+   "lod": 0,
+   "title": "Kinked, then cut",
+   "text": "Sliced along the DNA, you can see it bent: EcoRV kinks the double helix by about 50° in the middle of the {recognition-site}. The backbone of each strand then lies against the {cutting-residues}, which, with magnesium, cut both strands between T and A, leaving blunt ends. The bacterium tags its own GATATC sites with methyl groups, so only foreign DNA is cut."
+  }
+ ]
+}

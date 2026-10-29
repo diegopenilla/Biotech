@@ -1,0 +1,55 @@
+entry: restriction-enzyme
+
+variants:
+  # EcoRV bound to uncut DNA (Kostrewa & Winkler 1995, 2.0 Å), deposited whole: the dimer
+  # (chains A, B) and the two strands of AAAGATATCTT (C, D), whose GATATC is EcoRV's site.
+  # No metal is bound in this crystal, so the DNA is caught just before the cut.
+  - { id: ecorv, pdb: 1RVA, organism: escherichia_coli, lineage: bacterial }
+
+roles:
+  - { entity: '^dna', role: dna_strand }
+  - { entity: 'eco rv', role: restriction_enzyme_subunit }
+
+# Both subunits are one entity, and so are both DNA strands: parts set their own colours.
+# Asp74, Asp90 and Lys92 are the cutting residues; residues 182–186 form the loop that
+# reads the bases in the major groove (Winkler et al. 1993). The site GATATC is 4–9 on
+# each strand.
+parts:
+  - { id: subunit-a, any: [{ chains: [A], residues: [1, 73] }, { chains: [A], residues: [75, 89] },
+                           { chains: [A], residues: [91, 91] }, { chains: [A], residues: [93, 181] },
+                           { chains: [A], residues: [187, 245] }] }
+  - { id: subunit-b, role: restriction_enzyme_partner,
+      any: [{ chains: [B], residues: [1, 73] }, { chains: [B], residues: [75, 89] },
+            { chains: [B], residues: [91, 91] }, { chains: [B], residues: [93, 181] },
+            { chains: [B], residues: [187, 245] }] }
+  - { id: recognition-loops, chains: [A, B], residues: [182, 186], role: restriction_loop }
+  - { id: cutting-residues, role: restriction_active_site,
+      any: [{ chains: [A, B], residues: [74, 74] }, { chains: [A, B], residues: [90, 90] },
+            { chains: [A, B], residues: [92, 92] }] }
+  - { id: strand-1, any: [{ chains: [C], residues: [1, 3] }, { chains: [C], residues: [10, 11] }] }
+  - { id: strand-2, role: dna_partner_strand, any: [{ chains: [D], residues: [1, 3] }, { chains: [D], residues: [10, 11] }] }
+  - { id: recognition-site, chains: [C, D], residues: [4, 9], role: restriction_site }
+groups:
+  - { id: enzyme, parts: [subunit-a, subunit-b, recognition-loops, cutting-residues] }
+  - { id: dna, parts: [strand-1, strand-2, recognition-site] }
+
+# Origin at the centroid; +Y from the DNA towards the enzyme, along the dimer's two-fold axis.
+# The subunits then sit at ±X and the DNA runs along Z, kinked in the Y–Z plane.
+frame:
+  strategy: principal
+  up_from: [strand-1, strand-2, recognition-site]
+  up_toward: [subunit-a, subunit-b]
+
+measures:
+  ecorv_subunit_count: { count_instances: [subunit-a, subunit-b] }
+
+views:
+  # Down the DNA: the two subunits close around it like a pair of hands.
+  - { id: end-on, label: "Down the DNA", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # A thin cut across the middle of GATATC: both loops sit in the major groove.
+  - { id: site-slice, label: "Slice across the site", kind: slice, normal: [0, 0, 1], through: { centroid: [recognition-site] }, depth: 10 }
+  # Cut along the DNA at the two-fold axis, seen from subunit A's side: subunit B behind,
+  # the kinked DNA in profile.
+  - { id: dna-slice, label: "Slice along the DNA", kind: slice, normal: [1, 0, 0], through: { centroid: [recognition-site] }, depth: 26 }
+
+orbit: { steps: 8 }
