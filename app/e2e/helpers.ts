@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { decodeSpherePack, type SpherePack } from "../src/io/spherePack";
+import { cutAt, type Cut } from "../src/render/cut";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const APP = resolve(here, "..");
@@ -30,6 +31,22 @@ export function readPack(packDir: string, file = "l0.spk"): SpherePack {
 }
 
 export const readMeta = (packDir: string) => json(`packs/${packDir}/meta.json`);
+
+/** `#cut=` for a plane along unit-ish normal n through `depth` (0..0.95) of a pack's atoms, as the app makes it. */
+export function cutHash(packDir: string, n: number[], depth: number): { hash: string; cut: Cut } {
+  const len = Math.hypot(n[0], n[1], n[2]);
+  const cut = cutAt(readPack(packDir), n.map((x) => x / len), depth);
+  return { hash: `cut=${cut.join(",")}`, cut };
+}
+
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export const boxesOverlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 export function sourceFiles(dir = resolve(APP, "src")): string[] {
   return readdirSync(dir).flatMap((f) => {

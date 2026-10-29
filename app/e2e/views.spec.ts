@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { availableEntries, codexIndex, entryJson, hexRgb, openView, screenshotPng, shotPath, waitForLabels } from "./helpers";
+import {
+  availableEntries, codexIndex, cutHash, entryJson, hexRgb, openView, readMeta, screenshotPng, shotPath, waitForLabels,
+} from "./helpers";
 
 /**
  * Page screenshots for human review, with basic sanity checks. They land in
@@ -16,11 +18,25 @@ for (const id of availableEntries()) {
     SHOTS.push({ name: `${id}-${views.has(stop.view) ? stop.id : stop.view}`, query: `entry=${id}&stop=${i}` });
     views.add(stop.view);
   });
+  // The opening view again, drawn in the Illustration style.
+  SHOTS.push({ name: `${id}-${entry.tour[0].view}-illustration`, query: `entry=${id}&stop=0#look=illustration` });
 }
+
+/** The opening view cut halfway in, facing the camera, as the Cut tool makes it. */
+function cutShot(id: string) {
+  const entry = entryJson(id);
+  const pack = entry.variants[0].pack.replace(/^packs\//, "").replace(/\/$/, "");
+  const view = readMeta(pack).views.find((v: { id: string }) => v.id === entry.tour[0].view);
+  return { name: `${id}-${view.id}-cut`, query: `entry=${id}&stop=0#${cutHash(pack, view.direction, 0.5).hash}` };
+}
+
 SHOTS.push(
   { name: "atp-synthase-ecoli-membrane-slice", query: "entry=atp-synthase&stop=2&variant=ecoli" },
   { name: "atp-synthase-chloroplast-membrane-slice", query: "entry=atp-synthase&stop=2&variant=chloroplast" },
   { name: "atp-synthase-residues", query: "entry=atp-synthase&lod=1" },
+  cutShot("rna-polymerase-ii"),
+  cutShot("nucleosome"),
+  cutShot("hemoglobin"),
 );
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -58,6 +74,17 @@ test("phone layout: specimen on top, notes as a bottom sheet", async ({ page }) 
   const specimen = (await page.locator(".page-right").boundingBox())!;
   expect(bar.y).toBe(0);
   expect(specimen.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+  // The cut slider fits at the foot of the specimen, above the studies strip.
+  await page.locator(".dock [data-action='cut']").click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await waitForLabels(page);
+  await screenshotPng(page, shotPath("phone-cut"));
+  const cut = (await page.locator(".cut-bar").boundingBox())!;
+  const strip = (await page.locator(".orbit-strip").boundingBox())!;
+  expect(cut.x).toBeGreaterThanOrEqual(0);
+  expect(cut.x + cut.width).toBeLessThanOrEqual(390);
+  expect(cut.y + cut.height).toBeLessThanOrEqual(strip.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const sheet = page.locator(".page-left");
   const closed = (await sheet.boundingBox())!.height;
   await page.locator(".sheet-handle").click();
