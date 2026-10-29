@@ -1,0 +1,53 @@
+title: Lysozym
+subtitle: Ein Enzym, das die Wand von Bakterien aufschneidet
+habitat: Eiklar · und beim Menschen in Tränen und Speichel
+wonder:
+  text: Lysozym war 1965 das erste Enzym, dessen 3D-Form überhaupt jemand gesehen hat.
+variants:
+  hen:
+    label: Hühnereiklar
+views:
+  front:
+    label: In den Spalt
+  bridges:
+    label: Schnitt durch die Brücken
+  cleft-slice:
+    label: Schnitt quer durch den Spalt
+parts:
+  chain:
+    name: Lysozymkette
+    note: Eine einzige Kette aus 129 Aminosäuren
+  cysteines:
+    name: Cysteine
+    note: Acht Cysteine, paarweise durch vier Disulfidbrücken verbunden
+  glu35:
+    name: Glutamat 35
+    short: Glu35
+    note: 'Eine Säure im Spalt: Sie gibt ein Proton an die zu spaltende Bindung ab'
+  asp52:
+    name: Aspartat 52
+    short: Asp52
+    note: Eine Säure an der gegenüberliegenden Wand des Spalts
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+tour:
+  one-chain:
+    title: Eine Kette, ein Spalt
+    text: 'Lysozym besteht aus einer einzigen {chain} aus 129 Aminosäuren, gefaltet zu einer kompakten Form mit einem tiefen Spalt quer über die Vorderseite. Die Wand eines Bakteriums ist aus langen Zuckerketten gewoben, und eine solche Kette passt längs in den Spalt. Am Grund warten zwei saure Aminosäuren: {glu35} und {asp52}.'
+  four-bridges:
+    title: Vier Brücken
+    text: 'Aufgeschnitten zeigt das gefaltete Protein seine {cysteines} in Gelb. Ihre Schwefelatome verbinden sich paarweise zu vier Disulfidbrücken: starken kovalenten Verknüpfungen, die der gefalteten Kette helfen, ihre Form zu behalten.'
+    predict:
+      question: Cystein 6, nahe am Anfang der Kette, ist über eine Brücke mit einem anderen Cystein verbunden. Wo in der Kette liegt sein Partner?
+      options:
+      - An Position 7, direkt daneben
+      - An Position 30, dem nächsten Cystein in der Kette
+      - An Position 127, nahe am anderen Ende der Kette
+      - In einem zweiten Lysozymmolekül
+      reveal: 'An Position 127, nahe am anderen Ende. Die Faltung bringt Aminosäuren dicht zusammen, die in der Kette weit auseinanderliegen: Diese räumliche Anordnung ist die Tertiärstruktur des Proteins. Die übrigen Brücken verbinden 30 mit 115, 64 mit 80 und 76 mit 94.'
+  the-cut:
+    title: Wie es schneidet
+    text: 'Quer durch den Spalt geschnitten: {glu35} und {asp52} sitzen an gegenüberliegenden Wänden, weniger als einen Nanometer voneinander entfernt. Dazwischen liegt die Bindung, die zwei Zucker der Wand verknüpft. Glu35 gibt ein Proton an diese Bindung ab, Asp52 bindet kurz an den Zucker, und dann vollendet Wasser den Schnitt. Ist seine Wand oft genug zerschnitten, kann ein Bakterium platzen.'

@@ -1,0 +1,53 @@
+title: Lisozima
+subtitle: Uma enzima que corta a parede das bactérias
+habitat: Clara do ovo · e, nas pessoas, lágrimas e saliva
+wonder:
+  text: A lisozima foi a primeira enzima a ter a sua forma 3D revelada, em 1965.
+variants:
+  hen:
+    label: Clara de ovo de galinha
+views:
+  front:
+    label: Para dentro da fenda
+  bridges:
+    label: Corte pelas pontes
+  cleft-slice:
+    label: Corte através da fenda
+parts:
+  chain:
+    name: cadeia da lisozima
+    note: Uma única cadeia de 129 aminoácidos
+  cysteines:
+    name: cisteínas
+    note: Oito cisteínas, unidas aos pares por quatro pontes dissulfeto
+  glu35:
+    name: glutamato 35
+    short: Glu35
+    note: 'Um ácido na fenda: doa um próton à ligação que vai ser cortada'
+  asp52:
+    name: aspartato 52
+    short: Asp52
+    note: Um ácido na parede oposta da fenda
+stats:
+  height:
+    label: Altura
+  width:
+    label: Largura
+tour:
+  one-chain:
+    title: Uma cadeia, uma fenda
+    text: A lisozima é uma única {chain} de 129 aminoácidos, dobrada numa forma compacta com uma fenda funda que atravessa a sua face. A parede de uma bactéria é tecida com longas cadeias de açúcares, e uma dessas cadeias se encaixa ao longo da fenda. No fundo esperam dois aminoácidos ácidos, o {glu35} e o {asp52}.
+  four-bridges:
+    title: Quatro pontes
+    text: 'Aberta por um corte, a proteína dobrada mostra as suas {cysteines} em amarelo. Os átomos de enxofre delas se unem aos pares e formam quatro pontes dissulfeto: ligações covalentes fortes que ajudam a cadeia dobrada a manter a sua forma.'
+    predict:
+      question: A cisteína 6, perto do início da cadeia, está ligada por uma ponte a outra cisteína. Em que ponto da cadeia fica a sua parceira?
+      options:
+      - Na posição 7, logo ao lado
+      - Na posição 30, a próxima cisteína da cadeia
+      - Na posição 127, perto da outra ponta da cadeia
+      - Em outra molécula de lisozima
+      reveal: 'Na posição 127, perto da outra ponta. O dobramento aproxima aminoácidos que estão muito distantes na cadeia: esse arranjo em 3D é a estrutura terciária da proteína. As outras pontes ligam a 30 à 115, a 64 à 80 e a 76 à 94.'
+  the-cut:
+    title: Como ela corta
+    text: Num corte através da fenda, o {glu35} e o {asp52} ficam em paredes opostas, a menos de um nanômetro um do outro. Entre eles fica a ligação que une dois açúcares da parede. O Glu35 doa um próton a essa ligação, o Asp52 se liga por um instante ao açúcar e então a água completa o corte. Com cortes suficientes na parede, uma bactéria pode estourar.

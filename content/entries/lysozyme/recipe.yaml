@@ -1,0 +1,43 @@
+entry: lysozyme
+
+variants:
+  # Hen egg-white lysozyme at 2.0 Å (Diamond 1974), deposited whole: one chain of 129 amino acids.
+  - { id: hen, pdb: 1LYZ, organism: gallus_gallus, lineage: eukaryotic }
+
+roles:
+  - { entity: 'lysozyme', role: lysozyme }
+
+# One chain, so the parts set their own colours by residue number. The eight cysteines
+# form four disulfide bridges (6–127, 30–115, 64–80, 76–94: struct_conn in the mmCIF);
+# Glu35 and Asp52 are the catalytic acids on either side of the cleft.
+parts:
+  - { id: chain, any: [{ roles: [lysozyme], residues: [1, 5] }, { roles: [lysozyme], residues: [7, 29] },
+                       { roles: [lysozyme], residues: [31, 34] }, { roles: [lysozyme], residues: [36, 51] },
+                       { roles: [lysozyme], residues: [53, 63] }, { roles: [lysozyme], residues: [65, 75] },
+                       { roles: [lysozyme], residues: [77, 79] }, { roles: [lysozyme], residues: [81, 93] },
+                       { roles: [lysozyme], residues: [95, 114] }, { roles: [lysozyme], residues: [116, 126] },
+                       { roles: [lysozyme], residues: [128, 129] }] }
+  - { id: cysteines, role: disulfide_cysteine,
+      any: [{ roles: [lysozyme], residues: [6, 6] }, { roles: [lysozyme], residues: [127, 127] },
+            { roles: [lysozyme], residues: [30, 30] }, { roles: [lysozyme], residues: [115, 115] },
+            { roles: [lysozyme], residues: [64, 64] }, { roles: [lysozyme], residues: [80, 80] },
+            { roles: [lysozyme], residues: [76, 76] }, { roles: [lysozyme], residues: [94, 94] }] }
+  - { id: glu35, roles: [lysozyme], residues: [35, 35], role: catalytic_acid }
+  - { id: asp52, roles: [lysozyme], residues: [52, 52], role: catalytic_acid }
+
+# Origin at the centroid; +Y along the longest axis (sign fixed by skew). The cleft then
+# runs across the molecule between an upper and a lower lobe, opening towards +X+Z.
+frame:
+  strategy: principal
+
+measures: {}
+
+views:
+  # Looking into the cleft (the open directions from Glu35 and Asp52 average to about this).
+  - { id: front, label: "Into the cleft", kind: elevation, direction: [0.75, 0.15, 0.65], up: [0, 1, 0] }
+  # The plane that best fits the midpoints of the four S–S bonds (within ±4 Å).
+  - { id: bridges, label: "Cut through the bridges", kind: slice, normal: [-0.555, 0.231, 0.799], through: { y: 0.3 }, depth: 30 }
+  # Across the cleft, just in front of Glu35 and Asp52 (2–3 Å behind the cut): the cleft is the notch on the left.
+  - { id: cleft-slice, label: "Slice across the cleft", kind: slice, normal: [0.6, 0.15, -0.78], through: { y: -2 }, depth: 20 }
+
+orbit: { steps: 8 }

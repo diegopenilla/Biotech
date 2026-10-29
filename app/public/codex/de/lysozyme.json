@@ -1,0 +1,164 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "Lysozym",
+ "subtitle": "Ein Enzym, das die Wand von Bakterien aufschneidet",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Lysozym war 1965 das erste Enzym, dessen 3D-Form überhaupt jemand gesehen hat.",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "Eiklar · und beim Menschen in Tränen und Speichel",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonin",
+   "status": "locked"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Hühnereiklar",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "Lysozymkette",
+   "short": null,
+   "note": "Eine einzige Kette aus 129 Aminosäuren",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "Cysteine",
+   "short": null,
+   "note": "Acht Cysteine, paarweise durch vier Disulfidbrücken verbunden",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "Glutamat 35",
+   "short": "Glu35",
+   "note": "Eine Säure im Spalt: Sie gibt ein Proton an die zu spaltende Bindung ab",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "Aspartat 52",
+   "short": "Asp52",
+   "note": "Eine Säure an der gegenüberliegenden Wand des Spalts",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "Hühnereiweiß-Lysozym war das erste Enzym, dessen dreidimensionale Struktur durch Röntgenbeugung bestimmt wurde (Blake et al. 1965, mit 2 Å Auflösung).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "In den Spalt"
+  },
+  {
+   "id": "bridges",
+   "label": "Schnitt durch die Brücken"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Schnitt quer durch den Spalt"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "Eine Kette, ein Spalt",
+   "text": "Lysozym besteht aus einer einzigen {chain} aus 129 Aminosäuren, gefaltet zu einer kompakten Form mit einem tiefen Spalt quer über die Vorderseite. Die Wand eines Bakteriums ist aus langen Zuckerketten gewoben, und eine solche Kette passt längs in den Spalt. Am Grund warten zwei saure Aminosäuren: {glu35} und {asp52}."
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "Vier Brücken",
+   "text": "Aufgeschnitten zeigt das gefaltete Protein seine {cysteines} in Gelb. Ihre Schwefelatome verbinden sich paarweise zu vier Disulfidbrücken: starken kovalenten Verknüpfungen, die der gefalteten Kette helfen, ihre Form zu behalten.",
+   "predict": {
+    "question": "Cystein 6, nahe am Anfang der Kette, ist über eine Brücke mit einem anderen Cystein verbunden. Wo in der Kette liegt sein Partner?",
+    "options": [
+     "An Position 7, direkt daneben",
+     "An Position 30, dem nächsten Cystein in der Kette",
+     "An Position 127, nahe am anderen Ende der Kette",
+     "In einem zweiten Lysozymmolekül"
+    ],
+    "answer": 2,
+    "reveal": "An Position 127, nahe am anderen Ende. Die Faltung bringt Aminosäuren dicht zusammen, die in der Kette weit auseinanderliegen: Diese räumliche Anordnung ist die Tertiärstruktur des Proteins. Die übrigen Brücken verbinden 30 mit 115, 64 mit 80 und 76 mit 94.",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Wie es schneidet",
+   "text": "Quer durch den Spalt geschnitten: {glu35} und {asp52} sitzen an gegenüberliegenden Wänden, weniger als einen Nanometer voneinander entfernt. Dazwischen liegt die Bindung, die zwei Zucker der Wand verknüpft. Glu35 gibt ein Proton an diese Bindung ab, Asp52 bindet kurz an den Zucker, und dann vollendet Wasser den Schnitt. Ist seine Wand oft genug zerschnitten, kann ein Bakterium platzen."
+  }
+ ]
+}
