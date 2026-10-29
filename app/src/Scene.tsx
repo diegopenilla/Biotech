@@ -497,12 +497,15 @@ function Probe(p: ProbeProps & { meshRef: RefObject<Mesh | null> }) {
     p.onLabels(placeAnchors(p, beadsByPart, mesh, camera, size.width, size.height), size.width, size.height);
   });
 
-  // The anchor computation depends on the clip plane, detail level and model too.
+  // The anchor computation depends on the clip plane, detail level and model too. Labels
+  // drawn for the old ones may point at atoms that are gone, so they go until re-inked.
   const invalidateAll = useThree((s) => s.invalidate);
   useEffect(() => {
+    if (lastLayoutKey.current) p.onLabels?.(null, size.width, size.height);
     lastLayoutKey.current = "";
     stillFrames.current = 0;
     invalidateAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clip, p.lod, p.molecule, invalidateAll]);
 
   return null;
