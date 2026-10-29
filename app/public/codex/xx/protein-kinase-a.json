@@ -1,0 +1,264 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.signaling.label",
+   "types.protein-structure.label",
+   "variants.mouse.label",
+   "views.front.label",
+   "views.atp-slice.label",
+   "parts.small-lobe.name",
+   "parts.small-lobe.note",
+   "parts.large-lobe.name",
+   "parts.large-lobe.note",
+   "parts.phosphothreonine.name",
+   "parts.phosphothreonine.short",
+   "parts.phosphothreonine.note",
+   "parts.tails.name",
+   "parts.tails.note",
+   "parts.inhibitor.name",
+   "parts.inhibitor.short",
+   "parts.inhibitor.note",
+   "parts.p-site.name",
+   "parts.p-site.short",
+   "parts.p-site.note",
+   "parts.atp.name",
+   "parts.atp.note",
+   "parts.manganese.name",
+   "parts.manganese.note",
+   "stats.height.label",
+   "stats.pka_metal_ions.label",
+   "tour.two-lobes.title",
+   "tour.two-lobes.text",
+   "tour.inside-the-cleft.title",
+   "tour.inside-the-cleft.text",
+   "tour.freed-by-camp.title",
+   "tour.freed-by-camp.text",
+   "tour.freed-by-camp.predict.question",
+   "tour.freed-by-camp.predict.options.0",
+   "tour.freed-by-camp.predict.options.1",
+   "tour.freed-by-camp.predict.options.2",
+   "tour.freed-by-camp.predict.options.3",
+   "tour.freed-by-camp.predict.reveal",
+   "facts.human_kinome.statement",
+   "facts.pka_two_metals.statement",
+   "related.adrenaline-receptor.title",
+   "related.calmodulin.title",
+   "related.ras.title",
+   "related.cyclin-cdk.title"
+  ]
+ },
+ "id": "protein-kinase-a",
+ "number": 132,
+ "title": "⦃Pŕóţéíñ kíñášé Á~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ páššéš á šígñál óñ bý áddíñg phóšpháţéš ţó pŕóţéíñš~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "⦃Çéll šígñálíñg~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ýóúŕ géñómé hóldš 518 géñéš fóŕ pŕóţéíñ kíñášéš, éñzýméš ţháţ šwíţçh óţhéŕ pŕóţéíñš bý áddíñg phóšpháţéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "human_kinome"
+ },
+ "habitat": "⦃Íñšídé çéllš · áñímálš áñd fúñgí~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "⦃Ádŕéñálíñé ŕéçépţóŕ~~~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "⦃Çálmódúlíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "⦃Ŕáš~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "⦃Çýçlíñ áñd Çdk~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "⦃Móúšé, wíţh ÁŢP áñd áñ íñhíbíţóŕ~~~~~~~~~~~~~⦄",
+   "organism": "mus_musculus",
+   "pdb": "1ATP",
+   "pack": "packs/protein-kinase-a/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "small-lobe",
+   "name": "⦃šmáll lóbé~~~~⦄",
+   "short": null,
+   "note": "⦃Bíñdš ÁŢP; búílţ móšţlý óf β-šhééţ~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8dbbe0"
+  },
+  {
+   "id": "large-lobe",
+   "name": "⦃láŕgé lóbé~~~~⦄",
+   "short": null,
+   "note": "⦃Móšţlý hélíçéš; gŕípš ţhé ţáŕgéţ pŕóţéíñ~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4a7fb5"
+  },
+  {
+   "id": "phosphothreonine",
+   "name": "⦃phóšphóţhŕéóñíñé 197~~~~~~~~⦄",
+   "short": "⦃pŢhŕ197~~~⦄",
+   "note": "⦃Á phóšpháţé óñ ţhé kíñášé íţšélf, whíçh íţ ñéédš ţó wóŕk áţ fúll špééd~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f5d547"
+  },
+  {
+   "id": "tails",
+   "name": "⦃çháíñ ţáílš~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šţáŕţ áñd ţhé éñd óf ţhé çháíñ, wŕáppéd áŕóúñd bóţh lóbéš~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#cbc3b5"
+  },
+  {
+   "id": "inhibitor",
+   "name": "⦃íñhíbíţóŕ pépţídé~~~~~~~⦄",
+   "short": "⦃íñhíbíţóŕ~~~~⦄",
+   "note": "⦃Páŕţ óf PKÍ, á ñáţúŕál íñhíbíţóŕ pŕóţéíñ ţháţ mímíçš á ţáŕgéţ~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#ee8a3c"
+  },
+  {
+   "id": "p-site",
+   "name": "⦃P-šíţé áláñíñé~~~~~~⦄",
+   "short": "⦃P šíţé~~~⦄",
+   "note": "⦃Whéŕé á ţáŕgéţ'š šéŕíñé wóúld ţáké ţhé phóšpháţé; áláñíñé çáññóţ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2e8b57"
+  },
+  {
+   "id": "atp",
+   "name": "⦃ÁŢP~~⦄",
+   "short": null,
+   "note": "⦃Íţš lášţ phóšpháţé íš ţhé óñé ţháţ géţš móvéd~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "manganese",
+   "name": "⦃máñgáñéšé íóñš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Mñ²⁺, šţáñdíñg íñ fóŕ ţhé Mg²⁺ ţhé éñzýmé úšéš íñ çéllš~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "pka_metal_ions",
+   "label": "⦃Méţál íóñš áţ ţhé ÁŢP~~~~~~~~~⦄",
+   "measure": "pka_metal_ions",
+   "fact": "pka_two_metals"
+  }
+ ],
+ "facts": {
+  "human_kinome": {
+   "value": 518,
+   "unit": "count",
+   "statement": "⦃Ţhé húmáñ géñómé çóñţáíñš 518 púţáţívé pŕóţéíñ kíñášé géñéš.~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912–1934.",
+    "doi": "10.1126/science.1075762",
+    "pmid": 12471243
+   }
+  },
+  "pka_two_metals": {
+   "value": 2,
+   "unit": "count",
+   "measure": "pka_metal_ions",
+   "statement": "⦃Íñ ţhé PKÁ çáţálýţíç šúbúñíţ wíţh ÁŢP áñd ţhé íñhíbíţóŕ pépţídé, ţwó Mñ²⁺ íóñš (šóákéd íñ ţó lóçáţé ţhé méţál šíţéš) bíñd áţ ţhé ÁŢP: óñé bŕídgéš íţš β- áñd γ-phóšpháţéš, áñd bóţh çóñţáçţ Ášp184.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 Å refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362–365.",
+    "doi": "10.1107/S0907444993000423",
+    "pmid": 15299527
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "atp-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé ÁŢP~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwó lóbéš áñd á çléfţ~~~~~~~~~⦄",
+   "text": "⦃PKÁ íš á pŕóţéíñ kíñášé: áñ éñzýmé ţháţ móvéš á phóšpháţé fŕóm ÁŢP óñţó óţhéŕ pŕóţéíñš. Íţš {small-lobe} hóldš ţhé ÁŢP áñd íţš {large-lobe} hóldš ţhé ţáŕgéţ pŕóţéíñ. Ţhéý mééţ áţ á déép çléfţ, ţhé áçţívé šíţé. Ţhé ţwó éñdš óf ţhé çháíñ, ţhé {tails}, wŕáp áŕóúñd ţhé óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "atp-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé çléfţ~~~~~~~⦄",
+   "text": "⦃Šlíçéd íñţó ţhé çléfţ: ţhé lášţ phóšpháţé óf ţhé {atp} póíñţš áţ ţhé {p-site}, wíţh ţwó {manganese|méţál íóñš} hóldíñg ţhé phóšpháţéš. Íñ á ŕéál ţáŕgéţ, á šéŕíñé óŕ ţhŕéóñíñé šíţš héŕé áñd ŕéçéívéš ţhé phóšpháţé. Ţhé {inhibitor} fóólš ţhé éñzýmé: íţ háš áláñíñé íñšţéád, whíçh háš ñó –ÓH gŕóúp ţó ţáké á phóšpháţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "freed-by-camp",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Fŕééd bý çÁMP~~~~~~⦄",
+   "text": "⦃Íñ á ŕéšţíñg çéll, PKÁ íš héld bý ŕégúláţóŕý pŕóţéíñš. Whéñ ádŕéñálíñé ŕéáçhéš íţš ŕéçépţóŕ, ţhé çéll mákéš çÁMP, whíçh bíñdš ţhém áñd šéţš ţhé kíñášé fŕéé. PKÁ álšó çáŕŕíéš á phóšpháţé óf íţš ówñ, óñ {phosphothreonine|ţhŕéóñíñé 197}, whíçh íţ ñéédš ţó wóŕk áţ fúll špééd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Óñçé íţ íš fŕéé, hów máñý ţáŕgéţ pŕóţéíñš çáñ óñé PKÁ móléçúlé phóšphóŕýláţé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Júšţ óñé: ţhéñ íţ íš úšéd úp~~~~~~~~~~~~⦄",
+     "⦃Máñý, óñé áfţéŕ áñóţhéŕ~~~~~~~~~~⦄",
+     "⦃Ñóñé: PKÁ íţšélf íš ţhé fíñál méššágé~~~~~~~~~~~~~~~⦄",
+     "⦃Óñlý ţhé ÁŢP íñ íţš ówñ çléfţ~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Máñý. PKÁ íš áñ éñzýmé, šó íţ íš ñóţ úšéd úp: íţ phóšphóŕýláţéš óñé ţáŕgéţ áfţéŕ áñóţhéŕ fóŕ áš lóñg áš íţ šţáýš fŕéé. Šţépš líké ţhíš múlţíplý ţhé šígñál, šó á féw hóŕmóñé móléçúléš óúţšídé ţhé çéll çáñ çháñgé á húgé ñúmbéŕ óf móléçúléš íñšídé íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "fa24f39b6b23"
+   }
+  }
+ ]
+}

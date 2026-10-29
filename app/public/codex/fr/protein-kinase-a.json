@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "protein-kinase-a",
+ "number": 132,
+ "title": "Protéine kinase A",
+ "subtitle": "L’enzyme qui transmet un signal en ajoutant des phosphates aux protéines",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Signalisation cellulaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Votre génome compte 518 gènes de protéines kinases, des enzymes qui règlent d’autres protéines en leur ajoutant des phosphates.",
+  "fact": "human_kinome"
+ },
+ "habitat": "Dans les cellules · animaux et champignons",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Récepteur de l’adrénaline",
+   "status": "locked"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmoduline",
+   "status": "available"
+  },
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "Ras",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Cycline et Cdk",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Souris, avec ATP et un inhibiteur",
+   "organism": "mus_musculus",
+   "pdb": "1ATP",
+   "pack": "packs/protein-kinase-a/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "small-lobe",
+   "name": "petit lobe",
+   "short": null,
+   "note": "Fixe l’ATP ; fait surtout de feuillet β",
+   "label": true,
+   "color": "#8dbbe0"
+  },
+  {
+   "id": "large-lobe",
+   "name": "grand lobe",
+   "short": null,
+   "note": "Surtout des hélices ; tient la protéine cible",
+   "label": true,
+   "color": "#4a7fb5"
+  },
+  {
+   "id": "phosphothreonine",
+   "name": "phosphothréonine 197",
+   "short": "pThr197",
+   "note": "Un phosphate sur la kinase elle-même, dont elle a besoin pour travailler à pleine vitesse",
+   "label": true,
+   "color": "#f5d547"
+  },
+  {
+   "id": "tails",
+   "name": "queues de la chaîne",
+   "short": null,
+   "note": "Le début et la fin de la chaîne, enroulés autour des deux lobes",
+   "label": true,
+   "color": "#cbc3b5"
+  },
+  {
+   "id": "inhibitor",
+   "name": "peptide inhibiteur",
+   "short": "inhibiteur",
+   "note": "Une partie de PKI, une protéine inhibitrice naturelle qui imite une cible",
+   "label": true,
+   "color": "#ee8a3c"
+  },
+  {
+   "id": "p-site",
+   "name": "alanine du site P",
+   "short": "site P",
+   "note": "Là où la sérine d’une cible recevrait le phosphate ; l’alanine ne le peut pas",
+   "label": true,
+   "color": "#2e8b57"
+  },
+  {
+   "id": "atp",
+   "name": "ATP",
+   "short": null,
+   "note": "Son dernier phosphate est celui qui est déplacé",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "manganese",
+   "name": "ions manganèse",
+   "short": null,
+   "note": "Mn²⁺, à la place du Mg²⁺ que l’enzyme utilise dans les cellules",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "pka_metal_ions",
+   "label": "Ions métalliques près de l’ATP",
+   "measure": "pka_metal_ions",
+   "fact": "pka_two_metals"
+  }
+ ],
+ "facts": {
+  "human_kinome": {
+   "value": 518,
+   "unit": "count",
+   "statement": "Le génome humain contient 518 gènes présumés de protéines kinases.",
+   "source": {
+    "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912–1934.",
+    "doi": "10.1126/science.1075762",
+    "pmid": 12471243
+   }
+  },
+  "pka_two_metals": {
+   "value": 2,
+   "unit": "count",
+   "measure": "pka_metal_ions",
+   "statement": "Dans la sous-unité catalytique de la PKA avec l’ATP et le peptide inhibiteur, deux ions Mn²⁺ (ajoutés au cristal pour repérer les sites du métal) se fixent près de l’ATP : l’un fait le pont entre ses phosphates β et γ, et tous deux touchent l’Asp184.",
+   "source": {
+    "citation": "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 Å refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362–365.",
+    "doi": "10.1107/S0907444993000423",
+    "pmid": 15299527
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "atp-slice",
+   "label": "Coupe à travers l’ATP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes",
+   "view": "front",
+   "lod": 0,
+   "title": "Deux lobes et une fente",
+   "text": "La PKA est une protéine kinase : une enzyme qui déplace un phosphate de l’ATP vers d’autres protéines. Son {small-lobe} tient l’ATP et son {large-lobe} tient la protéine cible. Ils se rejoignent dans une fente profonde, le site actif. Les deux bouts de la chaîne, les {tails}, s’enroulent à l’extérieur."
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "atp-slice",
+   "lod": 0,
+   "title": "Dans la fente",
+   "text": "Coupée à travers la fente : le dernier phosphate de l’{atp} vise l’{p-site}, et deux {manganese|ions métalliques} tiennent les phosphates. Dans une vraie cible, une sérine ou une thréonine se trouve ici et reçoit le phosphate. Le {inhibitor} trompe l’enzyme : il porte à la place une alanine, qui n’a pas de groupe –OH pour prendre un phosphate."
+  },
+  {
+   "id": "freed-by-camp",
+   "view": "front",
+   "lod": 0,
+   "title": "Libérée par l’AMPc",
+   "text": "Dans une cellule au repos, la PKA est retenue par des protéines régulatrices. Quand l’adrénaline atteint son récepteur, la cellule fabrique de l’AMPc, qui se fixe sur elles et libère la kinase. La PKA porte aussi son propre phosphate, sur la {phosphothreonine|thréonine 197}, dont elle a besoin pour travailler à pleine vitesse.",
+   "predict": {
+    "question": "Une fois libre, combien de protéines cibles une seule molécule de PKA peut-elle phosphoryler ?",
+    "options": [
+     "Une seule : ensuite elle est usée",
+     "Beaucoup, l’une après l’autre",
+     "Aucune : la PKA est elle-même le message final",
+     "Seulement l’ATP de sa propre fente"
+    ],
+    "answer": 1,
+    "reveal": "Beaucoup. La PKA est une enzyme, elle ne s’use donc pas : elle phosphoryle une cible après l’autre tant qu’elle reste libre. Des étapes comme celle-ci multiplient le signal, si bien que quelques molécules d’hormone hors de la cellule peuvent modifier un nombre énorme de molécules à l’intérieur.",
+    "key": "fa24f39b6b23"
+   }
+  }
+ ]
+}

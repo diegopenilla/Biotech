@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "protein-kinase-a",
+ "number": 132,
+ "title": "Proteína quinase A",
+ "subtitle": "A enzima que passa um sinal adiante colocando fosfatos em proteínas",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Sinalização celular"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Seu genoma tem 518 genes de proteínas quinases, enzimas que regulam outras proteínas colocando fosfatos nelas.",
+  "fact": "human_kinome"
+ },
+ "habitat": "Dentro das células · animais e fungos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Receptor de adrenalina",
+   "status": "locked"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmodulina",
+   "status": "available"
+  },
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "Ras",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Ciclina e Cdk",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Camundongo, com ATP e um inibidor",
+   "organism": "mus_musculus",
+   "pdb": "1ATP",
+   "pack": "packs/protein-kinase-a/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "small-lobe",
+   "name": "lobo pequeno",
+   "short": null,
+   "note": "Liga o ATP; feito principalmente de folha β",
+   "label": true,
+   "color": "#8dbbe0"
+  },
+  {
+   "id": "large-lobe",
+   "name": "lobo grande",
+   "short": null,
+   "note": "Principalmente hélices; segura a proteína-alvo",
+   "label": true,
+   "color": "#4a7fb5"
+  },
+  {
+   "id": "phosphothreonine",
+   "name": "fosfotreonina 197",
+   "short": "pThr197",
+   "note": "Um fosfato na própria quinase, de que ela precisa para trabalhar a toda velocidade",
+   "label": true,
+   "color": "#f5d547"
+  },
+  {
+   "id": "tails",
+   "name": "caudas da cadeia",
+   "short": null,
+   "note": "O início e o fim da cadeia, enrolados em volta dos dois lobos",
+   "label": true,
+   "color": "#cbc3b5"
+  },
+  {
+   "id": "inhibitor",
+   "name": "peptídeo inibidor",
+   "short": "inibidor",
+   "note": "Parte da PKI, uma proteína inibidora natural que imita um alvo",
+   "label": true,
+   "color": "#ee8a3c"
+  },
+  {
+   "id": "p-site",
+   "name": "alanina do sítio P",
+   "short": "sítio P",
+   "note": "Onde a serina de um alvo receberia o fosfato; a alanina não consegue",
+   "label": true,
+   "color": "#2e8b57"
+  },
+  {
+   "id": "atp",
+   "name": "ATP",
+   "short": null,
+   "note": "Seu último fosfato é o que é transferido",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "manganese",
+   "name": "íons manganês",
+   "short": null,
+   "note": "Mn²⁺, no lugar do Mg²⁺ que a enzima usa nas células",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "pka_metal_ions",
+   "label": "Íons metálicos junto ao ATP",
+   "measure": "pka_metal_ions",
+   "fact": "pka_two_metals"
+  }
+ ],
+ "facts": {
+  "human_kinome": {
+   "value": 518,
+   "unit": "count",
+   "statement": "O genoma humano contém 518 genes que provavelmente codificam proteínas quinases.",
+   "source": {
+    "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912–1934.",
+    "doi": "10.1126/science.1075762",
+    "pmid": 12471243
+   }
+  },
+  "pka_two_metals": {
+   "value": 2,
+   "unit": "count",
+   "measure": "pka_metal_ions",
+   "statement": "Na subunidade catalítica da PKA com ATP e o peptídeo inibidor, dois íons Mn²⁺ (adicionados ao cristal para localizar os sítios do metal) se ligam junto ao ATP: um faz a ponte entre seus fosfatos β e γ, e ambos tocam o Asp184.",
+   "source": {
+    "citation": "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 Å refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362–365.",
+    "doi": "10.1107/S0907444993000423",
+    "pmid": 15299527
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "atp-slice",
+   "label": "Corte pelo ATP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes",
+   "view": "front",
+   "lod": 0,
+   "title": "Dois lobos e uma fenda",
+   "text": "A PKA é uma proteína quinase: uma enzima que transfere um fosfato do ATP para outras proteínas. Seu {small-lobe} segura o ATP e seu {large-lobe} segura a proteína-alvo. Eles se encontram em uma fenda profunda, o sítio ativo. As duas pontas da cadeia, as {tails}, se enrolam por fora."
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "atp-slice",
+   "lod": 0,
+   "title": "Dentro da fenda",
+   "text": "Cortada pela fenda: o último fosfato do {atp} aponta para a {p-site}, e dois {manganese|íons metálicos} seguram os fosfatos. Em um alvo de verdade, aqui fica uma serina ou uma treonina que recebe o fosfato. O {inhibitor} engana a enzima: ele tem uma alanina, que não tem grupo –OH para receber um fosfato."
+  },
+  {
+   "id": "freed-by-camp",
+   "view": "front",
+   "lod": 0,
+   "title": "Libertada pelo AMPc",
+   "text": "Em uma célula em repouso, a PKA fica presa a proteínas reguladoras. Quando a adrenalina chega ao seu receptor, a célula produz AMPc, que se liga a elas e liberta a quinase. A PKA também carrega um fosfato próprio, na {phosphothreonine|treonina 197}, de que precisa para trabalhar a toda velocidade.",
+   "predict": {
+    "question": "Depois de libertada, quantas proteínas-alvo uma única molécula de PKA pode fosforilar?",
+    "options": [
+     "Só uma: depois ela se gasta",
+     "Muitas, uma depois da outra",
+     "Nenhuma: a própria PKA é a mensagem final",
+     "Só o ATP da sua própria fenda"
+    ],
+    "answer": 1,
+    "reveal": "Muitas. A PKA é uma enzima, então não se gasta: ela fosforila um alvo depois do outro enquanto continua livre. Etapas como esta multiplicam o sinal, de modo que poucas moléculas de hormônio fora da célula podem mudar um número enorme de moléculas dentro dela.",
+    "key": "fa24f39b6b23"
+   }
+  }
+ ]
+}

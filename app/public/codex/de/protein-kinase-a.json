@@ -1,0 +1,215 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "protein-kinase-a",
+ "number": 132,
+ "title": "Proteinkinase A",
+ "subtitle": "Das Enzym, das ein Signal weitergibt, indem es Proteinen Phosphate anhängt",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Zellkommunikation"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Dein Genom enthält 518 Gene für Proteinkinasen, Enzyme, die andere Proteine steuern, indem sie ihnen Phosphate anhängen.",
+  "fact": "human_kinome"
+ },
+ "habitat": "In Zellen · Tiere und Pilze",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Adrenozeptor",
+   "status": "locked"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmodulin",
+   "status": "available"
+  },
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "Ras",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Cyclin und CDK",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Maus, mit ATP und einem Inhibitor",
+   "organism": "mus_musculus",
+   "pdb": "1ATP",
+   "pack": "packs/protein-kinase-a/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "small-lobe",
+   "name": "kleiner Lappen",
+   "short": null,
+   "note": "Bindet ATP; besteht vor allem aus β-Faltblatt",
+   "label": true,
+   "color": "#8dbbe0"
+  },
+  {
+   "id": "large-lobe",
+   "name": "großer Lappen",
+   "short": null,
+   "note": "Vor allem Helices; hält das Zielprotein fest",
+   "label": true,
+   "color": "#4a7fb5"
+  },
+  {
+   "id": "phosphothreonine",
+   "name": "Phosphothreonin 197",
+   "short": "pThr197",
+   "note": "Ein Phosphat an der Kinase selbst, das sie braucht, um mit voller Geschwindigkeit zu arbeiten",
+   "label": true,
+   "color": "#f5d547"
+  },
+  {
+   "id": "tails",
+   "name": "Kettenenden",
+   "short": null,
+   "note": "Anfang und Ende der Kette, um beide Lappen gewickelt",
+   "label": true,
+   "color": "#cbc3b5"
+  },
+  {
+   "id": "inhibitor",
+   "name": "Inhibitorpeptid",
+   "short": "Inhibitor",
+   "note": "Teil von PKI, einem natürlichen Hemmprotein, das ein Zielprotein nachahmt",
+   "label": true,
+   "color": "#ee8a3c"
+  },
+  {
+   "id": "p-site",
+   "name": "P-Stellen-Alanin",
+   "short": "P-Stelle",
+   "note": "Hier würde das Serin eines Zielproteins das Phosphat erhalten; Alanin kann das nicht",
+   "label": true,
+   "color": "#2e8b57"
+  },
+  {
+   "id": "atp",
+   "name": "ATP",
+   "short": null,
+   "note": "Sein letztes Phosphat ist das, das übertragen wird",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "manganese",
+   "name": "Manganionen",
+   "short": null,
+   "note": "Mn²⁺, anstelle des Mg²⁺, das das Enzym in Zellen nutzt",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "pka_metal_ions",
+   "label": "Metallionen am ATP",
+   "measure": "pka_metal_ions",
+   "fact": "pka_two_metals"
+  }
+ ],
+ "facts": {
+  "human_kinome": {
+   "value": 518,
+   "unit": "count",
+   "statement": "Das menschliche Genom enthält 518 mutmaßliche Proteinkinase-Gene.",
+   "source": {
+    "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912–1934.",
+    "doi": "10.1126/science.1075762",
+    "pmid": 12471243
+   }
+  },
+  "pka_two_metals": {
+   "value": 2,
+   "unit": "count",
+   "measure": "pka_metal_ions",
+   "statement": "In der katalytischen Untereinheit der PKA mit ATP und dem Inhibitorpeptid binden zwei Mn²⁺-Ionen (eingeweicht, um die Metallstellen zu finden) am ATP: Eines verbrückt seine β- und γ-Phosphate, und beide berühren Asp184.",
+   "source": {
+    "citation": "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 Å refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362–365.",
+    "doi": "10.1107/S0907444993000423",
+    "pmid": 15299527
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Von vorn"
+  },
+  {
+   "id": "atp-slice",
+   "label": "Schnitt durch das ATP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes",
+   "view": "front",
+   "lod": 0,
+   "title": "Zwei Lappen und ein Spalt",
+   "text": "PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Die beiden {tails|Enden der Kette} wickeln sich außen herum."
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "atp-slice",
+   "lod": 0,
+   "title": "Im Spalt",
+   "text": "In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte."
+  },
+  {
+   "id": "freed-by-camp",
+   "view": "front",
+   "lod": 0,
+   "title": "Befreit durch cAMP",
+   "text": "In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten.",
+   "predict": {
+    "question": "Wie viele Zielproteine kann ein einziges freies PKA-Molekül phosphorylieren?",
+    "options": [
+     "Nur eines: Danach ist es verbraucht",
+     "Viele, eines nach dem anderen",
+     "Keines: PKA selbst ist die letzte Nachricht",
+     "Nur das ATP im eigenen Spalt"
+    ],
+    "answer": 1,
+    "reveal": "Viele. PKA ist ein Enzym und wird nicht verbraucht: Sie phosphoryliert ein Zielprotein nach dem anderen, solange sie frei bleibt. Solche Schritte vervielfachen das Signal, sodass wenige Hormonmoleküle außerhalb der Zelle eine riesige Zahl von Molekülen in ihr verändern können.",
+    "key": "fa24f39b6b23"
+   }
+  }
+ ]
+}
