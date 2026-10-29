@@ -62,6 +62,30 @@ for (const shot of SHOTS) {
   });
 }
 
+for (const query of ["entry=dna&stop=0", "entry=trna&stop=0", "entry=atp-synthase&stop=0"]) {
+  test(`framing keeps the model clear of the dock and the scale ruler (${query})`, async ({ page }) => {
+    await openView(page, query);
+    await waitForLabels(page);
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    const [canvas, dock, ruler] = [await box(".specimen-canvas"), await box(".dock"), await box(".scale")];
+    // The drawing alone: hide what is laid over it, then find its extent on the paper.
+    await page.addStyleTag({ content: ".dock, .scale, .leaders { visibility: hidden !important; }" });
+    const png = await screenshotPng(page);
+    let top = Infinity, bottom = -Infinity;
+    for (let y = Math.ceil(canvas.y); y < canvas.y + canvas.height; y++) {
+      for (let x = Math.ceil(canvas.x); x < canvas.x + canvas.width; x += 2) {
+        const i = (y * png.width + x) * 4;
+        if (Math.abs(png.data[i] - BG[0]) + Math.abs(png.data[i + 1] - BG[1]) + Math.abs(png.data[i + 2] - BG[2]) > 24) {
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
+        }
+      }
+    }
+    expect(top, "model below the dock").toBeGreaterThanOrEqual(dock.y + dock.height);
+    expect(bottom, "model above the scale ruler").toBeLessThanOrEqual(ruler.y);
+  });
+}
+
 test("phone layout: specimen on top, notes as a bottom sheet", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors: string[] = [];
