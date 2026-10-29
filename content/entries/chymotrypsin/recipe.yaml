@@ -1,0 +1,41 @@
+entry: chymotrypsin
+
+variants:
+  # Bovine α-chymotrypsin with an empty active site (Tsukada & Blow 1985, 1.68 Å). Two molecules
+  # are deposited (chains A–C and E–G); keep the first, which has more of chain A ordered.
+  - { id: cattle, pdb: 4CHA, organism: bos_taurus, lineage: eukaryotic, chains: [A, B, C] }
+
+# All three chains are deposited under one description; the parts colour them by chain.
+roles:
+  - { entity: 'chymotrypsin', role: chymotrypsin_b_chain }
+
+# α-Chymotrypsin is chymotrypsinogen cut twice: A chain 1–13, B chain 16–146, C chain 149–245
+# (chymotrypsinogen numbering). The catalytic triad: His57 and Asp102 on B, Ser195 on C.
+parts:
+  - { id: a-chain, chains: [A], role: chymotrypsin_a_chain }
+  - { id: b-chain, any: [{ chains: [B], residues: [16, 56] }, { chains: [B], residues: [58, 101] },
+                         { chains: [B], residues: [103, 146] }] }
+  - { id: c-chain, any: [{ chains: [C], residues: [149, 194] }, { chains: [C], residues: [196, 245] }],
+      role: chymotrypsin_c_chain }
+  - { id: histidine-57, chains: [B], residues: [57, 57], role: catalytic_histidine }
+  - { id: aspartate-102, chains: [B], residues: [102, 102], role: catalytic_aspartate }
+  - { id: serine-195, chains: [C], residues: [195, 195], role: catalytic_serine }
+
+# Origin at the centroid; +Y along the triad, from Asp102 towards Ser195.
+frame:
+  strategy: principal
+  up_from: [aspartate-102]
+  up_toward: [serine-195]
+
+measures:
+  chain_count: { count_instances: [a-chain, b-chain, c-chain] }
+
+# The active-site groove opens towards +Z; the triad lies in the plane x ≈ 2 (atoms from -1.9 to 5.0).
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # The A chain lies on the far side (z ≈ -14), so the three chains show best from behind.
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  # Cut just in front of the triad, so all three residues stay whole, seen side by side.
+  - { id: triad-slice, label: "Slice through the active site", kind: slice, normal: [1, 0, 0], through: { y: 5.5 }, depth: 30 }
+
+orbit: { steps: 8 }

@@ -1,0 +1,227 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.enzyme.label",
+   "types.protein-structure.label",
+   "variants.cattle.label",
+   "views.front.label",
+   "views.back.label",
+   "views.triad-slice.label",
+   "parts.a-chain.name",
+   "parts.a-chain.note",
+   "parts.b-chain.name",
+   "parts.b-chain.note",
+   "parts.c-chain.name",
+   "parts.c-chain.note",
+   "parts.histidine-57.name",
+   "parts.histidine-57.short",
+   "parts.histidine-57.note",
+   "parts.aspartate-102.name",
+   "parts.aspartate-102.short",
+   "parts.aspartate-102.note",
+   "parts.serine-195.name",
+   "parts.serine-195.short",
+   "parts.serine-195.note",
+   "stats.height.label",
+   "stats.chain_count.label",
+   "tour.three-chains.title",
+   "tour.three-chains.text",
+   "tour.the-triad.title",
+   "tour.the-triad.text",
+   "tour.the-triad.predict.question",
+   "tour.the-triad.predict.options.0",
+   "tour.the-triad.predict.options.1",
+   "tour.the-triad.predict.options.2",
+   "tour.the-triad.predict.options.3",
+   "tour.the-triad.predict.reveal",
+   "tour.where-it-cuts.title",
+   "tour.where-it-cuts.text",
+   "facts.chymotrypsin_triad.statement",
+   "related.hiv-protease.title",
+   "related.hexokinase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "chymotrypsin",
+ "number": 121,
+ "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
+ "subtitle": "⦃Á dígéšţívé éñzýmé ţháţ çúţš pŕóţéíñš ápáŕţ íñ ýóúŕ šmáll íñţéšţíñé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "⦃Éñzýmé~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íţš çúţţíñg ţóól íš ţhŕéé ámíñó áçídš, ñúmbéŕš 57, 102 áñd 195: fáŕ ápáŕţ íñ íţš šéqúéñçé, šídé bý šídé óñçé íţ fóldš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "chymotrypsin_triad"
+ },
+ "habitat": "⦃Šmáll íñţéšţíñé · mádé íñ ţhé páñçŕéáš~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hiv-protease",
+   "number": 123,
+   "title": "⦃HÍV pŕóţéášé~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "⦃Héxókíñášé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "cattle",
+ "variants": [
+  {
+   "id": "cattle",
+   "label": "⦃Çów páñçŕéáš, áçţívé šíţé émpţý~~~~~~~~~~~~~⦄",
+   "organism": "bos_taurus",
+   "pdb": "4CHA",
+   "pack": "packs/chymotrypsin/cattle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "a-chain",
+   "name": "⦃Á çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 1–13, ţíéd ţó ţhé B çháíñ bý á díšúlfídé bóñd~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e99a5c"
+  },
+  {
+   "id": "b-chain",
+   "name": "⦃B çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 16–146~~~~~~⦄",
+   "label": true,
+   "color": "#c3cee0"
+  },
+  {
+   "id": "c-chain",
+   "name": "⦃Ç çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 149–245, ţíéd ţó ţhé B çháíñ bý á díšúlfídé bóñd~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e4d8b8"
+  },
+  {
+   "id": "histidine-57",
+   "name": "⦃híšţídíñé 57~~~~~⦄",
+   "short": "⦃Híš57~~⦄",
+   "note": "⦃Ţákéš á hýdŕógéñ fŕóm ţhé šéŕíñé, šó ţhé šéŕíñé çáñ áţţáçk~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2d6cc0"
+  },
+  {
+   "id": "aspartate-102",
+   "name": "⦃ášpáŕţáţé 102~~~~~~⦄",
+   "short": "⦃Ášp102~~~⦄",
+   "note": "⦃Búŕíéd béhíñd ţhé híšţídíñé; hóldš íţ íñ ţhé ŕíghţ póšíţíóñ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "serine-195",
+   "name": "⦃šéŕíñé 195~~~~⦄",
+   "short": "⦃Šéŕ195~~~⦄",
+   "note": "⦃Áţţáçkš ţhé bóñd ţó bé çúţ~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#1e9a58"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chain_count"
+  }
+ ],
+ "facts": {
+  "chymotrypsin_triad": {
+   "statement": "⦃Íñ fŕéé α-çhýmóţŕýpšíñ, Híš57 mákéš á šţŕóñg hýdŕógéñ bóñd ţó Šéŕ195, áš íñ ţhé çháŕgé ŕéláý šýšţém ţháţ álšó íñvólvéš ţhé búŕíéd Ášp102.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Tsukada H, Blow DM (1985) Structure of α-chymotrypsin refined at 1.68 Å resolution. J Mol Biol 184:703–711.",
+    "doi": "10.1016/0022-2836(85)90314-6",
+    "pmid": 4046030
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "triad-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé áçţívé šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "back",
+   "lod": 0,
+   "title": "⦃Ţhŕéé çháíñš fŕóm óñé~~~~~~~~~⦄",
+   "text": "⦃Ţhé páñçŕéáš mákéš çhýmóţŕýpšíñ áš óñé íñáçţívé çháíñ, çhýmóţŕýpšíñógéñ. Íñ ţhé gúţ, á fíŕšţ çúţ šwíţçhéš íţ óñ, áñd láţéŕ çúţš ŕémóvé ţwó šhóŕţ píéçéš. Ţháţ léávéš ţhé {a-chain}, ţhé {b-chain} áñd ţhé {c-chain}, šţíll ţíéd ţógéţhéŕ bý díšúlfídé bóñdš. Béíñg íñáçţívé úñţíl íţ ŕéáçhéš ţhé gúţ kéépš íţ fŕóm dígéšţíñg ţhé páñçŕéáš íţšélf.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "the-triad",
+   "view": "triad-slice",
+   "lod": 0,
+   "title": "⦃Ţhé çáţálýţíç ţŕíád~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé áçţívé šíţé: {serine-195}, {histidine-57} áñd {aspartate-102} líñé úp, líñkéd bý hýdŕógéñ bóñdš. Ţhé ášpáŕţáţé hóldš ţhé híšţídíñé íñ pláçé, áñd ţhé híšţídíñé púllš á hýdŕógéñ óff ţhé šéŕíñé, šó ţhé šéŕíñé'š óxýgéñ çáñ áţţáçk ţhé bóñd ţó bé çúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ţhé šéŕíñé bóñdš ţó ţhé pŕóţéíñ íţ íš çúţţíñg. Áfţéŕ óñé çúţ, wháţ háppéñš ţó çhýmóţŕýpšíñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íţ íš úšéd úp: ţhé šéŕíñé šţáýš šţúçk ţó ţhé pŕóţéíñ píéçé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Wáţéŕ fŕééš ţhé šéŕíñé, áñd ţhé éñzýmé íš ŕéádý ţó çúţ ágáíñ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ fállš ápáŕţ íñţó íţš ţhŕéé çháíñš~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ béçóméš páŕţ óf ţhé pŕódúçţ~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Wáţéŕ fŕééš íţ. Ţhé šéŕíñé hóldš óñé hálf óf ţhé çúţ pŕóţéíñ fóŕ á móméñţ; ţhéñ á wáţéŕ móléçúlé, hélpéd bý ţhé šámé híšţídíñé, bŕéákš ţháţ bóñd áñd ŕéléášéš íţ. Ţhé éñzýmé éñdš éxáçţlý áš íţ šţáŕţéd, šó óñé çhýmóţŕýpšíñ móléçúlé çáñ çúţ bóñd áfţéŕ bóñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "02ee79b9337e"
+   }
+  },
+  {
+   "id": "where-it-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Whéŕé íţ çúţš~~~~~~⦄",
+   "text": "⦃Ţhé áçţívé šíţé íš á gŕóóvé óñ ţhé šúŕfáçé, wíţh {serine-195} áţ íţš çéñţŕé. Béšídé íţ líéš á déép póçkéţ ţháţ fíţš á bíg, óílý šídé çháíñ, šúçh áš phéñýláláñíñé'š óŕ ţýŕóšíñé'š, šó çhýmóţŕýpšíñ çúţš máíñlý júšţ áfţéŕ ţhóšé ámíñó áçídš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

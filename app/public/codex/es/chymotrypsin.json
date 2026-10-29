@@ -1,0 +1,183 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chymotrypsin",
+ "number": 121,
+ "title": "Quimotripsina",
+ "subtitle": "Una enzima digestiva que corta las proteínas en el intestino delgado",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Su herramienta de corte son tres aminoácidos, los números 57, 102 y 195: lejos entre sí en su secuencia, juntos una vez que se pliega.",
+  "fact": "chymotrypsin_triad"
+ },
+ "habitat": "Intestino delgado · se fabrica en el páncreas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hiv-protease",
+   "number": 123,
+   "title": "Proteasa del VIH",
+   "status": "locked"
+  },
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexocinasa",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "cattle",
+ "variants": [
+  {
+   "id": "cattle",
+   "label": "Páncreas de vaca, sitio activo vacío",
+   "organism": "bos_taurus",
+   "pdb": "4CHA",
+   "pack": "packs/chymotrypsin/cattle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "a-chain",
+   "name": "cadena A",
+   "short": null,
+   "note": "Residuos 1–13, unida a la cadena B por un puente disulfuro",
+   "label": true,
+   "color": "#e99a5c"
+  },
+  {
+   "id": "b-chain",
+   "name": "cadena B",
+   "short": null,
+   "note": "Residuos 16–146",
+   "label": true,
+   "color": "#c3cee0"
+  },
+  {
+   "id": "c-chain",
+   "name": "cadena C",
+   "short": null,
+   "note": "Residuos 149–245, unida a la cadena B por un puente disulfuro",
+   "label": true,
+   "color": "#e4d8b8"
+  },
+  {
+   "id": "histidine-57",
+   "name": "histidina 57",
+   "short": "His57",
+   "note": "Le quita un hidrógeno a la serina, para que la serina pueda atacar",
+   "label": true,
+   "color": "#2d6cc0"
+  },
+  {
+   "id": "aspartate-102",
+   "name": "aspartato 102",
+   "short": "Asp102",
+   "note": "Enterrado detrás de la histidina; la mantiene en la posición correcta",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "serine-195",
+   "name": "serina 195",
+   "short": "Ser195",
+   "note": "Ataca el enlace que se va a cortar",
+   "label": true,
+   "color": "#1e9a58"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Cadenas",
+   "measure": "chain_count"
+  }
+ ],
+ "facts": {
+  "chymotrypsin_triad": {
+   "statement": "En la α-quimotripsina libre, la His57 forma un puente de hidrógeno fuerte con la Ser195, como en el sistema de relevo de carga, del que también forma parte el Asp102 enterrado.",
+   "source": {
+    "citation": "Tsukada H, Blow DM (1985) Structure of α-chymotrypsin refined at 1.68 Å resolution. J Mol Biol 184:703–711.",
+    "doi": "10.1016/0022-2836(85)90314-6",
+    "pmid": 4046030
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "back",
+   "label": "Por detrás"
+  },
+  {
+   "id": "triad-slice",
+   "label": "Corte por el sitio activo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "back",
+   "lod": 0,
+   "title": "Tres cadenas a partir de una",
+   "text": "El páncreas fabrica la quimotripsina como una sola cadena inactiva, el quimotripsinógeno. En el intestino, un primer corte la activa, y cortes posteriores eliminan dos trozos cortos. Quedan la {a-chain}, la {b-chain} y la {c-chain}, todavía unidas por puentes disulfuro. Como está inactiva hasta llegar al intestino, no digiere el propio páncreas."
+  },
+  {
+   "id": "the-triad",
+   "view": "triad-slice",
+   "lod": 0,
+   "title": "La tríada catalítica",
+   "text": "Abierta por un corte en el sitio activo: la {serine-195}, la {histidine-57} y el {aspartate-102} se alinean, unidos por puentes de hidrógeno. El aspartato mantiene la histidina en su sitio, y la histidina le quita un hidrógeno a la serina, de modo que el oxígeno de la serina puede atacar el enlace que se va a cortar.",
+   "predict": {
+    "question": "La serina se une a la proteína que está cortando. Después de un corte, ¿qué le pasa a la quimotripsina?",
+    "options": [
+     "Se consume: la serina queda pegada al trozo de proteína",
+     "El agua libera la serina y la enzima queda lista para cortar otra vez",
+     "Se separa en sus tres cadenas",
+     "Pasa a formar parte del producto"
+    ],
+    "answer": 1,
+    "reveal": "El agua la libera. La serina sujeta una mitad de la proteína cortada durante un momento; luego una molécula de agua, ayudada por la misma histidina, rompe ese enlace y la suelta. La enzima termina exactamente como empezó, así que una sola molécula de quimotripsina puede cortar un enlace tras otro.",
+    "key": "02ee79b9337e"
+   }
+  },
+  {
+   "id": "where-it-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Dónde corta",
+   "text": "El sitio activo es un surco en la superficie, con la {serine-195} en el centro. A su lado hay un bolsillo profundo donde cabe una cadena lateral grande y aceitosa, como la de la fenilalanina o la de la tirosina, así que la quimotripsina corta sobre todo justo después de esos aminoácidos."
+  }
+ ]
+}
