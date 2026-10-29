@@ -1,0 +1,214 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "adrenaline-receptor",
+ "number": 130,
+ "title": "Adrenozeptor",
+ "subtitle": "Der Rezeptor, der Adrenalin außerhalb der Zelle erkennt und innen ein G-Protein einschaltet",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Zellkommunikation"
+  },
+  {
+   "id": "membrane",
+   "label": "Membran"
+  }
+ ],
+ "wonder": {
+  "text": "Etwa ein Drittel aller in den USA zugelassenen Arzneimittel wirkt an Rezeptoren dieser Familie, den G-Protein-gekoppelten Rezeptoren.",
+  "fact": "gpcr_drugs"
+ },
+ "habitat": "Zellmembran · Atemwege, Blutgefäße und Muskeln",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "Ras",
+   "status": "available"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteinkinase A",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmodulin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschlicher Rezeptor mit seinem G-Protein",
+   "organism": "homo_sapiens",
+   "pdb": "3SN6",
+   "pack": "packs/adrenaline-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "receptor",
+   "name": "β₂-adrenerger Rezeptor",
+   "short": "Rezeptor",
+   "note": "Sieben Helices, die die Zellmembran durchqueren",
+   "label": true,
+   "color": "#3e8e7e"
+  },
+  {
+   "id": "agonist",
+   "name": "Agonist (Adrenalin-Ersatz)",
+   "short": "Agonist",
+   "note": "BI-167107, ein im Labor hergestelltes Molekül, das in der Adrenalin-Tasche bindet und den Rezeptor einschaltet",
+   "label": true,
+   "color": "#e4572e"
+  },
+  {
+   "id": "g-alpha-gtpase",
+   "name": "GTPase-Domäne von Gα",
+   "short": "Gα-GTPase",
+   "note": "Bindet GTP oder GDP; ein Verwandter von Ras",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "g-alpha-helical",
+   "name": "helikale Domäne von Gα",
+   "short": "Gα helikal",
+   "note": "Von der GTPase-Domäne weggeschwenkt, sodass die Nukleotidtasche offen liegt",
+   "label": true,
+   "color": "#f5cf9f"
+  },
+  {
+   "id": "g-beta",
+   "name": "Gβ",
+   "short": null,
+   "note": "Gβ und Gγ bleiben immer als Paar zusammen",
+   "label": true,
+   "color": "#8c86c8"
+  },
+  {
+   "id": "g-gamma",
+   "name": "Gγ",
+   "short": null,
+   "note": "In Zellen hält ein Lipidschwanz an Gγ das G-Protein an der Membran",
+   "label": true,
+   "color": "#d77a9c"
+  },
+  {
+   "id": "t4-lysozyme",
+   "name": "T4-Lysozym (Laborzusatz)",
+   "short": "T4-Lysozym",
+   "note": "Ein Virusenzym, an das äußere Ende des Rezeptors angehängt, damit sich Kristalle bilden; kein Teil des Signals",
+   "label": true,
+   "color": "#bab3a6"
+  },
+  {
+   "id": "nanobody",
+   "name": "Nanobody (Laborzusatz)",
+   "short": "Nanobody",
+   "note": "Ein kleiner Lama-Antikörper, der das G-Protein für den Kristall zusammenhielt; kein Teil des Signals",
+   "label": true,
+   "color": "#bab3a6"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "g_protein_subunits",
+   "label": "Untereinheiten des G-Proteins",
+   "measure": "g_protein_subunits",
+   "fact": "b2ar_gs_complex"
+  }
+ ],
+ "facts": {
+  "b2ar_gs_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "g_protein_subunits",
+   "statement": "Die Kristallstruktur des β2-adrenergen Rezeptors mit gebundenem Agonisten und nukleotidfreiem Gs-Heterotrimer (Gαs, Gβ und Gγ) zeigt, dass sich das zytoplasmatische Ende der Transmembranhelix 6 um 14 Å nach außen bewegt und dass sich die α-helikale Domäne von Gαs weit von ihrer Ras-artigen GTPase-Domäne entfernt.",
+   "source": {
+    "citation": "Rasmussen SGF, DeVree BT, Zou Y, Kruse AC, Chung KY, Kobilka TS, Thian FS, Chae PS, Pardon E, Calinski D, Mathiesen JM, Shah STA, Lyons JA, Caffrey M, Gellman SH, Steyaert J, Skiniotis G, Weis WI, Sunahara RK, Kobilka BK (2011) Crystal structure of the β2 adrenergic receptor–Gs protein complex. Nature 477:549–555.",
+    "doi": "10.1038/nature10361",
+    "pmid": 21772288
+   }
+  },
+  "gpcr_drugs": {
+   "statement": "475 Arzneimittel, etwa 34 % aller von der US-Arzneimittelbehörde FDA zugelassenen, wirken an 108 verschiedenen G-Protein-gekoppelten Rezeptoren.",
+   "source": {
+    "citation": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017) Trends in GPCR drug discovery: new agents, targets and indications. Nat Rev Drug Discov 16:829–842.",
+    "doi": "10.1038/nrd.2017.178",
+    "pmid": 29075003
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "receptor-slice",
+   "label": "Schnitt durch den Rezeptor"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-message-at-the-surface",
+   "view": "side",
+   "lod": 0,
+   "title": "Eine Nachricht an der Oberfläche",
+   "text": "Adrenalin macht deine Zellen bereit zum Handeln. Dieser Kristall hat seinen Rezeptor eingefangen, den {receptor|β₂-adrenergen Rezeptor}, eingeschaltet durch einen {agonist|Agonisten}, einen im Labor hergestellten Ersatz für Adrenalin. Der Rezeptor hält seinen Partner fest, ein G-Protein aus drei Untereinheiten: {g-alpha-gtpase|Gα}, {g-beta} und {g-gamma}.",
+   "predict": {
+    "question": "Adrenalin bringt seine Nachricht zu einer Zelle. Wo landet das Adrenalinmolekül?",
+    "options": [
+     "In der Zelle, wo es Enzyme einschaltet",
+     "In einer Tasche des Rezeptors, die sich zur Außenseite der Zelle öffnet",
+     "Im G-Protein",
+     "Im Zellkern, wo es Gene einschaltet"
+    ],
+    "answer": 1,
+    "reveal": "Es bleibt draußen. Adrenalin bindet in einer Tasche, die sich zur Außenseite der Zelle öffnet, und durchquert die Membran nie. Die Bindung verändert die Form des Rezeptors, und diese Änderung reicht bis nach innen, wo das G-Protein wartet. Steroidhormone sind anders: Sie durchqueren die Membran tatsächlich.",
+    "key": "7d5f7d876cc7"
+   }
+  },
+  {
+   "id": "across-the-membrane",
+   "view": "receptor-slice",
+   "lod": 0,
+   "title": "Quer durch die Membran",
+   "text": "Durch den Rezeptor geschnitten: Der {agonist} sitzt in einer Tasche nahe der Außenseite. Unten schiebt sich die letzte Helix von {g-alpha-gtpase|Gα} in einen Hohlraum, der sich im Rezeptor geöffnet hat, als eine seiner Helices um 14 Å nach außen schwenkte. Nichts geht hindurch: Eine Formänderung trägt die Nachricht über die Membran."
+  },
+  {
+   "id": "prying-it-open",
+   "view": "side",
+   "lod": 0,
+   "title": "Das G-Protein aufhebeln",
+   "text": "Der Griff des Rezeptors schwenkt die {g-alpha-helical|helikale Domäne von Gα} von der {g-alpha-gtpase|GTPase-Domäne} weg und öffnet die Tasche, in der GDP saß: Dieser Kristall enthält gar kein Nukleotid. In der Zelle zieht als Nächstes GTP ein, und Gα löst sich, um die Adenylatcyclase einzuschalten, das Enzym, das den Botenstoff cAMP herstellt."
+  },
+  {
+   "id": "lab-add-ons",
+   "view": "side",
+   "lod": 0,
+   "title": "Hilfe aus dem Labor",
+   "text": "Zwei Teile dieses Kristalls gehören nicht zum Signal. Das {t4-lysozyme|T4-Lysozym} ist ein kleines Virusenzym, das an das äußere Ende des Rezeptors angehängt wurde, und der {nanobody|Nanobody} ist ein winziger Lama-Antikörper, der das G-Protein zusammenhielt. Beide wurden hinzugefügt, damit der Komplex Kristalle bildet."
+  }
+ ]
+}

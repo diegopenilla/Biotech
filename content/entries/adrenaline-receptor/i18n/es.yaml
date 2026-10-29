@@ -1,0 +1,70 @@
+title: Receptor de adrenalina
+subtitle: El receptor que detecta la adrenalina fuera de la célula y activa una proteína G dentro
+habitat: Membrana celular · vías respiratorias, vasos sanguíneos y músculo
+wonder:
+  text: Alrededor de un tercio de todos los medicamentos aprobados en EE. UU. actúan sobre receptores de esta familia, los receptores acoplados a proteínas G.
+variants:
+  human:
+    label: Receptor humano con su proteína G
+views:
+  side:
+    label: Lateral
+  receptor-slice:
+    label: Corte por el receptor
+parts:
+  receptor:
+    name: receptor adrenérgico β₂
+    short: receptor
+    note: Siete hélices que atraviesan la membrana celular
+  agonist:
+    name: agonista (sustituto de la adrenalina)
+    short: agonista
+    note: BI-167107, una molécula de laboratorio que se une en el bolsillo de la adrenalina y activa el receptor
+  g-alpha-gtpase:
+    name: dominio GTPasa de Gα
+    short: Gα GTPasa
+    note: Une GTP o GDP; es pariente de Ras
+  g-alpha-helical:
+    name: dominio helicoidal de Gα
+    short: Gα helicoidal
+    note: Se ha apartado del dominio GTPasa y ha abierto el bolsillo del nucleótido
+  g-beta:
+    name: Gβ
+    note: Gβ y Gγ siempre van juntas, como pareja
+  g-gamma:
+    name: Gγ
+    note: En las células, una cola lipídica de Gγ sujeta la proteína G a la membrana
+  t4-lysozyme:
+    name: lisozima de T4 (añadido de laboratorio)
+    short: lisozima de T4
+    note: Una enzima de un virus, unida al extremo exterior del receptor para ayudar a formar cristales; no forma parte de la señal
+  nanobody:
+    name: nanocuerpo (añadido de laboratorio)
+    short: nanocuerpo
+    note: Un pequeño anticuerpo de llama que mantuvo unida la proteína G para el cristal; no forma parte de la señal
+stats:
+  height:
+    label: Altura
+  g_protein_subunits:
+    label: Subunidades de la proteína G
+tour:
+  a-message-at-the-surface:
+    title: Un mensaje en la superficie
+    text: 'La adrenalina prepara a tus células para la acción. Este cristal atrapó su receptor, el {receptor}, activado por un {agonist}, un sustituto de la adrenalina hecho en el laboratorio. El receptor sujeta a su pareja, una proteína G formada por tres subunidades: {g-alpha-gtpase|Gα}, {g-beta} y {g-gamma}.'
+    predict:
+      question: La adrenalina lleva su mensaje a una célula. ¿Dónde acaba la molécula de adrenalina?
+      options:
+      - Dentro de la célula, donde activa enzimas
+      - En un bolsillo del receptor que se abre hacia el exterior de la célula
+      - Dentro de la proteína G
+      - En el núcleo, donde activa genes
+      reveal: 'Se queda fuera. La adrenalina se une en un bolsillo que se abre hacia el exterior de la célula y nunca atraviesa la membrana. Al unirse cambia la forma del receptor, y ese cambio llega al interior, donde espera la proteína G. Las hormonas esteroideas son distintas: esas sí atraviesan la membrana.'
+  across-the-membrane:
+    title: A través de la membrana
+    text: 'Cortado por el receptor: el {agonist} está en un bolsillo cerca de la superficie exterior. En su parte de abajo, la última hélice de {g-alpha-gtpase|Gα} se mete en una cavidad que se abrió dentro del receptor cuando una de sus hélices se desplazó 14 Å hacia fuera. Nada pasa a través: un cambio de forma lleva el mensaje a través de la membrana.'
+  prying-it-open:
+    title: Abrir la proteína G
+    text: 'Al agarrarla, el receptor aparta el {g-alpha-helical} del {g-alpha-gtpase} y abre el bolsillo donde estaba el GDP: este cristal no tiene ningún nucleótido. En la célula, a continuación entra GTP, y Gα se marcha a activar la adenilato ciclasa, la enzima que fabrica el mensajero AMPc.'
+  lab-add-ons:
+    title: Ayuda del laboratorio
+    text: Dos partes de este cristal no forman parte de la señal. La {t4-lysozyme} es una pequeña enzima de un virus unida al extremo exterior del receptor, y el {nanobody} es un diminuto anticuerpo de llama que mantuvo unida la proteína G. Los dos se añadieron para que el complejo formara cristales.

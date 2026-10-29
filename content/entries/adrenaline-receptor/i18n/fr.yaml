@@ -1,0 +1,70 @@
+title: Récepteur de l’adrénaline
+subtitle: Le récepteur qui perçoit l’adrénaline hors de la cellule et active une protéine G à l’intérieur
+habitat: Membrane cellulaire · voies respiratoires, vaisseaux sanguins et muscles
+wonder:
+  text: Environ un tiers de tous les médicaments approuvés aux États-Unis agissent sur des récepteurs de cette famille, les récepteurs couplés aux protéines G.
+variants:
+  human:
+    label: Récepteur humain avec sa protéine G
+views:
+  side:
+    label: Vue de côté
+  receptor-slice:
+    label: Coupe à travers le récepteur
+parts:
+  receptor:
+    name: récepteur β₂-adrénergique
+    short: récepteur
+    note: Sept hélices qui traversent la membrane cellulaire
+  agonist:
+    name: agoniste (remplaçant de l’adrénaline)
+    short: agoniste
+    note: Le BI-167107, une molécule de laboratoire qui se fixe dans la poche de l’adrénaline et active le récepteur
+  g-alpha-gtpase:
+    name: domaine GTPase de Gα
+    short: Gα GTPase
+    note: Fixe le GTP ou le GDP ; c’est un parent de Ras
+  g-alpha-helical:
+    name: domaine hélicoïdal de Gα
+    short: Gα hélicoïdal
+    note: Écarté du domaine GTPase, il ouvre la poche du nucléotide
+  g-beta:
+    name: Gβ
+    note: Gβ et Gγ restent toujours ensemble, en paire
+  g-gamma:
+    name: Gγ
+    note: Dans les cellules, une queue lipidique de Gγ attache la protéine G à la membrane
+  t4-lysozyme:
+    name: lysozyme de T4 (ajout de laboratoire)
+    short: lysozyme de T4
+    note: Une enzyme de virus, fixée au bout extérieur du récepteur pour aider à former des cristaux ; elle ne fait pas partie du signal
+  nanobody:
+    name: nanocorps (ajout de laboratoire)
+    short: nanocorps
+    note: Un petit anticorps de lama qui a maintenu la protéine G assemblée pour le cristal ; il ne fait pas partie du signal
+stats:
+  height:
+    label: Hauteur
+  g_protein_subunits:
+    label: Sous-unités de la protéine G
+tour:
+  a-message-at-the-surface:
+    title: Un message à la surface
+    text: 'L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}.'
+    predict:
+      question: L’adrénaline apporte son message à une cellule. Où la molécule d’adrénaline finit-elle ?
+      options:
+      - Dans la cellule, où elle active des enzymes
+      - Dans une poche du récepteur ouverte vers l’extérieur de la cellule
+      - Dans la protéine G
+      - Dans le noyau, où elle active des gènes
+      reveal: 'Elle reste dehors. L’adrénaline se fixe dans une poche ouverte vers l’extérieur de la cellule et ne traverse jamais la membrane. En se fixant, elle change la forme du récepteur, et ce changement atteint l’intérieur, où attend la protéine G. Les hormones stéroïdes sont différentes : elles, elles traversent la membrane.'
+  across-the-membrane:
+    title: À travers la membrane
+    text: 'Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane.'
+  prying-it-open:
+    title: Ouvrir la protéine G
+    text: 'En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc.'
+  lab-add-ons:
+    title: L’aide du laboratoire
+    text: Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux.

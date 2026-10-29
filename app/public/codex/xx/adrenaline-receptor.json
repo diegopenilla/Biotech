@@ -1,0 +1,267 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.signaling.label",
+   "types.membrane.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.receptor-slice.label",
+   "parts.receptor.name",
+   "parts.receptor.short",
+   "parts.receptor.note",
+   "parts.agonist.name",
+   "parts.agonist.short",
+   "parts.agonist.note",
+   "parts.g-alpha-gtpase.name",
+   "parts.g-alpha-gtpase.short",
+   "parts.g-alpha-gtpase.note",
+   "parts.g-alpha-helical.name",
+   "parts.g-alpha-helical.short",
+   "parts.g-alpha-helical.note",
+   "parts.g-beta.name",
+   "parts.g-beta.note",
+   "parts.g-gamma.name",
+   "parts.g-gamma.note",
+   "parts.t4-lysozyme.name",
+   "parts.t4-lysozyme.short",
+   "parts.t4-lysozyme.note",
+   "parts.nanobody.name",
+   "parts.nanobody.short",
+   "parts.nanobody.note",
+   "stats.height.label",
+   "stats.g_protein_subunits.label",
+   "tour.a-message-at-the-surface.title",
+   "tour.a-message-at-the-surface.text",
+   "tour.a-message-at-the-surface.predict.question",
+   "tour.a-message-at-the-surface.predict.options.0",
+   "tour.a-message-at-the-surface.predict.options.1",
+   "tour.a-message-at-the-surface.predict.options.2",
+   "tour.a-message-at-the-surface.predict.options.3",
+   "tour.a-message-at-the-surface.predict.reveal",
+   "tour.across-the-membrane.title",
+   "tour.across-the-membrane.text",
+   "tour.prying-it-open.title",
+   "tour.prying-it-open.text",
+   "tour.lab-add-ons.title",
+   "tour.lab-add-ons.text",
+   "facts.b2ar_gs_complex.statement",
+   "facts.gpcr_drugs.statement",
+   "related.ras.title",
+   "related.protein-kinase-a.title",
+   "related.calmodulin.title"
+  ]
+ },
+ "id": "adrenaline-receptor",
+ "number": 130,
+ "title": "⦃Ádŕéñálíñé ŕéçépţóŕ~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé ŕéçépţóŕ ţháţ šéñšéš ádŕéñálíñé óúţšídé á çéll áñd šwíţçhéš óñ á G pŕóţéíñ íñšídé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "⦃Çéll šígñálíñg~~~~~~⦄"
+  },
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ábóúţ á ţhíŕd óf áll médíçíñéš áppŕóvéd íñ ţhé ÚŠ áçţ óñ ŕéçépţóŕš óf ţhíš fámílý, ţhé G-pŕóţéíñ-çóúpléd ŕéçépţóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "gpcr_drugs"
+ },
+ "habitat": "⦃Çéll mémbŕáñé · áíŕwáýš, blóód véššélš áñd múšçlé~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "⦃Ŕáš~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "⦃Pŕóţéíñ kíñášé Á~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "⦃Çálmódúlíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ ŕéçépţóŕ wíţh íţš G pŕóţéíñ~~~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "3SN6",
+   "pack": "packs/adrenaline-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "receptor",
+   "name": "⦃β₂ ádŕéñéŕgíç ŕéçépţóŕ~~~~~~~~~⦄",
+   "short": "⦃ŕéçépţóŕ~~~~⦄",
+   "note": "⦃Šévéñ hélíçéš ţháţ çŕóšš ţhé çéll mémbŕáñé~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3e8e7e"
+  },
+  {
+   "id": "agonist",
+   "name": "⦃ágóñíšţ (ádŕéñálíñé šţáñd-íñ)~~~~~~~~~~~~⦄",
+   "short": "⦃ágóñíšţ~~~⦄",
+   "note": "⦃BÍ-167107, á láb-mádé móléçúlé ţháţ bíñdš íñ ádŕéñálíñé'š póçkéţ áñd šwíţçhéš ţhé ŕéçépţóŕ óñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e4572e"
+  },
+  {
+   "id": "g-alpha-gtpase",
+   "name": "⦃Gα GŢPášé dómáíñ~~~~~~~⦄",
+   "short": "⦃Gα GŢPášé~~~~⦄",
+   "note": "⦃Bíñdš GŢP óŕ GDP; á ŕéláţívé óf Ŕáš~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "g-alpha-helical",
+   "name": "⦃Gα hélíçál dómáíñ~~~~~~~⦄",
+   "short": "⦃Gα hélíçál~~~~⦄",
+   "note": "⦃Šwúñg áwáý fŕóm ţhé GŢPášé dómáíñ, ópéñíñg ţhé ñúçléóţídé póçkéţ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f5cf9f"
+  },
+  {
+   "id": "g-beta",
+   "name": "⦃Gβ~⦄",
+   "short": null,
+   "note": "⦃Gβ áñd Gγ šţáý ţógéţhéŕ áš á páíŕ~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8c86c8"
+  },
+  {
+   "id": "g-gamma",
+   "name": "⦃Gγ~⦄",
+   "short": null,
+   "note": "⦃Íñ çéllš, á lípíd ţáíl óñ Gγ hóldš ţhé G pŕóţéíñ ţó ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d77a9c"
+  },
+  {
+   "id": "t4-lysozyme",
+   "name": "⦃Ţ4 lýšózýmé (láb ádd-óñ)~~~~~~~~~~⦄",
+   "short": "⦃Ţ4 lýšózýmé~~~~~⦄",
+   "note": "⦃Á víŕúš éñzýmé fúšéd ţó ţhé ŕéçépţóŕ'š óúţéŕ éñd ţó hélp çŕýšţálš fóŕm; ñóţ páŕţ óf ţhé šígñál~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#bab3a6"
+  },
+  {
+   "id": "nanobody",
+   "name": "⦃ñáñóbódý (láb ádd-óñ)~~~~~~~~~⦄",
+   "short": "⦃ñáñóbódý~~~~⦄",
+   "note": "⦃Á šmáll llámá áñţíbódý ţháţ héld ţhé G pŕóţéíñ ţógéţhéŕ fóŕ ţhé çŕýšţál; ñóţ páŕţ óf ţhé šígñál~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#bab3a6"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "g_protein_subunits",
+   "label": "⦃G-pŕóţéíñ šúbúñíţš~~~~~~~~⦄",
+   "measure": "g_protein_subunits",
+   "fact": "b2ar_gs_complex"
+  }
+ ],
+ "facts": {
+  "b2ar_gs_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "g_protein_subunits",
+   "statement": "⦃Ţhé çŕýšţál šţŕúçţúŕé óf ţhé ágóñíšţ-bóúñd β2 ádŕéñéŕgíç ŕéçépţóŕ wíţh ţhé ñúçléóţídé-fŕéé Gš héţéŕóţŕíméŕ (Gαš, Gβ áñd Gγ) šhówš á 14 Å óúţwáŕd móvéméñţ óf ţhé çýţóplášmíç éñd óf ţŕáñšmémbŕáñé hélíx 6 áñd á láŕgé díšpláçéméñţ óf Gαš'š α-hélíçál dómáíñ fŕóm íţš Ŕáš-líké GŢPášé dómáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rasmussen SGF, DeVree BT, Zou Y, Kruse AC, Chung KY, Kobilka TS, Thian FS, Chae PS, Pardon E, Calinski D, Mathiesen JM, Shah STA, Lyons JA, Caffrey M, Gellman SH, Steyaert J, Skiniotis G, Weis WI, Sunahara RK, Kobilka BK (2011) Crystal structure of the β2 adrenergic receptor–Gs protein complex. Nature 477:549–555.",
+    "doi": "10.1038/nature10361",
+    "pmid": 21772288
+   }
+  },
+  "gpcr_drugs": {
+   "statement": "⦃475 dŕúgš, ábóúţ 34% óf áll dŕúgš áppŕóvéd bý ţhé ÚŠ Fóód áñd Dŕúg Ádmíñíšţŕáţíóñ, áçţ óñ 108 dífféŕéñţ G-pŕóţéíñ-çóúpléd ŕéçépţóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017) Trends in GPCR drug discovery: new agents, targets and indications. Nat Rev Drug Discov 16:829–842.",
+    "doi": "10.1038/nrd.2017.178",
+    "pmid": 29075003
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "receptor-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé ŕéçépţóŕ~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-message-at-the-surface",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á méššágé áţ ţhé šúŕfáçé~~~~~~~~~~⦄",
+   "text": "⦃Ádŕéñálíñé ţéllš ýóúŕ çéllš ţó géţ ŕéádý fóŕ áçţíóñ. Ţhíš çŕýšţál çáúghţ íţš ŕéçépţóŕ, ţhé {receptor}, šwíţçhéd óñ bý áñ {agonist}, á láb-mádé šţáñd-íñ fóŕ ádŕéñálíñé. Ţhé ŕéçépţóŕ gŕípš íţš páŕţñéŕ, á G pŕóţéíñ mádé óf ţhŕéé šúbúñíţš: {g-alpha-gtpase|Gα}, {g-beta} áñd {g-gamma}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ádŕéñálíñé bŕíñgš íţš méššágé ţó á çéll. Whéŕé dóéš ţhé ádŕéñálíñé móléçúlé éñd úp?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íñšídé ţhé çéll, whéŕé íţ šwíţçhéš óñ éñzýméš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íñ á póçkéţ óf ţhé ŕéçépţóŕ ţháţ ópéñš ţó ţhé óúţšídé óf ţhé çéll~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íñšídé ţhé G pŕóţéíñ~~~~~~~~⦄",
+     "⦃Íñ ţhé ñúçléúš, whéŕé íţ ţúŕñš géñéš óñ~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţ šţáýš óúţšídé. Ádŕéñálíñé bíñdš íñ á póçkéţ ţháţ ópéñš ţó ţhé óúţšídé óf ţhé çéll áñd ñévéŕ çŕóššéš ţhé mémbŕáñé. Bíñdíñg çháñgéš ţhé ŕéçépţóŕ'š šhápé, áñd ţháţ çháñgé ŕéáçhéš ţhé íñšídé, whéŕé ţhé G pŕóţéíñ wáíţš. Šţéŕóíd hóŕmóñéš áŕé dífféŕéñţ: ţhéý dó çŕóšš ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "7d5f7d876cc7"
+   }
+  },
+  {
+   "id": "across-the-membrane",
+   "view": "receptor-slice",
+   "lod": 0,
+   "title": "⦃Áçŕóšš ţhé mémbŕáñé~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé ŕéçépţóŕ: ţhé {agonist} šíţš íñ á póçkéţ ñéáŕ ţhé óúţéŕ šúŕfáçé. Áţ íţš bóţţóm, ţhé lášţ hélíx óf {g-alpha-gtpase|Gα} púšhéš íñţó á çávíţý ţháţ ópéñéd íñšídé ţhé ŕéçépţóŕ whéñ óñé óf íţš hélíçéš šwúñg óúţwáŕd bý 14 Å. Ñóţhíñg páššéš ţhŕóúgh: á çháñgé óf šhápé çáŕŕíéš ţhé méššágé áçŕóšš ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "prying-it-open",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Pŕýíñg ţhé G pŕóţéíñ ópéñ~~~~~~~~~~⦄",
+   "text": "⦃Ţhé ŕéçépţóŕ'š gŕíp šwíñgš ţhé {g-alpha-helical} áwáý fŕóm ţhé {g-alpha-gtpase}, ópéñíñg ţhé póçkéţ whéŕé GDP šáţ: ţhíš çŕýšţál hóldš ñó ñúçléóţídé áţ áll. Íñ ţhé çéll, GŢP móvéš íñ ñéxţ, áñd Gα góéš óff ţó šwíţçh óñ ádéñýlýl çýçlášé, ţhé éñzýmé ţháţ mákéš ţhé méššéñgéŕ çÁMP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "lab-add-ons",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Hélp fŕóm ţhé láb~~~~~~~⦄",
+   "text": "⦃Ţwó páŕţš óf ţhíš çŕýšţál áŕé ñóţ páŕţ óf ţhé šígñál. Ţhé {t4-lysozyme} íš á šmáll víŕúš éñzýmé fúšéd ţó ţhé ŕéçépţóŕ'š óúţéŕ éñd, áñd ţhé {nanobody} íš á ţíñý llámá áñţíbódý ţháţ héld ţhé G pŕóţéíñ ţógéţhéŕ. Bóţh wéŕé áddéd šó ţháţ ţhé çómpléx wóúld fóŕm çŕýšţálš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}
