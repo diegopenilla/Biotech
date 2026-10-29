@@ -13,13 +13,15 @@
 **Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting). Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`).
 
 **URL state:**
-- The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`.
+- The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`, plus `cut=nx,ny,nz,w` (only while a cut is on) and `look=illustration` (only when not shaded). A `?view=` query drops the hash's `cam` and `cut`.
 - Query flags are in `state/params.ts`. `entryHref(id)` keeps the flags, including `lang`.
 - Entry changes are full page loads; there is no router yet.
 
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
-**Store:** view state (variant, view, lod, cam), stop, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
+**Store:** view state (variant, view, lod, cam, `cut`), `look`, stop, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
+- `cut: [nx, ny, nz, w] | null` (`render/cut.ts`): spheres with `dot(xyz, n) > w` are removed, n pointing at the camera. Reset and tour stops clear it; `setView` keeps it (re-aimed, below).
+- `look: "shaded" | "illustration"`: a preference, so Reset and tour stops leave it alone.
 - `select(part)` records a discovery and starts a journal card.
 - `answer()` records the first answer to a stop's question, keyed by `predict.key`, a hash of the English.
 - `grade()` moves a card between Leitner boxes. Intervals: 0, 1, 3, 7, 21 days.
@@ -42,7 +44,13 @@
   - **`LanguageMenu.tsx`:** one button (`.lang-button`, globe + current language, "+ second" when bilingual) opening `.lang-panel`: language links (`a[data-lang]`, reload keeping the hash) and "Also show part names in" radio chips (`.lang-chips input[value]`, `""` = off) for bilingual mode. Escape and a click elsewhere close it.
   - ≤ 900 px the breadcrumb stacks (chapter over entry, both ellipsized); ≤ 640 px the wordmark and the Contents label become screen-reader only and the language shows as a code (DE +ES).
 - `.page-left`: the `Ledger`.
-- `.page-right`: the `Specimen` canvas, with `ControlsDock` and `OrbitStrip`. The dock is one row: `.dock-view` (variant and detail segmented controls) on the left, `.dock-tools` on the right (Reset view, then icon buttons Key, Copy link, VR with `data-action` and translated `aria-label`s; the colour key drops below). Clicks pass through the empty middle to the model. On phones `.dock-view` scrolls sideways.
+- `.page-right`: the `Specimen` canvas, with `ControlsDock` and `OrbitStrip`. The dock is one row:
+  - `.dock-view` on the left: segmented controls (`.seg`, radiogroups) for the variant (named "Form" when every variant has the same `organism`, otherwise "Organism"), the detail (Atoms / Residues) and the style (`.seg-icons`, `button[data-look=shaded|illustration]`, icon-only with translated `aria-label`s);
+  - `.dock-tools` on the right: Reset view, then icon buttons Cut, Key, Copy link, VR (`data-action=cut|key|copy|vr`, translated `aria-label`s; Cut is `aria-pressed`; the colour key drops below).
+  - Clicks pass through the empty middle to the model. On phones `.dock-view` scrolls sideways.
+- **The cut:** the Cut tool sets a plane perpendicular to the current view, halfway in. While it is on, `CutBar` (`.cut-bar`, a `<label>` around an `<input type=range>` 0–95, "Cut depth", `aria-valuetext` "45% cut away") sits at the foot of the canvas: bottom-right on desktops (opposite the scale ruler), centred on phones; it lies below the label columns' margin, so it never covers a label. `Specimen`'s `overlay` prop draws it inside the stage.
+- **Framing reserve:** `Specimen` measures the dock (top) and the scale ruler or the cut slider's row (bottom) and passes `frame` to `Scene`. Presets fit the model into the free band (`presetPose(…, heightShare)`, the ortho zoom likewise) and a camera view offset centres it there, so tall models (DNA side) clear the controls. `?ui=0` has no reserve.
+- **Styles:** `Specimen.impostorStyle()`. Shaded: AO, facing shade, chain-interface darkening, depth fog, ink halo. Illustration: flat colour plus the ink halo. `?flat=1` (fidelity tests) wins over both: flat colour, no halo. Slab views and cuts are always drawn without AO and shade.
 - On phones (≤ 900 px) the specimen sits on top and the ledger is a bottom sheet.
 - Icons are inline SVG in `icons.tsx` (decorative; the control carries the name).
 
@@ -61,11 +69,15 @@ Other components:
 - **`Contents.tsx`:** a `<dialog>` listing the codex's units (`section.contents-unit[data-unit]`, h3 "Unit N · title", "n of m ready") and their chapters (`section.contents-group[data-group]`, h4 + one-line summary), with a unit rail (`nav.unit-rail`, `button[data-unit]`; a sticky column on desktop, a sideways-scrolling row of chips ≤ 900 px; hidden while searching); or flat groups by curriculum framework ("Browse by", h3). Groups come from `nav.ts` (`unitGroups`, `chapterGroups`, `curriculumGroups`). Ready entries are responsive cards (`a.entry-card[data-entry]`, titles wrap and hyphenate); locked ones are quiet chips (`li.entry-locked[data-entry]`). The open entry has `aria-current="page"`, its group `.contents-group.here`, its unit `.contents-unit.here` (and `aria-current="location"` in the rail), and each group and card shows parts found (`progress.discovered`). The head (title, search, browse by) is sticky. Search is accent-folded and matches numbers. Opening scrolls to the current entry, or to a chapter (`ContentsHandle.open(id)`).
 - **`LeaderLabels.tsx` + `labels.ts`:** an SVG overlay. `fitLabel` tries the full name, then `short`, then two lines, then 85%, then an ellipsis. The layout stacks labels by measured height and untangles crossing leaders. Column width is fixed (176 px, or 112 px under 560 px), because camera framing reserves it (`Scene.tsx`).
 - **`Scene.tsx`:** three.js/R3F, sphere impostors, picking, camera rig, XR. Labels are off in XR, and there is no in-scene text yet.
+  - **Clip:** `cut ?? spec.clip` is the one plane used for drawing (`SpherePackMesh`), picking (`pickSphere`) and label anchors (`placeAnchors`), so labels and clicks work on the cut face. Labels hide when it changes and re-ink once still.
+  - **`CutAim`:** whenever the camera turns (orbit, flight to a study, keyboard), the cut is re-aimed along the new view at the same depth (`render/cut.ts reaim`). The first placement is not a turn, so a cut from a link stays exactly as shared.
+  - **Cross-dissolve (`useCrossFade`):** a new layer (`molecule.path|lod`) dissolves in over 250 ms while the outgoing mesh stays mounted; both draw complementary halves of a 4×4 Bayer screen-door (`render/impostor/dither.glsl`, `uFade`, `uFadeOut`, `discard` on `gl_FragCoord`), so it needs no blending or MSAA. The outgoing layer is never picked; Probe and labels use only the incoming molecule. Each molecule has its own colour table (`Specimen`), so a fading variant keeps its colours. Instant under reduced motion. `ReadySignal` waits for flights and dissolves.
+  - `__atlas.pick(x, y)` returns the part under canvas px; `__atlas.pickHit(x, y)` also returns the residue bead hit (Å).
 
 ## i18n (`i18n/`)
 
 - `t(key, vars)`. Messages support `{name}` and `{n, plural, one {# x} other {# xs}}`. Keys are typed from `catalogs/en.json`; other catalogs load lazily.
-- `format.ts`: `formatNumber`, `quantity(v, "nm")` (no-break space; narrow in French), `formatRange`, `paddedNumber`, `fold`.
+- `format.ts`: `formatNumber`, `quantity(v, "nm")` (no-break space; narrow in French), `formatRange`, `formatPercent`, `paddedNumber`, `fold`.
 - **New strings:**
   - Add them to `en.json` AND `es`, `pt-BR`, `fr`, `de`, translated and reviewed; the test checks every catalog has every key.
   - Never put molecule words in catalogs.
@@ -79,11 +91,11 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 
 | Spec | Checks |
 |---|---|
-| `codex.spec.ts` | the molecule-code guard; labels; linking; selection; hash; keyboard; Contents; second entry |
+| `codex.spec.ts` | the molecule-code guard; labels; linking; selection; hash; the cut (picked on its face, re-aimed by a turn, `cut=` round trip); drawing style; keyboard; Contents; second entry |
 | `nav.spec.ts` | previous/next through the reading order; breadcrumb; Contents titles never overlap (de, xx; 1440 and 390 px); nothing wider than a 390 px phone |
-| `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98); role colours; outlines |
-| `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`); phone layout; emulated VR |
-| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit; each language; language control; bilingual on/off; browse by unit; provenance |
+| `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98), whole and with an arbitrary cut; role colours; outlines |
+| `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`), each entry in Illustration (`*-illustration`), cuts (`*-cut`); phone layout with and without the cut (`phone`, `phone-cut`); emulated VR |
+| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
 | `journal.spec.ts` | slips; migration and corrupt backup; review cards (frozen clock); first answer + teacher page; export/import |
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers` |
 | `schema.spec.ts` | the JSON Schema export is fresh |
@@ -95,5 +107,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Still open:
 - Contents cards can't say "3 of 9 parts found": the index has no part count per entry (it would need a field in `atlas.codex/3`).
 - Previous/next are icon buttons (named by their tooltip and `aria-label`); there is no keyboard shortcut for them.
+- The drawing style lives only in the hash, so it is not carried to another entry (`entryHref` starts a fresh hash); remembering it needs a `settings` field in `state/progress.ts`.
+- A cut removes whole spheres (centre beyond the plane), so its face is the bumpy layer of atoms just behind the plane, not a sliced surface.
 
 Keep while changing the chrome: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.
