@@ -1,0 +1,201 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "ras",
+ "number": 131,
+ "title": "Ras",
+ "subtitle": "The molecular switch that tells a cell to grow and divide",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Cell signaling"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "In 1982, a human bladder tumour was traced to one changed amino acid in Ras: glycine 12 had become valine.",
+  "fact": "ras_g12v_bladder"
+ },
+ "habitat": "Inner face of the cell membrane · animals and fungi",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Adrenaline receptor",
+   "status": "locked"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Protein kinase A",
+   "status": "locked"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Cyclin and Cdk",
+   "status": "locked"
+  },
+  {
+   "id": "p53",
+   "number": 152,
+   "title": "p53",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human H-Ras, switched on",
+   "organism": "homo_sapiens",
+   "pdb": "5P21",
+   "pack": "packs/ras/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "name": "Ras (G domain)",
+   "short": "Ras",
+   "note": "The part that binds GTP; the tail that anchors Ras to the membrane is not in this crystal",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "switch-1",
+   "name": "switch I",
+   "short": null,
+   "note": "A loop that changes shape when GTP becomes GDP",
+   "label": true,
+   "color": "#3d7cc9"
+  },
+  {
+   "id": "switch-2",
+   "name": "switch II",
+   "short": null,
+   "note": "A loop and helix that change shape when GTP becomes GDP",
+   "label": true,
+   "color": "#8a55b8"
+  },
+  {
+   "id": "hotspots",
+   "name": "cancer hotspots",
+   "short": null,
+   "note": "Glycine 12, glycine 13 and glutamine 61: the amino acids most often changed in cancer",
+   "label": true,
+   "color": "#9e1b32"
+  },
+  {
+   "id": "gtp",
+   "name": "GppNHp (GTP look-alike)",
+   "short": "GppNHp",
+   "note": "A copy of GTP that Ras splits only very slowly, so it stays switched on",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "magnesium",
+   "name": "magnesium ion",
+   "short": null,
+   "note": "Mg²⁺: helps hold the phosphates of the GTP",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ras_nucleotides",
+   "label": "GTP look-alikes bound",
+   "measure": "ras_nucleotides",
+   "fact": "ras_gppnhp"
+  }
+ ],
+ "facts": {
+  "ras_g12v_bladder": {
+   "statement": "The oncogene of T24 human bladder carcinoma cells differs from the normal gene by a single point mutation, which puts valine instead of glycine at amino acid 12 of the Ras (p21) protein; this one change is enough to make the gene transforming.",
+   "source": {
+    "citation": "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152.",
+    "doi": "10.1038/300149a0",
+    "pmid": 7133135
+   }
+  },
+  "ras_gppnhp": {
+   "value": 1,
+   "unit": "count",
+   "measure": "ras_nucleotides",
+   "statement": "H-Ras p21 was crystallized bound to the slowly hydrolysing GTP analogue GppNp, with its magnesium ion, and the structure refined at 1.35 Å resolution.",
+   "source": {
+    "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
+    "doi": "10.1002/j.1460-2075.1990.tb07409.x",
+    "pmid": 2196171
+   }
+  }
+ },
+ "default_view": "top",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  },
+  {
+   "id": "gtp-slice",
+   "label": "Slice through the GTP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-switch",
+   "view": "top",
+   "lod": 0,
+   "title": "A switch for growth",
+   "text": "Ras passes \"grow and divide\" signals from receptors at the cell surface towards the nucleus. It is a switch: ON while it holds GTP, OFF once it holds GDP. Here it holds {gtp|GppNHp}, a GTP look-alike, so it is caught ON, with its {switch-1} and {switch-2} closed around the end of the GTP."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "gtp-slice",
+   "lod": 0,
+   "title": "Inside the pocket",
+   "text": "Sliced through the pocket: the {gtp|GTP look-alike} lies in a groove, its three phosphates held by a loop of Ras and by a {magnesium|magnesium ion}. Both switches touch the last phosphate. When Ras splits that phosphate off, leaving GDP, the switches go slack: the OFF shape."
+  },
+  {
+   "id": "switching-off",
+   "view": "front",
+   "lod": 0,
+   "title": "Switching off",
+   "text": "On its own, Ras splits GTP slowly. Helper proteins called GAPs speed it up, so each \"grow\" signal stops in time. The {hotspots} sit right beside the GTP.",
+   "predict": {
+    "question": "Many cancers carry a Ras with one hotspot amino acid changed. What does the change do?",
+    "options": [
+     "Ras can no longer bind GTP, so it stops working",
+     "Ras gets stuck ON, because it can no longer split its GTP well",
+     "The cell makes far more Ras than usual",
+     "Ras leaves the cell and signals to its neighbours"
+    ],
+    "answer": 1,
+    "reveal": "Stuck ON. A change at glycine 12, glycine 13 or glutamine 61 keeps Ras from splitting its GTP quickly, even with the help of GAPs, so it keeps telling the cell to divide. A cancer-causing version of Ras is not broken: it is a switch that will not turn off.",
+    "key": "2c06cf3cac65"
+   }
+  }
+ ]
+}

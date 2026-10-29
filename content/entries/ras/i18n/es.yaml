@@ -1,0 +1,59 @@
+title: Ras
+subtitle: El interruptor molecular que le dice a una célula que crezca y se divida
+habitat: Cara interna de la membrana celular · animales y hongos
+wonder:
+  text: 'En 1982, un tumor de vejiga humano se atribuyó a un solo aminoácido cambiado en Ras: la glicina 12 se había vuelto valina.'
+variants:
+  human:
+    label: H-Ras humana, encendida
+views:
+  front:
+    label: De frente
+  top:
+    label: Desde arriba
+  gtp-slice:
+    label: Corte por el GTP
+parts:
+  ras-body:
+    name: Ras (dominio G)
+    short: Ras
+    note: La parte que une el GTP; la cola que ancla Ras a la membrana no está en este cristal
+  switch-1:
+    name: switch I
+    note: Un bucle que cambia de forma cuando el GTP pasa a GDP
+  switch-2:
+    name: switch II
+    note: Un bucle y una hélice que cambian de forma cuando el GTP pasa a GDP
+  hotspots:
+    name: puntos calientes del cáncer
+    note: 'Glicina 12, glicina 13 y glutamina 61: los aminoácidos que más a menudo cambian en el cáncer'
+  gtp:
+    name: GppNHp (imitador del GTP)
+    short: GppNHp
+    note: Una copia del GTP que Ras rompe muy despacio, así que se queda encendida
+  magnesium:
+    name: ion magnesio
+    note: 'Mg²⁺: ayuda a sujetar los fosfatos del GTP'
+stats:
+  height:
+    label: Altura
+  ras_nucleotides:
+    label: Imitadores del GTP unidos
+tour:
+  a-switch:
+    title: Un interruptor para crecer
+    text: 'Ras transmite señales de «crece y divídete» desde los receptores de la superficie celular hacia el núcleo. Es un interruptor: encendido mientras sujeta GTP, apagado cuando sujeta GDP. Aquí sujeta {gtp|GppNHp}, un imitador del GTP, así que está atrapada encendida, con su {switch-1} y su {switch-2} cerrados sobre el extremo del GTP.'
+  inside-the-pocket:
+    title: Dentro del bolsillo
+    text: 'Cortado por el bolsillo: el {gtp|imitador del GTP} está en un surco, con sus tres fosfatos sujetos por un bucle de Ras y por un {magnesium|ion magnesio}. Los dos switches tocan el último fosfato. Cuando Ras corta ese fosfato y deja GDP, los switches se aflojan: es la forma apagada.'
+  switching-off:
+    title: Apagarse
+    text: Por sí sola, Ras rompe el GTP despacio. Unas proteínas ayudantes llamadas GAP lo aceleran, para que cada señal de «crece» se detenga a tiempo. Los {hotspots} están justo al lado del GTP.
+    predict:
+      question: Muchos cánceres llevan una Ras con un aminoácido de un punto caliente cambiado. ¿Qué hace ese cambio?
+      options:
+      - Ras ya no puede unir GTP, así que deja de funcionar
+      - Ras se queda atascada encendida, porque ya no puede romper bien su GTP
+      - La célula fabrica mucha más Ras de lo normal
+      - Ras sale de la célula y avisa a sus vecinas
+      reveal: 'Atascada encendida. Un cambio en la glicina 12, la glicina 13 o la glutamina 61 impide que Ras rompa su GTP con rapidez, incluso con la ayuda de las GAP, así que sigue diciéndole a la célula que se divida. Una Ras que causa cáncer no está rota: es un interruptor que no se apaga.'

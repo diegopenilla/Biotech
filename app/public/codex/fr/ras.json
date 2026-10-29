@@ -1,0 +1,201 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "ras",
+ "number": 131,
+ "title": "Ras",
+ "subtitle": "L’interrupteur moléculaire qui dit à une cellule de grandir et de se diviser",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Signalisation cellulaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "En 1982, une tumeur de la vessie humaine a été attribuée à un seul acide aminé changé dans Ras : la glycine 12 était devenue une valine.",
+  "fact": "ras_g12v_bladder"
+ },
+ "habitat": "Face interne de la membrane cellulaire · animaux et champignons",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Récepteur de l’adrénaline",
+   "status": "locked"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Protéine kinase A",
+   "status": "locked"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Cycline et Cdk",
+   "status": "locked"
+  },
+  {
+   "id": "p53",
+   "number": 152,
+   "title": "p53",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "H-Ras humaine, allumée",
+   "organism": "homo_sapiens",
+   "pdb": "5P21",
+   "pack": "packs/ras/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "name": "Ras (domaine G)",
+   "short": "Ras",
+   "note": "La partie qui fixe le GTP ; la queue qui ancre Ras à la membrane n’est pas dans ce cristal",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "switch-1",
+   "name": "switch I",
+   "short": null,
+   "note": "Une boucle qui change de forme quand le GTP devient du GDP",
+   "label": true,
+   "color": "#3d7cc9"
+  },
+  {
+   "id": "switch-2",
+   "name": "switch II",
+   "short": null,
+   "note": "Une boucle et une hélice qui changent de forme quand le GTP devient du GDP",
+   "label": true,
+   "color": "#8a55b8"
+  },
+  {
+   "id": "hotspots",
+   "name": "points chauds du cancer",
+   "short": null,
+   "note": "Glycine 12, glycine 13 et glutamine 61 : les acides aminés le plus souvent modifiés dans les cancers",
+   "label": true,
+   "color": "#9e1b32"
+  },
+  {
+   "id": "gtp",
+   "name": "GppNHp (imitation du GTP)",
+   "short": "GppNHp",
+   "note": "Une copie du GTP que Ras coupe très lentement, si bien qu’elle reste allumée",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "magnesium",
+   "name": "ion magnésium",
+   "short": null,
+   "note": "Mg²⁺ : aide à tenir les phosphates du GTP",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ras_nucleotides",
+   "label": "Imitations du GTP fixées",
+   "measure": "ras_nucleotides",
+   "fact": "ras_gppnhp"
+  }
+ ],
+ "facts": {
+  "ras_g12v_bladder": {
+   "statement": "L’oncogène des cellules de carcinome de vessie humain T24 diffère du gène normal par une seule mutation ponctuelle, qui place une valine au lieu d’une glycine en position 12 de la protéine Ras (p21) ; ce seul changement suffit à rendre le gène transformant.",
+   "source": {
+    "citation": "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152.",
+    "doi": "10.1038/300149a0",
+    "pmid": 7133135
+   }
+  },
+  "ras_gppnhp": {
+   "value": 1,
+   "unit": "count",
+   "measure": "ras_nucleotides",
+   "statement": "La protéine H-Ras p21 a été cristallisée liée au GppNp, un analogue du GTP hydrolysé très lentement, avec son ion magnésium, et la structure a été affinée à 1,35 Å de résolution.",
+   "source": {
+    "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
+    "doi": "10.1002/j.1460-2075.1990.tb07409.x",
+    "pmid": 2196171
+   }
+  }
+ },
+ "default_view": "top",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  },
+  {
+   "id": "gtp-slice",
+   "label": "Coupe à travers le GTP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-switch",
+   "view": "top",
+   "lod": 0,
+   "title": "Un interrupteur pour grandir",
+   "text": "Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "gtp-slice",
+   "lod": 0,
+   "title": "Dans la poche",
+   "text": "Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte."
+  },
+  {
+   "id": "switching-off",
+   "view": "front",
+   "lod": 0,
+   "title": "S’éteindre",
+   "text": "Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP.",
+   "predict": {
+    "question": "Beaucoup de cancers portent une Ras dont un acide aminé de point chaud est changé. Que fait ce changement ?",
+    "options": [
+     "Ras ne peut plus fixer le GTP, donc elle ne fonctionne plus",
+     "Ras reste bloquée en position allumée, car elle ne coupe plus bien son GTP",
+     "La cellule fabrique beaucoup plus de Ras que d’habitude",
+     "Ras sort de la cellule et prévient ses voisines"
+    ],
+    "answer": 1,
+    "reveal": "Bloquée en position allumée. Un changement de la glycine 12, de la glycine 13 ou de la glutamine 61 empêche Ras de couper rapidement son GTP, même avec l’aide des GAP : elle continue donc de dire à la cellule de se diviser. Une Ras cancérigène n’est pas cassée : c’est un interrupteur qui ne s’éteint plus.",
+    "key": "2c06cf3cac65"
+   }
+  }
+ ]
+}

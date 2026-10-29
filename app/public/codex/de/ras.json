@@ -1,0 +1,201 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "ras",
+ "number": 131,
+ "title": "Ras",
+ "subtitle": "Der molekulare Schalter, der einer Zelle sagt: wachse und teile dich",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Zellkommunikation"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "1982 wurde ein menschlicher Blasentumor auf eine einzige veränderte Aminosäure in Ras zurückgeführt: Aus Glycin 12 war Valin geworden.",
+  "fact": "ras_g12v_bladder"
+ },
+ "habitat": "Innenseite der Zellmembran · Tiere und Pilze",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Adrenozeptor",
+   "status": "locked"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteinkinase A",
+   "status": "locked"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Cyclin und CDK",
+   "status": "locked"
+  },
+  {
+   "id": "p53",
+   "number": 152,
+   "title": "p53",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschliches H-Ras, eingeschaltet",
+   "organism": "homo_sapiens",
+   "pdb": "5P21",
+   "pack": "packs/ras/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "name": "Ras (G-Domäne)",
+   "short": "Ras",
+   "note": "Der Teil, der GTP bindet; der Schwanz, der Ras in der Membran verankert, fehlt in diesem Kristall",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "switch-1",
+   "name": "Switch I",
+   "short": null,
+   "note": "Eine Schleife, die ihre Form ändert, wenn aus GTP GDP wird",
+   "label": true,
+   "color": "#3d7cc9"
+  },
+  {
+   "id": "switch-2",
+   "name": "Switch II",
+   "short": null,
+   "note": "Eine Schleife und eine Helix, die ihre Form ändern, wenn aus GTP GDP wird",
+   "label": true,
+   "color": "#8a55b8"
+  },
+  {
+   "id": "hotspots",
+   "name": "Krebs-Hotspots",
+   "short": null,
+   "note": "Glycin 12, Glycin 13 und Glutamin 61: die Aminosäuren, die bei Krebs am häufigsten verändert sind",
+   "label": true,
+   "color": "#9e1b32"
+  },
+  {
+   "id": "gtp",
+   "name": "GppNHp (GTP-Nachahmer)",
+   "short": "GppNHp",
+   "note": "Eine GTP-Kopie, die Ras nur sehr langsam spaltet, sodass es eingeschaltet bleibt",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesiumion",
+   "short": null,
+   "note": "Mg²⁺: hilft, die Phosphate des GTP zu halten",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ras_nucleotides",
+   "label": "Gebundene GTP-Nachahmer",
+   "measure": "ras_nucleotides",
+   "fact": "ras_gppnhp"
+  }
+ ],
+ "facts": {
+  "ras_g12v_bladder": {
+   "statement": "Das Onkogen der menschlichen Blasenkarzinomzellen T24 unterscheidet sich vom normalen Gen durch eine einzige Punktmutation, die an Aminosäure 12 des Ras-Proteins (p21) Valin statt Glycin einbaut; diese eine Änderung reicht, damit das Gen Zellen transformiert.",
+   "source": {
+    "citation": "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152.",
+    "doi": "10.1038/300149a0",
+    "pmid": 7133135
+   }
+  },
+  "ras_gppnhp": {
+   "value": 1,
+   "unit": "count",
+   "measure": "ras_nucleotides",
+   "statement": "H-Ras p21 wurde mit dem langsam hydrolysierten GTP-Analogon GppNp und seinem Magnesiumion kristallisiert; die Struktur wurde bei 1,35 Å Auflösung verfeinert.",
+   "source": {
+    "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
+    "doi": "10.1002/j.1460-2075.1990.tb07409.x",
+    "pmid": 2196171
+   }
+  }
+ },
+ "default_view": "top",
+ "views": [
+  {
+   "id": "front",
+   "label": "Von vorn"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "gtp-slice",
+   "label": "Schnitt durch das GTP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-switch",
+   "view": "top",
+   "lod": 0,
+   "title": "Ein Schalter für Wachstum",
+   "text": "Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "gtp-slice",
+   "lod": 0,
+   "title": "In der Tasche",
+   "text": "Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form."
+  },
+  {
+   "id": "switching-off",
+   "view": "front",
+   "lod": 0,
+   "title": "Ausschalten",
+   "text": "Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP.",
+   "predict": {
+    "question": "Viele Krebsarten tragen ein Ras, bei dem eine Hotspot-Aminosäure verändert ist. Was bewirkt die Änderung?",
+    "options": [
+     "Ras kann kein GTP mehr binden und funktioniert nicht mehr",
+     "Ras bleibt auf AN hängen, weil es sein GTP nicht mehr gut spalten kann",
+     "Die Zelle stellt viel mehr Ras her als sonst",
+     "Ras verlässt die Zelle und gibt den Nachbarzellen Bescheid"
+    ],
+    "answer": 1,
+    "reveal": "Es bleibt auf AN hängen. Eine Änderung an Glycin 12, Glycin 13 oder Glutamin 61 hindert Ras daran, sein GTP schnell zu spalten, selbst mit Hilfe der GAPs, und so sagt es der Zelle weiter, sie solle sich teilen. Ein krebsauslösendes Ras ist nicht kaputt: Es ist ein Schalter, der nicht mehr ausgeht.",
+    "key": "2c06cf3cac65"
+   }
+  }
+ ]
+}
