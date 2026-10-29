@@ -1,0 +1,197 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "collagen",
+ "number": 101,
+ "title": "Collagène",
+ "subtitle": "La protéine en forme de corde de la peau, des tendons et des os",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Le collagène est la protéine la plus courante chez les animaux : environ un tiers de toutes les protéines de votre corps.",
+  "fact": "collagen_most_abundant"
+ },
+ "habitat": "Entre les cellules de la peau, des tendons, des os et du cartilage",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozyme",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Fibrille amyloïde",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "peptide",
+ "variants": [
+  {
+   "id": "peptide",
+   "label": "Un court peptide semblable au collagène, fabriqué en laboratoire",
+   "organism": "synthetic_construct",
+   "pdb": "1CGD",
+   "pack": "packs/collagen/peptide/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-1",
+   "name": "chaîne 1",
+   "short": null,
+   "note": "Ses prolines et hydroxyprolines ; ses glycines sont colorées à part",
+   "label": true,
+   "color": "#ef8466"
+  },
+  {
+   "id": "chain-2",
+   "name": "chaîne 2",
+   "short": null,
+   "note": "La même séquence, décalée d’un acide aminé",
+   "label": true,
+   "color": "#e9bb45"
+  },
+  {
+   "id": "chain-3",
+   "name": "chaîne 3",
+   "short": null,
+   "note": "La même encore, décalée d’un acide aminé de plus",
+   "label": true,
+   "color": "#6fbfae"
+  },
+  {
+   "id": "glycines",
+   "name": "glycines",
+   "short": null,
+   "note": "Un acide aminé sur trois dans chaque chaîne : le plus petit, avec un seul atome d’hydrogène pour chaîne latérale",
+   "label": true,
+   "color": "#b4c2d9"
+  },
+  {
+   "id": "alanines",
+   "name": "alanines",
+   "short": null,
+   "note": "Une par chaîne, à la place d’une glycine : l’alanine porte un groupe CH₃ là où la glycine a un atome d’hydrogène",
+   "label": true,
+   "color": "#d63384"
+  },
+  {
+   "id": "acetate",
+   "name": "ions acétate",
+   "short": null,
+   "note": "Issus de la solution où le cristal a poussé ; ils ne font pas partie du collagène",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longueur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chaînes",
+   "measure": "chain_count",
+   "fact": "collagen_triple_helix"
+  }
+ ],
+ "facts": {
+  "collagen_most_abundant": {
+   "statement": "Le collagène est la protéine la plus abondante chez les animaux ; chez l’humain, il représente un tiers des protéines totales.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_triple_helix": {
+   "value": 3,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "La triple hélice du collagène se définit par le surenroulement de trois chaînes polypeptidiques, chacune en conformation polyproline II ; ce peptide, (Pro-Hyp-Gly)4-Pro-Hyp-Ala-(Pro-Hyp-Gly)5, la montre à 1,85 Å de résolution.",
+   "source": {
+    "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
+    "doi": "10.1016/S0969-2126(01)00224-6",
+    "pmid": 8535783
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "lengthwise",
+   "label": "Coupe dans la longueur"
+  },
+  {
+   "id": "cross-section",
+   "label": "Coupe en travers de l’hélice"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Trois chaînes, une corde",
+   "text": "Trois chaînes, la {chain-1}, la {chain-2} et la {chain-3}, s’enroulent les unes autour des autres en une triple hélice. Ce modèle est un court morceau fabriqué en laboratoire : 30 acides aminés par chaîne et environ 9 nm de long. Une vraie molécule de collagène mesure environ 300 nm, et beaucoup d’entre elles s’alignent côte à côte dans les fibres de la peau, des tendons et des os."
+  },
+  {
+   "id": "glycine-in-the-middle",
+   "view": "cross-section",
+   "lod": 0,
+   "title": "La glycine au centre",
+   "text": "Coupées en travers de l’hélice, les trois chaînes se serrent au centre, où seul le plus petit acide aminé a sa place. Voilà pourquoi un acide aminé sur trois dans chaque chaîne est une {glycines|glycine}, dont la chaîne latérale est un seul atome d’hydrogène. Les liaisons hydrogène de chaque glycine retiennent la chaîne voisine, tandis que les prolines et les hydroxyprolines restent à l’extérieur."
+  },
+  {
+   "id": "one-swap",
+   "view": "lengthwise",
+   "lod": 0,
+   "title": "Une glycine remplacée",
+   "text": "Coupées dans la longueur, les {glycines} forment une colonne au cœur de l’hélice. Dans ce peptide fabriqué en laboratoire, une glycine de chaque chaîne a été remplacée par une {alanines|alanine}, qui porte un groupe CH₃ là où la glycine n’a qu’un atome d’hydrogène.",
+   "predict": {
+    "question": "Ce n’est qu’un petit groupe CH₃ par chaîne. Quel effet a-t-il sur la triple hélice ?",
+    "options": [
+     "Aucun : un si petit groupe ne peut rien changer",
+     "L’hélice se défait en trois chaînes séparées",
+     "L’hélice tient, mais se détord un peu à cet endroit",
+     "Les chaînes deviennent des hélices α"
+    ],
+    "answer": 2,
+    "reveal": "Elle tient, mais se détord un peu à cet endroit : les alanines sont trop grosses pour le cœur serré, et des molécules d’eau prennent la place de certaines liaisons hydrogène entre les chaînes. Chez l’humain, les mutations qui remplacent une seule glycine du collagène sont une cause de la maladie des os de verre (ostéogenèse imparfaite).",
+    "key": "525696c1aa3a"
+   }
+  }
+ ]
+}

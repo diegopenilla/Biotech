@@ -1,0 +1,59 @@
+title: Colágeno
+subtitle: A proteína em forma de corda da pele, dos tendões e dos ossos
+habitat: Entre as células da pele, dos tendões, dos ossos e da cartilagem
+wonder:
+  text: 'O colágeno é a proteína mais comum dos animais: cerca de um terço de todas as proteínas do seu corpo.'
+variants:
+  peptide:
+    label: Um peptídeo curto parecido com o colágeno, feito em laboratório
+views:
+  side:
+    label: Lateral
+  lengthwise:
+    label: Corte ao comprido
+  cross-section:
+    label: Corte transversal da hélice
+parts:
+  chain-1:
+    name: cadeia 1
+    note: Suas prolinas e hidroxiprolinas; suas glicinas têm outra cor
+  chain-2:
+    name: cadeia 2
+    note: A mesma sequência, deslocada um aminoácido
+  chain-3:
+    name: cadeia 3
+    note: A mesma de novo, deslocada mais um aminoácido
+  glycines:
+    name: glicinas
+    note: 'Um a cada três aminoácidos de cada cadeia: o menor deles, com um só átomo de hidrogênio como cadeia lateral'
+  alanines:
+    name: alaninas
+    note: 'Uma por cadeia, no lugar de uma glicina: a alanina tem um grupo CH₃ onde a glicina tem um átomo de hidrogênio'
+  acetate:
+    name: íons acetato
+    note: Da solução em que o cristal cresceu; não fazem parte do colágeno
+stats:
+  height:
+    label: Comprimento
+  width:
+    label: Largura
+  chain_count:
+    label: Cadeias
+tour:
+  three-chains:
+    title: Três cadeias, uma corda
+    text: 'Três cadeias, a {chain-1}, a {chain-2} e a {chain-3}, se enrolam umas nas outras e formam uma tripla hélice. Este modelo é um pedaço curto feito em laboratório: 30 aminoácidos por cadeia e cerca de 9 nm de comprimento. Uma molécula de colágeno de verdade tem cerca de 300 nm, e muitas delas se juntam lado a lado nas fibras da pele, dos tendões e dos ossos.'
+  glycine-in-the-middle:
+    title: Glicina no meio
+    text: Num corte transversal da hélice, as três cadeias se apertam no centro, onde só cabe o menor aminoácido. Por isso, um a cada três aminoácidos de cada cadeia é uma {glycines|glicina}, cuja cadeia lateral é um só átomo de hidrogênio. As ligações de hidrogênio de cada glicina seguram a cadeia vizinha, enquanto as prolinas e as hidroxiprolinas ficam do lado de fora.
+  one-swap:
+    title: Uma glicina trocada
+    text: Num corte ao comprido, as {glycines} formam uma coluna pelo centro. Neste peptídeo feito em laboratório, uma glicina de cada cadeia foi trocada por uma {alanines|alanina}, que tem um grupo CH₃ onde a glicina tem um só átomo de hidrogênio.
+    predict:
+      question: É um pequeno grupo CH₃ por cadeia. O que ele faz com a tripla hélice?
+      options:
+      - 'Nada: um grupo tão pequeno não pode fazer diferença'
+      - A hélice se desfaz em três cadeias soltas
+      - A hélice se mantém, mas ali se desenrola um pouco
+      - As cadeias viram hélices α
+      reveal: 'Ela se mantém, mas ali se desenrola um pouco: as alaninas são grandes demais para o centro apertado, e moléculas de água ocupam o lugar de algumas ligações de hidrogênio entre as cadeias. Nas pessoas, mutações que trocam uma só glicina do colágeno são uma das causas da doença dos ossos de vidro (osteogênese imperfeita).'
