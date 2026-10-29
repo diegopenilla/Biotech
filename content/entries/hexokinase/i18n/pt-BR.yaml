@@ -1,0 +1,57 @@
+title: Hexoquinase
+subtitle: 'A primeira enzima da glicólise: ela coloca um fosfato na glicose'
+habitat: Cérebro e a maioria dos outros tecidos · boa parte presa à face externa das mitocôndrias
+wonder:
+  text: No seu cérebro, esta enzima dita o ritmo em que a glicose é quebrada para gerar energia.
+variants:
+  human:
+    label: Cérebro humano, com glicose ligada
+views:
+  front:
+    label: De frente
+  cleft-slice:
+    label: Corte pela fenda da glicose
+parts:
+  regulatory-half:
+    name: metade reguladora
+    note: 'A metade N-terminal: o mesmo enovelamento, mas aqui ela regula em vez de catalisar'
+  small-lobe:
+    name: lobo pequeno
+    note: Parte da metade catalítica; junto com o lobo grande, segura a glicose
+  large-lobe:
+    name: lobo grande
+    note: A parte maior da metade catalítica
+  glucose:
+    name: glicose
+    note: 'O substrato: uma molécula em cada metade'
+  glucose-6-phosphate:
+    name: glicose-6-fosfato
+    short: G6P
+    note: 'O produto: também se liga à enzima e a deixa mais lenta'
+  calcium:
+    name: íons de cálcio
+stats:
+  height:
+    label: Altura
+  glucose_bound:
+    label: Glicose ligada
+  g6p_bound:
+    label: Glicose-6-fosfato ligada
+tour:
+  two-halves:
+    title: Uma cadeia, duas metades
+    text: 'A hexoquinase I é uma única cadeia longa enovelada em duas metades parecidas, unidas por uma só hélice. A metade de cima faz a química: um {small-lobe} e um {large-lobe}, com uma fenda funda entre eles. A {regulatory-half} de baixo tem o mesmo enovelamento, mas nesta enzima ela controla a atividade.'
+  glucose-in-the-cleft:
+    title: Glicose na fenda
+    text: 'Aberta por um corte: uma molécula de {glucose} fica no fundo da fenda, presa por ligações de hidrogênio dos dois lobos. O ATP se liga ao lado dela, e a enzima passa o fosfato terminal do ATP para o açúcar. A glicose-6-fosfato não consegue sair da célula, então o açúcar fica preso ali para a glicólise.'
+    predict:
+      question: Antes de a glicose chegar, como é esta fenda?
+      options:
+      - 'Igual a esta: o sítio é uma fechadura rígida e já pronta'
+      - 'Mais aberta: os lobos se fecham em volta da glicose quando ela se liga'
+      - 'Bem fechada: a glicose entra por um túnel estreito'
+      - 'Ainda não existe: os lobos só se enovelam quando a glicose chega'
+      reveal: 'Mais aberta. A ligação da glicose faz um lobo girar em direção ao outro e fechar a fenda em volta do açúcar: é o encaixe induzido. Na hexoquinase de levedura, onde isso foi visto pela primeira vez, o lobo gira 12°. Ao se fechar, a fenda também deixa a água de fora, e assim o fosfato vai para a glicose em vez de ser desperdiçado com a água.'
+  product-brake:
+    title: Um freio embutido
+    text: 'A hexoquinase I é freada pelo próprio produto. Neste cristal há uma {glucose-6-phosphate} em cada metade; na metade catalítica, o fosfato dela ocupa o lugar onde se acredita que o ATP se liga. Assim, quando a glicose-6-fosfato se acumula numa célula, a hexoquinase I fica mais lenta: é a inibição pelo produto, uma forma simples de retroalimentação.'

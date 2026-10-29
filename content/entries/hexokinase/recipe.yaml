@@ -1,0 +1,46 @@
+entry: hexokinase
+
+variants:
+  # Human brain hexokinase I with glucose and glucose 6-phosphate (Aleshin et al. 1998, 2.8 Å).
+  # Two copies are deposited as a crystal dimer; assembly 1 is one chain with its ligands.
+  - { id: human, pdb: 1HKB, organism: homo_sapiens, lineage: eukaryotic, assembly: "1" }
+
+roles:
+  - { entity: 'glucose 6-phosphotransferase', role: hexokinase_large_lobe }
+  - { ligand: [BGC], role: glucose }
+  - { ligand: [G6P], role: glucose_6_phosphate }
+  - { ligand: [CA], role: ion }
+
+# Two halves joined by a long helix, each with the fold of yeast hexokinase (Aleshin et al. 1998):
+# the N-terminal half regulates, the C-terminal half catalyses. The catalytic half's two lobes
+# follow CATH's domain boundaries for 1hkbA: small lobe 1hkbA03 (513–670, 894–914), large lobe
+# 1hkbA04 (481–512, 671–892, plus the linker from 476 and the unassigned 893).
+# Its glucose touches both lobes (Ser603–Asp657 on the small lobe, Asn683–Glu742 on the large).
+parts:
+  - { id: regulatory-half, roles: [hexokinase_large_lobe], residues: [1, 475], role: hexokinase_regulatory_half }
+  - { id: small-lobe, any: [{ roles: [hexokinase_large_lobe], residues: [513, 670] },
+                            { roles: [hexokinase_large_lobe], residues: [894, 917] }], role: hexokinase_small_lobe }
+  - { id: large-lobe, any: [{ roles: [hexokinase_large_lobe], residues: [476, 512] },
+                            { roles: [hexokinase_large_lobe], residues: [671, 893] }] }
+  - { id: glucose, roles: [glucose] }
+  - { id: glucose-6-phosphate, roles: [glucose_6_phosphate] }
+  - { id: calcium, roles: [ion] }
+
+# Origin at the centroid; +Y from the regulatory half towards the catalytic half.
+frame:
+  strategy: principal
+  up_from: [regulatory-half]
+  up_toward: [small-lobe, large-lobe]
+
+measures:
+  glucose_bound: { count_instances: glucose }
+  g6p_bound: { count_instances: glucose-6-phosphate }
+
+# The catalytic cleft opens towards -Z. Seen from (-0.3, 0, -0.95), the catalytic half's glucose
+# and glucose 6-phosphate lie side by side at the same depth (between -0.2 and 4.6 Å).
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [-0.3, 0, -0.95], up: [0, 1, 0] }
+  # Cut just in front of both ligands, so they stay whole on the far side of the cut.
+  - { id: cleft-slice, label: "Slice through the glucose cleft", kind: slice, normal: [-0.3, 0, -0.95], through: { y: 5 }, depth: 30 }
+
+orbit: { steps: 8 }

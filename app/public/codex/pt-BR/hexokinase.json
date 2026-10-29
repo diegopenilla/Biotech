@@ -1,0 +1,196 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "Hexoquinase",
+ "subtitle": "A primeira enzima da glicólise: ela coloca um fosfato na glicose",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "energy",
+   "label": "Energia"
+  }
+ ],
+ "wonder": {
+  "text": "No seu cérebro, esta enzima dita o ritmo em que a glicose é quebrada para gerar energia.",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "Cérebro e a maioria dos outros tecidos · boa parte presa à face externa das mitocôndrias",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintase",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartato transcarbamoilase",
+   "status": "locked"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Cérebro humano, com glicose ligada",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "metade reguladora",
+   "short": null,
+   "note": "A metade N-terminal: o mesmo enovelamento, mas aqui ela regula em vez de catalisar",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "lobo pequeno",
+   "short": null,
+   "note": "Parte da metade catalítica; junto com o lobo grande, segura a glicose",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "lobo grande",
+   "short": null,
+   "note": "A parte maior da metade catalítica",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "glicose",
+   "short": null,
+   "note": "O substrato: uma molécula em cada metade",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "glicose-6-fosfato",
+   "short": "G6P",
+   "note": "O produto: também se liga à enzima e a deixa mais lenta",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "íons de cálcio",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "Glicose ligada",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "Glicose-6-fosfato ligada",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "A hexoquinase I é o marca-passo da glicólise no tecido cerebral, e seu produto, a glicose-6-fosfato, a inibe fortemente.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "Cada metade da hexoquinase I humana (a metade reguladora N-terminal e a metade catalítica C-terminal) liga uma glicose e uma glicose-6-fosfato.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Corte pela fenda da glicose"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "Uma cadeia, duas metades",
+   "text": "A hexoquinase I é uma única cadeia longa enovelada em duas metades parecidas, unidas por uma só hélice. A metade de cima faz a química: um {small-lobe} e um {large-lobe}, com uma fenda funda entre eles. A {regulatory-half} de baixo tem o mesmo enovelamento, mas nesta enzima ela controla a atividade."
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Glicose na fenda",
+   "text": "Aberta por um corte: uma molécula de {glucose} fica no fundo da fenda, presa por ligações de hidrogênio dos dois lobos. O ATP se liga ao lado dela, e a enzima passa o fosfato terminal do ATP para o açúcar. A glicose-6-fosfato não consegue sair da célula, então o açúcar fica preso ali para a glicólise.",
+   "predict": {
+    "question": "Antes de a glicose chegar, como é esta fenda?",
+    "options": [
+     "Igual a esta: o sítio é uma fechadura rígida e já pronta",
+     "Mais aberta: os lobos se fecham em volta da glicose quando ela se liga",
+     "Bem fechada: a glicose entra por um túnel estreito",
+     "Ainda não existe: os lobos só se enovelam quando a glicose chega"
+    ],
+    "answer": 1,
+    "reveal": "Mais aberta. A ligação da glicose faz um lobo girar em direção ao outro e fechar a fenda em volta do açúcar: é o encaixe induzido. Na hexoquinase de levedura, onde isso foi visto pela primeira vez, o lobo gira 12°. Ao se fechar, a fenda também deixa a água de fora, e assim o fosfato vai para a glicose em vez de ser desperdiçado com a água.",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Um freio embutido",
+   "text": "A hexoquinase I é freada pelo próprio produto. Neste cristal há uma {glucose-6-phosphate} em cada metade; na metade catalítica, o fosfato dela ocupa o lugar onde se acredita que o ATP se liga. Assim, quando a glicose-6-fosfato se acumula numa célula, a hexoquinase I fica mais lenta: é a inibição pelo produto, uma forma simples de retroalimentação."
+  }
+ ]
+}

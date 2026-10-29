@@ -88,7 +88,12 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "hexokinase_regulatory_half": "#d8cdbb",
+   "hexokinase_small_lobe": "#9fd0ad",
+   "hexokinase_large_lobe": "#4d8a8f",
+   "glucose": "#f2b31c",
+   "glucose_6_phosphate": "#8d4bb4"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -136,7 +141,12 @@
    "small_molecule": "Kleine Moleküle",
    "lipid": "Lipide",
    "ion": "Ionen",
-   "nucleic_acid": "DNA / RNA"
+   "nucleic_acid": "DNA / RNA",
+   "hexokinase_regulatory_half": "Regulatorische Hälfte der Hexokinase",
+   "hexokinase_small_lobe": "Kleiner Lappen (katalytische Hälfte)",
+   "hexokinase_large_lobe": "Großer Lappen (katalytische Hälfte)",
+   "glucose": "Glucose",
+   "glucose_6_phosphate": "Glucose-6-phosphat"
   }
  },
  "entries": [
@@ -588,18 +598,21 @@
    "id": "hexokinase",
    "number": 120,
    "title": "Hexokinase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-7"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "9"
     ]
-   }
+   },
+   "thumbnail": "packs/hexokinase/human/ink/front.svg"
   },
   {
    "id": "chymotrypsin",

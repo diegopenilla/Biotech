@@ -1,0 +1,196 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "Hexokinase",
+ "subtitle": "La première enzyme de la glycolyse : elle ajoute un phosphate au glucose",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "energy",
+   "label": "Énergie"
+  }
+ ],
+ "wonder": {
+  "text": "Dans votre cerveau, cette enzyme règle la vitesse à laquelle le glucose est dégradé pour fournir de l’énergie.",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "Cerveau et la plupart des autres tissus · en grande partie fixée à la face externe des mitochondries",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartate transcarbamylase",
+   "status": "locked"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsine",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Cerveau humain, avec du glucose fixé",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "moitié régulatrice",
+   "short": null,
+   "note": "La moitié N-terminale : même repliement, mais ici elle régule au lieu de catalyser",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "petit lobe",
+   "short": null,
+   "note": "Partie de la moitié catalytique ; avec le grand lobe, il enserre le glucose",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "grand lobe",
+   "short": null,
+   "note": "La plus grosse partie de la moitié catalytique",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "glucose",
+   "short": null,
+   "note": "Le substrat : une molécule dans chaque moitié",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "glucose-6-phosphate",
+   "short": "G6P",
+   "note": "Le produit : il se fixe aussi sur l’enzyme et la ralentit",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "ions calcium",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "Glucose fixé",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "Glucose-6-phosphate fixé",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "L’hexokinase I donne le rythme de la glycolyse dans le tissu cérébral, et son produit, le glucose-6-phosphate, l’inhibe fortement.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "Chaque moitié de l’hexokinase I humaine (la moitié régulatrice N-terminale et la moitié catalytique C-terminale) fixe un glucose et un glucose-6-phosphate.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Coupe à travers la fente du glucose"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "Une chaîne, deux moitiés",
+   "text": "L’hexokinase I est une seule longue chaîne repliée en deux moitiés semblables, reliées par une seule hélice. La moitié du haut fait la chimie : un {small-lobe} et un {large-lobe}, séparés par une fente profonde. La {regulatory-half} du bas a le même repliement, mais dans cette enzyme elle contrôle l’activité."
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Le glucose dans la fente",
+   "text": "Ouverte par une coupe : une molécule de {glucose} est logée au fond de la fente, tenue par des liaisons hydrogène des deux lobes. L’ATP se fixe à côté, et l’enzyme transfère le phosphate terminal de l’ATP sur le sucre. Le glucose-6-phosphate ne peut pas sortir de la cellule : le sucre y reste donc piégé pour la glycolyse.",
+   "predict": {
+    "question": "Avant l’arrivée du glucose, à quoi ressemble cette fente ?",
+    "options": [
+     "Exactement à ceci : le site est une serrure rigide, toute prête",
+     "Plus ouverte : les lobes se referment autour du glucose quand il se fixe",
+     "Fermée : le glucose se faufile par un tunnel étroit",
+     "Pas encore formée : les lobes ne se replient qu’à l’arrivée du glucose"
+    ],
+    "answer": 1,
+    "reveal": "Plus ouverte. La fixation du glucose fait pivoter un lobe vers l’autre, ce qui referme la fente autour du sucre : c’est l’ajustement induit. Dans l’hexokinase de levure, où on l’a observé pour la première fois, le lobe tourne de 12°. En se fermant, la fente exclut aussi l’eau : le phosphate va donc sur le glucose au lieu d’être gaspillé sur l’eau.",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Un frein intégré",
+   "text": "L’hexokinase I est ralentie par son propre produit. Dans ce cristal, un {glucose-6-phosphate} occupe chaque moitié ; dans la moitié catalytique, son phosphate prend la place où l’on pense que l’ATP se fixe. Ainsi, quand le glucose-6-phosphate s’accumule dans une cellule, l’hexokinase I ralentit : c’est l’inhibition par le produit, une forme simple de rétrocontrôle."
+  }
+ ]
+}

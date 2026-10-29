@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.enzyme.label",
+   "types.energy.label",
+   "variants.human.label",
+   "views.front.label",
+   "views.cleft-slice.label",
+   "parts.regulatory-half.name",
+   "parts.regulatory-half.note",
+   "parts.small-lobe.name",
+   "parts.small-lobe.note",
+   "parts.large-lobe.name",
+   "parts.large-lobe.note",
+   "parts.glucose.name",
+   "parts.glucose.note",
+   "parts.glucose-6-phosphate.name",
+   "parts.glucose-6-phosphate.short",
+   "parts.glucose-6-phosphate.note",
+   "parts.calcium.name",
+   "stats.height.label",
+   "stats.glucose_bound.label",
+   "stats.g6p_bound.label",
+   "tour.two-halves.title",
+   "tour.two-halves.text",
+   "tour.glucose-in-the-cleft.title",
+   "tour.glucose-in-the-cleft.text",
+   "tour.glucose-in-the-cleft.predict.question",
+   "tour.glucose-in-the-cleft.predict.options.0",
+   "tour.glucose-in-the-cleft.predict.options.1",
+   "tour.glucose-in-the-cleft.predict.options.2",
+   "tour.glucose-in-the-cleft.predict.options.3",
+   "tour.glucose-in-the-cleft.predict.reveal",
+   "tour.product-brake.title",
+   "tour.product-brake.text",
+   "facts.hexokinase_brain_pacemaker.statement",
+   "facts.hexokinase_glucose_sites.statement",
+   "related.atp-synthase.title",
+   "related.aspartate-transcarbamoylase.title",
+   "related.chymotrypsin.title"
+  ]
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "⦃Héxókíñášé~~~~⦄",
+ "subtitle": "⦃Ţhé fíŕšţ éñzýmé óf glýçólýšíš: íţ púţš á phóšpháţé óñ glúçóšé~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "⦃Éñzýmé~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íñ ýóúŕ bŕáíñ, ţhíš éñzýmé šéţš ţhé páçé áţ whíçh glúçóšé íš bŕókéñ dówñ fóŕ éñéŕgý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "⦃Bŕáíñ áñd móšţ óţhéŕ ţíššúéš · múçh óf íţ bóúñd ţó ţhé óúţšídé óf míţóçhóñdŕíá~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "⦃Ášpáŕţáţé ţŕáñšçáŕbámóýlášé~~~~~~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ bŕáíñ, hóldíñg glúçóšé~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "⦃ŕégúláţóŕý hálf~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé Ñ-ţéŕmíñál hálf: ţhé šámé fóld, búţ héŕé íţ ŕégúláţéš íñšţéád óf çáţálýšíñg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "⦃šmáll lóbé~~~~⦄",
+   "short": null,
+   "note": "⦃Páŕţ óf ţhé çáţálýţíç hálf; wíţh ţhé láŕgé lóbé íţ gŕípš glúçóšé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "⦃láŕgé lóbé~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé bíggéŕ páŕţ óf ţhé çáţálýţíç hálf~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "⦃glúçóšé~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šúbšţŕáţé: óñé móléçúlé íñ éáçh hálf~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "⦃glúçóšé 6-phóšpháţé~~~~~~~~⦄",
+   "short": "⦃G6P~~⦄",
+   "note": "⦃Ţhé pŕódúçţ: íţ álšó bíñdš ţhé éñzýmé áñd šlówš íţ dówñ~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "⦃çálçíúm íóñš~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "⦃Glúçóšé bóúñd~~~~~~⦄",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "⦃Glúçóšé 6-phóšpháţé bóúñd~~~~~~~~~~⦄",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "⦃Héxókíñášé Í íš ţhé páçémákéŕ óf glýçólýšíš íñ bŕáíñ ţíššúé, áñd íţš pŕódúçţ, glúçóšé 6-phóšpháţé, íñhíbíţš íţ póţéñţlý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "⦃Éáçh hálf óf húmáñ héxókíñášé Í (ţhé Ñ-ţéŕmíñál ŕégúláţóŕý áñd ţhé Ç-ţéŕmíñál çáţálýţíç hálf) bíñdš óñé glúçóšé áñd óñé glúçóšé 6-phóšpháţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé glúçóšé çléfţ~~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Óñé çháíñ, ţwó hálvéš~~~~~~~~~⦄",
+   "text": "⦃Héxókíñášé Í íš óñé lóñg çháíñ fóldéd íñţó ţwó šímíláŕ hálvéš, jóíñéd bý á šíñglé hélíx. Ţhé ţóp hálf dóéš ţhé çhémíšţŕý: á {small-lobe} áñd á {large-lobe} wíţh á déép çléfţ béţwééñ ţhém. Ţhé {regulatory-half} bélów háš ţhé šámé fóld, búţ íñ ţhíš éñzýmé íţ çóñţŕólš ţhé áçţívíţý íñšţéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "⦃Glúçóšé íñ ţhé çléfţ~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ: á {glucose} móléçúlé šíţš déép íñ ţhé çléfţ, héld bý hýdŕógéñ bóñdš fŕóm bóţh lóbéš. ÁŢP bíñdš béšídé íţ, áñd ţhé éñzýmé móvéš ÁŢP'š óúţéŕmóšţ phóšpháţé óñţó ţhé šúgáŕ. Glúçóšé 6-phóšpháţé çáññóţ léávé ţhé çéll, šó ţhé šúgáŕ íš ţŕáppéd ţhéŕé fóŕ glýçólýšíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Béfóŕé glúçóšé áŕŕívéš, wháţ dóéš ţhíš çléfţ lóók líké?~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Júšţ líké ţhíš: ţhé šíţé íš á ŕígíd, ŕéádý-mádé lóçk~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Wídéŕ ópéñ: ţhé lóbéš çlóšé áŕóúñd glúçóšé whéñ íţ bíñdš~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Šéáléd šhúţ: glúçóšé šqúéézéš íñ ţhŕóúgh á ñáŕŕów ţúññél~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ñóţ ţhéŕé ýéţ: ţhé lóbéš óñlý fóld óñçé glúçóšé áŕŕívéš~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Wídéŕ ópéñ. Bíñdíñg glúçóšé mákéš óñé lóbé šwíñg ţówáŕdš ţhé óţhéŕ áñd çlóšé ţhé çléfţ áŕóúñd ţhé šúgáŕ: íñdúçéd fíţ. Íñ ýéášţ héxókíñášé, whéŕé ţhíš wáš fíŕšţ šééñ, ţhé lóbé ţúŕñš bý 12°. Çlóšíñg álšó šhúţš óúţ wáţéŕ, šó ţhé phóšpháţé góéš óñţó glúçóšé íñšţéád óf béíñg wášţéd óñ wáţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "⦃Á bŕáké búílţ íñ~~~~~~~⦄",
+   "text": "⦃Héxókíñášé Í íš šlówéd bý íţš ówñ pŕódúçţ. Íñ ţhíš çŕýšţál á {glucose-6-phosphate} šíţš íñ éáçh hálf; íñ ţhé çáţálýţíç hálf, íţš phóšpháţé ţákéš ţhé pláçé whéŕé ÁŢP íš ţhóúghţ ţó bíñd. Šó whéñ glúçóšé 6-phóšpháţé píléš úp íñ á çéll, héxókíñášé Í šlówš dówñ: pŕódúçţ íñhíbíţíóñ, á šímplé kíñd óf féédbáçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

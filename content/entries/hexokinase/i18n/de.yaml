@@ -1,0 +1,57 @@
+title: Hexokinase
+subtitle: 'Das erste Enzym der Glykolyse: Es hängt ein Phosphat an Glucose'
+habitat: Gehirn und die meisten anderen Gewebe · großteils außen an Mitochondrien gebunden
+wonder:
+  text: In deinem Gehirn bestimmt dieses Enzym, wie schnell Glucose zur Energiegewinnung abgebaut wird.
+variants:
+  human:
+    label: Menschliches Gehirn, mit gebundener Glucose
+views:
+  front:
+    label: Vorderansicht
+  cleft-slice:
+    label: Schnitt durch den Glucose-Spalt
+parts:
+  regulatory-half:
+    name: regulatorische Hälfte
+    note: 'Die N-terminale Hälfte: gleiche Faltung, aber hier reguliert sie, statt zu katalysieren'
+  small-lobe:
+    name: kleiner Lappen
+    note: Teil der katalytischen Hälfte; hält zusammen mit dem großen Lappen die Glucose fest
+  large-lobe:
+    name: großer Lappen
+    note: Der größere Teil der katalytischen Hälfte
+  glucose:
+    name: Glucose
+    note: 'Das Substrat: ein Molekül in jeder Hälfte'
+  glucose-6-phosphate:
+    name: Glucose-6-phosphat
+    short: G6P
+    note: 'Das Produkt: Es bindet ebenfalls an das Enzym und bremst es'
+  calcium:
+    name: Calcium-Ionen
+stats:
+  height:
+    label: Höhe
+  glucose_bound:
+    label: Gebundene Glucose
+  g6p_bound:
+    label: Gebundenes Glucose-6-phosphat
+tour:
+  two-halves:
+    title: Eine Kette, zwei Hälften
+    text: 'Hexokinase I ist eine einzige lange Kette, gefaltet in zwei ähnliche Hälften, die durch eine einzelne Helix verbunden sind. Die obere Hälfte erledigt die Chemie: ein {small-lobe} und ein {large-lobe} mit einem tiefen Spalt dazwischen. Die {regulatory-half} darunter hat dieselbe Faltung, steuert in diesem Enzym aber die Aktivität.'
+  glucose-in-the-cleft:
+    title: Glucose im Spalt
+    text: 'Aufgeschnitten: Ein Molekül {glucose} sitzt tief im Spalt, festgehalten von Wasserstoffbrücken beider Lappen. Daneben bindet ATP, und das Enzym überträgt das äußerste Phosphat des ATP auf den Zucker. Glucose-6-phosphat kann die Zelle nicht verlassen, also bleibt der Zucker dort für die Glykolyse gefangen.'
+    predict:
+      question: Wie sieht dieser Spalt aus, bevor Glucose ankommt?
+      options:
+      - 'Genau so: Die Stelle ist ein starres, fertiges Schloss'
+      - 'Weiter offen: Die Lappen schließen sich um die Glucose, wenn sie bindet'
+      - 'Fest verschlossen: Glucose zwängt sich durch einen engen Tunnel'
+      - 'Noch gar nicht da: Die Lappen falten sich erst, wenn Glucose ankommt'
+      reveal: 'Weiter offen. Bindet Glucose, schwenkt ein Lappen zum anderen und schließt den Spalt um den Zucker: induzierte Passform (Induced Fit). Bei der Hefe-Hexokinase, an der man das zuerst sah, dreht sich der Lappen um 12°. Das Schließen sperrt außerdem Wasser aus, sodass das Phosphat auf die Glucose übertragen wird, statt an Wasser verschwendet zu werden.'
+  product-brake:
+    title: Eine eingebaute Bremse
+    text: 'Hexokinase I wird von ihrem eigenen Produkt gebremst. In diesem Kristall sitzt in jeder Hälfte ein {glucose-6-phosphate}; in der katalytischen Hälfte besetzt sein Phosphat die Stelle, an der vermutlich ATP bindet. Häuft sich Glucose-6-phosphat in einer Zelle an, wird Hexokinase I langsamer: Produkthemmung, eine einfache Form der Rückkopplung.'

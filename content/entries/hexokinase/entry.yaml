@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: hexokinase
+title: "Hexokinase"
+subtitle: "The first enzyme of glycolysis: it puts a phosphate on glucose"
+types: [enzyme, energy]
+wonder:
+  text: "In your brain, this enzyme sets the pace at which glucose is broken down for energy."
+  fact: hexokinase_brain_pacemaker
+habitat: "Brain and most other tissues · much of it bound to the outside of mitochondria"
+related: [atp-synthase, aspartate-transcarbamoylase, chymotrypsin]
+
+default_variant: human
+variants:
+  human: { label: "Human brain, holding glucose" }
+
+parts:
+  regulatory-half: { name: "regulatory half", note: "The N-terminal half: the same fold, but here it regulates instead of catalysing" }
+  small-lobe: { name: "small lobe", note: "Part of the catalytic half; with the large lobe it grips glucose" }
+  large-lobe: { name: "large lobe", note: "The bigger part of the catalytic half" }
+  glucose: { name: "glucose", term: glucose, note: "The substrate: one molecule in each half" }
+  glucose-6-phosphate: { name: "glucose 6-phosphate", short: "G6P", term: glucose-6-phosphate,
+                         note: "The product: it also binds the enzyme and slows it down" }
+  calcium: { name: "calcium ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Glucose bound", measure: glucose_bound, fact: hexokinase_glucose_sites }
+  - { label: "Glucose 6-phosphate bound", measure: g6p_bound }
+
+default_view: front
+tour:
+  - id: two-halves
+    view: front
+    lod: 0
+    title: "One chain, two halves"
+    text: >-
+      Hexokinase I is one long chain folded into two similar halves, joined by
+      a single helix. The top half does the chemistry: a {small-lobe} and a
+      {large-lobe} with a deep cleft between them. The {regulatory-half} below
+      has the same fold, but in this enzyme it controls the activity instead.
+  - id: glucose-in-the-cleft
+    view: cleft-slice
+    lod: 0
+    title: "Glucose in the cleft"
+    text: >-
+      Sliced open: a {glucose} molecule sits deep in the cleft, held by
+      hydrogen bonds from both lobes. ATP binds beside it, and the enzyme moves
+      ATP's outermost phosphate onto the sugar. Glucose 6-phosphate cannot leave
+      the cell, so the sugar is trapped there for glycolysis.
+    predict:
+      question: "Before glucose arrives, what does this cleft look like?"
+      options:
+        - "Just like this: the site is a rigid, ready-made lock"
+        - "Wider open: the lobes close around glucose when it binds"
+        - "Sealed shut: glucose squeezes in through a narrow tunnel"
+        - "Not there yet: the lobes only fold once glucose arrives"
+      answer: 1
+      reveal: >-
+        Wider open. Binding glucose makes one lobe swing towards the other and
+        close the cleft around the sugar: induced fit. In yeast hexokinase,
+        where this was first seen, the lobe turns by 12°. Closing also shuts out
+        water, so the phosphate goes onto glucose instead of being wasted on water.
+  - id: product-brake
+    view: cleft-slice
+    lod: 0
+    title: "A brake built in"
+    text: >-
+      Hexokinase I is slowed by its own product. In this crystal a
+      {glucose-6-phosphate} sits in each half; in the catalytic half, its
+      phosphate takes the place where ATP is thought to bind. So when glucose
+      6-phosphate piles up in a cell, hexokinase I slows down: product
+      inhibition, a simple kind of feedback.

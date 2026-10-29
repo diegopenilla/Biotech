@@ -1,0 +1,57 @@
+title: Hexokinase
+subtitle: 'La première enzyme de la glycolyse : elle ajoute un phosphate au glucose'
+habitat: Cerveau et la plupart des autres tissus · en grande partie fixée à la face externe des mitochondries
+wonder:
+  text: Dans votre cerveau, cette enzyme règle la vitesse à laquelle le glucose est dégradé pour fournir de l’énergie.
+variants:
+  human:
+    label: Cerveau humain, avec du glucose fixé
+views:
+  front:
+    label: De face
+  cleft-slice:
+    label: Coupe à travers la fente du glucose
+parts:
+  regulatory-half:
+    name: moitié régulatrice
+    note: 'La moitié N-terminale : même repliement, mais ici elle régule au lieu de catalyser'
+  small-lobe:
+    name: petit lobe
+    note: Partie de la moitié catalytique ; avec le grand lobe, il enserre le glucose
+  large-lobe:
+    name: grand lobe
+    note: La plus grosse partie de la moitié catalytique
+  glucose:
+    name: glucose
+    note: 'Le substrat : une molécule dans chaque moitié'
+  glucose-6-phosphate:
+    name: glucose-6-phosphate
+    short: G6P
+    note: 'Le produit : il se fixe aussi sur l’enzyme et la ralentit'
+  calcium:
+    name: ions calcium
+stats:
+  height:
+    label: Hauteur
+  glucose_bound:
+    label: Glucose fixé
+  g6p_bound:
+    label: Glucose-6-phosphate fixé
+tour:
+  two-halves:
+    title: Une chaîne, deux moitiés
+    text: 'L’hexokinase I est une seule longue chaîne repliée en deux moitiés semblables, reliées par une seule hélice. La moitié du haut fait la chimie : un {small-lobe} et un {large-lobe}, séparés par une fente profonde. La {regulatory-half} du bas a le même repliement, mais dans cette enzyme elle contrôle l’activité.'
+  glucose-in-the-cleft:
+    title: Le glucose dans la fente
+    text: 'Ouverte par une coupe : une molécule de {glucose} est logée au fond de la fente, tenue par des liaisons hydrogène des deux lobes. L’ATP se fixe à côté, et l’enzyme transfère le phosphate terminal de l’ATP sur le sucre. Le glucose-6-phosphate ne peut pas sortir de la cellule : le sucre y reste donc piégé pour la glycolyse.'
+    predict:
+      question: Avant l’arrivée du glucose, à quoi ressemble cette fente ?
+      options:
+      - 'Exactement à ceci : le site est une serrure rigide, toute prête'
+      - 'Plus ouverte : les lobes se referment autour du glucose quand il se fixe'
+      - 'Fermée : le glucose se faufile par un tunnel étroit'
+      - 'Pas encore formée : les lobes ne se replient qu’à l’arrivée du glucose'
+      reveal: 'Plus ouverte. La fixation du glucose fait pivoter un lobe vers l’autre, ce qui referme la fente autour du sucre : c’est l’ajustement induit. Dans l’hexokinase de levure, où on l’a observé pour la première fois, le lobe tourne de 12°. En se fermant, la fente exclut aussi l’eau : le phosphate va donc sur le glucose au lieu d’être gaspillé sur l’eau.'
+  product-brake:
+    title: Un frein intégré
+    text: 'L’hexokinase I est ralentie par son propre produit. Dans ce cristal, un {glucose-6-phosphate} occupe chaque moitié ; dans la moitié catalytique, son phosphate prend la place où l’on pense que l’ATP se fixe. Ainsi, quand le glucose-6-phosphate s’accumule dans une cellule, l’hexokinase I ralentit : c’est l’inhibition par le produit, une forme simple de rétrocontrôle.'

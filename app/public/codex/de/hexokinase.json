@@ -1,0 +1,196 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "Hexokinase",
+ "subtitle": "Das erste Enzym der Glykolyse: Es hängt ein Phosphat an Glucose",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  },
+  {
+   "id": "energy",
+   "label": "Energie"
+  }
+ ],
+ "wonder": {
+  "text": "In deinem Gehirn bestimmt dieses Enzym, wie schnell Glucose zur Energiegewinnung abgebaut wird.",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "Gehirn und die meisten anderen Gewebe · großteils außen an Mitochondrien gebunden",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartat-Transcarbamoylase",
+   "status": "locked"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschliches Gehirn, mit gebundener Glucose",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "regulatorische Hälfte",
+   "short": null,
+   "note": "Die N-terminale Hälfte: gleiche Faltung, aber hier reguliert sie, statt zu katalysieren",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "kleiner Lappen",
+   "short": null,
+   "note": "Teil der katalytischen Hälfte; hält zusammen mit dem großen Lappen die Glucose fest",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "großer Lappen",
+   "short": null,
+   "note": "Der größere Teil der katalytischen Hälfte",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "Glucose",
+   "short": null,
+   "note": "Das Substrat: ein Molekül in jeder Hälfte",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "Glucose-6-phosphat",
+   "short": "G6P",
+   "note": "Das Produkt: Es bindet ebenfalls an das Enzym und bremst es",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "Calcium-Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "Gebundene Glucose",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "Gebundenes Glucose-6-phosphat",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "Hexokinase I ist der Schrittmacher der Glykolyse im Hirngewebe, und ihr Produkt Glucose-6-phosphat hemmt sie stark.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "Jede Hälfte der menschlichen Hexokinase I (die N-terminale regulatorische und die C-terminale katalytische Hälfte) bindet ein Molekül Glucose und ein Molekül Glucose-6-phosphat.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vorderansicht"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Schnitt durch den Glucose-Spalt"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "Eine Kette, zwei Hälften",
+   "text": "Hexokinase I ist eine einzige lange Kette, gefaltet in zwei ähnliche Hälften, die durch eine einzelne Helix verbunden sind. Die obere Hälfte erledigt die Chemie: ein {small-lobe} und ein {large-lobe} mit einem tiefen Spalt dazwischen. Die {regulatory-half} darunter hat dieselbe Faltung, steuert in diesem Enzym aber die Aktivität."
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Glucose im Spalt",
+   "text": "Aufgeschnitten: Ein Molekül {glucose} sitzt tief im Spalt, festgehalten von Wasserstoffbrücken beider Lappen. Daneben bindet ATP, und das Enzym überträgt das äußerste Phosphat des ATP auf den Zucker. Glucose-6-phosphat kann die Zelle nicht verlassen, also bleibt der Zucker dort für die Glykolyse gefangen.",
+   "predict": {
+    "question": "Wie sieht dieser Spalt aus, bevor Glucose ankommt?",
+    "options": [
+     "Genau so: Die Stelle ist ein starres, fertiges Schloss",
+     "Weiter offen: Die Lappen schließen sich um die Glucose, wenn sie bindet",
+     "Fest verschlossen: Glucose zwängt sich durch einen engen Tunnel",
+     "Noch gar nicht da: Die Lappen falten sich erst, wenn Glucose ankommt"
+    ],
+    "answer": 1,
+    "reveal": "Weiter offen. Bindet Glucose, schwenkt ein Lappen zum anderen und schließt den Spalt um den Zucker: induzierte Passform (Induced Fit). Bei der Hefe-Hexokinase, an der man das zuerst sah, dreht sich der Lappen um 12°. Das Schließen sperrt außerdem Wasser aus, sodass das Phosphat auf die Glucose übertragen wird, statt an Wasser verschwendet zu werden.",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Eine eingebaute Bremse",
+   "text": "Hexokinase I wird von ihrem eigenen Produkt gebremst. In diesem Kristall sitzt in jeder Hälfte ein {glucose-6-phosphate}; in der katalytischen Hälfte besetzt sein Phosphat die Stelle, an der vermutlich ATP bindet. Häuft sich Glucose-6-phosphat in einer Zelle an, wird Hexokinase I langsamer: Produkthemmung, eine einfache Form der Rückkopplung."
+  }
+ ]
+}
