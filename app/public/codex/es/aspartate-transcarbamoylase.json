@@ -1,0 +1,180 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aspartate-transcarbamoylase",
+ "number": 122,
+ "title": "Aspartato transcarbamoilasa",
+ "subtitle": "Una enzima que se frena sola cuando la célula ya tiene suficiente de lo que ayuda a fabricar",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Un pequeño aumento de aspartato hace a esta enzima mucho más rápida: sus seis sitios activos trabajan en equipo.",
+  "fact": "atcase_cooperativity"
+ },
+ "habitat": "Citoplasma bacteriano · esta es de E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexocinasa",
+   "status": "available"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "escherichia",
+ "variants": [
+  {
+   "id": "escherichia",
+   "label": "E. coli, con PALA en todos los sitios activos",
+   "organism": "escherichia_coli",
+   "pdb": "1D09",
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "upper-trimer",
+   "name": "trímero catalítico superior",
+   "short": "trímero superior",
+   "note": "Tres cadenas catalíticas; sus sitios activos están entre cadenas vecinas",
+   "label": true,
+   "color": "#5f93cc"
+  },
+  {
+   "id": "lower-trimer",
+   "name": "trímero catalítico inferior",
+   "short": "trímero inferior",
+   "note": "Otras tres cadenas catalíticas, frente al trímero superior",
+   "label": true,
+   "color": "#a8c6e6"
+  },
+  {
+   "id": "regulatory-chains",
+   "name": "cadenas reguladoras",
+   "short": null,
+   "note": "Seis cadenas en tres parejas; no fabrican ningún producto",
+   "label": true,
+   "color": "#93c47d"
+  },
+  {
+   "id": "pala",
+   "name": "PALA",
+   "short": null,
+   "note": "Imita a los dos sustratos unidos; llena los seis sitios activos",
+   "label": true,
+   "color": "#f5a524"
+  },
+  {
+   "id": "zinc",
+   "name": "iones de zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Cadenas",
+   "measure": "chain_count"
+  },
+  {
+   "id": "active_sites_filled",
+   "label": "Sitios activos ocupados",
+   "measure": "active_sites_filled"
+  }
+ ],
+ "facts": {
+  "atcase_cooperativity": {
+   "statement": "La aspartato transcarbamoilasa de E. coli une su sustrato, el aspartato, de forma cooperativa, así que un pequeño cambio en la concentración de aspartato produce un gran cambio de actividad; es el ejemplo clásico de enzima que controla una ruta metabólica (la síntesis de nucleótidos de pirimidina) por retroalimentación.",
+   "source": {
+    "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
+    "doi": "10.1021/ar200166p",
+    "pmid": 22011033
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "top",
+   "label": "Desde arriba"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte por los sitios activos de arriba"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Doce cadenas",
+   "text": "Doce cadenas forman esta enzima. Dos trímeros catalíticos, el {upper-trimer} y el {lower-trimer}, están uno frente al otro, separados por un hueco central. Tres parejas de {regulatory-chains} alrededor del centro los mantienen unidos. Toda la química ocurre en las cadenas catalíticas."
+  },
+  {
+   "id": "active-sites",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Seis sitios activos",
+   "text": "Abierta por un corte a través del trímero superior: cada molécula de {pala} está en un sitio activo entre dos cadenas catalíticas vecinas, y cada cadena presta un lazo al sitio de su vecina. Aquí la enzima une el carbamoil fosfato al aspartato, el primer paso que compromete a la célula a fabricar los nucleótidos de pirimidina (C, T y U). El PALA imita a los dos sustratos a la vez, así que se une con mucha fuerza."
+  },
+  {
+   "id": "a-brake-far-away",
+   "view": "top",
+   "lod": 0,
+   "title": "Un freno a distancia",
+   "text": "Vistas desde arriba, las tres parejas de {regulatory-chains} sobresalen del {upper-trimer}. Con PALA en todos los sitios, este cristal muestra el estado R, el más activo. Cuando una célula ya ha fabricado muchos nucleótidos de pirimidina, uno de ellos, el CTP, pasa la enzima a su estado T, lento: es la inhibición por retroalimentación.",
+   "predict": {
+    "question": "El CTP, un producto final de esta ruta, frena la enzima. ¿Dónde predices que se une el CTP?",
+    "options": [
+     "En los sitios activos, bloqueando el aspartato",
+     "En las cadenas reguladoras, lejos de los sitios activos",
+     "En ningún sitio: destruye la enzima",
+     "En el hueco central, entre los dos trímeros"
+    ],
+    "answer": 1,
+    "reveal": "En las cadenas reguladoras, a unos 60 Å de los sitios activos. Al unirse allí, el CTP inclina toda la enzima hacia el estado T, en el que los sitios activos sujetan el aspartato con menos fuerza: es el control alostérico. El ATP se une a los mismos sitios reguladores y hace lo contrario: acelera la enzima.",
+    "key": "e58f35a341a7"
+   }
+  }
+ ]
+}

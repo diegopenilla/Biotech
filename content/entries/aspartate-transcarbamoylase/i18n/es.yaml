@@ -1,0 +1,57 @@
+title: Aspartato transcarbamoilasa
+subtitle: Una enzima que se frena sola cuando la célula ya tiene suficiente de lo que ayuda a fabricar
+habitat: Citoplasma bacteriano · esta es de E. coli
+wonder:
+  text: 'Un pequeño aumento de aspartato hace a esta enzima mucho más rápida: sus seis sitios activos trabajan en equipo.'
+variants:
+  escherichia:
+    label: E. coli, con PALA en todos los sitios activos
+views:
+  side:
+    label: Lateral
+  top:
+    label: Desde arriba
+  active-site-slice:
+    label: Corte por los sitios activos de arriba
+parts:
+  upper-trimer:
+    name: trímero catalítico superior
+    short: trímero superior
+    note: Tres cadenas catalíticas; sus sitios activos están entre cadenas vecinas
+  lower-trimer:
+    name: trímero catalítico inferior
+    short: trímero inferior
+    note: Otras tres cadenas catalíticas, frente al trímero superior
+  regulatory-chains:
+    name: cadenas reguladoras
+    note: Seis cadenas en tres parejas; no fabrican ningún producto
+  pala:
+    name: PALA
+    note: Imita a los dos sustratos unidos; llena los seis sitios activos
+  zinc:
+    name: iones de zinc
+stats:
+  height:
+    label: Altura
+  chain_count:
+    label: Cadenas
+  active_sites_filled:
+    label: Sitios activos ocupados
+tour:
+  twelve-chains:
+    title: Doce cadenas
+    text: Doce cadenas forman esta enzima. Dos trímeros catalíticos, el {upper-trimer} y el {lower-trimer}, están uno frente al otro, separados por un hueco central. Tres parejas de {regulatory-chains} alrededor del centro los mantienen unidos. Toda la química ocurre en las cadenas catalíticas.
+  active-sites:
+    title: Seis sitios activos
+    text: 'Abierta por un corte a través del trímero superior: cada molécula de {pala} está en un sitio activo entre dos cadenas catalíticas vecinas, y cada cadena presta un lazo al sitio de su vecina. Aquí la enzima une el carbamoil fosfato al aspartato, el primer paso que compromete a la célula a fabricar los nucleótidos de pirimidina (C, T y U). El PALA imita a los dos sustratos a la vez, así que se une con mucha fuerza.'
+  a-brake-far-away:
+    title: Un freno a distancia
+    text: 'Vistas desde arriba, las tres parejas de {regulatory-chains} sobresalen del {upper-trimer}. Con PALA en todos los sitios, este cristal muestra el estado R, el más activo. Cuando una célula ya ha fabricado muchos nucleótidos de pirimidina, uno de ellos, el CTP, pasa la enzima a su estado T, lento: es la inhibición por retroalimentación.'
+    predict:
+      question: El CTP, un producto final de esta ruta, frena la enzima. ¿Dónde predices que se une el CTP?
+      options:
+      - En los sitios activos, bloqueando el aspartato
+      - En las cadenas reguladoras, lejos de los sitios activos
+      - 'En ningún sitio: destruye la enzima'
+      - En el hueco central, entre los dos trímeros
+      reveal: 'En las cadenas reguladoras, a unos 60 Å de los sitios activos. Al unirse allí, el CTP inclina toda la enzima hacia el estado T, en el que los sitios activos sujetan el aspartato con menos fuerza: es el control alostérico. El ATP se une a los mismos sitios reguladores y hace lo contrario: acelera la enzima.'

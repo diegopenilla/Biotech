@@ -1,0 +1,40 @@
+entry: aspartate-transcarbamoylase
+
+variants:
+  # E. coli ATCase with the bisubstrate analogue PALA in every active site: the R state
+  # (Jin et al. 1999, 2.1 Å). The deposited coordinates are two catalytic and two regulatory
+  # chains; assembly 1 applies the crystal's threefold axis to build all twelve.
+  - { id: escherichia, pdb: 1D09, organism: escherichia_coli, lineage: bacterial, assembly: "1" }
+
+roles:
+  - { entity: 'catalytic chain', role: atcase_catalytic }
+  - { entity: 'regulatory chain', role: atcase_regulatory }
+  - { ligand: [PAL], role: substrate_mimic }
+  - { ligand: [ZN], role: ion }
+
+# The threefold copies of chain A make one catalytic trimer and those of chain C the other;
+# each regulatory dimer is one copy of B with one copy of D.
+parts:
+  - { id: upper-trimer, roles: [atcase_catalytic], chains: [A] }
+  - { id: lower-trimer, roles: [atcase_catalytic], chains: [C], role: atcase_catalytic_lower }
+  - { id: regulatory-chains, roles: [atcase_regulatory] }
+  - { id: pala, roles: [substrate_mimic] }
+  - { id: zinc, roles: [ion] }
+
+# Origin at the centroid; +Y along the threefold axis, from the lower to the upper trimer.
+frame:
+  strategy: principal
+  up_from: [lower-trimer]
+  up_toward: [upper-trimer]
+
+measures:
+  chain_count: { count_instances: [upper-trimer, lower-trimer, regulatory-chains] }
+  active_sites_filled: { count_instances: pala }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # A horizontal cut just above the upper trimer's three PALA molecules (y 19.1 to 25.0).
+  - { id: active-site-slice, label: "Slice through the upper active sites", kind: slice, normal: [0, 1, 0], through: { y: 25.5 }, depth: 30 }
+
+orbit: { steps: 8 }

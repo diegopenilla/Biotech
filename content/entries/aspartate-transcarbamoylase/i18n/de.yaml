@@ -1,0 +1,57 @@
+title: Aspartat-Transcarbamoylase
+subtitle: Ein Enzym, das sich selbst bremst, wenn die Zelle genug von dem hat, was es herstellen hilft
+habitat: Bakterielles Cytoplasma · dieses stammt aus E. coli
+wonder:
+  text: 'Ein wenig mehr Aspartat macht dieses Enzym viel schneller: Seine sechs aktiven Zentren arbeiten im Team.'
+variants:
+  escherichia:
+    label: E. coli, mit PALA in jedem aktiven Zentrum
+views:
+  side:
+    label: Seitenansicht
+  top:
+    label: Von oben
+  active-site-slice:
+    label: Schnitt durch die oberen aktiven Zentren
+parts:
+  upper-trimer:
+    name: oberes katalytisches Trimer
+    short: oberes Trimer
+    note: Drei katalytische Ketten; ihre aktiven Zentren liegen zwischen benachbarten Ketten
+  lower-trimer:
+    name: unteres katalytisches Trimer
+    short: unteres Trimer
+    note: Drei weitere katalytische Ketten, dem oberen Trimer gegenüber
+  regulatory-chains:
+    name: regulatorische Ketten
+    note: Sechs Ketten in drei Paaren; sie selbst stellen kein Produkt her
+  pala:
+    name: PALA
+    note: Ahmt beide Substrate zusammen nach; besetzt alle sechs aktiven Zentren
+  zinc:
+    name: Zink-Ionen
+stats:
+  height:
+    label: Höhe
+  chain_count:
+    label: Ketten
+  active_sites_filled:
+    label: Besetzte aktive Zentren
+tour:
+  twelve-chains:
+    title: Zwölf Ketten
+    text: Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt.
+  active-sites:
+    title: Sechs aktive Zentren
+    text: 'Quer durch das obere Trimer aufgeschnitten: Jedes {pala}-Molekül sitzt in einem aktiven Zentrum zwischen zwei benachbarten katalytischen Ketten, und jede Kette leiht dem Zentrum ihrer Nachbarin eine Schleife. Hier verknüpft das Enzym Carbamoylphosphat mit Aspartat, der erste Schritt, der die Zelle auf die Herstellung der Pyrimidin-Nukleotide (C, T und U) festlegt. PALA ahmt beide Substrate zugleich nach und bindet deshalb sehr fest.'
+  a-brake-far-away:
+    title: Eine Bremse in der Ferne
+    text: 'Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung.'
+    predict:
+      question: CTP, ein Endprodukt dieses Stoffwechselwegs, bremst das Enzym. Wo bindet CTP deiner Vorhersage nach?
+      options:
+      - In den aktiven Zentren, wo es Aspartat blockiert
+      - An den regulatorischen Ketten, weit weg von den aktiven Zentren
+      - 'Nirgends: Es zerstört das Enzym'
+      - Im hohlen Zentrum, zwischen den beiden Trimeren
+      reveal: 'An den regulatorischen Ketten, rund 60 Å von den aktiven Zentren entfernt. Bindet CTP dort, kippt das ganze Enzym in Richtung T-Zustand, in dem die aktiven Zentren Aspartat weniger fest halten: allosterische Regulation. ATP bindet an dieselben regulatorischen Stellen und bewirkt das Gegenteil: Es beschleunigt das Enzym.'

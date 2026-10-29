@@ -1,0 +1,180 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aspartate-transcarbamoylase",
+ "number": 122,
+ "title": "Aspartat-Transcarbamoylase",
+ "subtitle": "Ein Enzym, das sich selbst bremst, wenn die Zelle genug von dem hat, was es herstellen hilft",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Ein wenig mehr Aspartat macht dieses Enzym viel schneller: Seine sechs aktiven Zentren arbeiten im Team.",
+  "fact": "atcase_cooperativity"
+ },
+ "habitat": "Bakterielles Cytoplasma · dieses stammt aus E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexokinase",
+   "status": "available"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "escherichia",
+ "variants": [
+  {
+   "id": "escherichia",
+   "label": "E. coli, mit PALA in jedem aktiven Zentrum",
+   "organism": "escherichia_coli",
+   "pdb": "1D09",
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "upper-trimer",
+   "name": "oberes katalytisches Trimer",
+   "short": "oberes Trimer",
+   "note": "Drei katalytische Ketten; ihre aktiven Zentren liegen zwischen benachbarten Ketten",
+   "label": true,
+   "color": "#5f93cc"
+  },
+  {
+   "id": "lower-trimer",
+   "name": "unteres katalytisches Trimer",
+   "short": "unteres Trimer",
+   "note": "Drei weitere katalytische Ketten, dem oberen Trimer gegenüber",
+   "label": true,
+   "color": "#a8c6e6"
+  },
+  {
+   "id": "regulatory-chains",
+   "name": "regulatorische Ketten",
+   "short": null,
+   "note": "Sechs Ketten in drei Paaren; sie selbst stellen kein Produkt her",
+   "label": true,
+   "color": "#93c47d"
+  },
+  {
+   "id": "pala",
+   "name": "PALA",
+   "short": null,
+   "note": "Ahmt beide Substrate zusammen nach; besetzt alle sechs aktiven Zentren",
+   "label": true,
+   "color": "#f5a524"
+  },
+  {
+   "id": "zinc",
+   "name": "Zink-Ionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Ketten",
+   "measure": "chain_count"
+  },
+  {
+   "id": "active_sites_filled",
+   "label": "Besetzte aktive Zentren",
+   "measure": "active_sites_filled"
+  }
+ ],
+ "facts": {
+  "atcase_cooperativity": {
+   "statement": "Die Aspartat-Transcarbamoylase von E. coli bindet ihr Substrat Aspartat kooperativ, sodass eine kleine Änderung der Aspartatkonzentration eine große Änderung der Aktivität bewirkt; sie ist das Lehrbuchbeispiel für ein Enzym, das einen Stoffwechselweg (die Synthese der Pyrimidin-Nukleotide) durch Rückkopplung steuert.",
+   "source": {
+    "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
+    "doi": "10.1021/ar200166p",
+    "pmid": 22011033
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Schnitt durch die oberen aktiven Zentren"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwölf Ketten",
+   "text": "Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt."
+  },
+  {
+   "id": "active-sites",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Sechs aktive Zentren",
+   "text": "Quer durch das obere Trimer aufgeschnitten: Jedes {pala}-Molekül sitzt in einem aktiven Zentrum zwischen zwei benachbarten katalytischen Ketten, und jede Kette leiht dem Zentrum ihrer Nachbarin eine Schleife. Hier verknüpft das Enzym Carbamoylphosphat mit Aspartat, der erste Schritt, der die Zelle auf die Herstellung der Pyrimidin-Nukleotide (C, T und U) festlegt. PALA ahmt beide Substrate zugleich nach und bindet deshalb sehr fest."
+  },
+  {
+   "id": "a-brake-far-away",
+   "view": "top",
+   "lod": 0,
+   "title": "Eine Bremse in der Ferne",
+   "text": "Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung.",
+   "predict": {
+    "question": "CTP, ein Endprodukt dieses Stoffwechselwegs, bremst das Enzym. Wo bindet CTP deiner Vorhersage nach?",
+    "options": [
+     "In den aktiven Zentren, wo es Aspartat blockiert",
+     "An den regulatorischen Ketten, weit weg von den aktiven Zentren",
+     "Nirgends: Es zerstört das Enzym",
+     "Im hohlen Zentrum, zwischen den beiden Trimeren"
+    ],
+    "answer": 1,
+    "reveal": "An den regulatorischen Ketten, rund 60 Å von den aktiven Zentren entfernt. Bindet CTP dort, kippt das ganze Enzym in Richtung T-Zustand, in dem die aktiven Zentren Aspartat weniger fest halten: allosterische Regulation. ATP bindet an dieselben regulatorischen Stellen und bewirkt das Gegenteil: Es beschleunigt das Enzym.",
+    "key": "e58f35a341a7"
+   }
+  }
+ ]
+}

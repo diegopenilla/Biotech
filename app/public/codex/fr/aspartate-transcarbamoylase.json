@@ -1,0 +1,180 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aspartate-transcarbamoylase",
+ "number": 122,
+ "title": "Aspartate transcarbamylase",
+ "subtitle": "Une enzyme qui se freine elle-même quand la cellule a assez de ce qu’elle aide à fabriquer",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Un peu plus d’aspartate, et cette enzyme va beaucoup plus vite : ses six sites actifs travaillent en équipe.",
+  "fact": "atcase_cooperativity"
+ },
+ "habitat": "Cytoplasme bactérien · celle-ci vient d’E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexokinase",
+   "status": "available"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsine",
+   "status": "available"
+  }
+ ],
+ "default_variant": "escherichia",
+ "variants": [
+  {
+   "id": "escherichia",
+   "label": "E. coli, avec du PALA dans chaque site actif",
+   "organism": "escherichia_coli",
+   "pdb": "1D09",
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "upper-trimer",
+   "name": "trimère catalytique supérieur",
+   "short": "trimère supérieur",
+   "note": "Trois chaînes catalytiques ; leurs sites actifs se trouvent entre chaînes voisines",
+   "label": true,
+   "color": "#5f93cc"
+  },
+  {
+   "id": "lower-trimer",
+   "name": "trimère catalytique inférieur",
+   "short": "trimère inférieur",
+   "note": "Trois autres chaînes catalytiques, face au trimère supérieur",
+   "label": true,
+   "color": "#a8c6e6"
+  },
+  {
+   "id": "regulatory-chains",
+   "name": "chaînes régulatrices",
+   "short": null,
+   "note": "Six chaînes en trois paires ; elles ne fabriquent elles-mêmes aucun produit",
+   "label": true,
+   "color": "#93c47d"
+  },
+  {
+   "id": "pala",
+   "name": "PALA",
+   "short": null,
+   "note": "Imite les deux substrats réunis ; il occupe les six sites actifs",
+   "label": true,
+   "color": "#f5a524"
+  },
+  {
+   "id": "zinc",
+   "name": "ions zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chaînes",
+   "measure": "chain_count"
+  },
+  {
+   "id": "active_sites_filled",
+   "label": "Sites actifs occupés",
+   "measure": "active_sites_filled"
+  }
+ ],
+ "facts": {
+  "atcase_cooperativity": {
+   "statement": "L’aspartate transcarbamylase d’E. coli fixe son substrat, l’aspartate, de façon coopérative : une petite variation de la concentration en aspartate entraîne une forte variation d’activité. C’est l’exemple classique d’une enzyme qui contrôle une voie métabolique (la synthèse des nucléotides pyrimidiques) par rétrocontrôle.",
+   "source": {
+    "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
+    "doi": "10.1021/ar200166p",
+    "pmid": 22011033
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Coupe à travers les sites actifs du haut"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Douze chaînes",
+   "text": "Douze chaînes forment cette enzyme. Deux trimères catalytiques, le {upper-trimer} et le {lower-trimer}, se font face de part et d’autre d’une cavité centrale. Trois paires de {regulatory-chains} disposées autour du milieu les maintiennent ensemble. Toute la chimie se fait dans les chaînes catalytiques."
+  },
+  {
+   "id": "active-sites",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Six sites actifs",
+   "text": "Ouverte par une coupe à travers le trimère supérieur : chaque molécule de {pala} se loge dans un site actif entre deux chaînes catalytiques voisines, et chaque chaîne prête une boucle au site de sa voisine. Ici, l’enzyme unit le carbamoyl-phosphate à l’aspartate, la première étape qui engage la cellule dans la fabrication des nucléotides pyrimidiques (C, T et U). Le PALA imite les deux substrats à la fois, et se fixe donc très fortement."
+  },
+  {
+   "id": "a-brake-far-away",
+   "view": "top",
+   "lod": 0,
+   "title": "Un frein à distance",
+   "text": "Vues de dessus, les trois paires de {regulatory-chains} dépassent du {upper-trimer}. Avec du PALA dans chaque site, ce cristal montre l’état R, le plus actif. Quand une cellule a fabriqué assez de nucléotides pyrimidiques, l’un d’eux, le CTP, fait passer l’enzyme dans son état T, lent : c’est le rétrocontrôle négatif.",
+   "predict": {
+    "question": "Le CTP, un produit final de cette voie, ralentit l’enzyme. À votre avis, où le CTP se fixe-t-il ?",
+    "options": [
+     "Dans les sites actifs, en bloquant l’aspartate",
+     "Sur les chaînes régulatrices, loin des sites actifs",
+     "Nulle part : il détruit l’enzyme",
+     "Dans la cavité centrale, entre les deux trimères"
+    ],
+    "answer": 1,
+    "reveal": "Sur les chaînes régulatrices, à quelque 60 Å des sites actifs. En s’y fixant, le CTP fait basculer toute l’enzyme vers l’état T, dans lequel les sites actifs retiennent moins bien l’aspartate : c’est le contrôle allostérique. L’ATP se fixe sur les mêmes sites régulateurs et fait l’inverse : il accélère l’enzyme.",
+    "key": "e58f35a341a7"
+   }
+  }
+ ]
+}
