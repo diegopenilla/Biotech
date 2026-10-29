@@ -34,7 +34,7 @@ Because the pilot uses only CC0 data, **the commercial-vs-free decision can wait
 - **Content is data:**
   - `content/palette.yaml`: semantic colours, never changed between chapters.
   - `content/facts/*.yaml`: every number carries a citation.
-  - `content/chapters/*/chapter.yaml`: entities plus an authored tour with predict-then-reveal stops.
+  - `content/entries/<id>/{recipe,entry}.yaml`: entities plus an authored tour with predict-then-reveal stops; `content/codex.yaml` orders entries into story chapters and course-shaped units.
 - **Asset pipeline:** Python (biotite + gemmi) turns mmCIF into multi-LOD sphere packs in a canonical frame. Every asset records its source SHA-256, DOI, licence and method (measured / derived).
 
 ## Structures used

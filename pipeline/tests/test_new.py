@@ -69,8 +69,8 @@ def test_scaffold_writes_a_buildable_draft_that_cannot_ship(sandbox, tmp_path):
 
 
 def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, tmp_path):
-    scaffold("1HHO", "oxy-fragment", 90, "Deposited half", chapter="breath")
-    scaffold("1HHO", "oxy", 91, "Oxyhaemoglobin", assembly="1", chapter="breath")
+    scaffold("1HHO", "oxy-fragment", 903, "Deposited half", chapter="breath")
+    scaffold("1HHO", "oxy", 904, "Oxyhaemoglobin", assembly="1", chapter="breath")
 
     half = build_variant("oxy-fragment", "human", tmp_path / "packs")
     assert len(polymer_instances(half)) == 2, "1HHO deposits one α and one β"
@@ -91,7 +91,8 @@ def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, t
 
 
 def test_aquaporin_is_a_tetramer(sandbox, tmp_path):
-    scaffold("1J4N", "aquaporin", 92, "Aquaporin-1", assembly="1", chapter="breath")
+    r = scaffold(None, "aquaporin", assembly="1")  # planned in codex.yaml with pdb: 1J4N
+    assert (r.pdb, r.planned) == ("1J4N", True)
     meta = build_variant("aquaporin", content.recipe("aquaporin").variants[0].id, tmp_path / "packs")
     assert len(polymer_instances(meta)) == 4
     assert meta["counts"]["heavy_atoms"] == independent_heavy_atoms("1J4N", "1")
@@ -99,7 +100,7 @@ def test_aquaporin_is_a_tetramer(sandbox, tmp_path):
 
 def test_unknown_assembly_is_rejected(sandbox):
     with pytest.raises(ContentError, match="no assembly"):
-        scaffold("1HHO", "oxy", 93, "Oxyhaemoglobin", assembly="7", chapter="breath")
+        scaffold("1HHO", "oxy", 905, "Oxyhaemoglobin", assembly="7", chapter="breath")
 
 
 def _plan(sandbox, line: str, chapter: str = "breath"):

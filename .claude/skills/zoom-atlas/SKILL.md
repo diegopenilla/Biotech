@@ -108,7 +108,7 @@ The app's URL flags:
 
 ## Git, CI, deploy
 
-- The default branch on GitHub is `claude/inspiring-goldberg-s4y5xq`; PR #1 targets `main`.
+- Work and deploys happen on `main` (GitHub's default branch since 2026-10-29). Cloudflare Workers Builds deploys `main`, once its production branch is set to `main` in the dashboard (Workers & Pages → biotech → Settings → Build → Branch control). The old `claude/inspiring-goldberg-s4y5xq` branch is retired.
 - CI runs on pull requests and pushes to `main`: pytest, then build + Playwright. It also writes an i18n status table to the job summary.
 - **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
 - **Deploy:** Cloudflare Workers Builds, configured by `app/wrangler.jsonc` (static assets from `dist/`). Root directory `app`, build `npm run build`, deploy `npx wrangler deploy`. The Worker name `biotech` must match the config. A custom domain is planned later.
@@ -122,7 +122,7 @@ The app's URL flags:
 
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
 
-- **M6 Catalog:** Breath (myoglobin 1MBO ✓, hemoglobin ✓; next sickle-cell 2HBS, pick one tetramer with `chains:`), Central Dogma (DNA 1BNA ✓, nucleosome 1KX5 ✓, RNA polymerase II 5FLM ✓, tRNA 1EHZ ✓, ribosome ✓; next GroEL 1AON, proteasome 1RYP), Powerhouse (1BGY, 1OCC). Gates & Signals, Light to Sugar, Defenders & Invaders, Motors, Tools of Biotech come after.
+- **M6 Catalog:** the whole map is planned in `content/codex.yaml`: 8 course-shaped units (Campbell's order, our titles), 21 story chapters, ~95 entries, each planned one with its `pdb:` (IDs checked on RCSB 2026-10-29). Build them chapter by chapter with `python -m atlas_pipeline.new --id <planned id>` and the steps in [reference/adding-an-entry.md](reference/adding-an-entry.md). Next up: Breath (sickle-cell 2HBS, one tetramer with `chains:`), Powerhouse (complexes 1BGY, 1OCC), Folded to Fit (GroEL 1AON), Gene Switches (proteasome 1RYP).
 - **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
 - **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
 - **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.

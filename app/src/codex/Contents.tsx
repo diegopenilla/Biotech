@@ -43,6 +43,8 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
   useEffect(() => {
     if (!scrollTo || !dialog.current) return;
     const d = dialog.current;
+    // The rail shows the unit you are in (on phones it is a row of chips that may start off screen).
+    d.querySelector(".unit-rail .here")?.scrollIntoView({ block: "nearest", inline: "center" });
     const target = scrollTo.chapter
       ? d.querySelector(`[data-group="${CSS.escape(scrollTo.chapter)}"]`)
       : d.querySelector(".entry-card[aria-current='page']");

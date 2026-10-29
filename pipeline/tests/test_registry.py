@@ -40,6 +40,10 @@ def _chapter(doc, cid):
     return next(c for c in doc["chapters"] if c["id"] == cid)
 
 
+def _unit_of(doc, cid):
+    return next(u for u in doc["units"] if cid in u["chapters"])
+
+
 def test_every_entry_and_chapter_is_placed_exactly_once():
     reg = content.codex()
     in_chapters = [e for c in reg["chapters"] for e in c["entries"]]
@@ -60,8 +64,8 @@ def test_a_copy_of_the_real_registry_loads(registry):
 @pytest.mark.parametrize("mutate, message", [
     (lambda d: _chapter(d, "breath")["entries"].remove("hemoglobin"), "hemoglobin must be listed"),
     (lambda d: _chapter(d, "powerhouse")["entries"].append("hemoglobin"), "keep it in one"),
-    (lambda d: d["units"][0]["chapters"].remove("powerhouse"), "powerhouse must be listed"),
-    (lambda d: d["units"][0]["chapters"].append("breath"), "keep it in one"),
+    (lambda d: _unit_of(d, "powerhouse")["chapters"].remove("powerhouse"), "powerhouse must be listed"),
+    (lambda d: _unit_of(d, "powerhouse")["chapters"].append("breath"), "keep it in one"),
     (lambda d: d["units"].append({"id": "empty", "title": "Empty", "chapters": []}), "lists no chapters"),
     (lambda d: d["units"][0]["chapters"].append("nowhere"), "unknown chapters"),
     (lambda d: d["units"][0].update(id="breath"), "already used by chapters"),
