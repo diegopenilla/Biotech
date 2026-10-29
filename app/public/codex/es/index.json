@@ -88,7 +88,10 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "sickle_valine": "#1d8a8f",
+   "sickle_pocket": "#e0a526",
+   "globin_neighbour": "#cfc6bf"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -136,7 +139,10 @@
    "small_molecule": "Moléculas pequeñas",
    "lipid": "Lípidos",
    "ion": "Iones",
-   "nucleic_acid": "ADN / ARN"
+   "nucleic_acid": "ADN / ARN",
+   "sickle_valine": "Valina 6 de la cadena β (el cambio falciforme)",
+   "sickle_pocket": "Bolsillo de la cadena β (Phe85, Leu88)",
+   "globin_neighbour": "Hemoglobina vecina"
   }
  },
  "entries": [
@@ -1441,19 +1447,24 @@
    "id": "sickle-cell-hemoglobin",
    "number": 24,
    "title": "Hemoglobina S (falciforme)",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "6",
+     "7"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS3-1"
     ],
     "campbell-12e": [
      "5",
+     "17",
      "23"
     ]
-   }
+   },
+   "thumbnail": "packs/sickle-cell-hemoglobin/one-molecule/ink/side.svg"
   },
   {
    "id": "carbonic-anhydrase",

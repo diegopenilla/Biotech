@@ -1,0 +1,234 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sickle-cell-hemoglobin",
+ "number": 24,
+ "title": "Hemoglobina falciforme",
+ "subtitle": "Hemoglobina com um único aminoácido trocado, e por que isso importa",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "A anemia falciforme foi a primeira doença hereditária atribuída a um único aminoácido trocado, em 1957.",
+  "fact": "sickle_cell_one_amino_acid"
+ },
+ "habitat": "Hemácias · em pessoas que herdam o alelo falciforme",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Mioglobina",
+   "status": "available"
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "number": 25,
+   "title": "Anidrase carbônica",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "one-molecule",
+ "variants": [
+  {
+   "id": "one-molecule",
+   "label": "Uma molécula, sem oxigênio",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/"
+  },
+  {
+   "id": "two-molecules",
+   "label": "Duas moléculas em contato",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/two-molecules/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "cadeias α",
+   "short": null,
+   "note": "Iguais às da hemoglobina normal",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "cadeias β",
+   "short": null,
+   "note": "Cada uma traz a única mudança, na posição 6",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "valine-6",
+   "name": "valina 6",
+   "short": "Val6",
+   "note": "Ácido glutâmico na hemoglobina normal; aqui, uma valina apolar",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "pocket",
+   "name": "bolso da cadeia β",
+   "short": "bolso",
+   "note": "Uma cavidade apolar entre duas hélices da cadeia β, revestida por Phe85 e Leu88",
+   "label": true,
+   "color": "#e0a526"
+  },
+  {
+   "id": "heme",
+   "name": "grupos heme",
+   "short": null,
+   "note": "Um átomo de ferro num anel plano: cada um liga um O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "neighbour",
+   "name": "molécula vizinha",
+   "short": "vizinha",
+   "note": "Uma segunda hemoglobina S, encostada na primeira no cristal",
+   "label": true,
+   "color": null
+  },
+  {
+   "id": "neighbour-valine",
+   "name": "sua valina 6",
+   "short": "Val6",
+   "note": "A valina da vizinha, encaixada no bolso da cadeia β da primeira molécula",
+   "label": true,
+   "color": null
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Grupos heme",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "changed_residues",
+   "label": "Aminoácidos trocados",
+   "measure": "changed_residues",
+   "fact": "sickle_glu6val"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "A hemoglobina humana é um tetrâmero de duas cadeias de globina α e duas β, cada uma com um grupo heme.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram descobriu que a hemoglobina falciforme difere da hemoglobina adulta normal em um único aminoácido, uma valina no lugar de um ácido glutâmico: a primeira vez que uma doença hereditária foi atribuída a um único aminoácido trocado numa proteína.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  },
+  "sickle_glu6val": {
+   "value": 2,
+   "unit": "count",
+   "measure": "changed_residues",
+   "statement": "A hemoglobina S difere da hemoglobina adulta normal por uma substituição em cada uma de suas duas cadeias β: ácido glutâmico 6 → valina. Nos cristais de desoxi-hemoglobina S, os tetrâmeros formam as fitas duplas que constroem a fibra falciforme, unidas por contatos laterais em que a valina mutante se encaixa num bolso entre as hélices E e F de outro tetrâmero.",
+   "source": {
+    "citation": "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407.",
+    "doi": "10.1006/jmbi.1997.1253",
+    "pmid": 9325099
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "top",
+   "label": "Vista de cima"
+  },
+  {
+   "id": "slice",
+   "label": "Corte pelo meio"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-change",
+   "view": "side",
+   "lod": 0,
+   "title": "Um aminoácido trocado",
+   "text": "A hemoglobina falciforme tem as mesmas duas {alpha} e duas {beta} da hemoglobina adulta normal, dobradas do mesmo jeito em torno de quatro {heme|grupos heme}. Só uma coisa muda: em cada cadeia β, o aminoácido 6 é uma {valine-6|valina} em vez de um ácido glutâmico. A causa é uma única letra trocada no gene da β-globina, GAG por GTG."
+  },
+  {
+   "id": "sticky-patch",
+   "view": "top",
+   "lod": 0,
+   "title": "Uma mancha grudenta",
+   "text": "O ácido glutâmico tem carga e se dá bem com a água; a valina é apolar, como óleo. Por isso cada {valine-6|valina} forma uma pequena mancha grudenta na superfície. Cada cadeia β também tem um {pocket|bolso}: uma cavidade apolar entre duas de suas hélices, onde cabe uma valina.",
+   "predict": {
+    "question": "A hemoglobina falciforme ainda consegue transportar oxigênio?",
+    "options": [
+     "Não: o aminoácido trocado bloqueia os grupos heme",
+     "Sim: seus grupos heme ainda captam O₂ nos pulmões",
+     "Só um O₂ em vez de quatro",
+     "Só depois de formar fibras"
+    ],
+    "answer": 1,
+    "reveal": "Sim. A valina fica na superfície, a cerca de 2 nm do grupo heme mais próximo, e os grupos heme ainda captam O₂ nos pulmões. O problema começa depois que o O₂ é liberado: só a forma desoxigenada gruda, por isso as hemácias ficam em forma de foice onde falta oxigênio, nos vasos sanguíneos pequenos e nos tecidos.",
+    "key": "a0826bff88ee"
+   }
+  },
+  {
+   "id": "fibres",
+   "view": "slice",
+   "lod": 0,
+   "title": "De moléculas a fibras",
+   "text": "Mude acima para “Duas moléculas em contato”. No corte pelo meio, a {neighbour-valine|valina da molécula vizinha} se encaixa num {pocket|bolso} da primeira. Sem oxigênio, as moléculas de hemoglobina S se unem assim em fibras longas e rígidas, que deformam a hemácia em forma de foice."
+  },
+  {
+   "id": "why-common",
+   "view": "top",
+   "lod": 0,
+   "title": "Por que o alelo é comum",
+   "text": "Pessoas com um alelo falciforme e um alelo normal (traço falciforme) costumam ser saudáveis e ficam parcialmente protegidas contra a malária grave. Por isso, onde a malária é comum, a seleção natural mantém o alelo frequente, embora duas cópias causem a doença: um exemplo clássico de vantagem do heterozigoto."
+  }
+ ]
+}

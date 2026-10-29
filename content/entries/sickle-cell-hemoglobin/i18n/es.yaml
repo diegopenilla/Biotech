@@ -1,0 +1,71 @@
+title: Hemoglobina S (falciforme)
+subtitle: Una hemoglobina con un solo aminoácido cambiado, y por qué importa
+habitat: Glóbulos rojos · en personas que heredan el alelo falciforme
+wonder:
+  text: La anemia falciforme fue la primera enfermedad hereditaria atribuida a un único aminoácido cambiado, en 1957.
+variants:
+  one-molecule:
+    label: Una molécula, sin oxígeno
+  two-molecules:
+    label: Dos moléculas en contacto
+views:
+  side:
+    label: Lateral
+  top:
+    label: Desde arriba
+  slice:
+    label: Corte por el centro
+parts:
+  alpha:
+    name: cadenas α
+    note: Iguales que en la hemoglobina normal
+  beta:
+    name: cadenas β
+    note: Cada una lleva el único cambio, en la posición 6
+  valine-6:
+    name: valina 6
+    short: Val6
+    note: Ácido glutámico en la hemoglobina normal; aquí, una valina apolar
+  pocket:
+    name: bolsillo de la cadena β
+    short: bolsillo
+    note: Un hueco apolar entre dos hélices de la cadena β, rodeado por Phe85 y Leu88
+  heme:
+    name: grupos hemo
+    note: 'Un átomo de hierro en un anillo plano: cada uno une un O₂'
+  neighbour:
+    name: molécula vecina
+    short: vecina
+    note: Una segunda hemoglobina S, apoyada contra la primera en el cristal
+  neighbour-valine:
+    name: su valina 6
+    short: Val6
+    note: La valina de la vecina, encajada en el bolsillo de la cadena β de la primera molécula
+stats:
+  height:
+    label: Altura
+  heme_count:
+    label: Grupos hemo
+  changed_residues:
+    label: Aminoácidos cambiados
+tour:
+  one-change:
+    title: Un aminoácido cambiado
+    text: 'La hemoglobina falciforme tiene las mismas dos {alpha} y dos {beta} que la hemoglobina adulta normal, plegadas del mismo modo alrededor de cuatro {heme|grupos hemo}. Solo hay una diferencia: en cada cadena β, el aminoácido 6 es una {valine-6|valina} en lugar de un ácido glutámico. La causa es una sola letra cambiada en el gen de la β-globina, GAG por GTG.'
+  sticky-patch:
+    title: Una mancha pegajosa
+    text: 'El ácido glutámico tiene carga y se lleva bien con el agua; la valina es apolar, como el aceite. Por eso cada {valine-6|valina} forma una pequeña mancha pegajosa en la superficie. Cada cadena β tiene además un {pocket|bolsillo}: un hueco apolar entre dos de sus hélices, en el que cabe una valina.'
+    predict:
+      question: ¿Puede la hemoglobina falciforme transportar todavía oxígeno?
+      options:
+      - 'No: el aminoácido cambiado bloquea los grupos hemo'
+      - 'Sí: sus grupos hemo siguen captando O₂ en los pulmones'
+      - Solo un O₂ en lugar de cuatro
+      - Solo después de formar fibras
+      reveal: 'Sí. La valina está en la superficie, a unos 2 nm del grupo hemo más cercano, y los grupos hemo siguen captando O₂ en los pulmones. El problema empieza cuando se libera el O₂: solo la forma desoxigenada se pega, así que los glóbulos rojos toman forma de hoz donde falta oxígeno, en los vasos sanguíneos pequeños y en los tejidos.'
+  fibres:
+    title: De moléculas a fibras
+    text: Cambia arriba a «Dos moléculas en contacto». En el corte por el centro, la {neighbour-valine|valina de la molécula vecina} encaja en un {pocket|bolsillo} de la primera. Sin oxígeno, las moléculas de hemoglobina S se unen así en fibras largas y rígidas que deforman el glóbulo rojo en forma de hoz.
+  why-common:
+    title: Por qué el alelo es frecuente
+    text: 'Las personas con un alelo falciforme y un alelo normal (rasgo drepanocítico) suelen estar sanas y están en parte protegidas frente a la malaria grave. Por eso, donde la malaria es frecuente, la selección natural mantiene alta la frecuencia del alelo, aunque dos copias causen la enfermedad: un ejemplo clásico de ventaja del heterocigoto.'

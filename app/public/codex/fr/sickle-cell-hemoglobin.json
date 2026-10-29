@@ -1,0 +1,234 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sickle-cell-hemoglobin",
+ "number": 24,
+ "title": "Hémoglobine drépanocytaire",
+ "subtitle": "Une hémoglobine dont un seul acide aminé a changé, et pourquoi c’est important",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "La drépanocytose a été la première maladie héréditaire attribuée à un seul acide aminé modifié, en 1957.",
+  "fact": "sickle_cell_one_amino_acid"
+ },
+ "habitat": "Globules rouges · chez les personnes qui héritent de l’allèle drépanocytaire",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hémoglobine",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobine",
+   "status": "available"
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "number": 25,
+   "title": "Anhydrase carbonique",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "one-molecule",
+ "variants": [
+  {
+   "id": "one-molecule",
+   "label": "Une molécule, sans oxygène",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/"
+  },
+  {
+   "id": "two-molecules",
+   "label": "Deux molécules en contact",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/two-molecules/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "chaînes α",
+   "short": null,
+   "note": "Les mêmes que dans l’hémoglobine normale",
+   "label": true,
+   "color": "#e8a593"
+  },
+  {
+   "id": "beta",
+   "name": "chaînes β",
+   "short": null,
+   "note": "Chacune porte l’unique changement, en position 6",
+   "label": true,
+   "color": "#c2665a"
+  },
+  {
+   "id": "valine-6",
+   "name": "valine 6",
+   "short": "Val6",
+   "note": "Acide glutamique dans l’hémoglobine normale ; ici, une valine apolaire",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "pocket",
+   "name": "poche de la chaîne β",
+   "short": "poche",
+   "note": "Un creux apolaire entre deux hélices de la chaîne β, bordé par Phe85 et Leu88",
+   "label": true,
+   "color": "#e0a526"
+  },
+  {
+   "id": "heme",
+   "name": "groupes hème",
+   "short": null,
+   "note": "Un atome de fer dans un cycle plat : chacun fixe un O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "neighbour",
+   "name": "molécule voisine",
+   "short": "voisine",
+   "note": "Une seconde hémoglobine S, accolée à la première dans le cristal",
+   "label": true,
+   "color": null
+  },
+  {
+   "id": "neighbour-valine",
+   "name": "sa valine 6",
+   "short": "Val6",
+   "note": "La valine de la voisine, logée dans la poche de la chaîne β de la première molécule",
+   "label": true,
+   "color": null
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Groupes hème",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "changed_residues",
+   "label": "Acides aminés modifiés",
+   "measure": "changed_residues",
+   "fact": "sickle_glu6val"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "L’hémoglobine humaine est un tétramère de deux chaînes de globine α et deux β, chacune portant un groupe hème.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram a montré que l’hémoglobine drépanocytaire diffère de l’hémoglobine adulte normale par un seul acide aminé, une valine à la place d’un acide glutamique : la première fois qu’une maladie héréditaire était attribuée à un seul acide aminé modifié dans une protéine.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  },
+  "sickle_glu6val": {
+   "value": 2,
+   "unit": "count",
+   "measure": "changed_residues",
+   "statement": "L’hémoglobine S diffère de l’hémoglobine adulte normale par une substitution dans chacune de ses deux chaînes β : acide glutamique 6 → valine. Dans les cristaux de désoxyhémoglobine S, les tétramères forment les doubles brins qui construisent la fibre drépanocytaire, maintenus par des contacts latéraux où la valine mutante se loge dans une poche entre les hélices E et F d’un autre tétramère.",
+   "source": {
+    "citation": "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407.",
+    "doi": "10.1006/jmbi.1997.1253",
+    "pmid": 9325099
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  },
+  {
+   "id": "slice",
+   "label": "Coupe par le milieu"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-change",
+   "view": "side",
+   "lod": 0,
+   "title": "Un acide aminé modifié",
+   "text": "L’hémoglobine drépanocytaire a, comme l’hémoglobine adulte normale, deux {alpha} et deux {beta}, repliées de la même façon autour de quatre {heme|groupes hème}. Une seule chose diffère : dans chaque chaîne β, l’acide aminé 6 est une {valine-6|valine} au lieu d’un acide glutamique. La cause : une seule lettre changée dans le gène de la β-globine, GAG devenu GTG."
+  },
+  {
+   "id": "sticky-patch",
+   "view": "top",
+   "lod": 0,
+   "title": "Une tache collante",
+   "text": "L’acide glutamique porte une charge et se plaît dans l’eau ; la valine est apolaire, comme l’huile. Chaque {valine-6|valine} forme donc une petite tache collante à la surface. Chaque chaîne β possède aussi une {pocket|poche} : un creux apolaire entre deux de ses hélices, où une valine peut se loger.",
+   "predict": {
+    "question": "L’hémoglobine drépanocytaire peut-elle encore transporter l’oxygène ?",
+    "options": [
+     "Non : l’acide aminé modifié bloque les groupes hème",
+     "Oui : ses groupes hème captent toujours l’O₂ dans les poumons",
+     "Un seul O₂ au lieu de quatre",
+     "Seulement après avoir formé des fibres"
+    ],
+    "answer": 1,
+    "reveal": "Oui. La valine se trouve à la surface, à environ 2 nm du groupe hème le plus proche, et les groupes hème captent toujours l’O₂ dans les poumons. Le problème commence une fois l’O₂ libéré : seule la forme désoxygénée s’agrège, si bien que les globules rouges prennent une forme de faucille là où l’oxygène manque, dans les petits vaisseaux sanguins et les tissus.",
+    "key": "a0826bff88ee"
+   }
+  },
+  {
+   "id": "fibres",
+   "view": "slice",
+   "lod": 0,
+   "title": "Des molécules aux fibres",
+   "text": "Passez à « Deux molécules en contact » en haut. Dans la coupe par le milieu, la {neighbour-valine|valine de la molécule voisine} se loge dans une {pocket|poche} de la première. Sans oxygène, les molécules d’hémoglobine S s’assemblent ainsi en longues fibres rigides qui déforment le globule rouge en faucille."
+  },
+  {
+   "id": "why-common",
+   "view": "top",
+   "lod": 0,
+   "title": "Pourquoi l’allèle est fréquent",
+   "text": "Les personnes porteuses d’un allèle drépanocytaire et d’un allèle normal (trait drépanocytaire) sont en général en bonne santé et en partie protégées contre le paludisme grave. Là où le paludisme est fréquent, la sélection naturelle maintient donc l’allèle à une fréquence élevée, bien que deux copies causent la maladie : un exemple classique d’avantage de l’hétérozygote."
+  }
+ ]
+}

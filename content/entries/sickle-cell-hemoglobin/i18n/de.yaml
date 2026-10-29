@@ -1,0 +1,71 @@
+title: Sichelzellhämoglobin
+subtitle: Hämoglobin mit einer einzigen veränderten Aminosäure – und warum das zählt
+habitat: Rote Blutkörperchen · bei Menschen, die das Sichelzell-Allel erben
+wonder:
+  text: Die Sichelzellanämie war 1957 die erste Erbkrankheit, die auf eine einzige veränderte Aminosäure zurückgeführt wurde.
+variants:
+  one-molecule:
+    label: Ein Molekül, ohne Sauerstoff
+  two-molecules:
+    label: Zwei Moleküle in Kontakt
+views:
+  side:
+    label: Seitenansicht
+  top:
+    label: Von oben
+  slice:
+    label: Schnitt durch die Mitte
+parts:
+  alpha:
+    name: α-Ketten
+    note: Dieselben wie im normalen Hämoglobin
+  beta:
+    name: β-Ketten
+    note: Jede trägt die eine Veränderung, an Position 6
+  valine-6:
+    name: Valin 6
+    short: Val6
+    note: Glutaminsäure im normalen Hämoglobin; hier ein unpolares Valin
+  pocket:
+    name: Tasche der β-Kette
+    short: Tasche
+    note: Eine unpolare Mulde zwischen zwei Helices der β-Kette, ausgekleidet von Phe85 und Leu88
+  heme:
+    name: Hämgruppen
+    note: 'Ein Eisenatom in einem flachen Ring: Jede bindet ein O₂'
+  neighbour:
+    name: Nachbarmolekül
+    short: Nachbar
+    note: Ein zweites Hämoglobin S, das im Kristall am ersten anliegt
+  neighbour-valine:
+    name: sein Valin 6
+    short: Val6
+    note: Das Valin des Nachbarn, in der Tasche der β-Kette des ersten Moleküls
+stats:
+  height:
+    label: Höhe
+  heme_count:
+    label: Hämgruppen
+  changed_residues:
+    label: Veränderte Aminosäuren
+tour:
+  one-change:
+    title: Eine Aminosäure verändert
+    text: 'Sichelzellhämoglobin hat dieselben zwei {alpha} und zwei {beta} wie normales Erwachsenen-Hämoglobin, genauso gefaltet um vier {heme|Hämgruppen}. Nur eines ist anders: In jeder β-Kette ist Aminosäure 6 ein {valine-6|Valin} statt einer Glutaminsäure. Die Ursache ist ein einziger veränderter Buchstabe im β-Globin-Gen, GAG zu GTG.'
+  sticky-patch:
+    title: Ein klebriger Fleck
+    text: 'Glutaminsäure trägt eine Ladung und fühlt sich im Wasser wohl; Valin ist unpolar, wie Öl. Deshalb bildet jedes {valine-6|Valin} einen kleinen, klebrigen Fleck auf der Oberfläche. Jede β-Kette hat außerdem eine {pocket|Tasche}: eine unpolare Mulde zwischen zwei ihrer Helices, in die ein Valin passt.'
+    predict:
+      question: Kann Sichelzellhämoglobin noch Sauerstoff transportieren?
+      options:
+      - 'Nein: Die veränderte Aminosäure blockiert die Hämgruppen'
+      - 'Ja: Seine Hämgruppen nehmen in der Lunge weiter O₂ auf'
+      - Nur ein O₂ statt vier
+      - Erst nachdem es Fasern gebildet hat
+      reveal: 'Ja. Das Valin sitzt an der Oberfläche, etwa 2 nm von der nächsten Hämgruppe entfernt, und die Hämgruppen nehmen in der Lunge weiter O₂ auf. Das Problem beginnt, wenn das O₂ abgegeben ist: Nur die desoxygenierte Form verklumpt, deshalb werden rote Blutkörperchen dort sichelförmig, wo Sauerstoff knapp ist – in kleinen Blutgefäßen und im Gewebe.'
+  fibres:
+    title: Von Molekülen zu Fasern
+    text: Wechsle oben zu „Zwei Moleküle in Kontakt“. Im Schnitt durch die Mitte sitzt das {neighbour-valine|Valin des Nachbarmoleküls} in einer {pocket|Tasche} des ersten. Ohne Sauerstoff lagern sich Moleküle von Hämoglobin S so zu langen, steifen Fasern zusammen, die das rote Blutkörperchen zur Sichel verformen.
+  why-common:
+    title: Warum das Allel häufig ist
+    text: 'Menschen mit einem Sichelzell-Allel und einem normalen Allel (Sichelzellanlage) sind meist gesund und teilweise vor schwerer Malaria geschützt. Wo Malaria verbreitet ist, hält die natürliche Selektion das Allel deshalb häufig, obwohl zwei Kopien Krankheit verursachen: ein klassisches Beispiel für den Heterozygotenvorteil.'
