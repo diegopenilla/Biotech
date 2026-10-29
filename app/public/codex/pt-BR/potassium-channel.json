@@ -1,0 +1,208 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "potassium-channel",
+ "number": 111,
+ "title": "Canal de potássio",
+ "subtitle": "Um poro que deixa passar íons de potássio, mas não de sódio",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "transport",
+   "label": "Transporte"
+  }
+ ],
+ "wonder": {
+  "text": "Seu filtro tira um íon K⁺ da água, o faz atravessar e o devolve à água em cerca de dez nanossegundos.",
+  "fact": "kcsa_conduction_time"
+ },
+ "habitat": "Membrana celular de Streptomyces lividans, uma bactéria do solo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Bomba de sódio e potássio",
+   "status": "locked"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporina",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Canal de sódio",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "streptomyces",
+ "variants": [
+  {
+   "id": "streptomyces",
+   "label": "Streptomyces lividans (KcsA)",
+   "organism": "streptomyces_lividans",
+   "pdb": "1BL8",
+   "pack": "packs/potassium-channel/streptomyces/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "uma subunidade",
+   "short": null,
+   "note": "Mais escura: uma de quatro cadeias idênticas",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "outras subunidades",
+   "short": null,
+   "note": "Mais três cadeias, iguais à mais escura",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "filtro de seletividade",
+   "short": "filtro",
+   "note": "Thr-Val-Gly-Tyr-Gly de cada cadeia: os oxigênios da cadeia principal revestem a parte mais estreita do poro",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "gate",
+   "name": "comporta",
+   "short": null,
+   "note": "Onde as quatro hélices internas se cruzam, perto do interior da célula: fechada nesta estrutura",
+   "label": true,
+   "color": "#5aa36b"
+  },
+  {
+   "id": "potassium",
+   "name": "íons K⁺",
+   "short": null,
+   "note": "Três sítios no filtro; normalmente dois estão ocupados ao mesmo tempo, com água entre eles",
+   "label": true,
+   "color": "#7b4fb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunidades",
+   "measure": "subunits",
+   "fact": "kcsa_four_subunits"
+  }
+ ],
+ "facts": {
+  "kcsa_conduction_time": {
+   "statement": "O filtro de seletividade de K⁺ retira a água de um íon K⁺, o faz atravessar e lhe devolve a água em cerca de dez nanossegundos, uma velocidade quase limitada pela difusão.",
+   "source": {
+    "citation": "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42.",
+    "doi": "10.1038/35102000",
+    "pmid": 11689935
+   }
+  },
+  "kcsa_four_subunits": {
+   "value": 4,
+   "unit": "count",
+   "measure": "subunits",
+   "statement": "No canal de potássio KcsA, quatro subunidades idênticas formam uma tenda tipi invertida, ou cone, que segura o filtro de seletividade na extremidade externa do poro; o filtro tem só 12 Å de comprimento e é revestido por oxigênios carbonílicos da cadeia principal.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "top",
+   "label": "De fora da célula"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Corte através do poro"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Quatro subunidades, um poro",
+   "text": "Este canal de potássio vem de uma bactéria do solo, e seu poro é muito parecido com os dos seus neurônios. Quatro cadeias idênticas, {subunit} mais escura que as {other-subunits}, inclinam-se juntas como um cone invertido em volta de um único poro, com o lado de fora da célula no alto. Em algum lugar lá dentro, o poro precisa distinguir o potássio do sódio.",
+   "predict": {
+    "question": "Um íon de sódio (Na⁺) é menor que um íon de potássio (K⁺). Qual deles atravessa este canal com mais facilidade?",
+    "options": [
+     "Na⁺, porque é menor",
+     "K⁺",
+     "Os dois igualmente: o poro é só um buraco",
+     "Nenhum: íons precisam de uma bomba para atravessar"
+    ],
+    "answer": 1,
+    "reveal": "K⁺. O filtro é mantido aberto na largura certa: seus átomos de oxigênio ocupam o lugar da água em volta de um íon K⁺, então o K⁺ consegue deixar a água para trás e passar. O Na⁺, menor, não se encaixa bem entre esses oxigênios e fica na água do lado de fora.",
+    "key": "c300969fda12"
+   }
+  },
+  {
+   "id": "down-the-pore",
+   "view": "top",
+   "lod": 0,
+   "title": "Olhando pelo poro",
+   "text": "Visto de fora da célula, cada cadeia contribui com um trecho do {selectivity-filter}, e os quatro trechos se juntam no centro para formar a parte mais estreita do poro. Lá no fundo, no centro, há um {potassium|íon K⁺}."
+  },
+  {
+   "id": "inside-the-filter",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Dentro do filtro",
+   "text": "Corte através do poro, sem a cadeia da frente. O {selectivity-filter} tem só 12 Å de comprimento e é revestido pelos oxigênios da cadeia principal de cada cadeia. Os {potassium|íons K⁺} passam por ele dois de cada vez, com uma molécula de água entre eles, e cada um empurra o da frente."
+  },
+  {
+   "id": "the-gate",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Uma cavidade e uma comporta",
+   "text": "Abaixo do filtro, o poro se alarga numa cavidade cheia de água no meio da membrana. Na extremidade interna, as quatro hélices internas se cruzam: é a {gate}. Nesta estrutura ela está fechada, estreita demais para um íon com seu envoltório de água. Sinais abrem comportas como esta, deixando o K⁺ sair da célula."
+  }
+ ]
+}

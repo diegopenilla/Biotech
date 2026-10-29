@@ -201,6 +201,8 @@
    "palette.labels.channel_tail",
    "palette.labels.selectivity_filter",
    "palette.labels.npa_motif",
+   "palette.labels.channel_gate",
+   "palette.labels.potassium_ion",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -343,7 +345,9 @@
    "channel_subunit_highlight": "#3b74ad",
    "channel_tail": "#bccfa6",
    "selectivity_filter": "#f2b134",
-   "npa_motif": "#e0663a"
+   "npa_motif": "#e0663a",
+   "channel_gate": "#5aa36b",
+   "potassium_ion": "#7b4fb5"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -396,7 +400,9 @@
    "channel_subunit_highlight": "⦃Óñé çháññél šúbúñíţ (híghlíghţéd)~~~~~~~~~~~~~~⦄",
    "channel_tail": "⦃Çháññél ţáílš íñšídé ţhé çéll~~~~~~~~~~~~⦄",
    "selectivity_filter": "⦃Šéléçţívíţý fílţéŕ~~~~~~~~⦄",
-   "npa_motif": "⦃ÑPÁ móţífš (áqúápóŕíñ)~~~~~~~~~⦄"
+   "npa_motif": "⦃ÑPÁ móţífš (áqúápóŕíñ)~~~~~~~~~⦄",
+   "channel_gate": "⦃Çháññél gáţé (íññéŕ hélíx çŕóššíñg)~~~~~~~~~~~~~~⦄",
+   "potassium_ion": "⦃Póţáššíúm íóñš (K⁺), óŕ Ŕb⁺ íñ ţhéíŕ pláçé~~~~~~~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -798,7 +804,7 @@
    "id": "potassium-channel",
    "number": 111,
    "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -807,9 +813,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/potassium-channel/streptomyces/ink/side.svg"
   },
   {
    "id": "sodium-potassium-pump",

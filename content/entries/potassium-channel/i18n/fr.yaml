@@ -1,0 +1,60 @@
+title: Canal potassique
+subtitle: Un pore qui laisse passer les ions potassium, mais pas le sodium
+habitat: Membrane cellulaire de Streptomyces lividans, une bactérie du sol
+wonder:
+  text: Son filtre sort un ion K⁺ de l’eau, le fait passer et le rend à l’eau en une dizaine de nanosecondes.
+variants:
+  streptomyces:
+    label: Streptomyces lividans (KcsA)
+views:
+  side:
+    label: Vue de côté
+  top:
+    label: Vu de l’extérieur de la cellule
+  pore-slice:
+    label: Coupe à travers le pore
+parts:
+  subunit:
+    name: une sous-unité
+    note: 'Plus foncée : l’une des quatre chaînes identiques'
+  other-subunits:
+    name: autres sous-unités
+    note: Trois autres chaînes, identiques à la plus foncée
+  selectivity-filter:
+    name: filtre de sélectivité
+    short: filtre
+    note: 'Thr-Val-Gly-Tyr-Gly de chaque chaîne : les oxygènes de leur squelette tapissent la partie la plus étroite du pore'
+  gate:
+    name: porte
+    note: 'Là où les quatre hélices internes se croisent, près de l’intérieur de la cellule : fermée dans cette structure'
+  potassium:
+    name: ions K⁺
+    note: Trois sites dans le filtre ; en général deux sont occupés à la fois, séparés par de l’eau
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+  subunits:
+    label: Sous-unités
+tour:
+  four-subunits:
+    title: Quatre sous-unités, un seul pore
+    text: Ce canal potassique vient d’une bactérie du sol, et son pore ressemble beaucoup à ceux de vos neurones. Quatre chaînes identiques, {subunit} plus foncée que les {other-subunits}, s’inclinent ensemble comme un cône renversé autour d’un pore unique, l’extérieur de la cellule en haut. Quelque part à l’intérieur, le pore doit distinguer le potassium du sodium.
+    predict:
+      question: Un ion sodium (Na⁺) est plus petit qu’un ion potassium (K⁺). Lequel traverse ce canal le plus facilement ?
+      options:
+      - Na⁺, parce qu’il est plus petit
+      - K⁺
+      - 'Les deux autant : le pore n’est qu’un trou'
+      - 'Aucun : les ions ont besoin d’une pompe pour traverser'
+      reveal: 'K⁺. Le filtre est maintenu ouvert à la bonne largeur : ses atomes d’oxygène remplacent l’eau qui entoure un ion K⁺, si bien que le K⁺ peut laisser son eau derrière lui et se faufiler. Le Na⁺, plus petit, ne s’ajuste pas bien entre ces oxygènes et reste dans l’eau, dehors.'
+  down-the-pore:
+    title: Le regard plongé dans le pore
+    text: Vu de l’extérieur de la cellule, chaque chaîne fournit un segment du {selectivity-filter}, et les quatre segments se rejoignent au centre pour former la partie la plus étroite du pore. Tout au fond, au centre, se trouve un {potassium|ion K⁺}.
+  inside-the-filter:
+    title: Dans le filtre
+    text: Coupe à travers le pore, sans la chaîne de devant. Le {selectivity-filter} ne mesure que 12 Å de long et il est tapissé par les oxygènes du squelette de chaque chaîne. Les {potassium|ions K⁺} y défilent deux par deux, séparés par une molécule d’eau, chacun poussant celui qui le précède.
+  the-gate:
+    title: Une cavité et une porte
+    text: 'Sous le filtre, le pore s’élargit en une cavité remplie d’eau, au milieu de la membrane. À son extrémité interne, les quatre hélices internes se croisent : c’est la {gate}. Dans cette structure, elle est fermée, trop étroite pour un ion entouré de son manteau d’eau. Des signaux ouvrent des portes comme celle-ci et laissent le K⁺ sortir de la cellule.'

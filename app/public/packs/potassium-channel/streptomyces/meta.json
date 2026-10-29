@@ -1,0 +1,1047 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "potassium-channel/streptomyces",
+ "entry": "potassium-channel",
+ "variant": "streptomyces",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "ring_axis",
+  "source_origin": [
+   80.397,
+   26.516,
+   40.934
+  ],
+  "source_rotation": [
+   [
+    -0.911681,
+    0.19603,
+    0.361123
+   ],
+   [
+    -0.368045,
+    0.001199,
+    -0.929807
+   ],
+   [
+    -0.182703,
+    -0.980597,
+    0.071055
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1BL8",
+  "title": "POTASSIUM CHANNEL (KCSA) FROM STREPTOMYCES LIVIDANS",
+  "organism": "streptomyces_lividans",
+  "method": "x-ray diffraction",
+  "resolution": 3.2,
+  "doi": "10.1126/science.280.5360.69",
+  "citation_title": "The structure of the potassium channel: molecular basis of K+ conduction and selectivity.",
+  "journal": "Science",
+  "year": 1998,
+  "revision_date": "2024-02-07",
+  "sha256": "7610579a708ff055da46618fbbd67cc86c13c2adf8199ff0d27d16cfa6fdd1c7",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1BL8",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "channel_subunit",
+  "channel_subunit_highlight",
+  "selectivity_filter",
+  "channel_gate",
+  "potassium_ion"
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "roles": [
+    "channel_subunit_highlight"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 572,
+   "residues": 79,
+   "centroid": [
+    14.54,
+    26.06,
+    0.0
+   ],
+   "radius": 30.52,
+   "aabb": [
+    [
+     2.78,
+     -3.67,
+     -18.29
+    ],
+    [
+     27.37,
+     47.35,
+     13.52
+    ]
+   ],
+   "anchors": [
+    [
+     15.74,
+     -1.51,
+     7.71,
+     0.67,
+     -0.6,
+     0.44
+    ],
+    [
+     15.43,
+     45.47,
+     -9.66,
+     -0.14,
+     0.8,
+     -0.58
+    ],
+    [
+     4.2,
+     23.11,
+     2.41,
+     0.22,
+     -0.97,
+     -0.04
+    ],
+    [
+     24.19,
+     30.91,
+     5.67,
+     0.79,
+     -0.13,
+     0.6
+    ],
+    [
+     16.1,
+     27.93,
+     -12.45,
+     0.39,
+     -0.53,
+     -0.76
+    ],
+    [
+     20.67,
+     14.57,
+     7.53,
+     0.76,
+     -0.16,
+     0.63
+    ],
+    [
+     13.13,
+     41.94,
+     5.52,
+     -0.07,
+     0.93,
+     0.35
+    ],
+    [
+     11.09,
+     10.09,
+     -0.61,
+     0.66,
+     0.09,
+     -0.74
+    ],
+    [
+     23.69,
+     35.79,
+     -5.91,
+     0.86,
+     0.1,
+     -0.49
+    ],
+    [
+     6.57,
+     38.99,
+     -4.47,
+     -0.41,
+     0.91,
+     -0.08
+    ],
+    [
+     16.37,
+     21.96,
+     -1.03,
+     0.73,
+     -0.53,
+     -0.42
+    ],
+    [
+     9.6,
+     31.02,
+     9.02,
+     0.9,
+     -0.41,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "other-subunits",
+   "roles": [
+    "channel_subunit"
+   ],
+   "chains": [
+    "B",
+    "C",
+    "D"
+   ],
+   "instances": 3,
+   "atoms": 1716,
+   "residues": 237,
+   "centroid": [
+    -5.0,
+    26.03,
+    -0.12
+   ],
+   "radius": 35.82,
+   "aabb": [
+    [
+     -27.63,
+     -3.79,
+     -27.54
+    ],
+    [
+     18.0,
+     47.4,
+     27.37
+    ]
+   ],
+   "anchors": [
+    [
+     7.68,
+     -1.56,
+     -15.82,
+     0.43,
+     -0.6,
+     -0.67
+    ],
+    [
+     -3.38,
+     41.83,
+     22.88,
+     -0.31,
+     0.74,
+     0.59
+    ],
+    [
+     -5.58,
+     42.72,
+     -21.94,
+     -0.36,
+     0.69,
+     -0.63
+    ],
+    [
+     -6.16,
+     5.96,
+     15.97,
+     -0.31,
+     -0.22,
+     0.92
+    ],
+    [
+     -25.63,
+     32.19,
+     2.3,
+     -0.92,
+     -0.17,
+     0.36
+    ],
+    [
+     2.36,
+     23.09,
+     -4.34,
+     -0.06,
+     -0.98,
+     -0.18
+    ],
+    [
+     -15.68,
+     2.93,
+     -7.18,
+     -0.85,
+     -0.35,
+     -0.4
+    ],
+    [
+     16.12,
+     33.45,
+     16.39,
+     0.93,
+     0.09,
+     0.36
+    ],
+    [
+     -6.94,
+     38.58,
+     2.89,
+     0.45,
+     0.89,
+     -0.05
+    ],
+    [
+     3.69,
+     18.56,
+     -22.41,
+     0.03,
+     -0.21,
+     -0.98
+    ],
+    [
+     -0.06,
+     23.75,
+     21.47,
+     0.3,
+     -0.38,
+     0.88
+    ],
+    [
+     -12.24,
+     18.76,
+     5.74,
+     -0.44,
+     -0.57,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "selectivity-filter",
+   "roles": [
+    "selectivity_filter"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "instances": 4,
+   "atoms": 136,
+   "residues": 20,
+   "centroid": [
+    -0.1,
+    30.19,
+    -0.08
+   ],
+   "radius": 10.93,
+   "aabb": [
+    [
+     -10.36,
+     20.7,
+     -10.39
+    ],
+    [
+     10.16,
+     39.23,
+     10.22
+    ]
+   ],
+   "anchors": [
+    [
+     4.81,
+     22.6,
+     -0.32,
+     -0.69,
+     -0.71,
+     0.13
+    ],
+    [
+     -5.5,
+     37.81,
+     -0.26,
+     0.17,
+     0.98,
+     -0.05
+    ],
+    [
+     1.78,
+     32.18,
+     6.84,
+     0.07,
+     0.94,
+     -0.34
+    ],
+    [
+     2.08,
+     32.16,
+     -3.86,
+     -0.28,
+     0.96,
+     0.09
+    ],
+    [
+     -4.96,
+     22.63,
+     0.19,
+     0.69,
+     -0.72,
+     -0.13
+    ],
+    [
+     5.21,
+     37.79,
+     0.01,
+     -0.16,
+     0.98,
+     0.09
+    ],
+    [
+     0.15,
+     22.6,
+     4.85,
+     -0.13,
+     -0.72,
+     -0.69
+    ],
+    [
+     -0.37,
+     22.58,
+     -4.96,
+     0.12,
+     -0.71,
+     0.69
+    ],
+    [
+     -0.03,
+     37.77,
+     -5.39,
+     0.07,
+     0.98,
+     0.16
+    ],
+    [
+     -0.22,
+     37.8,
+     5.22,
+     -0.09,
+     0.98,
+     -0.16
+    ],
+    [
+     -3.91,
+     32.19,
+     -2.33,
+     0.1,
+     0.96,
+     0.27
+    ],
+    [
+     -2.3,
+     32.17,
+     3.68,
+     0.28,
+     0.96,
+     -0.1
+    ]
+   ]
+  },
+  {
+   "id": "gate",
+   "roles": [
+    "channel_gate"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "instances": 4,
+   "atoms": 396,
+   "residues": 52,
+   "centroid": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "radius": 17.22,
+   "aabb": [
+    [
+     -15.88,
+     -13.33,
+     -15.71
+    ],
+    [
+     15.75,
+     12.74,
+     15.83
+    ]
+   ],
+   "anchors": [
+    [
+     -13.96,
+     2.76,
+     2.69,
+     -0.91,
+     0.05,
+     0.41
+    ],
+    [
+     12.45,
+     -9.2,
+     -2.13,
+     0.75,
+     -0.51,
+     -0.42
+    ],
+    [
+     3.7,
+     1.78,
+     13.86,
+     0.39,
+     -0.04,
+     0.92
+    ],
+    [
+     -2.58,
+     2.73,
+     -13.83,
+     -0.43,
+     0.04,
+     -0.9
+    ],
+    [
+     8.97,
+     8.6,
+     -2.76,
+     0.71,
+     0.43,
+     -0.55
+    ],
+    [
+     -10.05,
+     -11.91,
+     -2.62,
+     -0.28,
+     -0.86,
+     -0.42
+    ],
+    [
+     -2.63,
+     -11.88,
+     10.05,
+     -0.42,
+     -0.86,
+     0.28
+    ],
+    [
+     -3.0,
+     10.32,
+     2.98,
+     0.09,
+     1.0,
+     0.0
+    ],
+    [
+     -0.11,
+     -9.96,
+     -10.92,
+     -0.11,
+     -0.8,
+     -0.59
+    ],
+    [
+     3.25,
+     -1.49,
+     0.52,
+     -0.07,
+     -1.0,
+     0.05
+    ],
+    [
+     -7.55,
+     5.84,
+     -5.78,
+     -0.26,
+     0.47,
+     -0.84
+    ],
+    [
+     -4.84,
+     0.38,
+     5.55,
+     -0.3,
+     -0.95,
+     0.04
+    ]
+   ]
+  },
+  {
+   "id": "potassium",
+   "roles": [
+    "potassium_ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 3,
+   "atoms": 3,
+   "residues": 3,
+   "centroid": [
+    -0.11,
+    28.31,
+    -0.03
+   ],
+   "radius": 8.73,
+   "aabb": [
+    [
+     -2.9,
+     20.93,
+     -2.81
+    ],
+    [
+     2.66,
+     37.04,
+     2.79
+    ]
+   ],
+   "anchors": [
+    [
+     -0.09,
+     34.29,
+     -0.06,
+     -0.03,
+     1.0,
+     -0.05
+    ],
+    [
+     -0.15,
+     23.68,
+     0.04,
+     0.04,
+     -1.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
+   "polymer": true,
+   "role": "channel_subunit"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "1",
+   "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
+   "polymer": true,
+   "role": "channel_subunit"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "1",
+   "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
+   "polymer": true,
+   "role": "channel_subunit"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "1",
+   "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
+   "polymer": true,
+   "role": "channel_subunit"
+  },
+  {
+   "id": "A",
+   "label_id": "E",
+   "entity": "2",
+   "description": "POTASSIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "F",
+   "entity": "2",
+   "description": "POTASSIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "G",
+   "entity": "2",
+   "description": "POTASSIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 2823,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 391,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 2823,
+  "exposed_atoms": 1330,
+  "residues": 391,
+  "chains": 7
+ },
+ "measures": {
+  "height": {
+   "value": 60.7,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 55.0,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -13.3,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 47.4,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 51.8,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "subunits": {
+   "value": 4,
+   "unit": "count",
+   "method": "chains in ['subunit', 'other-subunits']"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    -0.098,
+    17.035,
+    -0.084
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    59.312
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "top",
+   "kind": "elevation",
+   "target": [
+    -0.128,
+    22.586,
+    -0.084
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    59.312,
+    59.396
+   ],
+   "clip": null,
+   "ink": "ink/top.svg"
+  },
+  {
+   "id": "pore-slice",
+   "kind": "slice",
+   "target": [
+    -1.56,
+    17.002,
+    0.05
+   ],
+   "direction": [
+    -0.616,
+    0.0,
+    0.788
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.471,
+    55.089
+   ],
+   "clip": [
+    -0.616,
+    0.0,
+    0.788,
+    1.0
+   ],
+   "ink": "ink/pore-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    -0.128,
+    17.035,
+    -0.077
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    59.396
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -0.092,
+    17.035,
+    -0.083
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    58.97
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.098,
+    17.035,
+    -0.084
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    59.312
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -0.107,
+    17.035,
+    -0.085
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    58.977
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    -0.128,
+    17.035,
+    -0.077
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    59.396
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -0.092,
+    17.035,
+    -0.083
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    58.97
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.098,
+    17.035,
+    -0.084
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    59.312
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -0.107,
+    17.035,
+    -0.085
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    65.589,
+    58.977
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/orbit-0.svg": "bfe5e7d795f5e0c119ea92fcc837547d4e6ac43c81a61d1b310de170d72bf42a",
+  "ink/orbit-1.svg": "e14c46972a64ea9daecacd3b73e8f5e300f092e628280b490e6e7f6ea38269bf",
+  "ink/orbit-2.svg": "ebcda4ebe64780223f77cfb9f5840fe8695d6b0f94cf92ebd8bd07892bf1af06",
+  "ink/orbit-3.svg": "26d8d6b478cd38bacad7d08824d3182e4f76aff4cc62c88c435b1aa5c491b0b2",
+  "ink/orbit-4.svg": "b2b10b385dd00d1d1ade5d5e28e3705fff8fea71bd273b048630fd8ad5701a02",
+  "ink/orbit-5.svg": "8cd41c3e519b19d18ad7ec0cb99ca4cbac78a76cfcd9b9165f26c0df579e6631",
+  "ink/orbit-6.svg": "d3813026f79a8aee72b311e3600c67756896d723c806b90e029dd6e6aac9d550",
+  "ink/orbit-7.svg": "78ab227df25aeb33ec53948f622835150fb8dede389c56ea256583c766db09d8",
+  "ink/pore-slice.svg": "054522794d1b59adb6ea4ab42dae969ec6e037a99bc01f84dcc2deac9d84e44f",
+  "ink/side.svg": "9c2179d83ce73faa3bba13272babcf9dbd661a5ea195eae50fe698f60da11ff0",
+  "ink/top.svg": "f79984b08a5f6c544afbdb3ed8fcde920d046ced5758cf8194a9a8e83c740d91",
+  "l0.spk": "eee2c347621f4f7e9b821d9ba36e10d62ec0a7ffdae5366a54b5a977fa735f77",
+  "l1.spk": "a3116188bb314cf9994d6411220b84be72f4d295d8558f8821747e992da1ff95"
+ }
+}

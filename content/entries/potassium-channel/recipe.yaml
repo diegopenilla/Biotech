@@ -1,0 +1,49 @@
+# Pipeline recipe: how source structures become packs for this entry.
+
+entry: potassium-channel
+
+variants:
+  # KcsA (Doyle et al. 1998, 3.2 Å): four chains deposited (residues 23–119 of a truncated
+  # construct), with three K⁺ ions in the selectivity filter.
+  - { id: streptomyces, pdb: 1BL8, organism: streptomyces_lividans, lineage: bacterial }
+
+roles:
+  - { entity: 'potassium channel', role: channel_subunit }
+  - { ligand: [K], role: potassium_ion }
+
+# Per chain: outer helix 27–51, turret, pore helix 62–74, the signature sequence
+# Thr75-Val76-Gly77-Tyr78-Gly79 (the selectivity filter), and the inner helix 86–112.
+# The inner helices cross near the cytoplasm (Thr107, Ala111, Val115): there the pore is
+# narrower than a hydrated ion in this structure (free radius ~1.1–1.7 Å), so it is the gate.
+parts:
+  - { id: subunit, role: channel_subunit_highlight,
+      any: [{ chains: [A], residues: [23, 74] }, { chains: [A], residues: [80, 106] }] }
+  - { id: other-subunits,
+      any: [{ chains: [B, C, D], residues: [23, 74] }, { chains: [B, C, D], residues: [80, 106] }] }
+  - { id: selectivity-filter, role: selectivity_filter, roles: [channel_subunit], residues: [75, 79] }
+  - { id: gate, role: channel_gate, roles: [channel_subunit], residues: [107, 119] }
+  - { id: potassium, roles: [potassium_ion] }
+groups:
+  - { id: subunits, parts: [subunit, other-subunits] }
+
+# Origin on the four-fold axis (the pore and the membrane normal) in the plane of the gate;
+# +Y towards the selectivity filter, i.e. the outside of the cell; +X towards subunit A.
+frame:
+  strategy: ring_axis
+  ring: gate
+  up_toward: [selectivity-filter]
+  x_toward: [subunit]
+
+measures:
+  subunits: { count_instances: [subunit, other-subunits] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [1, 0, 0], up: [0, 1, 0] }
+  - { id: top, label: "From outside the cell", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # Cut along the pore axis through the filters of subunits A and C, which sit 38° round
+  # from +X (filter centroids at x, z = 3.35, 2.6 and −3.55, −2.77), just in front of the
+  # K⁺ ions on the axis: A's filter shows in section on the right, C's on the left, and
+  # D's behind the ions.
+  - { id: pore-slice, label: "Slice through the pore", kind: slice, normal: [-0.616, 0, 0.788], through: { y: 1 }, depth: 14 }
+
+orbit: { steps: 8 }

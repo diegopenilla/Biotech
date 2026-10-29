@@ -93,7 +93,9 @@
    "channel_subunit_highlight": "#3b74ad",
    "channel_tail": "#bccfa6",
    "selectivity_filter": "#f2b134",
-   "npa_motif": "#e0663a"
+   "npa_motif": "#e0663a",
+   "channel_gate": "#5aa36b",
+   "potassium_ion": "#7b4fb5"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -146,7 +148,9 @@
    "channel_subunit_highlight": "Una subunidad de canal (resaltada)",
    "channel_tail": "Colas del canal dentro de la célula",
    "selectivity_filter": "Filtro de selectividad",
-   "npa_motif": "Motivos NPA (acuaporina)"
+   "npa_motif": "Motivos NPA (acuaporina)",
+   "channel_gate": "Compuerta del canal (cruce de las hélices internas)",
+   "potassium_ion": "Iones de potasio (K⁺), o Rb⁺ en su lugar"
   }
  },
  "entries": [
@@ -548,7 +552,7 @@
    "id": "potassium-channel",
    "number": 111,
    "title": "Canal de potasio",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -557,9 +561,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/potassium-channel/streptomyces/ink/side.svg"
   },
   {
    "id": "sodium-potassium-pump",

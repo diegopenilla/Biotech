@@ -1,0 +1,80 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: potassium-channel
+title: "Potassium channel"
+subtitle: "A pore that lets potassium ions through, but not sodium"
+types: [membrane, transport]
+wonder:
+  text: "Its filter takes a K⁺ ion out of water, passes it through and hands it back to water in about ten nanoseconds."
+  fact: kcsa_conduction_time
+habitat: "Cell membrane of Streptomyces lividans, a soil bacterium"
+related: [sodium-potassium-pump, aquaporin, sodium-channel]
+
+default_variant: streptomyces
+variants:
+  streptomyces: { label: "Streptomyces lividans (KcsA)" }
+
+parts:
+  subunit: { name: "one subunit", note: "Drawn darker: one of four identical chains" }
+  other-subunits: { name: "other subunits", note: "Three more chains, the same as the darker one" }
+  selectivity-filter: { name: "selectivity filter", term: selectivity-filter, short: "filter", note: "Thr-Val-Gly-Tyr-Gly from each chain: their backbone oxygens line the narrowest part of the pore" }
+  gate: { name: "gate", note: "Where the four inner helices cross, near the inside of the cell: shut in this structure" }
+  potassium: { name: "K⁺ ions", note: "Three sites in the filter; usually two are filled at once, with water between them" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Subunits", measure: subunits, fact: kcsa_four_subunits }
+
+default_view: side
+tour:
+  - id: four-subunits
+    view: side
+    lod: 0
+    title: "Four subunits, one pore"
+    text: >-
+      This potassium channel comes from a soil bacterium, and its pore is much like
+      those in your nerve cells. Four identical chains, {subunit} drawn darker than
+      the {other-subunits}, lean together like an upside-down cone around a single
+      pore, with the outside of the cell at the top. Somewhere inside, the pore must
+      tell potassium from sodium.
+    predict:
+      question: "A sodium ion (Na⁺) is smaller than a potassium ion (K⁺). Which one gets through this channel more easily?"
+      options:
+        - "Na⁺, because it is smaller"
+        - "K⁺"
+        - "Both equally: the pore is just a hole"
+        - "Neither: ions need a pump to cross"
+      answer: 1
+      reveal: >-
+        K⁺. The filter is held open at just the right width: its oxygen atoms stand in
+        for the water around a K⁺ ion, so K⁺ can leave its water behind and slip
+        through. The smaller Na⁺ does not fit snugly between those oxygens, so it
+        stays in the water outside.
+  - id: down-the-pore
+    view: top
+    lod: 0
+    title: "Looking down the pore"
+    text: >-
+      Seen from outside the cell, each chain gives one stretch of the
+      {selectivity-filter}, and the four stretches meet at the centre to form the
+      narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}.
+  - id: inside-the-filter
+    view: pore-slice
+    lod: 0
+    title: "Inside the filter"
+    text: >-
+      Cut through the pore, with the front chain removed. The {selectivity-filter}
+      is only 12 Å long, lined by the backbone oxygens of each chain. {potassium|K⁺ ions}
+      file through it two at a time, with a water molecule between them, each
+      pushing the one ahead.
+  - id: the-gate
+    view: pore-slice
+    lod: 0
+    title: "A cavity and a gate"
+    text: >-
+      Below the filter, the pore widens into a water-filled cavity in the middle of the
+      membrane. At its inner end the four inner helices cross: the {gate}. In this
+      structure it is shut, too narrow for an ion in its coat of water. Signals open
+      gates like this one, letting K⁺ flow out of the cell.

@@ -1,0 +1,208 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "potassium-channel",
+ "number": 111,
+ "title": "Canal potassique",
+ "subtitle": "Un pore qui laisse passer les ions potassium, mais pas le sodium",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Son filtre sort un ion K⁺ de l’eau, le fait passer et le rend à l’eau en une dizaine de nanosecondes.",
+  "fact": "kcsa_conduction_time"
+ },
+ "habitat": "Membrane cellulaire de Streptomyces lividans, une bactérie du sol",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Pompe sodium-potassium",
+   "status": "locked"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporine",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Canal sodique",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "streptomyces",
+ "variants": [
+  {
+   "id": "streptomyces",
+   "label": "Streptomyces lividans (KcsA)",
+   "organism": "streptomyces_lividans",
+   "pdb": "1BL8",
+   "pack": "packs/potassium-channel/streptomyces/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "une sous-unité",
+   "short": null,
+   "note": "Plus foncée : l’une des quatre chaînes identiques",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "autres sous-unités",
+   "short": null,
+   "note": "Trois autres chaînes, identiques à la plus foncée",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "filtre de sélectivité",
+   "short": "filtre",
+   "note": "Thr-Val-Gly-Tyr-Gly de chaque chaîne : les oxygènes de leur squelette tapissent la partie la plus étroite du pore",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "gate",
+   "name": "porte",
+   "short": null,
+   "note": "Là où les quatre hélices internes se croisent, près de l’intérieur de la cellule : fermée dans cette structure",
+   "label": true,
+   "color": "#5aa36b"
+  },
+  {
+   "id": "potassium",
+   "name": "ions K⁺",
+   "short": null,
+   "note": "Trois sites dans le filtre ; en général deux sont occupés à la fois, séparés par de l’eau",
+   "label": true,
+   "color": "#7b4fb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Sous-unités",
+   "measure": "subunits",
+   "fact": "kcsa_four_subunits"
+  }
+ ],
+ "facts": {
+  "kcsa_conduction_time": {
+   "statement": "Le filtre de sélectivité du K⁺ retire l’eau d’un ion K⁺, le fait passer et lui rend son eau en une dizaine de nanosecondes, une vitesse presque limitée par la diffusion.",
+   "source": {
+    "citation": "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42.",
+    "doi": "10.1038/35102000",
+    "pmid": 11689935
+   }
+  },
+  "kcsa_four_subunits": {
+   "value": 4,
+   "unit": "count",
+   "measure": "subunits",
+   "statement": "Dans le canal potassique KcsA, quatre sous-unités identiques forment un tipi renversé, ou cône, qui tient le filtre de sélectivité à l’extrémité extérieure du pore ; le filtre ne mesure que 12 Å de long et il est tapissé d’oxygènes carbonyle de la chaîne principale.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "top",
+   "label": "Vu de l’extérieur de la cellule"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Coupe à travers le pore"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Quatre sous-unités, un seul pore",
+   "text": "Ce canal potassique vient d’une bactérie du sol, et son pore ressemble beaucoup à ceux de vos neurones. Quatre chaînes identiques, {subunit} plus foncée que les {other-subunits}, s’inclinent ensemble comme un cône renversé autour d’un pore unique, l’extérieur de la cellule en haut. Quelque part à l’intérieur, le pore doit distinguer le potassium du sodium.",
+   "predict": {
+    "question": "Un ion sodium (Na⁺) est plus petit qu’un ion potassium (K⁺). Lequel traverse ce canal le plus facilement ?",
+    "options": [
+     "Na⁺, parce qu’il est plus petit",
+     "K⁺",
+     "Les deux autant : le pore n’est qu’un trou",
+     "Aucun : les ions ont besoin d’une pompe pour traverser"
+    ],
+    "answer": 1,
+    "reveal": "K⁺. Le filtre est maintenu ouvert à la bonne largeur : ses atomes d’oxygène remplacent l’eau qui entoure un ion K⁺, si bien que le K⁺ peut laisser son eau derrière lui et se faufiler. Le Na⁺, plus petit, ne s’ajuste pas bien entre ces oxygènes et reste dans l’eau, dehors.",
+    "key": "c300969fda12"
+   }
+  },
+  {
+   "id": "down-the-pore",
+   "view": "top",
+   "lod": 0,
+   "title": "Le regard plongé dans le pore",
+   "text": "Vu de l’extérieur de la cellule, chaque chaîne fournit un segment du {selectivity-filter}, et les quatre segments se rejoignent au centre pour former la partie la plus étroite du pore. Tout au fond, au centre, se trouve un {potassium|ion K⁺}."
+  },
+  {
+   "id": "inside-the-filter",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Dans le filtre",
+   "text": "Coupe à travers le pore, sans la chaîne de devant. Le {selectivity-filter} ne mesure que 12 Å de long et il est tapissé par les oxygènes du squelette de chaque chaîne. Les {potassium|ions K⁺} y défilent deux par deux, séparés par une molécule d’eau, chacun poussant celui qui le précède."
+  },
+  {
+   "id": "the-gate",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Une cavité et une porte",
+   "text": "Sous le filtre, le pore s’élargit en une cavité remplie d’eau, au milieu de la membrane. À son extrémité interne, les quatre hélices internes se croisent : c’est la {gate}. Dans cette structure, elle est fermée, trop étroite pour un ion entouré de son manteau d’eau. Des signaux ouvrent des portes comme celle-ci et laissent le K⁺ sortir de la cellule."
+  }
+ ]
+}

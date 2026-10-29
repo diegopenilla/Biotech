@@ -1,0 +1,208 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "potassium-channel",
+ "number": 111,
+ "title": "Potassium channel",
+ "subtitle": "A pore that lets potassium ions through, but not sodium",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Its filter takes a K⁺ ion out of water, passes it through and hands it back to water in about ten nanoseconds.",
+  "fact": "kcsa_conduction_time"
+ },
+ "habitat": "Cell membrane of Streptomyces lividans, a soil bacterium",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Sodium–potassium pump",
+   "status": "locked"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporin",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Sodium channel",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "streptomyces",
+ "variants": [
+  {
+   "id": "streptomyces",
+   "label": "Streptomyces lividans (KcsA)",
+   "organism": "streptomyces_lividans",
+   "pdb": "1BL8",
+   "pack": "packs/potassium-channel/streptomyces/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "one subunit",
+   "short": null,
+   "note": "Drawn darker: one of four identical chains",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "other subunits",
+   "short": null,
+   "note": "Three more chains, the same as the darker one",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "selectivity filter",
+   "short": "filter",
+   "note": "Thr-Val-Gly-Tyr-Gly from each chain: their backbone oxygens line the narrowest part of the pore",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "gate",
+   "name": "gate",
+   "short": null,
+   "note": "Where the four inner helices cross, near the inside of the cell: shut in this structure",
+   "label": true,
+   "color": "#5aa36b"
+  },
+  {
+   "id": "potassium",
+   "name": "K⁺ ions",
+   "short": null,
+   "note": "Three sites in the filter; usually two are filled at once, with water between them",
+   "label": true,
+   "color": "#7b4fb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunits",
+   "measure": "subunits",
+   "fact": "kcsa_four_subunits"
+  }
+ ],
+ "facts": {
+  "kcsa_conduction_time": {
+   "statement": "The K⁺ selectivity filter removes the water from a K⁺ ion, moves it through and gives it back its water in about ten nanoseconds, a nearly diffusion-limited rate.",
+   "source": {
+    "citation": "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42.",
+    "doi": "10.1038/35102000",
+    "pmid": 11689935
+   }
+  },
+  "kcsa_four_subunits": {
+   "value": 4,
+   "unit": "count",
+   "measure": "subunits",
+   "statement": "In the KcsA potassium channel, four identical subunits form an inverted teepee, or cone, that holds the selectivity filter at the outer end of the pore; the filter is only 12 Å long and is lined by main-chain carbonyl oxygens.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From outside the cell"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Slice through the pore"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Four subunits, one pore",
+   "text": "This potassium channel comes from a soil bacterium, and its pore is much like those in your nerve cells. Four identical chains, {subunit} drawn darker than the {other-subunits}, lean together like an upside-down cone around a single pore, with the outside of the cell at the top. Somewhere inside, the pore must tell potassium from sodium.",
+   "predict": {
+    "question": "A sodium ion (Na⁺) is smaller than a potassium ion (K⁺). Which one gets through this channel more easily?",
+    "options": [
+     "Na⁺, because it is smaller",
+     "K⁺",
+     "Both equally: the pore is just a hole",
+     "Neither: ions need a pump to cross"
+    ],
+    "answer": 1,
+    "reveal": "K⁺. The filter is held open at just the right width: its oxygen atoms stand in for the water around a K⁺ ion, so K⁺ can leave its water behind and slip through. The smaller Na⁺ does not fit snugly between those oxygens, so it stays in the water outside.",
+    "key": "c300969fda12"
+   }
+  },
+  {
+   "id": "down-the-pore",
+   "view": "top",
+   "lod": 0,
+   "title": "Looking down the pore",
+   "text": "Seen from outside the cell, each chain gives one stretch of the {selectivity-filter}, and the four stretches meet at the centre to form the narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}."
+  },
+  {
+   "id": "inside-the-filter",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Inside the filter",
+   "text": "Cut through the pore, with the front chain removed. The {selectivity-filter} is only 12 Å long, lined by the backbone oxygens of each chain. {potassium|K⁺ ions} file through it two at a time, with a water molecule between them, each pushing the one ahead."
+  },
+  {
+   "id": "the-gate",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "A cavity and a gate",
+   "text": "Below the filter, the pore widens into a water-filled cavity in the middle of the membrane. At its inner end the four inner helices cross: the {gate}. In this structure it is shut, too narrow for an ion in its coat of water. Signals open gates like this one, letting K⁺ flow out of the cell."
+  }
+ ]
+}
