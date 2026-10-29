@@ -5,6 +5,7 @@ import { t } from "../i18n";
 import { fold, paddedNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
+import { labelledFound } from "../state/progress";
 import { ContentsIcon } from "./icons";
 import { chapterGroups, curriculumGroups, unitGroups, type EntryGroup, type IndexEntry, type UnitGroup } from "./nav";
 
@@ -20,12 +21,13 @@ export interface ContentsHandle {
  * course), chapter by chapter (in zoom order), with a rail to jump between units; or by a
  * course's units ("Browse by"). Entries ready to open are cards; those not drawn yet are
  * listed quietly by name. The entry open now, its chapter and its unit are marked, and each
- * group says how many parts the learner has found there.
+ * unit, group and card says how many of its labelled parts the learner has found there
+ * ("3 of 9 parts found").
  */
 export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<ContentsHandle> }) {
   const index = store((s) => s.index);
   const current = store((s) => s.entry.id);
-  const discovered = store((s) => s.progress.discovered);
+  const progress = store((s) => s.progress);
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   // "chapters" or a course framework id: AP Biology units, NGSS, textbook chapters.
@@ -85,7 +87,14 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
     .map((u) => ({ ...u, chapters: u.chapters.map(matching).filter((g) => g.entries.length) }))
     .filter((u) => u.chapters.length);
   const ready = index.entries.filter((e) => e.status === "available").length;
-  const found = (e: IndexEntry) => discovered[e.id]?.length ?? 0;
+  // Labelled parts found, out of the entry's labelled parts (none counted without that total).
+  const total = (e: IndexEntry) => e.counts?.parts ?? 0;
+  const found = (e: IndexEntry) => Math.min(labelledFound(progress, e.id), total(e));
+  const foundText = (entries: IndexEntry[]) =>
+    t("contents.found", {
+      found: entries.reduce((n, e) => n + found(e), 0),
+      total: entries.reduce((n, e) => n + total(e), 0),
+    });
   const close = () => dialog.current?.close();
   const entriesOf = (u: UnitGroup) => u.chapters.flatMap((g) => g.entries);
   const hereUnit = units.find((u) => entriesOf(u).some((e) => e.id === current))?.id;
@@ -106,14 +115,14 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
       >
         <div className="group-head">
           <Heading id={`contents-group-${g.id}`}>{g.title}</Heading>
-          {parts > 0 && <span className="group-found">{t("contents.found", { n: parts })}</span>}
+          {parts > 0 && <span className="group-found">{foundText(g.entries)}</span>}
         </div>
         {g.summary && <p className="group-summary">{g.summary}</p>}
         {open.length > 0 && (
           <ul className="cards">
             {open.map((e) => (
               <li key={e.id}>
-                <EntryCard entry={e} current={e.id === current} found={found(e)} onCurrent={close} />
+                <EntryCard entry={e} current={e.id === current} found={found(e)} total={total(e)} onCurrent={close} />
               </li>
             ))}
           </ul>
@@ -232,7 +241,7 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
                               total: all.length,
                             })}
                           </span>
-                          {parts > 0 && <span className="unit-parts">{t("contents.found", { n: parts })}</span>}
+                          {parts > 0 && <span className="unit-parts">{foundText(all)}</span>}
                         </span>
                       </div>
                       {u.chapters.map((g) => group(g, "h4"))}
@@ -253,7 +262,13 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
   );
 }
 
-function EntryCard({ entry, current, found, onCurrent }: { entry: IndexEntry; current: boolean; found: number; onCurrent(): void }) {
+function EntryCard({ entry, current, found, total, onCurrent }: {
+  entry: IndexEntry;
+  current: boolean;
+  found: number;
+  total: number;
+  onCurrent(): void;
+}) {
   return (
     <a
       className={`entry-card${current ? " current" : ""}`}
@@ -273,7 +288,7 @@ function EntryCard({ entry, current, found, onCurrent }: { entry: IndexEntry; cu
         <span className="number">{entryNumber(entry.number)}</span>
         <span className="title">{entry.title}</span>
         {current && <span className="state">{t("contents.current")}</span>}
-        {found > 0 && <span className="found">{t("contents.found", { n: found })}</span>}
+        {found > 0 && <span className="found">{t("contents.found", { found, total })}</span>}
       </span>
     </a>
   );

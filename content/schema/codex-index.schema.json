@@ -157,6 +157,32 @@
         "type": "string"
        }
       }
+     },
+     "counts": {
+      "type": "object",
+      "properties": {
+       "parts": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "stops": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "checks": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "parts",
+       "stops",
+       "checks"
+      ],
+      "additionalProperties": false
      }
     },
     "required": [

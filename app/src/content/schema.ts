@@ -78,6 +78,10 @@ export const CodexIndexSchema = z.strictObject({
       thumbnail: z.string().optional(),
       /** Course units the entry supports, by framework id ("ap-bio": ["3"]). */
       curriculum: z.record(z.string(), z.array(z.string())).optional(),
+      /** What a ready entry holds: labelled parts, tour stops, and checks (predict questions). */
+      counts: z
+        .strictObject({ parts: z.number().int().min(0), stops: z.number().int().min(0), checks: z.number().int().min(0) })
+        .optional(),
     }),
   ),
   /** Units shaped like a biology course, in its order; each lists its chapters in reading order. */

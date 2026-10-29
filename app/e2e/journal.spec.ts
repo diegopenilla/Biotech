@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { exportProgress, importProgress, mergeProgress, parseProgress } from "../src/state/progress";
 import { decodeSlip, encodeSlip } from "../src/state/slip";
 import { openView, storeState } from "./helpers";
 
@@ -45,6 +46,84 @@ test("version 1 discoveries carry over, and a damaged record is backed up, not l
   await openView(page, "entry=atp-synthase", [], true);
   await expect(page.locator(".parts h3 .found")).toContainText("1 of");
   expect(await page.evaluate(() => localStorage.getItem("codex:v2:corrupt"))).toContain("garbage");
+});
+
+test("a tab running an older build keeps the data it doesn't know when it writes", async ({ page }) => {
+  // Progress as a newer version might store it: a slice and fields this build has never seen.
+  await page.clock.setFixedTime(MONDAY);
+  const day = Math.floor(MONDAY.getTime() / DAY);
+  const stored = {
+    v: 2,
+    discovered: { "atp-synthase": ["beta"] },
+    answers: { "atp-synthase": { "count-the-ring": { key: "from-a-newer-build", choice: -1, correct: true, day, picks: [2, 0], tries: 2, hint: "used" } } },
+    cards: { "part:atp-synthase:beta": { box: 2, due: day + 3, lapses: 1 } },
+    settings: { level: "deep", coach: 3, theme: "night" },
+    stamps: { "atp-synthase": ["opened", "explored"] },
+  };
+  await page.goto("/?entry=atp-synthase");
+  await page.evaluate((s) => {
+    localStorage.clear();
+    localStorage.setItem("codex:v2", JSON.stringify(s));
+  }, stored);
+  await openView(page, "entry=atp-synthase", [], true);
+  await page.locator(".part[data-part='c-ring']").click(); // a write: re-read, change, store
+
+  const p = await progress(page);
+  expect(p.discovered["atp-synthase"]).toEqual(["beta", "c-ring"]); // the new data
+  expect(p.cards["part:atp-synthase:c-ring"]).toEqual({ box: 0, due: day + 1 });
+  expect(p.last).toEqual({ entry: "atp-synthase", stop: expect.any(String), day });
+  expect(p.stamps).toEqual(stored.stamps); // alongside the unknown slice
+  expect(p.answers).toEqual(stored.answers); // and the unknown fields, untouched
+  expect(p.cards["part:atp-synthase:beta"]).toEqual(stored.cards["part:atp-synthase:beta"]);
+  expect(p.settings).toEqual(stored.settings);
+  // Nothing in it was damaged, so nothing was set aside.
+  expect(await page.evaluate(() => localStorage.getItem("codex:v2:corrupt"))).toBeNull();
+});
+
+test("where the learner was last: the stop a page opens on, then every stop gone to", async ({ page }) => {
+  await page.clock.setFixedTime(MONDAY);
+  const day = Math.floor(MONDAY.getTime() / DAY);
+  await page.goto("/?entry=atp-synthase");
+  await page.evaluate(() => localStorage.clear());
+  await openView(page, "entry=atp-synthase", [], true);
+  const tour = await storeState<string[]>(page, "s.entry.tour.map((t) => t.id)");
+  expect((await progress(page)).last).toEqual({ entry: "atp-synthase", stop: tour[0], day });
+  await page.locator(".tour-ribbon button").nth(2).click();
+  await expect.poll(async () => (await progress(page)).last).toEqual({ entry: "atp-synthase", stop: tour[2], day });
+
+  await openView(page, "entry=dna&stop=1", [], true);
+  const dna = await storeState<string[]>(page, "s.entry.tour.map((t) => t.id)");
+  expect((await progress(page)).last).toEqual({ entry: "dna", stop: dna[1], day });
+  expect((await progress(page)).visited["atp-synthase"]).toEqual([tour[0], tour[2]]);
+});
+
+test("merging two devices' progress: the earliest day done, the latest place, nothing unknown lost", () => {
+  const { progress: here } = parseProgress({
+    v: 2,
+    done: { a: 20_000, b: 20_010 },
+    last: { entry: "a", stop: "s1", day: 20_010 },
+    settings: { second: "es" },
+    stamps: { a: 1 },
+  });
+  const { progress: there, damaged } = parseProgress({
+    done: { b: 20_005, c: 20_020 },
+    last: { entry: "c", stop: "s2", day: 20_020 },
+    settings: { second: "fr", level: "plain" },
+    stamps: { b: 2 },
+    shelf: ["c"],
+  });
+  expect(damaged).toBe(false);
+  const merged = mergeProgress(here, there);
+  expect(merged.done).toEqual({ a: 20_000, b: 20_005, c: 20_020 });
+  expect(merged.last).toEqual({ entry: "c", stop: "s2", day: 20_020 });
+  expect(merged.settings).toEqual({ second: "es", level: "plain" });
+  expect(merged.stamps).toEqual({ a: 1 }); // an unknown slice can't be merged: this device's wins
+  expect(merged.shelf).toEqual(["c"]);
+  expect(merged.v).toBeUndefined(); // the format version is written on save, not carried
+  // The export keeps all of it.
+  expect(importProgress(exportProgress(merged))).toEqual(merged);
+  // A known slice that doesn't parse is still dropped (and the record reported damaged).
+  expect(parseProgress({ done: { a: "yesterday" }, shelf: 1 })).toMatchObject({ damaged: true, progress: { done: {}, shelf: 1 } });
 });
 
 test("a discovered part comes back the next day as a review card", async ({ page }) => {

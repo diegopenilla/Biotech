@@ -45,6 +45,7 @@ export interface CodexState extends ViewState {
   setView(v: string): void;
   setLod(l: number): void;
   setCam(c: Cam | null): void;
+  /** Go to a tour stop: marks it visited and records it as `last` in the progress. */
   goToStop(i: number): void;
   hover(part: string | null): void;
   select(part: string | null): void;
@@ -55,7 +56,7 @@ export interface CodexState extends ViewState {
   setOrbiting(o: boolean): void;
   turn(az: number, el: number): void;
   reset(): void;
-  /** Forget this entry's discoveries, answers and review cards (here and in this device's storage). */
+  /** Forget this entry's discoveries, visits, answers, review cards and done day (here and in this device's storage). */
   resetProgress(): void;
   /** Record the first answer to a tour stop's question (later answers don't replace it). */
   answer(stop: string, key: string, choice: number, correct: boolean): void;
@@ -91,10 +92,12 @@ export function createCodexStore(
   let nonce = 0;
   const stop = Math.min(Math.max(initial.stop ?? 0, 0), Math.max(entry.tour.length - 1, 0));
   const base = baseline(entry, stop);
+  // Arriving at a stop marks it visited and remembers it as where the learner was last.
   const visit = (p: Progress, i: number): Progress => {
     const id = entry.tour[i]?.id;
     const seen = p.visited[entry.id] ?? [];
-    return !id || seen.includes(id) ? p : { ...p, visited: { ...p.visited, [entry.id]: [...seen, id] } };
+    const here = { ...p, last: { entry: entry.id, stop: id ?? "", day: today() } };
+    return !id || seen.includes(id) ? here : { ...here, visited: { ...p.visited, [entry.id]: [...seen, id] } };
   };
   const store = create<CodexState>()((set, get) => {
     const commit = (change: (p: Progress) => Progress) => set({ progress: commitProgress(persist, get().progress, change) });
@@ -164,6 +167,7 @@ export function createCodexStore(
           visited: drop(p.visited),
           answers: drop(p.answers),
           cards: Object.fromEntries(Object.entries(p.cards).filter(([id]) => !mine(id))),
+          done: drop(p.done),
         };
       });
       set({ selected: null });
@@ -182,16 +186,20 @@ export function createCodexStore(
     grade: (card, correct) =>
       commit((p) => {
         const box = correct ? Math.min((p.cards[card]?.box ?? 0) + 1, INTERVALS.length - 1) : 0;
-        return { ...p, cards: { ...p.cards, [card]: { box, due: today() + (correct ? INTERVALS[box] : 0) } } };
+        // The card's other fields (written by a newer version, perhaps) stay as they are.
+        return { ...p, cards: { ...p.cards, [card]: { ...p.cards[card], box, due: today() + (correct ? INTERVALS[box] : 0) } } };
       }),
     setReviewing: (reviewing) => set({ reviewing, selected: null, hovered: null }),
     mergeProgress: (other) => commit((p) => mergeProgress(p, other)),
     setSecondLanguage: (lang) =>
-      commit((p) => ({ ...p, settings: lang ? { ...p.settings, second: lang } : {} })),
+      commit((p) => {
+        const { second: _, ...settings } = p.settings; // the other settings stay
+        return { ...p, settings: lang ? { ...settings, second: lang } : settings };
+      }),
     setAlt: (alt) => set({ alt }),
     };
   });
-  // The page counts as visiting the stop it opens on.
+  // The page counts as visiting the stop it opens on, and becomes where the learner was last.
   store.setState({ progress: commitProgress(persist, store.getState().progress, (p) => visit(p, stop)) });
   // Another tab changed this device's progress: show it here too.
   if (persist) {

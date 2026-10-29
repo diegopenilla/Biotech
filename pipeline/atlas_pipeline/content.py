@@ -377,6 +377,7 @@ def entry_text(entry_id: str) -> dict:
         raise ContentError(f"{entry_id}/entry.yaml: default_view {e.get('default_view')!r} is not a view in recipe.yaml")
     live = re.compile(r"\{([a-z0-9-]+)(?:\|[^}]*)?\}")
     for stop in e.get("tour", []):
+        _check_stop(entry_id, stop)
         if stop["view"] not in view_ids:
             raise ContentError(f"{entry_id}/entry.yaml: tour stop {stop['id']} uses unknown view {stop['view']}")
         for pid in live.findall(stop["text"]):
@@ -417,6 +418,31 @@ def entry_text(entry_id: str) -> dict:
 
 GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}
 PART_KEYS = {"name", "note", "label", "short", "term"}
+# What a tour stop and its question may hold. A key outside these (a typo, or a field the app
+# doesn't know yet) stops the build instead of reaching the app's strict schema.
+STOP_KEYS = {"id", "view", "lod", "title", "text", "predict"}
+PREDICT_KEYS = {"question", "options", "answer", "reveal"}
+
+
+def _check_stop(entry_id: str, stop: dict) -> None:
+    where = f"{entry_id}/entry.yaml: tour stop {stop.get('id', '?')}"
+    extra = set(stop) - STOP_KEYS
+    if extra:
+        raise ContentError(f"{where} has unknown keys {sorted(extra)} (a stop may have {sorted(STOP_KEYS)})")
+    pr = stop.get("predict")
+    if pr is None:
+        return
+    extra = set(pr) - PREDICT_KEYS
+    if extra:
+        raise ContentError(f"{where}: predict has unknown keys {sorted(extra)} (it may have {sorted(PREDICT_KEYS)})")
+    options = pr.get("options")
+    if not isinstance(options, list) or len(options) < 2:
+        raise ContentError(f"{where}: predict needs a list of at least two options")
+    answer = pr.get("answer")
+    # bool is an int in Python; `answer: true` is a mistake, not option 1.
+    if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer < len(options):
+        raise ContentError(f"{where}: predict answer must be the index of an option, 0 to {len(options) - 1} "
+                           f"(got {answer!r})")
 # Formatting codes the app understands for a stat's value (measures are in Å; "nm" divides by 10).
 UNIT_CODES = {"nm"}
 

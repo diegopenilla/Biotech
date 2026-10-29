@@ -138,6 +138,19 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
     }
 
 
+def _counts(entry_id: str) -> dict:
+    """What a ready entry holds, for the contents ("3 of 9 parts found"): its labelled parts
+    (as the page marks them), tour stops and checks (predict questions)."""
+    text = entry_text(entry_id)
+    labels = text.get("parts", {})
+    tour = text.get("tour", [])
+    return {
+        "parts": sum(1 for pid in recipe(entry_id).part_ids() if labels.get(pid, {}).get("label", True)),
+        "stops": len(tour),
+        "checks": sum(1 for stop in tour if stop.get("predict")),
+    }
+
+
 def _source_index() -> dict:
     lang = locales()["source"]
     p = palette()
@@ -150,6 +163,7 @@ def _source_index() -> dict:
             text = entry_text(e["id"])
             # The ink study of the view the page opens on (every recipe view is drawn as ink/<view>.svg).
             item["thumbnail"] = f"packs/{e['id']}/{text['default_variant']}/ink/{text['default_view']}.svg"
+            item["counts"] = _counts(e["id"])
         entries.append(item)
     reg = codex()
     chapters = {c["id"]: c for c in reg["chapters"]}
