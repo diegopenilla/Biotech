@@ -20,3 +20,38 @@ facts:
       citation: "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795."
       doi: "10.1002/j.1460-2075.1993.tb05826.x"
       pmid: 8491171
+
+  taq_one_chain:
+    value: 1
+    unit: count
+    measure: taq_chain_count
+    statement: "Taq polymerase is one protein chain: an N-terminal 5′ nuclease domain (residues 1–290), an intervening domain that has lost the 3′–5′ exonuclease (proofreading) activity, and a C-terminal polymerase domain."
+    source:
+      citation: "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616."
+      doi: "10.1038/376612a0"
+      pmid: 7637814
+
+  thermus_hot_springs:
+    range: [40, 79]
+    unit: celsius
+    statement: "Thermus aquaticus was isolated from hot springs in Yellowstone National Park and in California; it grows from about 40 °C up to 79 °C, best at 70 °C."
+    source:
+      citation: "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297."
+      doi: "10.1128/jb.98.1.289-297.1969"
+      pmid: 5781580
+
+  taq_optimum_temperature:
+    value: 80
+    unit: celsius
+    statement: "The DNA polymerase purified from Thermus aquaticus works best at 80 °C."
+    source:
+      citation: "Chien A, Edgar DB, Trela JM (1976) Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. J Bacteriol 127:1550–1557."
+      doi: "10.1128/jb.127.3.1550-1557.1976"
+      pmid: 8432
+
+  pcr_with_taq:
+    statement: "Using the heat-stable DNA polymerase of Thermus aquaticus greatly simplified PCR and, by letting the copying run at higher temperatures, improved its specificity, yield, sensitivity and the length of the copies."
+    source:
+      citation: "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491."
+      doi: "10.1126/science.2448875"
+      pmid: 2448875

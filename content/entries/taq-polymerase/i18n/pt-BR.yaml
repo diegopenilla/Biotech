@@ -1,0 +1,67 @@
+title: Taq polimerase
+subtitle: A copiadora de DNA resistente ao calor que faz a PCR funcionar
+habitat: Fontes termais (Thermus aquaticus) · hoje, em tubos de PCR do mundo todo
+wonder:
+  text: A bactéria que produz esta enzima foi encontrada pela primeira vez nas fontes termais do Parque Nacional de Yellowstone.
+variants:
+  thermus:
+    label: Thermus aquaticus, sem DNA
+views:
+  hand:
+    label: Para dentro da fenda
+  side:
+    label: Lateral
+  active-site-slice:
+    label: Corte pelo sítio ativo
+parts:
+  fingers:
+    name: dedos
+    note: Seguram cada nucleotídeo que chega junto à fita molde
+  palm:
+    name: palma
+    note: O fundo da fenda, onde a nova fita de DNA é construída
+  thumb:
+    name: polegar
+    note: Segura a dupla hélice recém-formada
+  catalytic-aspartates:
+    name: aspartatos catalíticos
+    short: Asp610, Asp785
+    note: 'Asp610 e Asp785: seguram os íons metálicos que ligam cada nucleotídeo'
+  nuclease-domain:
+    name: domínio nuclease 5′
+    short: nuclease 5′
+    note: Corta DNA ou RNA no caminho da polimerase; na bactéria, remove os primers de RNA
+  exo-domain:
+    name: domínio revisor vestigial
+    short: vestígio
+    note: 'Tem a forma de um domínio revisor, mas perdeu seu sítio de corte: a Taq não consegue revisar'
+  zinc:
+    name: íon de zinco
+  detergent:
+    name: molécula de detergente
+stats:
+  width:
+    label: Comprimento
+  taq_chain_count:
+    label: Cadeias proteicas
+  thermus_hot_springs:
+    label: Sua bactéria cresce a
+    unit_label: °C
+tour:
+  a-hand-that-copies:
+    title: Uma mão que copia DNA
+    text: 'Como outras DNA polimerases, a Taq tem um domínio copiador em forma de mão direita: uma {palm}, os {fingers} e um {thumb}. O DNA fica na fenda entre os dedos e o polegar, e a nova fita é construída sobre a palma. Ao lado ficam mais dois domínios: um {nuclease-domain} e um {exo-domain|domínio que antes fazia revisão}.'
+    predict:
+      question: Na PCR, o tubo é aquecido a cerca de 95 °C em cada ciclo para separar as fitas de DNA. O que acontece com a Taq polimerase?
+      options:
+      - É destruída, então se adiciona enzima nova após cada aquecimento
+      - Sobrevive e continua copiando, ciclo após ciclo
+      - Só copia DNA enquanto o tubo está a 95 °C
+      - O tubo fabrica Taq nova a partir do DNA que contém
+      reveal: Sobrevive. A Taq vem de uma bactéria que vive em fontes termais, e seu enovelamento resiste aos breves aquecimentos, então uma única dose de enzima dura a reação inteira; ela copia DNA mais rápido perto de 80 °C. Os primeiros experimentos de PCR usavam uma polimerase de E. coli que o calor destruía, por isso era preciso adicionar enzima nova depois de cada aquecimento.
+  inside-the-cleft:
+    title: Dentro da fenda
+    text: 'Um corte através da fenda: os dois {catalytic-aspartates} ficam sobre a {palm}, no fundo do sulco onde o DNA se liga. Com dois íons de magnésio, eles ligam cada novo nucleotídeo à fita que cresce. O {thumb} envolve a nova dupla hélice, e os {fingers} se fecham sobre cada nucleotídeo que chega.'
+  no-proofreading:
+    title: Sem revisão
+    text: De lado. O {exo-domain} tem a forma do domínio que faz a revisão na polimerase de E. coli, mas faltam nele os aminoácidos que cortam os erros. Por isso a Taq não consegue corrigir os próprios erros. Quando as cópias precisam ser perfeitas, os laboratórios costumam usar outras polimerases resistentes ao calor que fazem revisão.

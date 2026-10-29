@@ -1,0 +1,67 @@
+title: Taq-Polymerase
+subtitle: Der hitzefeste DNA-Kopierer, der die PCR möglich macht
+habitat: Heiße Quellen (Thermus aquaticus) · heute in PCR-Röhrchen auf der ganzen Welt
+wonder:
+  text: Das Bakterium, das dieses Enzym bildet, wurde zuerst in den heißen Quellen des Yellowstone-Nationalparks gefunden.
+variants:
+  thermus:
+    label: Thermus aquaticus, ohne DNA
+views:
+  hand:
+    label: In den Spalt
+  side:
+    label: Seitenansicht
+  active-site-slice:
+    label: Schnitt durch das aktive Zentrum
+parts:
+  fingers:
+    name: Finger
+    note: Halten jedes ankommende Nukleotid an den Matrizenstrang
+  palm:
+    name: Handfläche
+    note: Der Boden des Spalts, wo der neue DNA-Strang gebaut wird
+  thumb:
+    name: Daumen
+    note: Umgreift die frisch gebaute Doppelhelix
+  catalytic-aspartates:
+    name: katalytische Aspartate
+    short: Asp610, Asp785
+    note: 'Asp610 und Asp785: Sie halten die Metall-Ionen, die jedes Nukleotid anhängen'
+  nuclease-domain:
+    name: 5′-Nuklease-Domäne
+    short: 5′-Nuklease
+    note: Schneidet DNA oder RNA im Weg der Polymerase; im Bakterium entfernt sie RNA-Primer
+  exo-domain:
+    name: rudimentäre Korrekturlese-Domäne
+    short: Rudiment
+    note: 'Geformt wie eine Korrekturlese-Domäne, doch ihr Schneidezentrum ging verloren: Taq kann nicht Korrektur lesen'
+  zinc:
+    name: Zink-Ion
+  detergent:
+    name: Detergens-Molekül
+stats:
+  width:
+    label: Länge
+  taq_chain_count:
+    label: Proteinketten
+  thermus_hot_springs:
+    label: Ihr Bakterium wächst bei
+    unit_label: °C
+tour:
+  a-hand-that-copies:
+    title: Eine Hand, die DNA kopiert
+    text: 'Wie andere DNA-Polymerasen hat die Taq eine Kopierdomäne in Form einer rechten Hand: eine {palm}, {fingers} und einen {thumb}. Die DNA liegt im Spalt zwischen Fingern und Daumen, und der neue Strang wird auf der Handfläche gebaut. Daneben sitzen zwei weitere Domänen: eine {nuclease-domain} und eine {exo-domain|Domäne, die früher Korrektur las}.'
+    predict:
+      question: Bei der PCR wird das Röhrchen in jedem Zyklus auf etwa 95 °C erhitzt, um die DNA-Stränge zu trennen. Was passiert mit der Taq-Polymerase?
+      options:
+      - Sie wird zerstört, deshalb gibt man nach jedem Erhitzen neues Enzym dazu
+      - Sie übersteht es und kopiert Zyklus für Zyklus weiter
+      - Sie kopiert DNA nur, solange das Röhrchen 95 °C heiß ist
+      - Das Röhrchen bildet aus der DNA darin neue Taq
+      reveal: Sie übersteht es. Taq stammt aus einem Bakterium, das in heißen Quellen lebt, und ihre Faltung hält die kurzen Heizschritte aus, sodass eine einzige Portion Enzym für den ganzen Lauf reicht; am schnellsten kopiert sie DNA bei etwa 80 °C. Die ersten PCR-Versuche nutzten eine Polymerase aus E. coli, die von der Hitze zerstört wurde, sodass nach jedem Heizschritt neues Enzym zugegeben werden musste.
+  inside-the-cleft:
+    title: Im Spalt
+    text: 'Ein Schnitt durch den Spalt: Die beiden {catalytic-aspartates|katalytischen Aspartate} sitzen auf der {palm}, am Grund der Furche, in der die DNA bindet. Mit zwei Magnesium-Ionen hängen sie jedes neue Nukleotid an den wachsenden Strang. Der {thumb} umgreift die neue Doppelhelix, und die {fingers} schließen sich über jedem ankommenden Nukleotid.'
+  no-proofreading:
+    title: Kein Korrekturlesen
+    text: Von der Seite. Die {exo-domain} hat die Form der Domäne, die bei der Polymerase von E. coli Korrektur liest, doch ihr fehlen die Aminosäuren, die Fehler herausschneiden. Deshalb kann Taq ihre eigenen Fehler nicht korrigieren. Für Kopien, die fehlerfrei sein müssen, nehmen Labore oft andere hitzestabile Polymerasen, die Korrektur lesen können.

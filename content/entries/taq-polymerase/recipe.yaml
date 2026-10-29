@@ -1,0 +1,49 @@
+entry: taq-polymerase
+
+variants:
+  # Full-length Taq DNA polymerase (Kim et al. 1995, 2.4 Å), deposited whole: one chain,
+  # residues 10–832, with no DNA bound. It also holds a zinc ion and a detergent molecule
+  # (octyl glucoside) from the crystal.
+  - { id: thermus, pdb: 1TAQ, organism: thermus_aquaticus, lineage: bacterial }
+
+roles:
+  - { entity: '^taq dna polymerase$', role: taq_palm }
+  - { ligand: [BGL], role: small_molecule }
+  - { ligand: [ZN], role: ion }
+
+# Domains: the 5′ nuclease (1–290, Kim et al. 1995); the inactive 3′–5′ exonuclease
+# domain (291–423); the polymerase "hand" from 424. Its thumb (447–561), palm (424–446,
+# 562–613, 758–832) and fingers (614–757) follow the CATH domain boundaries for 1TAQ;
+# 424–446 packs against the palm. Asp610 and Asp785 are the palm's catalytic carboxylates.
+parts:
+  - { id: nuclease-domain, roles: [taq_palm], residues: [1, 290], role: taq_nuclease }
+  - { id: exo-domain, roles: [taq_palm], residues: [291, 423], role: taq_exo_remnant }
+  - { id: thumb, roles: [taq_palm], residues: [447, 561], role: taq_thumb }
+  - { id: palm, any: [{ roles: [taq_palm], residues: [424, 446] }, { roles: [taq_palm], residues: [562, 609] },
+                      { roles: [taq_palm], residues: [611, 613] }, { roles: [taq_palm], residues: [758, 784] },
+                      { roles: [taq_palm], residues: [786, 832] }] }
+  - { id: fingers, roles: [taq_palm], residues: [614, 757], role: taq_fingers }
+  - { id: catalytic-aspartates, any: [{ roles: [taq_palm], residues: [610, 610] }, { roles: [taq_palm], residues: [785, 785] }],
+      role: taq_active_site }
+  - { id: zinc, ligand: [ZN] }
+  - { id: detergent, ligand: [BGL] }
+groups:
+  - { id: polymerase-domain, parts: [thumb, palm, fingers, catalytic-aspartates] }
+
+frame:
+  strategy: principal
+  up_from: [palm]
+  up_toward: [fingers, thumb]
+
+measures:
+  taq_chain_count: { count_instances: [nuclease-domain, exo-domain, thumb, palm, fingers, catalytic-aspartates] }
+
+views:
+  # Looking into the cleft between fingers and thumb, palm below (the classic "right hand").
+  - { id: hand, label: "Into the cleft", kind: elevation, direction: [-0.74, 0, -0.67], up: [0, 1, 0] }
+  # The whole chain side on: polymerase, the inactive proofreading domain, the 5′ nuclease.
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Cut just behind the fingers, through the catalytic aspartates on the palm.
+  - { id: active-site-slice, label: "Slice through the active site", kind: slice, normal: [0, 0, 1], through: { centroid: [catalytic-aspartates] }, depth: 24 }
+
+orbit: { steps: 8 }

@@ -1,0 +1,81 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: taq-polymerase
+title: "Taq polymerase"
+subtitle: "The heat-proof DNA copier that makes PCR work"
+types: [biotechnology, molecular-machine]
+wonder:
+  text: "The bacterium that makes this enzyme was first found in the hot springs of Yellowstone National Park."
+  fact: thermus_hot_springs
+habitat: "Hot springs (Thermus aquaticus) · now in PCR tubes around the world"
+related: [dna-polymerase, dna, restriction-enzyme, cas9]
+
+default_variant: thermus
+variants:
+  thermus: { label: "Thermus aquaticus, without DNA" }
+
+parts:
+  fingers: { name: "fingers", note: "Hold each incoming nucleotide against the template strand" }
+  palm: { name: "palm", note: "The floor of the cleft, where the new DNA strand is built" }
+  thumb: { name: "thumb", note: "Grips the newly made double helix" }
+  catalytic-aspartates: { name: "catalytic aspartates", short: "Asp610, Asp785",
+                          note: "Asp610 and Asp785: they hold the metal ions that join each nucleotide on" }
+  nuclease-domain: { name: "5′ nuclease domain", short: "5′ nuclease",
+                     note: "Cuts away DNA or RNA in the polymerase's path; in the bacterium it removes RNA primers" }
+  exo-domain: { name: "proofreading remnant", short: "remnant",
+                note: "Shaped like a proofreading domain, but its cutting site was lost: Taq cannot proofread" }
+  zinc: { name: "zinc ion", label: false }
+  detergent: { name: "detergent molecule", label: false }
+
+stats:
+  - { label: "Length", measure: width, unit: nm }
+  - { label: "Protein chains", measure: taq_chain_count, fact: taq_one_chain }
+  - { label: "Its bacterium grows at", fact: thermus_hot_springs, unit_label: "°C" }
+
+default_view: hand
+tour:
+  - id: a-hand-that-copies
+    view: hand
+    lod: 0
+    title: "A hand that copies DNA"
+    text: >-
+      Like other DNA polymerases, Taq has a copying domain shaped like a
+      right hand: a {palm}, {fingers} and a {thumb}. The DNA lies in the
+      cleft between fingers and thumb, and the new strand is built on the
+      palm. Two more domains sit alongside: a {nuclease-domain} and a
+      {exo-domain|domain that once proofread}.
+    predict:
+      question: "In PCR, the tube is heated to about 95 °C in every cycle to pull the DNA strands apart. What happens to Taq polymerase?"
+      options:
+        - "It is destroyed, so fresh enzyme is added after each heating"
+        - "It survives and keeps copying, cycle after cycle"
+        - "It copies DNA only while the tube is at 95 °C"
+        - "The tube makes new Taq from the DNA in it"
+      answer: 1
+      reveal: >-
+        It survives. Taq comes from a bacterium that lives in hot springs, and
+        its fold withstands the short heating steps, so one dose of enzyme
+        lasts the whole run; it copies DNA fastest near 80 °C. The first PCR
+        experiments used a polymerase from E. coli that the heat destroyed,
+        so fresh enzyme had to be added after every heating step.
+  - id: inside-the-cleft
+    view: active-site-slice
+    lod: 0
+    title: "Inside the cleft"
+    text: >-
+      Sliced through the cleft: the two {catalytic-aspartates} sit on the
+      {palm}, at the bottom of the groove where the DNA binds. With two
+      magnesium ions, they join each new nucleotide to the growing strand.
+      The {thumb} wraps around the new double helix, and the {fingers}
+      close over each incoming nucleotide.
+  - id: no-proofreading
+    view: side
+    lod: 0
+    title: "No proofreading"
+    text: >-
+      Side on. The {exo-domain} has the shape of the domain that
+      proofreads in the E. coli polymerase, but the amino acids that cut out
+      mistakes are missing. So Taq cannot fix its own errors. For copies that
+      must be perfect, labs often use other heat-stable polymerases that can
+      proofread.

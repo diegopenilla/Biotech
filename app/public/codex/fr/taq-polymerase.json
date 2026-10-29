@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "taq-polymerase",
+ "number": 191,
+ "title": "Taq polymérase",
+ "subtitle": "La copieuse d’ADN résistante à la chaleur qui fait marcher la PCR",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  }
+ ],
+ "wonder": {
+  "text": "La bactérie qui fabrique cette enzyme a d’abord été trouvée dans les sources chaudes du parc national de Yellowstone.",
+  "fact": "thermus_hot_springs"
+ },
+ "habitat": "Sources chaudes (Thermus aquaticus) · aujourd’hui dans les tubes de PCR du monde entier",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna-polymerase",
+   "number": 160,
+   "title": "ADN polymérase",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Double hélice d’ADN",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzyme de restriction",
+   "status": "available"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "thermus",
+ "variants": [
+  {
+   "id": "thermus",
+   "label": "Thermus aquaticus, sans ADN",
+   "organism": "thermus_aquaticus",
+   "pdb": "1TAQ",
+   "pack": "packs/taq-polymerase/thermus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "nuclease-domain",
+   "name": "domaine nucléase 5′",
+   "short": "nucléase 5′",
+   "note": "Coupe l’ADN ou l’ARN sur le chemin de la polymérase ; chez la bactérie, il retire les amorces d’ARN",
+   "label": true,
+   "color": "#e6cf9a"
+  },
+  {
+   "id": "exo-domain",
+   "name": "domaine de relecture vestigial",
+   "short": "vestige",
+   "note": "A la forme d’un domaine de relecture, mais a perdu son site de coupure : Taq ne peut pas se relire",
+   "label": true,
+   "color": "#c9bcd9"
+  },
+  {
+   "id": "thumb",
+   "name": "pouce",
+   "short": null,
+   "note": "Enserre la double hélice nouvellement formée",
+   "label": true,
+   "color": "#6fae6a"
+  },
+  {
+   "id": "palm",
+   "name": "paume",
+   "short": null,
+   "note": "Le fond de la fente, où le nouveau brin d’ADN est construit",
+   "label": true,
+   "color": "#e2735a"
+  },
+  {
+   "id": "fingers",
+   "name": "doigts",
+   "short": null,
+   "note": "Tiennent chaque nucléotide entrant face au brin matrice",
+   "label": true,
+   "color": "#6f9fd8"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "aspartates catalytiques",
+   "short": "Asp610, Asp785",
+   "note": "Asp610 et Asp785 : ils tiennent les ions métalliques qui ajoutent chaque nucléotide",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "zinc",
+   "name": "ion zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "detergent",
+   "name": "molécule de détergent",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "polymerase-domain",
+   "parts": [
+    "thumb",
+    "palm",
+    "fingers",
+    "catalytic-aspartates"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Longueur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "taq_chain_count",
+   "label": "Chaînes protéiques",
+   "measure": "taq_chain_count",
+   "fact": "taq_one_chain"
+  },
+  {
+   "id": "thermus_hot_springs",
+   "label": "Sa bactérie vit à",
+   "unit_label": "°C",
+   "fact": "thermus_hot_springs"
+  }
+ ],
+ "facts": {
+  "taq_one_chain": {
+   "value": 1,
+   "unit": "count",
+   "measure": "taq_chain_count",
+   "statement": "La Taq polymérase est une seule chaîne protéique : un domaine nucléase 5′ N-terminal (résidus 1–290), un domaine intermédiaire qui a perdu l’activité exonucléase 3′–5′ (de relecture) et un domaine polymérase C-terminal.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "thermus_hot_springs": {
+   "range": [
+    40,
+    79
+   ],
+   "unit": "celsius",
+   "statement": "Thermus aquaticus a été isolée de sources chaudes du parc national de Yellowstone et de Californie ; elle pousse d’environ 40 °C jusqu’à 79 °C, au mieux à 70 °C.",
+   "source": {
+    "citation": "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297.",
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "pmid": 5781580
+   }
+  }
+ },
+ "default_view": "hand",
+ "views": [
+  {
+   "id": "hand",
+   "label": "Dans la fente"
+  },
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Coupe à travers le site actif"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-hand-that-copies",
+   "view": "hand",
+   "lod": 0,
+   "title": "Une main qui copie l’ADN",
+   "text": "Comme d’autres ADN polymérases, Taq possède un domaine copieur en forme de main droite : une {palm}, des {fingers} et un {thumb}. L’ADN se loge dans la fente entre les doigts et le pouce, et le nouveau brin est construit sur la paume. Deux autres domaines se trouvent à côté : un {nuclease-domain} et un {exo-domain|domaine qui relisait autrefois}.",
+   "predict": {
+    "question": "En PCR, le tube est chauffé à environ 95 °C à chaque cycle pour séparer les brins d’ADN. Qu’arrive-t-il à la Taq polymérase ?",
+    "options": [
+     "Elle est détruite, donc on ajoute de l’enzyme neuve après chaque chauffage",
+     "Elle survit et continue de copier, cycle après cycle",
+     "Elle ne copie l’ADN que lorsque le tube est à 95 °C",
+     "Le tube fabrique de la Taq neuve à partir de l’ADN qu’il contient"
+    ],
+    "answer": 1,
+    "reveal": "Elle survit. Taq vient d’une bactérie qui vit dans des sources chaudes, et son repliement résiste aux brefs chauffages : une seule dose d’enzyme suffit pour toute la réaction. Elle copie l’ADN le plus vite vers 80 °C. Les premières expériences de PCR utilisaient une polymérase d’E. coli que la chaleur détruisait, si bien qu’il fallait ajouter de l’enzyme neuve après chaque chauffage.",
+    "key": "537ba758b1ef"
+   }
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Dans la fente",
+   "text": "Coupe à travers la fente : les deux {catalytic-aspartates} reposent sur la {palm}, au fond du sillon où l’ADN se fixe. Avec deux ions magnésium, ils attachent chaque nouveau nucléotide au brin en croissance. Le {thumb} entoure la nouvelle double hélice, et les {fingers} se referment sur chaque nucléotide entrant."
+  },
+  {
+   "id": "no-proofreading",
+   "view": "side",
+   "lod": 0,
+   "title": "Pas de relecture",
+   "text": "Vue de côté. Le {exo-domain} a la forme du domaine qui assure la relecture chez la polymérase d’E. coli, mais il lui manque les acides aminés qui coupent les erreurs. Taq ne peut donc pas corriger ses propres erreurs. Quand les copies doivent être parfaites, les laboratoires utilisent souvent d’autres polymérases résistantes à la chaleur, capables de relecture."
+  }
+ ]
+}

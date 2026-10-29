@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "taq-polymerase",
+ "number": 191,
+ "title": "Taq polimerasa",
+ "subtitle": "La copiadora de ADN resistente al calor que hace funcionar la PCR",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  }
+ ],
+ "wonder": {
+  "text": "La bacteria que fabrica esta enzima se descubrió en las fuentes termales del Parque Nacional de Yellowstone.",
+  "fact": "thermus_hot_springs"
+ },
+ "habitat": "Fuentes termales (Thermus aquaticus) · hoy, en tubos de PCR de todo el mundo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna-polymerase",
+   "number": 160,
+   "title": "ADN polimerasa",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restricción",
+   "status": "available"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "thermus",
+ "variants": [
+  {
+   "id": "thermus",
+   "label": "Thermus aquaticus, sin ADN",
+   "organism": "thermus_aquaticus",
+   "pdb": "1TAQ",
+   "pack": "packs/taq-polymerase/thermus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "nuclease-domain",
+   "name": "dominio nucleasa 5′",
+   "short": "nucleasa 5′",
+   "note": "Corta el ADN o el ARN que la polimerasa encuentra en su camino; en la bacteria elimina los cebadores de ARN",
+   "label": true,
+   "color": "#e6cf9a"
+  },
+  {
+   "id": "exo-domain",
+   "name": "dominio corrector vestigial",
+   "short": "vestigio",
+   "note": "Tiene forma de dominio corrector, pero perdió su sitio de corte: Taq no puede corregir errores",
+   "label": true,
+   "color": "#c9bcd9"
+  },
+  {
+   "id": "thumb",
+   "name": "pulgar",
+   "short": null,
+   "note": "Sujeta la doble hélice recién hecha",
+   "label": true,
+   "color": "#6fae6a"
+  },
+  {
+   "id": "palm",
+   "name": "palma",
+   "short": null,
+   "note": "El fondo de la hendidura, donde se construye la nueva cadena de ADN",
+   "label": true,
+   "color": "#e2735a"
+  },
+  {
+   "id": "fingers",
+   "name": "dedos",
+   "short": null,
+   "note": "Sujetan cada nucleótido que llega frente a la cadena molde",
+   "label": true,
+   "color": "#6f9fd8"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "aspartatos catalíticos",
+   "short": "Asp610, Asp785",
+   "note": "Asp610 y Asp785: sujetan los iones metálicos que unen cada nucleótido",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "zinc",
+   "name": "ion de zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "detergent",
+   "name": "molécula de detergente",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "polymerase-domain",
+   "parts": [
+    "thumb",
+    "palm",
+    "fingers",
+    "catalytic-aspartates"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Longitud",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "taq_chain_count",
+   "label": "Cadenas proteicas",
+   "measure": "taq_chain_count",
+   "fact": "taq_one_chain"
+  },
+  {
+   "id": "thermus_hot_springs",
+   "label": "Su bacteria crece a",
+   "unit_label": "°C",
+   "fact": "thermus_hot_springs"
+  }
+ ],
+ "facts": {
+  "taq_one_chain": {
+   "value": 1,
+   "unit": "count",
+   "measure": "taq_chain_count",
+   "statement": "La Taq polimerasa es una sola cadena proteica: un dominio nucleasa 5′ en el extremo N (residuos 1–290), un dominio intermedio que ha perdido la actividad exonucleasa 3′–5′ (de corrección) y un dominio polimerasa en el extremo C.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "thermus_hot_springs": {
+   "range": [
+    40,
+    79
+   ],
+   "unit": "celsius",
+   "statement": "Thermus aquaticus se aisló de fuentes termales del Parque Nacional de Yellowstone y de California; crece desde unos 40 °C hasta 79 °C, mejor a 70 °C.",
+   "source": {
+    "citation": "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297.",
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "pmid": 5781580
+   }
+  }
+ },
+ "default_view": "hand",
+ "views": [
+  {
+   "id": "hand",
+   "label": "Hacia la hendidura"
+  },
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte por el sitio activo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-hand-that-copies",
+   "view": "hand",
+   "lod": 0,
+   "title": "Una mano que copia ADN",
+   "text": "Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la nueva cadena se construye sobre la palma. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.",
+   "predict": {
+    "question": "En la PCR, el tubo se calienta a unos 95 °C en cada ciclo para separar las cadenas de ADN. ¿Qué le pasa a la Taq polimerasa?",
+    "options": [
+     "Se destruye, así que se añade enzima nueva tras cada calentamiento",
+     "Sobrevive y sigue copiando, ciclo tras ciclo",
+     "Solo copia ADN mientras el tubo está a 95 °C",
+     "El tubo fabrica Taq nueva a partir del ADN que contiene"
+    ],
+    "answer": 1,
+    "reveal": "Sobrevive. Taq procede de una bacteria que vive en fuentes termales, y su plegamiento resiste los breves calentamientos, así que una sola dosis de enzima dura toda la reacción; copia el ADN más deprisa cerca de los 80 °C. Los primeros experimentos de PCR usaban una polimerasa de E. coli que el calor destruía, por lo que había que añadir enzima nueva después de cada calentamiento.",
+    "key": "537ba758b1ef"
+   }
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Dentro de la hendidura",
+   "text": "Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega."
+  },
+  {
+   "id": "no-proofreading",
+   "view": "side",
+   "lod": 0,
+   "title": "Sin corrección de errores",
+   "text": "De lado. El {exo-domain} tiene la forma del dominio que corrige errores en la polimerasa de E. coli, pero le faltan los aminoácidos que eliminan los fallos. Por eso Taq no puede corregir sus propios errores. Cuando las copias deben ser perfectas, los laboratorios suelen usar otras polimerasas resistentes al calor que sí corrigen."
+  }
+ ]
+}
