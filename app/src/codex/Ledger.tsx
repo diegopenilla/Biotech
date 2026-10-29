@@ -209,14 +209,17 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   const { hover, toggle } = store.getState();
   const present = new Set(molecule?.meta.parts.filter((p) => p.atoms > 0).map((p) => p.id) ?? []);
   const parts = entry.parts.filter((p) => present.has(p.id));
-  const discovered = parts.filter((p) => found?.includes(p.id)).length;
+  // Counted like Contents: labelled parts across every variant (ions don't count; a part
+  // only one variant has still waits to be found).
+  const labelled = entry.parts.filter((p) => p.label);
+  const discovered = labelled.filter((p) => found?.includes(p.id)).length;
   const [confirming, setConfirming] = useState(false);
   const resetProgress = store((s) => s.resetProgress);
   const alt = store((s) => s.alt);
   return (
     <section className="parts" aria-label={t("parts.label")}>
       <h3>
-        {t("parts.label")} <span className="found">{t("parts.found", { found: discovered, total: parts.length })}</span>
+        {t("parts.label")} <span className="found">{t("parts.found", { found: discovered, total: labelled.length })}</span>
       </h3>
       {discovered > 0 && (
         <div className="progress-reset">

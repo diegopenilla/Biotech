@@ -113,8 +113,8 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 
 ## Known UI issues
 
-The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Contents now says "3 of 9 parts found" (index `counts`). Still open:
-- The ledger's parts list counts every part present ("3 of 11 found", ions included), while Contents counts labelled parts only.
+The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Contents now says "3 of 9 parts found" (index `counts`), and the ledger counts the same way: labelled parts across every variant. Ions are listed but not counted. Still open:
+- Contents counts a labelled part as found only if it has a review card, so discoveries migrated from v1 storage (no cards) don't count there.
 - Previous/next are icon buttons (named by their tooltip and `aria-label`); there is no keyboard shortcut for them.
 
 Keep while changing the chrome: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.
