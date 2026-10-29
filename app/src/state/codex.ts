@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { CodexIndex, Entry } from "../content/schema";
+import type { Cut } from "../render/cut";
 import {
   commitProgress, INTERVALS, mergeProgress, partCard, predictCard, PROGRESS_KEY, readProgress, today, type Progress,
 } from "./progress";
@@ -17,7 +18,13 @@ export interface ViewState {
   view: string;
   lod: number;
   cam: Cam | null; // null = the view's own framing
+  /** The learner's cut plane (render/cut.ts), or null; it replaces a slice view's own clip. */
+  cut: Cut | null;
 }
+
+/** How the specimen is drawn: shaded (soft light, ambient occlusion, depth haze) or as a flat ink illustration. */
+export type Look = "shaded" | "illustration";
+export const LOOKS: readonly Look[] = ["shaded", "illustration"];
 
 export interface CodexState extends ViewState {
   index: CodexIndex;
@@ -40,11 +47,15 @@ export interface CodexState extends ViewState {
   orbiting: boolean;
   /** Bumped by keyboard orbiting: turn the camera by (az, el) degrees. */
   nudge: { az: number; el: number; nonce: number } | null;
+  /** Drawing style; a preference, so Reset and tour stops leave it alone. */
+  look: Look;
 
   setVariant(v: string): void;
   setView(v: string): void;
   setLod(l: number): void;
   setCam(c: Cam | null): void;
+  setCut(c: Cut | null): void;
+  setLook(l: Look): void;
   /** Go to a tour stop: marks it visited and records it as `last` in the progress. */
   goToStop(i: number): void;
   hover(part: string | null): void;
@@ -75,18 +86,19 @@ export type CodexStore = ReturnType<typeof createCodexStore>;
 /** The framing a learner returns to with Reset: the current tour stop, default organism. */
 export function baseline(entry: Entry, stop: number): ViewState {
   const s = entry.tour[stop];
-  return { variant: entry.default_variant, view: s?.view ?? entry.default_view, lod: s?.lod ?? 0, cam: null };
+  return { variant: entry.default_variant, view: s?.view ?? entry.default_view, lod: s?.lod ?? 0, cam: null, cut: null };
 }
 
 export function isAtBaseline(s: CodexState): boolean {
   const b = baseline(s.entry, s.stop);
-  return s.variant === b.variant && s.view === b.view && s.lod === b.lod && s.cam === null && s.selected === null;
+  return s.variant === b.variant && s.view === b.view && s.lod === b.lod && s.cam === null && s.cut === null &&
+    s.selected === null;
 }
 
 export function createCodexStore(
   index: CodexIndex,
   entry: Entry,
-  initial: Partial<ViewState & { stop: number; reviewing: boolean }>,
+  initial: Partial<ViewState & { stop: number; reviewing: boolean; look: Look }>,
   persist: boolean,
 ) {
   let nonce = 0;
@@ -109,6 +121,8 @@ export function createCodexStore(
     view: initial.view ?? base.view,
     lod: initial.lod ?? base.lod,
     cam: initial.cam ?? null,
+    cut: initial.cut ?? null,
+    look: initial.look ?? "shaded",
     hovered: null,
     selected: null,
     focus: null,
@@ -124,6 +138,8 @@ export function createCodexStore(
     setView: (view) => set({ view, cam: null }),
     setLod: (lod) => set({ lod }),
     setCam: (cam) => set({ cam }),
+    setCut: (cut) => set({ cut }),
+    setLook: (look) => set({ look }),
     goToStop: (i) => {
       set({ stop: i, ...baseline(get().entry, i), selected: null });
       commit((p) => visit(p, i));

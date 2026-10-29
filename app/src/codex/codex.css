@@ -1405,6 +1405,18 @@ a.entry-card:hover {
   color: var(--paper);
 }
 
+/* Icon-only options (drawing style): the same pill, square-ish buttons. */
+.seg-icons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+}
+
+.seg-icons .icon {
+  margin: 2px 0;
+}
+
 .dock-tools {
   position: relative;
   display: flex;
@@ -1434,10 +1446,44 @@ a.entry-card:hover {
   color: var(--ink);
 }
 
-.tool[aria-expanded="true"] {
+.tool[aria-expanded="true"],
+.tool[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
+}
+
+/* The cut's depth: a quiet pill at the foot of the canvas, opposite the scale ruler. Its row
+   (10px + 32px) is kept clear of the model by the framing (Specimen.tsx CUT_ROW) and lies
+   below the label columns' margin, so it never covers a label. */
+.cut-bar {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(243, 235, 221, 0.92);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cut-bar input {
+  width: 150px;
+  margin: 0;
+  accent-color: var(--sanguine);
+  cursor: pointer;
+}
+
+.cut-bar output {
+  min-width: 4ch;
+  text-align: end;
 }
 
 .tool.done {
@@ -1804,6 +1850,18 @@ a.entry-card:hover {
 
   .scale {
     display: none;
+  }
+
+  /* Centred at the foot of the canvas: between the label columns' margins and the strip below. */
+  .cut-bar {
+    right: auto;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+  }
+
+  .cut-bar input {
+    width: min(150px, calc(100vw - 120px));
   }
 
   .orbit-strip {

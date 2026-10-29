@@ -2,7 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import ts from "typescript";
-import { APP, codexIndex, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels } from "./helpers";
+import {
+  APP, boxesOverlap, codexIndex, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels,
+} from "./helpers";
 
 /**
  * Every word on the page is translatable, and longer languages still fit.
@@ -101,6 +103,7 @@ async function pageText(page: Page): Promise<{ text: string; attributes: string[
 async function revealEverything(page: Page) {
   await page.locator(".part").first().click(); // discovers a part: shows the reset control
   await page.locator(".progress-reset button").click(); // and its confirmation
+  await page.locator(".dock [data-action='cut']").click(); // the cut slider
   await page.locator(".dock [data-action='key']").click();
   await page.locator(".contents-open").click();
   await page.locator(".contents input").fill("zzz"); // the empty-search message
@@ -130,6 +133,37 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const geometry = await labelGeometry(page);
     expect(geometry.items.length).toBeGreaterThanOrEqual(viewport.width > 600 ? 6 : 3);
     expectTidyLabels(geometry);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  });
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`with the cut slider open, labels still fit and nothing covers them, at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await openView(page, "entry=atp-synthase&lang=xx");
+    await page.locator(".dock [data-action='cut']").click();
+    await expect(page.locator(".cut-bar input[type='range']")).toBeVisible();
+    await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+    await waitForLabels(page);
+    const geometry = await labelGeometry(page);
+    expect(geometry.items.length).toBeGreaterThanOrEqual(viewport.width > 600 ? 5 : 3);
+    expectTidyLabels(geometry);
+    // The slider sits clear of every label, the dock and the scale ruler.
+    const box = async (sel: string) => {
+      const b = await page.locator(sel).boundingBox();
+      return b && { x: b.x, y: b.y, w: b.width, h: b.height };
+    };
+    const bar = (await box(".cut-bar"))!;
+    const { x: cx, y: cy } = geometry.canvas;
+    for (const l of geometry.items) {
+      const label = { x: cx + l.box.x, y: cy + l.box.y, w: l.box.w, h: l.box.h };
+      expect(boxesOverlap(bar, label), `${l.part} label under the cut slider`).toBe(false);
+    }
+    for (const sel of [".dock-view", ".dock-tools"]) expect(boxesOverlap(bar, (await box(sel))!), sel).toBe(false);
+    const ruler = await page.locator(".scale").isVisible() ? await box(".scale") : null;
+    if (ruler) expect(boxesOverlap(bar, ruler), "scale ruler").toBe(false);
+    expect(bar.x).toBeGreaterThanOrEqual(0);
+    expect(bar.x + bar.w).toBeLessThanOrEqual(viewport.width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   });
 }

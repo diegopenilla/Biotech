@@ -163,6 +163,103 @@ test("studies, Reset and the shareable hash", async ({ page }) => {
   await expect(page.locator(".seg [aria-checked='true']", { hasText: "E. coli" })).toBeVisible();
 });
 
+test("the cut: perpendicular to the view, picked on its face, re-aimed by a turn, kept in the link", async ({ page }) => {
+  await openView(page, "entry=hemoglobin");
+  // One organism in two states: the variant control is named for its forms.
+  await expect(page.getByRole("radiogroup", { name: "Form" })).toBeVisible();
+  const tool = page.locator(".dock [data-action='cut']");
+  await expect(tool).toHaveAccessibleName("Cut");
+  await expect(page.locator(".cut-bar")).toHaveCount(0);
+  await tool.click();
+  await expect(tool).toHaveAttribute("aria-pressed", "true");
+  const slider = page.getByRole("slider", { name: "Cut depth" });
+  await expect(slider).toHaveValue("50");
+  await expect(slider).toHaveAttribute("aria-valuetext", "50% cut away");
+  const cut = () => storeState<number[]>(page, "s.cut");
+  const view = () => page.evaluate(() => (window as any).__atlas.view.direction as number[]);
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const c0 = await cut();
+  expect(dot(c0, await view())).toBeGreaterThan(0.999); // faces the camera
+
+  // A click lands on the cut face: on a bead at (not beyond) the plane, where the uncut model is hit in front of it.
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  const { w, h } = (await labelGeometry(page)).canvas;
+  const grid = [-60, -30, 0, 30, 60];
+  const points = grid.flatMap((dx) => grid.map((dy) => [w / 2 + dx, h / 2 + dy]));
+  const pickAll = async () =>
+    ((await page.evaluate((ps) => ps.map(([x, y]) => (window as any).__atlas.pickHit(x, y)), points)) as
+      ({ part: string; bead: number[] } | null)[]).map((x) => x && { part: x.part, depth: dot(x.bead, c0) });
+  const found = (await pickAll()).filter((x) => x !== null);
+  expect(found.length).toBeGreaterThanOrEqual(20);
+  for (const hit of found) expect(hit.depth, `${hit.part}: nothing beyond the cut is hit`).toBeLessThanOrEqual(c0[3] + 1e-3);
+  // Most rays stop on the face itself; some pass through cavities in the protein to what lies behind.
+  expect(found.filter((hit) => hit.depth > c0[3] - 8).length).toBeGreaterThanOrEqual(found.length * 0.5);
+  // Labels are re-inked for the cut and anchor on what is drawn: each one picks its own part.
+  await expect.poll(async () => {
+    await waitForLabels(page);
+    const { items } = await labelGeometry(page);
+    const picked = await page.evaluate((ls) => ls.map((l) => (window as any).__atlas.pick(l.ax, l.ay)), items);
+    return items.length >= 2 && items.every((l, i) => picked[i] === l.part);
+  }).toBe(true);
+
+  // The slider is a real range input: keys cut deeper.
+  await slider.focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+  await expect(slider).toHaveValue("55");
+  expect((await cut())[3]).toBeLessThan(c0[3]);
+
+  // Turning the view re-aims the plane at the same depth. The plane follows the camera through
+  // the flight, so wait until it has landed (exactly facing the view) before reading it.
+  await page.locator(".study[data-view='orbit-2']").click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect.poll(async () => dot(await cut(), await view())).toBeGreaterThan(1 - 1e-6);
+  await expect(slider).toHaveValue("55");
+
+  // The link keeps it: the same plane after a reload.
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain("cut=");
+  const before = await cut();
+  await page.reload();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  const after = await cut();
+  before.slice(0, 3).forEach((v, i) => expect(Math.abs(after[i] - v)).toBeLessThan(2e-3));
+  expect(Math.abs(after[3] - before[3])).toBeLessThan(0.11);
+  await expect(page.getByRole("slider", { name: "Cut depth" })).toHaveValue("55");
+
+  // Off again: no plane, no slider, nothing in the link.
+  await page.locator(".dock [data-action='cut']").click();
+  await expect(page.locator(".cut-bar")).toHaveCount(0);
+  expect(await cut()).toBe(null);
+  await expect.poll(() => page.evaluate(() => location.hash)).not.toContain("cut=");
+});
+
+test("drawing style: Shaded or Illustration, kept in the link", async ({ page }) => {
+  await openView(page, "entry=atp-synthase");
+  await expect(page.getByRole("radiogroup", { name: "Organism" })).toBeVisible();
+  const style = page.getByRole("radiogroup", { name: "Style" });
+  await expect(style.getByRole("radio", { name: "Shaded" })).toHaveAttribute("aria-checked", "true");
+  const { canvas } = await labelGeometry(page);
+  const shaded = await screenshotPng(page);
+  await style.getByRole("radio", { name: "Illustration" }).click();
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain("look=illustration");
+  await page.waitForTimeout(300);
+  const flat = await screenshotPng(page);
+  // Flat colour: far fewer distinct shades inside the drawing than with light and shadow.
+  const shades = (png: typeof flat) => {
+    const seen = new Set<number>();
+    for (let y = canvas.y; y < canvas.y + canvas.h; y += 3) {
+      for (let x = canvas.x + canvas.w * 0.3; x < canvas.x + canvas.w * 0.7; x += 3) {
+        const [r, g, b] = pixel(png, x, y);
+        seen.add((r << 16) | (g << 8) | b);
+      }
+    }
+    return seen.size;
+  };
+  expect(shades(flat)).toBeLessThan(shades(shaded) * 0.5);
+  await page.reload();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.getByRole("radio", { name: "Illustration" })).toHaveAttribute("aria-checked", "true");
+});
+
 test("keyboard: parts are reachable, Enter discovers (kept on this device), arrows turn the model", async ({ page }) => {
   await openView(page, "entry=atp-synthase", [], true);
   const first = page.locator(".part").first();

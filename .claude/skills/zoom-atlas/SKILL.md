@@ -40,7 +40,7 @@ content/                 everything that is data (YAML), the only place molecule
                          ones); chapters (story, zoom order, one-line summary); units (course-shaped, Campbell's order)
   entries/<id>/          recipe.yaml (pipeline), entry.yaml (page text), i18n/<lang>.yaml (translations)
   facts/*.yaml           cited numbers (the build refuses an unsourced fact)
-  palette.yaml           semantic colours per role (never change existing ones)
+  palette.yaml           semantic colours per role (never change existing ones; one owner-approved exception, noted in the file)
   types.yaml, glossary.yaml, curricula/*.yaml
   i18n/locales.yaml      languages + visibility (live|beta|hidden|pseudo)
   i18n/<lang>/           shared translations (codex, palette, facts, types, curricula, glossary) + lock.yaml

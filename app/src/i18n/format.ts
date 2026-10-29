@@ -30,6 +30,9 @@ export function formatRange(lo: number, hi: number, symbol?: string): string {
   return `${range}${currentLang().startsWith("fr") ? " " : " "}${symbol}`;
 }
 
+/** A share as a percentage in the reader's conventions ("45%", "45 %"). */
+export const formatPercent = (share: number) => nf({ style: "percent", maximumFractionDigits: 0 }).format(share);
+
 /** Codex numbers are three digits: 047. */
 export const paddedNumber = (n: number) => nf({ minimumIntegerDigits: 3, useGrouping: false }).format(n);
 

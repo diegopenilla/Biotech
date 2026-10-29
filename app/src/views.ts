@@ -51,14 +51,24 @@ export function cameraDirection(spec: ViewSpec): Vector3 {
   return d;
 }
 
-export function presetPose(spec: ViewSpec, aspect: number, fovDeg: number): Pose {
+/**
+ * The view's own framing. `aspect` is the width the model may use over the full viewport
+ * height; `heightShare` the share of that height it may use (the rest is kept for the
+ * controls drawn over the specimen).
+ */
+export function presetPose(spec: ViewSpec, aspect: number, fovDeg: number, heightShare = 1): Pose {
   const t = Math.tan(MathUtils.degToRad(fovDeg / 2));
   const [h, w] = spec.extent;
   return {
     target: spec.target.clone(),
     direction: cameraDirection(spec),
-    dist: Math.max(h / 2 / t, w / 2 / (t * aspect)),
+    dist: Math.max(h / 2 / (t * heightShare), w / 2 / (t * aspect)),
   };
+}
+
+/** Unit vector from the target towards the camera: a stored camera's, or else the view's own. */
+export function viewDirection(meta: MoleculeMeta, view: string, cam: Cam | null): Vector3 {
+  return cam ? poseFromCam(cam).direction : cameraDirection(viewSpec(meta, view));
 }
 
 export function poseFromCam(cam: Cam): Pose {

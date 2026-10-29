@@ -1,10 +1,18 @@
 import { z } from "zod";
-import type { Cam, CodexStore, ViewState } from "./codex";
+import { LOOKS, type Cam, type CodexStore, type Look, type ViewState } from "./codex";
 
 /**
- * Shareable view in the URL hash: #e=<entry>&v=<variant>&view=<id>&lod=<n>&stop=<n>&sel=<part>&cam=az,el,dist,x,y,z
- * Values are rounded so links stay short; anything invalid is ignored.
+ * Shareable view in the URL hash:
+ *   #e=<entry>&v=<variant>&view=<id>&lod=<n>&stop=<n>&sel=<part>&cam=az,el,dist,x,y,z&cut=nx,ny,nz,w&look=illustration
+ * Values are rounded so links stay short; anything invalid is ignored. `cut` and `look` are
+ * written only when they differ from the default (no cut, shaded).
  */
+const numbers = (n: number) =>
+  z
+    .string()
+    .transform((s) => s.split(",").map(Number))
+    .refine((a) => a.length === n && a.every(Number.isFinite));
+
 const HashSchema = z.object({
   e: z.string().optional(),
   v: z.string().optional(),
@@ -12,17 +20,18 @@ const HashSchema = z.object({
   lod: z.coerce.number().int().min(0).max(4).optional(),
   stop: z.coerce.number().int().min(0).optional(),
   sel: z.string().optional(),
-  cam: z
-    .string()
-    .transform((s) => s.split(",").map(Number))
-    .refine((a) => a.length === 6 && a.every(Number.isFinite))
+  cam: numbers(6).optional(),
+  cut: numbers(4)
+    .refine((a) => Math.hypot(a[0], a[1], a[2]) > 0.5)
     .optional(),
+  look: z.enum(LOOKS).optional(),
 });
 
 export interface HashState extends Partial<ViewState> {
   entry?: string;
   stop?: number;
   selected?: string;
+  look?: Look;
 }
 
 export function parseHash(hash = window.location.hash): HashState {
@@ -39,13 +48,21 @@ export function parseHash(hash = window.location.hash): HashState {
     if (d.stop !== undefined) out.stop = d.stop;
     if (d.sel) out.selected = d.sel;
     if (d.cam) out.cam = { az: d.cam[0], el: d.cam[1], dist: d.cam[2], target: [d.cam[3], d.cam[4], d.cam[5]] };
+    if (d.cut) {
+      const len = Math.hypot(d.cut[0], d.cut[1], d.cut[2]); // rounding leaves the normal a hair off unit length
+      out.cut = [d.cut[0] / len, d.cut[1] / len, d.cut[2] / len, d.cut[3]];
+    }
+    if (d.look) out.look = d.look;
   }
   return out;
 }
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
+const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
-export function formatHash(s: { entry: string } & ViewState & { stop: number; selected: string | null }): string {
+export function formatHash(
+  s: { entry: string } & ViewState & { stop: number; selected: string | null; look: Look },
+): string {
   const q = new URLSearchParams();
   q.set("e", s.entry);
   q.set("v", s.variant);
@@ -54,6 +71,8 @@ export function formatHash(s: { entry: string } & ViewState & { stop: number; se
   q.set("stop", String(s.stop));
   if (s.selected) q.set("sel", s.selected);
   if (s.cam) q.set("cam", [s.cam.az, s.cam.el, s.cam.dist, ...s.cam.target].map(r1).join(","));
+  if (s.cut) q.set("cut", [...s.cut.slice(0, 3).map(r3), r1(s.cut[3])].join(","));
+  if (s.look !== "shaded") q.set("look", s.look);
   return `#${q.toString().replace(/%2C/g, ",")}`;
 }
 
@@ -68,7 +87,7 @@ export function syncHash(store: CodexStore): () => void {
   write();
   const unsub = store.subscribe((s, prev) => {
     if (s.variant === prev.variant && s.view === prev.view && s.lod === prev.lod && s.cam === prev.cam &&
-        s.stop === prev.stop && s.selected === prev.selected) return;
+        s.cut === prev.cut && s.look === prev.look && s.stop === prev.stop && s.selected === prev.selected) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(write, 150);
   });

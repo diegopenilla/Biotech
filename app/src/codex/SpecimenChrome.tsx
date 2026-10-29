@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { asset } from "../content/load";
 import { t } from "../i18n";
-import { formatNumber } from "../i18n/format";
-import { isAtBaseline, type CodexStore } from "../state/codex";
+import { formatNumber, formatPercent } from "../i18n/format";
+import { CUT_MAX, CUT_START, cutAt, cutDepth } from "../render/cut";
+import { isAtBaseline, LOOKS, type CodexStore } from "../state/codex";
 import type { Molecule } from "../useMolecule";
-import { CheckIcon, HeadsetIcon, KeyIcon, LinkIcon, ResetIcon } from "./icons";
+import { viewDirection } from "../views";
+import { CheckIcon, CutIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
 import { xrStore } from "./Specimen";
+
+const LOOK_NAMES = { shaded: "dock.shaded", illustration: "dock.illustration" } as const;
+const LOOK_ICONS = { shaded: ShadedIcon, illustration: IllustrationIcon } as const;
 
 /** Leonardo's turnaround: ink studies of the same model; each one is a camera preset. */
 export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: Molecule }) {
@@ -38,16 +43,27 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
 
 /**
  * The specimen's controls, in one quiet row over the drawing: what is shown on the left
- * (organism or state, atoms or residues), tools on the right (reset view, colour key,
- * copy link, VR). The row lets clicks through to the model between its groups.
+ * (organism or state, atoms or residues, shaded or illustration), tools on the right (reset
+ * view, cut, colour key, copy link, VR). The row lets clicks through to the model between its groups.
  */
 export function ControlsDock({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const index = store((s) => s.index);
   const variant = store((s) => s.variant);
   const lod = store((s) => s.lod);
+  const look = store((s) => s.look);
+  const cutOn = store((s) => s.cut !== null);
   const keyOpen = store((s) => s.keyOpen);
-  const { setVariant, setLod, toggleKey } = store.getState();
+  const { setVariant, setLod, setLook, toggleKey } = store.getState();
+  // Variants of one organism are its forms (states, conformations); otherwise they are organisms.
+  const oneOrganism = entry.variants.every((v) => v.organism === entry.variants[0].organism);
+  const toggleCut = () => {
+    const s = store.getState();
+    if (s.cut || !molecule) return s.setCut(null);
+    // Perpendicular to the current view, halfway in: the first press already shows the inside.
+    const n = viewDirection(molecule.meta, s.view, s.cam).toArray();
+    s.setCut(cutAt(molecule.lods[0], n, CUT_START));
+  };
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -64,7 +80,7 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
     <div className="dock">
       <div className="dock-view">
         {entry.variants.length > 1 && (
-          <div className="seg" role="radiogroup" aria-label={t("dock.organism")}>
+          <div className="seg" role="radiogroup" aria-label={t(oneOrganism ? "dock.form" : "dock.organism")}>
             {entry.variants.map((v) => (
               <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
                 {v.label}
@@ -80,9 +96,37 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
             {t("dock.residues")}
           </button>
         </div>
+        <div className="seg seg-icons" role="radiogroup" aria-label={t("dock.style")}>
+          {LOOKS.map((l) => {
+            const Icon = LOOK_ICONS[l];
+            return (
+              <button
+                key={l}
+                role="radio"
+                data-look={l}
+                aria-checked={look === l}
+                onClick={() => setLook(l)}
+                aria-label={t(LOOK_NAMES[l])}
+                title={t(LOOK_NAMES[l])}
+              >
+                <Icon />
+              </button>
+            );
+          })}
+        </div>
       </div>
       <div className="dock-tools">
         <ResetButton store={store} />
+        <button
+          className="tool"
+          data-action="cut"
+          onClick={toggleCut}
+          aria-pressed={cutOn}
+          aria-label={t("dock.cut")}
+          title={t("dock.cutHint")}
+        >
+          <CutIcon />
+        </button>
         <button
           className="tool"
           data-action="key"
@@ -114,6 +158,35 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * The cut's depth, at the foot of the canvas while a cut is on: from nothing cut away (left)
+ * to almost everything (right). It is a native range input, so arrow keys, Page Up/Down,
+ * Home and End all work; the plane stays perpendicular to the view (Scene re-aims it).
+ */
+export function CutBar({ store, molecule }: { store: CodexStore; molecule: Molecule }) {
+  const cut = store((s) => s.cut);
+  const setCut = store((s) => s.setCut);
+  if (!cut) return null;
+  const pack = molecule.lods[0];
+  const percent = Math.round(cutDepth(pack, cut) * 100);
+  return (
+    <label className="cut-bar" title={t("dock.cutDepth")}>
+      <CutIcon />
+      <span className="sr">{t("dock.cutDepth")}</span>
+      <input
+        type="range"
+        min={0}
+        max={Math.round(CUT_MAX * 100)}
+        step={1}
+        value={percent}
+        aria-valuetext={t("dock.cutValue", { n: percent })}
+        onChange={(e) => setCut(cutAt(pack, cut, Number(e.currentTarget.value) / 100))}
+      />
+      <output aria-hidden>{formatPercent(percent / 100)}</output>
+    </label>
   );
 }
 

@@ -1,6 +1,9 @@
 import { ShaderMaterial, Vector3, Vector4, type DataTexture } from "three";
-import fragmentShader from "./impostor.frag.glsl?raw";
+import dither from "./dither.glsl?raw";
+import impostorFragment from "./impostor.frag.glsl?raw";
 import vertexShader from "./impostor.vert.glsl?raw";
+
+const fragmentShader = `${dither}\n${impostorFragment}`;
 
 export interface ImpostorStyle {
   outline: [number, number, number];
@@ -36,6 +39,8 @@ export function createSphereImpostorMaterial(style: ImpostorStyle, table: DataTe
       uFogNear: { value: 0 },
       uFogFar: { value: 1 },
       uFogStrength: { value: style.fogStrength },
+      uFade: { value: 1 },
+      uFadeOut: { value: 0 },
     },
   });
   mat.alphaToCoverage = true; // smooth discard edges with MSAA; no post-process AA exists in XR

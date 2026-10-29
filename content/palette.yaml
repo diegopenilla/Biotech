@@ -84,13 +84,18 @@ keys:
     color: "#d9893b"
     label: "Antibiotic"
   # --- Hemoglobin roles -----------------------------------------------------
+  # The one sanctioned recolour of existing keys (2026-10, approved by the owner): α and β were
+  # two close pinks (#e8a593, #c2665a) that read as one colour once shaded. α now leans apricot
+  # and β a deeper rose red, either side of the transport coral: ΔL* ≈ 27 and ≈ 55° of hue
+  # apart, so they stay apart (CIEDE2000 ≥ 24, specimen colours) for protan, deutan and tritan
+  # viewers too, and β stays clear of heme (ΔL* ≈ 24). Every other key keeps the rule: never recolour.
   - id: globin_alpha
     family: protein_transport
-    color: "#e8a593"
+    color: "#efb36f"
     label: "α globin chains"
   - id: globin_beta
     family: protein_transport
-    color: "#c2665a"
+    color: "#c4505f"
     label: "β globin chains"
   - id: heme
     family: small_molecule
