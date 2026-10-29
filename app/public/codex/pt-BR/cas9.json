@@ -1,0 +1,224 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cas9",
+ "number": 192,
+ "title": "Cas9",
+ "subtitle": "O cortador de DNA guiado por RNA por trás da edição gênica com CRISPR",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  }
+ ],
+ "wonder": {
+  "text": "Emmanuelle Charpentier e Jennifer Doudna ganharam o Prêmio Nobel de Química de 2020 por transformar a Cas9 em uma ferramenta para editar genes.",
+  "fact": "crispr_nobel_2020"
+ },
+ "habitat": "Bactérias (Streptococcus pyogenes) · hoje, em laboratórios de edição gênica do mundo todo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restrição",
+   "status": "available"
+  },
+  {
+   "id": "argonaute",
+   "number": 172,
+   "title": "Proteína Argonauta",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Dupla hélice de DNA",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polimerase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "spcas9",
+ "variants": [
+  {
+   "id": "spcas9",
+   "label": "Cas9 de Streptococcus pyogenes, RNA guia e DNA-alvo",
+   "organism": "streptococcus_pyogenes",
+   "pdb": "4OO8",
+   "pack": "packs/cas9/spcas9/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rec-lobe",
+   "name": "lobo de reconhecimento",
+   "short": "lobo REC",
+   "note": "Segura o RNA guia e envolve seu pareamento com o DNA",
+   "label": true,
+   "color": "#d8c597"
+  },
+  {
+   "id": "ruvc",
+   "name": "nuclease RuvC",
+   "short": "RuvC",
+   "note": "Corta a fita de DNA que não pareia com a guia (ausente deste cristal)",
+   "label": true,
+   "color": "#82b878"
+  },
+  {
+   "id": "hnh",
+   "name": "nuclease HNH",
+   "short": "HNH",
+   "note": "Corta a fita-alvo, a que pareia com a guia",
+   "label": true,
+   "color": "#e8954a"
+  },
+  {
+   "id": "pam-interacting",
+   "name": "domínio de interação com o PAM",
+   "short": "leitor de PAM",
+   "note": "Lê a curta sequência PAM (NGG), que precisa estar ao lado do alvo",
+   "label": true,
+   "color": "#9f8bc6"
+  },
+  {
+   "id": "guide-sequence",
+   "name": "sequência guia",
+   "short": null,
+   "note": "Os primeiros 20 nucleotídeos do RNA guia: eles pareiam com o DNA-alvo",
+   "label": true,
+   "color": "#c42f6a"
+  },
+  {
+   "id": "rna-scaffold",
+   "name": "arcabouço do RNA guia",
+   "short": "arcabouço",
+   "note": "O resto do RNA guia: suas hastes e alças o prendem na Cas9",
+   "label": true,
+   "color": "#eeb0c5"
+  },
+  {
+   "id": "target-dna",
+   "name": "fita de DNA-alvo",
+   "short": "DNA-alvo",
+   "note": "A fita de DNA que pareia com a sequência guia",
+   "label": true,
+   "color": "#4f7cb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "nuc-lobe",
+   "parts": [
+    "ruvc",
+    "hnh",
+    "pam-interacting"
+   ]
+  },
+  {
+   "id": "guide-rna",
+   "parts": [
+    "guide-sequence",
+    "rna-scaffold"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "cas9_molecule_count",
+   "label": "Moléculas",
+   "measure": "cas9_molecule_count",
+   "fact": "cas9_complex"
+  }
+ ],
+ "facts": {
+  "cas9_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "cas9_molecule_count",
+   "statement": "O cristal contém a Cas9 de Streptococcus pyogenes com um RNA guia único de 98 nucleotídeos e um DNA-alvo de 23 nucleotídeos; o dúplex guia–alvo fica em um sulco de carga positiva entre os lobos de reconhecimento (REC) e de nuclease (NUC).",
+   "source": {
+    "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
+    "doi": "10.1016/j.cell.2014.02.001",
+    "pmid": 24529477
+   }
+  },
+  "crispr_nobel_2020": {
+   "statement": "O Prêmio Nobel de Química de 2020 foi concedido a Emmanuelle Charpentier e Jennifer A. Doudna pelo desenvolvimento de um método de edição de genomas.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2020. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "back",
+   "label": "De trás"
+  },
+  {
+   "id": "duplex-slice",
+   "label": "Corte pela guia e pelo alvo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes-and-a-guide",
+   "view": "front",
+   "lod": 0,
+   "title": "Dois lobos e uma guia",
+   "text": "A Cas9 é uma única proteína grande dobrada em dois lobos. O {rec-lobe} fica em cima; o lobo nuclease, embaixo, carrega dois domínios de corte, a {ruvc} e a {hnh}, e um {pam-interacting}. A Cas9 também carrega um RNA guia, cujo {rna-scaffold} se projeta para fora da proteína.",
+   "predict": {
+    "question": "Entre bilhões de letras de DNA, como a Cas9 encontra o único lugar que deve cortar?",
+    "options": [
+     "A proteína reconhece o gene pela forma",
+     "Seu RNA guia pareia com a sequência de DNA correspondente",
+     "Ela corta ao acaso, e a célula mantém os cortes certos",
+     "Ela só corta genes que estão ativos"
+    ],
+    "answer": 1,
+    "reveal": "Com seu RNA guia. Uma sequência guia de 20 letras pareia, base a base, com o DNA-alvo, então trocar essas 20 letras leva a Cas9 a outro gene. A proteína faz uma verificação própria: só corta ao lado de uma sequência curta chamada PAM (NGG), que o domínio de interação com o PAM lê.",
+    "key": "b2a7110e9558"
+   }
+  },
+  {
+   "id": "guide-meets-target",
+   "view": "duplex-slice",
+   "lod": 0,
+   "title": "A guia encontra o alvo",
+   "text": "Um corte pelo meio: a {guide-sequence} e a {target-dna} formam uma dupla hélice curta de RNA e DNA, com cerca de 20 pares de bases, deitada em um sulco entre os dois lobos. O {rec-lobe} se fecha sobre ela por cima, e o {rna-scaffold} mantém a guia no lugar."
+  },
+  {
+   "id": "two-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Duas lâminas, uma quebra",
+   "text": "A {hnh|HNH} corta a fita-alvo e a {ruvc|RuvC} corta a outra fita de DNA, que falta neste cristal: juntas elas quebram a dupla hélice. Quando a célula conserta a quebra, o gene pode ser alterado. Esta Cas9 teve dois aminoácidos de corte trocados (D10A, H840A), por isso segurava o DNA sem cortá-lo."
+  }
+ ]
+}

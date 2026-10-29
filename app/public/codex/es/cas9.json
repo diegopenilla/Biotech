@@ -1,0 +1,224 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cas9",
+ "number": 192,
+ "title": "Cas9",
+ "subtitle": "El cortador de ADN guiado por ARN de la edición genética con CRISPR",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  }
+ ],
+ "wonder": {
+  "text": "Emmanuelle Charpentier y Jennifer Doudna ganaron el Premio Nobel de Química 2020 por convertir Cas9 en una herramienta para editar genes.",
+  "fact": "crispr_nobel_2020"
+ },
+ "habitat": "Bacterias (Streptococcus pyogenes) · hoy, en laboratorios de edición genética de todo el mundo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restricción",
+   "status": "available"
+  },
+  {
+   "id": "argonaute",
+   "number": 172,
+   "title": "Argonauta",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polimerasa",
+   "status": "available"
+  }
+ ],
+ "default_variant": "spcas9",
+ "variants": [
+  {
+   "id": "spcas9",
+   "label": "Cas9 de Streptococcus pyogenes, ARN guía y ADN diana",
+   "organism": "streptococcus_pyogenes",
+   "pdb": "4OO8",
+   "pack": "packs/cas9/spcas9/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rec-lobe",
+   "name": "lóbulo de reconocimiento",
+   "short": "lóbulo REC",
+   "note": "Sujeta el ARN guía y abraza su emparejamiento con el ADN",
+   "label": true,
+   "color": "#d8c597"
+  },
+  {
+   "id": "ruvc",
+   "name": "nucleasa RuvC",
+   "short": "RuvC",
+   "note": "Corta la cadena de ADN que no se empareja con la guía (ausente en este cristal)",
+   "label": true,
+   "color": "#82b878"
+  },
+  {
+   "id": "hnh",
+   "name": "nucleasa HNH",
+   "short": "HNH",
+   "note": "Corta la cadena diana, la que se empareja con la guía",
+   "label": true,
+   "color": "#e8954a"
+  },
+  {
+   "id": "pam-interacting",
+   "name": "dominio de interacción con el PAM",
+   "short": "lector de PAM",
+   "note": "Lee la corta secuencia PAM (NGG) que debe estar junto a la diana",
+   "label": true,
+   "color": "#9f8bc6"
+  },
+  {
+   "id": "guide-sequence",
+   "name": "secuencia guía",
+   "short": null,
+   "note": "Los primeros 20 nucleótidos del ARN guía: se emparejan con el ADN diana",
+   "label": true,
+   "color": "#c42f6a"
+  },
+  {
+   "id": "rna-scaffold",
+   "name": "andamio del ARN guía",
+   "short": "andamio",
+   "note": "El resto del ARN guía: sus tallos y bucles lo sujetan dentro de Cas9",
+   "label": true,
+   "color": "#eeb0c5"
+  },
+  {
+   "id": "target-dna",
+   "name": "cadena de ADN diana",
+   "short": "ADN diana",
+   "note": "La cadena de ADN que se empareja con la secuencia guía",
+   "label": true,
+   "color": "#4f7cb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "nuc-lobe",
+   "parts": [
+    "ruvc",
+    "hnh",
+    "pam-interacting"
+   ]
+  },
+  {
+   "id": "guide-rna",
+   "parts": [
+    "guide-sequence",
+    "rna-scaffold"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "cas9_molecule_count",
+   "label": "Moléculas",
+   "measure": "cas9_molecule_count",
+   "fact": "cas9_complex"
+  }
+ ],
+ "facts": {
+  "cas9_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "cas9_molecule_count",
+   "statement": "El cristal contiene la Cas9 de Streptococcus pyogenes con un ARN guía único de 98 nucleótidos y un ADN diana de 23 nucleótidos; el dúplex guía–diana descansa en un surco con carga positiva entre los lóbulos de reconocimiento (REC) y nucleasa (NUC).",
+   "source": {
+    "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
+    "doi": "10.1016/j.cell.2014.02.001",
+    "pmid": 24529477
+   }
+  },
+  "crispr_nobel_2020": {
+   "statement": "El Premio Nobel de Química 2020 se concedió a Emmanuelle Charpentier y Jennifer A. Doudna por el desarrollo de un método para la edición del genoma.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2020. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "back",
+   "label": "Por detrás"
+  },
+  {
+   "id": "duplex-slice",
+   "label": "Corte por la guía y la diana"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes-and-a-guide",
+   "view": "front",
+   "lod": 0,
+   "title": "Dos lóbulos y una guía",
+   "text": "Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína.",
+   "predict": {
+    "question": "Entre miles de millones de letras de ADN, ¿cómo encuentra Cas9 el único lugar que debe cortar?",
+    "options": [
+     "La proteína reconoce el gen por su forma",
+     "Su ARN guía se empareja con la secuencia de ADN que coincide",
+     "Corta al azar, y la célula conserva los cortes correctos",
+     "Solo corta los genes que están activos"
+    ],
+    "answer": 1,
+    "reveal": "Con su ARN guía. Una secuencia guía de 20 letras se empareja, base a base, con el ADN diana, así que al cambiar esas 20 letras Cas9 se dirige a otro gen. La proteína añade una comprobación propia: solo corta junto a una secuencia corta llamada PAM (NGG), que lee el dominio de interacción con el PAM.",
+    "key": "b2a7110e9558"
+   }
+  },
+  {
+   "id": "guide-meets-target",
+   "view": "duplex-slice",
+   "lod": 0,
+   "title": "La guía encuentra la diana",
+   "text": "Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio."
+  },
+  {
+   "id": "two-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Dos cuchillas, una rotura",
+   "text": "La {hnh|HNH} corta la cadena diana y la {ruvc|RuvC} corta la otra cadena de ADN, que falta en este cristal: juntas rompen la doble hélice. Cuando la célula repara la rotura, el gen puede cambiar. A esta Cas9 se le cambiaron dos aminoácidos de corte (D10A, H840A), así que sujetaba el ADN sin cortarlo."
+  }
+ ]
+}

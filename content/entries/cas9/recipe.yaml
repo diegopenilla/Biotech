@@ -1,0 +1,49 @@
+entry: cas9
+
+variants:
+  # Streptococcus pyogenes Cas9 with its single-guide RNA and a target DNA strand (Nishimasu
+  # et al. 2014, 2.5 Å). Two copies are deposited; this is the first (A: Cas9, B: sgRNA,
+  # C: target DNA), the more complete one (1301 of 1368 residues modelled, against 1163).
+  # The crystallised Cas9 carries D10A and H840A, which stop it cutting, and the complex
+  # has no non-target strand, so no PAM duplex.
+  - { id: spcas9, pdb: 4OO8, organism: streptococcus_pyogenes, lineage: bacterial, chains: [A, B, C] }
+
+roles:
+  - { entity: 'cas9', role: cas9_rec_lobe }
+  - { entity: '^rna', role: guide_rna_scaffold }
+  - { entity: '^dna', role: dna_strand }
+
+# Domains as defined by Nishimasu et al. 2014: REC lobe (bridge helix 60–93, REC1 94–179 and
+# 308–713, REC2 180–307); NUC lobe = RuvC (1–59, 718–769, 909–1098), HNH (775–908) and the
+# PAM-interacting domain (1099–1368). The short linkers 714–717 and 770–774 join REC and RuvC.
+# The guide's first 20 nucleotides pair with the target DNA; the rest is the scaffold.
+parts:
+  - { id: rec-lobe, chains: [A], residues: [60, 717] }
+  - { id: ruvc, role: cas9_ruvc, any: [{ chains: [A], residues: [1, 59] }, { chains: [A], residues: [718, 774] },
+                                        { chains: [A], residues: [909, 1098] }] }
+  - { id: hnh, chains: [A], residues: [775, 908], role: cas9_hnh }
+  - { id: pam-interacting, chains: [A], residues: [1099, 1368], role: cas9_pi }
+  - { id: guide-sequence, chains: [B], residues: [1, 20], role: guide_rna_spacer }
+  - { id: rna-scaffold, chains: [B], residues: [21, 97] }
+  - { id: target-dna, chains: [C] }
+groups:
+  - { id: nuc-lobe, parts: [ruvc, hnh, pam-interacting] }
+  - { id: guide-rna, parts: [guide-sequence, rna-scaffold] }
+
+frame:
+  strategy: principal
+  up_from: [ruvc, hnh, pam-interacting]
+  up_toward: [rec-lobe]
+
+measures:
+  cas9_molecule_count: { count_instances: [rec-lobe, ruvc, hnh, pam-interacting, guide-sequence, rna-scaffold, target-dna] }
+
+# Origin at the centroid; +Y from the nuclease lobe towards the recognition lobe. The
+# guide–target duplex then runs roughly along X between the lobes, with HNH towards +Z.
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  # Cut through the middle of the guide–target duplex, removing HNH and the front half.
+  - { id: duplex-slice, label: "Slice through the guide and target", kind: slice, normal: [0, 0, 1], through: { centroid: [guide-sequence, target-dna] }, depth: 24 }
+
+orbit: { steps: 8 }

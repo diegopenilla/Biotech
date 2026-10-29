@@ -1,0 +1,66 @@
+title: Cas9
+subtitle: Der RNA-gesteuerte DNA-Schneider, mit dem CRISPR Gene verändert
+habitat: Bakterien (Streptococcus pyogenes) · heute weltweit in Laboren für Genom-Editierung
+wonder:
+  text: Emmanuelle Charpentier und Jennifer Doudna erhielten den Chemie-Nobelpreis 2020 dafür, dass sie Cas9 zu einem Werkzeug für die Genom-Editierung machten.
+variants:
+  spcas9:
+    label: Cas9 aus Streptococcus pyogenes, Guide-RNA und Ziel-DNA
+views:
+  front:
+    label: Von vorn
+  back:
+    label: Von hinten
+  duplex-slice:
+    label: Schnitt durch Guide und Ziel
+parts:
+  rec-lobe:
+    name: Erkennungsbereich
+    short: REC-Bereich
+    note: Hält die Guide-RNA und umfasst ihre Paarung mit der DNA
+  ruvc:
+    name: RuvC-Nuklease
+    short: RuvC
+    note: Schneidet den DNA-Strang, der nicht mit der Guide-RNA paart (fehlt in diesem Kristall)
+  hnh:
+    name: HNH-Nuklease
+    short: HNH
+    note: Schneidet den Zielstrang, der mit der Guide-RNA paart
+  pam-interacting:
+    name: PAM-interagierende Domäne
+    short: PAM-Leser
+    note: Liest die kurze PAM-Sequenz (NGG), die neben dem Ziel liegen muss
+  guide-sequence:
+    name: Guide-Sequenz
+    note: 'Die ersten 20 Nukleotide der Guide-RNA: Sie paaren mit der Ziel-DNA'
+  rna-scaffold:
+    name: Gerüst der Guide-RNA
+    short: Gerüst
+    note: 'Der Rest der Guide-RNA: Seine Stämme und Schleifen halten sie in Cas9'
+  target-dna:
+    name: Ziel-DNA-Strang
+    short: Ziel-DNA
+    note: Der DNA-Strang, der mit der Guide-Sequenz paart
+stats:
+  height:
+    label: Höhe
+  cas9_molecule_count:
+    label: Moleküle
+tour:
+  two-lobes-and-a-guide:
+    title: Zwei Bereiche und eine Guide-RNA
+    text: Cas9 ist ein einziges großes Protein, gefaltet in zwei Bereiche. Oben sitzt der {rec-lobe}; der Nukleasebereich darunter trägt zwei Schneidedomänen, die {ruvc} und die {hnh}, sowie eine {pam-interacting}. Außerdem trägt Cas9 eine Guide-RNA, deren {rna-scaffold|Gerüst} aus dem Protein herausragt.
+    predict:
+      question: Wie findet Cas9 unter Milliarden DNA-Buchstaben die eine Stelle, die es schneiden soll?
+      options:
+      - Das Protein erkennt das Gen an seiner Form
+      - Seine Guide-RNA paart mit der passenden DNA-Sequenz
+      - Es schneidet zufällig, und die Zelle behält die richtigen Schnitte
+      - Es schneidet nur Gene, die gerade aktiv sind
+      reveal: 'Mit seiner Guide-RNA. Eine 20 Buchstaben lange Guide-Sequenz paart Base für Base mit der Ziel-DNA; ändert man diese 20 Buchstaben, schneidet Cas9 ein anderes Gen. Das Protein prüft noch etwas selbst: Es schneidet nur neben einer kurzen Sequenz namens PAM (NGG), die die PAM-interagierende Domäne liest.'
+  guide-meets-target:
+    title: Guide trifft Ziel
+    text: 'Ein Schnitt durch die Mitte: Die {guide-sequence} und der {target-dna} bilden eine kurze RNA-DNA-Doppelhelix von etwa 20 Basenpaaren, die in einer Furche zwischen den beiden Bereichen liegt. Der {rec-lobe} schließt sich von oben darüber, und das {rna-scaffold} hält die Guide-Sequenz an ihrem Platz.'
+  two-cuts:
+    title: Zwei Klingen, ein Bruch
+    text: 'Die {hnh|HNH-Nuklease} schneidet den Zielstrang und die {ruvc|RuvC-Nuklease} den anderen DNA-Strang, der in diesem Kristall fehlt: Zusammen durchtrennen sie die Doppelhelix. Wenn die Zelle den Bruch repariert, kann sich das Gen verändern. Bei diesem Cas9-Protein wurden zwei schneidende Aminosäuren ausgetauscht (D10A, H840A), daher hielt es die DNA fest, ohne sie zu schneiden.'
