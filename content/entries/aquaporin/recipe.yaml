@@ -1,0 +1,64 @@
+# Pipeline recipe: how source structures become packs for this entry.
+
+entry: aquaporin
+
+variants:
+  # Human aquaporin-1 purified from red blood cells (cryo-EM, 2.4 Å; C4 symmetry applied).
+  # Chosen over the planned 1J4N (bovine, 2.2 Å): 1J4N deposits one chain and builds the
+  # tetramer by crystal symmetry, so its four copies share one chain id. No selector can
+  # then single one out, the frame's rotation about the pore axis is left undetermined
+  # (in-plane principal axes of a C4 tetramer are degenerate), and the pack would depend on
+  # the LAPACK build. 7UZE deposits the four chains A–D, so one of them can fix +X.
+  - { id: human, pdb: 7UZE, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'aquaporin', role: channel_subunit }
+  - { ligand: [CLR], role: lipid }
+
+# Human AQP1 numbering. NPA motifs: Asn76-Pro77-Ala78 and Asn192-Pro193-Ala194, where the
+# two half-helices meet in the middle of the membrane. The ar/R constriction (the narrowest
+# point of the pore): Phe56, His180, Cys189 (backbone) and Arg195. Both termini are
+# cytoplasmic; residue 87 is a palmitoylated cysteine (P1L), kept with its chain.
+parts:
+  - { id: subunit, role: channel_subunit_highlight,
+      any: [{ chains: [A], residues: [7, 55] }, { chains: [A], residues: [57, 75] },
+            { chains: [A], residues: [79, 179] }, { chains: [A], residues: [181, 188] },
+            { chains: [A], residues: [190, 191] }, { chains: [A], residues: [196, 230] }] }
+  - { id: other-subunits,
+      any: [{ chains: [B, C, D], residues: [7, 55] }, { chains: [B, C, D], residues: [57, 75] },
+            { chains: [B, C, D], residues: [79, 179] }, { chains: [B, C, D], residues: [181, 188] },
+            { chains: [B, C, D], residues: [190, 191] }, { chains: [B, C, D], residues: [196, 230] }] }
+  - { id: npa-motifs, role: npa_motif,
+      any: [{ roles: [channel_subunit], residues: [76, 78] }, { roles: [channel_subunit], residues: [192, 194] }] }
+  - { id: selectivity-filter, role: selectivity_filter,
+      any: [{ roles: [channel_subunit], residues: [56, 56] }, { roles: [channel_subunit], residues: [180, 180] },
+            { roles: [channel_subunit], residues: [189, 189] }, { roles: [channel_subunit], residues: [195, 195] }] }
+  - { id: tails, role: channel_tail,
+      any: [{ roles: [channel_subunit], residues: [1, 6] }, { roles: [channel_subunit], residues: [231, 269] }] }
+  - { id: cholesterol, roles: [lipid] }
+groups:
+  - { id: subunits, parts: [subunit, other-subunits] }
+
+# Origin on the four-fold axis, in the plane of the cytoplasmic tails; +Y along the axis
+# (the membrane normal) towards the outside of the cell; +X towards subunit A.
+frame:
+  strategy: ring_axis
+  ring: tails
+  up_toward: [selectivity-filter]
+  x_toward: [subunit]
+
+measures:
+  subunits: { count_instances: [subunit, other-subunits] }
+  water_pores: { count_instances: npa-motifs }
+  npa_y: { centroid_y: [npa-motifs] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [1, 0, 0], up: [0, 1, 0] }
+  # Seen from outside the cell, cut where the NPA motifs meet in the middle of the membrane.
+  - { id: four-pores, label: "Mid-membrane slice", kind: slice, normal: [0, 1, 0], through: { centroid: [npa-motifs] }, depth: 12 }
+  # A vertical cut through the four-fold axis and down the pores of subunits A (x ≈ +20)
+  # and D (x ≈ −20): their NPA-and-filter centroids sit at z ≈ +0.7 and −0.6, so the normal
+  # leans 1.9° from +Z to pass through both.
+  - { id: pore-slice, label: "Slice down two pores", kind: slice, normal: [-0.033, 0, 1], through: { y: 0 }, depth: 16 }
+
+orbit: { steps: 8 }

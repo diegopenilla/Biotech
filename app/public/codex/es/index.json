@@ -88,7 +88,12 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "channel_subunit": "#9fc4e2",
+   "channel_subunit_highlight": "#3b74ad",
+   "channel_tail": "#bccfa6",
+   "selectivity_filter": "#f2b134",
+   "npa_motif": "#e0663a"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -136,7 +141,12 @@
    "small_molecule": "Moléculas pequeñas",
    "lipid": "Lípidos",
    "ion": "Iones",
-   "nucleic_acid": "ADN / ARN"
+   "nucleic_acid": "ADN / ARN",
+   "channel_subunit": "Subunidades de canal",
+   "channel_subunit_highlight": "Una subunidad de canal (resaltada)",
+   "channel_tail": "Colas del canal dentro de la célula",
+   "selectivity_filter": "Filtro de selectividad",
+   "npa_motif": "Motivos NPA (acuaporina)"
   }
  },
  "entries": [
@@ -520,7 +530,7 @@
    "id": "aquaporin",
    "number": 110,
    "title": "Acuaporina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -531,7 +541,8 @@
     "campbell-12e": [
      "7"
     ]
-   }
+   },
+   "thumbnail": "packs/aquaporin/human/ink/side.svg"
   },
   {
    "id": "potassium-channel",

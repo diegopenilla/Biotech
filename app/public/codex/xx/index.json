@@ -196,6 +196,11 @@
    "palette.labels.lipid",
    "palette.labels.ion",
    "palette.labels.nucleic_acid",
+   "palette.labels.channel_subunit",
+   "palette.labels.channel_subunit_highlight",
+   "palette.labels.channel_tail",
+   "palette.labels.selectivity_filter",
+   "palette.labels.npa_motif",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -333,7 +338,12 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "channel_subunit": "#9fc4e2",
+   "channel_subunit_highlight": "#3b74ad",
+   "channel_tail": "#bccfa6",
+   "selectivity_filter": "#f2b134",
+   "npa_motif": "#e0663a"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -381,7 +391,12 @@
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
    "lipid": "⦃Lípídš~~~⦄",
    "ion": "⦃Íóñš~~⦄",
-   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄"
+   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄",
+   "channel_subunit": "⦃Çháññél šúbúñíţš~~~~~~~⦄",
+   "channel_subunit_highlight": "⦃Óñé çháññél šúbúñíţ (híghlíghţéd)~~~~~~~~~~~~~~⦄",
+   "channel_tail": "⦃Çháññél ţáílš íñšídé ţhé çéll~~~~~~~~~~~~⦄",
+   "selectivity_filter": "⦃Šéléçţívíţý fílţéŕ~~~~~~~~⦄",
+   "npa_motif": "⦃ÑPÁ móţífš (áqúápóŕíñ)~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -765,7 +780,7 @@
    "id": "aquaporin",
    "number": 110,
    "title": "⦃Áqúápóŕíñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -776,7 +791,8 @@
     "campbell-12e": [
      "7"
     ]
-   }
+   },
+   "thumbnail": "packs/aquaporin/human/ink/side.svg"
   },
   {
    "id": "potassium-channel",

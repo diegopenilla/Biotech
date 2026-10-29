@@ -1,0 +1,81 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# Human numbering: NPA motifs at 76–78 and 192–194; ar/R filter Phe56, His180, Cys189, Arg195
+# (Sui et al. 2001 number the bovine protein two higher: their His182 is His180 here).
+
+id: aquaporin
+title: "Aquaporin"
+subtitle: "The water channel of red blood cells and kidneys"
+types: [membrane, transport]
+wonder:
+  text: "Your kidneys filter about 170 litres of fluid from your blood every day. Aquaporin-1 helps bring about 70% of that water back."
+  fact: aquaporin_kidney_water
+habitat: "Membranes of red blood cells · kidney tubules"
+zoom_trail: [cell]
+related: [plant-aquaporin, potassium-channel, hemoglobin]
+
+default_variant: human
+variants:
+  human: { label: "Human red blood cells" }
+
+parts:
+  subunit: { name: "one subunit", note: "Drawn darker: one of four identical chains, each a complete water channel" }
+  other-subunits: { name: "other subunits", note: "Three more chains, the same as the darker one" }
+  npa-motifs: { name: "NPA motifs", term: npa-motif, short: "NPA", note: "Asparagine–proline–alanine, twice in each chain: the two loops meet in the middle of the pore" }
+  selectivity-filter: { name: "selectivity filter", term: selectivity-filter, short: "filter", note: "Phe56, His180, Cys189 and Arg195: the narrowest point of the pore, about 3 Å across" }
+  tails: { name: "tails", note: "Both ends of each chain stay inside the cell" }
+  cholesterol: { name: "cholesterol", note: "A membrane lipid resting against each subunit", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Subunits", measure: subunits }
+  - { label: "Water pores", measure: water_pores }
+
+default_view: side
+tour:
+  - id: four-chains
+    view: side
+    lod: 0
+    title: "Four chains in the membrane"
+    text: >-
+      Aquaporin-1 crosses the membrane of red blood cells and kidney cells, with the
+      outside of the cell at the top. Four identical chains stand side by side:
+      {subunit} is drawn darker than the {other-subunits}. Both ends of each chain,
+      the {tails}, stay inside the cell.
+  - id: four-pores
+    view: four-pores
+    lod: 0
+    title: "Four pores, not one"
+    text: >-
+      Sliced through the middle of the membrane and seen from outside the cell: each
+      chain has its own narrow pore, lined where its two {npa-motifs} meet. Every
+      chain is a complete water channel, so one aquaporin is four channels side by side.
+  - id: single-file
+    view: pore-slice
+    lod: 0
+    title: "Single file"
+    text: >-
+      Cut down through two of the pores. Each narrows at the {selectivity-filter} to
+      about 3 Å, barely wider than a water molecule, so water crosses in single file.
+      Deeper in, the {npa-motifs} meet in the middle of the membrane. This narrow,
+      carefully lined path lets water through, but not ions, not even protons (H⁺).
+  - id: why-a-channel
+    view: side
+    lod: 0
+    title: "Why a water channel?"
+    text: >-
+      Water molecules can slip through a bare lipid bilayer on their own. So why do
+      red blood cells and kidney cells fill their membranes with aquaporin-1, a pore
+      in every {subunit|subunit}?
+    predict:
+      question: "Water can slowly cross a bare lipid bilayer by itself. What does aquaporin change?"
+      options:
+        - "Nothing: it only holds the membrane together"
+        - "Water crosses many times faster, still flowing down its gradient"
+        - "It pumps water into the cell, using ATP"
+        - "Water and ions cross together"
+      answer: 1
+      reveal: >-
+        Many times faster. Lipid vesicles with purified aquaporin-1 let water through up
+        to 50 times faster than bare lipid, with no ATP: water still flows by osmosis,
+        towards the side with more dissolved particles. Protons did not get through.
