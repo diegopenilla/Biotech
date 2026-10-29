@@ -1,0 +1,44 @@
+entry: ras
+
+variants:
+  # Human H-Ras G domain (residues 1-166) with the slowly hydrolysed GTP analogue GppNHp and
+  # Mg²⁺ (Pai et al. 1990, 1.35 Å). The deposited chain is the molecule: assembly 1 pairs two
+  # copies across a crystal contact, but Ras works as a monomer here. The C-terminal tail that
+  # anchors Ras to the membrane (167-189) was not in the crystallized protein.
+  - { id: human, pdb: 5P21, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'h-ras', role: gtpase_domain }
+  - { ligand: [GNP], role: guanine_nucleotide }
+  - { ligand: [MG], role: ion }
+
+# Switch I (30-38) and switch II (60-76) change shape when GTP becomes GDP. Gly12, Gly13 and
+# Gln61 are the residues most often mutated in cancer (Prior et al. 2012).
+parts:
+  - { id: ras-body, any: [{ roles: [gtpase_domain], residues: [1, 11] }, { roles: [gtpase_domain], residues: [14, 29] },
+                          { roles: [gtpase_domain], residues: [39, 59] }, { roles: [gtpase_domain], residues: [77, 166] }] }
+  - { id: switch-1, roles: [gtpase_domain], residues: [30, 38], role: switch_i }
+  - { id: switch-2, any: [{ roles: [gtpase_domain], residues: [60, 60] }, { roles: [gtpase_domain], residues: [62, 76] }], role: switch_ii }
+  - { id: hotspots, any: [{ roles: [gtpase_domain], residues: [12, 13] }, { roles: [gtpase_domain], residues: [61, 61] }], role: cancer_hotspot }
+  - { id: gtp, roles: [guanine_nucleotide] }
+  - { id: magnesium, roles: [ion] }
+
+# Origin at the centroid; +Y from the protein's centre towards the GTP, so the nucleotide and
+# the two switches sit on top.
+frame:
+  strategy: principal
+  up_from: [ras-body]
+  up_toward: [gtp]
+
+measures:
+  ras_nucleotides: { count_instances: gtp }
+
+views:
+  # The switches, the hotspots and the Mg²⁺ all face -Z, so the front view looks from there.
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # The GTP lies along Z near x = 0; cutting at x = 3 keeps the Mg²⁺ (x = 2.6) and opens the
+  # pocket lengthwise, seen from +X.
+  - { id: gtp-slice, label: "Slice through the GTP", kind: slice, normal: [1, 0, 0], through: { y: 3 }, depth: 20 }
+
+orbit: { steps: 8 }

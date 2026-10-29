@@ -1,0 +1,52 @@
+title: Calmoduline
+subtitle: Le capteur de calcium qui active d’autres protéines
+habitat: Dans les cellules · chez les animaux, les plantes et les champignons
+wonder:
+  text: Vous avez trois gènes différents pour la calmoduline, et tous les trois fabriquent exactement la même protéine.
+variants:
+  human:
+    label: Humaine, avec du calcium fixé
+views:
+  side:
+    label: Vue de côté
+  calcium-slice:
+    label: Coupe à travers les sites du calcium
+parts:
+  n-lobe:
+    name: lobe N
+    note: Retient deux des quatre ions Ca²⁺
+  central-helix:
+    name: hélice centrale
+    note: Une longue hélice qui relie les deux lobes
+  c-lobe:
+    name: lobe C
+    note: Retient les deux autres ions Ca²⁺
+  calcium:
+    name: ions calcium
+    short: Ca²⁺
+    note: 'Chacun est logé dans une boucle entre deux hélices : une main EF'
+  ethanol:
+    name: éthanol
+stats:
+  height:
+    label: Longueur
+  calcium_count:
+    label: Ions Ca²⁺
+tour:
+  dumbbell:
+    title: Un haltère qui détecte le calcium
+    text: 'La calmoduline est une petite protéine en forme d’haltère : deux lobes, le {n-lobe} et le {c-lobe}, reliés par une longue {central-helix}. Quand un signal fait monter le taux de calcium dans une cellule, chaque lobe capte deux {calcium|ions calcium} et change de forme.'
+  calcium-pockets:
+    title: Dans les poches à calcium
+    text: Une fois la protéine coupée, trois des quatre {calcium|ions Ca²⁺} apparaissent. Chacun est logé dans une boucle entre deux hélices, une forme appelée main EF, et chaque lobe associe deux mains EF. En fixant le calcium, chaque lobe ouvre un sillon d’acides aminés huileux, une zone collante que d’autres protéines peuvent saisir.
+  grabbing-a-target:
+    title: Saisir une cible
+    text: Chargée de calcium, la calmoduline trouve ses cibles, par exemple des enzymes qu’elle active. Dans ce cristal, l’{central-helix} est droite et les deux lobes sont très éloignés.
+    predict:
+      question: Comment la calmoduline s’accroche-t-elle à une protéine cible ?
+      options:
+      - Elle reste droite et touche la cible avec un seul lobe
+      - Elle se plie en son milieu et enveloppe la cible avec ses deux lobes
+      - Elle donne son calcium à la cible
+      - Elle se coupe en deux moitiés qui travaillent séparément
+      reveal: 'Elle se plie. Le milieu de l’hélice centrale se déroule et forme une charnière, si bien que les deux lobes se referment autour d’une hélice de la cible comme deux mains, en la saisissant avec leurs zones collantes. Le calcium reste sur la calmoduline : c’est la calmoduline, transformée par le calcium, qui transmet le message.'

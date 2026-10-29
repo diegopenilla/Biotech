@@ -1,0 +1,46 @@
+entry: protein-kinase-a
+
+variants:
+  # Mouse PKA catalytic subunit (chain E, residues 15-350) with ATP, two Mn²⁺ and the
+  # inhibitor peptide PKI(5-24) (chain I), 2.2 Å (Zheng et al. 1993); deposited whole, and
+  # assembly 1 is the same kinase-peptide pair. Thr197 and Ser338 are deposited phosphorylated.
+  - { id: mouse, pdb: 1ATP, organism: mus_musculus, lineage: eukaryotic }
+
+roles:
+  - { entity: 'camp-dependent protein kinase', role: kinase_large_lobe }
+  - { entity: 'peptide inhibitor', role: kinase_inhibitor }
+  - { ligand: [ATP], role: nucleotide }
+  - { ligand: [MN], role: ion }
+
+# Lobes as Knighton et al. (1991) describe them: the small lobe (40-127) binds ATP, the
+# large lobe (128-300) binds the substrate. The chain's two ends (15-39 and 301-350) wrap
+# around both lobes, so they are their own part. Ala21 of PKI sits in the P site, where a
+# substrate's serine would receive the phosphate.
+parts:
+  - { id: small-lobe, roles: [kinase_large_lobe], residues: [40, 127], role: kinase_small_lobe }
+  - { id: large-lobe, any: [{ roles: [kinase_large_lobe], residues: [128, 196] }, { roles: [kinase_large_lobe], residues: [198, 300] }] }
+  - { id: phosphothreonine, roles: [kinase_large_lobe], residues: [197, 197], role: phosphorylated_residue }
+  - { id: tails, any: [{ roles: [kinase_large_lobe], residues: [1, 39] }, { roles: [kinase_large_lobe], residues: [301, 350] }], role: kinase_tail }
+  - { id: inhibitor, any: [{ roles: [kinase_inhibitor], residues: [1, 20] }, { roles: [kinase_inhibitor], residues: [22, 30] }] }
+  - { id: p-site, roles: [kinase_inhibitor], residues: [21, 21], role: phosphorylation_site }
+  - { id: atp, roles: [nucleotide] }
+  - { id: manganese, roles: [ion] }
+
+# Origin at the centroid; +Y from the large lobe towards the small lobe, as kinases are
+# usually drawn (small lobe on top).
+frame:
+  strategy: principal
+  up_from: [large-lobe]
+  up_toward: [small-lobe]
+
+measures:
+  pka_metal_ions: { count_instances: manganese }
+
+views:
+  # The cleft between the lobes opens towards -Z, where the inhibitor peptide lies.
+  - { id: front, label: "Front", kind: elevation, direction: [0.6, 0, -0.8], up: [0, 1, 0] }
+  # The ATP, both Mn²⁺ and the P-site alanine lie close to one plane with this normal (at
+  # 5.4 to 8.0 Å along it): cutting at 8.8 lifts the small lobe off, seen from above the cleft.
+  - { id: atp-slice, label: "Slice through the ATP", kind: slice, normal: [-0.165, 0.874, -0.457], through: { y: 8.8 }, depth: 20 }
+
+orbit: { steps: 8 }

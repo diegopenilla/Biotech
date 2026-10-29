@@ -1,0 +1,39 @@
+entry: calmodulin
+
+variants:
+  # Human calmodulin with four Ca²⁺ (Chattopadhyaya et al. 1992, 1.7 Å), deposited whole: one
+  # chain (residues 4-147; 1-3 and 148 were too disordered to model), four Ca²⁺, one ethanol.
+  - { id: human, pdb: 1CLL, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: '^calmodulin$', role: calmodulin_n_lobe }
+  - { ligand: [CA], role: calcium_ion }
+  - { ligand: [EOH], role: small_molecule }
+
+# The seven-turn central helix (residues 65-92) joins the two lobes; each lobe holds two
+# EF-hand Ca²⁺ sites (loops 20-31 and 56-67 in the N-lobe, 93-104 and 129-140 in the C-lobe).
+parts:
+  - { id: n-lobe, roles: [calmodulin_n_lobe], residues: [1, 64] }
+  - { id: central-helix, roles: [calmodulin_n_lobe], residues: [65, 92], role: calmodulin_central_helix }
+  - { id: c-lobe, roles: [calmodulin_n_lobe], residues: [93, 148], role: calmodulin_c_lobe }
+  - { id: calcium, roles: [calcium_ion] }
+  - { id: ethanol, roles: [small_molecule] }
+
+# Origin at the centroid; +Y from the C-lobe towards the N-lobe, so the dumbbell stands
+# upright with the central helix as its handle.
+frame:
+  strategy: principal
+  up_from: [c-lobe]
+  up_toward: [n-lobe]
+
+measures:
+  calcium_count: { count_instances: calcium }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Seen from about +X. Three of the four Ca²⁺ (both N-lobe sites and one C-lobe site) lie in
+  # a plane with this normal, at -1.94; cutting 0.8 Å in front of it opens all three sites
+  # (atoms are kept or cut whole, by their centres). The fourth sits 7 Å deeper.
+  - { id: calcium-slice, label: "Slice through the calcium sites", kind: slice, normal: [1, -0.037, -0.01], through: { y: -1.14 }, depth: 24 }
+
+orbit: { steps: 8 }

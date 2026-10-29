@@ -1,0 +1,69 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: calmodulin
+title: "Calmodulin"
+subtitle: "The calcium sensor that switches other proteins on"
+types: [signaling, protein-structure]
+wonder:
+  text: "You have three different genes for calmodulin, and all three make exactly the same protein."
+  fact: calmodulin_three_genes
+habitat: "Inside cells · in animals, plants and fungi"
+related: [protein-kinase-a, adrenaline-receptor, myosin]
+
+default_variant: human
+variants:
+  human: { label: "Human, with calcium bound" }
+
+parts:
+  n-lobe: { name: "N-lobe", note: "Holds two of the four Ca²⁺ ions" }
+  central-helix: { name: "central helix", note: "A long helix joining the two lobes" }
+  c-lobe: { name: "C-lobe", note: "Holds the other two Ca²⁺ ions" }
+  calcium: { name: "calcium ions", short: "Ca²⁺", term: calcium-ions, note: "Each sits in a loop between two helices: an EF hand" }
+  ethanol: { name: "ethanol", label: false }
+
+stats:
+  - { label: "Length", measure: height, unit: nm, fact: calmodulin_length }
+  - { label: "Ca²⁺ ions", measure: calcium_count, fact: calmodulin_calcium }
+
+default_view: side
+tour:
+  - id: dumbbell
+    view: side
+    lod: 0
+    title: "A dumbbell that senses calcium"
+    text: >-
+      Calmodulin is a small protein shaped like a dumbbell: two lobes, the
+      {n-lobe} and the {c-lobe}, joined by a long {central-helix}. When a
+      signal raises the calcium level inside a cell, each lobe picks up two
+      {calcium|calcium ions} and changes shape.
+  - id: calcium-pockets
+    view: calcium-slice
+    lod: 0
+    title: "Inside the calcium pockets"
+    text: >-
+      Sliced open, three of the four {calcium|Ca²⁺ ions} show. Each sits in a
+      loop between two helices, a shape called an EF hand, and each lobe pairs
+      two EF hands. Holding calcium opens a groove of oily amino acids on each
+      lobe, a sticky patch that other proteins can grip.
+  - id: grabbing-a-target
+    view: side
+    lod: 0
+    title: "Grabbing a target"
+    text: >-
+      Calmodulin carrying calcium finds its targets, such as enzymes that it
+      switches on. In this crystal the {central-helix} is straight, and the
+      two lobes sit far apart.
+    predict:
+      question: "How does calmodulin hold on to a target protein?"
+      options:
+        - "It stays straight and touches the target with one lobe"
+        - "It bends in the middle and wraps both lobes around the target"
+        - "It hands its calcium over to the target"
+        - "It splits into two halves that work separately"
+      answer: 1
+      reveal: >-
+        It bends. The middle of the central helix unwinds into a hinge, so the
+        two lobes close around a helix of the target like two hands, gripping
+        it with their sticky patches. The calcium stays on calmodulin: it is
+        calmodulin, changed by calcium, that carries the message on.

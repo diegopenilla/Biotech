@@ -1,0 +1,70 @@
+title: Adrenozeptor
+subtitle: Der Rezeptor, der Adrenalin außerhalb der Zelle erkennt und innen ein G-Protein einschaltet
+habitat: Zellmembran · Atemwege, Blutgefäße und Muskeln
+wonder:
+  text: Etwa ein Drittel aller in den USA zugelassenen Arzneimittel wirkt an Rezeptoren dieser Familie, den G-Protein-gekoppelten Rezeptoren.
+variants:
+  human:
+    label: Menschlicher Rezeptor mit seinem G-Protein
+views:
+  side:
+    label: Seitenansicht
+  receptor-slice:
+    label: Schnitt durch den Rezeptor
+parts:
+  receptor:
+    name: β₂-adrenerger Rezeptor
+    short: Rezeptor
+    note: Sieben Helices, die die Zellmembran durchqueren
+  agonist:
+    name: Agonist (Adrenalin-Ersatz)
+    short: Agonist
+    note: BI-167107, ein im Labor hergestelltes Molekül, das in der Adrenalin-Tasche bindet und den Rezeptor einschaltet
+  g-alpha-gtpase:
+    name: GTPase-Domäne von Gα
+    short: Gα-GTPase
+    note: Bindet GTP oder GDP; ein Verwandter von Ras
+  g-alpha-helical:
+    name: helikale Domäne von Gα
+    short: Gα helikal
+    note: Von der GTPase-Domäne weggeschwenkt, sodass die Nukleotidtasche offen liegt
+  g-beta:
+    name: Gβ
+    note: Gβ und Gγ bleiben immer als Paar zusammen
+  g-gamma:
+    name: Gγ
+    note: In Zellen hält ein Lipidschwanz an Gγ das G-Protein an der Membran
+  t4-lysozyme:
+    name: T4-Lysozym (Laborzusatz)
+    short: T4-Lysozym
+    note: Ein Virusenzym, an das äußere Ende des Rezeptors angehängt, damit sich Kristalle bilden; kein Teil des Signals
+  nanobody:
+    name: Nanobody (Laborzusatz)
+    short: Nanobody
+    note: Ein kleiner Lama-Antikörper, der das G-Protein für den Kristall zusammenhielt; kein Teil des Signals
+stats:
+  height:
+    label: Höhe
+  g_protein_subunits:
+    label: Untereinheiten des G-Proteins
+tour:
+  a-message-at-the-surface:
+    title: Eine Nachricht an der Oberfläche
+    text: 'Adrenalin macht deine Zellen bereit zum Handeln. Dieser Kristall hat seinen Rezeptor eingefangen, den {receptor|β₂-adrenergen Rezeptor}, eingeschaltet durch einen {agonist|Agonisten}, einen im Labor hergestellten Ersatz für Adrenalin. Der Rezeptor hält seinen Partner fest, ein G-Protein aus drei Untereinheiten: {g-alpha-gtpase|Gα}, {g-beta} und {g-gamma}.'
+    predict:
+      question: Adrenalin bringt seine Nachricht zu einer Zelle. Wo landet das Adrenalinmolekül?
+      options:
+      - In der Zelle, wo es Enzyme einschaltet
+      - In einer Tasche des Rezeptors, die sich zur Außenseite der Zelle öffnet
+      - Im G-Protein
+      - Im Zellkern, wo es Gene einschaltet
+      reveal: 'Es bleibt draußen. Adrenalin bindet in einer Tasche, die sich zur Außenseite der Zelle öffnet, und durchquert die Membran nie. Die Bindung verändert die Form des Rezeptors, und diese Änderung reicht bis nach innen, wo das G-Protein wartet. Steroidhormone sind anders: Sie durchqueren die Membran tatsächlich.'
+  across-the-membrane:
+    title: Quer durch die Membran
+    text: 'Durch den Rezeptor geschnitten: Der {agonist} sitzt in einer Tasche nahe der Außenseite. Unten schiebt sich die letzte Helix von {g-alpha-gtpase|Gα} in einen Hohlraum, der sich im Rezeptor geöffnet hat, als eine seiner Helices um 14 Å nach außen schwenkte. Nichts geht hindurch: Eine Formänderung trägt die Nachricht über die Membran.'
+  prying-it-open:
+    title: Das G-Protein aufhebeln
+    text: 'Der Griff des Rezeptors schwenkt die {g-alpha-helical|helikale Domäne von Gα} von der {g-alpha-gtpase|GTPase-Domäne} weg und öffnet die Tasche, in der GDP saß: Dieser Kristall enthält gar kein Nukleotid. In der Zelle zieht als Nächstes GTP ein, und Gα löst sich, um die Adenylatcyclase einzuschalten, das Enzym, das den Botenstoff cAMP herstellt.'
+  lab-add-ons:
+    title: Hilfe aus dem Labor
+    text: Zwei Teile dieses Kristalls gehören nicht zum Signal. Das {t4-lysozyme|T4-Lysozym} ist ein kleines Virusenzym, das an das äußere Ende des Rezeptors angehängt wurde, und der {nanobody|Nanobody} ist ein winziger Lama-Antikörper, der das G-Protein zusammenhielt. Beide wurden hinzugefügt, damit der Komplex Kristalle bildet.

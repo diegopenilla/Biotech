@@ -1,0 +1,70 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: ras
+title: "Ras"
+subtitle: "The molecular switch that tells a cell to grow and divide"
+types: [signaling, protein-structure]
+wonder:
+  text: "In 1982, a human bladder tumour was traced to one changed amino acid in Ras: glycine 12 had become valine."
+  fact: ras_g12v_bladder
+habitat: "Inner face of the cell membrane · animals and fungi"
+related: [adrenaline-receptor, protein-kinase-a, cyclin-cdk, p53]
+
+default_variant: human
+variants:
+  human: { label: "Human H-Ras, switched on" }
+
+parts:
+  ras-body: { name: "Ras (G domain)", short: "Ras", note: "The part that binds GTP; the tail that anchors Ras to the membrane is not in this crystal" }
+  switch-1: { name: "switch I", term: switch-i, note: "A loop that changes shape when GTP becomes GDP" }
+  switch-2: { name: "switch II", term: switch-ii, note: "A loop and helix that change shape when GTP becomes GDP" }
+  hotspots: { name: "cancer hotspots", note: "Glycine 12, glycine 13 and glutamine 61: the amino acids most often changed in cancer" }
+  gtp: { name: "GppNHp (GTP look-alike)", short: "GppNHp", note: "A copy of GTP that Ras splits only very slowly, so it stays switched on" }
+  magnesium: { name: "magnesium ion", note: "Mg²⁺: helps hold the phosphates of the GTP" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "GTP look-alikes bound", measure: ras_nucleotides, fact: ras_gppnhp }
+
+default_view: top
+tour:
+  - id: a-switch
+    view: top
+    lod: 0
+    title: "A switch for growth"
+    text: >-
+      Ras passes "grow and divide" signals from receptors at the cell surface
+      towards the nucleus. It is a switch: ON while it holds GTP, OFF once it
+      holds GDP. Here it holds {gtp|GppNHp}, a GTP look-alike, so it is caught ON,
+      with its {switch-1} and {switch-2} closed around the end of the GTP.
+  - id: inside-the-pocket
+    view: gtp-slice
+    lod: 0
+    title: "Inside the pocket"
+    text: >-
+      Sliced through the pocket: the {gtp|GTP look-alike} lies in a groove, its
+      three phosphates held by a loop of Ras and by a {magnesium|magnesium ion}.
+      Both switches touch the last phosphate. When Ras splits that phosphate
+      off, leaving GDP, the switches go slack: the OFF shape.
+  - id: switching-off
+    view: front
+    lod: 0
+    title: "Switching off"
+    text: >-
+      On its own, Ras splits GTP slowly. Helper proteins called GAPs speed it
+      up, so each "grow" signal stops in time. The {hotspots} sit right
+      beside the GTP.
+    predict:
+      question: "Many cancers carry a Ras with one hotspot amino acid changed. What does the change do?"
+      options:
+        - "Ras can no longer bind GTP, so it stops working"
+        - "Ras gets stuck ON, because it can no longer split its GTP well"
+        - "The cell makes far more Ras than usual"
+        - "Ras leaves the cell and signals to its neighbours"
+      answer: 1
+      reveal: >-
+        Stuck ON. A change at glycine 12, glycine 13 or glutamine 61 keeps Ras
+        from splitting its GTP quickly, even with the help of GAPs, so it keeps telling
+        the cell to divide. A cancer-causing version of Ras is not broken: it
+        is a switch that will not turn off.

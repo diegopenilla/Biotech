@@ -1,0 +1,59 @@
+title: Ras
+subtitle: 'Der molekulare Schalter, der einer Zelle sagt: wachse und teile dich'
+habitat: Innenseite der Zellmembran · Tiere und Pilze
+wonder:
+  text: '1982 wurde ein menschlicher Blasentumor auf eine einzige veränderte Aminosäure in Ras zurückgeführt: Aus Glycin 12 war Valin geworden.'
+variants:
+  human:
+    label: Menschliches H-Ras, eingeschaltet
+views:
+  front:
+    label: Von vorn
+  top:
+    label: Von oben
+  gtp-slice:
+    label: Schnitt durch das GTP
+parts:
+  ras-body:
+    name: Ras (G-Domäne)
+    short: Ras
+    note: Der Teil, der GTP bindet; der Schwanz, der Ras in der Membran verankert, fehlt in diesem Kristall
+  switch-1:
+    name: Switch I
+    note: Eine Schleife, die ihre Form ändert, wenn aus GTP GDP wird
+  switch-2:
+    name: Switch II
+    note: Eine Schleife und eine Helix, die ihre Form ändern, wenn aus GTP GDP wird
+  hotspots:
+    name: Krebs-Hotspots
+    note: 'Glycin 12, Glycin 13 und Glutamin 61: die Aminosäuren, die bei Krebs am häufigsten verändert sind'
+  gtp:
+    name: GppNHp (GTP-Nachahmer)
+    short: GppNHp
+    note: Eine GTP-Kopie, die Ras nur sehr langsam spaltet, sodass es eingeschaltet bleibt
+  magnesium:
+    name: Magnesiumion
+    note: 'Mg²⁺: hilft, die Phosphate des GTP zu halten'
+stats:
+  height:
+    label: Höhe
+  ras_nucleotides:
+    label: Gebundene GTP-Nachahmer
+tour:
+  a-switch:
+    title: Ein Schalter für Wachstum
+    text: 'Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen.'
+  inside-the-pocket:
+    title: In der Tasche
+    text: 'Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form.'
+  switching-off:
+    title: Ausschalten
+    text: Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP.
+    predict:
+      question: Viele Krebsarten tragen ein Ras, bei dem eine Hotspot-Aminosäure verändert ist. Was bewirkt die Änderung?
+      options:
+      - Ras kann kein GTP mehr binden und funktioniert nicht mehr
+      - Ras bleibt auf AN hängen, weil es sein GTP nicht mehr gut spalten kann
+      - Die Zelle stellt viel mehr Ras her als sonst
+      - Ras verlässt die Zelle und gibt den Nachbarzellen Bescheid
+      reveal: 'Es bleibt auf AN hängen. Eine Änderung an Glycin 12, Glycin 13 oder Glutamin 61 hindert Ras daran, sein GTP schnell zu spalten, selbst mit Hilfe der GAPs, und so sagt es der Zelle weiter, sie solle sich teilen. Ein krebsauslösendes Ras ist nicht kaputt: Es ist ein Schalter, der nicht mehr ausgeht.'

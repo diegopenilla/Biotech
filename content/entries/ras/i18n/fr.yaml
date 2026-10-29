@@ -1,0 +1,59 @@
+title: Ras
+subtitle: L’interrupteur moléculaire qui dit à une cellule de grandir et de se diviser
+habitat: Face interne de la membrane cellulaire · animaux et champignons
+wonder:
+  text: 'En 1982, une tumeur de la vessie humaine a été attribuée à un seul acide aminé changé dans Ras : la glycine 12 était devenue une valine.'
+variants:
+  human:
+    label: H-Ras humaine, allumée
+views:
+  front:
+    label: De face
+  top:
+    label: Vue de dessus
+  gtp-slice:
+    label: Coupe à travers le GTP
+parts:
+  ras-body:
+    name: Ras (domaine G)
+    short: Ras
+    note: La partie qui fixe le GTP ; la queue qui ancre Ras à la membrane n’est pas dans ce cristal
+  switch-1:
+    name: switch I
+    note: Une boucle qui change de forme quand le GTP devient du GDP
+  switch-2:
+    name: switch II
+    note: Une boucle et une hélice qui changent de forme quand le GTP devient du GDP
+  hotspots:
+    name: points chauds du cancer
+    note: 'Glycine 12, glycine 13 et glutamine 61 : les acides aminés le plus souvent modifiés dans les cancers'
+  gtp:
+    name: GppNHp (imitation du GTP)
+    short: GppNHp
+    note: Une copie du GTP que Ras coupe très lentement, si bien qu’elle reste allumée
+  magnesium:
+    name: ion magnésium
+    note: 'Mg²⁺ : aide à tenir les phosphates du GTP'
+stats:
+  height:
+    label: Hauteur
+  ras_nucleotides:
+    label: Imitations du GTP fixées
+tour:
+  a-switch:
+    title: Un interrupteur pour grandir
+    text: 'Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP.'
+  inside-the-pocket:
+    title: Dans la poche
+    text: 'Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte.'
+  switching-off:
+    title: S’éteindre
+    text: Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP.
+    predict:
+      question: Beaucoup de cancers portent une Ras dont un acide aminé de point chaud est changé. Que fait ce changement ?
+      options:
+      - Ras ne peut plus fixer le GTP, donc elle ne fonctionne plus
+      - Ras reste bloquée en position allumée, car elle ne coupe plus bien son GTP
+      - La cellule fabrique beaucoup plus de Ras que d’habitude
+      - Ras sort de la cellule et prévient ses voisines
+      reveal: 'Bloquée en position allumée. Un changement de la glycine 12, de la glycine 13 ou de la glutamine 61 empêche Ras de couper rapidement son GTP, même avec l’aide des GAP : elle continue donc de dire à la cellule de se diviser. Une Ras cancérigène n’est pas cassée : c’est un interrupteur qui ne s’éteint plus.'

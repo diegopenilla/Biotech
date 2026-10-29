@@ -1,0 +1,48 @@
+entry: adrenaline-receptor
+
+variants:
+  # β2 adrenergic receptor bound to the agonist BI-167107 and to nucleotide-free Gs (Rasmussen
+  # et al. 2011, 3.2 Å), deposited whole as assembly 1: human receptor (chain R, with T4
+  # lysozyme fused to its N-terminus to help crystals form), cow Gαs (A), rat Gβ1 (B), cow
+  # Gγ2 (G) and the llama nanobody Nb35 (N), which held the complex together.
+  - { id: human, pdb: 3SN6, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'subunit alpha', role: gtpase_domain }
+  - { entity: 'subunit beta', role: g_beta }
+  - { entity: 'subunit gamma', role: g_gamma }
+  - { entity: 'adrenergic receptor', role: gpcr }
+  - { entity: 'antibody vhh', role: lab_addon }
+  - { ligand: [P0G], role: receptor_agonist }
+
+# Chain R is one fusion entity: T4 lysozyme is numbered 1002-1161, the receptor 29-341.
+# Gαs residues 88-202 (as deposited) form its α-helical domain; the rest is the Ras-like
+# GTPase domain.
+parts:
+  - { id: receptor, roles: [gpcr], residues: [1, 999] }
+  - { id: agonist, roles: [receptor_agonist] }
+  - { id: g-alpha-gtpase, any: [{ roles: [gtpase_domain], residues: [1, 87] }, { roles: [gtpase_domain], residues: [203, 400] }] }
+  - { id: g-alpha-helical, roles: [gtpase_domain], residues: [88, 202], role: g_alpha_helical }
+  - { id: g-beta, roles: [g_beta] }
+  - { id: g-gamma, roles: [g_gamma] }
+  - { id: t4-lysozyme, roles: [gpcr], residues: [1000, 1999], role: lab_addon }
+  - { id: nanobody, roles: [lab_addon] }
+
+# Origin at the centroid; +Y from the receptor's centre towards the agonist in its pocket.
+# This is within 3° of the membrane normal that OPM computes for 3SN6, so the outside of the
+# cell is up and the G protein hangs below, inside the cell.
+frame:
+  strategy: principal
+  up_from: [receptor]
+  up_toward: [agonist]
+
+measures:
+  g_protein_subunits: { count_instances: [g-alpha-gtpase, g-alpha-helical, g-beta, g-gamma] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Seen from +X, cut at x = 1.5: the plane passes through the agonist (x -6.9 to 6.8) and
+  # the tip of Gαs’s C-terminal α5 helix inside the receptor (Gln390 at x -0.1, Leu394 at 1.2).
+  - { id: receptor-slice, label: "Slice through the receptor", kind: slice, normal: [1, 0, 0], through: { y: 1.5 }, depth: 30 }
+
+orbit: { steps: 8 }

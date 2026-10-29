@@ -88,7 +88,28 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "gpcr": "#3e8e7e",
+   "receptor_agonist": "#e4572e",
+   "gtpase_domain": "#e39a4f",
+   "g_alpha_helical": "#f5cf9f",
+   "g_beta": "#8c86c8",
+   "g_gamma": "#d77a9c",
+   "lab_addon": "#bab3a6",
+   "switch_i": "#3d7cc9",
+   "switch_ii": "#8a55b8",
+   "cancer_hotspot": "#9e1b32",
+   "guanine_nucleotide": "#3f9a63",
+   "kinase_small_lobe": "#8dbbe0",
+   "kinase_large_lobe": "#4a7fb5",
+   "kinase_tail": "#cbc3b5",
+   "phosphorylated_residue": "#f5d547",
+   "kinase_inhibitor": "#ee8a3c",
+   "phosphorylation_site": "#2e8b57",
+   "calmodulin_n_lobe": "#8cc084",
+   "calmodulin_c_lobe": "#4f9a9a",
+   "calmodulin_central_helix": "#c9a0dc",
+   "calcium_ion": "#f2c230"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -136,7 +157,28 @@
    "small_molecule": "Moléculas pequeñas",
    "lipid": "Lípidos",
    "ion": "Iones",
-   "nucleic_acid": "ADN / ARN"
+   "nucleic_acid": "ADN / ARN",
+   "gpcr": "Receptor acoplado a proteínas G",
+   "receptor_agonist": "Agonista (hormona o fármaco que activa un receptor)",
+   "gtpase_domain": "Dominio GTPasa (Ras y Gα)",
+   "g_alpha_helical": "Dominio helicoidal de Gα",
+   "g_beta": "Subunidad Gβ",
+   "g_gamma": "Subunidad Gγ",
+   "lab_addon": "Añadido de laboratorio (para ayudar a formar el cristal)",
+   "switch_i": "Switch I",
+   "switch_ii": "Switch II",
+   "cancer_hotspot": "Puntos calientes de mutaciones del cáncer",
+   "guanine_nucleotide": "GTP / GDP (o un imitador)",
+   "kinase_small_lobe": "Lóbulo pequeño de la cinasa (lóbulo N)",
+   "kinase_large_lobe": "Lóbulo grande de la cinasa (lóbulo C)",
+   "kinase_tail": "Colas de la cadena de la cinasa",
+   "phosphorylated_residue": "Aminoácido fosforilado",
+   "kinase_inhibitor": "Péptido inhibidor (pseudosustrato)",
+   "phosphorylation_site": "Sitio de fosforilación (sitio P)",
+   "calmodulin_n_lobe": "Lóbulo N de la calmodulina",
+   "calmodulin_c_lobe": "Lóbulo C de la calmodulina",
+   "calmodulin_central_helix": "Hélice central de la calmodulina",
+   "calcium_ion": "Iones de calcio (Ca²⁺)"
   }
  },
  "entries": [
@@ -764,7 +806,7 @@
    "id": "adrenaline-receptor",
    "number": 130,
    "title": "Receptor de adrenalina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -773,32 +815,37 @@
      "HS-LS1-3"
     ],
     "campbell-12e": [
-     "11"
+     "11",
+     "45"
     ]
-   }
+   },
+   "thumbnail": "packs/adrenaline-receptor/human/ink/side.svg"
   },
   {
    "id": "ras",
    "number": 131,
    "title": "Ras",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
     ],
     "ngss": [
-     "HS-LS1-3"
+     "HS-LS1-3",
+     "HS-LS1-4"
     ],
     "campbell-12e": [
-     "11"
+     "11",
+     "18"
     ]
-   }
+   },
+   "thumbnail": "packs/ras/human/ink/top.svg"
   },
   {
    "id": "protein-kinase-a",
    "number": 132,
    "title": "Proteína cinasa A",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -807,15 +854,17 @@
      "HS-LS1-3"
     ],
     "campbell-12e": [
+     "8",
      "11"
     ]
-   }
+   },
+   "thumbnail": "packs/protein-kinase-a/mouse/ink/front.svg"
   },
   {
    "id": "calmodulin",
    "number": 133,
    "title": "Calmodulina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -826,7 +875,8 @@
     "campbell-12e": [
      "11"
     ]
-   }
+   },
+   "thumbnail": "packs/calmodulin/human/ink/side.svg"
   },
   {
    "id": "tubulin",

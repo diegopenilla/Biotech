@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "Calmodulina",
+ "subtitle": "El sensor de calcio que activa otras proteínas",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Señalización celular"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Tienes tres genes distintos para la calmodulina, y los tres fabrican exactamente la misma proteína.",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "Dentro de las células · en animales, plantas y hongos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteína cinasa A",
+   "status": "available"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Receptor de adrenalina",
+   "status": "available"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "Miosina",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humana, con calcio unido",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "lóbulo N",
+   "short": null,
+   "note": "Sujeta dos de los cuatro iones Ca²⁺",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice central",
+   "short": null,
+   "note": "Una hélice larga que une los dos lóbulos",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "lóbulo C",
+   "short": null,
+   "note": "Sujeta los otros dos iones Ca²⁺",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "iones de calcio",
+   "short": "Ca²⁺",
+   "note": "Cada uno está en un bucle entre dos hélices: una mano EF",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "etanol",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longitud",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "Iones Ca²⁺",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "La calmodulina une cuatro iones Ca²⁺, dos en cada lóbulo, cada uno en un bucle de mano EF; la estructura cristalina a 1,7 Å muestra los cuatro.",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "En el cristal, la calmodulina tiene una forma parecida a unas pesas: mide 65 Å de largo en total, y sus dos lóbulos están unidos por una hélice α de siete vueltas.",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "En los mamíferos, tres genes de calmodulina distintos (no alélicos) codifican proteínas de calmodulina idénticas; los peces tienen el mismo sistema de varios genes y una sola proteína.",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "Corte por los sitios del calcio"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "Unas pesas que detectan el calcio",
+   "text": "La calmodulina es una proteína pequeña con forma de pesas: dos lóbulos, el {n-lobe} y el {c-lobe}, unidos por una larga {central-helix}. Cuando una señal sube el nivel de calcio dentro de una célula, cada lóbulo capta dos {calcium|iones de calcio} y cambia de forma."
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "Dentro de los bolsillos del calcio",
+   "text": "Al cortarla se ven tres de los cuatro {calcium|iones Ca²⁺}. Cada uno está en un bucle entre dos hélices, una forma llamada mano EF, y cada lóbulo empareja dos manos EF. Al sujetar el calcio, cada lóbulo abre un surco de aminoácidos aceitosos, una zona pegajosa a la que otras proteínas pueden agarrarse."
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "Atrapar una diana",
+   "text": "Con calcio a bordo, la calmodulina encuentra sus dianas, como enzimas que ella activa. En este cristal la {central-helix} está recta y los dos lóbulos quedan muy separados.",
+   "predict": {
+    "question": "¿Cómo se sujeta la calmodulina a una proteína diana?",
+    "options": [
+     "Se queda recta y toca la diana con un solo lóbulo",
+     "Se dobla por la mitad y envuelve la diana con los dos lóbulos",
+     "Le pasa su calcio a la diana",
+     "Se parte en dos mitades que trabajan por separado"
+    ],
+    "answer": 1,
+    "reveal": "Se dobla. El centro de la hélice central se desenrolla y forma una bisagra, así que los dos lóbulos se cierran alrededor de una hélice de la diana como dos manos, agarrándola con sus zonas pegajosas. El calcio se queda en la calmodulina: es la calmodulina, cambiada por el calcio, la que pasa el mensaje.",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

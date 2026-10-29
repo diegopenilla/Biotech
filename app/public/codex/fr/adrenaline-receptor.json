@@ -1,0 +1,214 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "adrenaline-receptor",
+ "number": 130,
+ "title": "Récepteur de l’adrénaline",
+ "subtitle": "Le récepteur qui perçoit l’adrénaline hors de la cellule et active une protéine G à l’intérieur",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Signalisation cellulaire"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  }
+ ],
+ "wonder": {
+  "text": "Environ un tiers de tous les médicaments approuvés aux États-Unis agissent sur des récepteurs de cette famille, les récepteurs couplés aux protéines G.",
+  "fact": "gpcr_drugs"
+ },
+ "habitat": "Membrane cellulaire · voies respiratoires, vaisseaux sanguins et muscles",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ras",
+   "number": 131,
+   "title": "Ras",
+   "status": "available"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Protéine kinase A",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmoduline",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Récepteur humain avec sa protéine G",
+   "organism": "homo_sapiens",
+   "pdb": "3SN6",
+   "pack": "packs/adrenaline-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "receptor",
+   "name": "récepteur β₂-adrénergique",
+   "short": "récepteur",
+   "note": "Sept hélices qui traversent la membrane cellulaire",
+   "label": true,
+   "color": "#3e8e7e"
+  },
+  {
+   "id": "agonist",
+   "name": "agoniste (remplaçant de l’adrénaline)",
+   "short": "agoniste",
+   "note": "Le BI-167107, une molécule de laboratoire qui se fixe dans la poche de l’adrénaline et active le récepteur",
+   "label": true,
+   "color": "#e4572e"
+  },
+  {
+   "id": "g-alpha-gtpase",
+   "name": "domaine GTPase de Gα",
+   "short": "Gα GTPase",
+   "note": "Fixe le GTP ou le GDP ; c’est un parent de Ras",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "g-alpha-helical",
+   "name": "domaine hélicoïdal de Gα",
+   "short": "Gα hélicoïdal",
+   "note": "Écarté du domaine GTPase, il ouvre la poche du nucléotide",
+   "label": true,
+   "color": "#f5cf9f"
+  },
+  {
+   "id": "g-beta",
+   "name": "Gβ",
+   "short": null,
+   "note": "Gβ et Gγ restent toujours ensemble, en paire",
+   "label": true,
+   "color": "#8c86c8"
+  },
+  {
+   "id": "g-gamma",
+   "name": "Gγ",
+   "short": null,
+   "note": "Dans les cellules, une queue lipidique de Gγ attache la protéine G à la membrane",
+   "label": true,
+   "color": "#d77a9c"
+  },
+  {
+   "id": "t4-lysozyme",
+   "name": "lysozyme de T4 (ajout de laboratoire)",
+   "short": "lysozyme de T4",
+   "note": "Une enzyme de virus, fixée au bout extérieur du récepteur pour aider à former des cristaux ; elle ne fait pas partie du signal",
+   "label": true,
+   "color": "#bab3a6"
+  },
+  {
+   "id": "nanobody",
+   "name": "nanocorps (ajout de laboratoire)",
+   "short": "nanocorps",
+   "note": "Un petit anticorps de lama qui a maintenu la protéine G assemblée pour le cristal ; il ne fait pas partie du signal",
+   "label": true,
+   "color": "#bab3a6"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "g_protein_subunits",
+   "label": "Sous-unités de la protéine G",
+   "measure": "g_protein_subunits",
+   "fact": "b2ar_gs_complex"
+  }
+ ],
+ "facts": {
+  "b2ar_gs_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "g_protein_subunits",
+   "statement": "La structure cristalline du récepteur β2-adrénergique lié à un agoniste et à l’hétérotrimère Gs sans nucléotide (Gαs, Gβ et Gγ) montre un déplacement de 14 Å vers l’extérieur de l’extrémité cytoplasmique de l’hélice transmembranaire 6, et un grand écart entre le domaine α-hélicoïdal de Gαs et son domaine GTPase de type Ras.",
+   "source": {
+    "citation": "Rasmussen SGF, DeVree BT, Zou Y, Kruse AC, Chung KY, Kobilka TS, Thian FS, Chae PS, Pardon E, Calinski D, Mathiesen JM, Shah STA, Lyons JA, Caffrey M, Gellman SH, Steyaert J, Skiniotis G, Weis WI, Sunahara RK, Kobilka BK (2011) Crystal structure of the β2 adrenergic receptor–Gs protein complex. Nature 477:549–555.",
+    "doi": "10.1038/nature10361",
+    "pmid": 21772288
+   }
+  },
+  "gpcr_drugs": {
+   "statement": "475 médicaments, environ 34 % de tous ceux approuvés par la Food and Drug Administration (FDA) des États-Unis, agissent sur 108 récepteurs couplés aux protéines G différents.",
+   "source": {
+    "citation": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017) Trends in GPCR drug discovery: new agents, targets and indications. Nat Rev Drug Discov 16:829–842.",
+    "doi": "10.1038/nrd.2017.178",
+    "pmid": 29075003
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "receptor-slice",
+   "label": "Coupe à travers le récepteur"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-message-at-the-surface",
+   "view": "side",
+   "lod": 0,
+   "title": "Un message à la surface",
+   "text": "L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}.",
+   "predict": {
+    "question": "L’adrénaline apporte son message à une cellule. Où la molécule d’adrénaline finit-elle ?",
+    "options": [
+     "Dans la cellule, où elle active des enzymes",
+     "Dans une poche du récepteur ouverte vers l’extérieur de la cellule",
+     "Dans la protéine G",
+     "Dans le noyau, où elle active des gènes"
+    ],
+    "answer": 1,
+    "reveal": "Elle reste dehors. L’adrénaline se fixe dans une poche ouverte vers l’extérieur de la cellule et ne traverse jamais la membrane. En se fixant, elle change la forme du récepteur, et ce changement atteint l’intérieur, où attend la protéine G. Les hormones stéroïdes sont différentes : elles, elles traversent la membrane.",
+    "key": "7d5f7d876cc7"
+   }
+  },
+  {
+   "id": "across-the-membrane",
+   "view": "receptor-slice",
+   "lod": 0,
+   "title": "À travers la membrane",
+   "text": "Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane."
+  },
+  {
+   "id": "prying-it-open",
+   "view": "side",
+   "lod": 0,
+   "title": "Ouvrir la protéine G",
+   "text": "En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc."
+  },
+  {
+   "id": "lab-add-ons",
+   "view": "side",
+   "lod": 0,
+   "title": "L’aide du laboratoire",
+   "text": "Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux."
+  }
+ ]
+}

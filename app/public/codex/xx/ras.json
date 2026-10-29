@@ -1,0 +1,246 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.signaling.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.front.label",
+   "views.top.label",
+   "views.gtp-slice.label",
+   "parts.ras-body.name",
+   "parts.ras-body.short",
+   "parts.ras-body.note",
+   "parts.switch-1.name",
+   "parts.switch-1.note",
+   "parts.switch-2.name",
+   "parts.switch-2.note",
+   "parts.hotspots.name",
+   "parts.hotspots.note",
+   "parts.gtp.name",
+   "parts.gtp.short",
+   "parts.gtp.note",
+   "parts.magnesium.name",
+   "parts.magnesium.note",
+   "stats.height.label",
+   "stats.ras_nucleotides.label",
+   "tour.a-switch.title",
+   "tour.a-switch.text",
+   "tour.inside-the-pocket.title",
+   "tour.inside-the-pocket.text",
+   "tour.switching-off.title",
+   "tour.switching-off.text",
+   "tour.switching-off.predict.question",
+   "tour.switching-off.predict.options.0",
+   "tour.switching-off.predict.options.1",
+   "tour.switching-off.predict.options.2",
+   "tour.switching-off.predict.options.3",
+   "tour.switching-off.predict.reveal",
+   "facts.ras_g12v_bladder.statement",
+   "facts.ras_gppnhp.statement",
+   "related.adrenaline-receptor.title",
+   "related.protein-kinase-a.title",
+   "related.cyclin-cdk.title",
+   "related.p53.title"
+  ]
+ },
+ "id": "ras",
+ "number": 131,
+ "title": "⦃Ŕáš~~⦄",
+ "subtitle": "⦃Ţhé móléçúláŕ šwíţçh ţháţ ţéllš á çéll ţó gŕów áñd dívídé~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "⦃Çéll šígñálíñg~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íñ 1982, á húmáñ bláddéŕ ţúmóúŕ wáš ţŕáçéd ţó óñé çháñgéd ámíñó áçíd íñ Ŕáš: glýçíñé 12 hád béçómé válíñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "ras_g12v_bladder"
+ },
+ "habitat": "⦃Íññéŕ fáçé óf ţhé çéll mémbŕáñé · áñímálš áñd fúñgí~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "⦃Ádŕéñálíñé ŕéçépţóŕ~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "⦃Pŕóţéíñ kíñášé Á~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "⦃Çýçlíñ áñd Çdk~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "p53",
+   "number": 152,
+   "title": "⦃p53~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ H-Ŕáš, šwíţçhéd óñ~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "5P21",
+   "pack": "packs/ras/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "name": "⦃Ŕáš (G dómáíñ)~~~~~~⦄",
+   "short": "⦃Ŕáš~~⦄",
+   "note": "⦃Ţhé páŕţ ţháţ bíñdš GŢP; ţhé ţáíl ţháţ áñçhóŕš Ŕáš ţó ţhé mémbŕáñé íš ñóţ íñ ţhíš çŕýšţál~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "switch-1",
+   "name": "⦃šwíţçh Í~~~~⦄",
+   "short": null,
+   "note": "⦃Á lóóp ţháţ çháñgéš šhápé whéñ GŢP béçóméš GDP~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3d7cc9"
+  },
+  {
+   "id": "switch-2",
+   "name": "⦃šwíţçh ÍÍ~~~~⦄",
+   "short": null,
+   "note": "⦃Á lóóp áñd hélíx ţháţ çháñgé šhápé whéñ GŢP béçóméš GDP~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8a55b8"
+  },
+  {
+   "id": "hotspots",
+   "name": "⦃çáñçéŕ hóţšpóţš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Glýçíñé 12, glýçíñé 13 áñd glúţámíñé 61: ţhé ámíñó áçídš móšţ ófţéñ çháñgéd íñ çáñçéŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9e1b32"
+  },
+  {
+   "id": "gtp",
+   "name": "⦃GppÑHp (GŢP lóók-álíké)~~~~~~~~~~⦄",
+   "short": "⦃GppÑHp~~~⦄",
+   "note": "⦃Á çópý óf GŢP ţháţ Ŕáš šplíţš óñlý véŕý šlówlý, šó íţ šţáýš šwíţçhéd óñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "magnesium",
+   "name": "⦃mágñéšíúm íóñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Mg²⁺: hélpš hóld ţhé phóšpháţéš óf ţhé GŢP~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ras_nucleotides",
+   "label": "⦃GŢP lóók-álíkéš bóúñd~~~~~~~~~⦄",
+   "measure": "ras_nucleotides",
+   "fact": "ras_gppnhp"
+  }
+ ],
+ "facts": {
+  "ras_g12v_bladder": {
+   "statement": "⦃Ţhé óñçógéñé óf Ţ24 húmáñ bláddéŕ çáŕçíñómá çéllš dífféŕš fŕóm ţhé ñóŕmál géñé bý á šíñglé póíñţ múţáţíóñ, whíçh púţš válíñé íñšţéád óf glýçíñé áţ ámíñó áçíd 12 óf ţhé Ŕáš (p21) pŕóţéíñ; ţhíš óñé çháñgé íš éñóúgh ţó máké ţhé géñé ţŕáñšfóŕmíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152.",
+    "doi": "10.1038/300149a0",
+    "pmid": 7133135
+   }
+  },
+  "ras_gppnhp": {
+   "value": 1,
+   "unit": "count",
+   "measure": "ras_nucleotides",
+   "statement": "⦃H-Ŕáš p21 wáš çŕýšţállízéd bóúñd ţó ţhé šlówlý hýdŕólýšíñg GŢP áñálógúé GppÑp, wíţh íţš mágñéšíúm íóñ, áñd ţhé šţŕúçţúŕé ŕéfíñéd áţ 1.35 Å ŕéšólúţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
+    "doi": "10.1002/j.1460-2075.1990.tb07409.x",
+    "pmid": 2196171
+   }
+  }
+ },
+ "default_view": "top",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "gtp-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé GŢP~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-switch",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Á šwíţçh fóŕ gŕówţh~~~~~~~~⦄",
+   "text": "⦃Ŕáš páššéš \"gŕów áñd dívídé\" šígñálš fŕóm ŕéçépţóŕš áţ ţhé çéll šúŕfáçé ţówáŕdš ţhé ñúçléúš. Íţ íš á šwíţçh: ÓÑ whílé íţ hóldš GŢP, ÓFF óñçé íţ hóldš GDP. Héŕé íţ hóldš {gtp|GppÑHp}, á GŢP lóók-álíké, šó íţ íš çáúghţ ÓÑ, wíţh íţš {switch-1} áñd {switch-2} çlóšéd áŕóúñd ţhé éñd óf ţhé GŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "gtp-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé póçkéţ~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé póçkéţ: ţhé {gtp|GŢP lóók-álíké} líéš íñ á gŕóóvé, íţš ţhŕéé phóšpháţéš héld bý á lóóp óf Ŕáš áñd bý á {magnesium|mágñéšíúm íóñ}. Bóţh šwíţçhéš ţóúçh ţhé lášţ phóšpháţé. Whéñ Ŕáš šplíţš ţháţ phóšpháţé óff, léávíñg GDP, ţhé šwíţçhéš gó šláçk: ţhé ÓFF šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "switching-off",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Šwíţçhíñg óff~~~~~~⦄",
+   "text": "⦃Óñ íţš ówñ, Ŕáš šplíţš GŢP šlówlý. Hélpéŕ pŕóţéíñš çálléd GÁPš špééd íţ úp, šó éáçh \"gŕów\" šígñál šţópš íñ ţímé. Ţhé {hotspots} šíţ ŕíghţ béšídé ţhé GŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Máñý çáñçéŕš çáŕŕý á Ŕáš wíţh óñé hóţšpóţ ámíñó áçíd çháñgéd. Wháţ dóéš ţhé çháñgé dó?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ŕáš çáñ ñó lóñgéŕ bíñd GŢP, šó íţ šţópš wóŕkíñg~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ŕáš géţš šţúçk ÓÑ, béçáúšé íţ çáñ ñó lóñgéŕ šplíţ íţš GŢP wéll~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé çéll mákéš fáŕ móŕé Ŕáš ţháñ úšúál~~~~~~~~~~~~~~~~⦄",
+     "⦃Ŕáš léávéš ţhé çéll áñd šígñálš ţó íţš ñéíghbóúŕš~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Šţúçk ÓÑ. Á çháñgé áţ glýçíñé 12, glýçíñé 13 óŕ glúţámíñé 61 kéépš Ŕáš fŕóm šplíţţíñg íţš GŢP qúíçklý, évéñ wíţh ţhé hélp óf GÁPš, šó íţ kéépš ţéllíñg ţhé çéll ţó dívídé. Á çáñçéŕ-çáúšíñg véŕšíóñ óf Ŕáš íš ñóţ bŕókéñ: íţ íš á šwíţçh ţháţ wíll ñóţ ţúŕñ óff.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "2c06cf3cac65"
+   }
+  }
+ ]
+}

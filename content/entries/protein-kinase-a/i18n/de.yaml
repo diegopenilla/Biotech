@@ -1,0 +1,64 @@
+title: Proteinkinase A
+subtitle: Das Enzym, das ein Signal weitergibt, indem es Proteinen Phosphate anhängt
+habitat: In Zellen · Tiere und Pilze
+wonder:
+  text: Dein Genom enthält 518 Gene für Proteinkinasen, Enzyme, die andere Proteine steuern, indem sie ihnen Phosphate anhängen.
+variants:
+  mouse:
+    label: Maus, mit ATP und einem Inhibitor
+views:
+  front:
+    label: Von vorn
+  atp-slice:
+    label: Schnitt durch das ATP
+parts:
+  small-lobe:
+    name: kleiner Lappen
+    note: Bindet ATP; besteht vor allem aus β-Faltblatt
+  large-lobe:
+    name: großer Lappen
+    note: Vor allem Helices; hält das Zielprotein fest
+  tails:
+    name: Kettenenden
+    note: Anfang und Ende der Kette, um beide Lappen gewickelt
+  phosphothreonine:
+    name: Phosphothreonin 197
+    short: pThr197
+    note: Ein Phosphat an der Kinase selbst, das sie braucht, um mit voller Geschwindigkeit zu arbeiten
+  inhibitor:
+    name: Inhibitorpeptid
+    short: Inhibitor
+    note: Teil von PKI, einem natürlichen Hemmprotein, das ein Zielprotein nachahmt
+  p-site:
+    name: P-Stellen-Alanin
+    short: P-Stelle
+    note: Hier würde das Serin eines Zielproteins das Phosphat erhalten; Alanin kann das nicht
+  atp:
+    name: ATP
+    note: Sein letztes Phosphat ist das, das übertragen wird
+  manganese:
+    name: Manganionen
+    note: Mn²⁺, anstelle des Mg²⁺, das das Enzym in Zellen nutzt
+stats:
+  height:
+    label: Höhe
+  pka_metal_ions:
+    label: Metallionen am ATP
+tour:
+  two-lobes:
+    title: Zwei Lappen und ein Spalt
+    text: 'PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Die beiden {tails|Enden der Kette} wickeln sich außen herum.'
+  inside-the-cleft:
+    title: Im Spalt
+    text: 'In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte.'
+  freed-by-camp:
+    title: Befreit durch cAMP
+    text: In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten.
+    predict:
+      question: Wie viele Zielproteine kann ein einziges freies PKA-Molekül phosphorylieren?
+      options:
+      - 'Nur eines: Danach ist es verbraucht'
+      - Viele, eines nach dem anderen
+      - 'Keines: PKA selbst ist die letzte Nachricht'
+      - Nur das ATP im eigenen Spalt
+      reveal: 'Viele. PKA ist ein Enzym und wird nicht verbraucht: Sie phosphoryliert ein Zielprotein nach dem anderen, solange sie frei bleibt. Solche Schritte vervielfachen das Signal, sodass wenige Hormonmoleküle außerhalb der Zelle eine riesige Zahl von Molekülen in ihr verändern können.'

@@ -1,0 +1,86 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: adrenaline-receptor
+title: "Adrenaline receptor"
+subtitle: "The receptor that senses adrenaline outside a cell and switches on a G protein inside"
+types: [signaling, membrane]
+wonder:
+  text: "About a third of all medicines approved in the US act on receptors of this family, the G-protein-coupled receptors."
+  fact: gpcr_drugs
+habitat: "Cell membrane · airways, blood vessels and muscle"
+related: [ras, protein-kinase-a, calmodulin]
+
+default_variant: human
+variants:
+  human: { label: "Human receptor with its G protein" }
+
+parts:
+  receptor: { name: "β₂ adrenergic receptor", short: "receptor", note: "Seven helices that cross the cell membrane" }
+  agonist: { name: "agonist (adrenaline stand-in)", short: "agonist",
+             note: "BI-167107, a lab-made molecule that binds in adrenaline's pocket and switches the receptor on" }
+  g-alpha-gtpase: { name: "Gα GTPase domain", short: "Gα GTPase", note: "Binds GTP or GDP; a relative of Ras" }
+  g-alpha-helical: { name: "Gα helical domain", short: "Gα helical", note: "Swung away from the GTPase domain, opening the nucleotide pocket" }
+  g-beta: { name: "Gβ", note: "Gβ and Gγ stay together as a pair" }
+  g-gamma: { name: "Gγ", note: "In cells, a lipid tail on Gγ holds the G protein to the membrane" }
+  t4-lysozyme: { name: "T4 lysozyme (lab add-on)", short: "T4 lysozyme", note: "A virus enzyme fused to the receptor's outer end to help crystals form; not part of the signal" }
+  nanobody: { name: "nanobody (lab add-on)", short: "nanobody", note: "A small llama antibody that held the G protein together for the crystal; not part of the signal" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "G-protein subunits", measure: g_protein_subunits, fact: b2ar_gs_complex }
+
+default_view: side
+tour:
+  - id: a-message-at-the-surface
+    view: side
+    lod: 0
+    title: "A message at the surface"
+    text: >-
+      Adrenaline tells your cells to get ready for action. This crystal caught
+      its receptor, the {receptor}, switched on by an {agonist}, a lab-made
+      stand-in for adrenaline. The receptor grips its partner, a G protein
+      made of three subunits: {g-alpha-gtpase|Gα}, {g-beta} and {g-gamma}.
+    predict:
+      question: "Adrenaline brings its message to a cell. Where does the adrenaline molecule end up?"
+      options:
+        - "Inside the cell, where it switches on enzymes"
+        - "In a pocket of the receptor that opens to the outside of the cell"
+        - "Inside the G protein"
+        - "In the nucleus, where it turns genes on"
+      answer: 1
+      reveal: >-
+        It stays outside. Adrenaline binds in a pocket that opens to the outside
+        of the cell and never crosses the membrane. Binding changes the
+        receptor's shape, and that change reaches the inside, where the G
+        protein waits. Steroid hormones are different: they do cross the
+        membrane.
+  - id: across-the-membrane
+    view: receptor-slice
+    lod: 0
+    title: "Across the membrane"
+    text: >-
+      Sliced through the receptor: the {agonist} sits in a pocket near the
+      outer surface. At its bottom, the last helix of {g-alpha-gtpase|Gα} pushes
+      into a cavity that opened inside the receptor when one of its helices
+      swung outward by 14 Å. Nothing passes through: a change of shape
+      carries the message across the membrane.
+  - id: prying-it-open
+    view: side
+    lod: 0
+    title: "Prying the G protein open"
+    text: >-
+      The receptor's grip swings the {g-alpha-helical} away from the
+      {g-alpha-gtpase}, opening the pocket where GDP sat: this crystal holds
+      no nucleotide at all. In the cell, GTP moves in next, and Gα goes off to
+      switch on adenylyl cyclase, the enzyme that makes the messenger cAMP.
+  - id: lab-add-ons
+    view: side
+    lod: 0
+    title: "Help from the lab"
+    text: >-
+      Two parts of this crystal are not part of the signal. The
+      {t4-lysozyme} is a small virus enzyme fused to the receptor's outer
+      end, and the {nanobody} is a tiny llama antibody that held the G
+      protein together. Both were added so that the complex would form
+      crystals.

@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: protein-kinase-a
+title: "Protein kinase A"
+subtitle: "The enzyme that passes a signal on by adding phosphates to proteins"
+types: [signaling, protein-structure]
+wonder:
+  text: "Your genome holds 518 genes for protein kinases, enzymes that switch other proteins by adding phosphates."
+  fact: human_kinome
+habitat: "Inside cells · animals and fungi"
+related: [adrenaline-receptor, calmodulin, ras, cyclin-cdk]
+
+default_variant: mouse
+variants:
+  mouse: { label: "Mouse, with ATP and an inhibitor" }
+
+parts:
+  small-lobe: { name: "small lobe", term: small-lobe, note: "Binds ATP; built mostly of β-sheet" }
+  large-lobe: { name: "large lobe", term: large-lobe, note: "Mostly helices; grips the target protein" }
+  tails: { name: "chain tails", note: "The start and the end of the chain, wrapped around both lobes" }
+  phosphothreonine: { name: "phosphothreonine 197", short: "pThr197", note: "A phosphate on the kinase itself, which it needs to work at full speed" }
+  inhibitor: { name: "inhibitor peptide", short: "inhibitor", note: "Part of PKI, a natural inhibitor protein that mimics a target" }
+  p-site: { name: "P-site alanine", short: "P site", note: "Where a target's serine would take the phosphate; alanine cannot" }
+  atp: { name: "ATP", note: "Its last phosphate is the one that gets moved" }
+  manganese: { name: "manganese ions", note: "Mn²⁺, standing in for the Mg²⁺ the enzyme uses in cells" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Metal ions at the ATP", measure: pka_metal_ions, fact: pka_two_metals }
+
+default_view: front
+tour:
+  - id: two-lobes
+    view: front
+    lod: 0
+    title: "Two lobes and a cleft"
+    text: >-
+      PKA is a protein kinase: an enzyme that moves a phosphate from ATP onto
+      other proteins. Its {small-lobe} holds the ATP and its {large-lobe}
+      holds the target protein. They meet at a deep cleft, the active site.
+      The two ends of the chain, the {tails}, wrap around the outside.
+  - id: inside-the-cleft
+    view: atp-slice
+    lod: 0
+    title: "Inside the cleft"
+    text: >-
+      Sliced into the cleft: the last phosphate of the {atp} points at the
+      {p-site}, with two {manganese|metal ions} holding the phosphates. In a
+      real target, a serine or threonine sits here and receives the phosphate.
+      The {inhibitor} fools the enzyme: it has alanine instead, which has no
+      –OH group to take a phosphate.
+  - id: freed-by-camp
+    view: front
+    lod: 0
+    title: "Freed by cAMP"
+    text: >-
+      In a resting cell, PKA is held by regulatory proteins. When adrenaline
+      reaches its receptor, the cell makes cAMP, which binds them and sets the
+      kinase free. PKA also carries a phosphate of its own, on
+      {phosphothreonine|threonine 197}, which it needs to work at full speed.
+    predict:
+      question: "Once it is free, how many target proteins can one PKA molecule phosphorylate?"
+      options:
+        - "Just one: then it is used up"
+        - "Many, one after another"
+        - "None: PKA itself is the final message"
+        - "Only the ATP in its own cleft"
+      answer: 1
+      reveal: >-
+        Many. PKA is an enzyme, so it is not used up: it phosphorylates one
+        target after another for as long as it stays free. Steps like this
+        multiply the signal, so a few hormone molecules outside the cell can
+        change a huge number of molecules inside it.

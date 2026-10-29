@@ -1,0 +1,64 @@
+title: Proteína quinase A
+subtitle: A enzima que passa um sinal adiante colocando fosfatos em proteínas
+habitat: Dentro das células · animais e fungos
+wonder:
+  text: Seu genoma tem 518 genes de proteínas quinases, enzimas que regulam outras proteínas colocando fosfatos nelas.
+variants:
+  mouse:
+    label: Camundongo, com ATP e um inibidor
+views:
+  front:
+    label: De frente
+  atp-slice:
+    label: Corte pelo ATP
+parts:
+  small-lobe:
+    name: lobo pequeno
+    note: Liga o ATP; feito principalmente de folha β
+  large-lobe:
+    name: lobo grande
+    note: Principalmente hélices; segura a proteína-alvo
+  tails:
+    name: caudas da cadeia
+    note: O início e o fim da cadeia, enrolados em volta dos dois lobos
+  phosphothreonine:
+    name: fosfotreonina 197
+    short: pThr197
+    note: Um fosfato na própria quinase, de que ela precisa para trabalhar a toda velocidade
+  inhibitor:
+    name: peptídeo inibidor
+    short: inibidor
+    note: Parte da PKI, uma proteína inibidora natural que imita um alvo
+  p-site:
+    name: alanina do sítio P
+    short: sítio P
+    note: Onde a serina de um alvo receberia o fosfato; a alanina não consegue
+  atp:
+    name: ATP
+    note: Seu último fosfato é o que é transferido
+  manganese:
+    name: íons manganês
+    note: Mn²⁺, no lugar do Mg²⁺ que a enzima usa nas células
+stats:
+  height:
+    label: Altura
+  pka_metal_ions:
+    label: Íons metálicos junto ao ATP
+tour:
+  two-lobes:
+    title: Dois lobos e uma fenda
+    text: 'A PKA é uma proteína quinase: uma enzima que transfere um fosfato do ATP para outras proteínas. Seu {small-lobe} segura o ATP e seu {large-lobe} segura a proteína-alvo. Eles se encontram em uma fenda profunda, o sítio ativo. As duas pontas da cadeia, as {tails}, se enrolam por fora.'
+  inside-the-cleft:
+    title: Dentro da fenda
+    text: 'Cortada pela fenda: o último fosfato do {atp} aponta para a {p-site}, e dois {manganese|íons metálicos} seguram os fosfatos. Em um alvo de verdade, aqui fica uma serina ou uma treonina que recebe o fosfato. O {inhibitor} engana a enzima: ele tem uma alanina, que não tem grupo –OH para receber um fosfato.'
+  freed-by-camp:
+    title: Libertada pelo AMPc
+    text: Em uma célula em repouso, a PKA fica presa a proteínas reguladoras. Quando a adrenalina chega ao seu receptor, a célula produz AMPc, que se liga a elas e liberta a quinase. A PKA também carrega um fosfato próprio, na {phosphothreonine|treonina 197}, de que precisa para trabalhar a toda velocidade.
+    predict:
+      question: Depois de libertada, quantas proteínas-alvo uma única molécula de PKA pode fosforilar?
+      options:
+      - 'Só uma: depois ela se gasta'
+      - Muitas, uma depois da outra
+      - 'Nenhuma: a própria PKA é a mensagem final'
+      - Só o ATP da sua própria fenda
+      reveal: 'Muitas. A PKA é uma enzima, então não se gasta: ela fosforila um alvo depois do outro enquanto continua livre. Etapas como esta multiplicam o sinal, de modo que poucas moléculas de hormônio fora da célula podem mudar um número enorme de moléculas dentro dela.'

@@ -1,0 +1,1112 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "ras/human",
+ "entry": "ras",
+ "variant": "human",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   5.986,
+   25.512,
+   12.122
+  ],
+  "source_rotation": [
+   [
+    -0.322023,
+    0.754443,
+    -0.571941
+   ],
+   [
+    0.318248,
+    0.655229,
+    0.685123
+   ],
+   [
+    0.891639,
+    0.038606,
+    -0.451099
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "5P21",
+  "title": "REFINED CRYSTAL STRUCTURE OF THE TRIPHOSPHATE CONFORMATION OF H-RAS P21 AT 1.35 ANGSTROMS RESOLUTION: IMPLICATIONS FOR THE MECHANISM OF GTP HYDROLYSIS",
+  "organism": "homo_sapiens",
+  "method": "x-ray diffraction",
+  "resolution": 1.35,
+  "doi": "?",
+  "citation_title": "Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 A resolution: implications for the mechanism of GTP hydrolysis.",
+  "journal": "EMBO J.",
+  "year": 1990,
+  "revision_date": "2024-03-06",
+  "sha256": "54545a024c023af8f96e1f2126c9aa527c19257f4641bc3c1c759b57e58aae27",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/5P21",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "ion",
+  "gtpase_domain",
+  "switch_i",
+  "switch_ii",
+  "cancer_hotspot",
+  "guanine_nucleotide"
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "roles": [
+    "gtpase_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1098,
+   "residues": 138,
+   "centroid": [
+    -0.21,
+    -1.44,
+    2.08
+   ],
+   "radius": 25.55,
+   "aabb": [
+    [
+     -20.17,
+     -21.51,
+     -18.35
+    ],
+    [
+     23.12,
+     17.88,
+     19.1
+    ]
+   ],
+   "anchors": [
+    [
+     20.51,
+     -12.23,
+     -3.0,
+     0.68,
+     -0.49,
+     -0.54
+    ],
+    [
+     -17.03,
+     5.7,
+     12.67,
+     -0.76,
+     0.2,
+     0.62
+    ],
+    [
+     -9.41,
+     -7.49,
+     -15.98,
+     -0.65,
+     -0.03,
+     -0.76
+    ],
+    [
+     11.29,
+     13.82,
+     5.82,
+     0.67,
+     0.74,
+     0.09
+    ],
+    [
+     -0.92,
+     -12.53,
+     5.59,
+     -0.48,
+     -0.59,
+     0.65
+    ],
+    [
+     -12.32,
+     11.85,
+     -5.7,
+     -0.35,
+     0.79,
+     -0.5
+    ],
+    [
+     7.56,
+     1.73,
+     -9.48,
+     0.6,
+     0.14,
+     -0.79
+    ],
+    [
+     0.35,
+     3.17,
+     15.36,
+     -0.05,
+     -0.22,
+     0.97
+    ],
+    [
+     -14.59,
+     -4.56,
+     1.02,
+     -0.91,
+     -0.25,
+     -0.32
+    ],
+    [
+     14.03,
+     -12.94,
+     10.64,
+     0.19,
+     -0.55,
+     0.81
+    ],
+    [
+     18.18,
+     0.62,
+     5.05,
+     0.85,
+     0.38,
+     0.38
+    ],
+    [
+     -5.53,
+     14.49,
+     10.44,
+     -0.25,
+     0.9,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "switch-1",
+   "roles": [
+    "switch_i"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 76,
+   "residues": 9,
+   "centroid": [
+    4.33,
+    13.66,
+    -5.15
+   ],
+   "radius": 14.89,
+   "aabb": [
+    [
+     -3.91,
+     1.86,
+     -15.52
+    ],
+    [
+     11.38,
+     22.23,
+     8.25
+    ]
+   ],
+   "anchors": [
+    [
+     7.31,
+     3.28,
+     -13.2,
+     0.74,
+     0.1,
+     -0.66
+    ],
+    [
+     2.36,
+     19.4,
+     6.79,
+     -0.08,
+     0.94,
+     0.33
+    ],
+    [
+     0.98,
+     14.89,
+     -7.65,
+     0.1,
+     0.91,
+     -0.4
+    ],
+    [
+     8.29,
+     9.57,
+     -6.71,
+     0.75,
+     0.56,
+     -0.34
+    ],
+    [
+     7.68,
+     20.77,
+     0.33,
+     0.64,
+     0.76,
+     -0.1
+    ],
+    [
+     1.06,
+     19.9,
+     -2.32,
+     -0.27,
+     0.92,
+     -0.28
+    ],
+    [
+     5.14,
+     12.08,
+     -12.45,
+     0.49,
+     0.59,
+     -0.64
+    ],
+    [
+     7.5,
+     15.48,
+     -3.84,
+     0.75,
+     0.52,
+     -0.42
+    ],
+    [
+     -2.45,
+     18.89,
+     -6.69,
+     -0.55,
+     0.77,
+     -0.33
+    ],
+    [
+     3.77,
+     11.08,
+     -7.71,
+     0.57,
+     0.69,
+     -0.44
+    ],
+    [
+     5.29,
+     16.49,
+     4.58,
+     0.3,
+     0.95,
+     0.1
+    ],
+    [
+     5.82,
+     8.13,
+     -10.67,
+     0.58,
+     0.4,
+     -0.71
+    ]
+   ]
+  },
+  {
+   "id": "switch-2",
+   "roles": [
+    "switch_ii"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 132,
+   "residues": 16,
+   "centroid": [
+    -0.15,
+    -0.36,
+    -13.84
+   ],
+   "radius": 18.41,
+   "aabb": [
+    [
+     -10.0,
+     -13.87,
+     -22.98
+    ],
+    [
+     10.4,
+     12.79,
+     -3.13
+    ]
+   ],
+   "anchors": [
+    [
+     8.29,
+     -12.45,
+     -5.4,
+     0.39,
+     -0.64,
+     -0.67
+    ],
+    [
+     -2.88,
+     10.63,
+     -16.45,
+     -0.18,
+     0.79,
+     -0.59
+    ],
+    [
+     -0.96,
+     -7.12,
+     -18.63,
+     0.12,
+     -0.3,
+     -0.95
+    ],
+    [
+     -0.92,
+     1.79,
+     -10.45,
+     0.27,
+     -0.76,
+     -0.59
+    ],
+    [
+     6.19,
+     -5.22,
+     -11.98,
+     0.74,
+     -0.22,
+     -0.64
+    ],
+    [
+     -1.06,
+     3.03,
+     -21.1,
+     0.13,
+     0.08,
+     -0.99
+    ],
+    [
+     -8.54,
+     4.01,
+     -15.37,
+     -0.86,
+     0.25,
+     -0.45
+    ],
+    [
+     -5.15,
+     8.24,
+     -8.67,
+     -0.78,
+     0.62,
+     -0.12
+    ],
+    [
+     6.24,
+     -2.82,
+     -19.47,
+     0.74,
+     -0.02,
+     -0.67
+    ],
+    [
+     3.65,
+     6.29,
+     -13.91,
+     0.7,
+     0.36,
+     -0.62
+    ],
+    [
+     3.3,
+     -8.86,
+     -8.24,
+     0.66,
+     -0.62,
+     -0.42
+    ],
+    [
+     0.69,
+     1.18,
+     -16.11,
+     0.46,
+     0.0,
+     -0.89
+    ]
+   ]
+  },
+  {
+   "id": "hotspots",
+   "roles": [
+    "cancer_hotspot"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 17,
+   "residues": 3,
+   "centroid": [
+    -4.4,
+    10.97,
+    -7.27
+   ],
+   "radius": 9.47,
+   "aabb": [
+    [
+     -7.32,
+     6.66,
+     -14.04
+    ],
+    [
+     -1.72,
+     15.46,
+     2.15
+    ]
+   ],
+   "anchors": [
+    [
+     -3.87,
+     11.75,
+     0.73,
+     -0.44,
+     0.84,
+     -0.31
+    ],
+    [
+     -4.06,
+     13.82,
+     -12.23,
+     -0.51,
+     0.78,
+     -0.38
+    ],
+    [
+     -5.45,
+     9.2,
+     -5.11,
+     -0.48,
+     0.73,
+     -0.5
+    ],
+    [
+     -3.43,
+     9.09,
+     -9.78,
+     -0.7,
+     0.68,
+     -0.21
+    ],
+    [
+     -3.64,
+     11.31,
+     -2.91,
+     -0.71,
+     0.67,
+     -0.2
+    ],
+    [
+     -5.09,
+     11.66,
+     -11.73,
+     -0.6,
+     0.75,
+     -0.28
+    ],
+    [
+     -5.9,
+     11.14,
+     -2.97,
+     -0.42,
+     0.8,
+     -0.42
+    ],
+    [
+     -5.7,
+     13.73,
+     -10.7,
+     -0.6,
+     0.76,
+     -0.25
+    ],
+    [
+     -3.83,
+     10.89,
+     -11.31,
+     -0.6,
+     0.72,
+     -0.34
+    ],
+    [
+     -3.6,
+     12.0,
+     -1.63,
+     -0.66,
+     0.74,
+     -0.12
+    ],
+    [
+     -4.27,
+     9.51,
+     -10.9,
+     -0.71,
+     0.65,
+     -0.26
+    ],
+    [
+     -4.61,
+     10.35,
+     -4.89,
+     -0.55,
+     0.75,
+     -0.37
+    ]
+   ]
+  },
+  {
+   "id": "gtp",
+   "roles": [
+    "guanine_nucleotide"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 32,
+   "residues": 1,
+   "centroid": [
+    -0.21,
+    12.2,
+    2.08
+   ],
+   "radius": 9.38,
+   "aabb": [
+    [
+     -3.76,
+     7.64,
+     -7.25
+    ],
+    [
+     3.48,
+     18.09,
+     10.75
+    ]
+   ],
+   "anchors": [
+    [
+     -0.73,
+     12.0,
+     -5.83,
+     -0.51,
+     0.76,
+     -0.4
+    ],
+    [
+     -2.12,
+     13.76,
+     9.11,
+     -0.22,
+     0.9,
+     0.36
+    ],
+    [
+     -0.93,
+     14.59,
+     1.86,
+     -0.55,
+     0.83,
+     0.04
+    ],
+    [
+     1.65,
+     12.91,
+     -1.09,
+     -0.16,
+     0.84,
+     -0.52
+    ],
+    [
+     -0.54,
+     11.18,
+     -3.39,
+     -0.55,
+     0.8,
+     -0.23
+    ],
+    [
+     0.03,
+     16.63,
+     2.83,
+     -0.4,
+     0.9,
+     0.16
+    ],
+    [
+     -0.49,
+     14.01,
+     4.08,
+     -0.43,
+     0.9,
+     -0.02
+    ],
+    [
+     -1.42,
+     13.41,
+     6.92,
+     -0.31,
+     0.95,
+     0.03
+    ],
+    [
+     -0.72,
+     13.6,
+     0.7,
+     -0.71,
+     0.7,
+     -0.09
+    ],
+    [
+     0.36,
+     15.31,
+     2.32,
+     -0.43,
+     0.9,
+     0.09
+    ],
+    [
+     -1.43,
+     13.89,
+     3.02,
+     -0.58,
+     0.81,
+     -0.06
+    ]
+   ]
+  },
+  {
+   "id": "magnesium",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1,
+   "residues": 1,
+   "centroid": [
+    2.63,
+    9.94,
+    -3.96
+   ],
+   "radius": 1.73,
+   "aabb": [
+    [
+     0.9,
+     8.21,
+     -5.69
+    ],
+    [
+     4.36,
+     11.67,
+     -2.23
+    ]
+   ],
+   "anchors": [
+    [
+     2.63,
+     9.94,
+     -3.96,
+     0.28,
+     0.81,
+     -0.51
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "C-H-RAS P21 PROTEIN",
+   "polymer": true,
+   "role": "gtpase_domain"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "3",
+   "description": "PHOSPHOAMINOPHOSPHONIC ACID-GUANYLATE ESTER",
+   "polymer": false,
+   "role": "guanine_nucleotide"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1356,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 168,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1356,
+  "exposed_atoms": 650,
+  "residues": 168,
+  "chains": 3
+ },
+ "measures": {
+  "height": {
+   "value": 43.7,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 43.3,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -21.5,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 22.2,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 26.0,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "ras_nucleotides": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in gtp"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    1.477,
+    0.36,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    46.753
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "top",
+   "kind": "elevation",
+   "target": [
+    1.477,
+    0.0,
+    -1.941
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    45.451,
+    46.753
+   ],
+   "clip": null,
+   "ink": "ink/top.svg"
+  },
+  {
+   "id": "gtp-slice",
+   "kind": "slice",
+   "target": [
+    3.0,
+    0.309,
+    -1.941
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    46.378,
+    45.451
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    3.0
+   ],
+   "ink": "ink/gtp-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    1.477,
+    0.36,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    46.753
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -1.943,
+    0.36,
+    1.943
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    48.749
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    0.36,
+    -1.941
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    45.451
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.571,
+    0.36,
+    0.571
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    44.586
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    1.477,
+    0.36,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    46.753
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -1.943,
+    0.36,
+    1.943
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    48.749
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    0.36,
+    -1.941
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    45.451
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.571,
+    0.36,
+    0.571
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    47.233,
+    44.586
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/front.svg": "a1e7c13cbf8cdf230d45dac1745a2ca506887624601adee490826f647a9eadfc",
+  "ink/gtp-slice.svg": "8d9533729dd28c48aa5af3b2f42abfabaf64fe6393d14a2310469086968b7425",
+  "ink/orbit-0.svg": "482e1fbd058c24b7089d89514e90470f0ccd159b4b7682891941d3e495c9d8b8",
+  "ink/orbit-1.svg": "0a8ee98e3fe5fdcaa6791d53aa405b4c6a2778377ef8b5b837e5a63ba4da015d",
+  "ink/orbit-2.svg": "f19a181ab08f1b6b4e2b22300a0084a25484bc479037b208b0197bdea8086084",
+  "ink/orbit-3.svg": "78a76202c776dc9955c769b3be3453aad39a7c5168c65c7f877aa7367c0ec47b",
+  "ink/orbit-4.svg": "b6bac68d123d8fbb4f164c413c221463b0ffaf36c8692533c11417a78d3283aa",
+  "ink/orbit-5.svg": "f11b3431b1e1c4157b4d4b70064613398a9a2e4d8937312c06d9d67739f685ba",
+  "ink/orbit-6.svg": "49ec5972e9e4597bb0c3d340fb9927f4a605c03c3921706038188eaf9b04f6c2",
+  "ink/orbit-7.svg": "ff965f3100796098d0cbe172b78783676488ce27a17c6a56bc53c5a63f615f7f",
+  "ink/top.svg": "e7dfd52cb25da3330e299cc7e5ecd5bfee2a2d1ad696266f7123c2e63f9acac3",
+  "l0.spk": "84fb448d7bcf7ebeb8fb596a03042385099c281b469f3ce362f9fe81e1e7afb3",
+  "l1.spk": "612c606565b62ec8b660d9366327d077fe1f5e6f5bd6b0c17939188589443a92"
+ }
+}

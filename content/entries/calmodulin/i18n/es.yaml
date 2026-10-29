@@ -1,0 +1,52 @@
+title: Calmodulina
+subtitle: El sensor de calcio que activa otras proteínas
+habitat: Dentro de las células · en animales, plantas y hongos
+wonder:
+  text: Tienes tres genes distintos para la calmodulina, y los tres fabrican exactamente la misma proteína.
+variants:
+  human:
+    label: Humana, con calcio unido
+views:
+  side:
+    label: Lateral
+  calcium-slice:
+    label: Corte por los sitios del calcio
+parts:
+  n-lobe:
+    name: lóbulo N
+    note: Sujeta dos de los cuatro iones Ca²⁺
+  central-helix:
+    name: hélice central
+    note: Una hélice larga que une los dos lóbulos
+  c-lobe:
+    name: lóbulo C
+    note: Sujeta los otros dos iones Ca²⁺
+  calcium:
+    name: iones de calcio
+    short: Ca²⁺
+    note: 'Cada uno está en un bucle entre dos hélices: una mano EF'
+  ethanol:
+    name: etanol
+stats:
+  height:
+    label: Longitud
+  calcium_count:
+    label: Iones Ca²⁺
+tour:
+  dumbbell:
+    title: Unas pesas que detectan el calcio
+    text: 'La calmodulina es una proteína pequeña con forma de pesas: dos lóbulos, el {n-lobe} y el {c-lobe}, unidos por una larga {central-helix}. Cuando una señal sube el nivel de calcio dentro de una célula, cada lóbulo capta dos {calcium|iones de calcio} y cambia de forma.'
+  calcium-pockets:
+    title: Dentro de los bolsillos del calcio
+    text: Al cortarla se ven tres de los cuatro {calcium|iones Ca²⁺}. Cada uno está en un bucle entre dos hélices, una forma llamada mano EF, y cada lóbulo empareja dos manos EF. Al sujetar el calcio, cada lóbulo abre un surco de aminoácidos aceitosos, una zona pegajosa a la que otras proteínas pueden agarrarse.
+  grabbing-a-target:
+    title: Atrapar una diana
+    text: Con calcio a bordo, la calmodulina encuentra sus dianas, como enzimas que ella activa. En este cristal la {central-helix} está recta y los dos lóbulos quedan muy separados.
+    predict:
+      question: ¿Cómo se sujeta la calmodulina a una proteína diana?
+      options:
+      - Se queda recta y toca la diana con un solo lóbulo
+      - Se dobla por la mitad y envuelve la diana con los dos lóbulos
+      - Le pasa su calcio a la diana
+      - Se parte en dos mitades que trabajan por separado
+      reveal: 'Se dobla. El centro de la hélice central se desenrolla y forma una bisagra, así que los dos lóbulos se cierran alrededor de una hélice de la diana como dos manos, agarrándola con sus zonas pegajosas. El calcio se queda en la calmodulina: es la calmodulina, cambiada por el calcio, la que pasa el mensaje.'

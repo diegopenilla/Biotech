@@ -1,0 +1,201 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "ras",
+ "number": 131,
+ "title": "Ras",
+ "subtitle": "O interruptor molecular que manda a célula crescer e se dividir",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Sinalização celular"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Em 1982, um tumor de bexiga humano foi atribuído a um único aminoácido trocado na Ras: a glicina 12 tinha virado valina.",
+  "fact": "ras_g12v_bladder"
+ },
+ "habitat": "Face interna da membrana celular · animais e fungos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Receptor de adrenalina",
+   "status": "available"
+  },
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteína quinase A",
+   "status": "available"
+  },
+  {
+   "id": "cyclin-cdk",
+   "number": 150,
+   "title": "Ciclina e Cdk",
+   "status": "locked"
+  },
+  {
+   "id": "p53",
+   "number": 152,
+   "title": "p53",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "H-Ras humana, ligada",
+   "organism": "homo_sapiens",
+   "pdb": "5P21",
+   "pack": "packs/ras/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ras-body",
+   "name": "Ras (domínio G)",
+   "short": "Ras",
+   "note": "A parte que liga o GTP; a cauda que ancora a Ras na membrana não está neste cristal",
+   "label": true,
+   "color": "#e39a4f"
+  },
+  {
+   "id": "switch-1",
+   "name": "switch I",
+   "short": null,
+   "note": "Uma alça que muda de forma quando o GTP vira GDP",
+   "label": true,
+   "color": "#3d7cc9"
+  },
+  {
+   "id": "switch-2",
+   "name": "switch II",
+   "short": null,
+   "note": "Uma alça e uma hélice que mudam de forma quando o GTP vira GDP",
+   "label": true,
+   "color": "#8a55b8"
+  },
+  {
+   "id": "hotspots",
+   "name": "pontos quentes do câncer",
+   "short": null,
+   "note": "Glicina 12, glicina 13 e glutamina 61: os aminoácidos trocados com mais frequência no câncer",
+   "label": true,
+   "color": "#9e1b32"
+  },
+  {
+   "id": "gtp",
+   "name": "GppNHp (imitador do GTP)",
+   "short": "GppNHp",
+   "note": "Uma cópia do GTP que a Ras quebra muito devagar, por isso ela fica ligada",
+   "label": true,
+   "color": "#3f9a63"
+  },
+  {
+   "id": "magnesium",
+   "name": "íon magnésio",
+   "short": null,
+   "note": "Mg²⁺: ajuda a segurar os fosfatos do GTP",
+   "label": true,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ras_nucleotides",
+   "label": "Imitadores do GTP ligados",
+   "measure": "ras_nucleotides",
+   "fact": "ras_gppnhp"
+  }
+ ],
+ "facts": {
+  "ras_g12v_bladder": {
+   "statement": "O oncogene das células de carcinoma de bexiga humano T24 difere do gene normal por uma única mutação pontual, que coloca valina no lugar de glicina no aminoácido 12 da proteína Ras (p21); essa única mudança basta para tornar o gene transformante.",
+   "source": {
+    "citation": "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152.",
+    "doi": "10.1038/300149a0",
+    "pmid": 7133135
+   }
+  },
+  "ras_gppnhp": {
+   "value": 1,
+   "unit": "count",
+   "measure": "ras_nucleotides",
+   "statement": "A H-Ras p21 foi cristalizada ligada ao GppNp, um análogo do GTP hidrolisado muito lentamente, com seu íon magnésio, e a estrutura foi refinada a 1,35 Å de resolução.",
+   "source": {
+    "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
+    "doi": "10.1002/j.1460-2075.1990.tb07409.x",
+    "pmid": 2196171
+   }
+  }
+ },
+ "default_view": "top",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "top",
+   "label": "Vista de cima"
+  },
+  {
+   "id": "gtp-slice",
+   "label": "Corte pelo GTP"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-switch",
+   "view": "top",
+   "lod": 0,
+   "title": "Um interruptor para crescer",
+   "text": "A Ras transmite sinais de “cresça e divida-se” dos receptores da superfície celular em direção ao núcleo. Ela é um interruptor: ligada enquanto segura GTP, desligada quando segura GDP. Aqui ela segura {gtp|GppNHp}, um imitador do GTP, então está presa no estado ligado, com seu {switch-1} e seu {switch-2} fechados sobre a ponta do GTP."
+  },
+  {
+   "id": "inside-the-pocket",
+   "view": "gtp-slice",
+   "lod": 0,
+   "title": "Dentro do bolso",
+   "text": "Cortado pelo bolso: o {gtp|imitador do GTP} fica em um sulco, com seus três fosfatos presos por uma alça da Ras e por um {magnesium|íon magnésio}. Os dois switches tocam o último fosfato. Quando a Ras corta esse fosfato e deixa GDP, os switches afrouxam: é a forma desligada."
+  },
+  {
+   "id": "switching-off",
+   "view": "front",
+   "lod": 0,
+   "title": "Desligando",
+   "text": "Sozinha, a Ras quebra o GTP devagar. Proteínas ajudantes chamadas GAPs aceleram isso, para que cada sinal de “cresça” pare na hora certa. Os {hotspots} ficam bem ao lado do GTP.",
+   "predict": {
+    "question": "Muitos cânceres têm uma Ras com um aminoácido de ponto quente trocado. O que essa troca faz?",
+    "options": [
+     "A Ras não consegue mais ligar GTP, então para de funcionar",
+     "A Ras fica presa no estado ligado, porque não consegue mais quebrar bem o seu GTP",
+     "A célula produz muito mais Ras do que o normal",
+     "A Ras sai da célula e avisa as vizinhas"
+    ],
+    "answer": 1,
+    "reveal": "Presa no estado ligado. Uma troca na glicina 12, na glicina 13 ou na glutamina 61 impede a Ras de quebrar seu GTP depressa, mesmo com a ajuda das GAPs, então ela continua mandando a célula se dividir. Uma Ras que causa câncer não está quebrada: é um interruptor que não desliga.",
+    "key": "2c06cf3cac65"
+   }
+  }
+ ]
+}

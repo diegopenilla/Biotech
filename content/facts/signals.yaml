@@ -1,0 +1,88 @@
+# Fact sheet: the Signals chapter (adrenaline receptor, Ras, protein kinase A, calmodulin).
+
+facts:
+  # --- Calmodulin -------------------------------------------------------------
+  calmodulin_calcium:
+    value: 4
+    unit: count
+    measure: calcium_count
+    statement: "Calmodulin binds four Ca²⁺ ions, two in each lobe, each in an EF-hand loop; the 1.7 Å crystal structure models all four."
+    source:
+      citation: "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192."
+      doi: "10.1016/0022-2836(92)90324-D"
+      pmid: 1474585
+
+  calmodulin_length:
+    value: 65
+    unit: angstrom
+    tolerance: 0.1
+    # No `measure:` here: the generic height of every other entry would be checked against it.
+    # The page still compares this value with calmodulin's measured length.
+    statement: "In the crystal, calmodulin is shaped somewhat like a dumbbell, 65 Å long overall, with its two lobes joined by a seven-turn α-helix."
+    source:
+      citation: "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204."
+      doi: "10.1016/0022-2836(88)90608-0"
+      pmid: 3145979
+
+  calmodulin_three_genes:
+    statement: "In mammals, three separate (non-allelic) calmodulin genes encode identical calmodulin proteins; fish have the same many-genes, one-protein system."
+    source:
+      citation: "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382."
+      doi: "10.1023/A:1021234131816"
+      pmid: 12549824
+
+  # --- Ras ----------------------------------------------------------------------
+  ras_gppnhp:
+    value: 1
+    unit: count
+    measure: ras_nucleotides
+    statement: "H-Ras p21 was crystallized bound to the slowly hydrolysing GTP analogue GppNp, with its magnesium ion, and the structure refined at 1.35 Å resolution."
+    source:
+      citation: "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359."
+      doi: "10.1002/j.1460-2075.1990.tb07409.x"
+      pmid: 2196171
+
+  ras_g12v_bladder:
+    statement: "The oncogene of T24 human bladder carcinoma cells differs from the normal gene by a single point mutation, which puts valine instead of glycine at amino acid 12 of the Ras (p21) protein; this one change is enough to make the gene transforming."
+    source:
+      citation: "Reddy EP, Reynolds RK, Santos E, Barbacid M (1982) A point mutation is responsible for the acquisition of transforming properties by the T24 human bladder carcinoma oncogene. Nature 300:149–152."
+      doi: "10.1038/300149a0"
+      pmid: 7133135
+
+  # --- Protein kinase A -----------------------------------------------------------
+  pka_two_metals:
+    value: 2
+    unit: count
+    measure: pka_metal_ions
+    statement: "In the PKA catalytic subunit with ATP and the inhibitor peptide, two Mn²⁺ ions (soaked in to locate the metal sites) bind at the ATP: one bridges its β- and γ-phosphates, and both contact Asp184."
+    source:
+      citation: "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 Å refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362–365."
+      doi: "10.1107/S0907444993000423"
+      pmid: 15299527
+
+  human_kinome:
+    value: 518
+    unit: count
+    statement: "The human genome contains 518 putative protein kinase genes."
+    source:
+      citation: "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912–1934."
+      doi: "10.1126/science.1075762"
+      pmid: 12471243
+
+  # --- Adrenaline receptor ----------------------------------------------------------
+  gpcr_drugs:
+    statement: "475 drugs, about 34% of all drugs approved by the US Food and Drug Administration, act on 108 different G-protein-coupled receptors."
+    source:
+      citation: "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017) Trends in GPCR drug discovery: new agents, targets and indications. Nat Rev Drug Discov 16:829–842."
+      doi: "10.1038/nrd.2017.178"
+      pmid: 29075003
+
+  b2ar_gs_complex:
+    value: 3
+    unit: count
+    measure: g_protein_subunits
+    statement: "The crystal structure of the agonist-bound β2 adrenergic receptor with the nucleotide-free Gs heterotrimer (Gαs, Gβ and Gγ) shows a 14 Å outward movement of the cytoplasmic end of transmembrane helix 6 and a large displacement of Gαs's α-helical domain from its Ras-like GTPase domain."
+    source:
+      citation: "Rasmussen SGF, DeVree BT, Zou Y, Kruse AC, Chung KY, Kobilka TS, Thian FS, Chae PS, Pardon E, Calinski D, Mathiesen JM, Shah STA, Lyons JA, Caffrey M, Gellman SH, Steyaert J, Skiniotis G, Weis WI, Sunahara RK, Kobilka BK (2011) Crystal structure of the β2 adrenergic receptor–Gs protein complex. Nature 477:549–555."
+      doi: "10.1038/nature10361"
+      pmid: 21772288
