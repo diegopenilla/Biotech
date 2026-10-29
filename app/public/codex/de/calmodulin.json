@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "Calmodulin",
+ "subtitle": "Der Calciumsensor, der andere Proteine einschaltet",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Zellkommunikation"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Du hast drei verschiedene Gene für Calmodulin, und alle drei stellen genau dasselbe Protein her.",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "In Zellen · bei Tieren, Pflanzen und Pilzen",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteinkinase A",
+   "status": "locked"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Adrenozeptor",
+   "status": "locked"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "Myosin",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Mensch, mit gebundenem Calcium",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "N-Lappen",
+   "short": null,
+   "note": "Hält zwei der vier Ca²⁺-Ionen",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "zentrale Helix",
+   "short": null,
+   "note": "Eine lange Helix, die die beiden Lappen verbindet",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "C-Lappen",
+   "short": null,
+   "note": "Hält die anderen beiden Ca²⁺-Ionen",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "Calciumionen",
+   "short": "Ca²⁺",
+   "note": "Jedes sitzt in einer Schleife zwischen zwei Helices: einer EF-Hand",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "Ethanol",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Länge",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "Ca²⁺-Ionen",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "Calmodulin bindet vier Ca²⁺-Ionen, zwei in jedem Lappen, jedes in einer EF-Hand-Schleife; die Kristallstruktur mit 1,7 Å Auflösung zeigt alle vier.",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "Im Kristall ist Calmodulin ungefähr wie eine Hantel geformt, insgesamt 65 Å lang; seine beiden Lappen sind durch eine α-Helix mit sieben Windungen verbunden.",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "Bei Säugetieren codieren drei getrennte (nicht allele) Calmodulin-Gene identische Calmodulin-Proteine; Fische haben dasselbe System aus mehreren Genen und einem Protein.",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "Schnitt durch die Calciumstellen"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "Eine Hantel, die Calcium spürt",
+   "text": "Calmodulin ist ein kleines Protein in Hantelform: zwei Lappen, der {n-lobe} und der {c-lobe}, verbunden durch eine lange {central-helix|zentrale Helix}. Wenn ein Signal den Calciumspiegel in einer Zelle steigen lässt, nimmt jeder Lappen zwei {calcium|Calciumionen} auf und ändert seine Form."
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "In den Calciumtaschen",
+   "text": "Aufgeschnitten zeigen sich drei der vier {calcium|Ca²⁺-Ionen}. Jedes sitzt in einer Schleife zwischen zwei Helices, einer Form namens EF-Hand, und jeder Lappen paart zwei EF-Hände. Wenn er Calcium hält, öffnet jeder Lappen eine Rinne aus öligen Aminosäuren: eine klebrige Stelle, an der andere Proteine angreifen können."
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Ziel packen",
+   "text": "Mit Calcium beladen findet Calmodulin seine Zielproteine, etwa Enzyme, die es einschaltet. In diesem Kristall ist die {central-helix|zentrale Helix} gerade, und die beiden Lappen liegen weit auseinander.",
+   "predict": {
+    "question": "Wie hält sich Calmodulin an einem Zielprotein fest?",
+    "options": [
+     "Es bleibt gerade und berührt das Ziel mit einem Lappen",
+     "Es knickt in der Mitte ein und umschließt das Ziel mit beiden Lappen",
+     "Es gibt sein Calcium an das Ziel weiter",
+     "Es zerfällt in zwei Hälften, die getrennt arbeiten"
+    ],
+    "answer": 1,
+    "reveal": "Es knickt ein. Die Mitte der zentralen Helix entwindet sich zu einem Scharnier, sodass sich die beiden Lappen wie zwei Hände um eine Helix des Ziels schließen und es mit ihren klebrigen Stellen packen. Das Calcium bleibt am Calmodulin: Es ist das durch Calcium veränderte Calmodulin, das die Nachricht weitergibt.",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

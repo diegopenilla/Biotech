@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "Calmodulin",
+ "subtitle": "The calcium sensor that switches other proteins on",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Cell signaling"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "You have three different genes for calmodulin, and all three make exactly the same protein.",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "Inside cells · in animals, plants and fungi",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Protein kinase A",
+   "status": "locked"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Adrenaline receptor",
+   "status": "locked"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "Myosin",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human, with calcium bound",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "N-lobe",
+   "short": null,
+   "note": "Holds two of the four Ca²⁺ ions",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "central helix",
+   "short": null,
+   "note": "A long helix joining the two lobes",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "C-lobe",
+   "short": null,
+   "note": "Holds the other two Ca²⁺ ions",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "calcium ions",
+   "short": "Ca²⁺",
+   "note": "Each sits in a loop between two helices: an EF hand",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "ethanol",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Length",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "Ca²⁺ ions",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "Calmodulin binds four Ca²⁺ ions, two in each lobe, each in an EF-hand loop; the 1.7 Å crystal structure models all four.",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "In the crystal, calmodulin is shaped somewhat like a dumbbell, 65 Å long overall, with its two lobes joined by a seven-turn α-helix.",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "In mammals, three separate (non-allelic) calmodulin genes encode identical calmodulin proteins; fish have the same many-genes, one-protein system.",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "Slice through the calcium sites"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "A dumbbell that senses calcium",
+   "text": "Calmodulin is a small protein shaped like a dumbbell: two lobes, the {n-lobe} and the {c-lobe}, joined by a long {central-helix}. When a signal raises the calcium level inside a cell, each lobe picks up two {calcium|calcium ions} and changes shape."
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "Inside the calcium pockets",
+   "text": "Sliced open, three of the four {calcium|Ca²⁺ ions} show. Each sits in a loop between two helices, a shape called an EF hand, and each lobe pairs two EF hands. Holding calcium opens a groove of oily amino acids on each lobe, a sticky patch that other proteins can grip."
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "Grabbing a target",
+   "text": "Calmodulin carrying calcium finds its targets, such as enzymes that it switches on. In this crystal the {central-helix} is straight, and the two lobes sit far apart.",
+   "predict": {
+    "question": "How does calmodulin hold on to a target protein?",
+    "options": [
+     "It stays straight and touches the target with one lobe",
+     "It bends in the middle and wraps both lobes around the target",
+     "It hands its calcium over to the target",
+     "It splits into two halves that work separately"
+    ],
+    "answer": 1,
+    "reveal": "It bends. The middle of the central helix unwinds into a hinge, so the two lobes close around a helix of the target like two hands, gripping it with their sticky patches. The calcium stays on calmodulin: it is calmodulin, changed by calcium, that carries the message on.",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

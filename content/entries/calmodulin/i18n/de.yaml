@@ -1,0 +1,52 @@
+title: Calmodulin
+subtitle: Der Calciumsensor, der andere Proteine einschaltet
+habitat: In Zellen · bei Tieren, Pflanzen und Pilzen
+wonder:
+  text: Du hast drei verschiedene Gene für Calmodulin, und alle drei stellen genau dasselbe Protein her.
+variants:
+  human:
+    label: Mensch, mit gebundenem Calcium
+views:
+  side:
+    label: Seitenansicht
+  calcium-slice:
+    label: Schnitt durch die Calciumstellen
+parts:
+  n-lobe:
+    name: N-Lappen
+    note: Hält zwei der vier Ca²⁺-Ionen
+  central-helix:
+    name: zentrale Helix
+    note: Eine lange Helix, die die beiden Lappen verbindet
+  c-lobe:
+    name: C-Lappen
+    note: Hält die anderen beiden Ca²⁺-Ionen
+  calcium:
+    name: Calciumionen
+    short: Ca²⁺
+    note: 'Jedes sitzt in einer Schleife zwischen zwei Helices: einer EF-Hand'
+  ethanol:
+    name: Ethanol
+stats:
+  height:
+    label: Länge
+  calcium_count:
+    label: Ca²⁺-Ionen
+tour:
+  dumbbell:
+    title: Eine Hantel, die Calcium spürt
+    text: 'Calmodulin ist ein kleines Protein in Hantelform: zwei Lappen, der {n-lobe} und der {c-lobe}, verbunden durch eine lange {central-helix|zentrale Helix}. Wenn ein Signal den Calciumspiegel in einer Zelle steigen lässt, nimmt jeder Lappen zwei {calcium|Calciumionen} auf und ändert seine Form.'
+  calcium-pockets:
+    title: In den Calciumtaschen
+    text: 'Aufgeschnitten zeigen sich drei der vier {calcium|Ca²⁺-Ionen}. Jedes sitzt in einer Schleife zwischen zwei Helices, einer Form namens EF-Hand, und jeder Lappen paart zwei EF-Hände. Wenn er Calcium hält, öffnet jeder Lappen eine Rinne aus öligen Aminosäuren: eine klebrige Stelle, an der andere Proteine angreifen können.'
+  grabbing-a-target:
+    title: Ein Ziel packen
+    text: Mit Calcium beladen findet Calmodulin seine Zielproteine, etwa Enzyme, die es einschaltet. In diesem Kristall ist die {central-helix|zentrale Helix} gerade, und die beiden Lappen liegen weit auseinander.
+    predict:
+      question: Wie hält sich Calmodulin an einem Zielprotein fest?
+      options:
+      - Es bleibt gerade und berührt das Ziel mit einem Lappen
+      - Es knickt in der Mitte ein und umschließt das Ziel mit beiden Lappen
+      - Es gibt sein Calcium an das Ziel weiter
+      - Es zerfällt in zwei Hälften, die getrennt arbeiten
+      reveal: 'Es knickt ein. Die Mitte der zentralen Helix entwindet sich zu einem Scharnier, sodass sich die beiden Lappen wie zwei Hände um eine Helix des Ziels schließen und es mit ihren klebrigen Stellen packen. Das Calcium bleibt am Calmodulin: Es ist das durch Calcium veränderte Calmodulin, das die Nachricht weitergibt.'

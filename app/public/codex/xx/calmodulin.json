@@ -1,0 +1,235 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.signaling.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.calcium-slice.label",
+   "parts.n-lobe.name",
+   "parts.n-lobe.note",
+   "parts.central-helix.name",
+   "parts.central-helix.note",
+   "parts.c-lobe.name",
+   "parts.c-lobe.note",
+   "parts.calcium.name",
+   "parts.calcium.short",
+   "parts.calcium.note",
+   "parts.ethanol.name",
+   "stats.height.label",
+   "stats.calcium_count.label",
+   "tour.dumbbell.title",
+   "tour.dumbbell.text",
+   "tour.calcium-pockets.title",
+   "tour.calcium-pockets.text",
+   "tour.grabbing-a-target.title",
+   "tour.grabbing-a-target.text",
+   "tour.grabbing-a-target.predict.question",
+   "tour.grabbing-a-target.predict.options.0",
+   "tour.grabbing-a-target.predict.options.1",
+   "tour.grabbing-a-target.predict.options.2",
+   "tour.grabbing-a-target.predict.options.3",
+   "tour.grabbing-a-target.predict.reveal",
+   "facts.calmodulin_calcium.statement",
+   "facts.calmodulin_length.statement",
+   "facts.calmodulin_three_genes.statement",
+   "related.protein-kinase-a.title",
+   "related.adrenaline-receptor.title",
+   "related.myosin.title"
+  ]
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "⦃Çálmódúlíñ~~~~⦄",
+ "subtitle": "⦃Ţhé çálçíúm šéñšóŕ ţháţ šwíţçhéš óţhéŕ pŕóţéíñš óñ~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "⦃Çéll šígñálíñg~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ýóú hávé ţhŕéé dífféŕéñţ géñéš fóŕ çálmódúlíñ, áñd áll ţhŕéé máké éxáçţlý ţhé šámé pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "⦃Íñšídé çéllš · íñ áñímálš, pláñţš áñd fúñgí~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "⦃Pŕóţéíñ kíñášé Á~~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "⦃Ádŕéñálíñé ŕéçépţóŕ~~~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "⦃Mýóšíñ~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ, wíţh çálçíúm bóúñd~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "⦃Ñ-lóbé~~~⦄",
+   "short": null,
+   "note": "⦃Hóldš ţwó óf ţhé fóúŕ Çá²⁺ íóñš~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "⦃çéñţŕál hélíx~~~~~~⦄",
+   "short": null,
+   "note": "⦃Á lóñg hélíx jóíñíñg ţhé ţwó lóbéš~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "⦃Ç-lóbé~~~⦄",
+   "short": null,
+   "note": "⦃Hóldš ţhé óţhéŕ ţwó Çá²⁺ íóñš~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "⦃çálçíúm íóñš~~~~~⦄",
+   "short": "⦃Çá²⁺~~⦄",
+   "note": "⦃Éáçh šíţš íñ á lóóp béţwééñ ţwó hélíçéš: áñ ÉF háñd~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "⦃éţháñól~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Léñgţh~~~⦄",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "⦃Çá²⁺ íóñš~~~~⦄",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "⦃Çálmódúlíñ bíñdš fóúŕ Çá²⁺ íóñš, ţwó íñ éáçh lóbé, éáçh íñ áñ ÉF-háñd lóóp; ţhé 1.7 Å çŕýšţál šţŕúçţúŕé módélš áll fóúŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "⦃Íñ ţhé çŕýšţál, çálmódúlíñ íš šhápéd šóméwháţ líké á dúmbbéll, 65 Å lóñg óvéŕáll, wíţh íţš ţwó lóbéš jóíñéd bý á šévéñ-ţúŕñ α-hélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "⦃Íñ mámmálš, ţhŕéé šépáŕáţé (ñóñ-állélíç) çálmódúlíñ géñéš éñçódé ídéñţíçál çálmódúlíñ pŕóţéíñš; fíšh hávé ţhé šámé máñý-géñéš, óñé-pŕóţéíñ šýšţém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé çálçíúm šíţéš~~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á dúmbbéll ţháţ šéñšéš çálçíúm~~~~~~~~~~~~⦄",
+   "text": "⦃Çálmódúlíñ íš á šmáll pŕóţéíñ šhápéd líké á dúmbbéll: ţwó lóbéš, ţhé {n-lobe} áñd ţhé {c-lobe}, jóíñéd bý á lóñg {central-helix}. Whéñ á šígñál ŕáíšéš ţhé çálçíúm lévél íñšídé á çéll, éáçh lóbé píçkš úp ţwó {calcium|çálçíúm íóñš} áñd çháñgéš šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé çálçíúm póçkéţš~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ, ţhŕéé óf ţhé fóúŕ {calcium|Çá²⁺ íóñš} šhów. Éáçh šíţš íñ á lóóp béţwééñ ţwó hélíçéš, á šhápé çálléd áñ ÉF háñd, áñd éáçh lóbé páíŕš ţwó ÉF háñdš. Hóldíñg çálçíúm ópéñš á gŕóóvé óf óílý ámíñó áçídš óñ éáçh lóbé, á šţíçký páţçh ţháţ óţhéŕ pŕóţéíñš çáñ gŕíp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Gŕábbíñg á ţáŕgéţ~~~~~~~⦄",
+   "text": "⦃Çálmódúlíñ çáŕŕýíñg çálçíúm fíñdš íţš ţáŕgéţš, šúçh áš éñzýméš ţháţ íţ šwíţçhéš óñ. Íñ ţhíš çŕýšţál ţhé {central-helix} íš šţŕáíghţ, áñd ţhé ţwó lóbéš šíţ fáŕ ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hów dóéš çálmódúlíñ hóld óñ ţó á ţáŕgéţ pŕóţéíñ?~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íţ šţáýš šţŕáíghţ áñd ţóúçhéš ţhé ţáŕgéţ wíţh óñé lóbé~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ béñdš íñ ţhé míddlé áñd wŕápš bóţh lóbéš áŕóúñd ţhé ţáŕgéţ~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ háñdš íţš çálçíúm óvéŕ ţó ţhé ţáŕgéţ~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ šplíţš íñţó ţwó hálvéš ţháţ wóŕk šépáŕáţélý~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţ béñdš. Ţhé míddlé óf ţhé çéñţŕál hélíx úñwíñdš íñţó á híñgé, šó ţhé ţwó lóbéš çlóšé áŕóúñd á hélíx óf ţhé ţáŕgéţ líké ţwó háñdš, gŕíppíñg íţ wíţh ţhéíŕ šţíçký páţçhéš. Ţhé çálçíúm šţáýš óñ çálmódúlíñ: íţ íš çálmódúlíñ, çháñgéd bý çálçíúm, ţháţ çáŕŕíéš ţhé méššágé óñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

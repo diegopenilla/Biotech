@@ -1,0 +1,32 @@
+# Fact sheet: the Signals chapter (adrenaline receptor, Ras, protein kinase A, calmodulin).
+
+facts:
+  # --- Calmodulin -------------------------------------------------------------
+  calmodulin_calcium:
+    value: 4
+    unit: count
+    measure: calcium_count
+    statement: "Calmodulin binds four Ca²⁺ ions, two in each lobe, each in an EF-hand loop; the 1.7 Å crystal structure models all four."
+    source:
+      citation: "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192."
+      doi: "10.1016/0022-2836(92)90324-D"
+      pmid: 1474585
+
+  calmodulin_length:
+    value: 65
+    unit: angstrom
+    tolerance: 0.1
+    # No `measure:` here: the generic height of every other entry would be checked against it.
+    # The page still compares this value with calmodulin's measured length.
+    statement: "In the crystal, calmodulin is shaped somewhat like a dumbbell, 65 Å long overall, with its two lobes joined by a seven-turn α-helix."
+    source:
+      citation: "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204."
+      doi: "10.1016/0022-2836(88)90608-0"
+      pmid: 3145979
+
+  calmodulin_three_genes:
+    statement: "In mammals, three separate (non-allelic) calmodulin genes encode identical calmodulin proteins; fish have the same many-genes, one-protein system."
+    source:
+      citation: "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382."
+      doi: "10.1023/A:1021234131816"
+      pmid: 12549824

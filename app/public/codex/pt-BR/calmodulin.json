@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "Calmodulina",
+ "subtitle": "O sensor de cálcio que ativa outras proteínas",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Sinalização celular"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Você tem três genes diferentes para a calmodulina, e os três produzem exatamente a mesma proteína.",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "Dentro das células · em animais, plantas e fungos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Proteína quinase A",
+   "status": "locked"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Receptor de adrenalina",
+   "status": "locked"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "Miosina",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humana, com cálcio ligado",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "lobo N",
+   "short": null,
+   "note": "Segura dois dos quatro íons Ca²⁺",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice central",
+   "short": null,
+   "note": "Uma hélice longa que une os dois lobos",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "lobo C",
+   "short": null,
+   "note": "Segura os outros dois íons Ca²⁺",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "íons de cálcio",
+   "short": "Ca²⁺",
+   "note": "Cada um fica em uma alça entre duas hélices: uma mão EF",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "etanol",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Comprimento",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "Íons Ca²⁺",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "A calmodulina liga quatro íons Ca²⁺, dois em cada lobo, cada um em uma alça de mão EF; a estrutura cristalina a 1,7 Å mostra os quatro.",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "No cristal, a calmodulina tem forma parecida com a de um haltere: mede 65 Å de comprimento no total, e seus dois lobos são unidos por uma hélice α de sete voltas.",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "Nos mamíferos, três genes de calmodulina distintos (não alélicos) codificam proteínas de calmodulina idênticas; os peixes têm o mesmo sistema de vários genes e uma só proteína.",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "Corte pelos sítios do cálcio"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "Um haltere que sente o cálcio",
+   "text": "A calmodulina é uma proteína pequena em forma de haltere: dois lobos, o {n-lobe} e o {c-lobe}, unidos por uma longa {central-helix}. Quando um sinal aumenta o nível de cálcio dentro de uma célula, cada lobo capta dois {calcium|íons de cálcio} e muda de forma."
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "Dentro dos bolsos do cálcio",
+   "text": "No corte aparecem três dos quatro {calcium|íons Ca²⁺}. Cada um fica em uma alça entre duas hélices, uma forma chamada mão EF, e cada lobo junta duas mãos EF. Ao segurar o cálcio, cada lobo abre um sulco de aminoácidos oleosos, uma área pegajosa que outras proteínas podem agarrar."
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "Agarrando um alvo",
+   "text": "Carregando cálcio, a calmodulina encontra seus alvos, como enzimas que ela ativa. Neste cristal a {central-helix} está reta, e os dois lobos ficam bem afastados.",
+   "predict": {
+    "question": "Como a calmodulina se prende a uma proteína-alvo?",
+    "options": [
+     "Fica reta e toca o alvo com um só lobo",
+     "Dobra-se ao meio e envolve o alvo com os dois lobos",
+     "Passa o seu cálcio para o alvo",
+     "Parte-se em duas metades que trabalham separadas"
+    ],
+    "answer": 1,
+    "reveal": "Ela se dobra. O meio da hélice central se desenrola e vira uma dobradiça, então os dois lobos se fecham em volta de uma hélice do alvo como duas mãos, agarrando-a com suas áreas pegajosas. O cálcio fica na calmodulina: é a calmodulina, mudada pelo cálcio, que passa a mensagem adiante.",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

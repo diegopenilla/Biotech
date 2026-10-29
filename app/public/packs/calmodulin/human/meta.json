@@ -1,0 +1,917 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "calmodulin/human",
+ "entry": "calmodulin",
+ "variant": "human",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   13.77,
+   26.025,
+   12.507
+  ],
+  "source_rotation": [
+   [
+    -0.644952,
+    -0.631891,
+    0.429826
+   ],
+   [
+    -0.478958,
+    0.772488,
+    0.416966
+   ],
+   [
+    -0.595513,
+    0.063054,
+    -0.800867
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1CLL",
+  "title": "CALMODULIN STRUCTURE REFINED AT 1.7 ANGSTROMS RESOLUTION",
+  "organism": "homo_sapiens",
+  "method": "x-ray diffraction",
+  "resolution": 1.7,
+  "doi": "10.1016/0022-2836(92)90324-D",
+  "citation_title": "Calmodulin structure refined at 1.7 A resolution.",
+  "journal": "J.Mol.Biol.",
+  "year": 1992,
+  "revision_date": "2024-02-07",
+  "sha256": "f3d4f01fad6c1e5ae9045e48953fe037aa6b5d1f285715612f0bb9e291534b8c",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1CLL",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "small_molecule",
+  "calmodulin_n_lobe",
+  "calmodulin_c_lobe",
+  "calmodulin_central_helix",
+  "calcium_ion"
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "roles": [
+    "calmodulin_n_lobe"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 460,
+   "residues": 61,
+   "centroid": [
+    -1.29,
+    19.2,
+    -0.19
+   ],
+   "radius": 26.22,
+   "aabb": [
+    [
+     -20.39,
+     7.61,
+     -15.02
+    ],
+    [
+     24.91,
+     32.93,
+     16.78
+    ]
+   ],
+   "anchors": [
+    [
+     23.49,
+     19.2,
+     0.34,
+     0.86,
+     0.51,
+     0.08
+    ],
+    [
+     -18.51,
+     15.01,
+     -2.19,
+     -0.95,
+     -0.27,
+     -0.17
+    ],
+    [
+     0.09,
+     22.21,
+     14.4,
+     0.19,
+     0.22,
+     0.96
+    ],
+    [
+     0.19,
+     28.29,
+     -7.08,
+     -0.0,
+     0.66,
+     -0.76
+    ],
+    [
+     -4.04,
+     9.07,
+     6.03,
+     -0.49,
+     -0.87,
+     0.07
+    ],
+    [
+     -3.58,
+     13.24,
+     -10.74,
+     0.59,
+     -0.6,
+     -0.54
+    ],
+    [
+     10.16,
+     11.83,
+     1.1,
+     0.62,
+     -0.74,
+     -0.27
+    ],
+    [
+     -9.64,
+     25.97,
+     1.6,
+     -0.56,
+     0.83,
+     0.09
+    ],
+    [
+     13.3,
+     18.62,
+     -8.13,
+     0.2,
+     0.2,
+     -0.96
+    ],
+    [
+     3.44,
+     25.84,
+     3.72,
+     0.5,
+     0.78,
+     0.37
+    ],
+    [
+     -10.77,
+     16.78,
+     10.04,
+     -0.64,
+     -0.1,
+     0.76
+    ],
+    [
+     -11.89,
+     20.88,
+     -8.63,
+     -0.56,
+     0.67,
+     -0.48
+    ]
+   ]
+  },
+  {
+   "id": "central-helix",
+   "roles": [
+    "calmodulin_central_helix"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 240,
+   "residues": 28,
+   "centroid": [
+    4.87,
+    1.72,
+    0.7
+   ],
+   "radius": 24.33,
+   "aabb": [
+    [
+     -4.69,
+     -21.46,
+     -12.34
+    ],
+    [
+     12.27,
+     24.06,
+     13.13
+    ]
+   ],
+   "anchors": [
+    [
+     0.64,
+     20.65,
+     10.73,
+     0.33,
+     0.22,
+     0.92
+    ],
+    [
+     5.43,
+     -18.27,
+     -7.52,
+     0.83,
+     0.22,
+     -0.51
+    ],
+    [
+     10.07,
+     2.15,
+     0.07,
+     0.95,
+     0.04,
+     -0.32
+    ],
+    [
+     -3.05,
+     -4.37,
+     -4.48,
+     -0.72,
+     0.58,
+     -0.38
+    ],
+    [
+     10.34,
+     15.97,
+     3.69,
+     0.54,
+     -0.17,
+     0.82
+    ],
+    [
+     4.4,
+     7.64,
+     9.94,
+     -0.06,
+     -0.19,
+     0.98
+    ],
+    [
+     9.31,
+     -7.55,
+     -5.74,
+     0.88,
+     0.06,
+     -0.47
+    ],
+    [
+     2.95,
+     -7.75,
+     3.16,
+     0.48,
+     0.35,
+     0.8
+    ],
+    [
+     0.44,
+     7.06,
+     1.63,
+     -0.89,
+     -0.1,
+     -0.44
+    ],
+    [
+     -1.97,
+     -13.47,
+     -5.93,
+     -0.42,
+     0.65,
+     -0.63
+    ],
+    [
+     3.0,
+     16.47,
+     -0.38,
+     -0.51,
+     -0.69,
+     -0.52
+    ],
+    [
+     4.67,
+     -0.92,
+     -6.94,
+     0.02,
+     0.57,
+     -0.82
+    ]
+   ]
+  },
+  {
+   "id": "c-lobe",
+   "roles": [
+    "calmodulin_c_lobe"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 430,
+   "residues": 55,
+   "centroid": [
+    -1.29,
+    -21.6,
+    -0.19
+   ],
+   "radius": 19.94,
+   "aabb": [
+    [
+     -16.46,
+     -37.75,
+     -15.56
+    ],
+    [
+     15.42,
+     -5.37,
+     13.03
+    ]
+   ],
+   "anchors": [
+    [
+     12.21,
+     -33.48,
+     -1.81,
+     0.45,
+     -0.85,
+     -0.26
+    ],
+    [
+     -9.95,
+     -8.74,
+     3.4,
+     -0.6,
+     0.77,
+     0.23
+    ],
+    [
+     -1.33,
+     -20.51,
+     -13.48,
+     -0.0,
+     -0.28,
+     -0.96
+    ],
+    [
+     -7.11,
+     -29.39,
+     8.16,
+     -0.68,
+     -0.46,
+     0.57
+    ],
+    [
+     1.09,
+     -12.71,
+     11.61,
+     0.36,
+     -0.09,
+     0.93
+    ],
+    [
+     2.35,
+     -22.37,
+     0.11,
+     0.47,
+     0.46,
+     0.75
+    ],
+    [
+     -12.94,
+     -21.65,
+     -1.79,
+     -0.83,
+     -0.48,
+     -0.3
+    ],
+    [
+     4.08,
+     -32.72,
+     7.43,
+     0.43,
+     -0.47,
+     0.77
+    ],
+    [
+     8.09,
+     -25.92,
+     -9.3,
+     0.46,
+     -0.32,
+     -0.83
+    ],
+    [
+     -2.65,
+     -31.97,
+     -1.93,
+     -0.52,
+     -0.7,
+     -0.49
+    ],
+    [
+     -5.72,
+     -18.79,
+     5.73,
+     0.09,
+     -0.17,
+     0.98
+    ],
+    [
+     -1.73,
+     -9.98,
+     -2.42,
+     -0.65,
+     0.7,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "calcium",
+   "roles": [
+    "calcium_ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 4,
+   "atoms": 4,
+   "residues": 4,
+   "centroid": [
+    -3.65,
+    2.86,
+    -0.1
+   ],
+   "radius": 27.06,
+   "aabb": [
+    [
+     -12.19,
+     -22.02,
+     -11.51
+    ],
+    [
+     1.37,
+     29.76,
+     12.25
+    ]
+   ],
+   "anchors": [
+    [
+     -0.94,
+     27.45,
+     -0.81,
+     -0.02,
+     1.0,
+     0.01
+    ],
+    [
+     -2.75,
+     -19.71,
+     -9.2,
+     -0.3,
+     -0.25,
+     -0.92
+    ]
+   ]
+  },
+  {
+   "id": "ethanol",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 2,
+   "residues": 1,
+   "centroid": [
+    -1.0,
+    14.71,
+    0.35
+   ],
+   "radius": 2.64,
+   "aabb": [
+    [
+     -3.11,
+     12.38,
+     -2.1
+    ],
+    [
+     1.1,
+     17.03,
+     2.8
+    ]
+   ],
+   "anchors": [
+    [
+     -1.23,
+     14.26,
+     -0.22,
+     -0.11,
+     -0.87,
+     -0.49
+    ],
+    [
+     -0.78,
+     15.15,
+     0.92,
+     -0.27,
+     -0.79,
+     -0.55
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "CALMODULIN",
+   "polymer": true,
+   "role": "calmodulin_n_lobe"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "CALCIUM ION",
+   "polymer": false,
+   "role": "calcium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "2",
+   "description": "CALCIUM ION",
+   "polymer": false,
+   "role": "calcium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "D",
+   "entity": "2",
+   "description": "CALCIUM ION",
+   "polymer": false,
+   "role": "calcium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "E",
+   "entity": "2",
+   "description": "CALCIUM ION",
+   "polymer": false,
+   "role": "calcium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "F",
+   "entity": "3",
+   "description": "ETHANOL",
+   "polymer": false,
+   "role": "small_molecule"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1136,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 149,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1136,
+  "exposed_atoms": 661,
+  "residues": 149,
+  "chains": 6
+ },
+ "measures": {
+  "height": {
+   "value": 70.7,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 45.3,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -37.7,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 32.9,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 39.0,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "calcium_count": {
+   "value": 4,
+   "unit": "count",
+   "method": "chains in calcium"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    2.259,
+    -2.409,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    48.919
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "calcium-slice",
+   "kind": "slice",
+   "target": [
+    -1.224,
+    -2.414,
+    0.601
+   ],
+   "direction": [
+    0.999,
+    -0.037,
+    -0.01
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    75.577,
+    34.92
+   ],
+   "clip": [
+    0.999,
+    -0.037,
+    -0.01,
+    -1.14
+   ],
+   "ink": "ink/calcium-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    2.259,
+    -2.409,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    48.919
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    1.297,
+    -2.409,
+    -1.297
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    40.187
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    -2.409,
+    0.612
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    34.928
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -0.157,
+    -2.409,
+    -0.157
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    41.319
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    2.259,
+    -2.409,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    48.919
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    1.297,
+    -2.409,
+    -1.297
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    40.187
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    -2.409,
+    0.612
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    34.928
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -0.157,
+    -2.409,
+    -0.157
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    76.335,
+    41.319
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/calcium-slice.svg": "bbe3207c9051bd501fc7adfa0eeed68596699e5f0fca23ff6f7b73a53d9da661",
+  "ink/orbit-0.svg": "6ac7114f46a32bcb6c5be738d4d2a022bd0f1c1643e67495fa2c05fbdf604068",
+  "ink/orbit-1.svg": "1110b39895b887a25f44efc1319b8daa8ef784dc552707ebc3a5f5c6b830e78e",
+  "ink/orbit-2.svg": "ca9568bc13c12f1fc977e09d588c08e879af02f86aae3b43644d68aa8492ef66",
+  "ink/orbit-3.svg": "b3092da646ac339e6240fb317907ba6fd67bae9257518d5a2dc76b13a565efd8",
+  "ink/orbit-4.svg": "354967a77d5ba96ed94d20cb025bbb306dceae52cf9ceed60ee2753474ee6918",
+  "ink/orbit-5.svg": "a7ec7548768650531b70b7b7837c9755bcebcb3f3d2330d242aa6caaecb2b148",
+  "ink/orbit-6.svg": "9d62caf135fb1e31b5835f2a6e67230680ea45d59e5e26feac5f79d534b52c66",
+  "ink/orbit-7.svg": "0169e784e6765a53222f8ddcc1d6ca17007d620c12719b1af3bb53495f67f378",
+  "ink/side.svg": "f69d2cfb3e20e79ed5dace8784aeaa5b30649547e9db6e5e1b2d3cf5a141dc7d",
+  "l0.spk": "bfdcdef907c116dcd4216000a3e79f29a4f074bce3f189d757c6a825fb13332d",
+  "l1.spk": "aa6688c14ea1f73a3afc55ff124fb8972b680571ddcb1e11b2f5464ac6824b7f"
+ }
+}

@@ -1,0 +1,52 @@
+title: Calmodulina
+subtitle: O sensor de cálcio que ativa outras proteínas
+habitat: Dentro das células · em animais, plantas e fungos
+wonder:
+  text: Você tem três genes diferentes para a calmodulina, e os três produzem exatamente a mesma proteína.
+variants:
+  human:
+    label: Humana, com cálcio ligado
+views:
+  side:
+    label: Lateral
+  calcium-slice:
+    label: Corte pelos sítios do cálcio
+parts:
+  n-lobe:
+    name: lobo N
+    note: Segura dois dos quatro íons Ca²⁺
+  central-helix:
+    name: hélice central
+    note: Uma hélice longa que une os dois lobos
+  c-lobe:
+    name: lobo C
+    note: Segura os outros dois íons Ca²⁺
+  calcium:
+    name: íons de cálcio
+    short: Ca²⁺
+    note: 'Cada um fica em uma alça entre duas hélices: uma mão EF'
+  ethanol:
+    name: etanol
+stats:
+  height:
+    label: Comprimento
+  calcium_count:
+    label: Íons Ca²⁺
+tour:
+  dumbbell:
+    title: Um haltere que sente o cálcio
+    text: 'A calmodulina é uma proteína pequena em forma de haltere: dois lobos, o {n-lobe} e o {c-lobe}, unidos por uma longa {central-helix}. Quando um sinal aumenta o nível de cálcio dentro de uma célula, cada lobo capta dois {calcium|íons de cálcio} e muda de forma.'
+  calcium-pockets:
+    title: Dentro dos bolsos do cálcio
+    text: No corte aparecem três dos quatro {calcium|íons Ca²⁺}. Cada um fica em uma alça entre duas hélices, uma forma chamada mão EF, e cada lobo junta duas mãos EF. Ao segurar o cálcio, cada lobo abre um sulco de aminoácidos oleosos, uma área pegajosa que outras proteínas podem agarrar.
+  grabbing-a-target:
+    title: Agarrando um alvo
+    text: Carregando cálcio, a calmodulina encontra seus alvos, como enzimas que ela ativa. Neste cristal a {central-helix} está reta, e os dois lobos ficam bem afastados.
+    predict:
+      question: Como a calmodulina se prende a uma proteína-alvo?
+      options:
+      - Fica reta e toca o alvo com um só lobo
+      - Dobra-se ao meio e envolve o alvo com os dois lobos
+      - Passa o seu cálcio para o alvo
+      - Parte-se em duas metades que trabalham separadas
+      reveal: 'Ela se dobra. O meio da hélice central se desenrola e vira uma dobradiça, então os dois lobos se fecham em volta de uma hélice do alvo como duas mãos, agarrando-a com suas áreas pegajosas. O cálcio fica na calmodulina: é a calmodulina, mudada pelo cálcio, que passa a mensagem adiante.'

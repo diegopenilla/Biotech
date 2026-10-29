@@ -196,6 +196,27 @@
    "palette.labels.lipid",
    "palette.labels.ion",
    "palette.labels.nucleic_acid",
+   "palette.labels.gpcr",
+   "palette.labels.receptor_agonist",
+   "palette.labels.gtpase_domain",
+   "palette.labels.g_alpha_helical",
+   "palette.labels.g_beta",
+   "palette.labels.g_gamma",
+   "palette.labels.lab_addon",
+   "palette.labels.switch_i",
+   "palette.labels.switch_ii",
+   "palette.labels.cancer_hotspot",
+   "palette.labels.guanine_nucleotide",
+   "palette.labels.kinase_small_lobe",
+   "palette.labels.kinase_large_lobe",
+   "palette.labels.kinase_tail",
+   "palette.labels.phosphorylated_residue",
+   "palette.labels.kinase_inhibitor",
+   "palette.labels.phosphorylation_site",
+   "palette.labels.calmodulin_n_lobe",
+   "palette.labels.calmodulin_c_lobe",
+   "palette.labels.calmodulin_central_helix",
+   "palette.labels.calcium_ion",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -333,7 +354,28 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "gpcr": "#3e8e7e",
+   "receptor_agonist": "#e4572e",
+   "gtpase_domain": "#e39a4f",
+   "g_alpha_helical": "#f5cf9f",
+   "g_beta": "#8c86c8",
+   "g_gamma": "#d77a9c",
+   "lab_addon": "#bab3a6",
+   "switch_i": "#3d7cc9",
+   "switch_ii": "#8a55b8",
+   "cancer_hotspot": "#9e1b32",
+   "guanine_nucleotide": "#3f9a63",
+   "kinase_small_lobe": "#8dbbe0",
+   "kinase_large_lobe": "#4a7fb5",
+   "kinase_tail": "#cbc3b5",
+   "phosphorylated_residue": "#f5d547",
+   "kinase_inhibitor": "#ee8a3c",
+   "phosphorylation_site": "#2e8b57",
+   "calmodulin_n_lobe": "#8cc084",
+   "calmodulin_c_lobe": "#4f9a9a",
+   "calmodulin_central_helix": "#c9a0dc",
+   "calcium_ion": "#f2c230"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -381,7 +423,28 @@
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
    "lipid": "⦃Lípídš~~~⦄",
    "ion": "⦃Íóñš~~⦄",
-   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄"
+   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄",
+   "gpcr": "⦃G-pŕóţéíñ-çóúpléd ŕéçépţóŕ~~~~~~~~~~~⦄",
+   "receptor_agonist": "⦃Ágóñíšţ (hóŕmóñé óŕ dŕúg ţháţ šwíţçhéš á ŕéçépţóŕ óñ)~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "gtpase_domain": "⦃GŢPášé dómáíñ (Ŕáš áñd Gα)~~~~~~~~~~~⦄",
+   "g_alpha_helical": "⦃Gα hélíçál dómáíñ~~~~~~~⦄",
+   "g_beta": "⦃Gβ šúbúñíţ~~~~⦄",
+   "g_gamma": "⦃Gγ šúbúñíţ~~~~⦄",
+   "lab_addon": "⦃Láb ádd-óñ (áddéd ţó hélp ţhé çŕýšţál fóŕm)~~~~~~~~~~~~~~~~~~⦄",
+   "switch_i": "⦃Šwíţçh Í~~~~⦄",
+   "switch_ii": "⦃Šwíţçh ÍÍ~~~~⦄",
+   "cancer_hotspot": "⦃Çáñçéŕ-múţáţíóñ hóţšpóţš~~~~~~~~~~⦄",
+   "guanine_nucleotide": "⦃GŢP / GDP (óŕ á lóók-álíké)~~~~~~~~~~~⦄",
+   "kinase_small_lobe": "⦃Kíñášé šmáll lóbé (Ñ-lóbé)~~~~~~~~~~~⦄",
+   "kinase_large_lobe": "⦃Kíñášé láŕgé lóbé (Ç-lóbé)~~~~~~~~~~~⦄",
+   "kinase_tail": "⦃Kíñášé çháíñ ţáílš~~~~~~~~⦄",
+   "phosphorylated_residue": "⦃Phóšphóŕýláţéd ámíñó áçíd~~~~~~~~~~⦄",
+   "kinase_inhibitor": "⦃Íñhíbíţóŕ pépţídé (pšéúdóšúbšţŕáţé)~~~~~~~~~~~~~~⦄",
+   "phosphorylation_site": "⦃Phóšphóŕýláţíóñ šíţé (P-šíţé)~~~~~~~~~~~~⦄",
+   "calmodulin_n_lobe": "⦃Çálmódúlíñ Ñ-lóbé~~~~~~~⦄",
+   "calmodulin_c_lobe": "⦃Çálmódúlíñ Ç-lóbé~~~~~~~⦄",
+   "calmodulin_central_helix": "⦃Çálmódúlíñ çéñţŕál hélíx~~~~~~~~~~⦄",
+   "calcium_ion": "⦃Çálçíúm íóñš (Çá²⁺)~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1020,7 +1083,7 @@
    "id": "calmodulin",
    "number": 133,
    "title": "⦃Çálmódúlíñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1031,7 +1094,8 @@
     "campbell-12e": [
      "11"
     ]
-   }
+   },
+   "thumbnail": "packs/calmodulin/human/ink/side.svg"
   },
   {
    "id": "tubulin",

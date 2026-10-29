@@ -1,0 +1,195 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "calmodulin",
+ "number": 133,
+ "title": "Calmoduline",
+ "subtitle": "Le capteur de calcium qui active d’autres protéines",
+ "types": [
+  {
+   "id": "signaling",
+   "label": "Signalisation cellulaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Vous avez trois gènes différents pour la calmoduline, et tous les trois fabriquent exactement la même protéine.",
+  "fact": "calmodulin_three_genes"
+ },
+ "habitat": "Dans les cellules · chez les animaux, les plantes et les champignons",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "protein-kinase-a",
+   "number": 132,
+   "title": "Protéine kinase A",
+   "status": "locked"
+  },
+  {
+   "id": "adrenaline-receptor",
+   "number": 130,
+   "title": "Récepteur de l’adrénaline",
+   "status": "locked"
+  },
+  {
+   "id": "myosin",
+   "number": 143,
+   "title": "Myosine",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humaine, avec du calcium fixé",
+   "organism": "homo_sapiens",
+   "pdb": "1CLL",
+   "pack": "packs/calmodulin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-lobe",
+   "name": "lobe N",
+   "short": null,
+   "note": "Retient deux des quatre ions Ca²⁺",
+   "label": true,
+   "color": "#8cc084"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice centrale",
+   "short": null,
+   "note": "Une longue hélice qui relie les deux lobes",
+   "label": true,
+   "color": "#c9a0dc"
+  },
+  {
+   "id": "c-lobe",
+   "name": "lobe C",
+   "short": null,
+   "note": "Retient les deux autres ions Ca²⁺",
+   "label": true,
+   "color": "#4f9a9a"
+  },
+  {
+   "id": "calcium",
+   "name": "ions calcium",
+   "short": "Ca²⁺",
+   "note": "Chacun est logé dans une boucle entre deux hélices : une main EF",
+   "label": true,
+   "color": "#f2c230"
+  },
+  {
+   "id": "ethanol",
+   "name": "éthanol",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longueur",
+   "measure": "height",
+   "unit": "nm",
+   "fact": "calmodulin_length"
+  },
+  {
+   "id": "calcium_count",
+   "label": "Ions Ca²⁺",
+   "measure": "calcium_count",
+   "fact": "calmodulin_calcium"
+  }
+ ],
+ "facts": {
+  "calmodulin_calcium": {
+   "value": 4,
+   "unit": "count",
+   "measure": "calcium_count",
+   "statement": "La calmoduline fixe quatre ions Ca²⁺, deux dans chaque lobe, chacun dans une boucle de main EF ; la structure cristalline à 1,7 Å les montre tous les quatre.",
+   "source": {
+    "citation": "Chattopadhyaya R, Meador WE, Means AR, Quiocho FA (1992) Calmodulin structure refined at 1.7 Å resolution. J Mol Biol 228:1177–1192.",
+    "doi": "10.1016/0022-2836(92)90324-D",
+    "pmid": 1474585
+   }
+  },
+  "calmodulin_length": {
+   "value": 65,
+   "unit": "angstrom",
+   "tolerance": 0.1,
+   "statement": "Dans le cristal, la calmoduline a à peu près la forme d’un haltère : elle mesure 65 Å de long au total, et ses deux lobes sont reliés par une hélice α de sept tours.",
+   "source": {
+    "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
+    "doi": "10.1016/0022-2836(88)90608-0",
+    "pmid": 3145979
+   }
+  },
+  "calmodulin_three_genes": {
+   "statement": "Chez les mammifères, trois gènes de calmoduline distincts (non allèles) codent des protéines de calmoduline identiques ; les poissons ont le même système à plusieurs gènes et une seule protéine.",
+   "source": {
+    "citation": "Friedberg F, Rhoads AR (2002) Multiple calmodulin genes in fish. Mol Biol Rep 29:377–382.",
+    "doi": "10.1023/A:1021234131816",
+    "pmid": 12549824
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "calcium-slice",
+   "label": "Coupe à travers les sites du calcium"
+  }
+ ],
+ "tour": [
+  {
+   "id": "dumbbell",
+   "view": "side",
+   "lod": 0,
+   "title": "Un haltère qui détecte le calcium",
+   "text": "La calmoduline est une petite protéine en forme d’haltère : deux lobes, le {n-lobe} et le {c-lobe}, reliés par une longue {central-helix}. Quand un signal fait monter le taux de calcium dans une cellule, chaque lobe capte deux {calcium|ions calcium} et change de forme."
+  },
+  {
+   "id": "calcium-pockets",
+   "view": "calcium-slice",
+   "lod": 0,
+   "title": "Dans les poches à calcium",
+   "text": "Une fois la protéine coupée, trois des quatre {calcium|ions Ca²⁺} apparaissent. Chacun est logé dans une boucle entre deux hélices, une forme appelée main EF, et chaque lobe associe deux mains EF. En fixant le calcium, chaque lobe ouvre un sillon d’acides aminés huileux, une zone collante que d’autres protéines peuvent saisir."
+  },
+  {
+   "id": "grabbing-a-target",
+   "view": "side",
+   "lod": 0,
+   "title": "Saisir une cible",
+   "text": "Chargée de calcium, la calmoduline trouve ses cibles, par exemple des enzymes qu’elle active. Dans ce cristal, l’{central-helix} est droite et les deux lobes sont très éloignés.",
+   "predict": {
+    "question": "Comment la calmoduline s’accroche-t-elle à une protéine cible ?",
+    "options": [
+     "Elle reste droite et touche la cible avec un seul lobe",
+     "Elle se plie en son milieu et enveloppe la cible avec ses deux lobes",
+     "Elle donne son calcium à la cible",
+     "Elle se coupe en deux moitiés qui travaillent séparément"
+    ],
+    "answer": 1,
+    "reveal": "Elle se plie. Le milieu de l’hélice centrale se déroule et forme une charnière, si bien que les deux lobes se referment autour d’une hélice de la cible comme deux mains, en la saisissant avec leurs zones collantes. Le calcium reste sur la calmoduline : c’est la calmoduline, transformée par le calcium, qui transmet le message.",
+    "key": "8acb7f84a3ea"
+   }
+  }
+ ]
+}

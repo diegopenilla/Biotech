@@ -88,7 +88,28 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "gpcr": "#3e8e7e",
+   "receptor_agonist": "#e4572e",
+   "gtpase_domain": "#e39a4f",
+   "g_alpha_helical": "#f5cf9f",
+   "g_beta": "#8c86c8",
+   "g_gamma": "#d77a9c",
+   "lab_addon": "#bab3a6",
+   "switch_i": "#3d7cc9",
+   "switch_ii": "#8a55b8",
+   "cancer_hotspot": "#9e1b32",
+   "guanine_nucleotide": "#3f9a63",
+   "kinase_small_lobe": "#8dbbe0",
+   "kinase_large_lobe": "#4a7fb5",
+   "kinase_tail": "#cbc3b5",
+   "phosphorylated_residue": "#f5d547",
+   "kinase_inhibitor": "#ee8a3c",
+   "phosphorylation_site": "#2e8b57",
+   "calmodulin_n_lobe": "#8cc084",
+   "calmodulin_c_lobe": "#4f9a9a",
+   "calmodulin_central_helix": "#c9a0dc",
+   "calcium_ion": "#f2c230"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -136,7 +157,28 @@
    "small_molecule": "Kleine Moleküle",
    "lipid": "Lipide",
    "ion": "Ionen",
-   "nucleic_acid": "DNA / RNA"
+   "nucleic_acid": "DNA / RNA",
+   "gpcr": "G-Protein-gekoppelter Rezeptor",
+   "receptor_agonist": "Agonist (Hormon oder Arzneistoff, der einen Rezeptor einschaltet)",
+   "gtpase_domain": "GTPase-Domäne (Ras und Gα)",
+   "g_alpha_helical": "Helikale Domäne von Gα",
+   "g_beta": "Gβ-Untereinheit",
+   "g_gamma": "Gγ-Untereinheit",
+   "lab_addon": "Laborzusatz (hilft, den Kristall zu bilden)",
+   "switch_i": "Switch I",
+   "switch_ii": "Switch II",
+   "cancer_hotspot": "Hotspots für Krebsmutationen",
+   "guanine_nucleotide": "GTP / GDP (oder ein Nachahmer)",
+   "kinase_small_lobe": "Kleiner Lappen der Kinase (N-Lappen)",
+   "kinase_large_lobe": "Großer Lappen der Kinase (C-Lappen)",
+   "kinase_tail": "Kettenenden der Kinase",
+   "phosphorylated_residue": "Phosphorylierte Aminosäure",
+   "kinase_inhibitor": "Inhibitorpeptid (Pseudosubstrat)",
+   "phosphorylation_site": "Phosphorylierungsstelle (P-Stelle)",
+   "calmodulin_n_lobe": "N-Lappen des Calmodulins",
+   "calmodulin_c_lobe": "C-Lappen des Calmodulins",
+   "calmodulin_central_helix": "Zentrale Helix des Calmodulins",
+   "calcium_ion": "Calciumionen (Ca²⁺)"
   }
  },
  "entries": [
@@ -775,7 +817,7 @@
    "id": "calmodulin",
    "number": 133,
    "title": "Calmodulin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -786,7 +828,8 @@
     "campbell-12e": [
      "11"
     ]
-   }
+   },
+   "thumbnail": "packs/calmodulin/human/ink/side.svg"
   },
   {
    "id": "tubulin",
