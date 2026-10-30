@@ -1,0 +1,198 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cytochrome-c",
+ "number": 44,
+ "title": "Citocromo c",
+ "subtitle": "La pequeña proteína que une el complejo III con el complejo IV",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "energy",
+   "label": "Energía"
+  }
+ ],
+ "wonder": {
+  "text": "Si se escapa de la mitocondria, esta misma proteína ayuda a ordenar a la célula que se autodestruya.",
+  "fact": "cytochrome_c_apoptosis"
+ },
+ "habitat": "Espacio intermembrana de las mitocondrias",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocondria",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Cresta",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complejo III",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complejo IV",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complejo I",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horse",
+ "variants": [
+  {
+   "id": "horse",
+   "label": "Corazón de caballo",
+   "organism": "equus_caballus",
+   "pdb": "1HRC",
+   "pack": "packs/cytochrome-c/horse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "cadena proteica",
+   "short": null,
+   "note": "104 aminoácidos enrollados alrededor de un grupo hemo",
+   "label": true,
+   "color": "#e8a15a"
+  },
+  {
+   "id": "his18",
+   "name": "histidina 18",
+   "short": "His18",
+   "note": "Sujeta el hierro del hemo por un lado",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "met80",
+   "name": "metionina 80",
+   "short": "Met80",
+   "note": "Sujeta el hierro del hemo por el otro lado",
+   "label": true,
+   "color": "#5a6fc0"
+  },
+  {
+   "id": "heme",
+   "name": "hemo c",
+   "short": null,
+   "note": "Fijado a la proteína por dos enlaces con cisteínas; su hierro lleva el electrón",
+   "label": true,
+   "color": "#a3283c"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "cytochrome_c_hemes",
+   "label": "Grupos hemo",
+   "measure": "cytochrome_c_hemes"
+  }
+ ],
+ "facts": {
+  "cytochrome_c_apoptosis": {
+   "statement": "El citocromo c liberado de las mitocondrias al citosol es necesario, junto con el dATP, para iniciar el programa apoptótico en extractos libres de células; las células en apoptosis liberan citocromo c al citosol.",
+   "source": {
+    "citation": "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157.",
+    "doi": "10.1016/S0092-8674(00)80085-9",
+    "pmid": 8689682
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Corte por el grupo hemo"
+  },
+  {
+   "id": "top",
+   "label": "Desde arriba"
+  }
+ ],
+ "tour": [
+  {
+   "id": "small-ferry",
+   "view": "front",
+   "lod": 0,
+   "title": "Pequeño pero esencial",
+   "text": "El citocromo c es diminuto al lado de los complejos que conecta: una {protein} de 104 aminoácidos alrededor de un {heme}. Vive en el estrecho espacio entre las dos membranas mitocondriales, fuera de la membrana interna donde están los complejos III y IV.",
+   "predict": {
+    "question": "¿Cómo lleva el citocromo c los electrones del complejo III al complejo IV?",
+    "options": [
+     "Por un cable de proteína que une los dos complejos",
+     "Moviéndose entre ellos, un electrón por viaje",
+     "Pasándolos por los lípidos de la membrana",
+     "Convirtiéndolos en ATP"
+    ],
+    "answer": 1,
+    "reveal": "Se mueve. El citocromo c se acopla al complejo III para recoger un electrón, se suelta y se acopla al complejo IV para entregarlo. Un viaje, un electrón: reducir una sola molécula de O₂ a agua requiere cuatro viajes.",
+    "key": "fb1780875af0"
+   }
+  },
+  {
+   "id": "holding-the-iron",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Un hierro sujeto por ambos lados",
+   "text": "Cortado a través del {heme}, visto de canto: la {his18} y la {met80} sujetan su hierro por ambos lados, así que el oxígeno no puede unirse ahí como en la hemoglobina. El hierro solo pasa de Fe³⁺ a Fe²⁺ y vuelve, tomando y devolviendo un electrón."
+  },
+  {
+   "id": "open-edge",
+   "view": "top",
+   "lod": 0,
+   "title": "Un borde al descubierto",
+   "text": "Desde arriba, un borde del {heme} llega a la superficie de la {protein}. Por aquí el citocromo c toca a sus compañeros y el electrón salta de uno a otro."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+title: Citocromo c
+subtitle: La pequeña proteína que une el complejo III con el complejo IV
+habitat: Espacio intermembrana de las mitocondrias
+wonder:
+  text: Si se escapa de la mitocondria, esta misma proteína ayuda a ordenar a la célula que se autodestruya.
+variants:
+  horse:
+    label: Corazón de caballo
+views:
+  front:
+    label: De frente
+  heme-slice:
+    label: Corte por el grupo hemo
+  top:
+    label: Desde arriba
+parts:
+  protein:
+    name: cadena proteica
+    note: 104 aminoácidos enrollados alrededor de un grupo hemo
+  his18:
+    name: histidina 18
+    short: His18
+    note: Sujeta el hierro del hemo por un lado
+  met80:
+    name: metionina 80
+    short: Met80
+    note: Sujeta el hierro del hemo por el otro lado
+  heme:
+    name: hemo c
+    note: Fijado a la proteína por dos enlaces con cisteínas; su hierro lleva el electrón
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+  cytochrome_c_hemes:
+    label: Grupos hemo
+tour:
+  small-ferry:
+    title: Pequeño pero esencial
+    text: 'El citocromo c es diminuto al lado de los complejos que conecta: una {protein} de 104 aminoácidos alrededor de un {heme}. Vive en el estrecho espacio entre las dos membranas mitocondriales, fuera de la membrana interna donde están los complejos III y IV.'
+    predict:
+      question: ¿Cómo lleva el citocromo c los electrones del complejo III al complejo IV?
+      options:
+      - Por un cable de proteína que une los dos complejos
+      - Moviéndose entre ellos, un electrón por viaje
+      - Pasándolos por los lípidos de la membrana
+      - Convirtiéndolos en ATP
+      reveal: 'Se mueve. El citocromo c se acopla al complejo III para recoger un electrón, se suelta y se acopla al complejo IV para entregarlo. Un viaje, un electrón: reducir una sola molécula de O₂ a agua requiere cuatro viajes.'
+  holding-the-iron:
+    title: Un hierro sujeto por ambos lados
+    text: 'Cortado a través del {heme}, visto de canto: la {his18} y la {met80} sujetan su hierro por ambos lados, así que el oxígeno no puede unirse ahí como en la hemoglobina. El hierro solo pasa de Fe³⁺ a Fe²⁺ y vuelve, tomando y devolviendo un electrón.'
+  open-edge:
+    title: Un borde al descubierto
+    text: Desde arriba, un borde del {heme} llega a la superficie de la {protein}. Por aquí el citocromo c toca a sus compañeros y el electrón salta de uno a otro.

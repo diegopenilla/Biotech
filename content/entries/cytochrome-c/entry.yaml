@@ -1,0 +1,65 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: cytochrome-c
+title: "Cytochrome c"
+subtitle: "The small protein that links complex III to complex IV"
+types: [transport, energy]
+wonder:
+  text: "Leaked out of the mitochondrion, the same protein helps tell a cell to self-destruct."
+  fact: cytochrome_c_apoptosis
+habitat: "Intermembrane space of mitochondria"
+zoom_trail: [cell, mitochondrion, crista]
+related: [complex-iii, complex-iv, complex-i, hemoglobin]
+
+default_variant: horse
+variants:
+  horse: { label: "Horse heart" }
+
+parts:
+  protein: { name: "protein chain", note: "104 amino acids wrapped around one heme" }
+  his18: { name: "histidine 18", short: "His18", note: "Holds the heme iron from one side" }
+  met80: { name: "methionine 80", short: "Met80", note: "Holds the heme iron from the other side" }
+  heme: { name: "heme c", note: "Bolted to the protein by two bonds to cysteines; its iron carries the electron" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Heme groups", measure: cytochrome_c_hemes }
+
+default_view: front
+tour:
+  - id: small-ferry
+    view: front
+    lod: 0
+    title: "Small but essential"
+    text: >-
+      Cytochrome c is tiny next to the complexes it links: one {protein} of
+      104 amino acids around one {heme}. It lives in the narrow space between
+      the two mitochondrial membranes, outside the inner membrane where
+      complexes III and IV sit.
+    predict:
+      question: "How does cytochrome c get electrons from complex III to complex IV?"
+      options: ["Through a protein wire joining the two complexes", "By moving between them, one electron per trip", "By passing them through the membrane lipids", "By turning them into ATP"]
+      answer: 1
+      reveal: >-
+        It moves. Cytochrome c docks on complex III to pick up one electron,
+        leaves, and docks on complex IV to hand it over. One trip, one
+        electron: reducing a single O₂ molecule to water takes four trips.
+  - id: holding-the-iron
+    view: heme-slice
+    lod: 0
+    title: "An iron held on both sides"
+    text: >-
+      Sliced across the {heme}, seen edge-on: {his18} and {met80} hold its
+      iron from either side, so oxygen cannot bind there as it does in
+      hemoglobin. The iron just switches between Fe³⁺ and Fe²⁺, taking and
+      giving back one electron.
+  - id: open-edge
+    view: top
+    lod: 0
+    title: "One edge open"
+    text: >-
+      From above, one edge of the {heme} reaches the surface of the
+      {protein}. Here cytochrome c touches its partners, and the electron
+      jumps across.

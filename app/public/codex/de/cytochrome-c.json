@@ -1,0 +1,198 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cytochrome-c",
+ "number": 44,
+ "title": "Cytochrom c",
+ "subtitle": "Das kleine Protein, das Komplex III mit Komplex IV verbindet",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "energy",
+   "label": "Energie"
+  }
+ ],
+ "wonder": {
+  "text": "Gelangt es aus dem Mitochondrium, hilft dasselbe Protein, der Zelle die Selbstzerstörung zu befehlen.",
+  "fact": "cytochrome_c_apoptosis"
+ },
+ "habitat": "Intermembranraum der Mitochondrien",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrium",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Komplex III",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Komplex IV",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Komplex I",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horse",
+ "variants": [
+  {
+   "id": "horse",
+   "label": "Pferdeherz",
+   "organism": "equus_caballus",
+   "pdb": "1HRC",
+   "pack": "packs/cytochrome-c/horse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "Proteinkette",
+   "short": null,
+   "note": "104 Aminosäuren, um ein Häm gewickelt",
+   "label": true,
+   "color": "#e8a15a"
+  },
+  {
+   "id": "his18",
+   "name": "Histidin 18",
+   "short": "His18",
+   "note": "Hält das Häm-Eisen von einer Seite",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "met80",
+   "name": "Methionin 80",
+   "short": "Met80",
+   "note": "Hält das Häm-Eisen von der anderen Seite",
+   "label": true,
+   "color": "#5a6fc0"
+  },
+  {
+   "id": "heme",
+   "name": "Häm c",
+   "short": null,
+   "note": "Über zwei Bindungen an Cysteine fest mit dem Protein verbunden; sein Eisen trägt das Elektron",
+   "label": true,
+   "color": "#a3283c"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "cytochrome_c_hemes",
+   "label": "Hämgruppen",
+   "measure": "cytochrome_c_hemes"
+  }
+ ],
+ "facts": {
+  "cytochrome_c_apoptosis": {
+   "statement": "Aus Mitochondrien ins Cytosol freigesetztes Cytochrom c ist zusammen mit dATP nötig, um in zellfreien Extrakten das Apoptoseprogramm zu starten; Zellen in Apoptose setzen Cytochrom c in ihr Cytosol frei.",
+   "source": {
+    "citation": "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157.",
+    "doi": "10.1016/S0092-8674(00)80085-9",
+    "pmid": 8689682
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vorderansicht"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Schnitt durch das Häm"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  }
+ ],
+ "tour": [
+  {
+   "id": "small-ferry",
+   "view": "front",
+   "lod": 0,
+   "title": "Klein, aber unverzichtbar",
+   "text": "Cytochrom c ist winzig neben den Komplexen, die es verbindet: eine {protein} aus 104 Aminosäuren um ein {heme}. Es lebt im schmalen Raum zwischen den beiden Mitochondrienmembranen, außerhalb der inneren Membran, in der die Komplexe III und IV sitzen.",
+   "predict": {
+    "question": "Wie bringt Cytochrom c Elektronen von Komplex III zu Komplex IV?",
+    "options": [
+     "Durch einen Proteindraht, der beide Komplexe verbindet",
+     "Es pendelt zwischen ihnen, ein Elektron pro Fahrt",
+     "Es leitet sie durch die Lipide der Membran",
+     "Es verwandelt sie in ATP"
+    ],
+    "answer": 1,
+    "reveal": "Es pendelt. Cytochrom c dockt an Komplex III an, um ein Elektron aufzunehmen, löst sich und dockt an Komplex IV an, um es abzugeben. Eine Fahrt, ein Elektron: Um ein einziges O₂-Molekül zu Wasser zu reduzieren, braucht es vier Fahrten.",
+    "key": "fb1780875af0"
+   }
+  },
+  {
+   "id": "holding-the-iron",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Ein Eisen, von beiden Seiten gehalten",
+   "text": "Quer durch das {heme} geschnitten und von der Kante gesehen: {his18} und {met80} halten sein Eisen von beiden Seiten, sodass Sauerstoff dort nicht binden kann wie im Hämoglobin. Das Eisen wechselt nur zwischen Fe³⁺ und Fe²⁺ und nimmt dabei ein Elektron auf und gibt es wieder ab."
+  },
+  {
+   "id": "open-edge",
+   "view": "top",
+   "lod": 0,
+   "title": "Eine offene Kante",
+   "text": "Von oben gesehen reicht eine Kante des {heme|Häms c} bis an die Oberfläche der {protein}. Hier berührt Cytochrom c seine Partner, und das Elektron springt hinüber."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+title: Cytochrom c
+subtitle: Das kleine Protein, das Komplex III mit Komplex IV verbindet
+habitat: Intermembranraum der Mitochondrien
+wonder:
+  text: Gelangt es aus dem Mitochondrium, hilft dasselbe Protein, der Zelle die Selbstzerstörung zu befehlen.
+variants:
+  horse:
+    label: Pferdeherz
+views:
+  front:
+    label: Vorderansicht
+  heme-slice:
+    label: Schnitt durch das Häm
+  top:
+    label: Von oben
+parts:
+  protein:
+    name: Proteinkette
+    note: 104 Aminosäuren, um ein Häm gewickelt
+  his18:
+    name: Histidin 18
+    short: His18
+    note: Hält das Häm-Eisen von einer Seite
+  met80:
+    name: Methionin 80
+    short: Met80
+    note: Hält das Häm-Eisen von der anderen Seite
+  heme:
+    name: Häm c
+    note: Über zwei Bindungen an Cysteine fest mit dem Protein verbunden; sein Eisen trägt das Elektron
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+  cytochrome_c_hemes:
+    label: Hämgruppen
+tour:
+  small-ferry:
+    title: Klein, aber unverzichtbar
+    text: 'Cytochrom c ist winzig neben den Komplexen, die es verbindet: eine {protein} aus 104 Aminosäuren um ein {heme}. Es lebt im schmalen Raum zwischen den beiden Mitochondrienmembranen, außerhalb der inneren Membran, in der die Komplexe III und IV sitzen.'
+    predict:
+      question: Wie bringt Cytochrom c Elektronen von Komplex III zu Komplex IV?
+      options:
+      - Durch einen Proteindraht, der beide Komplexe verbindet
+      - Es pendelt zwischen ihnen, ein Elektron pro Fahrt
+      - Es leitet sie durch die Lipide der Membran
+      - Es verwandelt sie in ATP
+      reveal: 'Es pendelt. Cytochrom c dockt an Komplex III an, um ein Elektron aufzunehmen, löst sich und dockt an Komplex IV an, um es abzugeben. Eine Fahrt, ein Elektron: Um ein einziges O₂-Molekül zu Wasser zu reduzieren, braucht es vier Fahrten.'
+  holding-the-iron:
+    title: Ein Eisen, von beiden Seiten gehalten
+    text: 'Quer durch das {heme} geschnitten und von der Kante gesehen: {his18} und {met80} halten sein Eisen von beiden Seiten, sodass Sauerstoff dort nicht binden kann wie im Hämoglobin. Das Eisen wechselt nur zwischen Fe³⁺ und Fe²⁺ und nimmt dabei ein Elektron auf und gibt es wieder ab.'
+  open-edge:
+    title: Eine offene Kante
+    text: Von oben gesehen reicht eine Kante des {heme|Häms c} bis an die Oberfläche der {protein}. Hier berührt Cytochrom c seine Partner, und das Elektron springt hinüber.

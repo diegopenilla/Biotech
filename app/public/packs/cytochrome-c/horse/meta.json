@@ -1,0 +1,766 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "cytochrome-c/horse",
+ "entry": "cytochrome-c",
+ "variant": "horse",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   46.715,
+   23.25,
+   5.618
+  ],
+  "source_rotation": [
+   [
+    0.117166,
+    0.309089,
+    -0.943788
+   ],
+   [
+    -0.447697,
+    0.86473,
+    0.227618
+   ],
+   [
+    0.886476,
+    0.395862,
+    0.239695
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1HRC",
+  "title": "HIGH-RESOLUTION THREE-DIMENSIONAL STRUCTURE OF HORSE HEART CYTOCHROME C",
+  "organism": "equus_caballus",
+  "method": "x-ray diffraction",
+  "resolution": 1.9,
+  "doi": "10.1016/0022-2836(90)90200-6",
+  "citation_title": "High-resolution three-dimensional structure of horse heart cytochrome c.",
+  "journal": "J.Mol.Biol.",
+  "year": 1990,
+  "revision_date": "2026-08-12",
+  "sha256": "ed598e84371eef6fdec767396b53196e5b1505845b821f755bbb53a3c6f37ca9",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1HRC",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "heme_histidine",
+  "heme_c",
+  "cytochrome_c",
+  "heme_methionine"
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "roles": [
+    "cytochrome_c"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 808,
+   "residues": 103,
+   "centroid": [
+    -0.03,
+    -0.42,
+    -0.03
+   ],
+   "radius": 22.56,
+   "aabb": [
+    [
+     -17.36,
+     -16.4,
+     -20.5
+    ],
+    [
+     20.65,
+     16.02,
+     18.35
+    ]
+   ],
+   "anchors": [
+    [
+     -13.81,
+     14.15,
+     -5.39,
+     -0.53,
+     0.81,
+     -0.25
+    ],
+    [
+     14.43,
+     -13.81,
+     7.51,
+     0.56,
+     -0.63,
+     0.54
+    ],
+    [
+     -8.39,
+     -3.16,
+     16.7,
+     -0.73,
+     -0.1,
+     0.68
+    ],
+    [
+     4.68,
+     -2.13,
+     -13.5,
+     0.21,
+     -0.14,
+     -0.97
+    ],
+    [
+     9.99,
+     11.52,
+     3.56,
+     0.64,
+     0.77,
+     0.03
+    ],
+    [
+     -12.78,
+     -5.89,
+     -3.31,
+     -0.79,
+     -0.6,
+     -0.14
+    ],
+    [
+     -8.91,
+     10.44,
+     9.29,
+     -0.55,
+     0.55,
+     0.63
+    ],
+    [
+     -0.28,
+     -9.8,
+     5.74,
+     -0.11,
+     -0.98,
+     0.16
+    ],
+    [
+     16.82,
+     -0.5,
+     4.25,
+     0.95,
+     0.25,
+     0.18
+    ],
+    [
+     2.47,
+     10.2,
+     -7.96,
+     0.46,
+     0.78,
+     -0.42
+    ],
+    [
+     8.12,
+     -14.52,
+     -4.03,
+     0.1,
+     -0.95,
+     -0.3
+    ],
+    [
+     1.56,
+     2.85,
+     9.62,
+     0.53,
+     -0.04,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "his18",
+   "roles": [
+    "heme_histidine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 10,
+   "residues": 1,
+   "centroid": [
+    1.85,
+    4.63,
+    5.04
+   ],
+   "radius": 5.02,
+   "aabb": [
+    [
+     -1.88,
+     1.99,
+     0.53
+    ],
+    [
+     5.19,
+     7.63,
+     9.42
+    ]
+   ],
+   "anchors": [
+    [
+     3.77,
+     3.9,
+     8.0,
+     0.63,
+     -0.06,
+     0.78
+    ]
+   ]
+  },
+  {
+   "id": "met80",
+   "roles": [
+    "heme_methionine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 8,
+   "residues": 1,
+   "centroid": [
+    0.77,
+    8.01,
+    -3.26
+   ],
+   "radius": 5.6,
+   "aabb": [
+    [
+     -2.44,
+     2.63,
+     -6.53
+    ],
+    [
+     3.92,
+     12.0,
+     -0.38
+    ]
+   ],
+   "anchors": [
+    [
+     2.04,
+     4.51,
+     -3.07,
+     0.97,
+     0.02,
+     0.22
+    ],
+    [
+     -0.8,
+     10.36,
+     -3.36,
+     0.28,
+     0.94,
+     -0.2
+    ],
+    [
+     1.23,
+     9.31,
+     -5.11,
+     0.4,
+     0.88,
+     -0.26
+    ],
+    [
+     1.19,
+     7.14,
+     -2.58,
+     0.55,
+     0.8,
+     -0.25
+    ],
+    [
+     0.79,
+     5.45,
+     -2.15,
+     0.95,
+     0.04,
+     0.3
+    ],
+    [
+     -0.06,
+     8.04,
+     -2.85,
+     0.4,
+     0.86,
+     -0.31
+    ],
+    [
+     0.34,
+     9.49,
+     -2.95,
+     0.41,
+     0.9,
+     -0.15
+    ],
+    [
+     1.43,
+     9.76,
+     -4.0,
+     0.43,
+     0.88,
+     -0.21
+    ]
+   ]
+  },
+  {
+   "id": "heme",
+   "roles": [
+    "heme_c"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 43,
+   "residues": 1,
+   "centroid": [
+    -0.03,
+    5.41,
+    -0.03
+   ],
+   "radius": 9.36,
+   "aabb": [
+    [
+     -8.55,
+     -1.91,
+     -4.49
+    ],
+    [
+     8.15,
+     12.38,
+     3.03
+    ]
+   ],
+   "anchors": [
+    [
+     -7.13,
+     2.77,
+     1.47,
+     -0.56,
+     -0.81,
+     0.17
+    ],
+    [
+     5.41,
+     10.5,
+     0.42,
+     0.59,
+     0.8,
+     -0.11
+    ],
+    [
+     -1.11,
+     10.39,
+     0.8,
+     0.28,
+     0.96,
+     0.06
+    ],
+    [
+     6.27,
+     7.33,
+     0.38,
+     0.75,
+     0.63,
+     -0.19
+    ],
+    [
+     -4.98,
+     2.73,
+     0.54,
+     0.52,
+     -0.69,
+     -0.5
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "CYTOCHROME C",
+   "polymer": true,
+   "role": "cytochrome_c"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "HEME C",
+   "polymer": false,
+   "role": "heme_c"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 869,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 106,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 869,
+  "exposed_atoms": 419,
+  "residues": 106,
+  "chains": 2
+ },
+ "measures": {
+  "height": {
+   "value": 32.4,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 38.8,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -16.4,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 16.0,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 23.4,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "cytochrome_c_hemes": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in heme"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    1.688,
+    -0.449,
+    -0.207
+   ],
+   "direction": [
+    0.261,
+    0.652,
+    0.712
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    41.416,
+    40.379
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "heme-slice",
+   "kind": "slice",
+   "target": [
+    3.0,
+    0.088,
+    -1.071
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    34.408,
+    41.957
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    3.0
+   ],
+   "ink": "ink/heme-slice.svg"
+  },
+  {
+   "id": "top",
+   "kind": "elevation",
+   "target": [
+    1.641,
+    0.0,
+    -1.071
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    41.957,
+    41.049
+   ],
+   "clip": null,
+   "ink": "ink/top.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    1.641,
+    -0.192,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    41.049
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.344,
+    -0.192,
+    -0.344
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    42.907
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    -0.192,
+    -1.071
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    41.957
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.282,
+    -0.192,
+    0.282
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    38.684
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    1.641,
+    -0.192,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    41.049
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.344,
+    -0.192,
+    -0.344
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    42.907
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    -0.192,
+    -1.071
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    41.957
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.282,
+    -0.192,
+    0.282
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    35.012,
+    38.684
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/front.svg": "4e9775f7e06c41eb39251d8336a87f0e9d150b53cf9968b54b3e870d81e2b9dc",
+  "ink/heme-slice.svg": "6294e27e2e0082531f6df9f724133c028b8f7bc38b4e68e6808f34181f768e8a",
+  "ink/orbit-0.svg": "9836393e482da8b01373b6c9eb178961a0d631cb02011c29132ca4e1c5aab1df",
+  "ink/orbit-1.svg": "7f95069881c4ad4190eb4af8526fd3767f51e646b4014f4f67860d58721e658b",
+  "ink/orbit-2.svg": "12145b6a1773eff9d5bbfca27e56b151eb5d5fa3d2af9f9670d1160f92947df4",
+  "ink/orbit-3.svg": "3c0efea4ffdf0d939c3bc45e1313c0ab6208ccbd7caa8bd0c11e22b9ca273e2d",
+  "ink/orbit-4.svg": "4470de3e8d526b9fd459b6622ff9676621a38d741353046a0a246ac4b001d653",
+  "ink/orbit-5.svg": "96ba15e03863e3633331d003f8a4c9ccab592ae214b152e3a357f67d6091e06e",
+  "ink/orbit-6.svg": "8f1178bd976bc7b224538921894490c4cb14dc22f6be9b941456e71b5a432907",
+  "ink/orbit-7.svg": "f819dabd1b63f3fc0c360c257a33cba0503897969315cf85987df8e57b81eca7",
+  "ink/top.svg": "64ba52168516748c6cbd6618d14a195f983f0fc4a0dc2dbc07235776fc1a4d39",
+  "l0.spk": "2ff06ba7e3a4657fd694332a5c3d7c5fe771151ea983faa78664cef88f0f840e",
+  "l1.spk": "db6069c20171706ac4b114737f55ab942c4435f9a0621fa6cc70ceb3a15ceec9"
+ }
+}
