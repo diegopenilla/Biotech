@@ -203,6 +203,13 @@
    "palette.labels.npa_motif",
    "palette.labels.channel_gate",
    "palette.labels.potassium_ion",
+   "palette.labels.pump_membrane_domain",
+   "palette.labels.pump_nucleotide_domain",
+   "palette.labels.pump_phosphorylation_domain",
+   "palette.labels.pump_actuator_domain",
+   "palette.labels.pump_beta",
+   "palette.labels.pump_gamma",
+   "palette.labels.phosphate_mimic",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -347,7 +354,14 @@
    "selectivity_filter": "#f2b134",
    "npa_motif": "#e0663a",
    "channel_gate": "#5aa36b",
-   "potassium_ion": "#7b4fb5"
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -402,7 +416,14 @@
    "selectivity_filter": "⦃Šéléçţívíţý fílţéŕ~~~~~~~~⦄",
    "npa_motif": "⦃ÑPÁ móţífš (áqúápóŕíñ)~~~~~~~~~⦄",
    "channel_gate": "⦃Çháññél gáţé (íññéŕ hélíx çŕóššíñg)~~~~~~~~~~~~~~⦄",
-   "potassium_ion": "⦃Póţáššíúm íóñš (K⁺), óŕ Ŕb⁺ íñ ţhéíŕ pláçé~~~~~~~~~~~~~~~~~⦄"
+   "potassium_ion": "⦃Póţáššíúm íóñš (K⁺), óŕ Ŕb⁺ íñ ţhéíŕ pláçé~~~~~~~~~~~~~~~~~⦄",
+   "pump_membrane_domain": "⦃Púmp mémbŕáñé dómáíñ (α šúbúñíţ)~~~~~~~~~~~~~⦄",
+   "pump_nucleotide_domain": "⦃Ñúçléóţídé-bíñdíñg (Ñ) dómáíñ~~~~~~~~~~~~⦄",
+   "pump_phosphorylation_domain": "⦃Phóšphóŕýláţíóñ (P) dómáíñ~~~~~~~~~~~⦄",
+   "pump_actuator_domain": "⦃Áçţúáţóŕ (Á) dómáíñ~~~~~~~~⦄",
+   "pump_beta": "⦃Púmp β šúbúñíţ~~~~~~⦄",
+   "pump_gamma": "⦃Púmp γ šúbúñíţ (FXÝD)~~~~~~~~~⦄",
+   "phosphate_mimic": "⦃Phóšpháţé šţáñd-íñ (MgF₄²⁻)~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -823,7 +844,7 @@
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "⦃Šódíúm–póţáššíúm púmp~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -832,9 +853,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg"
   },
   {
    "id": "cftr",

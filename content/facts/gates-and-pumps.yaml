@@ -15,7 +15,7 @@ facts:
   kcsa_four_subunits:
     value: 4
     unit: count
-    measure: subunits
+    measure: kcsa_subunits
     statement: >-
       In the KcsA potassium channel, four identical subunits form an inverted teepee, or
       cone, that holds the selectivity filter at the outer end of the pore; the filter is
@@ -33,3 +33,35 @@ facts:
       citation: "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42."
       doi: "10.1038/35102000"
       pmid: 11689935
+
+  nak_pump_atp_share:
+    statement: "At rest, the Na⁺,K⁺-ATPase uses up about a third of all the ATP the body makes."
+    source:
+      citation: "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach."
+      url: "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+
+  nak_subunits:
+    value: 3
+    unit: count
+    measure: pump_subunits
+    statement: >-
+      The pig kidney Na⁺,K⁺-ATPase crystallized as an α subunit with a β and a γ subunit,
+      which sit against its membrane helices αM7/αM10 and αM9.
+    source:
+      citation: "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049."
+      doi: "10.1038/nature06419"
+      pmid: 18075585
+
+  nak_occluded_ions:
+    value: 2
+    unit: count
+    measure: potassium_sites
+    statement: >-
+      Two rubidium ions, standing in for potassium, are bound in an occluded state in the
+      membrane part of the α subunit; each cycle of ATP hydrolysis exchanges three Na⁺ for
+      two K⁺ across the plasma membrane.
+    source:
+      citation: "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049."
+      doi: "10.1038/nature06419"
+      pmid: 18075585
+

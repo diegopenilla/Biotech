@@ -95,7 +95,14 @@
    "selectivity_filter": "#f2b134",
    "npa_motif": "#e0663a",
    "channel_gate": "#5aa36b",
-   "potassium_ion": "#7b4fb5"
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -150,7 +157,14 @@
    "selectivity_filter": "Filtro de selectividad",
    "npa_motif": "Motivos NPA (acuaporina)",
    "channel_gate": "Compuerta del canal (cruce de las hélices internas)",
-   "potassium_ion": "Iones de potasio (K⁺), o Rb⁺ en su lugar"
+   "potassium_ion": "Iones de potasio (K⁺), o Rb⁺ en su lugar",
+   "pump_membrane_domain": "Dominio de membrana de la bomba (subunidad α)",
+   "pump_nucleotide_domain": "Dominio de unión a nucleótidos (N)",
+   "pump_phosphorylation_domain": "Dominio de fosforilación (P)",
+   "pump_actuator_domain": "Dominio actuador (A)",
+   "pump_beta": "Subunidad β de la bomba",
+   "pump_gamma": "Subunidad γ de la bomba (FXYD)",
+   "phosphate_mimic": "Sustituto del fosfato (MgF₄²⁻)"
   }
  },
  "entries": [
@@ -571,7 +585,7 @@
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "Bomba sodio-potasio",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -580,9 +594,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg"
   },
   {
    "id": "cftr",

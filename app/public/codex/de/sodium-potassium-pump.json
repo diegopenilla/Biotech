@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sodium-potassium-pump",
+ "number": 112,
+ "title": "Natrium-Kalium-Pumpe",
+ "subtitle": "Die ATP-getriebene Pumpe, die Natrium aus Zellen hinaus- und Kalium hineinbefördert",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  }
+ ],
+ "wonder": {
+  "text": "In Ruhe verbraucht dein Körper etwa ein Drittel seines gesamten ATP für diese Pumpe.",
+  "fact": "nak_pump_atp_share"
+ },
+ "habitat": "Äußere Membran (Plasmamembran) tierischer Zellen",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Kaliumkanal",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Natriumkanal",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "pig",
+ "variants": [
+  {
+   "id": "pig",
+   "label": "Schweineniere",
+   "organism": "sus_scrofa",
+   "pdb": "3B8E",
+   "pack": "packs/sodium-potassium-pump/pig/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "membrane-domain",
+   "name": "Membrandomäne",
+   "short": null,
+   "note": "Die zehn Membranhelices der α-Untereinheit; zwischen ihnen liegen die Ionenbindestellen",
+   "label": true,
+   "color": "#5fa8a0"
+  },
+  {
+   "id": "nucleotide-domain",
+   "name": "Nukleotidbindungsdomäne",
+   "short": "N-Domäne",
+   "note": "Bindet ATP",
+   "label": true,
+   "color": "#d9644f"
+  },
+  {
+   "id": "phosphorylation-domain",
+   "name": "Phosphorylierungsdomäne",
+   "short": "P-Domäne",
+   "note": "Übernimmt das letzte Phosphat des ATP auf Aspartat 369",
+   "label": true,
+   "color": "#6c8fd1"
+  },
+  {
+   "id": "actuator-domain",
+   "name": "Aktuatordomäne",
+   "short": "A-Domäne",
+   "note": "Entfernt dieses Phosphat wieder und setzt die Pumpe zurück",
+   "label": true,
+   "color": "#e2a650"
+  },
+  {
+   "id": "beta",
+   "name": "β-Untereinheit",
+   "short": null,
+   "note": "Die Pumpe braucht sie, um zu arbeiten; hier ist nur ihre Membranhelix modelliert",
+   "label": true,
+   "color": "#9cc069"
+  },
+  {
+   "id": "gamma",
+   "name": "γ-Untereinheit",
+   "short": null,
+   "note": "Ein kleines Hilfsprotein (FXYD2) neben den Membranhelices der α-Untereinheit",
+   "label": true,
+   "color": "#d79ac8"
+  },
+  {
+   "id": "potassium-sites",
+   "name": "K⁺-Bindestellen",
+   "short": null,
+   "note": "Zwei Rb⁺-Ionen anstelle von K⁺, eingeschlossen in der Membrandomäne",
+   "label": true,
+   "color": "#7b4fb5"
+  },
+  {
+   "id": "phosphate-site",
+   "name": "Phosphat-Ersatz",
+   "short": null,
+   "note": "MgF₄²⁻ an Aspartat 369, anstelle des Phosphats aus dem ATP",
+   "label": true,
+   "color": "#f3d13c"
+  },
+  {
+   "id": "other-ions",
+   "name": "weitere Ionen",
+   "short": null,
+   "note": "Ein Mg²⁺-Ion und ein drittes Rb⁺, außerhalb der Ionenbindestellen",
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "lipid",
+   "name": "Lipid",
+   "short": null,
+   "note": "Ein Phosphatidylcholin-Molekül aus der Membran",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "alpha",
+   "parts": [
+    "membrane-domain",
+    "nucleotide-domain",
+    "phosphorylation-domain",
+    "actuator-domain"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Untereinheiten",
+   "measure": "pump_subunits",
+   "fact": "nak_subunits"
+  },
+  {
+   "id": "potassium_sites",
+   "label": "Besetzte K⁺-Bindestellen",
+   "measure": "potassium_sites",
+   "fact": "nak_occluded_ions"
+  }
+ ],
+ "facts": {
+  "nak_occluded_ions": {
+   "value": 2,
+   "unit": "count",
+   "measure": "potassium_sites",
+   "statement": "Zwei Rubidiumionen, stellvertretend für Kalium, sind in einem okkludierten Zustand im Membranteil der α-Untereinheit gebunden; jeder Zyklus der ATP-Hydrolyse tauscht drei Na⁺ gegen zwei K⁺ über die Plasmamembran aus.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  },
+  "nak_pump_atp_share": {
+   "statement": "In Ruhe verbraucht die Na⁺,K⁺-ATPase etwa ein Drittel des gesamten ATP, das der Körper bildet.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+   }
+  },
+  "nak_subunits": {
+   "value": 3,
+   "unit": "count",
+   "measure": "pump_subunits",
+   "statement": "Die Na⁺,K⁺-ATPase aus Schweineniere kristallisierte als α-Untereinheit mit einer β- und einer γ-Untereinheit, die an ihren Membranhelices αM7/αM10 und αM9 anliegen.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "ion-slice",
+   "label": "Schnitt durch die Ionenbindestellen"
+  }
+ ],
+ "tour": [
+  {
+   "id": "many-parts",
+   "view": "side",
+   "lod": 0,
+   "title": "Eine Maschine, viele Teile",
+   "text": "Die Natrium-Kalium-Pumpe sitzt in der äußeren Membran tierischer Zellen, die Außenseite der Zelle oben. Ihre große α-Untereinheit durchquert die Membran mit ihrer {membrane-domain} und lässt drei Domänen in die Zelle hängen: die {nucleotide-domain}, die {phosphorylation-domain} und die {actuator-domain}. Die kleine {beta} und die {gamma} liegen neben ihren Membranhelices.",
+   "predict": {
+    "question": "Ein offener Kanal verbindet beide Seiten der Membran gleichzeitig. Und eine Pumpe?",
+    "options": [
+     "Sie ist auch zu beiden Seiten offen, mit einem Motor, der die Ionen schiebt",
+     "Sie ist nie zu beiden Seiten gleichzeitig offen",
+     "Sie ist nur zu beiden Seiten offen, solange ATP gebunden ist",
+     "Sie hat überhaupt keine Tore"
+    ],
+    "answer": 1,
+    "reveal": "Nie beide gleichzeitig. Eine Pumpe hat zwei Tore, und eines schließt sich immer, bevor das andere aufgeht. Wären beide zugleich offen, würden die Ionen ihrem Gefälle folgend zurückströmen, und die Arbeit der Pumpe wäre verloren. In dieser Struktur sind beide Tore geschlossen, und zwei K⁺-Stellvertreter sind darin eingeschlossen.",
+    "key": "53a509eea5e8"
+   }
+  },
+  {
+   "id": "locked-in",
+   "view": "ion-slice",
+   "lod": 0,
+   "title": "Zwei Ionen, eingeschlossen",
+   "text": "Schnitt durch die Ionenbindestellen in der Mitte der Membran. Zwei {potassium-sites|Rb⁺-Ionen}, stellvertretend für K⁺, sitzen zwischen den Membranhelices fest, beide Tore geschlossen: Es gibt keinen offenen Weg zu irgendeiner Seite. Dieser eingeschlossene Zustand liegt zwischen der Aufnahme von K⁺ außerhalb der Zelle und seiner Abgabe im Inneren."
+  },
+  {
+   "id": "three-out-two-in",
+   "view": "side",
+   "lod": 0,
+   "title": "Drei hinaus, zwei hinein",
+   "text": "Jeder Zyklus verbraucht ein ATP. Die {nucleotide-domain} bindet es, und sein letztes Phosphat geht auf ein Aspartat in der {phosphorylation-domain} über, wo in dieser Struktur ein {phosphate-site} sitzt. Die Pumpe ändert ihre Form, bringt 3 Na⁺ hinaus und 2 K⁺ hinein, beide gegen ihr Gefälle, und die {actuator-domain} entfernt das Phosphat, damit alles von vorn beginnt."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+title: Natrium-Kalium-Pumpe
+subtitle: Die ATP-getriebene Pumpe, die Natrium aus Zellen hinaus- und Kalium hineinbefördert
+habitat: Äußere Membran (Plasmamembran) tierischer Zellen
+wonder:
+  text: In Ruhe verbraucht dein Körper etwa ein Drittel seines gesamten ATP für diese Pumpe.
+variants:
+  pig:
+    label: Schweineniere
+views:
+  side:
+    label: Seitenansicht
+  ion-slice:
+    label: Schnitt durch die Ionenbindestellen
+parts:
+  membrane-domain:
+    name: Membrandomäne
+    note: Die zehn Membranhelices der α-Untereinheit; zwischen ihnen liegen die Ionenbindestellen
+  nucleotide-domain:
+    name: Nukleotidbindungsdomäne
+    short: N-Domäne
+    note: Bindet ATP
+  phosphorylation-domain:
+    name: Phosphorylierungsdomäne
+    short: P-Domäne
+    note: Übernimmt das letzte Phosphat des ATP auf Aspartat 369
+  actuator-domain:
+    name: Aktuatordomäne
+    short: A-Domäne
+    note: Entfernt dieses Phosphat wieder und setzt die Pumpe zurück
+  beta:
+    name: β-Untereinheit
+    note: Die Pumpe braucht sie, um zu arbeiten; hier ist nur ihre Membranhelix modelliert
+  gamma:
+    name: γ-Untereinheit
+    note: Ein kleines Hilfsprotein (FXYD2) neben den Membranhelices der α-Untereinheit
+  potassium-sites:
+    name: K⁺-Bindestellen
+    note: Zwei Rb⁺-Ionen anstelle von K⁺, eingeschlossen in der Membrandomäne
+  phosphate-site:
+    name: Phosphat-Ersatz
+    note: MgF₄²⁻ an Aspartat 369, anstelle des Phosphats aus dem ATP
+  other-ions:
+    name: weitere Ionen
+    note: Ein Mg²⁺-Ion und ein drittes Rb⁺, außerhalb der Ionenbindestellen
+  lipid:
+    name: Lipid
+    note: Ein Phosphatidylcholin-Molekül aus der Membran
+stats:
+  height:
+    label: Höhe
+  subunits:
+    label: Untereinheiten
+  potassium_sites:
+    label: Besetzte K⁺-Bindestellen
+tour:
+  many-parts:
+    title: Eine Maschine, viele Teile
+    text: 'Die Natrium-Kalium-Pumpe sitzt in der äußeren Membran tierischer Zellen, die Außenseite der Zelle oben. Ihre große α-Untereinheit durchquert die Membran mit ihrer {membrane-domain} und lässt drei Domänen in die Zelle hängen: die {nucleotide-domain}, die {phosphorylation-domain} und die {actuator-domain}. Die kleine {beta} und die {gamma} liegen neben ihren Membranhelices.'
+    predict:
+      question: Ein offener Kanal verbindet beide Seiten der Membran gleichzeitig. Und eine Pumpe?
+      options:
+      - Sie ist auch zu beiden Seiten offen, mit einem Motor, der die Ionen schiebt
+      - Sie ist nie zu beiden Seiten gleichzeitig offen
+      - Sie ist nur zu beiden Seiten offen, solange ATP gebunden ist
+      - Sie hat überhaupt keine Tore
+      reveal: Nie beide gleichzeitig. Eine Pumpe hat zwei Tore, und eines schließt sich immer, bevor das andere aufgeht. Wären beide zugleich offen, würden die Ionen ihrem Gefälle folgend zurückströmen, und die Arbeit der Pumpe wäre verloren. In dieser Struktur sind beide Tore geschlossen, und zwei K⁺-Stellvertreter sind darin eingeschlossen.
+  locked-in:
+    title: Zwei Ionen, eingeschlossen
+    text: 'Schnitt durch die Ionenbindestellen in der Mitte der Membran. Zwei {potassium-sites|Rb⁺-Ionen}, stellvertretend für K⁺, sitzen zwischen den Membranhelices fest, beide Tore geschlossen: Es gibt keinen offenen Weg zu irgendeiner Seite. Dieser eingeschlossene Zustand liegt zwischen der Aufnahme von K⁺ außerhalb der Zelle und seiner Abgabe im Inneren.'
+  three-out-two-in:
+    title: Drei hinaus, zwei hinein
+    text: Jeder Zyklus verbraucht ein ATP. Die {nucleotide-domain} bindet es, und sein letztes Phosphat geht auf ein Aspartat in der {phosphorylation-domain} über, wo in dieser Struktur ein {phosphate-site} sitzt. Die Pumpe ändert ihre Form, bringt 3 Na⁺ hinaus und 2 K⁺ hinein, beide gegen ihr Gefälle, und die {actuator-domain} entfernt das Phosphat, damit alles von vorn beginnt.

@@ -1,0 +1,1538 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "sodium-potassium-pump/pig",
+ "entry": "sodium-potassium-pump",
+ "variant": "pig",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   -25.507,
+   -17.163,
+   47.934
+  ],
+  "source_rotation": [
+   [
+    0.092903,
+    -0.989135,
+    -0.113937
+   ],
+   [
+    0.069367,
+    -0.107724,
+    0.991758
+   ],
+   [
+    -0.993256,
+    -0.100041,
+    0.058606
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "3B8E",
+  "title": "Crystal structure of the sodium-potassium pump",
+  "organism": "sus_scrofa",
+  "method": "x-ray diffraction",
+  "resolution": 3.5,
+  "doi": "10.1038/nature06419",
+  "citation_title": "Crystal structure of the sodium-potassium pump.",
+  "journal": "Nature",
+  "year": 2007,
+  "revision_date": "2026-08-12",
+  "sha256": "d68c0cab05b7975cc53fad081f18fa26bc97917cfec75ee94c637c9e37fc75dc",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/3B8E",
+  "chain_selection": [
+   "A",
+   "B",
+   "G"
+  ],
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "lipid",
+  "ion",
+  "potassium_ion",
+  "pump_membrane_domain",
+  "pump_nucleotide_domain",
+  "pump_phosphorylation_domain",
+  "pump_actuator_domain",
+  "pump_beta",
+  "pump_gamma",
+  "phosphate_mimic"
+ ],
+ "parts": [
+  {
+   "id": "membrane-domain",
+   "roles": [
+    "pump_membrane_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 3415,
+   "residues": 429,
+   "centroid": [
+    -11.29,
+    27.81,
+    -2.64
+   ],
+   "radius": 43.78,
+   "aabb": [
+    [
+     -43.48,
+     -10.66,
+     -33.02
+    ],
+    [
+     23.4,
+     71.32,
+     24.22
+    ]
+   ],
+   "anchors": [
+    [
+     -11.07,
+     69.68,
+     -7.36,
+     0.14,
+     0.99,
+     -0.06
+    ],
+    [
+     -2.95,
+     -8.59,
+     11.65,
+     -0.1,
+     0.49,
+     0.87
+    ],
+    [
+     -19.74,
+     25.99,
+     -21.91,
+     -0.73,
+     -0.54,
+     -0.43
+    ],
+    [
+     -40.52,
+     8.11,
+     9.28,
+     -0.75,
+     -0.16,
+     0.64
+    ],
+    [
+     19.69,
+     19.1,
+     -14.01,
+     0.76,
+     0.62,
+     -0.19
+    ],
+    [
+     -7.47,
+     33.44,
+     14.86,
+     0.52,
+     0.62,
+     -0.58
+    ],
+    [
+     4.02,
+     45.04,
+     -19.51,
+     0.55,
+     0.05,
+     -0.83
+    ],
+    [
+     -32.95,
+     49.31,
+     -6.46,
+     -0.86,
+     0.06,
+     -0.51
+    ],
+    [
+     -13.11,
+     -2.4,
+     -16.73,
+     -0.28,
+     0.13,
+     -0.95
+    ],
+    [
+     2.73,
+     13.75,
+     3.02,
+     0.7,
+     0.31,
+     0.65
+    ],
+    [
+     -14.29,
+     11.39,
+     22.53,
+     -0.2,
+     -0.64,
+     0.74
+    ],
+    [
+     -27.56,
+     26.99,
+     0.43,
+     -0.97,
+     -0.17,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "nucleotide-domain",
+   "roles": [
+    "pump_nucleotide_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1661,
+   "residues": 211,
+   "centroid": [
+    12.63,
+    -39.61,
+    19.44
+   ],
+   "radius": 32.56,
+   "aabb": [
+    [
+     -9.78,
+     -63.2,
+     -1.8
+    ],
+    [
+     36.38,
+     -9.41,
+     40.99
+    ]
+   ],
+   "anchors": [
+    [
+     22.87,
+     -10.87,
+     25.45,
+     0.3,
+     0.88,
+     0.37
+    ],
+    [
+     -3.72,
+     -58.07,
+     14.34,
+     -0.32,
+     -0.85,
+     -0.43
+    ],
+    [
+     32.05,
+     -53.23,
+     32.98,
+     0.73,
+     -0.08,
+     0.68
+    ],
+    [
+     10.13,
+     -31.14,
+     4.77,
+     0.18,
+     -0.71,
+     -0.68
+    ],
+    [
+     0.54,
+     -34.52,
+     32.9,
+     -0.51,
+     0.21,
+     0.84
+    ],
+    [
+     31.73,
+     -48.14,
+     9.1,
+     0.69,
+     0.23,
+     -0.69
+    ],
+    [
+     0.87,
+     -14.85,
+     19.71,
+     -0.27,
+     0.78,
+     0.57
+    ],
+    [
+     23.23,
+     -33.88,
+     24.33,
+     0.94,
+     0.33,
+     0.06
+    ],
+    [
+     -7.43,
+     -37.91,
+     13.59,
+     -0.97,
+     0.23,
+     0.02
+    ],
+    [
+     14.34,
+     -53.12,
+     23.11,
+     -0.18,
+     -0.71,
+     0.68
+    ],
+    [
+     12.1,
+     -49.33,
+     4.79,
+     -0.12,
+     -0.49,
+     -0.86
+    ],
+    [
+     1.41,
+     -53.01,
+     34.46,
+     -0.17,
+     -0.56,
+     0.81
+    ]
+   ]
+  },
+  {
+   "id": "phosphorylation-domain",
+   "roles": [
+    "pump_phosphorylation_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1265,
+   "residues": 174,
+   "centroid": [
+    -3.1,
+    -17.98,
+    -4.81
+   ],
+   "radius": 32.8,
+   "aabb": [
+    [
+     -25.61,
+     -47.24,
+     -26.9
+    ],
+    [
+     20.98,
+     1.92,
+     17.47
+    ]
+   ],
+   "anchors": [
+    [
+     19.52,
+     -6.04,
+     2.23,
+     0.63,
+     0.15,
+     0.76
+    ],
+    [
+     -23.97,
+     -39.83,
+     -12.42,
+     -0.91,
+     -0.38,
+     -0.16
+    ],
+    [
+     -16.41,
+     -8.3,
+     4.97,
+     -0.67,
+     -0.63,
+     0.4
+    ],
+    [
+     5.53,
+     -26.88,
+     -19.35,
+     -0.19,
+     -0.54,
+     -0.82
+    ],
+    [
+     -2.41,
+     -29.26,
+     3.72,
+     -0.58,
+     -0.8,
+     0.16
+    ],
+    [
+     -9.19,
+     -7.51,
+     -17.62,
+     -0.4,
+     0.63,
+     -0.67
+    ],
+    [
+     2.07,
+     -8.13,
+     12.47,
+     -0.06,
+     -0.04,
+     1.0
+    ],
+    [
+     2.9,
+     -0.74,
+     -4.26,
+     0.5,
+     0.34,
+     -0.79
+    ],
+    [
+     -19.23,
+     -22.26,
+     -6.09,
+     -0.84,
+     0.39,
+     0.38
+    ],
+    [
+     0.86,
+     -16.61,
+     -6.21,
+     -0.96,
+     -0.27,
+     0.06
+    ],
+    [
+     -11.09,
+     -39.33,
+     -5.29,
+     0.67,
+     -0.62,
+     0.41
+    ],
+    [
+     -7.57,
+     -21.61,
+     -22.07,
+     -0.29,
+     -0.52,
+     -0.8
+    ]
+   ]
+  },
+  {
+   "id": "actuator-domain",
+   "roles": [
+    "pump_actuator_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1399,
+   "residues": 184,
+   "centroid": [
+    24.29,
+    -20.35,
+    -14.84
+   ],
+   "radius": 35.64,
+   "aabb": [
+    [
+     -1.16,
+     -41.69,
+     -33.62
+    ],
+    [
+     49.5,
+     12.64,
+     5.23
+    ]
+   ],
+   "anchors": [
+    [
+     11.73,
+     9.16,
+     -5.42,
+     0.88,
+     -0.35,
+     0.32
+    ],
+    [
+     29.43,
+     -38.14,
+     -28.51,
+     0.23,
+     -0.81,
+     -0.54
+    ],
+    [
+     14.3,
+     -25.83,
+     1.89,
+     0.28,
+     -0.3,
+     0.91
+    ],
+    [
+     1.72,
+     -14.46,
+     -25.4,
+     -0.52,
+     -0.2,
+     -0.83
+    ],
+    [
+     38.5,
+     -10.94,
+     -11.01,
+     0.7,
+     0.71,
+     0.06
+    ],
+    [
+     37.72,
+     -18.56,
+     -30.97,
+     0.2,
+     -0.17,
+     -0.97
+    ],
+    [
+     11.29,
+     -32.89,
+     -19.0,
+     -0.74,
+     -0.41,
+     -0.54
+    ],
+    [
+     32.01,
+     -35.88,
+     -2.31,
+     0.53,
+     -0.75,
+     0.39
+    ],
+    [
+     20.57,
+     -8.31,
+     -19.67,
+     0.12,
+     0.47,
+     -0.88
+    ],
+    [
+     43.35,
+     -28.43,
+     -14.99,
+     0.75,
+     -0.56,
+     0.36
+    ],
+    [
+     7.1,
+     0.78,
+     -30.58,
+     -0.35,
+     0.82,
+     -0.45
+    ],
+    [
+     25.6,
+     -13.84,
+     -0.32,
+     -0.01,
+     0.29,
+     0.96
+    ]
+   ]
+  },
+  {
+   "id": "beta",
+   "roles": [
+    "pump_beta"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 370,
+   "residues": 46,
+   "centroid": [
+    -29.88,
+    38.3,
+    -2.6
+   ],
+   "radius": 39.68,
+   "aabb": [
+    [
+     -43.09,
+     6.71,
+     -22.81
+    ],
+    [
+     -3.8,
+     69.29,
+     13.28
+    ]
+   ],
+   "anchors": [
+    [
+     -5.26,
+     67.02,
+     2.78,
+     0.72,
+     0.53,
+     0.45
+    ],
+    [
+     -33.3,
+     8.59,
+     -16.89,
+     -0.17,
+     -0.96,
+     -0.24
+    ],
+    [
+     -38.2,
+     44.63,
+     0.12,
+     -0.92,
+     0.2,
+     -0.33
+    ],
+    [
+     -30.82,
+     24.47,
+     -2.23,
+     -0.79,
+     -0.46,
+     0.41
+    ],
+    [
+     -23.02,
+     55.68,
+     9.49,
+     0.09,
+     0.22,
+     0.97
+    ],
+    [
+     -40.17,
+     19.74,
+     -11.37,
+     -1.0,
+     0.03,
+     -0.03
+    ],
+    [
+     -34.76,
+     58.58,
+     3.98,
+     -0.9,
+     0.41,
+     -0.17
+    ],
+    [
+     -27.97,
+     39.9,
+     -4.29,
+     -0.21,
+     0.06,
+     -0.98
+    ],
+    [
+     -32.3,
+     48.57,
+     10.04,
+     -0.22,
+     -0.06,
+     0.97
+    ],
+    [
+     -13.28,
+     63.05,
+     9.82,
+     0.23,
+     0.32,
+     0.92
+    ],
+    [
+     -28.91,
+     17.63,
+     -20.58,
+     0.35,
+     0.39,
+     -0.85
+    ],
+    [
+     -34.52,
+     32.76,
+     2.11,
+     -0.75,
+     -0.28,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "gamma",
+   "roles": [
+    "pump_gamma"
+   ],
+   "chains": [
+    "G"
+   ],
+   "instances": 1,
+   "atoms": 228,
+   "residues": 29,
+   "centroid": [
+    -5.07,
+    33.6,
+    20.69
+   ],
+   "radius": 25.6,
+   "aabb": [
+    [
+     -14.86,
+     9.85,
+     7.82
+    ],
+    [
+     6.48,
+     58.96,
+     32.46
+    ]
+   ],
+   "anchors": [
+    [
+     -4.67,
+     11.31,
+     28.03,
+     -0.16,
+     -0.84,
+     0.52
+    ],
+    [
+     -8.09,
+     57.08,
+     19.12,
+     -0.02,
+     0.94,
+     0.34
+    ],
+    [
+     -1.51,
+     32.47,
+     14.82,
+     0.97,
+     0.02,
+     -0.24
+    ],
+    [
+     -12.2,
+     41.44,
+     22.42,
+     -0.66,
+     -0.09,
+     0.75
+    ],
+    [
+     -6.8,
+     26.23,
+     25.65,
+     -0.46,
+     0.06,
+     0.89
+    ],
+    [
+     4.24,
+     17.85,
+     20.21,
+     0.88,
+     -0.35,
+     -0.32
+    ],
+    [
+     -12.52,
+     52.54,
+     9.28,
+     0.15,
+     0.87,
+     0.46
+    ],
+    [
+     -2.68,
+     43.94,
+     15.77,
+     0.95,
+     0.02,
+     0.3
+    ],
+    [
+     -4.65,
+     21.66,
+     18.24,
+     0.86,
+     -0.49,
+     -0.17
+    ],
+    [
+     -9.41,
+     31.39,
+     18.76,
+     -0.69,
+     0.26,
+     0.67
+    ],
+    [
+     1.59,
+     26.25,
+     23.1,
+     0.91,
+     0.23,
+     0.36
+    ],
+    [
+     -12.43,
+     49.8,
+     19.94,
+     -0.44,
+     0.37,
+     0.82
+    ]
+   ]
+  },
+  {
+   "id": "potassium-sites",
+   "roles": [
+    "potassium_ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 2,
+   "atoms": 2,
+   "residues": 2,
+   "centroid": [
+    -10.59,
+    28.33,
+    -4.67
+   ],
+   "radius": 5.07,
+   "aabb": [
+    [
+     -14.5,
+     24.43,
+     -9.33
+    ],
+    [
+     -6.68,
+     32.24,
+     -0.01
+    ]
+   ],
+   "anchors": [
+    [
+     -11.47,
+     27.46,
+     -3.04,
+     -0.11,
+     -0.78,
+     -0.61
+    ],
+    [
+     -9.71,
+     29.21,
+     -6.3,
+     0.74,
+     -0.2,
+     -0.65
+    ]
+   ]
+  },
+  {
+   "id": "phosphate-site",
+   "roles": [
+    "phosphate_mimic"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 5,
+   "residues": 1,
+   "centroid": [
+    6.41,
+    -19.45,
+    -2.4
+   ],
+   "radius": 2.94,
+   "aabb": [
+    [
+     3.93,
+     -22.15,
+     -4.86
+    ],
+    [
+     9.03,
+     -17.06,
+     0.08
+    ]
+   ],
+   "anchors": [
+    [
+     5.4,
+     -19.78,
+     -1.39,
+     0.8,
+     -0.59,
+     -0.02
+    ],
+    [
+     6.86,
+     -20.68,
+     -3.08,
+     0.29,
+     -0.89,
+     0.36
+    ],
+    [
+     5.84,
+     -18.53,
+     -3.39,
+     0.95,
+     0.17,
+     0.27
+    ],
+    [
+     7.56,
+     -18.82,
+     -1.75,
+     0.81,
+     -0.36,
+     0.46
+    ],
+    [
+     6.41,
+     -19.45,
+     -2.4,
+     0.65,
+     -0.42,
+     0.63
+    ]
+   ]
+  },
+  {
+   "id": "other-ions",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 2,
+   "atoms": 2,
+   "residues": 2,
+   "centroid": [
+    6.48,
+    -9.2,
+    -3.85
+   ],
+   "radius": 12.51,
+   "aabb": [
+    [
+     1.18,
+     -19.27,
+     -10.76
+    ],
+    [
+     10.48,
+     2.18,
+     1.76
+    ]
+   ],
+   "anchors": [
+    [
+     8.75,
+     -17.54,
+     0.03,
+     0.95,
+     0.01,
+     0.3
+    ],
+    [
+     4.21,
+     -0.85,
+     -7.73,
+     0.38,
+     0.76,
+     -0.53
+    ]
+   ]
+  },
+  {
+   "id": "lipid",
+   "roles": [
+    "lipid"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 12,
+   "residues": 1,
+   "centroid": [
+    -25.19,
+    22.14,
+    -12.76
+   ],
+   "radius": 6.48,
+   "aabb": [
+    [
+     -28.08,
+     16.21,
+     -15.89
+    ],
+    [
+     -22.11,
+     28.56,
+     -9.75
+    ]
+   ],
+   "anchors": [
+    [
+     -25.7,
+     26.68,
+     -13.36,
+     0.04,
+     0.48,
+     -0.87
+    ],
+    [
+     -26.2,
+     18.09,
+     -12.66,
+     0.41,
+     -0.01,
+     -0.91
+    ],
+    [
+     -25.76,
+     22.89,
+     -12.82,
+     0.21,
+     0.23,
+     -0.95
+    ],
+    [
+     -25.38,
+     24.79,
+     -11.22,
+     0.1,
+     0.31,
+     -0.95
+    ],
+    [
+     -23.53,
+     24.07,
+     -12.8,
+     -0.18,
+     0.13,
+     -0.97
+    ],
+    [
+     -26.02,
+     20.48,
+     -12.83,
+     0.29,
+     0.23,
+     -0.93
+    ],
+    [
+     -24.36,
+     19.23,
+     -11.63,
+     -0.03,
+     0.05,
+     -1.0
+    ],
+    [
+     -24.48,
+     19.06,
+     -14.01,
+     0.21,
+     0.11,
+     -0.97
+    ],
+    [
+     -25.54,
+     25.29,
+     -13.66,
+     -0.0,
+     0.39,
+     -0.92
+    ],
+    [
+     -25.03,
+     21.66,
+     -12.82,
+     0.12,
+     0.21,
+     -0.97
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "alpha",
+   "parts": [
+    "membrane-domain",
+    "nucleotide-domain",
+    "phosphorylation-domain",
+    "actuator-domain"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "Sodium/potassium-transporting ATPase subunit alpha-1",
+   "polymer": true,
+   "role": "pump_membrane_domain"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "Sodium/potassium-transporting ATPase subunit beta-1",
+   "polymer": true,
+   "role": "pump_beta"
+  },
+  {
+   "id": "G",
+   "label_id": "C",
+   "entity": "3",
+   "description": "Na+/K+ ATPase gamma subunit transcript variant a",
+   "polymer": true,
+   "role": "pump_gamma"
+  },
+  {
+   "id": "A",
+   "label_id": "G",
+   "entity": "4",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "H",
+   "entity": "5",
+   "description": "RUBIDIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "I",
+   "entity": "5",
+   "description": "RUBIDIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "J",
+   "entity": "5",
+   "description": "RUBIDIUM ION",
+   "polymer": false,
+   "role": "potassium_ion"
+  },
+  {
+   "id": "A",
+   "label_id": "K",
+   "entity": "6",
+   "description": "TETRAFLUOROMAGNESATE(2-)",
+   "polymer": false,
+   "role": "phosphate_mimic"
+  },
+  {
+   "id": "B",
+   "label_id": "L",
+   "entity": "7",
+   "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE",
+   "polymer": false,
+   "role": "lipid"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 8359,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 1079,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 8359,
+  "exposed_atoms": 4229,
+  "residues": 1079,
+  "chains": 9
+ },
+ "measures": {
+  "height": {
+   "value": 134.5,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 93.0,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -63.2,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 71.3,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 75.5,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "pump_subunits": {
+   "value": 3,
+   "unit": "count",
+   "method": "chains in ['membrane-domain', 'beta', 'gamma']"
+  },
+  "potassium_sites": {
+   "value": 2,
+   "unit": "count",
+   "method": "chains in potassium-sites"
+  },
+  "ion_sites_y": {
+   "value": 28.3,
+   "unit": "angstrom",
+   "method": "mean y of potassium-sites"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    3.009,
+    4.062,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    100.419
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "ion-slice",
+   "kind": "slice",
+   "target": [
+    -8.363,
+    4.667,
+    -9.56
+   ],
+   "direction": [
+    -0.88,
+    0.0,
+    -0.475
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    139.579,
+    70.626
+   ],
+   "clip": [
+    -0.88,
+    0.0,
+    -0.475,
+    11.9
+   ],
+   "ink": "ink/ion-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    3.009,
+    4.062,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    100.419
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    5.177,
+    4.062,
+    -5.177
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    95.415
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    4.062,
+    3.685
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    80.585
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    2.092,
+    4.062,
+    2.092
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    95.996
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    3.009,
+    4.062,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    100.419
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    5.177,
+    4.062,
+    -5.177
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    95.415
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    4.062,
+    3.685
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    80.585
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    2.092,
+    4.062,
+    2.092
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    145.284,
+    95.996
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/ion-slice.svg": "974da2dc54f1758759f5f3dd783608700f14dce2cf4d9022e2fbe4f208835993",
+  "ink/orbit-0.svg": "dfd2fc9ce7e98c0d12e3e31f8c513256afaab2cb20f6c5049ebfd01d66a1ca98",
+  "ink/orbit-1.svg": "67c34414011840b3a58901aa1372dd1ad560acb5f85579c9052a006632ded786",
+  "ink/orbit-2.svg": "e20011f44616882d547bb767f1fadbc4d480fe3d9e007496b77317a1ba89c199",
+  "ink/orbit-3.svg": "d567514282ef1315931e18ff170ed7c8f2e59ffa8f38c0fd8b5ea21e5a9daf10",
+  "ink/orbit-4.svg": "0a8f0b2b5562c8c04827c270523cac5775b6ac5ea7577a35ced1fc8727aadb11",
+  "ink/orbit-5.svg": "4294d772e25c35db16e16283abb27f6c7ac079b0b4d117d7b384d92c5c8e7ad0",
+  "ink/orbit-6.svg": "f8523d541de8fde42ccd0ab1e3bba9c2abbaf7b131091676be8c2e7e784879e1",
+  "ink/orbit-7.svg": "13fd229685ef4a9257aa80b603a4770dffae9baaaf36a4d3a24f130057aadf74",
+  "ink/side.svg": "f0f217794f64a1adf70c9f6adcb4ea27b80a18de0babb3b0b9648d820f344cce",
+  "l0.spk": "b40fd9216007d1c541ccfd9632153ae9f5096bb1a2520beb6d26c9243b49e45a",
+  "l1.spk": "9921c050cb9772e766d0076c630ee9a7695749d14c9edb0a37a40bfcb3309702"
+ }
+}

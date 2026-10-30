@@ -95,7 +95,14 @@
    "selectivity_filter": "#f2b134",
    "npa_motif": "#e0663a",
    "channel_gate": "#5aa36b",
-   "potassium_ion": "#7b4fb5"
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -150,7 +157,14 @@
    "selectivity_filter": "Selektivitätsfilter",
    "npa_motif": "NPA-Motive (Aquaporin)",
    "channel_gate": "Kanaltor (Kreuzung der inneren Helices)",
-   "potassium_ion": "Kaliumionen (K⁺) oder Rb⁺ an ihrer Stelle"
+   "potassium_ion": "Kaliumionen (K⁺) oder Rb⁺ an ihrer Stelle",
+   "pump_membrane_domain": "Membrandomäne der Pumpe (α-Untereinheit)",
+   "pump_nucleotide_domain": "Nukleotidbindungsdomäne (N)",
+   "pump_phosphorylation_domain": "Phosphorylierungsdomäne (P)",
+   "pump_actuator_domain": "Aktuatordomäne (A)",
+   "pump_beta": "β-Untereinheit der Pumpe",
+   "pump_gamma": "γ-Untereinheit der Pumpe (FXYD)",
+   "phosphate_mimic": "Phosphat-Ersatz (MgF₄²⁻)"
   }
  },
  "entries": [
@@ -571,7 +585,7 @@
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "Natrium-Kalium-Pumpe",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -580,9 +594,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg"
   },
   {
    "id": "cftr",

@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sodium-potassium-pump",
+ "number": 112,
+ "title": "Sodium–potassium pump",
+ "subtitle": "The ATP-powered pump that pushes sodium out of cells and potassium in",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  }
+ ],
+ "wonder": {
+  "text": "At rest, your body spends about a third of all the ATP it makes on this pump.",
+  "fact": "nak_pump_atp_share"
+ },
+ "habitat": "Outer (plasma) membrane of animal cells",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Potassium channel",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Sodium channel",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "pig",
+ "variants": [
+  {
+   "id": "pig",
+   "label": "Pig kidney",
+   "organism": "sus_scrofa",
+   "pdb": "3B8E",
+   "pack": "packs/sodium-potassium-pump/pig/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "membrane-domain",
+   "name": "membrane domain",
+   "short": null,
+   "note": "The α subunit's ten membrane helices; the ion sites lie among them",
+   "label": true,
+   "color": "#5fa8a0"
+  },
+  {
+   "id": "nucleotide-domain",
+   "name": "nucleotide-binding domain",
+   "short": "N domain",
+   "note": "Binds ATP",
+   "label": true,
+   "color": "#d9644f"
+  },
+  {
+   "id": "phosphorylation-domain",
+   "name": "phosphorylation domain",
+   "short": "P domain",
+   "note": "Takes ATP's last phosphate onto aspartate 369",
+   "label": true,
+   "color": "#6c8fd1"
+  },
+  {
+   "id": "actuator-domain",
+   "name": "actuator domain",
+   "short": "A domain",
+   "note": "Removes that phosphate again, resetting the pump",
+   "label": true,
+   "color": "#e2a650"
+  },
+  {
+   "id": "beta",
+   "name": "β subunit",
+   "short": null,
+   "note": "The pump needs it to work; only its membrane helix is modelled here",
+   "label": true,
+   "color": "#9cc069"
+  },
+  {
+   "id": "gamma",
+   "name": "γ subunit",
+   "short": null,
+   "note": "A small helper protein (FXYD2) beside the α subunit's membrane helices",
+   "label": true,
+   "color": "#d79ac8"
+  },
+  {
+   "id": "potassium-sites",
+   "name": "K⁺ sites",
+   "short": null,
+   "note": "Two Rb⁺ ions standing in for K⁺, locked inside the membrane domain",
+   "label": true,
+   "color": "#7b4fb5"
+  },
+  {
+   "id": "phosphate-site",
+   "name": "phosphate stand-in",
+   "short": null,
+   "note": "MgF₄²⁻ on aspartate 369, in place of the phosphate taken from ATP",
+   "label": true,
+   "color": "#f3d13c"
+  },
+  {
+   "id": "other-ions",
+   "name": "other ions",
+   "short": null,
+   "note": "A Mg²⁺ ion and a third Rb⁺, outside the ion sites",
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "lipid",
+   "name": "lipid",
+   "short": null,
+   "note": "A phosphatidylcholine molecule from the membrane",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "alpha",
+   "parts": [
+    "membrane-domain",
+    "nucleotide-domain",
+    "phosphorylation-domain",
+    "actuator-domain"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunits",
+   "measure": "pump_subunits",
+   "fact": "nak_subunits"
+  },
+  {
+   "id": "potassium_sites",
+   "label": "K⁺ sites filled",
+   "measure": "potassium_sites",
+   "fact": "nak_occluded_ions"
+  }
+ ],
+ "facts": {
+  "nak_occluded_ions": {
+   "value": 2,
+   "unit": "count",
+   "measure": "potassium_sites",
+   "statement": "Two rubidium ions, standing in for potassium, are bound in an occluded state in the membrane part of the α subunit; each cycle of ATP hydrolysis exchanges three Na⁺ for two K⁺ across the plasma membrane.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  },
+  "nak_pump_atp_share": {
+   "statement": "At rest, the Na⁺,K⁺-ATPase uses up about a third of all the ATP the body makes.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+   }
+  },
+  "nak_subunits": {
+   "value": 3,
+   "unit": "count",
+   "measure": "pump_subunits",
+   "statement": "The pig kidney Na⁺,K⁺-ATPase crystallized as an α subunit with a β and a γ subunit, which sit against its membrane helices αM7/αM10 and αM9.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "ion-slice",
+   "label": "Slice through the ion sites"
+  }
+ ],
+ "tour": [
+  {
+   "id": "many-parts",
+   "view": "side",
+   "lod": 0,
+   "title": "One machine, many parts",
+   "text": "The sodium–potassium pump sits in the outer membrane of animal cells, with the outside of the cell at the top. Its big α subunit crosses the membrane with its {membrane-domain} and hangs three domains into the cell: the {nucleotide-domain}, the {phosphorylation-domain} and the {actuator-domain}. The small {beta} and {gamma} sit beside its membrane helices.",
+   "predict": {
+    "question": "An open channel connects both sides of the membrane at once. What about a pump?",
+    "options": [
+     "It is open to both sides too, with a motor to push the ions",
+     "It is never open to both sides at once",
+     "It is open to both sides only while ATP is bound",
+     "It has no gates at all"
+    ],
+    "answer": 1,
+    "reveal": "Never both at once. A pump has two gates, and one always shuts before the other opens. If both were open together, ions would rush back down their gradients and the pump's work would be lost. In this structure both gates are shut, with two K⁺ stand-ins locked inside.",
+    "key": "53a509eea5e8"
+   }
+  },
+  {
+   "id": "locked-in",
+   "view": "ion-slice",
+   "lod": 0,
+   "title": "Two ions, locked in",
+   "text": "Cut through the ion sites in the middle of the membrane. Two {potassium-sites|Rb⁺ ions}, standing in for K⁺, are held among the membrane helices with both gates shut: there is no open path to either side. This trapped state comes between picking K⁺ up outside the cell and letting it go inside."
+  },
+  {
+   "id": "three-out-two-in",
+   "view": "side",
+   "lod": 0,
+   "title": "Three out, two in",
+   "text": "Each cycle uses one ATP. The {nucleotide-domain} binds it, and its last phosphate is passed to an aspartate in the {phosphorylation-domain}, where a {phosphate-site} sits in this structure. The pump changes shape, carries 3 Na⁺ out and 2 K⁺ in, both against their gradients, and the {actuator-domain} removes the phosphate to start again."
+  }
+ ]
+}

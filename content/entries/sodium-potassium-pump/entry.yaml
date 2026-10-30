@@ -1,0 +1,80 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# The structure is the E2 state with two K⁺ congeners occluded (Morth et al. 2007): no Na⁺.
+
+id: sodium-potassium-pump
+title: "Sodium–potassium pump"
+subtitle: "The ATP-powered pump that pushes sodium out of cells and potassium in"
+types: [membrane, transport, molecular-machine]
+wonder:
+  text: "At rest, your body spends about a third of all the ATP it makes on this pump."
+  fact: nak_pump_atp_share
+habitat: "Outer (plasma) membrane of animal cells"
+zoom_trail: [cell]
+related: [potassium-channel, atp-synthase, sodium-channel]
+
+default_variant: pig
+variants:
+  pig: { label: "Pig kidney" }
+
+parts:
+  membrane-domain: { name: "membrane domain", note: "The α subunit's ten membrane helices; the ion sites lie among them" }
+  nucleotide-domain: { name: "nucleotide-binding domain", term: nucleotide-binding-domain, short: "N domain", note: "Binds ATP" }
+  phosphorylation-domain: { name: "phosphorylation domain", short: "P domain", note: "Takes ATP's last phosphate onto aspartate 369" }
+  actuator-domain: { name: "actuator domain", short: "A domain", note: "Removes that phosphate again, resetting the pump" }
+  beta: { name: "β subunit", note: "The pump needs it to work; only its membrane helix is modelled here" }
+  gamma: { name: "γ subunit", note: "A small helper protein (FXYD2) beside the α subunit's membrane helices" }
+  potassium-sites: { name: "K⁺ sites", note: "Two Rb⁺ ions standing in for K⁺, locked inside the membrane domain" }
+  phosphate-site: { name: "phosphate stand-in", note: "MgF₄²⁻ on aspartate 369, in place of the phosphate taken from ATP" }
+  other-ions: { name: "other ions", note: "A Mg²⁺ ion and a third Rb⁺, outside the ion sites", label: false }
+  lipid: { name: "lipid", note: "A phosphatidylcholine molecule from the membrane", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { id: subunits, label: "Subunits", measure: pump_subunits, fact: nak_subunits }
+  - { label: "K⁺ sites filled", measure: potassium_sites, fact: nak_occluded_ions }
+
+default_view: side
+tour:
+  - id: many-parts
+    view: side
+    lod: 0
+    title: "One machine, many parts"
+    text: >-
+      The sodium–potassium pump sits in the outer membrane of animal cells, with the
+      outside of the cell at the top. Its big α subunit crosses the membrane with its
+      {membrane-domain} and hangs three domains into the cell: the {nucleotide-domain},
+      the {phosphorylation-domain} and the {actuator-domain}. The small {beta} and
+      {gamma} sit beside its membrane helices.
+    predict:
+      question: "An open channel connects both sides of the membrane at once. What about a pump?"
+      options:
+        - "It is open to both sides too, with a motor to push the ions"
+        - "It is never open to both sides at once"
+        - "It is open to both sides only while ATP is bound"
+        - "It has no gates at all"
+      answer: 1
+      reveal: >-
+        Never both at once. A pump has two gates, and one always shuts before the other
+        opens. If both were open together, ions would rush back down their gradients
+        and the pump's work would be lost. In this structure both gates are shut, with
+        two K⁺ stand-ins locked inside.
+  - id: locked-in
+    view: ion-slice
+    lod: 0
+    title: "Two ions, locked in"
+    text: >-
+      Cut through the ion sites in the middle of the membrane. Two
+      {potassium-sites|Rb⁺ ions}, standing in for K⁺, are held among the membrane
+      helices with both gates shut: there is no open path to either side. This trapped
+      state comes between picking K⁺ up outside the cell and letting it go inside.
+  - id: three-out-two-in
+    view: side
+    lod: 0
+    title: "Three out, two in"
+    text: >-
+      Each cycle uses one ATP. The {nucleotide-domain} binds it, and its last phosphate
+      is passed to an aspartate in the {phosphorylation-domain}, where a
+      {phosphate-site} sits in this structure. The pump changes shape, carries 3 Na⁺
+      out and 2 K⁺ in, both against their gradients, and the {actuator-domain} removes
+      the phosphate to start again.

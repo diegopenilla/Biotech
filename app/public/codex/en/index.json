@@ -95,7 +95,14 @@
    "selectivity_filter": "#f2b134",
    "npa_motif": "#e0663a",
    "channel_gate": "#5aa36b",
-   "potassium_ion": "#7b4fb5"
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c"
   },
   "labels": {
    "f1_alpha": "F1 α subunits (non-catalytic)",
@@ -150,7 +157,14 @@
    "selectivity_filter": "Selectivity filter",
    "npa_motif": "NPA motifs (aquaporin)",
    "channel_gate": "Channel gate (inner helix crossing)",
-   "potassium_ion": "Potassium ions (K⁺), or Rb⁺ in their place"
+   "potassium_ion": "Potassium ions (K⁺), or Rb⁺ in their place",
+   "pump_membrane_domain": "Pump membrane domain (α subunit)",
+   "pump_nucleotide_domain": "Nucleotide-binding (N) domain",
+   "pump_phosphorylation_domain": "Phosphorylation (P) domain",
+   "pump_actuator_domain": "Actuator (A) domain",
+   "pump_beta": "Pump β subunit",
+   "pump_gamma": "Pump γ subunit (FXYD)",
+   "phosphate_mimic": "Phosphate stand-in (MgF₄²⁻)"
   }
  },
  "entries": [
@@ -571,7 +585,7 @@
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "Sodium–potassium pump",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -580,9 +594,11 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
-   }
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg"
   },
   {
    "id": "cftr",
