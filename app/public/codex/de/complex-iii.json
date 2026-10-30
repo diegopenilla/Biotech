@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iii",
+ "number": 43,
+ "title": "Komplex III",
+ "subtitle": "Die Mitte der Kette: vom Ubichinol zum Cytochrom c",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "energy",
+   "label": "Energie"
+  }
+ ],
+ "wonder": {
+  "text": "Komplex III behält das abgeschnittene Adressetikett eines seiner eigenen Proteine, eingeklemmt zwischen seinen Core-Proteinen.",
+  "fact": "complex_iii_presequence"
+ },
+ "habitat": "Innere Mitochondrienmembran",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrium",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Komplex I",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrom c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Komplex IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Rinderherz",
+   "organism": "bos_taurus",
+   "pdb": "1BGY",
+   "pack": "packs/complex-iii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "core-proteins",
+   "name": "Core-Proteine",
+   "short": null,
+   "note": "Zwei große Untereinheiten in jeder Hälfte, auf der Matrixseite",
+   "label": true,
+   "color": "#a9c1e0"
+  },
+  {
+   "id": "cytochrome-b",
+   "name": "Cytochrom b",
+   "short": null,
+   "note": "Acht Helices quer durch die Membran, die zwei b-Häme halten",
+   "label": true,
+   "color": "#4f8a5f"
+  },
+  {
+   "id": "cytochrome-c1",
+   "name": "Cytochrom c1",
+   "short": null,
+   "note": "Gibt Elektronen an Cytochrom c weiter, auf der Außenseite",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "rieske",
+   "name": "Rieske-Protein",
+   "short": null,
+   "note": "Sein Kopf trägt einen Eisen-Schwefel-Cluster",
+   "label": true,
+   "color": "#8d6cc0"
+  },
+  {
+   "id": "presequence",
+   "name": "übrig gebliebene Präsequenz",
+   "short": null,
+   "note": "Das abgeschnittene Adressetikett des Rieske-Proteins, aufbewahrt zwischen den Core-Proteinen",
+   "label": true,
+   "color": "#d46a8c"
+  },
+  {
+   "id": "small-subunits",
+   "name": "kleine Untereinheiten",
+   "short": null,
+   "note": "Fünf weitere kleine Ketten in jeder Hälfte",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-b",
+   "name": "b-Häme",
+   "short": null,
+   "note": "Zwei in jedem Cytochrom b, je eines nahe jeder Seite der Membran",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-c1",
+   "name": "Häm c1",
+   "short": null,
+   "note": "An Cytochrom c1 gebunden",
+   "label": true,
+   "color": "#a3283c"
+  },
+  {
+   "id": "fe-s",
+   "name": "Eisen-Schwefel-Cluster",
+   "short": null,
+   "note": "Im Rieske-Kopf: Er nimmt jeweils ein Elektron auf",
+   "label": true,
+   "color": "#b8461f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iii_chains",
+   "label": "Ketten",
+   "measure": "complex_iii_chains",
+   "fact": "complex_iii_subunits"
+  },
+  {
+   "id": "complex_iii_hemes",
+   "label": "Häme",
+   "measure": "complex_iii_hemes"
+  }
+ ],
+ "facts": {
+  "complex_iii_presequence": {
+   "statement": "Die mitochondriale Zielsteuerungs-Präsequenz des Rieske-Proteins (Untereinheit 9) liegt zwischen den beiden Core-Untereinheiten auf der Matrixseite des bc1-Komplexes.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  },
+  "complex_iii_subunits": {
+   "value": 22,
+   "unit": "count",
+   "measure": "complex_iii_chains",
+   "tolerance": 0,
+   "statement": "Das Cytochrom-bc1 des Rindes (Komplex III) ist ein Dimer aus Hälften mit je 11 Untereinheiten: 22 Ketten.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Schnitt durch die Häme"
+  },
+  {
+   "id": "from-below",
+   "label": "Vom Intermembranraum aus"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei gleiche Hälften",
+   "text": "Komplex III besteht aus zwei gleichen Hälften. Die {core-proteins} ragen in die Matrix, {cytochrome-b} durchspannt die Membran, und {cytochrome-c1} und das {rieske} sitzen auf der Außenseite, wo Cytochrom c Elektronen abholt."
+  },
+  {
+   "id": "the-hemes",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Zwei Wege für zwei Elektronen",
+   "text": "Ubichinol, von Komplex I gebildet, bringt zwei Elektronen und gibt sie an zwei Stellen ab: Eines geht zum {fe-s} des {rieske|Rieske-Proteins} und weiter zum {heme-c1}; das andere sinkt durch die beiden {heme-b|b-Häme} zu einem weiteren Ubichinon. Diese Aufteilung, der Q-Zyklus, befördert zusätzliche Protonen über die Membran."
+  },
+  {
+   "id": "the-ferry",
+   "view": "from-below",
+   "lod": 0,
+   "title": "Vorsicht, Lücke",
+   "text": "Vom Intermembranraum aus gesehen: Neben den Köpfen der beiden {cytochrome-c1|Cytochrome c1} liegt der Kopf eines {rieske|Rieske-Proteins}. Jedes Rieske-Protein ist in einer Hälfte verankert, aber sein Kopf arbeitet mit der Ubichinol-Bindestelle der anderen Hälfte: Die beiden Hälften arbeiten zusammen.",
+   "predict": {
+    "question": "Keine Position bringt den Rieske-Cluster zugleich nah genug an Ubichinol und an Häm c1 für eine schnelle Übergabe. Wie gelangen seine Elektronen hinüber?",
+    "options": [
+     "Sie fließen hindurch wie durch einen Kupferdraht",
+     "Sein Kopf schwenkt von einer Stelle zur anderen",
+     "Das Rieske-Protein verlässt Komplex III",
+     "ATP schiebt sie hinüber"
+    ],
+    "answer": 1,
+    "reveal": "Sein Kopf schwenkt. Kristalle zeigen ihn entweder neben der Ubichinol-Bindestelle oder neben Cytochrom c1, also muss er zwischen beiden pendeln und trägt dabei ein Elektron pro Fahrt. Die Kette ist kein Draht, sondern eine Staffel verschiedener Überträger. In diesem Modell fehlt einer der beiden Köpfe, wie so oft bei beweglichen Teilen.",
+    "key": "d0c80e231c00"
+   }
+  }
+ ]
+}

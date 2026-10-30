@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: complex-iii
+title: "Complex III"
+subtitle: "The middle of the chain: from ubiquinol to cytochrome c"
+types: [molecular-machine, membrane, energy]
+wonder:
+  text: "Complex III keeps the cut-off address label of one of its own proteins, wedged between its core proteins."
+  fact: complex_iii_presequence
+habitat: "Inner mitochondrial membrane"
+zoom_trail: [cell, mitochondrion, crista]
+related: [complex-i, cytochrome-c, complex-iv, atp-synthase]
+
+default_variant: bovine
+variants:
+  bovine: { label: "Cow heart" }
+
+parts:
+  core-proteins: { name: "core proteins", note: "Two large subunits in each half, on the matrix side" }
+  cytochrome-b: { name: "cytochrome b", term: cytochrome-b, note: "Eight helices across the membrane, holding two b hemes" }
+  cytochrome-c1: { name: "cytochrome c1", term: cytochrome-c1, note: "Hands electrons to cytochrome c, on the outer side" }
+  rieske: { name: "Rieske protein", term: rieske-protein, note: "Its head carries an iron–sulfur cluster" }
+  presequence: { name: "leftover presequence", note: "The Rieske protein's cut-off address label, kept between the core proteins" }
+  small-subunits: { name: "small subunits", note: "Five more small chains in each half" }
+  heme-b: { name: "b hemes", note: "Two in each cytochrome b, one near each face of the membrane" }
+  heme-c1: { name: "heme c1", note: "Bound to cytochrome c1" }
+  fe-s: { name: "iron–sulfur cluster", note: "In the Rieske head: it takes one electron at a time" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Chains", measure: complex_iii_chains, fact: complex_iii_subunits }
+  - { label: "Hemes", measure: complex_iii_hemes }
+
+default_view: side
+tour:
+  - id: two-halves
+    view: side
+    lod: 0
+    title: "Two identical halves"
+    text: >-
+      Complex III is a pair of identical halves. The {core-proteins} bulge
+      into the matrix, {cytochrome-b} spans the membrane, and
+      {cytochrome-c1} and the {rieske} sit on the outer side, where
+      cytochrome c comes to collect electrons.
+  - id: the-hemes
+    view: heme-slice
+    lod: 0
+    title: "Two paths for two electrons"
+    text: >-
+      Ubiquinol, made by complex I, brings two electrons. It gives them up at
+      two places: one goes to the {fe-s} of the {rieske} and on to
+      {heme-c1}; the other drops through the two {heme-b|b hemes} to another
+      ubiquinone. This split, the Q cycle, moves extra protons across.
+  - id: the-ferry
+    view: from-below
+    lod: 0
+    title: "Mind the gap"
+    text: >-
+      Seen from the intermembrane space: beside the two {cytochrome-c1|cytochrome
+      c1} heads lies the head of a {rieske}. Each Rieske protein is anchored
+      in one half, yet its head works with the ubiquinol site of the other
+      half: the two halves work together.
+    predict:
+      question: "No single spot puts the Rieske cluster close enough to both ubiquinol and heme c1 for a fast hand-off. How do its electrons get across?"
+      options: ["They flow along it as in a copper wire", "Its head swings from one site to the other", "The Rieske protein leaves complex III", "ATP pushes them across"]
+      answer: 1
+      reveal: >-
+        Its head swings. Crystals catch it either beside the ubiquinol site or
+        beside cytochrome c1, so it must move between them, carrying one
+        electron per trip. The chain is not a wire: it is a relay of different
+        carriers. In this model one of the two heads is missing, as moving
+        parts often are.

@@ -1,0 +1,70 @@
+title: Complexe III
+subtitle: 'Le milieu de la chaîne : de l''ubiquinol au cytochrome c'
+habitat: Membrane mitochondriale interne
+wonder:
+  text: Le complexe III garde l'étiquette d'adresse découpée de l'une de ses propres protéines, coincée entre ses protéines centrales.
+variants:
+  bovine:
+    label: Cœur de vache
+views:
+  side:
+    label: Vue de côté
+  heme-slice:
+    label: Coupe à travers les hèmes
+  from-below:
+    label: Depuis l'espace intermembranaire
+parts:
+  core-proteins:
+    name: protéines centrales
+    note: Deux grandes sous-unités dans chaque moitié, côté matrice
+  cytochrome-b:
+    name: cytochrome b
+    note: Huit hélices qui traversent la membrane et tiennent deux hèmes b
+  cytochrome-c1:
+    name: cytochrome c1
+    note: Cède des électrons au cytochrome c, du côté externe
+  rieske:
+    name: protéine de Rieske
+    note: Sa tête porte un centre fer-soufre
+  presequence:
+    name: préséquence résiduelle
+    note: L'étiquette d'adresse découpée de la protéine de Rieske, gardée entre les protéines centrales
+  small-subunits:
+    name: petites sous-unités
+    note: Cinq petites chaînes de plus dans chaque moitié
+  heme-b:
+    name: hèmes b
+    note: Deux dans chaque cytochrome b, un près de chaque face de la membrane
+  heme-c1:
+    name: hème c1
+    note: Lié au cytochrome c1
+  fe-s:
+    name: centre fer-soufre
+    note: 'Dans la tête de Rieske : il prend un électron à la fois'
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+  complex_iii_chains:
+    label: Chaînes
+  complex_iii_hemes:
+    label: Hèmes
+tour:
+  two-halves:
+    title: Deux moitiés identiques
+    text: Le complexe III est une paire de moitiés identiques. Les {core-proteins} dépassent dans la matrice, le {cytochrome-b} traverse la membrane, et le {cytochrome-c1} et la {rieske} se trouvent du côté externe, là où le cytochrome c vient chercher des électrons.
+  the-hemes:
+    title: Deux chemins pour deux électrons
+    text: 'L''ubiquinol, produit par le complexe I, apporte deux électrons et les cède à deux endroits : l''un va au {fe-s} de la {rieske} puis à l''{heme-c1} ; l''autre descend par les deux {heme-b|hèmes b} jusqu''à une autre ubiquinone. Ce partage, le cycle Q, fait passer des protons en plus à travers la membrane.'
+  the-ferry:
+    title: Attention à l'écart
+    text: 'Vu depuis l''espace intermembranaire : à côté des têtes des deux {cytochrome-c1|cytochromes c1} se trouve la tête d''une {rieske}. Chaque protéine de Rieske est ancrée dans une moitié, mais sa tête travaille avec le site de l''ubiquinol de l''autre moitié : les deux moitiés travaillent ensemble.'
+    predict:
+      question: Aucune position ne place le centre de Rieske assez près à la fois de l'ubiquinol et de l'hème c1 pour un passage rapide. Comment ses électrons franchissent-ils l'écart ?
+      options:
+      - Ils circulent le long d'elle comme dans un fil de cuivre
+      - Sa tête bascule d'un site à l'autre
+      - La protéine de Rieske quitte le complexe III
+      - L'ATP les pousse de l'autre côté
+      reveal: 'Sa tête bascule. Les cristaux la saisissent soit près du site de l''ubiquinol, soit près du cytochrome c1 : elle doit donc se déplacer entre les deux, en portant un électron par trajet. La chaîne n''est pas un fil : c''est un relais de transporteurs différents. Dans ce modèle, l''une des deux têtes manque, comme souvent pour les parties mobiles.'

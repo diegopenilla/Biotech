@@ -1,0 +1,1762 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "complex-iii/bovine",
+ "entry": "complex-iii",
+ "variant": "bovine",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   15.121,
+   93.62,
+   3.173
+  ],
+  "source_rotation": [
+   [
+    -0.38432,
+    0.885606,
+    0.260768
+   ],
+   [
+    -0.648181,
+    -0.05771,
+    -0.759297
+   ],
+   [
+    -0.657389,
+    -0.460838,
+    0.596212
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1BGY",
+  "title": "CYTOCHROME BC1 COMPLEX FROM BOVINE",
+  "organism": "bos_taurus",
+  "method": "x-ray diffraction",
+  "resolution": 3.0,
+  "doi": "10.1126/science.281.5373.64",
+  "citation_title": "Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex.",
+  "journal": "Science",
+  "year": 1998,
+  "revision_date": "2026-08-12",
+  "sha256": "21e89353c1d75a7282ab79c51ba3d63a95d58f35e4aa3572edf1b8714e6a6646",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1BGY",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "heme",
+  "etc_accessory",
+  "iron_sulfur",
+  "bc1_core",
+  "cytochrome_b",
+  "cytochrome_c1",
+  "rieske",
+  "presequence",
+  "heme_c"
+ ],
+ "parts": [
+  {
+   "id": "core-proteins",
+   "roles": [
+    "bc1_core"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "M",
+    "N"
+   ],
+   "instances": 4,
+   "atoms": 13198,
+   "residues": 1730,
+   "centroid": [
+    -0.33,
+    37.9,
+    1.44
+   ],
+   "radius": 77.69,
+   "aabb": [
+    [
+     -76.29,
+     -12.2,
+     -50.0
+    ],
+    [
+     76.05,
+     80.48,
+     52.8
+    ]
+   ],
+   "anchors": [
+    [
+     74.59,
+     29.21,
+     -9.64,
+     0.95,
+     0.2,
+     -0.26
+    ],
+    [
+     -74.83,
+     25.98,
+     11.08,
+     -0.95,
+     0.12,
+     0.3
+    ],
+    [
+     -3.36,
+     62.66,
+     -16.56,
+     -0.57,
+     0.66,
+     -0.49
+    ],
+    [
+     -11.34,
+     32.64,
+     49.87,
+     0.35,
+     -0.66,
+     0.66
+    ],
+    [
+     16.82,
+     -6.88,
+     -14.32,
+     -0.12,
+     -0.94,
+     -0.33
+    ],
+    [
+     -30.55,
+     -3.26,
+     13.35,
+     0.37,
+     -0.45,
+     0.81
+    ],
+    [
+     28.03,
+     36.46,
+     14.58,
+     -0.42,
+     -0.04,
+     0.91
+    ],
+    [
+     31.23,
+     38.71,
+     -45.93,
+     -0.0,
+     0.15,
+     -0.99
+    ],
+    [
+     -37.71,
+     65.55,
+     20.3,
+     -0.81,
+     0.22,
+     0.54
+    ],
+    [
+     -40.45,
+     36.34,
+     -16.85,
+     0.26,
+     0.08,
+     -0.96
+    ],
+    [
+     35.67,
+     72.77,
+     -4.26,
+     0.79,
+     0.46,
+     0.39
+    ],
+    [
+     -3.81,
+     24.43,
+     -28.14,
+     -0.1,
+     0.83,
+     -0.56
+    ]
+   ]
+  },
+  {
+   "id": "cytochrome-b",
+   "roles": [
+    "cytochrome_b"
+   ],
+   "chains": [
+    "C",
+    "O"
+   ],
+   "instances": 2,
+   "atoms": 6022,
+   "residues": 758,
+   "centroid": [
+    0.57,
+    -23.75,
+    -2.56
+   ],
+   "radius": 57.48,
+   "aabb": [
+    [
+     -33.71,
+     -61.19,
+     -51.93
+    ],
+    [
+     35.15,
+     16.22,
+     47.65
+    ]
+   ],
+   "anchors": [
+    [
+     12.98,
+     8.75,
+     40.81,
+     -0.31,
+     0.45,
+     0.84
+    ],
+    [
+     -10.13,
+     -35.76,
+     -50.17,
+     0.31,
+     -0.21,
+     -0.93
+    ],
+    [
+     1.94,
+     -59.31,
+     15.73,
+     0.61,
+     -0.57,
+     -0.55
+    ],
+    [
+     -19.38,
+     9.38,
+     -13.69,
+     -0.54,
+     -0.0,
+     0.84
+    ],
+    [
+     29.03,
+     -17.94,
+     1.56,
+     -0.82,
+     -0.22,
+     -0.52
+    ],
+    [
+     -27.33,
+     -33.26,
+     -7.85,
+     -0.1,
+     0.42,
+     0.9
+    ],
+    [
+     12.16,
+     -30.83,
+     42.0,
+     0.18,
+     0.14,
+     0.97
+    ],
+    [
+     14.52,
+     -46.62,
+     -21.41,
+     0.16,
+     -0.41,
+     -0.9
+    ],
+    [
+     -21.02,
+     -35.1,
+     30.02,
+     -0.75,
+     0.09,
+     0.66
+    ],
+    [
+     -11.88,
+     3.3,
+     -47.28,
+     0.62,
+     -0.1,
+     -0.78
+    ],
+    [
+     -2.25,
+     -7.75,
+     10.24,
+     -0.92,
+     -0.23,
+     0.31
+    ],
+    [
+     -0.3,
+     -16.26,
+     -22.88,
+     0.96,
+     -0.2,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "id": "cytochrome-c1",
+   "roles": [
+    "cytochrome_c1"
+   ],
+   "chains": [
+    "D",
+    "P"
+   ],
+   "instances": 2,
+   "atoms": 3838,
+   "residues": 482,
+   "centroid": [
+    0.95,
+    -51.0,
+    -4.36
+   ],
+   "radius": 87.96,
+   "aabb": [
+    [
+     -43.87,
+     -80.79,
+     -52.15
+    ],
+    [
+     46.12,
+     31.23,
+     41.36
+    ]
+   ],
+   "anchors": [
+    [
+     24.7,
+     27.82,
+     22.31,
+     0.32,
+     0.84,
+     0.44
+    ],
+    [
+     -24.62,
+     -64.65,
+     -50.27,
+     -0.32,
+     -0.93,
+     0.16
+    ],
+    [
+     29.81,
+     -72.05,
+     32.69,
+     0.61,
+     -0.76,
+     -0.25
+    ],
+    [
+     -34.99,
+     6.34,
+     -17.39,
+     -0.65,
+     0.41,
+     -0.63
+    ],
+    [
+     -25.01,
+     -58.06,
+     9.09,
+     -0.24,
+     0.47,
+     0.85
+    ],
+    [
+     33.07,
+     -25.02,
+     -3.28,
+     -0.35,
+     -0.18,
+     0.92
+    ],
+    [
+     17.17,
+     -75.85,
+     -18.79,
+     0.16,
+     -0.78,
+     -0.6
+    ],
+    [
+     -34.96,
+     -43.63,
+     -22.6,
+     -0.19,
+     0.94,
+     -0.3
+    ],
+    [
+     41.04,
+     -58.4,
+     2.56,
+     0.91,
+     0.37,
+     -0.2
+    ],
+    [
+     -36.0,
+     -75.77,
+     -19.74,
+     -0.48,
+     -0.88,
+     -0.05
+    ],
+    [
+     9.64,
+     -61.09,
+     11.16,
+     -0.74,
+     0.65,
+     0.17
+    ],
+    [
+     -31.87,
+     -20.65,
+     -2.02,
+     0.78,
+     -0.22,
+     -0.58
+    ]
+   ]
+  },
+  {
+   "id": "rieske",
+   "roles": [
+    "rieske"
+   ],
+   "chains": [
+    "E",
+    "Q"
+   ],
+   "instances": 2,
+   "atoms": 2084,
+   "residues": 271,
+   "centroid": [
+    -2.67,
+    -34.95,
+    12.13
+   ],
+   "radius": 77.95,
+   "aabb": [
+    [
+     -55.82,
+     -82.77,
+     -26.72
+    ],
+    [
+     56.52,
+     31.63,
+     52.25
+    ]
+   ],
+   "anchors": [
+    [
+     54.88,
+     12.01,
+     -5.33,
+     0.78,
+     -0.46,
+     -0.43
+    ],
+    [
+     -11.13,
+     -81.13,
+     36.18,
+     -0.5,
+     -0.85,
+     0.16
+    ],
+    [
+     -53.18,
+     12.84,
+     -0.16,
+     -0.9,
+     -0.21,
+     -0.39
+    ],
+    [
+     20.0,
+     -51.45,
+     -23.26,
+     0.59,
+     0.13,
+     -0.8
+    ],
+    [
+     -22.68,
+     -33.18,
+     6.24,
+     -0.4,
+     -0.39,
+     0.83
+    ],
+    [
+     7.4,
+     -46.31,
+     29.22,
+     0.21,
+     0.81,
+     0.55
+    ],
+    [
+     28.96,
+     -19.04,
+     -4.2,
+     -0.92,
+     0.13,
+     -0.37
+    ],
+    [
+     30.68,
+     28.81,
+     13.59,
+     -0.41,
+     -0.04,
+     0.91
+    ],
+    [
+     -31.47,
+     30.03,
+     -13.08,
+     0.34,
+     0.0,
+     -0.94
+    ],
+    [
+     -14.23,
+     -61.14,
+     13.65,
+     -0.14,
+     -0.38,
+     -0.91
+    ],
+    [
+     -33.86,
+     -6.66,
+     4.79,
+     0.95,
+     -0.12,
+     -0.29
+    ],
+    [
+     -4.17,
+     -58.68,
+     50.61,
+     0.42,
+     0.12,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "presequence",
+   "roles": [
+    "presequence"
+   ],
+   "chains": [
+    "I",
+    "U"
+   ],
+   "instances": 2,
+   "atoms": 496,
+   "residues": 66,
+   "centroid": [
+    -0.38,
+    42.59,
+    1.75
+   ],
+   "radius": 38.76,
+   "aabb": [
+    [
+     -38.79,
+     23.42,
+     -25.53
+    ],
+    [
+     37.98,
+     59.09,
+     29.95
+    ]
+   ],
+   "anchors": [
+    [
+     -36.62,
+     46.59,
+     -4.14,
+     0.51,
+     0.85,
+     -0.07
+    ],
+    [
+     35.81,
+     46.78,
+     8.12,
+     -0.54,
+     0.83,
+     0.15
+    ],
+    [
+     15.04,
+     29.13,
+     -23.89,
+     0.34,
+     0.69,
+     0.64
+    ],
+    [
+     -15.41,
+     25.51,
+     25.38,
+     -0.2,
+     0.79,
+     -0.58
+    ],
+    [
+     -22.31,
+     53.68,
+     27.36,
+     0.36,
+     0.61,
+     -0.7
+    ],
+    [
+     21.17,
+     57.45,
+     -22.22,
+     -0.32,
+     0.51,
+     0.8
+    ],
+    [
+     15.04,
+     33.56,
+     6.52,
+     -0.87,
+     -0.18,
+     0.46
+    ],
+    [
+     -15.5,
+     33.86,
+     -4.13,
+     0.89,
+     -0.05,
+     -0.44
+    ],
+    [
+     21.72,
+     50.61,
+     -4.91,
+     0.69,
+     -0.65,
+     -0.32
+    ],
+    [
+     -22.65,
+     49.06,
+     9.34,
+     -0.63,
+     -0.73,
+     0.27
+    ],
+    [
+     12.34,
+     41.23,
+     -12.86,
+     0.89,
+     -0.04,
+     0.45
+    ],
+    [
+     -17.97,
+     35.83,
+     14.58,
+     -0.87,
+     0.04,
+     -0.49
+    ]
+   ]
+  },
+  {
+   "id": "small-subunits",
+   "roles": [
+    "etc_accessory"
+   ],
+   "chains": [
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "R",
+    "S",
+    "T",
+    "V",
+    "W"
+   ],
+   "instances": 10,
+   "atoms": 5586,
+   "residues": 670,
+   "centroid": [
+    0.5,
+    -17.94,
+    -2.2
+   ],
+   "radius": 81.52,
+   "aabb": [
+    [
+     -58.85,
+     -75.39,
+     -69.35
+    ],
+    [
+     59.31,
+     28.07,
+     62.29
+    ]
+   ],
+   "anchors": [
+    [
+     33.68,
+     -71.57,
+     47.13,
+     0.62,
+     -0.51,
+     0.6
+    ],
+    [
+     -17.73,
+     12.03,
+     -60.95,
+     -0.3,
+     0.32,
+     -0.9
+    ],
+    [
+     -21.33,
+     9.87,
+     35.48,
+     -0.14,
+     -0.05,
+     0.99
+    ],
+    [
+     -41.56,
+     -68.73,
+     -24.62,
+     -0.72,
+     -0.68,
+     -0.1
+    ],
+    [
+     56.31,
+     2.61,
+     -11.28,
+     0.89,
+     0.42,
+     0.2
+    ],
+    [
+     42.17,
+     -64.37,
+     -19.11,
+     0.38,
+     -0.62,
+     -0.68
+    ],
+    [
+     -43.84,
+     -11.7,
+     -15.71,
+     -0.6,
+     -0.75,
+     0.26
+    ],
+    [
+     30.27,
+     -14.73,
+     37.05,
+     0.45,
+     0.0,
+     0.89
+    ],
+    [
+     -9.73,
+     -44.63,
+     -59.04,
+     0.86,
+     0.38,
+     -0.34
+    ],
+    [
+     17.57,
+     20.12,
+     -30.59,
+     0.54,
+     -0.29,
+     -0.79
+    ],
+    [
+     16.84,
+     24.72,
+     14.04,
+     -0.37,
+     0.92,
+     0.15
+    ],
+    [
+     22.01,
+     -23.16,
+     -23.37,
+     -0.97,
+     -0.06,
+     -0.23
+    ]
+   ]
+  },
+  {
+   "id": "heme-b",
+   "roles": [
+    "heme"
+   ],
+   "chains": [
+    "C",
+    "O"
+   ],
+   "instances": 4,
+   "atoms": 172,
+   "residues": 4,
+   "centroid": [
+    0.56,
+    -23.22,
+    -2.49
+   ],
+   "radius": 28.71,
+   "aabb": [
+    [
+     -15.41,
+     -41.3,
+     -23.18
+    ],
+    [
+     16.21,
+     -3.47,
+     19.29
+    ]
+   ],
+   "anchors": [
+    [
+     -10.98,
+     -38.94,
+     -13.54,
+     -0.7,
+     -0.21,
+     -0.68
+    ],
+    [
+     8.48,
+     -10.98,
+     16.48,
+     -0.42,
+     0.9,
+     0.12
+    ],
+    [
+     -7.44,
+     -8.9,
+     -19.6,
+     0.94,
+     0.33,
+     -0.07
+    ],
+    [
+     12.43,
+     -39.84,
+     6.26,
+     0.63,
+     -0.3,
+     0.71
+    ],
+    [
+     9.6,
+     -17.73,
+     7.52,
+     0.18,
+     0.2,
+     -0.96
+    ],
+    [
+     -8.75,
+     -16.96,
+     -11.9,
+     -0.27,
+     -0.01,
+     0.96
+    ],
+    [
+     -5.78,
+     -33.37,
+     -7.22,
+     -0.0,
+     -0.79,
+     0.62
+    ],
+    [
+     7.25,
+     -33.74,
+     0.82,
+     0.12,
+     -0.72,
+     -0.69
+    ],
+    [
+     -13.21,
+     -9.47,
+     -13.29,
+     -0.24,
+     0.27,
+     0.93
+    ],
+    [
+     13.86,
+     -10.62,
+     10.11,
+     0.14,
+     0.52,
+     -0.84
+    ],
+    [
+     -9.07,
+     -33.0,
+     -15.27,
+     -0.48,
+     -0.71,
+     -0.52
+    ],
+    [
+     10.6,
+     -34.41,
+     8.89,
+     0.43,
+     -0.77,
+     0.47
+    ]
+   ]
+  },
+  {
+   "id": "heme-c1",
+   "roles": [
+    "heme_c"
+   ],
+   "chains": [
+    "D",
+    "P"
+   ],
+   "instances": 2,
+   "atoms": 86,
+   "residues": 2,
+   "centroid": [
+    1.08,
+    -62.3,
+    -5.06
+   ],
+   "radius": 31.5,
+   "aabb": [
+    [
+     -26.31,
+     -71.92,
+     -31.09
+    ],
+    [
+     28.52,
+     -53.18,
+     21.02
+    ]
+   ],
+   "anchors": [
+    [
+     18.3,
+     -57.16,
+     18.07,
+     -0.82,
+     0.5,
+     0.28
+    ],
+    [
+     -13.98,
+     -60.76,
+     -29.67,
+     0.93,
+     0.2,
+     -0.31
+    ],
+    [
+     20.5,
+     -70.04,
+     11.26,
+     0.05,
+     -1.0,
+     -0.05
+    ],
+    [
+     -20.2,
+     -66.8,
+     -20.39,
+     0.11,
+     -0.99,
+     -0.1
+    ],
+    [
+     16.22,
+     -63.64,
+     15.97,
+     -0.54,
+     0.47,
+     0.69
+    ],
+    [
+     -16.33,
+     -54.64,
+     -27.29,
+     0.83,
+     0.51,
+     -0.24
+    ],
+    [
+     -14.02,
+     -64.48,
+     -24.88,
+     0.11,
+     -0.4,
+     -0.91
+    ],
+    [
+     -16.73,
+     -67.61,
+     -22.99,
+     -0.16,
+     -0.98,
+     -0.13
+    ],
+    [
+     18.83,
+     -66.47,
+     12.66,
+     0.03,
+     -0.84,
+     0.54
+    ],
+    [
+     16.01,
+     -63.43,
+     19.6,
+     -0.93,
+     0.16,
+     0.32
+    ],
+    [
+     -14.05,
+     -61.39,
+     -26.07,
+     0.57,
+     0.56,
+     -0.6
+    ],
+    [
+     22.49,
+     -68.11,
+     9.62,
+     -0.06,
+     -1.0,
+     0.03
+    ]
+   ]
+  },
+  {
+   "id": "fe-s",
+   "roles": [
+    "iron_sulfur"
+   ],
+   "chains": [
+    "Q"
+   ],
+   "instances": 1,
+   "atoms": 4,
+   "residues": 1,
+   "centroid": [
+    3.71,
+    -50.07,
+    29.48
+   ],
+   "radius": 3.66,
+   "aabb": [
+    [
+     1.09,
+     -53.24,
+     26.13
+    ],
+    [
+     6.31,
+     -46.95,
+     32.82
+    ]
+   ],
+   "anchors": [
+    [
+     3.4,
+     -49.09,
+     27.9,
+     -0.17,
+     0.96,
+     -0.21
+    ],
+    [
+     4.04,
+     -51.01,
+     31.05,
+     0.71,
+     0.69,
+     0.09
+    ],
+    [
+     3.14,
+     -51.19,
+     28.91,
+     0.25,
+     0.92,
+     -0.3
+    ],
+    [
+     4.26,
+     -49.0,
+     30.05,
+     0.2,
+     0.95,
+     0.23
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "4",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "E",
+   "label_id": "E",
+   "entity": "5",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "F",
+   "label_id": "F",
+   "entity": "6",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "G",
+   "label_id": "G",
+   "entity": "7",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "H",
+   "label_id": "H",
+   "entity": "8",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "I",
+   "label_id": "I",
+   "entity": "9",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "J",
+   "label_id": "J",
+   "entity": "10",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "K",
+   "label_id": "K",
+   "entity": "11",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "M",
+   "label_id": "L",
+   "entity": "1",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "N",
+   "label_id": "M",
+   "entity": "2",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "O",
+   "label_id": "N",
+   "entity": "3",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "P",
+   "label_id": "O",
+   "entity": "4",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "Q",
+   "label_id": "P",
+   "entity": "5",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "R",
+   "label_id": "Q",
+   "entity": "6",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "S",
+   "label_id": "R",
+   "entity": "7",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "T",
+   "label_id": "S",
+   "entity": "8",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "U",
+   "label_id": "T",
+   "entity": "9",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "V",
+   "label_id": "U",
+   "entity": "10",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "W",
+   "label_id": "V",
+   "entity": "11",
+   "description": "CYTOCHROME BC1 COMPLEX",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "C",
+   "label_id": "W",
+   "entity": "12",
+   "description": "PROTOPORPHYRIN IX CONTAINING FE",
+   "polymer": false,
+   "role": "heme"
+  },
+  {
+   "id": "C",
+   "label_id": "X",
+   "entity": "12",
+   "description": "PROTOPORPHYRIN IX CONTAINING FE",
+   "polymer": false,
+   "role": "heme"
+  },
+  {
+   "id": "D",
+   "label_id": "Y",
+   "entity": "13",
+   "description": "HEME C",
+   "polymer": false,
+   "role": "heme_c"
+  },
+  {
+   "id": "O",
+   "label_id": "Z",
+   "entity": "12",
+   "description": "PROTOPORPHYRIN IX CONTAINING FE",
+   "polymer": false,
+   "role": "heme"
+  },
+  {
+   "id": "O",
+   "label_id": "AA",
+   "entity": "12",
+   "description": "PROTOPORPHYRIN IX CONTAINING FE",
+   "polymer": false,
+   "role": "heme"
+  },
+  {
+   "id": "P",
+   "label_id": "BA",
+   "entity": "13",
+   "description": "HEME C",
+   "polymer": false,
+   "role": "heme_c"
+  },
+  {
+   "id": "Q",
+   "label_id": "CA",
+   "entity": "14",
+   "description": "FE2/S2 (INORGANIC) CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 31486,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 3984,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 31486,
+  "exposed_atoms": 15673,
+  "residues": 3984,
+  "chains": 29
+ },
+ "measures": {
+  "height": {
+   "value": 163.2,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 152.3,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -82.8,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 80.5,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 95.1,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "complex_iii_chains": {
+   "value": 22,
+   "unit": "count",
+   "method": "chains in ['core-proteins', 'cytochrome-b', 'cytochrome-c1', 'rieske', 'presequence', 'small-subunits']"
+  },
+  "complex_iii_hemes": {
+   "value": 6,
+   "unit": "count",
+   "method": "chains in ['heme-b', 'heme-c1']"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    -0.12,
+    -1.148,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    164.525
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "heme-slice",
+   "kind": "slice",
+   "target": [
+    7.598,
+    0.664,
+    -3.35
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    169.882,
+    147.854
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    -3.35
+   ],
+   "ink": "ink/heme-slice.svg"
+  },
+  {
+   "id": "from-below",
+   "kind": "elevation",
+   "target": [
+    -0.12,
+    0.0,
+    -3.531
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "extent": [
+    142.175,
+    164.525
+   ],
+   "clip": null,
+   "ink": "ink/from-below.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    -0.12,
+    -1.148,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    164.525
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -1.184,
+    -1.148,
+    1.184
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    135.425
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    -1.148,
+    -3.531
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    142.175
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -1.749,
+    -1.148,
+    -1.749
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    142.682
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    -0.12,
+    -1.148,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    164.525
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -1.184,
+    -1.148,
+    1.184
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    135.425
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    -1.148,
+    -3.531
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    142.175
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -1.749,
+    -1.148,
+    -1.749
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    176.307,
+    142.682
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/from-below.svg": "6d18204c5d62439a560bc83e64354457ab35964f8b32726631b5f63edf009d50",
+  "ink/heme-slice.svg": "a05339d61be014996b58ba22aef968dc7d4091251cc3f6b7424d4df67379476a",
+  "ink/orbit-0.svg": "919c61cb27cec14024520ede1220302cd9e55a72dbe0fa5683c41850bcde1ae7",
+  "ink/orbit-1.svg": "f95c9ecb58894242e96d6d9253978d78386c1e017d325fd49c7827d1f9edae7f",
+  "ink/orbit-2.svg": "bc72468e78c075bfb3d3a2c320a606905658f56c87e03d4d964f7b25f913f72c",
+  "ink/orbit-3.svg": "be3dcd58aa437969849ea1ee39b35bab546bcfe93eb6e9fd693fb514e57652e6",
+  "ink/orbit-4.svg": "498844f30c867008e7d9e53267980bcc37141e5ae623b5d987d2de31d142b278",
+  "ink/orbit-5.svg": "5cdc333b889af105a37c161a355621aaca2a2bbc3d79885be6fff4990f59dd00",
+  "ink/orbit-6.svg": "12e9045962072701b3b0d18da474c2da56ca31cc46f99157b4c3fc28390dbccd",
+  "ink/orbit-7.svg": "156a15d84986feb0ab2732d1af26bcbbb7bc1618fb7ee43e730b0994b30a3d9b",
+  "ink/side.svg": "e1ec9773189dfc4813104afb20d6d142979f161b5e6be3d8f1019106f422cfc4",
+  "l0.spk": "afbf515be19a37ca9da2042f35163ba9779ad43702441a3a6ccd35c842f49063",
+  "l1.spk": "30f8d879f010e907e2bdef9f03835e157a1e6873d7c0078f310afe74b019c69a"
+ }
+}

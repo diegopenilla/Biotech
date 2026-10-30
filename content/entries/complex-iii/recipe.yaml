@@ -1,0 +1,52 @@
+# Pipeline recipe: how source structures become packs for this entry.
+# Bovine heart cytochrome bc1 (1BGY): the functional dimer, deposited whole
+# (22 chains = 2 × 11 subunits; assembly 1 is the same 22 chains).
+# Every entity is named "cytochrome bc1 complex", so parts pick subunits by chain
+# (UniProt names from _struct_ref) and recolour them with `role:`.
+# In this crystal the Rieske protein of one half (chain E) has only its membrane
+# anchor modelled (residues 1–75): its iron–sulfur head is not in the model.
+
+entry: complex-iii
+
+variants:
+  - { id: bovine, pdb: 1BGY, organism: bos_taurus, lineage: mitochondrial }
+
+roles:
+  - { entity: 'cytochrome bc1', role: etc_accessory }
+  - { ligand: [HEM], role: heme }
+  - { ligand: [HEC], role: heme_c }
+  - { ligand: [FES], role: iron_sulfur }
+
+parts:
+  # UCR1/UCR2 core proteins (matrix side).
+  - { id: core-proteins, role: bc1_core, roles: [etc_accessory], chains: [A, B, M, N] }
+  # CYB: eight membrane helices around the two b hemes.
+  - { id: cytochrome-b, role: cytochrome_b, roles: [etc_accessory], chains: [C, O] }
+  # CY1: heme c1 domain on the intermembrane-space side.
+  - { id: cytochrome-c1, role: cytochrome_c1, roles: [etc_accessory], chains: [D, P] }
+  # UCRI: Rieske iron–sulfur protein.
+  - { id: rieske, role: rieske, roles: [etc_accessory], chains: [E, Q] }
+  # UCRI presequence (subunit 9), kept between the core proteins.
+  - { id: presequence, role: presequence, roles: [etc_accessory], chains: [I, U] }
+  - { id: small-subunits, roles: [etc_accessory], chains: [F, G, H, J, K, R, S, T, V, W] }
+  - { id: heme-b, roles: [heme] }
+  - { id: heme-c1, roles: [heme_c] }
+  - { id: fe-s, roles: [iron_sulfur] }
+
+# +Y from the intermembrane-space side (c1 and Rieske) to the matrix side (core proteins):
+# the membrane normal, matrix up, as for ATP synthase and complex I.
+frame:
+  strategy: principal
+  up_from: [cytochrome-c1, rieske]
+  up_toward: [core-proteins]
+
+measures:
+  complex_iii_chains: { count_instances: [core-proteins, cytochrome-b, cytochrome-c1, rieske, presequence, small-subunits] }
+  complex_iii_hemes: { count_instances: [heme-b, heme-c1] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: heme-slice, label: "Slice through the hemes", kind: slice, normal: [0, 0, 1], through: { centroid: [heme-b, heme-c1] }, depth: 30 }
+  - { id: from-below, label: "From the intermembrane space", kind: elevation, direction: [0, -1, 0], up: [0, 0, 1] }
+
+orbit: { steps: 8 }
