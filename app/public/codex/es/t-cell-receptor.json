@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "t-cell-receptor",
+ "number": 232,
+ "title": "Receptor de linfocitos T",
+ "subtitle": "Cómo un linfocito T lee un péptido que le muestra otra célula",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Sistema inmunitario"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Este receptor y otro, llamado A6, leen el mismo péptido de virus en el mismo CMH. Se diferencian en 16 de los 17 aminoácidos que lo tocan y, aun así, los dos se apoyan sobre él en la misma diagonal.",
+  "fact": "tcr_same_diagonal"
+ },
+ "habitat": "Superficie de los linfocitos T, frente a la superficie de otra célula",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "CMH de clase I",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticuerpo",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "C3 del complemento",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Receptor humano B7 sobre HLA-A2 con un péptido de virus",
+   "organism": "homo_sapiens",
+   "pdb": "1BD2",
+   "pack": "packs/t-cell-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "surco de unión al péptido",
+   "short": "surco",
+   "note": "La parte de arriba de la cadena pesada del CMH de clase I",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "dominio α3",
+   "short": "α3",
+   "note": "El tercer dominio de la cadena pesada del CMH, el más cercano a la membrana de la célula presentadora",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobulina",
+   "short": "β2m",
+   "note": "La pequeña cadena compañera del CMH",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "péptido",
+   "short": null,
+   "note": "Nueve aminoácidos de la proteína Tax del virus HTLV-1",
+   "label": true,
+   "color": "#f07f2a"
+  },
+  {
+   "id": "tcr-alpha",
+   "name": "cadena α",
+   "short": null,
+   "note": "Una de las dos cadenas del receptor",
+   "label": true,
+   "color": "#e3c27a"
+  },
+  {
+   "id": "tcr-beta",
+   "name": "cadena β",
+   "short": null,
+   "note": "La otra cadena del receptor",
+   "label": true,
+   "color": "#5f7fc4"
+  },
+  {
+   "id": "cdr3",
+   "name": "bucles CDR3",
+   "short": "CDR3",
+   "note": "Los bucles más variables, uno de cada cadena, sobre el centro del péptido",
+   "label": true,
+   "color": "#d1495b"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Cadenas",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "tcr_same_diagonal": {
+   "statement": "El receptor de linfocitos T humano B7 se diferencia del receptor A6 en 16 de los 17 residuos que contactan con HLA-A2/Tax, y aun así se une al complejo en una diagonal parecida, solo algo inclinado y girado respecto a A6.",
+   "source": {
+    "citation": "Ding YH, Smith KJ, Garboczi DN, Utz U, Biddison WE, Wiley DC (1998) Two human T cell receptors bind in a similar diagonal mode to the HLA-A2/Tax peptide complex using different TCR amino acids. Immunity 8:403–411.",
+    "doi": "10.1016/S1074-7613(00)80546-4",
+    "pmid": 9586631
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "De lado"
+  },
+  {
+   "id": "end",
+   "label": "A lo largo del surco"
+  },
+  {
+   "id": "cut",
+   "label": "Corte por el péptido"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-cells-meet",
+   "view": "side",
+   "lod": 0,
+   "title": "Dos células se encuentran",
+   "text": "Un receptor de un linfocito T (arriba) sujeta una molécula de CMH de clase I de otra célula (abajo). El receptor tiene dos cadenas, una {tcr-alpha} y una {tcr-beta}, cada una con una parte variable en la punta y una parte constante cerca del linfocito T. Abajo, el {groove|surco} del CMH sostiene un {peptide} de virus, el mismo que aparece en la entrada del CMH de clase I.",
+   "predict": {
+    "question": "¿Cuántos tipos distintos de receptor lleva un solo linfocito T en su superficie?",
+    "options": [
+     "Muchas copias de un solo tipo",
+     "Dos tipos, uno para virus y otro para bacterias",
+     "Miles de tipos, uno para cada microbio",
+     "Ninguno hasta que encuentra un microbio"
+    ],
+    "answer": 0,
+    "reveal": "Muchas copias de un solo tipo. Mientras madura, cada linfocito T reordena segmentos de genes para construir un receptor propio, así que linfocitos T distintos llevan receptores distintos. Juntos pueden reconocer una variedad enorme de péptidos, pero cada célula responde solo a los pocos que encajan en su receptor.",
+    "key": "dd8d816dbe4c"
+   }
+  },
+  {
+   "id": "reading-the-peptide",
+   "view": "cut",
+   "lod": 0,
+   "title": "Leer el péptido",
+   "text": "Corte por el péptido: los bucles del receptor presionan sobre el {groove|surco}. Los dos {cdr3|bucles CDR3}, las partes más variables del receptor, quedan sobre el centro del {peptide}. Los demás bucles se apoyan en la parte alta de las dos hélices del CMH, así que el receptor lee el péptido y el CMH a la vez."
+  },
+  {
+   "id": "helpers-at-the-membrane",
+   "view": "end",
+   "lod": 0,
+   "title": "Ayudantes en la membrana",
+   "text": "El receptor no trabaja solo. En un linfocito T, sus partes constantes están junto a proteínas CD3, que llevan la señal al interior de la célula, y un correceptor llamado CD8 sujeta por un lado el {alpha3} del CMH. Así, un linfocito T citotóxico revisa las células que encuentra y destruye la que muestra un péptido de virus que encaja en su receptor."
+  }
+ ]
+}

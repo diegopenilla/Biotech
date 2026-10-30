@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.immunity.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.end.label",
+   "views.cut.label",
+   "parts.groove.name",
+   "parts.groove.short",
+   "parts.groove.note",
+   "parts.alpha3.name",
+   "parts.alpha3.short",
+   "parts.alpha3.note",
+   "parts.b2m.name",
+   "parts.b2m.short",
+   "parts.b2m.note",
+   "parts.peptide.name",
+   "parts.peptide.note",
+   "parts.tcr-alpha.name",
+   "parts.tcr-alpha.note",
+   "parts.tcr-beta.name",
+   "parts.tcr-beta.note",
+   "parts.cdr3.name",
+   "parts.cdr3.short",
+   "parts.cdr3.note",
+   "stats.height.label",
+   "stats.chains.label",
+   "tour.two-cells-meet.title",
+   "tour.two-cells-meet.text",
+   "tour.two-cells-meet.predict.question",
+   "tour.two-cells-meet.predict.options.0",
+   "tour.two-cells-meet.predict.options.1",
+   "tour.two-cells-meet.predict.options.2",
+   "tour.two-cells-meet.predict.options.3",
+   "tour.two-cells-meet.predict.reveal",
+   "tour.reading-the-peptide.title",
+   "tour.reading-the-peptide.text",
+   "tour.helpers-at-the-membrane.title",
+   "tour.helpers-at-the-membrane.text",
+   "facts.tcr_same_diagonal.statement",
+   "related.mhc-class-i.title",
+   "related.antibody.title",
+   "related.complement-c3.title"
+  ]
+ },
+ "id": "t-cell-receptor",
+ "number": 232,
+ "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
+ "subtitle": "⦃Hów á Ţ çéll ŕéádš á pépţídé héld úp bý áñóţhéŕ çéll~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "⦃Ímmúñé šýšţém~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš ŕéçépţóŕ áñd áñóţhéŕ, çálléd Á6, ŕéád ţhé šámé víŕúš pépţídé óñ ţhé šámé MHÇ. Ţhéý dífféŕ íñ 16 óf ţhé 17 ámíñó áçídš ţháţ ţóúçh íţ, ýéţ bóţh líé áçŕóšš íţ óñ ţhé šámé díágóñál.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "tcr_same_diagonal"
+ },
+ "habitat": "⦃Šúŕfáçé óf Ţ çéllš, mééţíñg ţhé šúŕfáçé óf áñóţhéŕ çéll~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "⦃MHÇ çlášš Í~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "⦃Áñţíbódý~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ ŕéçépţóŕ B7 óñ HLÁ-Á2 wíţh á víŕúš pépţídé~~~~~~~~~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1BD2",
+   "pack": "packs/t-cell-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "⦃pépţídé-bíñdíñg gŕóóvé~~~~~~~~~⦄",
+   "short": "⦃gŕóóvé~~~⦄",
+   "note": "⦃Ţhé ţóp óf ţhé MHÇ çlášš Í héávý çháíñ~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "⦃α3 dómáíñ~~~~⦄",
+   "short": "⦃α3~⦄",
+   "note": "⦃Ţhé MHÇ héávý çháíñ'š ţhíŕd dómáíñ, ñéáŕéšţ ţhé pŕéšéñţíñg çéll'š mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "⦃β2-míçŕóglóbúlíñ~~~~~~~⦄",
+   "short": "⦃β2m~~⦄",
+   "note": "⦃Ţhé MHÇ'š šmáll páŕţñéŕ çháíñ~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "⦃pépţídé~~~⦄",
+   "short": null,
+   "note": "⦃Ñíñé ámíñó áçídš fŕóm ţhé Ţáx pŕóţéíñ óf ţhé HŢLV-1 víŕúš~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f07f2a"
+  },
+  {
+   "id": "tcr-alpha",
+   "name": "⦃α çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Óñé óf ţhé ŕéçépţóŕ'š ţwó çháíñš~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e3c27a"
+  },
+  {
+   "id": "tcr-beta",
+   "name": "⦃β çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ŕéçépţóŕ'š óţhéŕ çháíñ~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5f7fc4"
+  },
+  {
+   "id": "cdr3",
+   "name": "⦃ÇDŔ3 lóópš~~~~⦄",
+   "short": "⦃ÇDŔ3~~⦄",
+   "note": "⦃Ţhé móšţ váŕíáblé lóópš, óñé fŕóm éáçh çháíñ, óvéŕ ţhé míddlé óf ţhé pépţídé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d1495b"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "tcr_same_diagonal": {
+   "statement": "⦃Ţhé húmáñ Ţ-çéll ŕéçépţóŕ B7 dífféŕš fŕóm ţhé Á6 ŕéçépţóŕ íñ 16 óf ţhé 17 ŕéšídúéš ţháţ çóñţáçţ HLÁ-Á2/Ţáx, ýéţ bíñdš ţhé çómpléx íñ á šímíláŕ díágóñál máññéŕ, óñlý šlíghţlý ţíppéd áñd ŕóţáţéd ŕéláţívé ţó Á6.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ding YH, Smith KJ, Garboczi DN, Utz U, Biddison WE, Wiley DC (1998) Two human T cell receptors bind in a similar diagonal mode to the HLA-A2/Tax peptide complex using different TCR amino acids. Immunity 8:403–411.",
+    "doi": "10.1016/S1074-7613(00)80546-4",
+    "pmid": 9586631
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "end",
+   "label": "⦃Álóñg ţhé gŕóóvé~~~~~~~⦄"
+  },
+  {
+   "id": "cut",
+   "label": "⦃Çúţ ţhŕóúgh ţhé pépţídé~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-cells-meet",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó çéllš mééţ~~~~~~⦄",
+   "text": "⦃Á ŕéçépţóŕ fŕóm á Ţ çéll (ţóp) gŕípš áñ MHÇ çlášš Í móléçúlé fŕóm áñóţhéŕ çéll (bóţţóm). Ţhé ŕéçépţóŕ háš ţwó çháíñš, áñ {tcr-alpha} áñd á {tcr-beta}, éáçh wíţh á váŕíáblé páŕţ áţ íţš ţíp áñd á çóñšţáñţ páŕţ ñéáŕ ţhé Ţ çéll. Bélów, ţhé MHÇ'š {groove|gŕóóvé} hóldš á víŕúš {peptide}, ţhé šámé óñé šhówñ íñ ţhé MHÇ çlášš Í éñţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hów máñý dífféŕéñţ kíñdš óf ŕéçépţóŕ dóéš á šíñglé Ţ çéll çáŕŕý óñ íţš šúŕfáçé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Máñý çópíéš óf óñé kíñd~~~~~~~~~~⦄",
+     "⦃Ţwó kíñdš, óñé fóŕ víŕúšéš áñd óñé fóŕ báçţéŕíá~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhóúšáñdš óf kíñdš, óñé fóŕ éáçh géŕm~~~~~~~~~~~~~~~⦄",
+     "⦃Ñóñé úñţíl íţ mééţš á géŕm~~~~~~~~~~~⦄"
+    ],
+    "answer": 0,
+    "reveal": "⦃Máñý çópíéš óf óñé kíñd. Áš éáçh Ţ çéll máţúŕéš, íţ šhúffléš géñé šégméñţš ţó búíld óñé ŕéçépţóŕ óf íţš ówñ, šó dífféŕéñţ Ţ çéllš çáŕŕý dífféŕéñţ ŕéçépţóŕš. Ţógéţhéŕ ţhéý çáñ ŕéçógñízé áñ éñóŕmóúš ŕáñgé óf pépţídéš, búţ éáçh çéll ŕéšpóñdš óñlý ţó ţhé féw ţháţ fíţ íţš ŕéçépţóŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "dd8d816dbe4c"
+   }
+  },
+  {
+   "id": "reading-the-peptide",
+   "view": "cut",
+   "lod": 0,
+   "title": "⦃Ŕéádíñg ţhé pépţídé~~~~~~~~⦄",
+   "text": "⦃Çúţ ţhŕóúgh ţhé pépţídé: ţhé ŕéçépţóŕ'š lóópš pŕéšš dówñ óñţó ţhé {groove|gŕóóvé}. Ţhé ţwó {cdr3|ÇDŔ3 lóópš}, ţhé móšţ váŕíáblé páŕţš óf ţhé ŕéçépţóŕ, šíţ óvéŕ ţhé míddlé óf ţhé {peptide}. Ţhé óţhéŕ lóópš ŕéšţ óñ ţhé ţópš óf ţhé MHÇ'š ţwó hélíçéš, šó ţhé ŕéçépţóŕ ŕéádš pépţídé áñd MHÇ ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "helpers-at-the-membrane",
+   "view": "end",
+   "lod": 0,
+   "title": "⦃Hélpéŕš áţ ţhé mémbŕáñé~~~~~~~~~~⦄",
+   "text": "⦃Ţhé ŕéçépţóŕ dóéš ñóţ wóŕk álóñé. Óñ á Ţ çéll, íţš çóñšţáñţ páŕţš šíţ béšídé ÇD3 pŕóţéíñš, whíçh çáŕŕý ţhé šígñál íñţó ţhé çéll, áñd á çó-ŕéçépţóŕ çálléd ÇD8 gŕípš ţhé MHÇ'š {alpha3} fŕóm ţhé šídé. Íñ ţhíš wáý á kílléŕ Ţ çéll çhéçkš ţhé çéllš íţ mééţš, áñd déšţŕóýš óñé ţháţ šhówš á víŕúš pépţídé íţš ŕéçépţóŕ fíţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

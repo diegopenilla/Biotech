@@ -1,0 +1,58 @@
+entry: t-cell-receptor
+
+variants:
+  # Human T-cell receptor B7 bound to HLA-A2 and the HTLV-1 Tax peptide, 2.5 Å;
+  # Ding et al. 1998. Deposited whole (= assembly 1): HLA-A2 heavy chain (A),
+  # β2-microglobulin (B), peptide (C), TCR α (D) and TCR β (E), both TCR chains with
+  # their constant domains. Chosen over the planned 1AO7 (the A6 receptor on the same
+  # peptide-MHC): its two ethylmercury ions (atoms named HG) stop the radius lookup in
+  # build_molecule, and its α chain is modelled only to residue 121.
+  - { id: human, pdb: 1BD2, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: '^hla-a 0201$', role: mhc_groove }
+  - { entity: 'beta-2 microglobulin', role: b2_microglobulin }
+  - { entity: 'tax peptide', role: peptide_antigen }
+  - { entity: 't cell receptor alpha', role: tcr_alpha }
+  - { entity: 't cell receptor beta', role: tcr_beta }
+
+# Same colours and domain split as the MHC class I entry. CDR3 loops (between the
+# conserved Cys and the F-G-x-G motif): α 91–105 (AAMEGA…QKLV), β 93–107 (ASSYPGGGFYEQY).
+parts:
+  - { id: groove, roles: [mhc_groove], residues: [1, 180] }
+  - { id: alpha3, roles: [mhc_groove], residues: [181, 300], role: mhc_alpha3 }
+  - { id: b2m, roles: [b2_microglobulin] }
+  - { id: peptide, roles: [peptide_antigen] }
+  - id: tcr-alpha
+    any:
+      - { roles: [tcr_alpha], residues: [1, 90] }
+      - { roles: [tcr_alpha], residues: [106, 300] }
+  - id: tcr-beta
+    any:
+      - { roles: [tcr_beta], residues: [1, 92] }
+      - { roles: [tcr_beta], residues: [108, 300] }
+  - id: cdr3
+    role: cdr_loops
+    any:
+      - { roles: [tcr_alpha], residues: [91, 105] }
+      - { roles: [tcr_beta], residues: [93, 107] }
+
+# Origin at the centroid; +Y from the MHC's α3 and β2-microglobulin up to the receptor:
+# the presenting cell below, the T cell above.
+frame:
+  strategy: principal
+  up_from: [alpha3, b2m]
+  up_toward: [tcr-alpha, tcr-beta]
+
+measures:
+  chains: { count_instances: [groove, alpha3, b2m, peptide, tcr-alpha, tcr-beta, cdr3] }
+
+# In this frame the peptide runs along about (0.28, 0, 0.96). The side view looks across
+# the groove (peptide left to right), the end view along it; the cut removes the near
+# half of the groove to show the peptide under the receptor's loops.
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0.96, 0, -0.28], up: [0, 1, 0] }
+  - { id: end, label: "Along the groove", kind: elevation, direction: [0.28, 0, 0.96], up: [0, 1, 0] }
+  - { id: cut, label: "Cut through the peptide", kind: slice, normal: [0.96, 0, -0.28], through: { centroid: [peptide] }, depth: 30 }
+
+orbit: { steps: 8 }

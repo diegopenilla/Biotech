@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "t-cell-receptor",
+ "number": 232,
+ "title": "T-cell receptor",
+ "subtitle": "How a T cell reads a peptide held up by another cell",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immune system"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "This receptor and another, called A6, read the same virus peptide on the same MHC. They differ in 16 of the 17 amino acids that touch it, yet both lie across it on the same diagonal.",
+  "fact": "tcr_same_diagonal"
+ },
+ "habitat": "Surface of T cells, meeting the surface of another cell",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC class I",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Antibody",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Complement C3",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human receptor B7 on HLA-A2 with a virus peptide",
+   "organism": "homo_sapiens",
+   "pdb": "1BD2",
+   "pack": "packs/t-cell-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "peptide-binding groove",
+   "short": "groove",
+   "note": "The top of the MHC class I heavy chain",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "α3 domain",
+   "short": "α3",
+   "note": "The MHC heavy chain's third domain, nearest the presenting cell's membrane",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobulin",
+   "short": "β2m",
+   "note": "The MHC's small partner chain",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "peptide",
+   "short": null,
+   "note": "Nine amino acids from the Tax protein of the HTLV-1 virus",
+   "label": true,
+   "color": "#f07f2a"
+  },
+  {
+   "id": "tcr-alpha",
+   "name": "α chain",
+   "short": null,
+   "note": "One of the receptor's two chains",
+   "label": true,
+   "color": "#e3c27a"
+  },
+  {
+   "id": "tcr-beta",
+   "name": "β chain",
+   "short": null,
+   "note": "The receptor's other chain",
+   "label": true,
+   "color": "#5f7fc4"
+  },
+  {
+   "id": "cdr3",
+   "name": "CDR3 loops",
+   "short": "CDR3",
+   "note": "The most variable loops, one from each chain, over the middle of the peptide",
+   "label": true,
+   "color": "#d1495b"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Chains",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "tcr_same_diagonal": {
+   "statement": "The human T-cell receptor B7 differs from the A6 receptor in 16 of the 17 residues that contact HLA-A2/Tax, yet binds the complex in a similar diagonal manner, only slightly tipped and rotated relative to A6.",
+   "source": {
+    "citation": "Ding YH, Smith KJ, Garboczi DN, Utz U, Biddison WE, Wiley DC (1998) Two human T cell receptors bind in a similar diagonal mode to the HLA-A2/Tax peptide complex using different TCR amino acids. Immunity 8:403–411.",
+    "doi": "10.1016/S1074-7613(00)80546-4",
+    "pmid": 9586631
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "end",
+   "label": "Along the groove"
+  },
+  {
+   "id": "cut",
+   "label": "Cut through the peptide"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-cells-meet",
+   "view": "side",
+   "lod": 0,
+   "title": "Two cells meet",
+   "text": "A receptor from a T cell (top) grips an MHC class I molecule from another cell (bottom). The receptor has two chains, an {tcr-alpha} and a {tcr-beta}, each with a variable part at its tip and a constant part near the T cell. Below, the MHC's {groove|groove} holds a virus {peptide}, the same one shown in the MHC class I entry.",
+   "predict": {
+    "question": "How many different kinds of receptor does a single T cell carry on its surface?",
+    "options": [
+     "Many copies of one kind",
+     "Two kinds, one for viruses and one for bacteria",
+     "Thousands of kinds, one for each germ",
+     "None until it meets a germ"
+    ],
+    "answer": 0,
+    "reveal": "Many copies of one kind. As each T cell matures, it shuffles gene segments to build one receptor of its own, so different T cells carry different receptors. Together they can recognize an enormous range of peptides, but each cell responds only to the few that fit its receptor.",
+    "key": "dd8d816dbe4c"
+   }
+  },
+  {
+   "id": "reading-the-peptide",
+   "view": "cut",
+   "lod": 0,
+   "title": "Reading the peptide",
+   "text": "Cut through the peptide: the receptor's loops press down onto the {groove|groove}. The two {cdr3|CDR3 loops}, the most variable parts of the receptor, sit over the middle of the {peptide}. The other loops rest on the tops of the MHC's two helices, so the receptor reads peptide and MHC together."
+  },
+  {
+   "id": "helpers-at-the-membrane",
+   "view": "end",
+   "lod": 0,
+   "title": "Helpers at the membrane",
+   "text": "The receptor does not work alone. On a T cell, its constant parts sit beside CD3 proteins, which carry the signal into the cell, and a co-receptor called CD8 grips the MHC's {alpha3} from the side. In this way a killer T cell checks the cells it meets, and destroys one that shows a virus peptide its receptor fits."
+  }
+ ]
+}
