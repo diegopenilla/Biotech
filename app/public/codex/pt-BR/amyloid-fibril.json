@@ -1,0 +1,155 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "amyloid-fibril",
+ "number": 103,
+ "title": "Fibrila amiloide",
+ "subtitle": "Proteínas mal dobradas empilhadas numa fibra, como na doença de Alzheimer",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Proteínas que não têm nada a ver umas com as outras, em doenças muito diferentes, se empilham todas neste mesmo núcleo beta cruzado.",
+  "fact": "amyloid_common_core"
+ },
+ "habitat": "Placas entre os neurônios do cérebro, na doença de Alzheimer",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonina",
+   "status": "available"
+  },
+  {
+   "id": "collagen",
+   "number": 101,
+   "title": "Colágeno",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lisozima",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Aβ42 humano, fibrilas formadas em laboratório",
+   "organism": "homo_sapiens",
+   "pdb": "2BEG",
+   "pack": "packs/amyloid-fibril/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "fita β 1",
+   "short": null,
+   "note": "Resíduos 18–26 de cada molécula",
+   "label": true,
+   "color": "#e3a33b"
+  },
+  {
+   "id": "turn",
+   "name": "volta",
+   "short": null,
+   "note": "Resíduos 27–30, onde cada cadeia se dobra para trás",
+   "label": true,
+   "color": "#9a8fc0"
+  },
+  {
+   "id": "strand-2",
+   "name": "fita β 2",
+   "short": null,
+   "note": "Resíduos 31–42 de cada molécula",
+   "label": true,
+   "color": "#4f86c6"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "molecules",
+   "label": "Moléculas de Aβ",
+   "measure": "molecules"
+  }
+ ],
+ "facts": {
+  "amyloid_common_core": {
+   "statement": "Seis fibrilas amiloides diferentes extraídas de tecidos e duas feitas em laboratório deram padrões de difração de raios X parecidos: folhas β paralelas ao eixo da fibra, com as fitas perpendiculares a ele. As fibrilas amiloides compartilham esse núcleo, seja qual for a proteína de que são feitas.",
+   "source": {
+    "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
+    "doi": "10.1006/jmbi.1997.1348",
+    "pmid": 9356260
+   }
+  }
+ },
+ "default_view": "oblique",
+ "views": [
+  {
+   "id": "oblique",
+   "label": "Lateral"
+  },
+  {
+   "id": "down-the-fibril",
+   "label": "Ao longo da fibrila"
+  },
+  {
+   "id": "ladder",
+   "label": "Corte ao longo de uma folha"
+  }
+ ],
+ "tour": [
+  {
+   "id": "five-molecules",
+   "view": "oblique",
+   "lod": 0,
+   "title": "Cinco moléculas empilhadas",
+   "text": "Este é um pedaço curto de uma fibrila amiloide: cinco moléculas de beta-amiloide (Aβ42), empilhadas uma sobre a outra. Cada uma forma {strand-1|uma fita β}, uma {turn|volta} e depois {strand-2|uma segunda fita β}. No cérebro, fibrilas bem mais longas como esta se acumulam nas placas da doença de Alzheimer.",
+   "predict": {
+    "question": "De onde vem o Aβ que forma essas fibrilas?",
+    "options": [
+     "De germes que infectam o cérebro",
+     "De uma proteína normal que as células de todo mundo produzem",
+     "Só de uma mutação de quem tem Alzheimer",
+     "Dos alimentos"
+    ],
+    "answer": 1,
+    "reveal": "De células normais, todos os dias. O Aβ é um pedaço curto cortado de uma proteína maior da membrana celular (a APP), e as células saudáveis o liberam o tempo todo. A doença está ligada a esses pedaços se empilharem em fibrilas como esta em vez de ficarem dissolvidos.",
+    "key": "b7587684d4ab"
+   }
+  },
+  {
+   "id": "a-flat-u",
+   "view": "down-the-fibril",
+   "lod": 0,
+   "title": "Um U achatado",
+   "text": "Olhando ao longo da fibrila, cada molécula fica deitada, dobrada em forma de U: a {strand-1}, uma {turn} e depois a {strand-2}. Só os resíduos 17 a 42 aparecem: a primeira parte de cada cadeia se mexe demais para ser fixada."
+  },
+  {
+   "id": "cross-beta",
+   "view": "ladder",
+   "lod": 0,
+   "title": "O núcleo beta cruzado",
+   "text": "Num corte ao longo de uma folha, as {strand-2|segundas fitas} das cinco moléculas ficam lado a lado como os degraus de uma escada, a menos de meio nanômetro uma da outra. Ligações de hidrogênio unem cada fita às de cima e de baixo, então as fitas formam duas folhas que percorrem a fibrila no comprimento, enquanto cada fita a atravessa. Este é o núcleo beta cruzado."
+  }
+ ]
+}
