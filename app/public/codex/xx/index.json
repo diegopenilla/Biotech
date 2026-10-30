@@ -339,6 +339,23 @@
    "palette.labels.luciferase_n_domain",
    "palette.labels.luciferase_c_domain",
    "palette.labels.luciferyl_adenylate",
+   "palette.labels.etc_accessory",
+   "palette.labels.ci_matrix_arm",
+   "palette.labels.ci_membrane_arm",
+   "palette.labels.flavin",
+   "palette.labels.iron_sulfur",
+   "palette.labels.bc1_core",
+   "palette.labels.cytochrome_b",
+   "palette.labels.cytochrome_c1",
+   "palette.labels.rieske",
+   "palette.labels.presequence",
+   "palette.labels.heme_c",
+   "palette.labels.cytochrome_c",
+   "palette.labels.heme_methionine",
+   "palette.labels.cox_subunit_1",
+   "palette.labels.cox_subunit_2",
+   "palette.labels.cox_subunit_3",
+   "palette.labels.heme_a3",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -619,7 +636,24 @@
    "coelenterazine": "#f2b632",
    "luciferase_n_domain": "#dcc27a",
    "luciferase_c_domain": "#6f9a54",
-   "luciferyl_adenylate": "#c2367a"
+   "luciferyl_adenylate": "#c2367a",
+   "etc_accessory": "#c4cbd2",
+   "ci_matrix_arm": "#5b8fc9",
+   "ci_membrane_arm": "#3f9a8c",
+   "flavin": "#e8c22c",
+   "iron_sulfur": "#b8461f",
+   "bc1_core": "#a9c1e0",
+   "cytochrome_b": "#4f8a5f",
+   "cytochrome_c1": "#e0a04a",
+   "rieske": "#8d6cc0",
+   "presequence": "#d46a8c",
+   "heme_c": "#a3283c",
+   "cytochrome_c": "#e8a15a",
+   "heme_methionine": "#5a6fc0",
+   "cox_subunit_1": "#6a9fd4",
+   "cox_subunit_2": "#e0a04a",
+   "cox_subunit_3": "#8cbf8a",
+   "heme_a3": "#d8402f"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -810,7 +844,24 @@
    "coelenterazine": "⦃Çóéléñţéŕázíñé~~~~~~⦄",
    "luciferase_n_domain": "⦃Lúçíféŕášé láŕgé (Ñ-ţéŕmíñál) dómáíñ~~~~~~~~~~~~~~~⦄",
    "luciferase_c_domain": "⦃Lúçíféŕášé šmáll (Ç-ţéŕmíñál) dómáíñ~~~~~~~~~~~~~~~⦄",
-   "luciferyl_adenylate": "⦃Lúçíféŕýl-ádéñýláţé mímíç~~~~~~~~~~⦄"
+   "luciferyl_adenylate": "⦃Lúçíféŕýl-ádéñýláţé mímíç~~~~~~~~~~⦄",
+   "etc_accessory": "⦃Šmáll áççéššóŕý šúbúñíţš~~~~~~~~~~⦄",
+   "ci_matrix_arm": "⦃Çómpléx Í máţŕíx áŕm (çóŕé šúbúñíţš)~~~~~~~~~~~~~~~⦄",
+   "ci_membrane_arm": "⦃Çómpléx Í mémbŕáñé áŕm (çóŕé šúbúñíţš)~~~~~~~~~~~~~~~~⦄",
+   "flavin": "⦃Flávíñ (FMÑ)~~~~~⦄",
+   "iron_sulfur": "⦃Íŕóñ–šúlfúŕ çlúšţéŕš~~~~~~~~⦄",
+   "bc1_core": "⦃Çóŕé pŕóţéíñš (çómpléx ÍÍÍ)~~~~~~~~~~~⦄",
+   "cytochrome_b": "⦃Çýţóçhŕómé b~~~~~⦄",
+   "cytochrome_c1": "⦃Çýţóçhŕómé ç1~~~~~~⦄",
+   "rieske": "⦃Ŕíéšké íŕóñ–šúlfúŕ pŕóţéíñ~~~~~~~~~~~⦄",
+   "presequence": "⦃Léfţóvéŕ ţáŕgéţíñg pŕéšéqúéñçé~~~~~~~~~~~~⦄",
+   "heme_c": "⦃Hémé ç (bóúñd ţó ţhé pŕóţéíñ)~~~~~~~~~~~~⦄",
+   "cytochrome_c": "⦃Çýţóçhŕómé ç~~~~~⦄",
+   "heme_methionine": "⦃Méţhíóñíñé áţ ţhé hémé~~~~~~~~~⦄",
+   "cox_subunit_1": "⦃Šúbúñíţ Í (çómpléx ÍV)~~~~~~~~~⦄",
+   "cox_subunit_2": "⦃Šúbúñíţ ÍÍ (çómpléx ÍV)~~~~~~~~~~⦄",
+   "cox_subunit_3": "⦃Šúbúñíţ ÍÍÍ (çómpléx ÍV)~~~~~~~~~~⦄",
+   "heme_a3": "⦃Hémé á3 (óxýgéñ šíţé)~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1195,7 +1246,7 @@
    "id": "complex-i",
    "number": 42,
    "title": "⦃Çómpléx Í~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -1206,13 +1257,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-i/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "complex-iii",
    "number": 43,
    "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -1223,13 +1280,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iii/bovine/ink/side.svg",
+   "counts": {
+    "parts": 9,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cytochrome-c",
    "number": 44,
    "title": "⦃Çýţóçhŕómé ç~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -1240,13 +1303,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/cytochrome-c/horse/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complex-iv",
    "number": 45,
    "title": "⦃Çómpléx ÍV~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -1257,6 +1326,12 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iv/bovine/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

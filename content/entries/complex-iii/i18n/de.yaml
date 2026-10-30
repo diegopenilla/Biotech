@@ -1,0 +1,70 @@
+title: Komplex III
+subtitle: 'Die Mitte der Kette: vom Ubichinol zum Cytochrom c'
+habitat: Innere Mitochondrienmembran
+wonder:
+  text: Komplex III behält das abgeschnittene Adressetikett eines seiner eigenen Proteine, eingeklemmt zwischen seinen Core-Proteinen.
+variants:
+  bovine:
+    label: Rinderherz
+views:
+  side:
+    label: Seitenansicht
+  heme-slice:
+    label: Schnitt durch die Häme
+  from-below:
+    label: Vom Intermembranraum aus
+parts:
+  core-proteins:
+    name: Core-Proteine
+    note: Zwei große Untereinheiten in jeder Hälfte, auf der Matrixseite
+  cytochrome-b:
+    name: Cytochrom b
+    note: Acht Helices quer durch die Membran, die zwei b-Häme halten
+  cytochrome-c1:
+    name: Cytochrom c1
+    note: Gibt Elektronen an Cytochrom c weiter, auf der Außenseite
+  rieske:
+    name: Rieske-Protein
+    note: Sein Kopf trägt einen Eisen-Schwefel-Cluster
+  presequence:
+    name: übrig gebliebene Präsequenz
+    note: Das abgeschnittene Adressetikett des Rieske-Proteins, aufbewahrt zwischen den Core-Proteinen
+  small-subunits:
+    name: kleine Untereinheiten
+    note: Fünf weitere kleine Ketten in jeder Hälfte
+  heme-b:
+    name: b-Häme
+    note: Zwei in jedem Cytochrom b, je eines nahe jeder Seite der Membran
+  heme-c1:
+    name: Häm c1
+    note: An Cytochrom c1 gebunden
+  fe-s:
+    name: Eisen-Schwefel-Cluster
+    note: 'Im Rieske-Kopf: Er nimmt jeweils ein Elektron auf'
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+  complex_iii_chains:
+    label: Ketten
+  complex_iii_hemes:
+    label: Häme
+tour:
+  two-halves:
+    title: Zwei gleiche Hälften
+    text: Komplex III besteht aus zwei gleichen Hälften. Die {core-proteins} ragen in die Matrix, {cytochrome-b} durchspannt die Membran, und {cytochrome-c1} und das {rieske} sitzen auf der Außenseite, wo Cytochrom c Elektronen abholt.
+  the-hemes:
+    title: Zwei Wege für zwei Elektronen
+    text: 'Ubichinol, von Komplex I gebildet, bringt zwei Elektronen und gibt sie an zwei Stellen ab: Eines geht zum {fe-s} des {rieske|Rieske-Proteins} und weiter zum {heme-c1}; das andere sinkt durch die beiden {heme-b|b-Häme} zu einem weiteren Ubichinon. Diese Aufteilung, der Q-Zyklus, befördert zusätzliche Protonen über die Membran.'
+  the-ferry:
+    title: Vorsicht, Lücke
+    text: 'Vom Intermembranraum aus gesehen: Neben den Köpfen der beiden {cytochrome-c1|Cytochrome c1} liegt der Kopf eines {rieske|Rieske-Proteins}. Jedes Rieske-Protein ist in einer Hälfte verankert, aber sein Kopf arbeitet mit der Ubichinol-Bindestelle der anderen Hälfte: Die beiden Hälften arbeiten zusammen.'
+    predict:
+      question: Keine Position bringt den Rieske-Cluster zugleich nah genug an Ubichinol und an Häm c1 für eine schnelle Übergabe. Wie gelangen seine Elektronen hinüber?
+      options:
+      - Sie fließen hindurch wie durch einen Kupferdraht
+      - Sein Kopf schwenkt von einer Stelle zur anderen
+      - Das Rieske-Protein verlässt Komplex III
+      - ATP schiebt sie hinüber
+      reveal: Sein Kopf schwenkt. Kristalle zeigen ihn entweder neben der Ubichinol-Bindestelle oder neben Cytochrom c1, also muss er zwischen beiden pendeln und trägt dabei ein Elektron pro Fahrt. Die Kette ist kein Draht, sondern eine Staffel verschiedener Überträger. In diesem Modell fehlt einer der beiden Köpfe, wie so oft bei beweglichen Teilen.

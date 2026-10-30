@@ -231,7 +231,24 @@
    "coelenterazine": "#f2b632",
    "luciferase_n_domain": "#dcc27a",
    "luciferase_c_domain": "#6f9a54",
-   "luciferyl_adenylate": "#c2367a"
+   "luciferyl_adenylate": "#c2367a",
+   "etc_accessory": "#c4cbd2",
+   "ci_matrix_arm": "#5b8fc9",
+   "ci_membrane_arm": "#3f9a8c",
+   "flavin": "#e8c22c",
+   "iron_sulfur": "#b8461f",
+   "bc1_core": "#a9c1e0",
+   "cytochrome_b": "#4f8a5f",
+   "cytochrome_c1": "#e0a04a",
+   "rieske": "#8d6cc0",
+   "presequence": "#d46a8c",
+   "heme_c": "#a3283c",
+   "cytochrome_c": "#e8a15a",
+   "heme_methionine": "#5a6fc0",
+   "cox_subunit_1": "#6a9fd4",
+   "cox_subunit_2": "#e0a04a",
+   "cox_subunit_3": "#8cbf8a",
+   "heme_a3": "#d8402f"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -422,7 +439,24 @@
    "coelenterazine": "Coelenterazina",
    "luciferase_n_domain": "Dominio grande (N-terminal) de la luciferasa",
    "luciferase_c_domain": "Dominio pequeño (C-terminal) de la luciferasa",
-   "luciferyl_adenylate": "Imitación de luciferil-adenilato"
+   "luciferyl_adenylate": "Imitación de luciferil-adenilato",
+   "etc_accessory": "Subunidades accesorias pequeñas",
+   "ci_matrix_arm": "Brazo de la matriz del complejo I (subunidades centrales)",
+   "ci_membrane_arm": "Brazo de membrana del complejo I (subunidades centrales)",
+   "flavin": "Flavina (FMN)",
+   "iron_sulfur": "Centros hierro-azufre",
+   "bc1_core": "Proteínas centrales (complejo III)",
+   "cytochrome_b": "Citocromo b",
+   "cytochrome_c1": "Citocromo c1",
+   "rieske": "Proteína hierro-azufre de Rieske",
+   "presequence": "Presecuencia de direccionamiento sobrante",
+   "heme_c": "Hemo c (unido a la proteína)",
+   "cytochrome_c": "Citocromo c",
+   "heme_methionine": "Metionina junto al hemo",
+   "cox_subunit_1": "Subunidad I (complejo IV)",
+   "cox_subunit_2": "Subunidad II (complejo IV)",
+   "cox_subunit_3": "Subunidad III (complejo IV)",
+   "heme_a3": "Hemo a3 (sitio del oxígeno)"
   }
  },
  "entries": [
@@ -807,7 +841,7 @@
    "id": "complex-i",
    "number": 42,
    "title": "Complejo I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -818,13 +852,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-i/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "complex-iii",
    "number": 43,
    "title": "Complejo III",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -835,13 +875,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iii/bovine/ink/side.svg",
+   "counts": {
+    "parts": 9,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cytochrome-c",
    "number": 44,
    "title": "Citocromo c",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -852,13 +898,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/cytochrome-c/horse/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complex-iv",
    "number": 45,
    "title": "Complejo IV",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -869,6 +921,12 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iv/bovine/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

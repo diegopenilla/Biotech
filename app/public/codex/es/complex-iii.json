@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iii",
+ "number": 43,
+ "title": "Complejo III",
+ "subtitle": "El centro de la cadena: del ubiquinol al citocromo c",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "energy",
+   "label": "Energía"
+  }
+ ],
+ "wonder": {
+  "text": "El complejo III guarda la etiqueta de dirección recortada de una de sus propias proteínas, encajada entre sus proteínas centrales.",
+  "fact": "complex_iii_presequence"
+ },
+ "habitat": "Membrana mitocondrial interna",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocondria",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Cresta",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complejo I",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Citocromo c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complejo IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintasa",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Corazón de vaca",
+   "organism": "bos_taurus",
+   "pdb": "1BGY",
+   "pack": "packs/complex-iii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "core-proteins",
+   "name": "proteínas centrales",
+   "short": null,
+   "note": "Dos subunidades grandes en cada mitad, del lado de la matriz",
+   "label": true,
+   "color": "#a9c1e0"
+  },
+  {
+   "id": "cytochrome-b",
+   "name": "citocromo b",
+   "short": null,
+   "note": "Ocho hélices que atraviesan la membrana y sujetan dos hemos b",
+   "label": true,
+   "color": "#4f8a5f"
+  },
+  {
+   "id": "cytochrome-c1",
+   "name": "citocromo c1",
+   "short": null,
+   "note": "Cede electrones al citocromo c, en el lado externo",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "rieske",
+   "name": "proteína de Rieske",
+   "short": null,
+   "note": "Su cabeza lleva un centro hierro-azufre",
+   "label": true,
+   "color": "#8d6cc0"
+  },
+  {
+   "id": "presequence",
+   "name": "presecuencia sobrante",
+   "short": null,
+   "note": "La etiqueta de dirección recortada de la proteína de Rieske, guardada entre las proteínas centrales",
+   "label": true,
+   "color": "#d46a8c"
+  },
+  {
+   "id": "small-subunits",
+   "name": "subunidades pequeñas",
+   "short": null,
+   "note": "Cinco cadenas pequeñas más en cada mitad",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-b",
+   "name": "hemos b",
+   "short": null,
+   "note": "Dos en cada citocromo b, uno cerca de cada cara de la membrana",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-c1",
+   "name": "hemo c1",
+   "short": null,
+   "note": "Unido al citocromo c1",
+   "label": true,
+   "color": "#a3283c"
+  },
+  {
+   "id": "fe-s",
+   "name": "centro hierro-azufre",
+   "short": null,
+   "note": "En la cabeza de Rieske: toma un electrón cada vez",
+   "label": true,
+   "color": "#b8461f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iii_chains",
+   "label": "Cadenas",
+   "measure": "complex_iii_chains",
+   "fact": "complex_iii_subunits"
+  },
+  {
+   "id": "complex_iii_hemes",
+   "label": "Grupos hemo",
+   "measure": "complex_iii_hemes"
+  }
+ ],
+ "facts": {
+  "complex_iii_presequence": {
+   "statement": "La presecuencia de direccionamiento mitocondrial de la proteína de Rieske (subunidad 9) queda alojada entre las dos subunidades centrales, en el lado de la matriz del complejo bc1.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  },
+  "complex_iii_subunits": {
+   "value": 22,
+   "unit": "count",
+   "measure": "complex_iii_chains",
+   "tolerance": 0,
+   "statement": "El citocromo bc1 bovino (complejo III) es un dímero de mitades de 11 subunidades: 22 cadenas.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Corte por los grupos hemo"
+  },
+  {
+   "id": "from-below",
+   "label": "Desde el espacio intermembrana"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "side",
+   "lod": 0,
+   "title": "Dos mitades idénticas",
+   "text": "El complejo III es un par de mitades idénticas. Las {core-proteins} sobresalen hacia la matriz, el {cytochrome-b} atraviesa la membrana, y el {cytochrome-c1} y la {rieske} están en el lado externo, adonde llega el citocromo c a recoger electrones."
+  },
+  {
+   "id": "the-hemes",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Dos caminos para dos electrones",
+   "text": "El ubiquinol, producido por el complejo I, trae dos electrones y los cede en dos sitios: uno va al {fe-s} de la {rieske} y de ahí al {heme-c1}; el otro baja por los dos {heme-b|hemos b} hasta otra ubiquinona. Este reparto, el ciclo Q, bombea protones extra a través de la membrana."
+  },
+  {
+   "id": "the-ferry",
+   "view": "from-below",
+   "lod": 0,
+   "title": "Cuidado con el hueco",
+   "text": "Visto desde el espacio intermembrana: junto a las cabezas de los dos {cytochrome-c1|citocromos c1} está la cabeza de una {rieske}. Cada proteína de Rieske está anclada en una mitad, pero su cabeza trabaja con el sitio del ubiquinol de la otra mitad: las dos mitades trabajan juntas.",
+   "predict": {
+    "question": "Ninguna posición deja el centro de Rieske lo bastante cerca a la vez del ubiquinol y del hemo c1 para un traspaso rápido. ¿Cómo cruzan sus electrones?",
+    "options": [
+     "Fluyen por ella como por un cable de cobre",
+     "Su cabeza oscila de un sitio al otro",
+     "La proteína de Rieske abandona el complejo III",
+     "El ATP los empuja al otro lado"
+    ],
+    "answer": 1,
+    "reveal": "Su cabeza oscila. Los cristales la captan junto al sitio del ubiquinol o junto al citocromo c1, así que debe moverse entre ambos, llevando un electrón en cada viaje. La cadena no es un cable: es un relevo de transportadores distintos. En este modelo falta una de las dos cabezas, como suele pasar con las partes que se mueven.",
+    "key": "d0c80e231c00"
+   }
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iv",
+ "number": 45,
+ "title": "Komplex IV",
+ "subtitle": "Das Ende der Kette, wo der Sauerstoff verbraucht wird, den du einatmest",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "energy",
+   "label": "Energie"
+  }
+ ],
+ "wonder": {
+  "text": "Jedes O₂ wird zwischen einem Eisen- und einem Kupferatom gespalten, die weniger als einen halben Nanometer voneinander entfernt sind.",
+  "fact": "complex_iv_fe_cub_distance"
+ },
+ "habitat": "Innere Mitochondrienmembran",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrium",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrom c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Komplex III",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Komplex I",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Rinderherz",
+   "organism": "bos_taurus",
+   "pdb": "1OCC",
+   "pack": "packs/complex-iv/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-i",
+   "name": "Untereinheit I",
+   "short": null,
+   "note": "Der Kern: Sie hält beide Häme und das Kupfer CuB",
+   "label": true,
+   "color": "#6a9fd4"
+  },
+  {
+   "id": "subunit-ii",
+   "name": "Untereinheit II",
+   "short": null,
+   "note": "Hier dockt Cytochrom c an; sie hält das Kupferpaar CuA",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "subunit-iii",
+   "name": "Untereinheit III",
+   "short": null,
+   "note": "Eine Membranuntereinheit neben Untereinheit I, ohne Metallzentren",
+   "label": true,
+   "color": "#8cbf8a"
+  },
+  {
+   "id": "matrix-subunits",
+   "name": "matrixseitige Untereinheiten",
+   "short": null,
+   "note": "Zwei kleine Untereinheiten auf der Matrixseite, außerhalb der Membran",
+   "label": false,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "small-subunits",
+   "name": "kleine Untereinheiten",
+   "short": null,
+   "note": "Acht weitere kleine Ketten, die meisten eine einzelne Helix in der Membran",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-a",
+   "name": "Häm a",
+   "short": null,
+   "note": "Reicht Elektronen von CuA an die Sauerstoffbindestelle weiter",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-a3",
+   "name": "Häm a3",
+   "short": null,
+   "note": "Mit CuB die Stelle, an der O₂ bindet",
+   "label": true,
+   "color": "#d8402f"
+  },
+  {
+   "id": "cu-a",
+   "name": "CuA",
+   "short": null,
+   "note": "Ein Paar Kupferionen: die erste Station für Elektronen von Cytochrom c",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "cu-b",
+   "name": "CuB",
+   "short": null,
+   "note": "Ein Kupferion neben dem Eisen von Häm a3",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "ions",
+   "name": "Magnesium- und Zinkionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iv_chains",
+   "label": "Untereinheiten",
+   "measure": "complex_iv_chains",
+   "fact": "complex_iv_subunits"
+  },
+  {
+   "id": "complex_iv_hemes",
+   "label": "Häme",
+   "measure": "complex_iv_hemes"
+  },
+  {
+   "id": "complex_iv_coppers",
+   "label": "Kupferionen",
+   "measure": "complex_iv_coppers"
+  }
+ ],
+ "facts": {
+  "complex_iv_fe_cub_distance": {
+   "value": 4.5,
+   "unit": "angstrom",
+   "statement": "Die O₂-Bindestelle der Cytochrom-c-Oxidase enthält das Eisen von Häm a3 und ein Kupferatom (CuB) im Abstand von 4,5 Å.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074.",
+    "doi": "10.1126/science.7652554",
+    "pmid": 7652554
+   }
+  },
+  "complex_iv_subunits": {
+   "value": 13,
+   "unit": "count",
+   "measure": "complex_iv_chains",
+   "tolerance": 0,
+   "statement": "Die Cytochrom-c-Oxidase aus Rinderherz hat 13 Untereinheiten, die alle voneinander verschieden sind.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
+    "doi": "10.1126/science.272.5265.1136",
+    "pmid": 8638158
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "site-slice",
+   "label": "Schnitt durch die Metallzentren"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Schnitt quer durch die Membran"
+  }
+ ],
+ "tour": [
+  {
+   "id": "the-last-stop",
+   "view": "side",
+   "lod": 0,
+   "title": "Die letzte Station",
+   "text": "Komplex IV beendet die Kette. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}."
+  },
+  {
+   "id": "metal-relay",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Eine Staffel aus Metallen",
+   "text": "Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen."
+  },
+  {
+   "id": "what-oxygen-becomes",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "Was wird aus dem Sauerstoff?",
+   "text": "Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen.",
+   "predict": {
+    "question": "An der Häm-a3–CuB-Stelle erhält ein O₂-Molekül vier Elektronen. Was wird daraus?",
+    "options": [
+     "Kohlenstoffdioxid (CO₂)",
+     "Wasser (H₂O)",
+     "ATP",
+     "Es verbrennt zu Wärme"
+    ],
+    "answer": 1,
+    "reveal": "Zwei Wassermoleküle: O₂ + 4 Elektronen + 4 H⁺ → 2 H₂O. Der Sauerstoff wird nicht verbrannt, und aus ihm stammt auch nicht das CO₂, das du ausatmest: Dieses CO₂ entsteht früher aus der Nahrung, vor allem im Citratzyklus. Ohne O₂ am Ende staut sich die ganze Kette und kommt zum Stillstand.",
+    "key": "8839dbc764de"
+   }
+  }
+ ]
+}

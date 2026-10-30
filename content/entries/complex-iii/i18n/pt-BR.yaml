@@ -1,0 +1,70 @@
+title: Complexo III
+subtitle: 'O meio da cadeia: do ubiquinol ao citocromo c'
+habitat: Membrana mitocondrial interna
+wonder:
+  text: O complexo III guarda a etiqueta de endereço cortada de uma de suas próprias proteínas, encaixada entre suas proteínas centrais.
+variants:
+  bovine:
+    label: Coração de vaca
+views:
+  side:
+    label: Lateral
+  heme-slice:
+    label: Corte pelos grupos heme
+  from-below:
+    label: Do espaço intermembranas
+parts:
+  core-proteins:
+    name: proteínas centrais
+    note: Duas subunidades grandes em cada metade, do lado da matriz
+  cytochrome-b:
+    name: citocromo b
+    note: Oito hélices que atravessam a membrana e seguram dois hemes b
+  cytochrome-c1:
+    name: citocromo c1
+    note: Entrega elétrons ao citocromo c, no lado externo
+  rieske:
+    name: proteína de Rieske
+    note: Sua cabeça carrega um centro ferro-enxofre
+  presequence:
+    name: pré-sequência remanescente
+    note: A etiqueta de endereço cortada da proteína de Rieske, guardada entre as proteínas centrais
+  small-subunits:
+    name: subunidades pequenas
+    note: Mais cinco cadeias pequenas em cada metade
+  heme-b:
+    name: hemes b
+    note: Dois em cada citocromo b, um perto de cada face da membrana
+  heme-c1:
+    name: heme c1
+    note: Ligado ao citocromo c1
+  fe-s:
+    name: centro ferro-enxofre
+    note: 'Na cabeça de Rieske: recebe um elétron de cada vez'
+stats:
+  height:
+    label: Altura
+  width:
+    label: Largura
+  complex_iii_chains:
+    label: Cadeias
+  complex_iii_hemes:
+    label: Grupos heme
+tour:
+  two-halves:
+    title: Duas metades idênticas
+    text: O complexo III é um par de metades idênticas. As {core-proteins} se projetam para a matriz, o {cytochrome-b} atravessa a membrana, e o {cytochrome-c1} e a {rieske} ficam no lado externo, aonde o citocromo c vem buscar elétrons.
+  the-hemes:
+    title: Dois caminhos para dois elétrons
+    text: 'O ubiquinol, produzido pelo complexo I, traz dois elétrons e os entrega em dois lugares: um vai para o {fe-s} da {rieske} e daí para o {heme-c1}; o outro desce pelos dois {heme-b|hemes b} até outra ubiquinona. Essa divisão, o ciclo Q, bombeia prótons extras através da membrana.'
+  the-ferry:
+    title: Cuidado com o vão
+    text: 'Visto do espaço intermembranas: ao lado das cabeças dos dois {cytochrome-c1|citocromos c1} fica a cabeça de uma {rieske}. Cada proteína de Rieske está ancorada em uma metade, mas sua cabeça trabalha com o sítio do ubiquinol da outra metade: as duas metades trabalham juntas.'
+    predict:
+      question: Nenhuma posição deixa o centro de Rieske perto o bastante, ao mesmo tempo, do ubiquinol e do heme c1 para uma passagem rápida. Como seus elétrons atravessam?
+      options:
+      - Fluem por ela como num fio de cobre
+      - Sua cabeça oscila de um sítio para o outro
+      - A proteína de Rieske sai do complexo III
+      - O ATP os empurra para o outro lado
+      reveal: 'Sua cabeça oscila. Os cristais a flagram ou junto ao sítio do ubiquinol ou junto ao citocromo c1, então ela precisa se mover entre os dois, levando um elétron por viagem. A cadeia não é um fio: é um revezamento de transportadores diferentes. Neste modelo falta uma das duas cabeças, como costuma acontecer com partes que se movem.'

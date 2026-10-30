@@ -1,0 +1,2043 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "complex-i/human",
+ "entry": "complex-i",
+ "variant": "human",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   252.325,
+   202.36,
+   274.605
+  ],
+  "source_rotation": [
+   [
+    0.67392,
+    0.72372,
+    0.148533
+   ],
+   [
+    -0.166367,
+    -0.047223,
+    0.984932
+   ],
+   [
+    0.719829,
+    -0.688476,
+    0.088579
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "5XTD",
+  "title": "Cryo-EM structure of human respiratory complex I",
+  "organism": "homo_sapiens",
+  "method": "electron microscopy",
+  "resolution": 3.7,
+  "doi": "10.1016/j.cell.2017.07.050",
+  "citation_title": "Architecture of Human Mitochondrial Respiratory Megacomplex I2III2IV2.",
+  "journal": "Cell",
+  "year": 2017,
+  "revision_date": "2026-08-12",
+  "sha256": "a6094fb7cd243712c88b6936facd9e521a8646ee1a15e58d74f23c4dc1becf71",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/5XTD",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "small_molecule",
+  "lipid",
+  "etc_accessory",
+  "ci_matrix_arm",
+  "ci_membrane_arm",
+  "flavin",
+  "iron_sulfur"
+ ],
+ "parts": [
+  {
+   "id": "matrix-arm",
+   "roles": [
+    "ci_matrix_arm"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "O",
+    "P",
+    "Q"
+   ],
+   "instances": 7,
+   "atoms": 18098,
+   "residues": 2300,
+   "centroid": [
+    -46.64,
+    61.52,
+    1.64
+   ],
+   "radius": 128.2,
+   "aabb": [
+    [
+     -103.02,
+     -25.0,
+     -63.77
+    ],
+    [
+     52.55,
+     134.84,
+     55.99
+    ]
+   ],
+   "anchors": [
+    [
+     50.67,
+     -18.15,
+     13.56,
+     -0.22,
+     0.96,
+     -0.19
+    ],
+    [
+     -96.66,
+     110.33,
+     0.94,
+     -0.58,
+     0.68,
+     -0.44
+    ],
+    [
+     -67.77,
+     -4.19,
+     -38.1,
+     -0.46,
+     -0.81,
+     -0.35
+    ],
+    [
+     -21.82,
+     50.2,
+     34.39,
+     0.15,
+     0.71,
+     0.69
+    ],
+    [
+     -20.66,
+     75.63,
+     -56.1,
+     0.5,
+     0.47,
+     -0.72
+    ],
+    [
+     -43.52,
+     -16.55,
+     28.27,
+     -0.11,
+     -0.99,
+     0.03
+    ],
+    [
+     -66.58,
+     55.18,
+     -12.66,
+     0.78,
+     0.54,
+     -0.31
+    ],
+    [
+     -59.03,
+     106.0,
+     51.92,
+     0.8,
+     0.2,
+     0.56
+    ],
+    [
+     -26.85,
+     110.33,
+     -11.22,
+     -0.13,
+     0.57,
+     0.81
+    ],
+    [
+     -0.49,
+     0.48,
+     1.05,
+     0.34,
+     0.79,
+     -0.51
+    ],
+    [
+     -81.81,
+     65.87,
+     32.83,
+     -0.16,
+     -0.52,
+     0.84
+    ],
+    [
+     -28.58,
+     24.42,
+     -30.44,
+     0.89,
+     0.33,
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "membrane-arm",
+   "roles": [
+    "ci_membrane_arm"
+   ],
+   "chains": [
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "r"
+   ],
+   "instances": 6,
+   "atoms": 14053,
+   "residues": 1795,
+   "centroid": [
+    36.93,
+    -38.66,
+    0.35
+   ],
+   "radius": 100.87,
+   "aabb": [
+    [
+     -51.9,
+     -79.05,
+     -36.9
+    ],
+    [
+     120.48,
+     19.19,
+     43.41
+    ]
+   ],
+   "anchors": [
+    [
+     -46.02,
+     7.0,
+     -28.54,
+     0.35,
+     -0.27,
+     -0.9
+    ],
+    [
+     114.17,
+     -60.2,
+     -26.86,
+     0.89,
+     0.23,
+     -0.39
+    ],
+    [
+     34.86,
+     -35.64,
+     35.91,
+     -0.46,
+     0.17,
+     0.87
+    ],
+    [
+     -37.19,
+     -51.06,
+     19.04,
+     0.51,
+     -0.86,
+     -0.04
+    ],
+    [
+     63.91,
+     -23.92,
+     -20.44,
+     -0.43,
+     0.25,
+     -0.87
+    ],
+    [
+     2.35,
+     -27.88,
+     -19.08,
+     -0.63,
+     0.25,
+     -0.74
+    ],
+    [
+     90.44,
+     -46.23,
+     23.48,
+     0.25,
+     0.07,
+     0.96
+    ],
+    [
+     34.73,
+     -70.57,
+     -10.78,
+     -0.64,
+     -0.45,
+     -0.62
+    ],
+    [
+     -17.54,
+     -7.47,
+     23.02,
+     0.14,
+     0.81,
+     0.57
+    ],
+    [
+     110.85,
+     -14.03,
+     -24.36,
+     0.51,
+     -0.26,
+     -0.82
+    ],
+    [
+     -36.46,
+     -51.4,
+     -26.91,
+     -0.2,
+     0.29,
+     -0.94
+    ],
+    [
+     76.51,
+     -76.33,
+     -7.62,
+     -0.03,
+     0.24,
+     -0.97
+    ]
+   ]
+  },
+  {
+   "id": "nd1",
+   "roles": [
+    "ci_membrane_arm"
+   ],
+   "chains": [
+    "s"
+   ],
+   "instances": 1,
+   "atoms": 2509,
+   "residues": 318,
+   "centroid": [
+    -46.64,
+    -16.51,
+    1.64
+   ],
+   "radius": 38.04,
+   "aabb": [
+    [
+     -74.57,
+     -48.39,
+     -26.2
+    ],
+    [
+     -21.15,
+     10.0,
+     29.91
+    ]
+   ],
+   "anchors": [
+    [
+     -44.7,
+     -41.76,
+     27.73,
+     -0.55,
+     0.4,
+     0.73
+    ],
+    [
+     -44.9,
+     4.59,
+     -24.74,
+     -0.41,
+     0.07,
+     -0.91
+    ],
+    [
+     -71.16,
+     -30.03,
+     -4.66,
+     -0.94,
+     0.1,
+     -0.31
+    ],
+    [
+     -31.16,
+     0.89,
+     15.94,
+     0.68,
+     -0.5,
+     0.53
+    ],
+    [
+     -68.58,
+     6.7,
+     1.23,
+     -0.92,
+     -0.4,
+     0.04
+    ],
+    [
+     -36.29,
+     -23.91,
+     -6.96,
+     -0.02,
+     -0.21,
+     -0.98
+    ],
+    [
+     -55.01,
+     -13.06,
+     12.59,
+     -0.51,
+     -0.34,
+     0.79
+    ],
+    [
+     -25.5,
+     -2.86,
+     -13.01,
+     0.72,
+     -0.1,
+     -0.69
+    ],
+    [
+     -54.46,
+     -28.65,
+     -21.69,
+     -0.07,
+     -0.06,
+     -1.0
+    ],
+    [
+     -51.25,
+     -39.35,
+     4.44,
+     -0.82,
+     -0.52,
+     -0.25
+    ],
+    [
+     -31.34,
+     -24.84,
+     19.07,
+     -0.42,
+     0.9,
+     -0.09
+    ],
+    [
+     -56.75,
+     -9.03,
+     -9.63,
+     0.04,
+     -0.22,
+     -0.97
+    ]
+   ]
+  },
+  {
+   "id": "accessory",
+   "roles": [
+    "etc_accessory"
+   ],
+   "chains": [
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "N",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "n",
+    "o",
+    "p",
+    "u",
+    "v",
+    "w"
+   ],
+   "instances": 31,
+   "atoms": 30935,
+   "residues": 3778,
+   "centroid": [
+    13.53,
+    -16.05,
+    -1.41
+   ],
+   "radius": 169.96,
+   "aabb": [
+    [
+     -91.13,
+     -99.2,
+     -73.66
+    ],
+    [
+     137.7,
+     129.68,
+     59.11
+    ]
+   ],
+   "anchors": [
+    [
+     -86.13,
+     118.81,
+     11.85,
+     -0.46,
+     0.89,
+     -0.03
+    ],
+    [
+     105.73,
+     -95.3,
+     -15.05,
+     0.06,
+     -0.91,
+     -0.4
+    ],
+    [
+     -77.14,
+     -67.28,
+     5.19,
+     -0.92,
+     -0.38,
+     0.02
+    ],
+    [
+     30.23,
+     23.47,
+     36.51,
+     0.71,
+     0.65,
+     0.28
+    ],
+    [
+     -41.28,
+     27.27,
+     -62.02,
+     -0.02,
+     0.24,
+     -0.97
+    ],
+    [
+     14.43,
+     -52.3,
+     -35.02,
+     -0.42,
+     -0.8,
+     -0.43
+    ],
+    [
+     110.87,
+     2.36,
+     -24.36,
+     0.04,
+     0.94,
+     -0.33
+    ],
+    [
+     -66.61,
+     25.68,
+     31.34,
+     -0.57,
+     -0.17,
+     0.81
+    ],
+    [
+     0.98,
+     88.55,
+     -15.53,
+     0.35,
+     0.71,
+     0.61
+    ],
+    [
+     41.23,
+     -86.39,
+     38.5,
+     0.29,
+     -0.48,
+     0.83
+    ],
+    [
+     107.77,
+     -41.52,
+     44.0,
+     0.51,
+     -0.11,
+     0.86
+    ],
+    [
+     16.87,
+     22.9,
+     -29.8,
+     0.77,
+     -0.04,
+     -0.64
+    ]
+   ]
+  },
+  {
+   "id": "fmn",
+   "roles": [
+    "flavin"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 31,
+   "residues": 1,
+   "centroid": [
+    -60.25,
+    98.28,
+    18.64
+   ],
+   "radius": 8.58,
+   "aabb": [
+    [
+     -66.76,
+     91.36,
+     14.79
+    ],
+    [
+     -54.0,
+     105.07,
+     24.57
+    ]
+   ],
+   "anchors": [
+    [
+     -55.46,
+     102.32,
+     22.03,
+     0.46,
+     -0.81,
+     -0.36
+    ],
+    [
+     -63.46,
+     93.76,
+     16.21,
+     0.46,
+     0.18,
+     0.87
+    ],
+    [
+     -64.88,
+     101.02,
+     17.38,
+     -0.19,
+     0.12,
+     0.97
+    ],
+    [
+     -57.82,
+     96.42,
+     17.93,
+     0.45,
+     -0.59,
+     0.67
+    ],
+    [
+     -59.48,
+     92.78,
+     17.9,
+     0.47,
+     -0.15,
+     0.87
+    ],
+    [
+     -61.02,
+     95.87,
+     17.94,
+     0.37,
+     -0.52,
+     0.77
+    ],
+    [
+     -57.14,
+     100.85,
+     19.86,
+     0.3,
+     -0.95,
+     0.04
+    ],
+    [
+     -56.45,
+     98.16,
+     19.44,
+     0.63,
+     -0.74,
+     0.25
+    ],
+    [
+     -59.57,
+     97.55,
+     19.09,
+     0.54,
+     -0.6,
+     0.59
+    ],
+    [
+     -61.46,
+     93.27,
+     17.05,
+     0.32,
+     -0.1,
+     0.94
+    ],
+    [
+     -62.28,
+     95.54,
+     17.24,
+     0.31,
+     -0.62,
+     0.72
+    ],
+    [
+     -60.12,
+     94.9,
+     18.13,
+     0.47,
+     -0.41,
+     0.78
+    ]
+   ]
+  },
+  {
+   "id": "fe-s",
+   "roles": [
+    "iron_sulfur"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "O"
+   ],
+   "instances": 8,
+   "atoms": 56,
+   "residues": 8,
+   "centroid": [
+    -55.37,
+    62.15,
+    1.07
+   ],
+   "radius": 46.15,
+   "aabb": [
+    [
+     -80.43,
+     24.61,
+     -10.87
+    ],
+    [
+     -42.87,
+     99.19,
+     20.04
+    ]
+   ],
+   "anchors": [
+    [
+     -54.79,
+     40.85,
+     -3.98,
+     0.09,
+     0.13,
+     0.99
+    ],
+    [
+     -47.41,
+     81.24,
+     8.04,
+     -0.23,
+     0.92,
+     0.31
+    ],
+    [
+     -53.93,
+     76.66,
+     -5.2,
+     -0.67,
+     0.74,
+     -0.08
+    ],
+    [
+     -53.56,
+     78.6,
+     -4.25,
+     -0.81,
+     0.53,
+     -0.24
+    ]
+   ]
+  },
+  {
+   "id": "lipids",
+   "roles": [
+    "lipid"
+   ],
+   "chains": [
+    "B",
+    "U",
+    "V",
+    "W",
+    "b",
+    "g",
+    "i",
+    "l",
+    "n",
+    "r"
+   ],
+   "instances": 18,
+   "atoms": 989,
+   "residues": 18,
+   "centroid": [
+    27.69,
+    -40.91,
+    7.47
+   ],
+   "radius": 85.63,
+   "aabb": [
+    [
+     -54.11,
+     -75.79,
+     -35.1
+    ],
+    [
+     85.61,
+     -1.44,
+     46.59
+    ]
+   ],
+   "anchors": [
+    [
+     -52.23,
+     -17.08,
+     15.08,
+     -0.85,
+     0.3,
+     0.43
+    ],
+    [
+     77.88,
+     -58.57,
+     -30.89,
+     -0.51,
+     -0.43,
+     -0.75
+    ],
+    [
+     20.0,
+     -62.2,
+     36.1,
+     0.34,
+     -0.8,
+     0.5
+    ],
+    [
+     19.04,
+     -21.9,
+     -20.27,
+     0.77,
+     0.61,
+     -0.19
+    ],
+    [
+     77.68,
+     -36.1,
+     22.62,
+     0.58,
+     0.82,
+     -0.03
+    ],
+    [
+     21.05,
+     -63.45,
+     -8.68,
+     -0.04,
+     -0.91,
+     -0.41
+    ],
+    [
+     32.91,
+     -25.29,
+     22.24,
+     0.43,
+     -0.78,
+     0.45
+    ],
+    [
+     73.85,
+     -73.91,
+     22.96,
+     -0.66,
+     -0.74,
+     -0.06
+    ],
+    [
+     -39.0,
+     -32.24,
+     -16.04,
+     0.3,
+     0.08,
+     -0.95
+    ],
+    [
+     -33.27,
+     -30.33,
+     42.17,
+     -0.12,
+     -0.6,
+     0.79
+    ],
+    [
+     77.78,
+     -28.74,
+     -12.57,
+     0.85,
+     0.53,
+     -0.01
+    ],
+    [
+     3.23,
+     -38.96,
+     16.8,
+     -0.38,
+     -0.27,
+     0.89
+    ]
+   ]
+  },
+  {
+   "id": "other-ligands",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "E",
+    "J",
+    "p"
+   ],
+   "instances": 3,
+   "atoms": 118,
+   "residues": 3,
+   "centroid": [
+    9.6,
+    15.81,
+    -27.48
+   ],
+   "radius": 91.71,
+   "aabb": [
+    [
+     -51.31,
+     -14.46,
+     -48.44
+    ],
+    [
+     96.66,
+     38.96,
+     -7.36
+    ]
+   ],
+   "anchors": [
+    [
+     94.87,
+     6.17,
+     -14.62,
+     -0.27,
+     0.96,
+     -0.02
+    ],
+    [
+     -49.42,
+     14.85,
+     -44.96,
+     -0.77,
+     -0.49,
+     0.41
+    ],
+    [
+     4.86,
+     34.01,
+     -13.75,
+     0.35,
+     0.85,
+     -0.4
+    ],
+    [
+     -13.25,
+     21.22,
+     -17.17,
+     -0.55,
+     0.71,
+     0.43
+    ],
+    [
+     -31.21,
+     13.43,
+     -42.93,
+     -0.63,
+     -0.71,
+     -0.32
+    ],
+    [
+     93.41,
+     -3.47,
+     -25.62,
+     0.52,
+     -0.25,
+     -0.82
+    ],
+    [
+     -8.81,
+     30.43,
+     -10.18,
+     -0.93,
+     0.16,
+     -0.34
+    ],
+    [
+     90.91,
+     6.6,
+     -23.28,
+     0.28,
+     0.85,
+     0.44
+    ],
+    [
+     -40.37,
+     12.69,
+     -40.82,
+     -0.21,
+     -0.77,
+     0.61
+    ],
+    [
+     -45.89,
+     15.57,
+     -38.24,
+     0.17,
+     -0.97,
+     0.18
+    ],
+    [
+     -36.68,
+     15.1,
+     -45.73,
+     0.45,
+     -0.89,
+     -0.02
+    ],
+    [
+     -1.0,
+     34.65,
+     -14.48,
+     0.59,
+     0.6,
+     -0.54
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "NADH dehydrogenase [ubiquinone] flavoprotein 1, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 8, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 7, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "E",
+   "label_id": "D",
+   "entity": "4",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 6",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "F",
+   "label_id": "E",
+   "entity": "5",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 2",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "G",
+   "label_id": "F",
+   "entity": "6",
+   "description": "Acyl carrier protein, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "H",
+   "label_id": "G",
+   "entity": "7",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 5",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "I",
+   "label_id": "H",
+   "entity": "8",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 7",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "J",
+   "label_id": "I",
+   "entity": "9",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 9, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "K",
+   "label_id": "J",
+   "entity": "10",
+   "description": "NADH dehydrogenase [ubiquinone] flavoprotein 3, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "L",
+   "label_id": "K",
+   "entity": "11",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 4, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "M",
+   "label_id": "L",
+   "entity": "12",
+   "description": "NADH-ubiquinone oxidoreductase 75 kDa subunit, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "N",
+   "label_id": "M",
+   "entity": "13",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 12",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "O",
+   "label_id": "N",
+   "entity": "14",
+   "description": "NADH dehydrogenase [ubiquinone] flavoprotein 2, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "P",
+   "label_id": "O",
+   "entity": "15",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 3, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "Q",
+   "label_id": "P",
+   "entity": "16",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 2, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "S",
+   "label_id": "Q",
+   "entity": "17",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 1",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "T",
+   "label_id": "R",
+   "entity": "18",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 6, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "U",
+   "label_id": "S",
+   "entity": "19",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 3",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "V",
+   "label_id": "T",
+   "entity": "20",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 11",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "W",
+   "label_id": "U",
+   "entity": "21",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 13",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "X",
+   "label_id": "V",
+   "entity": "6",
+   "description": "Acyl carrier protein, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "Y",
+   "label_id": "W",
+   "entity": "22",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 2, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "Z",
+   "label_id": "X",
+   "entity": "23",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 3",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "a",
+   "label_id": "Y",
+   "entity": "24",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 5, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "b",
+   "label_id": "Z",
+   "entity": "25",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 6",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "c",
+   "label_id": "AA",
+   "entity": "26",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 8, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "d",
+   "label_id": "BA",
+   "entity": "27",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 10",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "e",
+   "label_id": "CA",
+   "entity": "28",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 11, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "f",
+   "label_id": "DA",
+   "entity": "29",
+   "description": "NADH dehydrogenase [ubiquinone] 1 subunit C1, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "g",
+   "label_id": "EA",
+   "entity": "30",
+   "description": "NADH dehydrogenase [ubiquinone] 1 subunit C2",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "h",
+   "label_id": "FA",
+   "entity": "31",
+   "description": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 5",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "i",
+   "label_id": "GA",
+   "entity": "32",
+   "description": "NADH-ubiquinone oxidoreductase chain 2",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "j",
+   "label_id": "HA",
+   "entity": "33",
+   "description": "NADH-ubiquinone oxidoreductase chain 3",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "k",
+   "label_id": "IA",
+   "entity": "34",
+   "description": "NADH-ubiquinone oxidoreductase chain 4L",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "l",
+   "label_id": "JA",
+   "entity": "35",
+   "description": "NADH-ubiquinone oxidoreductase chain 5",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "m",
+   "label_id": "KA",
+   "entity": "36",
+   "description": "NADH-ubiquinone oxidoreductase chain 6",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "n",
+   "label_id": "LA",
+   "entity": "37",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 1",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "o",
+   "label_id": "MA",
+   "entity": "38",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 4",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "p",
+   "label_id": "NA",
+   "entity": "39",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 9",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "r",
+   "label_id": "OA",
+   "entity": "40",
+   "description": "NADH-ubiquinone oxidoreductase chain 4",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "s",
+   "label_id": "PA",
+   "entity": "41",
+   "description": "NADH-ubiquinone oxidoreductase chain 1",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "u",
+   "label_id": "QA",
+   "entity": "42",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 8",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "v",
+   "label_id": "RA",
+   "entity": "43",
+   "description": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 7",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "w",
+   "label_id": "SA",
+   "entity": "44",
+   "description": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 10, mitochondrial",
+   "polymer": true,
+   "role": "etc_accessory"
+  },
+  {
+   "id": "A",
+   "label_id": "TA",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "A",
+   "label_id": "UA",
+   "entity": "46",
+   "description": "FLAVIN MONONUCLEOTIDE",
+   "polymer": false,
+   "role": "flavin"
+  },
+  {
+   "id": "B",
+   "label_id": "VA",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "B",
+   "label_id": "WA",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "B",
+   "label_id": "XA",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "C",
+   "label_id": "YA",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "E",
+   "label_id": "ZA",
+   "entity": "48",
+   "description": "S-[2-({N-[(2R)-2-hydroxy-3,3-dimethyl-4-(phosphonooxy)butanoyl]-beta-alanyl}amino)ethyl] dodecanethioate",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "J",
+   "label_id": "AB",
+   "entity": "49",
+   "description": "NADPH DIHYDRO-NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "M",
+   "label_id": "BB",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "M",
+   "label_id": "CB",
+   "entity": "45",
+   "description": "IRON/SULFUR CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "M",
+   "label_id": "DB",
+   "entity": "50",
+   "description": "FE2/S2 (INORGANIC) CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "O",
+   "label_id": "EB",
+   "entity": "50",
+   "description": "FE2/S2 (INORGANIC) CLUSTER",
+   "polymer": false,
+   "role": "iron_sulfur"
+  },
+  {
+   "id": "U",
+   "label_id": "FB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "V",
+   "label_id": "GB",
+   "entity": "51",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "V",
+   "label_id": "HB",
+   "entity": "52",
+   "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "V",
+   "label_id": "IB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "W",
+   "label_id": "JB",
+   "entity": "52",
+   "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "b",
+   "label_id": "KB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "g",
+   "label_id": "LB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "g",
+   "label_id": "MB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "g",
+   "label_id": "NB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "i",
+   "label_id": "OB",
+   "entity": "51",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "l",
+   "label_id": "PB",
+   "entity": "52",
+   "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "l",
+   "label_id": "QB",
+   "entity": "52",
+   "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "l",
+   "label_id": "RB",
+   "entity": "51",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "l",
+   "label_id": "SB",
+   "entity": "51",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "n",
+   "label_id": "TB",
+   "entity": "51",
+   "description": "CARDIOLIPIN",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "p",
+   "label_id": "UB",
+   "entity": "48",
+   "description": "S-[2-({N-[(2R)-2-hydroxy-3,3-dimethyl-4-(phosphonooxy)butanoyl]-beta-alanyl}amino)ethyl] dodecanethioate",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "r",
+   "label_id": "VB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  },
+  {
+   "id": "r",
+   "label_id": "WB",
+   "entity": "47",
+   "description": "(9R,11S)-9-({[(1S)-1-HYDROXYHEXADECYL]OXY}METHYL)-2,2-DIMETHYL-5,7,10-TRIOXA-2LAMBDA~5~-AZA-6LAMBDA~5~-PHOSPHAOCTACOSANE-6,6,11-TRIOL",
+   "polymer": false,
+   "role": "lipid"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 66789,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 8221,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 66789,
+  "exposed_atoms": 31502,
+  "residues": 8221,
+  "chains": 75
+ },
+ "measures": {
+  "height": {
+   "value": 234.0,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 240.7,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -99.2,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 134.8,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 153.1,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "complex_i_chains": {
+   "value": 45,
+   "unit": "count",
+   "method": "chains in ['matrix-arm', 'membrane-arm', 'nd1', 'accessory']"
+  },
+  "complex_i_fes_clusters": {
+   "value": 8,
+   "unit": "count",
+   "method": "chains in fe-s"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    17.342,
+    17.821,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    259.983
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "l-slice",
+   "kind": "slice",
+   "target": [
+    17.56,
+    15.244,
+    1.077
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    247.19,
+    252.907
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    1.077
+   ],
+   "ink": "ink/l-slice.svg"
+  },
+  {
+   "id": "arm-slice",
+   "kind": "slice",
+   "target": [
+    1.56,
+    23.735,
+    -13.366
+   ],
+   "direction": [
+    0.167,
+    -0.279,
+    0.946
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    244.91,
+    233.594
+   ],
+   "clip": [
+    0.167,
+    -0.279,
+    0.946,
+    -19.0
+   ],
+   "ink": "ink/arm-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    17.342,
+    17.821,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    259.983
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    10.09,
+    17.821,
+    -10.09
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    232.016
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    17.821,
+    -7.271
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    143.394
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    10.862,
+    17.821,
+    10.862
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    203.457
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    17.342,
+    17.821,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    259.983
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    10.09,
+    17.821,
+    -10.09
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    232.016
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    17.821,
+    -7.271
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    143.394
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    10.862,
+    17.821,
+    10.862
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    252.756,
+    203.457
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/arm-slice.svg": "353e30e753273d5faabd3a8d155b0beac0f87d6784d36a2070ed61378c3cec81",
+  "ink/l-slice.svg": "483b9420aefab946065410a5ef1b29101baa732a30c11c418d35626024bc4489",
+  "ink/orbit-0.svg": "66bf225ebc905e145b5a306e4c906926607f480d3ab8a2b4acb0a493de5f72b9",
+  "ink/orbit-1.svg": "584ea7b22c7fbe52062687015b6f0ecac5e1819ec57cd09e9589628e74dc3166",
+  "ink/orbit-2.svg": "4a311d999654f4194220c1eb83e7538db80ebdc34b2c9e6b2fac57388eb1be11",
+  "ink/orbit-3.svg": "66005725d231ea051001df1d963b7b32d9e0002942ed599eb94f5e80c6508721",
+  "ink/orbit-4.svg": "826f7cc1da394cb3d1184ffcaabbac78108c05b9ba22bd5e60d05f0d8ec0d412",
+  "ink/orbit-5.svg": "d11026da4d707c334ef10529e71543142edec47fbb56040333b5be87e834259a",
+  "ink/orbit-6.svg": "4f703db156f6c02827890917612bce87ded696276c487651d22b6bd9c247138c",
+  "ink/orbit-7.svg": "e085cf272c9025acb740858eb56955fea77bb8badd62aa9baff1c455bb305a65",
+  "ink/side.svg": "578f52b95fc3763bb2d63563647663c545f9a8835899ef00872cd6aae641a8f4",
+  "l0.spk": "8e554e86e722b539f971b1345fc870c0d63cc501a51cb101e2590ce22714f4ed",
+  "l1.spk": "45ac9ff8dc3d71f901d07223f1c37817b12e2dcea316b84263d5fb9576e7f0b1"
+ }
+}

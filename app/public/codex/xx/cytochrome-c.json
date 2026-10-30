@@ -1,0 +1,242 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.transport.label",
+   "types.energy.label",
+   "variants.horse.label",
+   "views.front.label",
+   "views.heme-slice.label",
+   "views.top.label",
+   "parts.protein.name",
+   "parts.protein.note",
+   "parts.his18.name",
+   "parts.his18.short",
+   "parts.his18.note",
+   "parts.met80.name",
+   "parts.met80.short",
+   "parts.met80.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.cytochrome_c_hemes.label",
+   "tour.small-ferry.title",
+   "tour.small-ferry.text",
+   "tour.small-ferry.predict.question",
+   "tour.small-ferry.predict.options.0",
+   "tour.small-ferry.predict.options.1",
+   "tour.small-ferry.predict.options.2",
+   "tour.small-ferry.predict.options.3",
+   "tour.small-ferry.predict.reveal",
+   "tour.holding-the-iron.title",
+   "tour.holding-the-iron.text",
+   "tour.open-edge.title",
+   "tour.open-edge.text",
+   "facts.cytochrome_c_apoptosis.statement",
+   "zoom_trail.cell.title",
+   "zoom_trail.mitochondrion.title",
+   "zoom_trail.crista.title",
+   "related.complex-iii.title",
+   "related.complex-iv.title",
+   "related.complex-i.title",
+   "related.hemoglobin.title"
+  ]
+ },
+ "id": "cytochrome-c",
+ "number": 44,
+ "title": "⦃Çýţóçhŕómé ç~~~~~⦄",
+ "subtitle": "⦃Ţhé šmáll pŕóţéíñ ţháţ líñkš çómpléx ÍÍÍ ţó çómpléx ÍV~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Léákéd óúţ óf ţhé míţóçhóñdŕíóñ, ţhé šámé pŕóţéíñ hélpš ţéll á çéll ţó šélf-déšţŕúçţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "cytochrome_c_apoptosis"
+ },
+ "habitat": "⦃Íñţéŕmémbŕáñé špáçé óf míţóçhóñdŕíá~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "⦃Míţóçhóñdŕíóñ~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "⦃Çŕíšţá~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "⦃Çómpléx ÍV~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "⦃Çómpléx Í~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horse",
+ "variants": [
+  {
+   "id": "horse",
+   "label": "⦃Hóŕšé héáŕţ~~~~~⦄",
+   "organism": "equus_caballus",
+   "pdb": "1HRC",
+   "pack": "packs/cytochrome-c/horse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "⦃pŕóţéíñ çháíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃104 ámíñó áçídš wŕáppéd áŕóúñd óñé hémé~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e8a15a"
+  },
+  {
+   "id": "his18",
+   "name": "⦃híšţídíñé 18~~~~~⦄",
+   "short": "⦃Híš18~~⦄",
+   "note": "⦃Hóldš ţhé hémé íŕóñ fŕóm óñé šídé~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "met80",
+   "name": "⦃méţhíóñíñé 80~~~~~~⦄",
+   "short": "⦃Méţ80~~⦄",
+   "note": "⦃Hóldš ţhé hémé íŕóñ fŕóm ţhé óţhéŕ šídé~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5a6fc0"
+  },
+  {
+   "id": "heme",
+   "name": "⦃hémé ç~~~⦄",
+   "short": null,
+   "note": "⦃Bólţéd ţó ţhé pŕóţéíñ bý ţwó bóñdš ţó çýšţéíñéš; íţš íŕóñ çáŕŕíéš ţhé éléçţŕóñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a3283c"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "cytochrome_c_hemes",
+   "label": "⦃Hémé gŕóúpš~~~~~⦄",
+   "measure": "cytochrome_c_hemes"
+  }
+ ],
+ "facts": {
+  "cytochrome_c_apoptosis": {
+   "statement": "⦃Çýţóçhŕómé ç ŕéléášéd fŕóm míţóçhóñdŕíá íñţó ţhé çýţóšól íš ŕéqúíŕéd, wíţh dÁŢP, ţó šţáŕţ ţhé ápópţóţíç pŕógŕám íñ çéll-fŕéé éxţŕáçţš; çéllš úñdéŕgóíñg ápópţóšíš ŕéléášé çýţóçhŕómé ç íñţó ţhé çýţóšól.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157.",
+    "doi": "10.1016/S0092-8674(00)80085-9",
+    "pmid": 8689682
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "heme-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé hémé~~~~~~~~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "small-ferry",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Šmáll búţ éššéñţíál~~~~~~~~⦄",
+   "text": "⦃Çýţóçhŕómé ç íš ţíñý ñéxţ ţó ţhé çómpléxéš íţ líñkš: óñé {protein} óf 104 ámíñó áçídš áŕóúñd óñé {heme}. Íţ lívéš íñ ţhé ñáŕŕów špáçé béţwééñ ţhé ţwó míţóçhóñdŕíál mémbŕáñéš, óúţšídé ţhé íññéŕ mémbŕáñé whéŕé çómpléxéš ÍÍÍ áñd ÍV šíţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hów dóéš çýţóçhŕómé ç géţ éléçţŕóñš fŕóm çómpléx ÍÍÍ ţó çómpléx ÍV?~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhŕóúgh á pŕóţéíñ wíŕé jóíñíñg ţhé ţwó çómpléxéš~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bý móvíñg béţwééñ ţhém, óñé éléçţŕóñ péŕ ţŕíp~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bý páššíñg ţhém ţhŕóúgh ţhé mémbŕáñé lípídš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bý ţúŕñíñg ţhém íñţó ÁŢP~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţ móvéš. Çýţóçhŕómé ç dóçkš óñ çómpléx ÍÍÍ ţó píçk úp óñé éléçţŕóñ, léávéš, áñd dóçkš óñ çómpléx ÍV ţó háñd íţ óvéŕ. Óñé ţŕíp, óñé éléçţŕóñ: ŕédúçíñg á šíñglé Ó₂ móléçúlé ţó wáţéŕ ţákéš fóúŕ ţŕípš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "fb1780875af0"
+   }
+  },
+  {
+   "id": "holding-the-iron",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "⦃Áñ íŕóñ héld óñ bóţh šídéš~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé {heme}, šééñ édgé-óñ: {his18} áñd {met80} hóld íţš íŕóñ fŕóm éíţhéŕ šídé, šó óxýgéñ çáññóţ bíñd ţhéŕé áš íţ dóéš íñ hémóglóbíñ. Ţhé íŕóñ júšţ šwíţçhéš béţwééñ Fé³⁺ áñd Fé²⁺, ţákíñg áñd gívíñg báçk óñé éléçţŕóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "open-edge",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Óñé édgé ópéñ~~~~~~⦄",
+   "text": "⦃Fŕóm ábóvé, óñé édgé óf ţhé {heme} ŕéáçhéš ţhé šúŕfáçé óf ţhé {protein}. Héŕé çýţóçhŕómé ç ţóúçhéš íţš páŕţñéŕš, áñd ţhé éléçţŕóñ júmpš áçŕóšš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

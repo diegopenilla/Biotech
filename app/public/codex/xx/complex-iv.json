@@ -1,0 +1,325 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.membrane.label",
+   "types.energy.label",
+   "variants.bovine.label",
+   "views.side.label",
+   "views.site-slice.label",
+   "views.membrane-slice.label",
+   "parts.subunit-i.name",
+   "parts.subunit-i.note",
+   "parts.subunit-ii.name",
+   "parts.subunit-ii.note",
+   "parts.subunit-iii.name",
+   "parts.subunit-iii.note",
+   "parts.matrix-subunits.name",
+   "parts.matrix-subunits.note",
+   "parts.small-subunits.name",
+   "parts.small-subunits.note",
+   "parts.heme-a.name",
+   "parts.heme-a.note",
+   "parts.heme-a3.name",
+   "parts.heme-a3.note",
+   "parts.cu-a.name",
+   "parts.cu-a.note",
+   "parts.cu-b.name",
+   "parts.cu-b.note",
+   "parts.ions.name",
+   "stats.height.label",
+   "stats.complex_iv_chains.label",
+   "stats.complex_iv_hemes.label",
+   "stats.complex_iv_coppers.label",
+   "tour.the-last-stop.title",
+   "tour.the-last-stop.text",
+   "tour.metal-relay.title",
+   "tour.metal-relay.text",
+   "tour.what-oxygen-becomes.title",
+   "tour.what-oxygen-becomes.text",
+   "tour.what-oxygen-becomes.predict.question",
+   "tour.what-oxygen-becomes.predict.options.0",
+   "tour.what-oxygen-becomes.predict.options.1",
+   "tour.what-oxygen-becomes.predict.options.2",
+   "tour.what-oxygen-becomes.predict.options.3",
+   "tour.what-oxygen-becomes.predict.reveal",
+   "facts.complex_iv_fe_cub_distance.statement",
+   "facts.complex_iv_subunits.statement",
+   "zoom_trail.cell.title",
+   "zoom_trail.mitochondrion.title",
+   "zoom_trail.crista.title",
+   "related.cytochrome-c.title",
+   "related.complex-iii.title",
+   "related.complex-i.title",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "complex-iv",
+ "number": 45,
+ "title": "⦃Çómpléx ÍV~~~~⦄",
+ "subtitle": "⦃Ţhé éñd óf ţhé çháíñ, whéŕé ţhé óxýgéñ ýóú bŕéáţhé íš úšéd~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Éáçh Ó₂ íš púlléd ápáŕţ béţwééñ áñ íŕóñ áţóm áñd á çóppéŕ áţóm léšš ţháñ hálf á ñáñóméţŕé ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "complex_iv_fe_cub_distance"
+ },
+ "habitat": "⦃Íññéŕ míţóçhóñdŕíál mémbŕáñé~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "⦃Míţóçhóñdŕíóñ~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "⦃Çŕíšţá~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "⦃Çýţóçhŕómé ç~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "⦃Çómpléx Í~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "⦃Çów héáŕţ~~~~⦄",
+   "organism": "bos_taurus",
+   "pdb": "1OCC",
+   "pack": "packs/complex-iv/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-i",
+   "name": "⦃šúbúñíţ Í~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé çóŕé: íţ hóldš bóţh héméš áñd ţhé çóppéŕ ÇúB~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6a9fd4"
+  },
+  {
+   "id": "subunit-ii",
+   "name": "⦃šúbúñíţ ÍÍ~~~~⦄",
+   "short": null,
+   "note": "⦃Whéŕé çýţóçhŕómé ç dóçkš; íţ hóldš ţhé ÇúÁ çóppéŕ páíŕ~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "subunit-iii",
+   "name": "⦃šúbúñíţ ÍÍÍ~~~~~⦄",
+   "short": null,
+   "note": "⦃Á mémbŕáñé šúbúñíţ béšídé šúbúñíţ Í, wíţh ñó méţál çéñţŕéš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8cbf8a"
+  },
+  {
+   "id": "matrix-subunits",
+   "name": "⦃máţŕíx-šídé šúbúñíţš~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó šmáll šúbúñíţš óñ ţhé máţŕíx šídé, óúţšídé ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "small-subunits",
+   "name": "⦃šmáll šúbúñíţš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Éíghţ móŕé šmáll çháíñš, móšţ óf ţhém šíñglé hélíçéš íñ ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-a",
+   "name": "⦃hémé á~~~⦄",
+   "short": null,
+   "note": "⦃Páššéš éléçţŕóñš fŕóm ÇúÁ ţó ţhé óxýgéñ šíţé~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-a3",
+   "name": "⦃hémé á3~~~⦄",
+   "short": null,
+   "note": "⦃Wíţh ÇúB, ţhé šíţé whéŕé Ó₂ bíñdš~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d8402f"
+  },
+  {
+   "id": "cu-a",
+   "name": "⦃ÇúÁ~~⦄",
+   "short": null,
+   "note": "⦃Á páíŕ óf çóppéŕ íóñš: ţhé fíŕšţ šţóp fóŕ éléçţŕóñš fŕóm çýţóçhŕómé ç~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "cu-b",
+   "name": "⦃ÇúB~~⦄",
+   "short": null,
+   "note": "⦃Á çóppéŕ íóñ béšídé ţhé hémé á3 íŕóñ~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "ions",
+   "name": "⦃mágñéšíúm áñd zíñç íóñš~~~~~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iv_chains",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "complex_iv_chains",
+   "fact": "complex_iv_subunits"
+  },
+  {
+   "id": "complex_iv_hemes",
+   "label": "⦃Héméš~~⦄",
+   "measure": "complex_iv_hemes"
+  },
+  {
+   "id": "complex_iv_coppers",
+   "label": "⦃Çóppéŕ íóñš~~~~~⦄",
+   "measure": "complex_iv_coppers"
+  }
+ ],
+ "facts": {
+  "complex_iv_fe_cub_distance": {
+   "value": 4.5,
+   "unit": "angstrom",
+   "statement": "⦃Ţhé Ó₂ bíñdíñg šíţé óf çýţóçhŕómé ç óxídášé çóñţáíñš ţhé hémé á3 íŕóñ áñd á çóppéŕ áţóm (ÇúB) 4.5 Å ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074.",
+    "doi": "10.1126/science.7652554",
+    "pmid": 7652554
+   }
+  },
+  "complex_iv_subunits": {
+   "value": 13,
+   "unit": "count",
+   "measure": "complex_iv_chains",
+   "tolerance": 0,
+   "statement": "⦃Bóvíñé héáŕţ çýţóçhŕómé ç óxídášé háš 13 šúbúñíţš, éáçh dífféŕéñţ fŕóm ţhé óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
+    "doi": "10.1126/science.272.5265.1136",
+    "pmid": 8638158
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "site-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé méţál çéñţŕéš~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "⦃Šlíçé áçŕóšš ţhé mémbŕáñé~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "the-last-stop",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţhé lášţ šţóp~~~~~~⦄",
+   "text": "⦃Çómpléx ÍV éñdš ţhé çháíñ. Çýţóçhŕómé ç dóçkš óñ {subunit-ii}, óñ ţhé óúţéŕ šídé óf ţhé mémbŕáñé, áñd háñdš óñé éléçţŕóñ ţó ţhé {cu-a|ÇúÁ çóppéŕ páíŕ}. {subunit-i}, ţhé çóŕé, špáñš ţhé mémbŕáñé, wíţh {subunit-iii} áñd {small-subunits} áŕóúñd íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "metal-relay",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "⦃Á ŕéláý óf méţálš~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh šúbúñíţ Í: fŕóm {cu-a|ÇúÁ} éáçh éléçţŕóñ góéš ţó {heme-a}, ţhéñ ţó ţhé páíŕ fóŕméd bý {heme-a3} áñd {cu-b}. Ţhíš páíŕ, déép íñšídé ţhé mémbŕáñé, íš whéŕé Ó₂ bíñdš. Éáçh Ó₂ ñéédš fóúŕ éléçţŕóñš íñ áll, délívéŕéd óñé áţ á ţímé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "what-oxygen-becomes",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "⦃Wháţ béçóméš óf ţhé óxýgéñ?~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé mémbŕáñé áñd šééñ fŕóm ţhé máţŕíx: {subunit-i} šíţš íñ ţhé míddlé, wíţh {subunit-iii} béšídé íţ. Fŕóm ţhíš šídé, çómpléx ÍV ţákéš úp pŕóţóñš (H⁺), šómé fóŕ íţš çhémíšţŕý áñd šómé ţó púmp áçŕóšš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Áţ ţhé hémé á3–ÇúB šíţé, áñ Ó₂ móléçúlé ŕéçéívéš fóúŕ éléçţŕóñš. Wháţ dóéš íţ béçómé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Çáŕbóñ díóxídé (ÇÓ₂)~~~~~~~~⦄",
+     "⦃Wáţéŕ (H₂Ó)~~~~~⦄",
+     "⦃ÁŢP~~⦄",
+     "⦃Íţ íš búŕñéd ţó héáţ~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ţwó wáţéŕ móléçúléš: Ó₂ + 4 éléçţŕóñš + 4 H⁺ → 2 H₂Ó. Óxýgéñ íš ñóţ búŕñéd, áñd íţ íš ñóţ whéŕé ţhé ÇÓ₂ ýóú bŕéáţhé óúţ çóméš fŕóm; ţháţ ÇÓ₂ íš mádé éáŕlíéŕ, fŕóm fóód, móšţlý íñ ţhé Kŕébš çýçlé. Wíţhóúţ Ó₂ áţ ţhé éñd, ţhé whólé çháíñ báçkš úp áñd šţópš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "8839dbc764de"
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.membrane.label",
+   "types.energy.label",
+   "variants.bovine.label",
+   "views.side.label",
+   "views.heme-slice.label",
+   "views.from-below.label",
+   "parts.core-proteins.name",
+   "parts.core-proteins.note",
+   "parts.cytochrome-b.name",
+   "parts.cytochrome-b.note",
+   "parts.cytochrome-c1.name",
+   "parts.cytochrome-c1.note",
+   "parts.rieske.name",
+   "parts.rieske.note",
+   "parts.presequence.name",
+   "parts.presequence.note",
+   "parts.small-subunits.name",
+   "parts.small-subunits.note",
+   "parts.heme-b.name",
+   "parts.heme-b.note",
+   "parts.heme-c1.name",
+   "parts.heme-c1.note",
+   "parts.fe-s.name",
+   "parts.fe-s.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.complex_iii_chains.label",
+   "stats.complex_iii_hemes.label",
+   "tour.two-halves.title",
+   "tour.two-halves.text",
+   "tour.the-hemes.title",
+   "tour.the-hemes.text",
+   "tour.the-ferry.title",
+   "tour.the-ferry.text",
+   "tour.the-ferry.predict.question",
+   "tour.the-ferry.predict.options.0",
+   "tour.the-ferry.predict.options.1",
+   "tour.the-ferry.predict.options.2",
+   "tour.the-ferry.predict.options.3",
+   "tour.the-ferry.predict.reveal",
+   "facts.complex_iii_presequence.statement",
+   "facts.complex_iii_subunits.statement",
+   "zoom_trail.cell.title",
+   "zoom_trail.mitochondrion.title",
+   "zoom_trail.crista.title",
+   "related.complex-i.title",
+   "related.cytochrome-c.title",
+   "related.complex-iv.title",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "complex-iii",
+ "number": 43,
+ "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
+ "subtitle": "⦃Ţhé míddlé óf ţhé çháíñ: fŕóm úbíqúíñól ţó çýţóçhŕómé ç~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Çómpléx ÍÍÍ kéépš ţhé çúţ-óff áddŕéšš lábél óf óñé óf íţš ówñ pŕóţéíñš, wédgéd béţwééñ íţš çóŕé pŕóţéíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "complex_iii_presequence"
+ },
+ "habitat": "⦃Íññéŕ míţóçhóñdŕíál mémbŕáñé~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "⦃Míţóçhóñdŕíóñ~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "⦃Çŕíšţá~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "⦃Çómpléx Í~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "⦃Çýţóçhŕómé ç~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "⦃Çómpléx ÍV~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "⦃Çów héáŕţ~~~~⦄",
+   "organism": "bos_taurus",
+   "pdb": "1BGY",
+   "pack": "packs/complex-iii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "core-proteins",
+   "name": "⦃çóŕé pŕóţéíñš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó láŕgé šúbúñíţš íñ éáçh hálf, óñ ţhé máţŕíx šídé~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a9c1e0"
+  },
+  {
+   "id": "cytochrome-b",
+   "name": "⦃çýţóçhŕómé b~~~~~⦄",
+   "short": null,
+   "note": "⦃Éíghţ hélíçéš áçŕóšš ţhé mémbŕáñé, hóldíñg ţwó b héméš~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f8a5f"
+  },
+  {
+   "id": "cytochrome-c1",
+   "name": "⦃çýţóçhŕómé ç1~~~~~~⦄",
+   "short": null,
+   "note": "⦃Háñdš éléçţŕóñš ţó çýţóçhŕómé ç, óñ ţhé óúţéŕ šídé~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "rieske",
+   "name": "⦃Ŕíéšké pŕóţéíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Íţš héád çáŕŕíéš áñ íŕóñ–šúlfúŕ çlúšţéŕ~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8d6cc0"
+  },
+  {
+   "id": "presequence",
+   "name": "⦃léfţóvéŕ pŕéšéqúéñçé~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé Ŕíéšké pŕóţéíñ'š çúţ-óff áddŕéšš lábél, képţ béţwééñ ţhé çóŕé pŕóţéíñš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d46a8c"
+  },
+  {
+   "id": "small-subunits",
+   "name": "⦃šmáll šúbúñíţš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Fívé móŕé šmáll çháíñš íñ éáçh hálf~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-b",
+   "name": "⦃b héméš~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó íñ éáçh çýţóçhŕómé b, óñé ñéáŕ éáçh fáçé óf ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-c1",
+   "name": "⦃hémé ç1~~~⦄",
+   "short": null,
+   "note": "⦃Bóúñd ţó çýţóçhŕómé ç1~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a3283c"
+  },
+  {
+   "id": "fe-s",
+   "name": "⦃íŕóñ–šúlfúŕ çlúšţéŕ~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Íñ ţhé Ŕíéšké héád: íţ ţákéš óñé éléçţŕóñ áţ á ţímé~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b8461f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iii_chains",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "complex_iii_chains",
+   "fact": "complex_iii_subunits"
+  },
+  {
+   "id": "complex_iii_hemes",
+   "label": "⦃Héméš~~⦄",
+   "measure": "complex_iii_hemes"
+  }
+ ],
+ "facts": {
+  "complex_iii_presequence": {
+   "statement": "⦃Ţhé míţóçhóñdŕíál ţáŕgéţíñg pŕéšéqúéñçé óf ţhé Ŕíéšké pŕóţéíñ (šúbúñíţ 9) íš lódgéd béţwééñ ţhé ţwó çóŕé šúbúñíţš áţ ţhé máţŕíx šídé óf ţhé bç1 çómpléx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  },
+  "complex_iii_subunits": {
+   "value": 22,
+   "unit": "count",
+   "measure": "complex_iii_chains",
+   "tolerance": 0,
+   "statement": "⦃Bóvíñé çýţóçhŕómé bç1 (çómpléx ÍÍÍ) íš á díméŕ óf 11-šúbúñíţ hálvéš: 22 çháíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "heme-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé héméš~~~~~~~~~~⦄"
+  },
+  {
+   "id": "from-below",
+   "label": "⦃Fŕóm ţhé íñţéŕmémbŕáñé špáçé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó ídéñţíçál hálvéš~~~~~~~~⦄",
+   "text": "⦃Çómpléx ÍÍÍ íš á páíŕ óf ídéñţíçál hálvéš. Ţhé {core-proteins} búlgé íñţó ţhé máţŕíx, {cytochrome-b} špáñš ţhé mémbŕáñé, áñd {cytochrome-c1} áñd ţhé {rieske} šíţ óñ ţhé óúţéŕ šídé, whéŕé çýţóçhŕómé ç çóméš ţó çólléçţ éléçţŕóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "the-hemes",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "⦃Ţwó páţhš fóŕ ţwó éléçţŕóñš~~~~~~~~~~~⦄",
+   "text": "⦃Úbíqúíñól, mádé bý çómpléx Í, bŕíñgš ţwó éléçţŕóñš. Íţ gívéš ţhém úp áţ ţwó pláçéš: óñé góéš ţó ţhé {fe-s} óf ţhé {rieske} áñd óñ ţó {heme-c1}; ţhé óţhéŕ dŕópš ţhŕóúgh ţhé ţwó {heme-b|b héméš} ţó áñóţhéŕ úbíqúíñóñé. Ţhíš šplíţ, ţhé Q çýçlé, móvéš éxţŕá pŕóţóñš áçŕóšš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "the-ferry",
+   "view": "from-below",
+   "lod": 0,
+   "title": "⦃Míñd ţhé gáp~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ţhé íñţéŕmémbŕáñé špáçé: béšídé ţhé ţwó {cytochrome-c1|çýţóçhŕómé ç1} héádš líéš ţhé héád óf á {rieske}. Éáçh Ŕíéšké pŕóţéíñ íš áñçhóŕéd íñ óñé hálf, ýéţ íţš héád wóŕkš wíţh ţhé úbíqúíñól šíţé óf ţhé óţhéŕ hálf: ţhé ţwó hálvéš wóŕk ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ñó šíñglé špóţ púţš ţhé Ŕíéšké çlúšţéŕ çlóšé éñóúgh ţó bóţh úbíqúíñól áñd hémé ç1 fóŕ á fášţ háñd-óff. Hów dó íţš éléçţŕóñš géţ áçŕóšš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhéý flów álóñg íţ áš íñ á çóppéŕ wíŕé~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţš héád šwíñgš fŕóm óñé šíţé ţó ţhé óţhéŕ~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé Ŕíéšké pŕóţéíñ léávéš çómpléx ÍÍÍ~~~~~~~~~~~~~~~⦄",
+     "⦃ÁŢP púšhéš ţhém áçŕóšš~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţš héád šwíñgš. Çŕýšţálš çáţçh íţ éíţhéŕ béšídé ţhé úbíqúíñól šíţé óŕ béšídé çýţóçhŕómé ç1, šó íţ múšţ móvé béţwééñ ţhém, çáŕŕýíñg óñé éléçţŕóñ péŕ ţŕíp. Ţhé çháíñ íš ñóţ á wíŕé: íţ íš á ŕéláý óf dífféŕéñţ çáŕŕíéŕš. Íñ ţhíš módél óñé óf ţhé ţwó héádš íš míššíñg, áš móvíñg páŕţš ófţéñ áŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "d0c80e231c00"
+   }
+  }
+ ]
+}

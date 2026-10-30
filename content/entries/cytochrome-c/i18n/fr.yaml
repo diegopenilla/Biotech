@@ -1,0 +1,55 @@
+title: Cytochrome c
+subtitle: La petite protéine qui relie le complexe III au complexe IV
+habitat: Espace intermembranaire des mitochondries
+wonder:
+  text: Échappée de la mitochondrie, cette même protéine aide à ordonner à la cellule de s'autodétruire.
+variants:
+  horse:
+    label: Cœur de cheval
+views:
+  front:
+    label: De face
+  heme-slice:
+    label: Coupe à travers l'hème
+  top:
+    label: Vue de dessus
+parts:
+  protein:
+    name: chaîne protéique
+    note: 104 acides aminés enroulés autour d'un hème
+  his18:
+    name: histidine 18
+    short: His18
+    note: Tient le fer de l'hème d'un côté
+  met80:
+    name: méthionine 80
+    short: Met80
+    note: Tient le fer de l'hème de l'autre côté
+  heme:
+    name: hème c
+    note: Fixé à la protéine par deux liaisons à des cystéines ; son fer porte l'électron
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+  cytochrome_c_hemes:
+    label: Groupes hème
+tour:
+  small-ferry:
+    title: Petit mais essentiel
+    text: 'Le cytochrome c est minuscule à côté des complexes qu''il relie : une {protein} de 104 acides aminés autour d''un {heme}. Il vit dans l''étroit espace entre les deux membranes mitochondriales, à l''extérieur de la membrane interne où se trouvent les complexes III et IV.'
+    predict:
+      question: Comment le cytochrome c transporte-t-il des électrons du complexe III au complexe IV ?
+      options:
+      - Par un fil de protéine qui relie les deux complexes
+      - En se déplaçant entre eux, un électron par trajet
+      - En les faisant passer par les lipides de la membrane
+      - En les transformant en ATP
+      reveal: 'Il se déplace. Le cytochrome c s''arrime au complexe III pour prendre un électron, se détache, puis s''arrime au complexe IV pour le lui remettre. Un trajet, un électron : réduire une seule molécule d''O₂ en eau demande quatre trajets.'
+  holding-the-iron:
+    title: Un fer tenu des deux côtés
+    text: 'Coupé à travers l''{heme}, vu par la tranche : l''{his18} et la {met80} tiennent son fer de chaque côté, si bien que l''oxygène ne peut pas s''y fixer comme dans l''hémoglobine. Le fer passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron.'
+  open-edge:
+    title: Un bord à découvert
+    text: Vu de dessus, un bord de l'{heme} affleure à la surface de la {protein}. C'est là que le cytochrome c touche ses partenaires, et que l'électron saute de l'un à l'autre.

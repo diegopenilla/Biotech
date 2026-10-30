@@ -1,0 +1,72 @@
+title: Complexe IV
+subtitle: La fin de la chaîne, où sert l'oxygène que tu respires
+habitat: Membrane mitochondriale interne
+wonder:
+  text: Chaque O₂ est cassé entre un atome de fer et un atome de cuivre distants de moins d'un demi-nanomètre.
+variants:
+  bovine:
+    label: Cœur de vache
+views:
+  side:
+    label: Vue de côté
+  site-slice:
+    label: Coupe à travers les centres métalliques
+  membrane-slice:
+    label: Coupe transversale de la membrane
+parts:
+  subunit-i:
+    name: sous-unité I
+    note: 'Le cœur : elle tient les deux hèmes et le cuivre CuB'
+  subunit-ii:
+    name: sous-unité II
+    note: Là où s'arrime le cytochrome c ; elle tient la paire de cuivres CuA
+  subunit-iii:
+    name: sous-unité III
+    note: Une sous-unité membranaire à côté de la sous-unité I, sans centre métallique
+  matrix-subunits:
+    name: sous-unités côté matrice
+    note: Deux petites sous-unités côté matrice, hors de la membrane
+  small-subunits:
+    name: petites sous-unités
+    note: Huit petites chaînes de plus, presque toutes une seule hélice dans la membrane
+  heme-a:
+    name: hème a
+    note: Fait passer les électrons du CuA au site de l'oxygène
+  heme-a3:
+    name: hème a3
+    note: Avec CuB, le site où l'O₂ se fixe
+  cu-a:
+    name: CuA
+    note: 'Une paire d''ions cuivre : le premier arrêt des électrons venus du cytochrome c'
+  cu-b:
+    name: CuB
+    note: Un ion cuivre à côté du fer de l'hème a3
+  ions:
+    name: ions magnésium et zinc
+stats:
+  height:
+    label: Hauteur
+  complex_iv_chains:
+    label: Sous-unités
+  complex_iv_hemes:
+    label: Hèmes
+  complex_iv_coppers:
+    label: Ions cuivre
+tour:
+  the-last-stop:
+    title: Le dernier arrêt
+    text: Le complexe IV termine la chaîne. Le cytochrome c s'arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}.
+  metal-relay:
+    title: Un relais de métaux
+    text: 'Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l''{heme-a}, puis au duo formé par l''{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l''endroit où l''O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un.'
+  what-oxygen-becomes:
+    title: Que devient l'oxygène ?
+    text: 'Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l''autre côté.'
+    predict:
+      question: Au site hème a3–CuB, une molécule d'O₂ reçoit quatre électrons. Que devient-elle ?
+      options:
+      - Du dioxyde de carbone (CO₂)
+      - De l'eau (H₂O)
+      - De l'ATP
+      - Elle brûle et devient chaleur
+      reveal: 'Deux molécules d''eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L''oxygène ne brûle pas, et ce n''est pas de lui que vient le CO₂ que tu expires : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s''arrête.'

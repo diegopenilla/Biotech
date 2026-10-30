@@ -1,0 +1,72 @@
+title: Komplex IV
+subtitle: Das Ende der Kette, wo der Sauerstoff verbraucht wird, den du einatmest
+habitat: Innere Mitochondrienmembran
+wonder:
+  text: Jedes O₂ wird zwischen einem Eisen- und einem Kupferatom gespalten, die weniger als einen halben Nanometer voneinander entfernt sind.
+variants:
+  bovine:
+    label: Rinderherz
+views:
+  side:
+    label: Seitenansicht
+  site-slice:
+    label: Schnitt durch die Metallzentren
+  membrane-slice:
+    label: Schnitt quer durch die Membran
+parts:
+  subunit-i:
+    name: Untereinheit I
+    note: 'Der Kern: Sie hält beide Häme und das Kupfer CuB'
+  subunit-ii:
+    name: Untereinheit II
+    note: Hier dockt Cytochrom c an; sie hält das Kupferpaar CuA
+  subunit-iii:
+    name: Untereinheit III
+    note: Eine Membranuntereinheit neben Untereinheit I, ohne Metallzentren
+  matrix-subunits:
+    name: matrixseitige Untereinheiten
+    note: Zwei kleine Untereinheiten auf der Matrixseite, außerhalb der Membran
+  small-subunits:
+    name: kleine Untereinheiten
+    note: Acht weitere kleine Ketten, die meisten eine einzelne Helix in der Membran
+  heme-a:
+    name: Häm a
+    note: Reicht Elektronen von CuA an die Sauerstoffbindestelle weiter
+  heme-a3:
+    name: Häm a3
+    note: Mit CuB die Stelle, an der O₂ bindet
+  cu-a:
+    name: CuA
+    note: 'Ein Paar Kupferionen: die erste Station für Elektronen von Cytochrom c'
+  cu-b:
+    name: CuB
+    note: Ein Kupferion neben dem Eisen von Häm a3
+  ions:
+    name: Magnesium- und Zinkionen
+stats:
+  height:
+    label: Höhe
+  complex_iv_chains:
+    label: Untereinheiten
+  complex_iv_hemes:
+    label: Häme
+  complex_iv_coppers:
+    label: Kupferionen
+tour:
+  the-last-stop:
+    title: Die letzte Station
+    text: Komplex IV beendet die Kette. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}.
+  metal-relay:
+    title: Eine Staffel aus Metallen
+    text: 'Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen.'
+  what-oxygen-becomes:
+    title: Was wird aus dem Sauerstoff?
+    text: 'Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen.'
+    predict:
+      question: An der Häm-a3–CuB-Stelle erhält ein O₂-Molekül vier Elektronen. Was wird daraus?
+      options:
+      - Kohlenstoffdioxid (CO₂)
+      - Wasser (H₂O)
+      - ATP
+      - Es verbrennt zu Wärme
+      reveal: 'Zwei Wassermoleküle: O₂ + 4 Elektronen + 4 H⁺ → 2 H₂O. Der Sauerstoff wird nicht verbrannt, und aus ihm stammt auch nicht das CO₂, das du ausatmest: Dieses CO₂ entsteht früher aus der Nahrung, vor allem im Citratzyklus. Ohne O₂ am Ende staut sich die ganze Kette und kommt zum Stillstand.'

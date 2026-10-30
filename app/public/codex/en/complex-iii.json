@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iii",
+ "number": 43,
+ "title": "Complex III",
+ "subtitle": "The middle of the chain: from ubiquinol to cytochrome c",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
+ ],
+ "wonder": {
+  "text": "Complex III keeps the cut-off address label of one of its own proteins, wedged between its core proteins.",
+  "fact": "complex_iii_presequence"
+ },
+ "habitat": "Inner mitochondrial membrane",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrion",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complex I",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrome c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complex IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Cow heart",
+   "organism": "bos_taurus",
+   "pdb": "1BGY",
+   "pack": "packs/complex-iii/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "core-proteins",
+   "name": "core proteins",
+   "short": null,
+   "note": "Two large subunits in each half, on the matrix side",
+   "label": true,
+   "color": "#a9c1e0"
+  },
+  {
+   "id": "cytochrome-b",
+   "name": "cytochrome b",
+   "short": null,
+   "note": "Eight helices across the membrane, holding two b hemes",
+   "label": true,
+   "color": "#4f8a5f"
+  },
+  {
+   "id": "cytochrome-c1",
+   "name": "cytochrome c1",
+   "short": null,
+   "note": "Hands electrons to cytochrome c, on the outer side",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "rieske",
+   "name": "Rieske protein",
+   "short": null,
+   "note": "Its head carries an iron–sulfur cluster",
+   "label": true,
+   "color": "#8d6cc0"
+  },
+  {
+   "id": "presequence",
+   "name": "leftover presequence",
+   "short": null,
+   "note": "The Rieske protein's cut-off address label, kept between the core proteins",
+   "label": true,
+   "color": "#d46a8c"
+  },
+  {
+   "id": "small-subunits",
+   "name": "small subunits",
+   "short": null,
+   "note": "Five more small chains in each half",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-b",
+   "name": "b hemes",
+   "short": null,
+   "note": "Two in each cytochrome b, one near each face of the membrane",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-c1",
+   "name": "heme c1",
+   "short": null,
+   "note": "Bound to cytochrome c1",
+   "label": true,
+   "color": "#a3283c"
+  },
+  {
+   "id": "fe-s",
+   "name": "iron–sulfur cluster",
+   "short": null,
+   "note": "In the Rieske head: it takes one electron at a time",
+   "label": true,
+   "color": "#b8461f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iii_chains",
+   "label": "Chains",
+   "measure": "complex_iii_chains",
+   "fact": "complex_iii_subunits"
+  },
+  {
+   "id": "complex_iii_hemes",
+   "label": "Hemes",
+   "measure": "complex_iii_hemes"
+  }
+ ],
+ "facts": {
+  "complex_iii_presequence": {
+   "statement": "The mitochondrial targeting presequence of the Rieske protein (subunit 9) is lodged between the two core subunits at the matrix side of the bc1 complex.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  },
+  "complex_iii_subunits": {
+   "value": 22,
+   "unit": "count",
+   "measure": "complex_iii_chains",
+   "tolerance": 0,
+   "statement": "Bovine cytochrome bc1 (complex III) is a dimer of 11-subunit halves: 22 chains.",
+   "source": {
+    "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
+    "doi": "10.1126/science.281.5373.64",
+    "pmid": 9651245
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Slice through the hemes"
+  },
+  {
+   "id": "from-below",
+   "label": "From the intermembrane space"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "side",
+   "lod": 0,
+   "title": "Two identical halves",
+   "text": "Complex III is a pair of identical halves. The {core-proteins} bulge into the matrix, {cytochrome-b} spans the membrane, and {cytochrome-c1} and the {rieske} sit on the outer side, where cytochrome c comes to collect electrons."
+  },
+  {
+   "id": "the-hemes",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Two paths for two electrons",
+   "text": "Ubiquinol, made by complex I, brings two electrons. It gives them up at two places: one goes to the {fe-s} of the {rieske} and on to {heme-c1}; the other drops through the two {heme-b|b hemes} to another ubiquinone. This split, the Q cycle, moves extra protons across."
+  },
+  {
+   "id": "the-ferry",
+   "view": "from-below",
+   "lod": 0,
+   "title": "Mind the gap",
+   "text": "Seen from the intermembrane space: beside the two {cytochrome-c1|cytochrome c1} heads lies the head of a {rieske}. Each Rieske protein is anchored in one half, yet its head works with the ubiquinol site of the other half: the two halves work together.",
+   "predict": {
+    "question": "No single spot puts the Rieske cluster close enough to both ubiquinol and heme c1 for a fast hand-off. How do its electrons get across?",
+    "options": [
+     "They flow along it as in a copper wire",
+     "Its head swings from one site to the other",
+     "The Rieske protein leaves complex III",
+     "ATP pushes them across"
+    ],
+    "answer": 1,
+    "reveal": "Its head swings. Crystals catch it either beside the ubiquinol site or beside cytochrome c1, so it must move between them, carrying one electron per trip. The chain is not a wire: it is a relay of different carriers. In this model one of the two heads is missing, as moving parts often are.",
+    "key": "d0c80e231c00"
+   }
+  }
+ ]
+}

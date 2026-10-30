@@ -1,0 +1,198 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cytochrome-c",
+ "number": 44,
+ "title": "Cytochrome c",
+ "subtitle": "The small protein that links complex III to complex IV",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
+ ],
+ "wonder": {
+  "text": "Leaked out of the mitochondrion, the same protein helps tell a cell to self-destruct.",
+  "fact": "cytochrome_c_apoptosis"
+ },
+ "habitat": "Intermembrane space of mitochondria",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrion",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complex III",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complex IV",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complex I",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horse",
+ "variants": [
+  {
+   "id": "horse",
+   "label": "Horse heart",
+   "organism": "equus_caballus",
+   "pdb": "1HRC",
+   "pack": "packs/cytochrome-c/horse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "protein chain",
+   "short": null,
+   "note": "104 amino acids wrapped around one heme",
+   "label": true,
+   "color": "#e8a15a"
+  },
+  {
+   "id": "his18",
+   "name": "histidine 18",
+   "short": "His18",
+   "note": "Holds the heme iron from one side",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "met80",
+   "name": "methionine 80",
+   "short": "Met80",
+   "note": "Holds the heme iron from the other side",
+   "label": true,
+   "color": "#5a6fc0"
+  },
+  {
+   "id": "heme",
+   "name": "heme c",
+   "short": null,
+   "note": "Bolted to the protein by two bonds to cysteines; its iron carries the electron",
+   "label": true,
+   "color": "#a3283c"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "cytochrome_c_hemes",
+   "label": "Heme groups",
+   "measure": "cytochrome_c_hemes"
+  }
+ ],
+ "facts": {
+  "cytochrome_c_apoptosis": {
+   "statement": "Cytochrome c released from mitochondria into the cytosol is required, with dATP, to start the apoptotic program in cell-free extracts; cells undergoing apoptosis release cytochrome c into the cytosol.",
+   "source": {
+    "citation": "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157.",
+    "doi": "10.1016/S0092-8674(00)80085-9",
+    "pmid": 8689682
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Slice through the heme"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  }
+ ],
+ "tour": [
+  {
+   "id": "small-ferry",
+   "view": "front",
+   "lod": 0,
+   "title": "Small but essential",
+   "text": "Cytochrome c is tiny next to the complexes it links: one {protein} of 104 amino acids around one {heme}. It lives in the narrow space between the two mitochondrial membranes, outside the inner membrane where complexes III and IV sit.",
+   "predict": {
+    "question": "How does cytochrome c get electrons from complex III to complex IV?",
+    "options": [
+     "Through a protein wire joining the two complexes",
+     "By moving between them, one electron per trip",
+     "By passing them through the membrane lipids",
+     "By turning them into ATP"
+    ],
+    "answer": 1,
+    "reveal": "It moves. Cytochrome c docks on complex III to pick up one electron, leaves, and docks on complex IV to hand it over. One trip, one electron: reducing a single O₂ molecule to water takes four trips.",
+    "key": "fb1780875af0"
+   }
+  },
+  {
+   "id": "holding-the-iron",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "An iron held on both sides",
+   "text": "Sliced across the {heme}, seen edge-on: {his18} and {met80} hold its iron from either side, so oxygen cannot bind there as it does in hemoglobin. The iron just switches between Fe³⁺ and Fe²⁺, taking and giving back one electron."
+  },
+  {
+   "id": "open-edge",
+   "view": "top",
+   "lod": 0,
+   "title": "One edge open",
+   "text": "From above, one edge of the {heme} reaches the surface of the {protein}. Here cytochrome c touches its partners, and the electron jumps across."
+  }
+ ]
+}

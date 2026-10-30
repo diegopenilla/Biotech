@@ -1,0 +1,71 @@
+title: Complexo I
+subtitle: A entrada da cadeia transportadora de elétrons, onde o NADH descarrega
+habitat: Membrana mitocondrial interna · versões mais simples em muitas bactérias
+wonder:
+  text: Das suas 45 subunidades, as 14 que fazem a química também existem nas bactérias.
+variants:
+  human:
+    label: Humano
+views:
+  side:
+    label: Lateral
+  l-slice:
+    label: Corte pelos dois braços
+  arm-slice:
+    label: Corte ao longo dos centros
+parts:
+  matrix-arm:
+    name: braço da matriz
+    note: 'Sete subunidades centrais: o NADH entra pela ponta e a ubiquinona é reduzida na base'
+  membrane-arm:
+    name: braço de membrana
+    note: Subunidades centrais deitadas na membrana interna
+  nd1:
+    name: subunidade ND1
+    short: ND1
+    note: 'Onde os dois braços se encontram: forma parte do sítio da ubiquinona'
+  accessory:
+    name: subunidades acessórias
+    note: 31 cadeias extras que os mamíferos acrescentam ao redor do núcleo
+  fmn:
+    name: flavina (FMN)
+    short: FMN
+    note: Recebe dois elétrons do NADH de uma vez
+  fe-s:
+    name: centros ferro-enxofre
+    note: Passam os elétrons um de cada vez ao longo do braço da matriz
+  lipids:
+    name: lipídios
+  other-ligands:
+    name: outras moléculas pequenas
+    note: NADPH e uma cadeia de ácido graxo ligados a subunidades acessórias
+stats:
+  width:
+    label: Comprimento
+  height:
+    label: Altura
+  complex_i_chains:
+    label: Subunidades
+  complex_i_fes_clusters:
+    label: Centros ferro-enxofre
+tour:
+  an-l-shape:
+    title: Um L na membrana
+    text: 'O complexo I é a primeira parada da cadeia transportadora de elétrons. Cortado ao meio, seu {membrane-arm} fica deitado na membrana interna e seu {matrix-arm} sobe para a matriz: juntos, formam um L.'
+  where-nadh-enters:
+    title: Onde o NADH descarrega
+    text: 'Aberto por um corte: na ponta do {matrix-arm}, o NADH entrega dois elétrons a uma {fmn|flavina (FMN)}. Uma cadeia de {fe-s} os passa depois um de cada vez, descendo pelo braço até a ubiquinona, que espera onde os dois braços se encontram.'
+  what-crosses:
+    title: Um braço longo com uma tarefa
+    text: O {membrane-arm} se estende muito além do canto do L, onde os elétrons param.
+    predict:
+      question: Os elétrons terminam a viagem na ubiquinona, perto do canto do L. O que atravessa a membrana pelo longo braço de membrana?
+      options:
+      - Os elétrons
+      - Prótons (H⁺)
+      - NADH
+      - Oxigênio
+      reveal: Prótons. Aqui nenhum elétron atravessa a membrana. A energia liberada quando a ubiquinona é reduzida impulsiona prótons da matriz através do braço de membrana, longe do caminho dos elétrons; como essa energia viaja tão longe ainda está sendo investigado. Esses prótons depois movem a ATP sintase.
+  core-and-extras:
+    title: Um núcleo de 14, mais extras
+    text: 'O {matrix-arm}, o {membrane-arm} e a {nd1} são as 14 subunidades centrais: as bactérias também as têm, e elas fazem toda a química. Nos mamíferos, 31 {accessory|subunidades acessórias} envolvem esse núcleo; a função de muitas ainda está sendo investigada.'

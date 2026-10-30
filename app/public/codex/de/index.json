@@ -2,9 +2,11 @@
  "schema": "atlas.codex/3",
  "lang": "de",
  "i18n": {
-  "status": "reviewed",
+  "status": "draft",
   "fallback": [],
-  "draft": []
+  "draft": [
+   "palette.labels.copper"
+  ]
  },
  "locales": [
   {
@@ -231,7 +233,24 @@
    "coelenterazine": "#f2b632",
    "luciferase_n_domain": "#dcc27a",
    "luciferase_c_domain": "#6f9a54",
-   "luciferyl_adenylate": "#c2367a"
+   "luciferyl_adenylate": "#c2367a",
+   "etc_accessory": "#c4cbd2",
+   "ci_matrix_arm": "#5b8fc9",
+   "ci_membrane_arm": "#3f9a8c",
+   "flavin": "#e8c22c",
+   "iron_sulfur": "#b8461f",
+   "bc1_core": "#a9c1e0",
+   "cytochrome_b": "#4f8a5f",
+   "cytochrome_c1": "#e0a04a",
+   "rieske": "#8d6cc0",
+   "presequence": "#d46a8c",
+   "heme_c": "#a3283c",
+   "cytochrome_c": "#e8a15a",
+   "heme_methionine": "#5a6fc0",
+   "cox_subunit_1": "#6a9fd4",
+   "cox_subunit_2": "#e0a04a",
+   "cox_subunit_3": "#8cbf8a",
+   "heme_a3": "#d8402f"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -422,7 +441,24 @@
    "coelenterazine": "Coelenterazin",
    "luciferase_n_domain": "Große (N-terminale) Domäne der Luciferase",
    "luciferase_c_domain": "Kleine (C-terminale) Domäne der Luciferase",
-   "luciferyl_adenylate": "Luciferyl-Adenylat-Imitat"
+   "luciferyl_adenylate": "Luciferyl-Adenylat-Imitat",
+   "etc_accessory": "Kleine akzessorische Untereinheiten",
+   "ci_matrix_arm": "Matrixarm von Komplex I (Kernuntereinheiten)",
+   "ci_membrane_arm": "Membranarm von Komplex I (Kernuntereinheiten)",
+   "flavin": "Flavin (FMN)",
+   "iron_sulfur": "Eisen-Schwefel-Cluster",
+   "bc1_core": "Core-Proteine (Komplex III)",
+   "cytochrome_b": "Cytochrom b",
+   "cytochrome_c1": "Cytochrom c1",
+   "rieske": "Rieske-Eisen-Schwefel-Protein",
+   "presequence": "Übrig gebliebene Zielsteuerungs-Präsequenz",
+   "heme_c": "Häm c (an das Protein gebunden)",
+   "cytochrome_c": "Cytochrom c",
+   "heme_methionine": "Methionin am Häm",
+   "cox_subunit_1": "Untereinheit I (Komplex IV)",
+   "cox_subunit_2": "Untereinheit II (Komplex IV)",
+   "cox_subunit_3": "Untereinheit III (Komplex IV)",
+   "heme_a3": "Häm a3 (Sauerstoffbindestelle)"
   }
  },
  "entries": [
@@ -807,7 +843,7 @@
    "id": "complex-i",
    "number": 42,
    "title": "Komplex I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -818,13 +854,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-i/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "complex-iii",
    "number": 43,
    "title": "Komplex III",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -835,13 +877,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iii/bovine/ink/side.svg",
+   "counts": {
+    "parts": 9,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cytochrome-c",
    "number": 44,
    "title": "Cytochrom c",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -852,13 +900,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/cytochrome-c/horse/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complex-iv",
    "number": 45,
    "title": "Komplex IV",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -869,6 +923,12 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iv/bovine/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

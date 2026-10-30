@@ -1,0 +1,42 @@
+# Pipeline recipe: how source structures become packs for this entry.
+# Horse heart cytochrome c, oxidized (1HRC): one chain of 104 residues and its heme c,
+# deposited whole. His18 and Met80 are the two axial ligands of the heme iron.
+
+entry: cytochrome-c
+
+variants:
+  - { id: horse, pdb: 1HRC, organism: equus_caballus, lineage: mitochondrial }
+
+roles:
+  - { entity: '^cytochrome c$', role: cytochrome_c }
+  - { ligand: [HEC], role: heme_c }
+
+parts:
+  - id: protein
+    any:
+      - { roles: [cytochrome_c], residues: [0, 17] }
+      - { roles: [cytochrome_c], residues: [19, 79] }
+      - { roles: [cytochrome_c], residues: [81, 104] }
+  - { id: his18, role: heme_histidine, roles: [cytochrome_c], residues: [18, 18] }
+  - { id: met80, role: heme_methionine, roles: [cytochrome_c], residues: [80, 80] }
+  - { id: heme, roles: [heme_c] }
+
+# +Y from the protein's centre towards its heme, so the edge of the heme that
+# reaches the surface (where partners dock) faces up.
+frame:
+  strategy: principal
+  up_from: [protein]
+  up_toward: [heme]
+
+measures:
+  cytochrome_c_hemes: { count_instances: heme }
+
+views:
+  # From the side of His18 (front, above), so the open heme edge and His18 show.
+  - { id: front, label: "Front", kind: elevation, direction: [0.26, 0.65, 0.71], up: [0, 1, 0] }
+  # The heme lies nearly flat in x–y (its normal is ~z), so cut across it along x, just
+  # past the iron (x ≈ 1 Å): His18 and Met80 then sit left and right of the edge-on heme.
+  - { id: heme-slice, label: "Slice through the heme", kind: slice, normal: [1, 0, 0], through: { y: 3 }, depth: 20 }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+
+orbit: { steps: 8 }

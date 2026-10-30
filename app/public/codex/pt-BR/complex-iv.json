@@ -1,0 +1,269 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iv",
+ "number": 45,
+ "title": "Complexo IV",
+ "subtitle": "O fim da cadeia, onde o oxigênio que você respira é usado",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "energy",
+   "label": "Energia"
+  }
+ ],
+ "wonder": {
+  "text": "Cada O₂ é partido entre um átomo de ferro e um de cobre separados por menos de meio nanômetro.",
+  "fact": "complex_iv_fe_cub_distance"
+ },
+ "habitat": "Membrana mitocondrial interna",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocôndria",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Citocromo c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complexo III",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complexo I",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Coração de vaca",
+   "organism": "bos_taurus",
+   "pdb": "1OCC",
+   "pack": "packs/complex-iv/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-i",
+   "name": "subunidade I",
+   "short": null,
+   "note": "O núcleo: segura os dois grupos heme e o cobre CuB",
+   "label": true,
+   "color": "#6a9fd4"
+  },
+  {
+   "id": "subunit-ii",
+   "name": "subunidade II",
+   "short": null,
+   "note": "Onde o citocromo c se acopla; segura o par de cobres CuA",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "subunit-iii",
+   "name": "subunidade III",
+   "short": null,
+   "note": "Uma subunidade de membrana ao lado da subunidade I, sem centros metálicos",
+   "label": true,
+   "color": "#8cbf8a"
+  },
+  {
+   "id": "matrix-subunits",
+   "name": "subunidades do lado da matriz",
+   "short": null,
+   "note": "Duas subunidades pequenas do lado da matriz, fora da membrana",
+   "label": false,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "small-subunits",
+   "name": "subunidades pequenas",
+   "short": null,
+   "note": "Mais oito cadeias pequenas, quase todas uma única hélice na membrana",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-a",
+   "name": "heme a",
+   "short": null,
+   "note": "Passa os elétrons do CuA para o sítio do oxigênio",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-a3",
+   "name": "heme a3",
+   "short": null,
+   "note": "Com o CuB, o sítio onde o O₂ se liga",
+   "label": true,
+   "color": "#d8402f"
+  },
+  {
+   "id": "cu-a",
+   "name": "CuA",
+   "short": null,
+   "note": "Um par de íons de cobre: a primeira parada dos elétrons vindos do citocromo c",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "cu-b",
+   "name": "CuB",
+   "short": null,
+   "note": "Um íon de cobre ao lado do ferro do heme a3",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "ions",
+   "name": "íons de magnésio e zinco",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iv_chains",
+   "label": "Subunidades",
+   "measure": "complex_iv_chains",
+   "fact": "complex_iv_subunits"
+  },
+  {
+   "id": "complex_iv_hemes",
+   "label": "Grupos heme",
+   "measure": "complex_iv_hemes"
+  },
+  {
+   "id": "complex_iv_coppers",
+   "label": "Íons de cobre",
+   "measure": "complex_iv_coppers"
+  }
+ ],
+ "facts": {
+  "complex_iv_fe_cub_distance": {
+   "value": 4.5,
+   "unit": "angstrom",
+   "statement": "O sítio de ligação do O₂ da citocromo c oxidase contém o ferro do heme a3 e um átomo de cobre (CuB) a 4,5 Å de distância.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074.",
+    "doi": "10.1126/science.7652554",
+    "pmid": 7652554
+   }
+  },
+  "complex_iv_subunits": {
+   "value": 13,
+   "unit": "count",
+   "measure": "complex_iv_chains",
+   "tolerance": 0,
+   "statement": "A citocromo c oxidase de coração bovino tem 13 subunidades, todas diferentes entre si.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
+    "doi": "10.1126/science.272.5265.1136",
+    "pmid": 8638158
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "site-slice",
+   "label": "Corte pelos centros metálicos"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Corte transversal da membrana"
+  }
+ ],
+ "tour": [
+  {
+   "id": "the-last-stop",
+   "view": "side",
+   "lod": 0,
+   "title": "A última parada",
+   "text": "O complexo IV encerra a cadeia. O citocromo c se acopla à {subunit-ii}, no lado externo da membrana, e entrega um elétron ao {cu-a|par de cobres CuA}. A {subunit-i}, o núcleo, atravessa a membrana, com a {subunit-iii} e as {small-subunits} ao redor."
+  },
+  {
+   "id": "metal-relay",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Um revezamento de metais",
+   "text": "Cortado através da subunidade I: do {cu-a|CuA}, cada elétron vai para o {heme-a} e depois para a dupla formada pelo {heme-a3} e pelo {cu-b}. Essa dupla, no fundo da membrana, é onde o O₂ se liga. Cada O₂ precisa de quatro elétrons no total, entregues um de cada vez."
+  },
+  {
+   "id": "what-oxygen-becomes",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "No que o oxigênio se transforma?",
+   "text": "Cortado transversalmente à membrana e visto da matriz: a {subunit-i} fica no meio, com a {subunit-iii} ao lado. Por este lado, o complexo IV capta prótons (H⁺), alguns para a sua química e outros para bombear para o outro lado.",
+   "predict": {
+    "question": "No sítio heme a3–CuB, uma molécula de O₂ recebe quatro elétrons. No que ela se transforma?",
+    "options": [
+     "Dióxido de carbono (CO₂)",
+     "Água (H₂O)",
+     "ATP",
+     "É queimada e vira calor"
+    ],
+    "answer": 1,
+    "reveal": "Em duas moléculas de água: O₂ + 4 elétrons + 4 H⁺ → 2 H₂O. O oxigênio não é queimado, e não é dele que vem o CO₂ que você expira: esse CO₂ é produzido antes, a partir dos alimentos, principalmente no ciclo de Krebs. Sem O₂ no final, a cadeia inteira trava e para.",
+    "key": "8839dbc764de"
+   }
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cytochrome-c",
+ "number": 44,
+ "title": "Cytochrome c",
+ "subtitle": "La petite protéine qui relie le complexe III au complexe IV",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "energy",
+   "label": "Énergie"
+  }
+ ],
+ "wonder": {
+  "text": "Échappée de la mitochondrie, cette même protéine aide à ordonner à la cellule de s'autodétruire.",
+  "fact": "cytochrome_c_apoptosis"
+ },
+ "habitat": "Espace intermembranaire des mitochondries",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Cellule animale",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrie",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crête",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complexe III",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complexe IV",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complexe I",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hémoglobine",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horse",
+ "variants": [
+  {
+   "id": "horse",
+   "label": "Cœur de cheval",
+   "organism": "equus_caballus",
+   "pdb": "1HRC",
+   "pack": "packs/cytochrome-c/horse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "chaîne protéique",
+   "short": null,
+   "note": "104 acides aminés enroulés autour d'un hème",
+   "label": true,
+   "color": "#e8a15a"
+  },
+  {
+   "id": "his18",
+   "name": "histidine 18",
+   "short": "His18",
+   "note": "Tient le fer de l'hème d'un côté",
+   "label": true,
+   "color": "#4e9a6f"
+  },
+  {
+   "id": "met80",
+   "name": "méthionine 80",
+   "short": "Met80",
+   "note": "Tient le fer de l'hème de l'autre côté",
+   "label": true,
+   "color": "#5a6fc0"
+  },
+  {
+   "id": "heme",
+   "name": "hème c",
+   "short": null,
+   "note": "Fixé à la protéine par deux liaisons à des cystéines ; son fer porte l'électron",
+   "label": true,
+   "color": "#a3283c"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "cytochrome_c_hemes",
+   "label": "Groupes hème",
+   "measure": "cytochrome_c_hemes"
+  }
+ ],
+ "facts": {
+  "cytochrome_c_apoptosis": {
+   "statement": "Le cytochrome c libéré des mitochondries dans le cytosol est nécessaire, avec le dATP, pour lancer le programme apoptotique dans des extraits acellulaires ; les cellules en apoptose libèrent du cytochrome c dans leur cytosol.",
+   "source": {
+    "citation": "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157.",
+    "doi": "10.1016/S0092-8674(00)80085-9",
+    "pmid": 8689682
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "heme-slice",
+   "label": "Coupe à travers l'hème"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  }
+ ],
+ "tour": [
+  {
+   "id": "small-ferry",
+   "view": "front",
+   "lod": 0,
+   "title": "Petit mais essentiel",
+   "text": "Le cytochrome c est minuscule à côté des complexes qu'il relie : une {protein} de 104 acides aminés autour d'un {heme}. Il vit dans l'étroit espace entre les deux membranes mitochondriales, à l'extérieur de la membrane interne où se trouvent les complexes III et IV.",
+   "predict": {
+    "question": "Comment le cytochrome c transporte-t-il des électrons du complexe III au complexe IV ?",
+    "options": [
+     "Par un fil de protéine qui relie les deux complexes",
+     "En se déplaçant entre eux, un électron par trajet",
+     "En les faisant passer par les lipides de la membrane",
+     "En les transformant en ATP"
+    ],
+    "answer": 1,
+    "reveal": "Il se déplace. Le cytochrome c s'arrime au complexe III pour prendre un électron, se détache, puis s'arrime au complexe IV pour le lui remettre. Un trajet, un électron : réduire une seule molécule d'O₂ en eau demande quatre trajets.",
+    "key": "fb1780875af0"
+   }
+  },
+  {
+   "id": "holding-the-iron",
+   "view": "heme-slice",
+   "lod": 0,
+   "title": "Un fer tenu des deux côtés",
+   "text": "Coupé à travers l'{heme}, vu par la tranche : l'{his18} et la {met80} tiennent son fer de chaque côté, si bien que l'oxygène ne peut pas s'y fixer comme dans l'hémoglobine. Le fer passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron."
+  },
+  {
+   "id": "open-edge",
+   "view": "top",
+   "lod": 0,
+   "title": "Un bord à découvert",
+   "text": "Vu de dessus, un bord de l'{heme} affleure à la surface de la {protein}. C'est là que le cytochrome c touche ses partenaires, et que l'électron saute de l'un à l'autre."
+  }
+ ]
+}

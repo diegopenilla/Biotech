@@ -231,7 +231,24 @@
    "coelenterazine": "#f2b632",
    "luciferase_n_domain": "#dcc27a",
    "luciferase_c_domain": "#6f9a54",
-   "luciferyl_adenylate": "#c2367a"
+   "luciferyl_adenylate": "#c2367a",
+   "etc_accessory": "#c4cbd2",
+   "ci_matrix_arm": "#5b8fc9",
+   "ci_membrane_arm": "#3f9a8c",
+   "flavin": "#e8c22c",
+   "iron_sulfur": "#b8461f",
+   "bc1_core": "#a9c1e0",
+   "cytochrome_b": "#4f8a5f",
+   "cytochrome_c1": "#e0a04a",
+   "rieske": "#8d6cc0",
+   "presequence": "#d46a8c",
+   "heme_c": "#a3283c",
+   "cytochrome_c": "#e8a15a",
+   "heme_methionine": "#5a6fc0",
+   "cox_subunit_1": "#6a9fd4",
+   "cox_subunit_2": "#e0a04a",
+   "cox_subunit_3": "#8cbf8a",
+   "heme_a3": "#d8402f"
   },
   "labels": {
    "f1_alpha": "F1 α subunits (non-catalytic)",
@@ -422,7 +439,24 @@
    "coelenterazine": "Coelenterazine",
    "luciferase_n_domain": "Luciferase large (N-terminal) domain",
    "luciferase_c_domain": "Luciferase small (C-terminal) domain",
-   "luciferyl_adenylate": "Luciferyl-adenylate mimic"
+   "luciferyl_adenylate": "Luciferyl-adenylate mimic",
+   "etc_accessory": "Small accessory subunits",
+   "ci_matrix_arm": "Complex I matrix arm (core subunits)",
+   "ci_membrane_arm": "Complex I membrane arm (core subunits)",
+   "flavin": "Flavin (FMN)",
+   "iron_sulfur": "Iron–sulfur clusters",
+   "bc1_core": "Core proteins (complex III)",
+   "cytochrome_b": "Cytochrome b",
+   "cytochrome_c1": "Cytochrome c1",
+   "rieske": "Rieske iron–sulfur protein",
+   "presequence": "Leftover targeting presequence",
+   "heme_c": "Heme c (bound to the protein)",
+   "cytochrome_c": "Cytochrome c",
+   "heme_methionine": "Methionine at the heme",
+   "cox_subunit_1": "Subunit I (complex IV)",
+   "cox_subunit_2": "Subunit II (complex IV)",
+   "cox_subunit_3": "Subunit III (complex IV)",
+   "heme_a3": "Heme a3 (oxygen site)"
   }
  },
  "entries": [
@@ -807,7 +841,7 @@
    "id": "complex-i",
    "number": 42,
    "title": "Complex I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -818,13 +852,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-i/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "complex-iii",
    "number": 43,
    "title": "Complex III",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -835,13 +875,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iii/bovine/ink/side.svg",
+   "counts": {
+    "parts": 9,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cytochrome-c",
    "number": 44,
    "title": "Cytochrome c",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -852,13 +898,19 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/cytochrome-c/horse/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complex-iv",
    "number": 45,
    "title": "Complex IV",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -869,6 +921,12 @@
     "campbell-12e": [
      "9"
     ]
+   },
+   "thumbnail": "packs/complex-iv/bovine/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
