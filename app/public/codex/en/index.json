@@ -93,7 +93,13 @@
    "antibody_fc": "#24467e",
    "antibody_light": "#f0c35a",
    "cdr_loops": "#d1495b",
-   "glycan": "#a8d08d"
+   "glycan": "#a8d08d",
+   "mhc_groove": "#3f9e93",
+   "mhc_alpha3": "#a6d6cc",
+   "b2_microglobulin": "#b79fd6",
+   "peptide_antigen": "#f07f2a",
+   "tcr_alpha": "#e3c27a",
+   "tcr_beta": "#5f7fc4"
   },
   "labels": {
    "f1_alpha": "F1 α subunits (non-catalytic)",
@@ -146,7 +152,13 @@
    "antibody_fc": "Antibody Fc stem",
    "antibody_light": "Antibody light chains",
    "cdr_loops": "Antigen-binding loops (CDRs)",
-   "glycan": "Sugar chains (glycans)"
+   "glycan": "Sugar chains (glycans)",
+   "mhc_groove": "MHC peptide-binding groove (α1 and α2)",
+   "mhc_alpha3": "MHC α3 domain",
+   "b2_microglobulin": "β2-microglobulin",
+   "peptide_antigen": "Presented peptide",
+   "tcr_alpha": "T-cell receptor α chain",
+   "tcr_beta": "T-cell receptor β chain"
   }
  },
  "entries": [
@@ -1521,7 +1533,7 @@
    "id": "mhc-class-i",
    "number": 231,
    "title": "MHC class I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1532,7 +1544,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/mhc-class-i/human/ink/side.svg"
   },
   {
    "id": "t-cell-receptor",

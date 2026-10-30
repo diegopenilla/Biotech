@@ -1,0 +1,54 @@
+title: MHC-Klasse-I-Molekül
+subtitle: Hält Bruchstücke der Proteine einer Zelle hoch, damit T-Zellen sie prüfen können
+habitat: Oberfläche fast jeder Zelle mit Zellkern
+wonder:
+  text: 'Jedes Peptid wird an seinen beiden Enden festgehalten, doch seine Mitte kann nach oben, nach unten oder zur Seite zeigen: So zeigt jedes den T-Zellen ein eigenes Gesicht.'
+variants:
+  human:
+    label: Menschliches HLA-A2 mit einem Viruspeptid
+views:
+  side:
+    label: Seitenansicht
+  top:
+    label: Von oben
+  groove-cut:
+    label: Quer durch die Furche
+parts:
+  groove:
+    name: Peptidbindungsfurche
+    short: Furche
+    note: 'Die Domänen α1 und α2 der schweren Kette: zwei Helices auf einem Boden aus β-Faltblatt'
+  alpha3:
+    name: α3-Domäne
+    short: α3
+    note: Die dritte Domäne der schweren Kette; in der Zelle setzt sie sich bis in die Membran fort
+  b2m:
+    name: β2-Mikroglobulin
+    short: β2m
+    note: Eine kleine Partnerkette, die die schwere Kette braucht, um gefaltet zu bleiben
+  peptide:
+    name: Peptid
+    note: Neun Aminosäuren aus dem Tax-Protein des Virus HTLV-1
+stats:
+  height:
+    label: Höhe
+  chains:
+    label: Ketten
+tour:
+  a-display-stand:
+    title: Ein Schaukasten
+    text: Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche.
+    predict:
+      question: Auch gesunde, nicht infizierte Zellen tragen MHC-Klasse-I-Moleküle. Was halten diese dort fest?
+      options:
+      - 'Nichts: Die Furche bleibt leer, bis ein Virus kommt'
+      - Bruchstücke der zelleigenen Proteine
+      - Ganze Proteine aus dem Blut
+      - Antikörper
+      reveal: Bruchstücke der zelleigenen Proteine. In jeder Zelle wird ein Teil jedes Proteins in kurze Peptide zerschnitten, die in MHC-Klasse-I-Moleküle geladen werden; ohne Peptid ist das Molekül instabil. T-Zellen ignorieren diese körpereigenen Peptide normalerweise. Übernimmt ein Virus eine Zelle, tauchen virale Peptide dazwischen auf, wie das in diesem Modell, und eine T-Zelle, die eines davon erkennt, kann die infizierte Zelle töten.
+  a-peptide-in-the-groove:
+    title: Ein Peptid in der Furche
+    text: 'Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker.'
+  held-by-both-ends:
+    title: An beiden Enden gehalten
+    text: 'Quer durch die Mitte der Furche geschnitten: Das {peptide} liegt zwischen den beiden Helices der {groove|Furche}, auf dem Faltblattboden. Seine Enden stecken in Taschen, doch seine Mitte wölbt sich nach oben, wo sie von außen sichtbar ist. Der Rezeptor einer T-Zelle liest diese freiliegende Mitte zusammen mit den Oberseiten der beiden Helices.'

@@ -93,7 +93,13 @@
    "antibody_fc": "#24467e",
    "antibody_light": "#f0c35a",
    "cdr_loops": "#d1495b",
-   "glycan": "#a8d08d"
+   "glycan": "#a8d08d",
+   "mhc_groove": "#3f9e93",
+   "mhc_alpha3": "#a6d6cc",
+   "b2_microglobulin": "#b79fd6",
+   "peptide_antigen": "#f07f2a",
+   "tcr_alpha": "#e3c27a",
+   "tcr_beta": "#5f7fc4"
   },
   "labels": {
    "f1_alpha": "Sous-unités α de F1 (non catalytiques)",
@@ -146,7 +152,13 @@
    "antibody_fc": "Tige Fc de l’anticorps",
    "antibody_light": "Chaînes légères de l’anticorps",
    "cdr_loops": "Boucles de liaison à l’antigène (CDR)",
-   "glycan": "Chaînes de sucres (glycanes)"
+   "glycan": "Chaînes de sucres (glycanes)",
+   "mhc_groove": "Sillon de liaison au peptide du CMH (α1 et α2)",
+   "mhc_alpha3": "Domaine α3 du CMH",
+   "b2_microglobulin": "β2-microglobuline",
+   "peptide_antigen": "Peptide présenté",
+   "tcr_alpha": "Chaîne α du récepteur des lymphocytes T",
+   "tcr_beta": "Chaîne β du récepteur des lymphocytes T"
   }
  },
  "entries": [
@@ -1521,7 +1533,7 @@
    "id": "mhc-class-i",
    "number": 231,
    "title": "CMH de classe I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1532,7 +1544,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/mhc-class-i/human/ink/side.svg"
   },
   {
    "id": "t-cell-receptor",

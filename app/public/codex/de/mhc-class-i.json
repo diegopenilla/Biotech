@@ -1,0 +1,167 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "mhc-class-i",
+ "number": 231,
+ "title": "MHC-Klasse-I-Molekül",
+ "subtitle": "Hält Bruchstücke der Proteine einer Zelle hoch, damit T-Zellen sie prüfen können",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immunsystem"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Jedes Peptid wird an seinen beiden Enden festgehalten, doch seine Mitte kann nach oben, nach unten oder zur Seite zeigen: So zeigt jedes den T-Zellen ein eigenes Gesicht.",
+  "fact": "mhc_peptide_middles"
+ },
+ "habitat": "Oberfläche fast jeder Zelle mit Zellkern",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "T-Zell-Rezeptor",
+   "status": "locked"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Antikörper",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Komplementfaktor C3",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschliches HLA-A2 mit einem Viruspeptid",
+   "organism": "homo_sapiens",
+   "pdb": "1HHK",
+   "pack": "packs/mhc-class-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "Peptidbindungsfurche",
+   "short": "Furche",
+   "note": "Die Domänen α1 und α2 der schweren Kette: zwei Helices auf einem Boden aus β-Faltblatt",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "α3-Domäne",
+   "short": "α3",
+   "note": "Die dritte Domäne der schweren Kette; in der Zelle setzt sie sich bis in die Membran fort",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-Mikroglobulin",
+   "short": "β2m",
+   "note": "Eine kleine Partnerkette, die die schwere Kette braucht, um gefaltet zu bleiben",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "Peptid",
+   "short": null,
+   "note": "Neun Aminosäuren aus dem Tax-Protein des Virus HTLV-1",
+   "label": true,
+   "color": "#f07f2a"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Ketten",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "mhc_peptide_middles": {
+   "statement": "Bei fünf an HLA-A2 gebundenen Viruspeptiden binden die Enden und die Anker-Seitenketten gleich, doch die Mitte jedes Peptids nimmt eine auffallend andere Form an: Ein zentraler Rest zeigt bei manchen Peptiden nach oben, bei anderen nach unten oder zur Seite, und dort kann ein T-Zell-Rezeptor sie unterscheiden.",
+   "source": {
+    "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
+    "doi": "10.1016/0092-8674(93)90490-H",
+    "pmid": 7694806
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "groove-cut",
+   "label": "Quer durch die Furche"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-display-stand",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Schaukasten",
+   "text": "Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche.",
+   "predict": {
+    "question": "Auch gesunde, nicht infizierte Zellen tragen MHC-Klasse-I-Moleküle. Was halten diese dort fest?",
+    "options": [
+     "Nichts: Die Furche bleibt leer, bis ein Virus kommt",
+     "Bruchstücke der zelleigenen Proteine",
+     "Ganze Proteine aus dem Blut",
+     "Antikörper"
+    ],
+    "answer": 1,
+    "reveal": "Bruchstücke der zelleigenen Proteine. In jeder Zelle wird ein Teil jedes Proteins in kurze Peptide zerschnitten, die in MHC-Klasse-I-Moleküle geladen werden; ohne Peptid ist das Molekül instabil. T-Zellen ignorieren diese körpereigenen Peptide normalerweise. Übernimmt ein Virus eine Zelle, tauchen virale Peptide dazwischen auf, wie das in diesem Modell, und eine T-Zelle, die eines davon erkennt, kann die infizierte Zelle töten.",
+    "key": "f5e133cbd310"
+   }
+  },
+  {
+   "id": "a-peptide-in-the-groove",
+   "view": "top",
+   "lod": 0,
+   "title": "Ein Peptid in der Furche",
+   "text": "Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker."
+  },
+  {
+   "id": "held-by-both-ends",
+   "view": "groove-cut",
+   "lod": 0,
+   "title": "An beiden Enden gehalten",
+   "text": "Quer durch die Mitte der Furche geschnitten: Das {peptide} liegt zwischen den beiden Helices der {groove|Furche}, auf dem Faltblattboden. Seine Enden stecken in Taschen, doch seine Mitte wölbt sich nach oben, wo sie von außen sichtbar ist. Der Rezeptor einer T-Zelle liest diese freiliegende Mitte zusammen mit den Oberseiten der beiden Helices."
+  }
+ ]
+}

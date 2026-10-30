@@ -1,0 +1,167 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "mhc-class-i",
+ "number": 231,
+ "title": "CMH de classe I",
+ "subtitle": "Présente des fragments des protéines d’une cellule à l’inspection des lymphocytes T",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Système immunitaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Chaque peptide est tenu par ses deux bouts, mais son milieu peut pointer vers le haut, vers le bas ou sur le côté : chacun montre ainsi aux lymphocytes T un visage qui lui est propre.",
+  "fact": "mhc_peptide_middles"
+ },
+ "habitat": "Surface de presque toutes les cellules qui ont un noyau",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Récepteur des lymphocytes T",
+   "status": "locked"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticorps",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Protéine C3 du complément",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "HLA-A2 humain, présentant un peptide de virus",
+   "organism": "homo_sapiens",
+   "pdb": "1HHK",
+   "pack": "packs/mhc-class-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "sillon de liaison au peptide",
+   "short": "sillon",
+   "note": "Les domaines α1 et α2 de la chaîne lourde : deux hélices sur un plancher en feuillet β",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "domaine α3",
+   "short": "α3",
+   "note": "Le troisième domaine de la chaîne lourde ; dans la cellule, il se prolonge jusqu’à la membrane",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobuline",
+   "short": "β2m",
+   "note": "Une petite chaîne partenaire dont la chaîne lourde a besoin pour rester repliée",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "peptide",
+   "short": null,
+   "note": "Neuf acides aminés de la protéine Tax du virus HTLV-1",
+   "label": true,
+   "color": "#f07f2a"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Chaînes",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "mhc_peptide_middles": {
+   "statement": "Dans cinq peptides viraux liés à HLA-A2, les extrémités et les chaînes latérales d’ancrage se fixent de la même façon, mais le milieu de chaque peptide prend une forme nettement différente : un résidu central pointe vers le haut dans certains peptides, vers le bas ou sur le côté dans d’autres, là où un récepteur des lymphocytes T peut les distinguer.",
+   "source": {
+    "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
+    "doi": "10.1016/0092-8674(93)90490-H",
+    "pmid": 7694806
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "De côté"
+  },
+  {
+   "id": "top",
+   "label": "Vu de dessus"
+  },
+  {
+   "id": "groove-cut",
+   "label": "En travers du sillon"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-display-stand",
+   "view": "side",
+   "lod": 0,
+   "title": "Un présentoir",
+   "text": "Le CMH de classe I se trouve à la surface de presque toutes les cellules de ton corps. Une longue chaîne lourde se replie pour former en haut le {groove|sillon de liaison au peptide} et en bas le {alpha3}, qui dans une cellule vivante se prolonge jusqu’à la membrane ; ce modèle s’arrête juste avant. Une petite partenaire, la {b2m}, se loge à côté de α3, sous le sillon.",
+   "predict": {
+    "question": "Les cellules saines, non infectées, portent aussi le CMH de classe I. Que présente-t-il chez elles ?",
+    "options": [
+     "Rien : le sillon reste vide jusqu’à l’arrivée d’un virus",
+     "Des fragments des propres protéines de la cellule",
+     "Des protéines entières venues du sang",
+     "Des anticorps"
+    ],
+    "answer": 1,
+    "reveal": "Des fragments des propres protéines de la cellule. Dans chaque cellule, une partie de chaque protéine est découpée en courts peptides, qui sont chargés sur le CMH de classe I ; sans peptide, la molécule est instable. Les lymphocytes T ignorent normalement ces peptides du soi. Quand un virus prend le contrôle d’une cellule, des peptides viraux apparaissent parmi eux, comme celui de ce modèle, et un lymphocyte T qui en reconnaît un peut tuer la cellule infectée.",
+    "key": "f5e133cbd310"
+   }
+  },
+  {
+   "id": "a-peptide-in-the-groove",
+   "view": "top",
+   "lod": 0,
+   "title": "Un peptide dans le sillon",
+   "text": "Vu de dessus : deux longues hélices bordent le {groove}, dont le plancher est un feuillet β. Dedans est couché un {peptide} de neuf acides aminés, découpé dans une protéine du virus HTLV-1. Des poches à chaque bout du sillon retiennent les deux extrémités du peptide et quelques-unes de ses chaînes latérales, appelées ancres."
+  },
+  {
+   "id": "held-by-both-ends",
+   "view": "groove-cut",
+   "lod": 0,
+   "title": "Tenu par les deux bouts",
+   "text": "Coupé au milieu du sillon : le {peptide} se trouve entre les deux hélices du {groove|sillon}, sur le plancher en feuillet. Ses extrémités sont glissées dans des poches, mais son milieu remonte vers le haut, où on peut le voir de l’extérieur. Le récepteur d’un lymphocyte T lit ce milieu exposé en même temps que le sommet des deux hélices."
+  }
+ ]
+}

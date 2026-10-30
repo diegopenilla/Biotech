@@ -1,0 +1,54 @@
+title: MHC de classe I
+subtitle: Exibe pedaços das proteínas de uma célula para os linfócitos T inspecionarem
+habitat: Superfície de quase todas as células que têm núcleo
+wonder:
+  text: 'Todo peptídeo fica preso pelas duas pontas, mas o meio dele pode apontar para cima, para baixo ou para o lado: assim cada um mostra aos linfócitos T uma face própria.'
+variants:
+  human:
+    label: HLA-A2 humano, exibindo um peptídeo de vírus
+views:
+  side:
+    label: De lado
+  top:
+    label: De cima
+  groove-cut:
+    label: Através da fenda
+parts:
+  groove:
+    name: fenda de ligação ao peptídeo
+    short: fenda
+    note: 'Os domínios α1 e α2 da cadeia pesada: duas hélices sobre um assoalho de folha β'
+  alpha3:
+    name: domínio α3
+    short: α3
+    note: O terceiro domínio da cadeia pesada; na célula ele continua até a membrana
+  b2m:
+    name: β2-microglobulina
+    short: β2m
+    note: Uma pequena cadeia parceira de que a cadeia pesada precisa para continuar dobrada
+  peptide:
+    name: peptídeo
+    note: Nove aminoácidos da proteína Tax do vírus HTLV-1
+stats:
+  height:
+    label: Altura
+  chains:
+    label: Cadeias
+tour:
+  a-display-stand:
+    title: Um expositor
+    text: O MHC de classe I fica na superfície de quase todas as células do seu corpo. Uma longa cadeia pesada se dobra formando em cima a {groove|fenda de ligação ao peptídeo} e embaixo o {alpha3}, que numa célula viva continua até a membrana; este modelo para logo antes dela. Uma pequena parceira, a {b2m}, se encaixa ao lado do α3, sob a fenda.
+    predict:
+      question: Células saudáveis, sem infecção, também têm MHC de classe I. O que ele segura nelas?
+      options:
+      - 'Nada: a fenda fica vazia até chegar um vírus'
+      - Pedaços das próprias proteínas da célula
+      - Proteínas inteiras do sangue
+      - Anticorpos
+      reveal: Pedaços das próprias proteínas da célula. Dentro de cada célula, parte de cada proteína é cortada em peptídeos curtos, que são carregados no MHC de classe I; sem um peptídeo, a molécula é instável. Os linfócitos T normalmente ignoram esses peptídeos próprios. Quando um vírus toma conta de uma célula, peptídeos virais aparecem entre eles, como o deste modelo, e um linfócito T que reconheça um deles pode matar a célula infectada.
+  a-peptide-in-the-groove:
+    title: Um peptídeo na fenda
+    text: 'De cima: duas longas hélices margeiam a {groove}, que tem uma folha β como assoalho. Nela fica um {peptide} de nove aminoácidos, cortado de uma proteína do vírus HTLV-1. Bolsos em cada ponta da fenda prendem as duas pontas do peptídeo e algumas de suas cadeias laterais, chamadas âncoras.'
+  held-by-both-ends:
+    title: Preso pelas duas pontas
+    text: 'Cortado no meio da fenda: o {peptide} fica entre as duas hélices da {groove|fenda}, sobre o assoalho de folha. Suas pontas ficam encaixadas em bolsos, mas o meio sobe em direção ao topo, onde pode ser visto de fora. O receptor de um linfócito T lê esse meio exposto junto com o topo das duas hélices.'

@@ -1,0 +1,167 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "mhc-class-i",
+ "number": 231,
+ "title": "MHC class I",
+ "subtitle": "Holds up pieces of a cell's proteins for T cells to inspect",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immune system"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "Every peptide is gripped by its two ends, but its middle can point up, down or sideways, so each one shows T cells a face of its own.",
+  "fact": "mhc_peptide_middles"
+ },
+ "habitat": "Surface of nearly every cell that has a nucleus",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "T-cell receptor",
+   "status": "locked"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Antibody",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Complement C3",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human HLA-A2, showing a virus peptide",
+   "organism": "homo_sapiens",
+   "pdb": "1HHK",
+   "pack": "packs/mhc-class-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "peptide-binding groove",
+   "short": "groove",
+   "note": "The α1 and α2 domains of the heavy chain: two helices on a β-sheet floor",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "α3 domain",
+   "short": "α3",
+   "note": "The heavy chain's third domain; in a cell it continues into the membrane",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobulin",
+   "short": "β2m",
+   "note": "A small partner chain the heavy chain needs to stay folded",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "peptide",
+   "short": null,
+   "note": "Nine amino acids from the Tax protein of the HTLV-1 virus",
+   "label": true,
+   "color": "#f07f2a"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Chains",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "mhc_peptide_middles": {
+   "statement": "In five viral peptides bound to HLA-A2, the ends and the anchor side chains bind alike, but the middle of each peptide takes a strikingly different shape: a central residue points up in some peptides and down or sideways in others, where a T-cell receptor can tell them apart.",
+   "source": {
+    "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
+    "doi": "10.1016/0092-8674(93)90490-H",
+    "pmid": 7694806
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  },
+  {
+   "id": "groove-cut",
+   "label": "Across the groove"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-display-stand",
+   "view": "side",
+   "lod": 0,
+   "title": "A display stand",
+   "text": "MHC class I sits on the surface of nearly every cell in your body. One long heavy chain folds into the {groove|peptide-binding groove} on top and the {alpha3} below, which in a living cell continues into the membrane; this model stops just short of it. A small partner, {b2m}, tucks in beside α3, under the groove.",
+   "predict": {
+    "question": "Healthy, uninfected cells also carry MHC class I. What does it hold on them?",
+    "options": [
+     "Nothing: the groove stays empty until a virus arrives",
+     "Pieces of the cell's own proteins",
+     "Whole proteins from the blood",
+     "Antibodies"
+    ],
+    "answer": 1,
+    "reveal": "Pieces of the cell's own proteins. Inside every cell, some of each protein is chopped into short peptides, which are loaded into MHC class I; without a peptide, the molecule is unstable. T cells normally ignore these self peptides. When a virus takes over a cell, viral peptides appear among them, like the one in this model, and a T cell that recognizes one can kill the infected cell.",
+    "key": "f5e133cbd310"
+   }
+  },
+  {
+   "id": "a-peptide-in-the-groove",
+   "view": "top",
+   "lod": 0,
+   "title": "A peptide in the groove",
+   "text": "From above: two long helices line the {groove}, with a β-sheet as its floor. Lying in it is a {peptide} nine amino acids long, cut from a protein of the HTLV-1 virus. Pockets at each end of the groove grip the peptide's two ends and a couple of its side chains, called anchors."
+  },
+  {
+   "id": "held-by-both-ends",
+   "view": "groove-cut",
+   "lod": 0,
+   "title": "Held by both ends",
+   "text": "Sliced across the middle of the groove: the {peptide} sits between the two helices of the {groove|groove}, on the sheet floor. Its ends are tucked into pockets, but its middle rises towards the top, where it can be seen from outside. A T cell's receptor reads that exposed middle together with the tops of the two helices."
+  }
+ ]
+}

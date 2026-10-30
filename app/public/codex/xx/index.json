@@ -201,6 +201,12 @@
    "palette.labels.antibody_light",
    "palette.labels.cdr_loops",
    "palette.labels.glycan",
+   "palette.labels.mhc_groove",
+   "palette.labels.mhc_alpha3",
+   "palette.labels.b2_microglobulin",
+   "palette.labels.peptide_antigen",
+   "palette.labels.tcr_alpha",
+   "palette.labels.tcr_beta",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -343,7 +349,13 @@
    "antibody_fc": "#24467e",
    "antibody_light": "#f0c35a",
    "cdr_loops": "#d1495b",
-   "glycan": "#a8d08d"
+   "glycan": "#a8d08d",
+   "mhc_groove": "#3f9e93",
+   "mhc_alpha3": "#a6d6cc",
+   "b2_microglobulin": "#b79fd6",
+   "peptide_antigen": "#f07f2a",
+   "tcr_alpha": "#e3c27a",
+   "tcr_beta": "#5f7fc4"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -396,7 +408,13 @@
    "antibody_fc": "⦃Áñţíbódý Fç šţém~~~~~~~⦄",
    "antibody_light": "⦃Áñţíbódý líghţ çháíñš~~~~~~~~~⦄",
    "cdr_loops": "⦃Áñţígéñ-bíñdíñg lóópš (ÇDŔš)~~~~~~~~~~~~⦄",
-   "glycan": "⦃Šúgáŕ çháíñš (glýçáñš)~~~~~~~~~⦄"
+   "glycan": "⦃Šúgáŕ çháíñš (glýçáñš)~~~~~~~~~⦄",
+   "mhc_groove": "⦃MHÇ pépţídé-bíñdíñg gŕóóvé (α1 áñd α2)~~~~~~~~~~~~~~~~⦄",
+   "mhc_alpha3": "⦃MHÇ α3 dómáíñ~~~~~~⦄",
+   "b2_microglobulin": "⦃β2-míçŕóglóbúlíñ~~~~~~~⦄",
+   "peptide_antigen": "⦃Pŕéšéñţéd pépţídé~~~~~~~⦄",
+   "tcr_alpha": "⦃Ţ-çéll ŕéçépţóŕ α çháíñ~~~~~~~~~~⦄",
+   "tcr_beta": "⦃Ţ-çéll ŕéçépţóŕ β çháíñ~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1771,7 +1789,7 @@
    "id": "mhc-class-i",
    "number": 231,
    "title": "⦃MHÇ çlášš Í~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1782,7 +1800,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/mhc-class-i/human/ink/side.svg"
   },
   {
    "id": "t-cell-receptor",
