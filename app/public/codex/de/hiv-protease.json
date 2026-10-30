@@ -1,0 +1,192 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hiv-protease",
+ "number": 123,
+ "title": "HIV-Protease",
+ "subtitle": "Das Enzym, mit dem HIV seine Proteine in brauchbare Teile schneidet",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Dieser Hemmstoff wurde so entworfen, dass er ein ganz bestimmtes Wassermolekül aus dem Enzym verdrängt und dessen Platz einnimmt.",
+  "fact": "hiv_protease_cyclic_urea"
+ },
+ "habitat": "In neuen HIV-Partikeln · gebildet in infizierten menschlichen Zellen",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartat-Transcarbamoylase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hiv1",
+ "variants": [
+  {
+   "id": "hiv1",
+   "label": "HIV-1, mit einem maßgeschneiderten Hemmstoff",
+   "organism": "human_immunodeficiency_virus_1",
+   "pdb": "1HVR",
+   "pack": "packs/hiv-protease/hiv1/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-a",
+   "name": "Kette A",
+   "short": null,
+   "note": "Eine von zwei identischen Ketten mit je 99 Aminosäuren",
+   "label": true,
+   "color": "#9cc3dc"
+  },
+  {
+   "id": "chain-b",
+   "name": "Kette B",
+   "short": null,
+   "note": "Die identische Partnerkette",
+   "label": true,
+   "color": "#cdb8e0"
+  },
+  {
+   "id": "flaps",
+   "name": "Klappen",
+   "short": null,
+   "note": "Zwei bewegliche Schleifen, eine von jeder Kette, die sich über dem aktiven Zentrum schließen",
+   "label": true,
+   "color": "#3c8f7c"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "katalytische Aspartate",
+   "short": "Asp25",
+   "note": "Aspartat 25 jeder Kette: Gemeinsam nutzen sie ein Wassermolekül, um eine Proteinkette zu spalten",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "inhibitor",
+   "name": "Hemmstoff",
+   "short": null,
+   "note": "Ein Arzneimittelkandidat, entworfen nach der Struktur des Enzyms; er füllt das aktive Zentrum und lässt sich nicht spalten",
+   "label": true,
+   "color": "#f2c12e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "protease_chains",
+   "label": "Ketten",
+   "measure": "protease_chains",
+   "fact": "hiv_protease_dimer"
+  },
+  {
+   "id": "inhibitor_bound",
+   "label": "Gebundener Hemmstoff",
+   "measure": "inhibitor_bound"
+  }
+ ],
+ "facts": {
+  "hiv_protease_cyclic_urea": {
+   "statement": "Diese nicht-peptidischen Hemmstoffe der HIV-Protease vom Typ der cyclischen Harnstoffe wurden so entworfen, dass der Carbonyl-Sauerstoff des Harnstoffs ein wichtiges strukturelles Wassermolekül verdrängt und dessen Wasserstoffbrücken nachahmt; Röntgenstrukturen bestätigten den Entwurf.",
+   "source": {
+    "citation": "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384.",
+    "doi": "10.1126/science.8278812",
+    "pmid": 8278812
+   }
+  },
+  "hiv_protease_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "protease_chains",
+   "statement": "Die aktive HIV-1-Protease ist ein Dimer aus zwei identischen Untereinheiten mit je 99 Aminosäuren.",
+   "source": {
+    "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
+    "doi": "10.1126/science.2548279",
+    "pmid": 2548279
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Von vorn"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "tunnel-slice",
+   "label": "Schnitt durch das aktive Zentrum"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-chains",
+   "view": "front",
+   "lod": 0,
+   "title": "Zwei Ketten, ein aktives Zentrum",
+   "text": "Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. In diesem Kristall füllt ein {inhibitor} den Tunnel."
+  },
+  {
+   "id": "jammed",
+   "view": "tunnel-slice",
+   "lod": 0,
+   "title": "Blockiert",
+   "text": "Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert."
+  },
+  {
+   "id": "why-block-it",
+   "view": "top",
+   "lod": 0,
+   "title": "Warum blockieren?",
+   "text": "Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Sie ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.",
+   "predict": {
+    "question": "Ein Medikament blockiert die HIV-Protease. Was passiert mit dem Virus?",
+    "options": [
+     "Seine Gene werden zerstört",
+     "Neue Viruspartikel entstehen weiterhin, bleiben aber unreif und können keine Zellen infizieren",
+     "Alle infizierten Zellen sterben sofort",
+     "Nichts: Medikamente können ein Virus nicht bremsen"
+    ],
+    "answer": 1,
+    "reveal": "Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer sind heute Teil der HIV-Therapie.",
+    "key": "4d3a4a4788e5"
+   }
+  }
+ ]
+}

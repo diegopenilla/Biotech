@@ -109,7 +109,26 @@
    "calmodulin_n_lobe": "#8cc084",
    "calmodulin_c_lobe": "#4f9a9a",
    "calmodulin_central_helix": "#c9a0dc",
-   "calcium_ion": "#f2c230"
+   "calcium_ion": "#f2c230",
+   "hexokinase_regulatory_half": "#d8cdbb",
+   "hexokinase_small_lobe": "#9fd0ad",
+   "hexokinase_large_lobe": "#4d8a8f",
+   "glucose": "#f2b31c",
+   "glucose_6_phosphate": "#8d4bb4",
+   "chymotrypsin_a_chain": "#e99a5c",
+   "chymotrypsin_b_chain": "#c3cee0",
+   "chymotrypsin_c_chain": "#e4d8b8",
+   "catalytic_serine": "#1e9a58",
+   "catalytic_histidine": "#2d6cc0",
+   "catalytic_aspartate": "#c22f6c",
+   "atcase_catalytic": "#5f93cc",
+   "atcase_catalytic_lower": "#a8c6e6",
+   "atcase_regulatory": "#93c47d",
+   "substrate_mimic": "#f5a524",
+   "protease_monomer": "#9cc3dc",
+   "protease_partner_monomer": "#cdb8e0",
+   "protease_flap": "#3c8f7c",
+   "enzyme_inhibitor": "#f2c12e"
   },
   "labels": {
    "f1_alpha": "Sous-unités α de F1 (non catalytiques)",
@@ -178,7 +197,26 @@
    "calmodulin_n_lobe": "Lobe N de la calmoduline",
    "calmodulin_c_lobe": "Lobe C de la calmoduline",
    "calmodulin_central_helix": "Hélice centrale de la calmoduline",
-   "calcium_ion": "Ions calcium (Ca²⁺)"
+   "calcium_ion": "Ions calcium (Ca²⁺)",
+   "hexokinase_regulatory_half": "Moitié régulatrice de l’hexokinase",
+   "hexokinase_small_lobe": "Petit lobe (moitié catalytique)",
+   "hexokinase_large_lobe": "Grand lobe (moitié catalytique)",
+   "glucose": "Glucose",
+   "glucose_6_phosphate": "Glucose-6-phosphate",
+   "chymotrypsin_a_chain": "Chaîne A de la chymotrypsine",
+   "chymotrypsin_b_chain": "Chaîne B de la chymotrypsine",
+   "chymotrypsin_c_chain": "Chaîne C de la chymotrypsine",
+   "catalytic_serine": "Sérine catalytique",
+   "catalytic_histidine": "Histidine catalytique",
+   "catalytic_aspartate": "Aspartate catalytique",
+   "atcase_catalytic": "Chaînes catalytiques (trimère supérieur)",
+   "atcase_catalytic_lower": "Chaînes catalytiques (trimère inférieur)",
+   "atcase_regulatory": "Chaînes régulatrices",
+   "substrate_mimic": "Analogue de substrat (PALA)",
+   "protease_monomer": "Chaîne de la protéase",
+   "protease_partner_monomer": "Chaîne partenaire de la protéase",
+   "protease_flap": "Volets",
+   "enzyme_inhibitor": "Inhibiteur (candidat médicament)"
   }
  },
  "entries": [
@@ -670,24 +708,32 @@
    "id": "hexokinase",
    "number": 120,
    "title": "Hexokinase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-7"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "9"
     ]
+   },
+   "thumbnail": "packs/hexokinase/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "chymotrypsin",
    "number": 121,
    "title": "Chymotrypsine",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -698,13 +744,19 @@
     "campbell-12e": [
      "8"
     ]
+   },
+   "thumbnail": "packs/chymotrypsin/cattle/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "aspartate-transcarbamoylase",
    "number": 122,
    "title": "Aspartate transcarbamylase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -715,13 +767,19 @@
     "campbell-12e": [
      "8"
     ]
+   },
+   "thumbnail": "packs/aspartate-transcarbamoylase/escherichia/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "hiv-protease",
    "number": 123,
    "title": "Protéase du VIH",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -730,8 +788,15 @@
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "19"
     ]
+   },
+   "thumbnail": "packs/hiv-protease/hiv1/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

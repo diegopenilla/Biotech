@@ -1,0 +1,180 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aspartate-transcarbamoylase",
+ "number": 122,
+ "title": "Aspartate transcarbamoylase",
+ "subtitle": "An enzyme that slows itself down when the cell has enough of what it helps to make",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "A small rise in aspartate makes this enzyme much faster: its six active sites work as a team.",
+  "fact": "atcase_cooperativity"
+ },
+ "habitat": "Bacterial cytoplasm · this one is from E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexokinase",
+   "status": "available"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "escherichia",
+ "variants": [
+  {
+   "id": "escherichia",
+   "label": "E. coli, with PALA in every active site",
+   "organism": "escherichia_coli",
+   "pdb": "1D09",
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "upper-trimer",
+   "name": "upper catalytic trimer",
+   "short": "upper trimer",
+   "note": "Three catalytic chains; their active sites lie between neighbouring chains",
+   "label": true,
+   "color": "#5f93cc"
+  },
+  {
+   "id": "lower-trimer",
+   "name": "lower catalytic trimer",
+   "short": "lower trimer",
+   "note": "Three more catalytic chains, facing the upper trimer",
+   "label": true,
+   "color": "#a8c6e6"
+  },
+  {
+   "id": "regulatory-chains",
+   "name": "regulatory chains",
+   "short": null,
+   "note": "Six chains in three pairs; they make no product themselves",
+   "label": true,
+   "color": "#93c47d"
+  },
+  {
+   "id": "pala",
+   "name": "PALA",
+   "short": null,
+   "note": "A mimic of both substrates joined together; it fills all six active sites",
+   "label": true,
+   "color": "#f5a524"
+  },
+  {
+   "id": "zinc",
+   "name": "zinc ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chains",
+   "measure": "chain_count"
+  },
+  {
+   "id": "active_sites_filled",
+   "label": "Active sites filled",
+   "measure": "active_sites_filled"
+  }
+ ],
+ "facts": {
+  "atcase_cooperativity": {
+   "statement": "E. coli aspartate transcarbamoylase binds its substrate aspartate cooperatively, so a small change in aspartate concentration gives a large change in activity; it is the textbook example of an enzyme that controls a metabolic pathway (pyrimidine nucleotide synthesis) by feedback.",
+   "source": {
+    "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
+    "doi": "10.1021/ar200166p",
+    "pmid": 22011033
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Slice through the upper active sites"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Twelve chains",
+   "text": "Twelve chains build this enzyme. Two catalytic trimers, the {upper-trimer} and the {lower-trimer}, face each other across a hollow centre. Three pairs of {regulatory-chains} around the middle hold them together. All the chemistry happens in the catalytic chains."
+  },
+  {
+   "id": "active-sites",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Six active sites",
+   "text": "Sliced across the upper trimer: each {pala} molecule sits in an active site between two neighbouring catalytic chains, and each chain lends a loop to its neighbour's site. Here the enzyme joins carbamoyl phosphate to aspartate, the first step that commits the cell to making the pyrimidine nucleotides (C, T and U). PALA mimics both substrates at once, so it binds very tightly."
+  },
+  {
+   "id": "a-brake-far-away",
+   "view": "top",
+   "lod": 0,
+   "title": "A brake far away",
+   "text": "Seen from above, the three pairs of {regulatory-chains} stick out from the {upper-trimer}. With PALA in every site, this crystal shows the busy R state. When a cell has made plenty of pyrimidine nucleotides, one of them, CTP, shifts the enzyme into its slow T state: feedback inhibition.",
+   "predict": {
+    "question": "CTP, an end product of this pathway, slows the enzyme down. Where do you predict CTP binds?",
+    "options": [
+     "In the active sites, blocking aspartate",
+     "On the regulatory chains, far from the active sites",
+     "Nowhere: it destroys the enzyme",
+     "In the hollow centre, between the two trimers"
+    ],
+    "answer": 1,
+    "reveal": "On the regulatory chains, some 60 Å from the active sites. CTP binding there tips the whole enzyme towards the T state, in which the active sites hold aspartate less tightly: allosteric control. ATP binds the same regulatory sites and does the opposite, speeding the enzyme up.",
+    "key": "e58f35a341a7"
+   }
+  }
+ ]
+}

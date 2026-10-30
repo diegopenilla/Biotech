@@ -1,0 +1,57 @@
+title: HIV-Protease
+subtitle: Das Enzym, mit dem HIV seine Proteine in brauchbare Teile schneidet
+habitat: In neuen HIV-Partikeln · gebildet in infizierten menschlichen Zellen
+wonder:
+  text: Dieser Hemmstoff wurde so entworfen, dass er ein ganz bestimmtes Wassermolekül aus dem Enzym verdrängt und dessen Platz einnimmt.
+variants:
+  hiv1:
+    label: HIV-1, mit einem maßgeschneiderten Hemmstoff
+views:
+  front:
+    label: Von vorn
+  top:
+    label: Von oben
+  tunnel-slice:
+    label: Schnitt durch das aktive Zentrum
+parts:
+  chain-a:
+    name: Kette A
+    note: Eine von zwei identischen Ketten mit je 99 Aminosäuren
+  chain-b:
+    name: Kette B
+    note: Die identische Partnerkette
+  flaps:
+    name: Klappen
+    note: Zwei bewegliche Schleifen, eine von jeder Kette, die sich über dem aktiven Zentrum schließen
+  catalytic-aspartates:
+    name: katalytische Aspartate
+    short: Asp25
+    note: 'Aspartat 25 jeder Kette: Gemeinsam nutzen sie ein Wassermolekül, um eine Proteinkette zu spalten'
+  inhibitor:
+    name: Hemmstoff
+    note: Ein Arzneimittelkandidat, entworfen nach der Struktur des Enzyms; er füllt das aktive Zentrum und lässt sich nicht spalten
+stats:
+  height:
+    label: Höhe
+  protease_chains:
+    label: Ketten
+  inhibitor_bound:
+    label: Gebundener Hemmstoff
+tour:
+  two-chains:
+    title: Zwei Ketten, ein aktives Zentrum
+    text: 'Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. In diesem Kristall füllt ein {inhibitor} den Tunnel.'
+  jammed:
+    title: Blockiert
+    text: 'Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert.'
+  why-block-it:
+    title: Warum blockieren?
+    text: Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Sie ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.
+    predict:
+      question: Ein Medikament blockiert die HIV-Protease. Was passiert mit dem Virus?
+      options:
+      - Seine Gene werden zerstört
+      - Neue Viruspartikel entstehen weiterhin, bleiben aber unreif und können keine Zellen infizieren
+      - Alle infizierten Zellen sterben sofort
+      - 'Nichts: Medikamente können ein Virus nicht bremsen'
+      reveal: 'Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer sind heute Teil der HIV-Therapie.'

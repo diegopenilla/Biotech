@@ -1,0 +1,196 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "Hexokinase",
+ "subtitle": "The first enzyme of glycolysis: it puts a phosphate on glucose",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
+ ],
+ "wonder": {
+  "text": "In your brain, this enzyme sets the pace at which glucose is broken down for energy.",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "Brain and most other tissues · much of it bound to the outside of mitochondria",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartate transcarbamoylase",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human brain, holding glucose",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "regulatory half",
+   "short": null,
+   "note": "The N-terminal half: the same fold, but here it regulates instead of catalysing",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "small lobe",
+   "short": null,
+   "note": "Part of the catalytic half; with the large lobe it grips glucose",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "large lobe",
+   "short": null,
+   "note": "The bigger part of the catalytic half",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "glucose",
+   "short": null,
+   "note": "The substrate: one molecule in each half",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "glucose 6-phosphate",
+   "short": "G6P",
+   "note": "The product: it also binds the enzyme and slows it down",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "calcium ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "Glucose bound",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "Glucose 6-phosphate bound",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "Hexokinase I is the pacemaker of glycolysis in brain tissue, and its product, glucose 6-phosphate, inhibits it potently.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "Each half of human hexokinase I (the N-terminal regulatory and the C-terminal catalytic half) binds one glucose and one glucose 6-phosphate.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Slice through the glucose cleft"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "One chain, two halves",
+   "text": "Hexokinase I is one long chain folded into two similar halves, joined by a single helix. The top half does the chemistry: a {small-lobe} and a {large-lobe} with a deep cleft between them. The {regulatory-half} below has the same fold, but in this enzyme it controls the activity instead."
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Glucose in the cleft",
+   "text": "Sliced open: a {glucose} molecule sits deep in the cleft, held by hydrogen bonds from both lobes. ATP binds beside it, and the enzyme moves ATP's outermost phosphate onto the sugar. Glucose 6-phosphate cannot leave the cell, so the sugar is trapped there for glycolysis.",
+   "predict": {
+    "question": "Before glucose arrives, what does this cleft look like?",
+    "options": [
+     "Just like this: the site is a rigid, ready-made lock",
+     "Wider open: the lobes close around glucose when it binds",
+     "Sealed shut: glucose squeezes in through a narrow tunnel",
+     "Not there yet: the lobes only fold once glucose arrives"
+    ],
+    "answer": 1,
+    "reveal": "Wider open. Binding glucose makes one lobe swing towards the other and close the cleft around the sugar: induced fit. In yeast hexokinase, where this was first seen, the lobe turns by 12°. Closing also shuts out water, so the phosphate goes onto glucose instead of being wasted on water.",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "A brake built in",
+   "text": "Hexokinase I is slowed by its own product. In this crystal a {glucose-6-phosphate} sits in each half; in the catalytic half, its phosphate takes the place where ATP is thought to bind. So when glucose 6-phosphate piles up in a cell, hexokinase I slows down: product inhibition, a simple kind of feedback."
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hexokinase",
+ "number": 120,
+ "title": "Hexocinasa",
+ "subtitle": "La primera enzima de la glucólisis: pone un fosfato en la glucosa",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "energy",
+   "label": "Energía"
+  }
+ ],
+ "wonder": {
+  "text": "En tu cerebro, esta enzima marca el ritmo al que se degrada la glucosa para obtener energía.",
+  "fact": "hexokinase_brain_pacemaker"
+ },
+ "habitat": "Cerebro y la mayoría de los demás tejidos · gran parte unida a la cara externa de las mitocondrias",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintasa",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartato transcarbamoilasa",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Cerebro humano, con glucosa unida",
+   "organism": "homo_sapiens",
+   "pdb": "1HKB",
+   "pack": "packs/hexokinase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "regulatory-half",
+   "name": "mitad reguladora",
+   "short": null,
+   "note": "La mitad N-terminal: el mismo plegamiento, pero aquí regula en lugar de catalizar",
+   "label": true,
+   "color": "#d8cdbb"
+  },
+  {
+   "id": "small-lobe",
+   "name": "lóbulo pequeño",
+   "short": null,
+   "note": "Parte de la mitad catalítica; junto con el lóbulo grande sujeta la glucosa",
+   "label": true,
+   "color": "#9fd0ad"
+  },
+  {
+   "id": "large-lobe",
+   "name": "lóbulo grande",
+   "short": null,
+   "note": "La parte más grande de la mitad catalítica",
+   "label": true,
+   "color": "#4d8a8f"
+  },
+  {
+   "id": "glucose",
+   "name": "glucosa",
+   "short": null,
+   "note": "El sustrato: una molécula en cada mitad",
+   "label": true,
+   "color": "#f2b31c"
+  },
+  {
+   "id": "glucose-6-phosphate",
+   "name": "glucosa-6-fosfato",
+   "short": "G6P",
+   "note": "El producto: también se une a la enzima y la frena",
+   "label": true,
+   "color": "#8d4bb4"
+  },
+  {
+   "id": "calcium",
+   "name": "iones de calcio",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "glucose_bound",
+   "label": "Glucosa unida",
+   "measure": "glucose_bound",
+   "fact": "hexokinase_glucose_sites"
+  },
+  {
+   "id": "g6p_bound",
+   "label": "Glucosa-6-fosfato unida",
+   "measure": "g6p_bound"
+  }
+ ],
+ "facts": {
+  "hexokinase_brain_pacemaker": {
+   "statement": "La hexocinasa I marca el ritmo de la glucólisis en el tejido cerebral, y su producto, la glucosa-6-fosfato, la inhibe con fuerza.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_sites": {
+   "value": 2,
+   "unit": "count",
+   "measure": "glucose_bound",
+   "statement": "Cada mitad de la hexocinasa I humana (la mitad reguladora N-terminal y la mitad catalítica C-terminal) une una glucosa y una glucosa-6-fosfato.",
+   "source": {
+    "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
+    "doi": "10.1016/S0969-2126(98)00006-9",
+    "pmid": 9493266
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Corte por la hendidura de la glucosa"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-halves",
+   "view": "front",
+   "lod": 0,
+   "title": "Una cadena, dos mitades",
+   "text": "La hexocinasa I es una sola cadena larga plegada en dos mitades parecidas, unidas por una única hélice. La mitad de arriba hace la química: un {small-lobe} y un {large-lobe} con una hendidura profunda entre ellos. La {regulatory-half} de abajo tiene el mismo plegamiento, pero en esta enzima se encarga de controlar la actividad."
+  },
+  {
+   "id": "glucose-in-the-cleft",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Glucosa en la hendidura",
+   "text": "Abierta por un corte: una molécula de {glucose} está en el fondo de la hendidura, sujeta por puentes de hidrógeno de ambos lóbulos. El ATP se une a su lado, y la enzima pasa el fosfato terminal del ATP al azúcar. La glucosa-6-fosfato no puede salir de la célula, así que el azúcar queda atrapado allí para la glucólisis.",
+   "predict": {
+    "question": "Antes de que llegue la glucosa, ¿cómo es esta hendidura?",
+    "options": [
+     "Igual que ahora: el sitio es una cerradura rígida y ya hecha",
+     "Más abierta: los lóbulos se cierran alrededor de la glucosa cuando se une",
+     "Cerrada del todo: la glucosa entra por un túnel estrecho",
+     "Aún no existe: los lóbulos solo se pliegan cuando llega la glucosa"
+    ],
+    "answer": 1,
+    "reveal": "Más abierta. Al unirse la glucosa, un lóbulo gira hacia el otro y cierra la hendidura alrededor del azúcar: es el ajuste inducido. En la hexocinasa de levadura, donde se vio por primera vez, el lóbulo gira 12°. Al cerrarse, la hendidura también deja fuera el agua, así que el fosfato va a la glucosa en lugar de desperdiciarse en el agua.",
+    "key": "ad7d0e0baa7e"
+   }
+  },
+  {
+   "id": "product-brake",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Un freno incorporado",
+   "text": "La hexocinasa I se frena con su propio producto. En este cristal hay una {glucose-6-phosphate} en cada mitad; en la mitad catalítica, su fosfato ocupa el lugar donde se cree que se une el ATP. Así, cuando la glucosa-6-fosfato se acumula en una célula, la hexocinasa I se frena: es la inhibición por producto, una forma sencilla de retroalimentación."
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chymotrypsin",
+ "number": 121,
+ "title": "Chymotrypsine",
+ "subtitle": "Une enzyme digestive qui découpe les protéines dans l’intestin grêle",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Son outil de coupe, ce sont trois acides aminés, les numéros 57, 102 et 195 : éloignés dans sa séquence, côte à côte une fois la chaîne repliée.",
+  "fact": "chymotrypsin_triad"
+ },
+ "habitat": "Intestin grêle · fabriquée dans le pancréas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hiv-protease",
+   "number": 123,
+   "title": "Protéase du VIH",
+   "status": "available"
+  },
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexokinase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "cattle",
+ "variants": [
+  {
+   "id": "cattle",
+   "label": "Pancréas de vache, site actif vide",
+   "organism": "bos_taurus",
+   "pdb": "4CHA",
+   "pack": "packs/chymotrypsin/cattle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "a-chain",
+   "name": "chaîne A",
+   "short": null,
+   "note": "Résidus 1–13, reliée à la chaîne B par un pont disulfure",
+   "label": true,
+   "color": "#e99a5c"
+  },
+  {
+   "id": "b-chain",
+   "name": "chaîne B",
+   "short": null,
+   "note": "Résidus 16–146",
+   "label": true,
+   "color": "#c3cee0"
+  },
+  {
+   "id": "c-chain",
+   "name": "chaîne C",
+   "short": null,
+   "note": "Résidus 149–245, reliée à la chaîne B par un pont disulfure",
+   "label": true,
+   "color": "#e4d8b8"
+  },
+  {
+   "id": "histidine-57",
+   "name": "histidine 57",
+   "short": "His57",
+   "note": "Arrache un hydrogène à la sérine, pour que la sérine puisse attaquer",
+   "label": true,
+   "color": "#2d6cc0"
+  },
+  {
+   "id": "aspartate-102",
+   "name": "aspartate 102",
+   "short": "Asp102",
+   "note": "Enfoui derrière l’histidine ; la maintient dans la bonne position",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "serine-195",
+   "name": "sérine 195",
+   "short": "Ser195",
+   "note": "Attaque la liaison à couper",
+   "label": true,
+   "color": "#1e9a58"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chaînes",
+   "measure": "chain_count"
+  }
+ ],
+ "facts": {
+  "chymotrypsin_triad": {
+   "statement": "Dans l’α-chymotrypsine libre, His57 forme une liaison hydrogène forte avec Ser195, comme dans le système de relais de charge, qui implique aussi l’Asp102 enfoui.",
+   "source": {
+    "citation": "Tsukada H, Blow DM (1985) Structure of α-chymotrypsin refined at 1.68 Å resolution. J Mol Biol 184:703–711.",
+    "doi": "10.1016/0022-2836(85)90314-6",
+    "pmid": 4046030
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "back",
+   "label": "De dos"
+  },
+  {
+   "id": "triad-slice",
+   "label": "Coupe à travers le site actif"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "back",
+   "lod": 0,
+   "title": "Trois chaînes nées d’une seule",
+   "text": "Le pancréas fabrique la chymotrypsine sous la forme d’une seule chaîne inactive, le chymotrypsinogène. Dans l’intestin, une première coupure l’active, puis d’autres coupures retirent deux courts fragments. Il reste la {a-chain}, la {b-chain} et la {c-chain}, toujours reliées par des ponts disulfure. Inactive jusqu’à son arrivée dans l’intestin, elle ne digère pas le pancréas lui-même."
+  },
+  {
+   "id": "the-triad",
+   "view": "triad-slice",
+   "lod": 0,
+   "title": "La triade catalytique",
+   "text": "Ouverte par une coupe à travers le site actif : la {serine-195}, l’{histidine-57} et l’{aspartate-102} sont alignés, reliés par des liaisons hydrogène. L’aspartate maintient l’histidine en place, et l’histidine arrache un hydrogène à la sérine, si bien que l’oxygène de la sérine peut attaquer la liaison à couper.",
+   "predict": {
+    "question": "La sérine se lie à la protéine qu’elle coupe. Après une coupure, que devient la chymotrypsine ?",
+    "options": [
+     "Elle est consommée : la sérine reste collée au morceau de protéine",
+     "L’eau libère la sérine, et l’enzyme est prête à couper de nouveau",
+     "Elle se sépare en ses trois chaînes",
+     "Elle fait désormais partie du produit"
+    ],
+    "answer": 1,
+    "reveal": "L’eau la libère. La sérine retient une moitié de la protéine coupée pendant un instant ; puis une molécule d’eau, aidée par la même histidine, rompt cette liaison et la relâche. L’enzyme finit exactement comme elle a commencé : une seule molécule de chymotrypsine peut donc couper liaison après liaison.",
+    "key": "02ee79b9337e"
+   }
+  },
+  {
+   "id": "where-it-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Où elle coupe",
+   "text": "Le site actif est un sillon à la surface, avec la {serine-195} en son centre. À côté se trouve une poche profonde où loge une grosse chaîne latérale huileuse, comme celle de la phénylalanine ou de la tyrosine : la chymotrypsine coupe donc surtout juste après ces acides aminés."
+  }
+ ]
+}

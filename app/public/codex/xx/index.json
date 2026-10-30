@@ -217,6 +217,25 @@
    "palette.labels.calmodulin_c_lobe",
    "palette.labels.calmodulin_central_helix",
    "palette.labels.calcium_ion",
+   "palette.labels.hexokinase_regulatory_half",
+   "palette.labels.hexokinase_small_lobe",
+   "palette.labels.hexokinase_large_lobe",
+   "palette.labels.glucose",
+   "palette.labels.glucose_6_phosphate",
+   "palette.labels.chymotrypsin_a_chain",
+   "palette.labels.chymotrypsin_b_chain",
+   "palette.labels.chymotrypsin_c_chain",
+   "palette.labels.catalytic_serine",
+   "palette.labels.catalytic_histidine",
+   "palette.labels.catalytic_aspartate",
+   "palette.labels.atcase_catalytic",
+   "palette.labels.atcase_catalytic_lower",
+   "palette.labels.atcase_regulatory",
+   "palette.labels.substrate_mimic",
+   "palette.labels.protease_monomer",
+   "palette.labels.protease_partner_monomer",
+   "palette.labels.protease_flap",
+   "palette.labels.enzyme_inhibitor",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -375,7 +394,26 @@
    "calmodulin_n_lobe": "#8cc084",
    "calmodulin_c_lobe": "#4f9a9a",
    "calmodulin_central_helix": "#c9a0dc",
-   "calcium_ion": "#f2c230"
+   "calcium_ion": "#f2c230",
+   "hexokinase_regulatory_half": "#d8cdbb",
+   "hexokinase_small_lobe": "#9fd0ad",
+   "hexokinase_large_lobe": "#4d8a8f",
+   "glucose": "#f2b31c",
+   "glucose_6_phosphate": "#8d4bb4",
+   "chymotrypsin_a_chain": "#e99a5c",
+   "chymotrypsin_b_chain": "#c3cee0",
+   "chymotrypsin_c_chain": "#e4d8b8",
+   "catalytic_serine": "#1e9a58",
+   "catalytic_histidine": "#2d6cc0",
+   "catalytic_aspartate": "#c22f6c",
+   "atcase_catalytic": "#5f93cc",
+   "atcase_catalytic_lower": "#a8c6e6",
+   "atcase_regulatory": "#93c47d",
+   "substrate_mimic": "#f5a524",
+   "protease_monomer": "#9cc3dc",
+   "protease_partner_monomer": "#cdb8e0",
+   "protease_flap": "#3c8f7c",
+   "enzyme_inhibitor": "#f2c12e"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -444,7 +482,26 @@
    "calmodulin_n_lobe": "⦃Çálmódúlíñ Ñ-lóbé~~~~~~~⦄",
    "calmodulin_c_lobe": "⦃Çálmódúlíñ Ç-lóbé~~~~~~~⦄",
    "calmodulin_central_helix": "⦃Çálmódúlíñ çéñţŕál hélíx~~~~~~~~~~⦄",
-   "calcium_ion": "⦃Çálçíúm íóñš (Çá²⁺)~~~~~~~~⦄"
+   "calcium_ion": "⦃Çálçíúm íóñš (Çá²⁺)~~~~~~~~⦄",
+   "hexokinase_regulatory_half": "⦃Héxókíñášé ŕégúláţóŕý hálf~~~~~~~~~~~⦄",
+   "hexokinase_small_lobe": "⦃Šmáll lóbé (çáţálýţíç hálf)~~~~~~~~~~~⦄",
+   "hexokinase_large_lobe": "⦃Láŕgé lóbé (çáţálýţíç hálf)~~~~~~~~~~~⦄",
+   "glucose": "⦃Glúçóšé~~~⦄",
+   "glucose_6_phosphate": "⦃Glúçóšé 6-phóšpháţé~~~~~~~~⦄",
+   "chymotrypsin_a_chain": "⦃Çhýmóţŕýpšíñ Á çháíñ~~~~~~~~⦄",
+   "chymotrypsin_b_chain": "⦃Çhýmóţŕýpšíñ B çháíñ~~~~~~~~⦄",
+   "chymotrypsin_c_chain": "⦃Çhýmóţŕýpšíñ Ç çháíñ~~~~~~~~⦄",
+   "catalytic_serine": "⦃Çáţálýţíç šéŕíñé~~~~~~~⦄",
+   "catalytic_histidine": "⦃Çáţálýţíç híšţídíñé~~~~~~~~⦄",
+   "catalytic_aspartate": "⦃Çáţálýţíç ášpáŕţáţé~~~~~~~~⦄",
+   "atcase_catalytic": "⦃Çáţálýţíç çháíñš (úppéŕ ţŕíméŕ)~~~~~~~~~~~~~⦄",
+   "atcase_catalytic_lower": "⦃Çáţálýţíç çháíñš (lówéŕ ţŕíméŕ)~~~~~~~~~~~~~⦄",
+   "atcase_regulatory": "⦃Ŕégúláţóŕý çháíñš~~~~~~~⦄",
+   "substrate_mimic": "⦃Šúbšţŕáţé mímíç (PÁLÁ)~~~~~~~~~⦄",
+   "protease_monomer": "⦃Pŕóţéášé çháíñ~~~~~~⦄",
+   "protease_partner_monomer": "⦃Páŕţñéŕ pŕóţéášé çháíñ~~~~~~~~~⦄",
+   "protease_flap": "⦃Flápš~~⦄",
+   "enzyme_inhibitor": "⦃Íñhíbíţóŕ (dŕúg çáñdídáţé)~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -936,24 +993,32 @@
    "id": "hexokinase",
    "number": 120,
    "title": "⦃Héxókíñášé~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-7"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "9"
     ]
+   },
+   "thumbnail": "packs/hexokinase/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "chymotrypsin",
    "number": 121,
    "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -964,13 +1029,19 @@
     "campbell-12e": [
      "8"
     ]
+   },
+   "thumbnail": "packs/chymotrypsin/cattle/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "aspartate-transcarbamoylase",
    "number": 122,
    "title": "⦃Ášpáŕţáţé ţŕáñšçáŕbámóýlášé~~~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -981,13 +1052,19 @@
     "campbell-12e": [
      "8"
     ]
+   },
+   "thumbnail": "packs/aspartate-transcarbamoylase/escherichia/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "hiv-protease",
    "number": 123,
    "title": "⦃HÍV pŕóţéášé~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -996,8 +1073,15 @@
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "19"
     ]
+   },
+   "thumbnail": "packs/hiv-protease/hiv1/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

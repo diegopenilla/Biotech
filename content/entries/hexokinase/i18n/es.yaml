@@ -1,0 +1,57 @@
+title: Hexocinasa
+subtitle: 'La primera enzima de la glucólisis: pone un fosfato en la glucosa'
+habitat: Cerebro y la mayoría de los demás tejidos · gran parte unida a la cara externa de las mitocondrias
+wonder:
+  text: En tu cerebro, esta enzima marca el ritmo al que se degrada la glucosa para obtener energía.
+variants:
+  human:
+    label: Cerebro humano, con glucosa unida
+views:
+  front:
+    label: De frente
+  cleft-slice:
+    label: Corte por la hendidura de la glucosa
+parts:
+  regulatory-half:
+    name: mitad reguladora
+    note: 'La mitad N-terminal: el mismo plegamiento, pero aquí regula en lugar de catalizar'
+  small-lobe:
+    name: lóbulo pequeño
+    note: Parte de la mitad catalítica; junto con el lóbulo grande sujeta la glucosa
+  large-lobe:
+    name: lóbulo grande
+    note: La parte más grande de la mitad catalítica
+  glucose:
+    name: glucosa
+    note: 'El sustrato: una molécula en cada mitad'
+  glucose-6-phosphate:
+    name: glucosa-6-fosfato
+    short: G6P
+    note: 'El producto: también se une a la enzima y la frena'
+  calcium:
+    name: iones de calcio
+stats:
+  height:
+    label: Altura
+  glucose_bound:
+    label: Glucosa unida
+  g6p_bound:
+    label: Glucosa-6-fosfato unida
+tour:
+  two-halves:
+    title: Una cadena, dos mitades
+    text: 'La hexocinasa I es una sola cadena larga plegada en dos mitades parecidas, unidas por una única hélice. La mitad de arriba hace la química: un {small-lobe} y un {large-lobe} con una hendidura profunda entre ellos. La {regulatory-half} de abajo tiene el mismo plegamiento, pero en esta enzima se encarga de controlar la actividad.'
+  glucose-in-the-cleft:
+    title: Glucosa en la hendidura
+    text: 'Abierta por un corte: una molécula de {glucose} está en el fondo de la hendidura, sujeta por puentes de hidrógeno de ambos lóbulos. El ATP se une a su lado, y la enzima pasa el fosfato terminal del ATP al azúcar. La glucosa-6-fosfato no puede salir de la célula, así que el azúcar queda atrapado allí para la glucólisis.'
+    predict:
+      question: Antes de que llegue la glucosa, ¿cómo es esta hendidura?
+      options:
+      - 'Igual que ahora: el sitio es una cerradura rígida y ya hecha'
+      - 'Más abierta: los lóbulos se cierran alrededor de la glucosa cuando se une'
+      - 'Cerrada del todo: la glucosa entra por un túnel estrecho'
+      - 'Aún no existe: los lóbulos solo se pliegan cuando llega la glucosa'
+      reveal: 'Más abierta. Al unirse la glucosa, un lóbulo gira hacia el otro y cierra la hendidura alrededor del azúcar: es el ajuste inducido. En la hexocinasa de levadura, donde se vio por primera vez, el lóbulo gira 12°. Al cerrarse, la hendidura también deja fuera el agua, así que el fosfato va a la glucosa en lugar de desperdiciarse en el agua.'
+  product-brake:
+    title: Un freno incorporado
+    text: 'La hexocinasa I se frena con su propio producto. En este cristal hay una {glucose-6-phosphate} en cada mitad; en la mitad catalítica, su fosfato ocupa el lugar donde se cree que se une el ATP. Así, cuando la glucosa-6-fosfato se acumula en una célula, la hexocinasa I se frena: es la inhibición por producto, una forma sencilla de retroalimentación.'

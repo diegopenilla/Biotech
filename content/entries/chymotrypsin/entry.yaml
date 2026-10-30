@@ -1,0 +1,72 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: chymotrypsin
+title: "Chymotrypsin"
+subtitle: "A digestive enzyme that cuts proteins apart in your small intestine"
+types: [enzyme, protein-structure]
+wonder:
+  text: "Its cutting tool is three amino acids, numbers 57, 102 and 195: far apart in its sequence, side by side once it folds."
+  fact: chymotrypsin_triad
+habitat: "Small intestine · made in the pancreas"
+related: [hiv-protease, hexokinase, ribosome]
+
+default_variant: cattle
+variants:
+  cattle: { label: "Cow pancreas, active site empty" }
+
+parts:
+  a-chain: { name: "A chain", note: "Residues 1–13, tied to the B chain by a disulfide bond" }
+  b-chain: { name: "B chain", note: "Residues 16–146" }
+  c-chain: { name: "C chain", note: "Residues 149–245, tied to the B chain by a disulfide bond" }
+  histidine-57: { name: "histidine 57", short: "His57", note: "Takes a hydrogen from the serine, so the serine can attack" }
+  aspartate-102: { name: "aspartate 102", short: "Asp102", note: "Buried behind the histidine; holds it in the right position" }
+  serine-195: { name: "serine 195", short: "Ser195", note: "Attacks the bond to be cut" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Chains", measure: chain_count }
+
+default_view: front
+tour:
+  - id: three-chains
+    view: back
+    lod: 0
+    title: "Three chains from one"
+    text: >-
+      The pancreas makes chymotrypsin as one inactive chain, chymotrypsinogen.
+      In the gut, a first cut switches it on, and later cuts remove two short
+      pieces. That leaves the {a-chain}, the {b-chain} and the {c-chain}, still
+      tied together by disulfide bonds. Being inactive until it reaches the gut
+      keeps it from digesting the pancreas itself.
+  - id: the-triad
+    view: triad-slice
+    lod: 0
+    title: "The catalytic triad"
+    text: >-
+      Sliced through the active site: {serine-195}, {histidine-57} and
+      {aspartate-102} line up, linked by hydrogen bonds. The aspartate holds the
+      histidine in place, and the histidine pulls a hydrogen off the serine, so
+      the serine's oxygen can attack the bond to be cut.
+    predict:
+      question: "The serine bonds to the protein it is cutting. After one cut, what happens to chymotrypsin?"
+      options:
+        - "It is used up: the serine stays stuck to the protein piece"
+        - "Water frees the serine, and the enzyme is ready to cut again"
+        - "It falls apart into its three chains"
+        - "It becomes part of the product"
+      answer: 1
+      reveal: >-
+        Water frees it. The serine holds one half of the cut protein for a
+        moment; then a water molecule, helped by the same histidine, breaks that
+        bond and releases it. The enzyme ends exactly as it started, so one
+        chymotrypsin molecule can cut bond after bond.
+  - id: where-it-cuts
+    view: front
+    lod: 0
+    title: "Where it cuts"
+    text: >-
+      The active site is a groove on the surface, with {serine-195} at its
+      centre. Beside it lies a deep pocket that fits a big, oily side chain,
+      such as phenylalanine's or tyrosine's, so chymotrypsin cuts mainly just
+      after those amino acids.

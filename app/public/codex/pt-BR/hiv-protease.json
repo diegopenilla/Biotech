@@ -1,0 +1,192 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hiv-protease",
+ "number": 123,
+ "title": "Protease do HIV",
+ "subtitle": "A enzima de que o HIV precisa para cortar suas proteínas em peças funcionais",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Este inibidor foi projetado para expulsar da enzima uma molécula de água específica e tomar o lugar dela.",
+  "fact": "hiv_protease_cyclic_urea"
+ },
+ "habitat": "Dentro das novas partículas do HIV · produzida em células humanas infectadas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartato transcarbamoilase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribossomo",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hiv1",
+ "variants": [
+  {
+   "id": "hiv1",
+   "label": "HIV-1, com um inibidor projetado",
+   "organism": "human_immunodeficiency_virus_1",
+   "pdb": "1HVR",
+   "pack": "packs/hiv-protease/hiv1/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-a",
+   "name": "cadeia A",
+   "short": null,
+   "note": "Uma de duas cadeias idênticas, com 99 aminoácidos cada",
+   "label": true,
+   "color": "#9cc3dc"
+  },
+  {
+   "id": "chain-b",
+   "name": "cadeia B",
+   "short": null,
+   "note": "A cadeia parceira, idêntica",
+   "label": true,
+   "color": "#cdb8e0"
+  },
+  {
+   "id": "flaps",
+   "name": "abas",
+   "short": null,
+   "note": "Duas alças flexíveis, uma de cada cadeia, que se fecham sobre o sítio ativo",
+   "label": true,
+   "color": "#3c8f7c"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "aspartatos catalíticos",
+   "short": "Asp25",
+   "note": "O aspartato 25 de cada cadeia: juntos, usam uma molécula de água para cortar uma cadeia de proteína",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "inhibitor",
+   "name": "inibidor",
+   "short": null,
+   "note": "Um candidato a medicamento projetado a partir da estrutura da enzima; ocupa o sítio ativo e não pode ser cortado",
+   "label": true,
+   "color": "#f2c12e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "protease_chains",
+   "label": "Cadeias",
+   "measure": "protease_chains",
+   "fact": "hiv_protease_dimer"
+  },
+  {
+   "id": "inhibitor_bound",
+   "label": "Inibidor ligado",
+   "measure": "inhibitor_bound"
+  }
+ ],
+ "facts": {
+  "hiv_protease_cyclic_urea": {
+   "statement": "Esses inibidores não peptídicos da protease do HIV, do tipo ureia cíclica, foram projetados para que o oxigênio da carbonila da ureia desloque uma molécula de água estrutural importante e imite suas ligações de hidrogênio; estruturas de raios X confirmaram o projeto.",
+   "source": {
+    "citation": "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384.",
+    "doi": "10.1126/science.8278812",
+    "pmid": 8278812
+   }
+  },
+  "hiv_protease_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "protease_chains",
+   "statement": "A protease ativa do HIV-1 é um dímero de duas subunidades idênticas, com 99 aminoácidos cada.",
+   "source": {
+    "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
+    "doi": "10.1126/science.2548279",
+    "pmid": 2548279
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "top",
+   "label": "Vista de cima"
+  },
+  {
+   "id": "tunnel-slice",
+   "label": "Corte pelo sítio ativo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-chains",
+   "view": "front",
+   "lod": 0,
+   "title": "Duas cadeias, um sítio ativo",
+   "text": "A protease do HIV é formada por duas cadeias idênticas, a {chain-a} e a {chain-b}, com 99 aminoácidos cada. Juntas, elas formam um único sítio ativo, um túnel que a atravessa pelo meio, e cada cadeia contribui com um aspartato: os dois {catalytic-aspartates}. Neste cristal, um {inhibitor} preenche o túnel."
+  },
+  {
+   "id": "jammed",
+   "view": "tunnel-slice",
+   "lod": 0,
+   "title": "Emperrada",
+   "text": "Aberta por um corte através do túnel: as duas {flaps} se dobram sobre o {inhibitor} e o seguram por cima, enquanto os {catalytic-aspartates} ficam logo abaixo. Químicos projetaram esta molécula usando a estrutura 3D da enzima. Ela se encaixa bem, mas não tem nenhuma ligação peptídica que a protease possa cortar, então a enzima fica emperrada."
+  },
+  {
+   "id": "why-block-it",
+   "view": "top",
+   "lod": 0,
+   "title": "Por que bloqueá-la?",
+   "text": "Vistas de cima, as {flaps} fecham o túnel como uma tampa. O HIV produz suas proteínas emendadas uma atrás da outra em cadeias longas, e esta protease as separa, cortando-as. É uma enzima do próprio vírus, feita a partir dos genes do próprio vírus.",
+   "predict": {
+    "question": "Um medicamento bloqueia a protease do HIV. O que acontece com o vírus?",
+    "options": [
+     "Os genes dele são destruídos",
+     "Novas partículas virais continuam se formando, mas ficam imaturas e não conseguem infectar células",
+     "Todas as células infectadas morrem de uma vez",
+     "Nada: medicamentos não conseguem frear um vírus"
+    ],
+    "answer": 1,
+    "reveal": "Ficam imaturas. Se as longas cadeias de proteína não são cortadas, uma nova partícula viral não consegue infectar outras células. Pesquisadores mostraram isso trocando um único aminoácido da protease, o aspartato 25, por asparagina: a enzima parou de funcionar, e as partículas produzidas não eram infecciosas. Hoje, os inibidores de protease fazem parte do tratamento do HIV.",
+    "key": "4d3a4a4788e5"
+   }
+  }
+ ]
+}

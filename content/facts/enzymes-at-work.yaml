@@ -1,0 +1,94 @@
+# Fact sheet: the Enzymes at Work chapter (hexokinase, chymotrypsin, aspartate
+# transcarbamoylase, HIV protease). Every DOI and PMID was checked on CrossRef and PubMed.
+
+facts:
+  # --- Hexokinase ----------------------------------------------------------------
+  hexokinase_brain_pacemaker:
+    statement: "Hexokinase I is the pacemaker of glycolysis in brain tissue, and its product, glucose 6-phosphate, inhibits it potently."
+    source:
+      citation: "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50."
+      doi: "10.1016/S0969-2126(98)00006-9"
+      pmid: 9493266
+
+  hexokinase_glucose_sites:
+    value: 2
+    unit: count
+    measure: glucose_bound
+    statement: "Each half of human hexokinase I (the N-terminal regulatory and the C-terminal catalytic half) binds one glucose and one glucose 6-phosphate."
+    source:
+      citation: "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50."
+      doi: "10.1016/S0969-2126(98)00006-9"
+      pmid: 9493266
+
+  hexokinase_induced_fit:
+    value: 12
+    unit: degree
+    statement: "In yeast hexokinase, glucose binding rotates one lobe by 12° relative to the other, moving parts of the backbone by up to 8 Å and closing the cleft around the sugar: an example of induced fit."
+    source:
+      citation: "Bennett WS Jr, Steitz TA (1978) Glucose-induced conformational change in yeast hexokinase. PNAS 75:4848–4852."
+      doi: "10.1073/pnas.75.10.4848"
+      pmid: 283394
+
+  # --- Chymotrypsin --------------------------------------------------------------
+  chymotrypsin_triad:
+    statement: "In free α-chymotrypsin, His57 makes a strong hydrogen bond to Ser195, as in the charge relay system that also involves the buried Asp102."
+    source:
+      citation: "Tsukada H, Blow DM (1985) Structure of α-chymotrypsin refined at 1.68 Å resolution. J Mol Biol 184:703–711."
+      doi: "10.1016/0022-2836(85)90314-6"
+      pmid: 4046030
+
+  # --- Aspartate transcarbamoylase ----------------------------------------------------
+  atcase_cooperativity:
+    statement: "E. coli aspartate transcarbamoylase binds its substrate aspartate cooperatively, so a small change in aspartate concentration gives a large change in activity; it is the textbook example of an enzyme that controls a metabolic pathway (pyrimidine nucleotide synthesis) by feedback."
+    source:
+      citation: "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453."
+      doi: "10.1021/ar200166p"
+      pmid: 22011033
+
+  atcase_allosteric_distance:
+    value: 60
+    unit: angstrom
+    statement: "The nucleotides that regulate aspartate transcarbamoylase bind some 60 Å from the active site."
+    source:
+      citation: "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453."
+      doi: "10.1021/ar200166p"
+      pmid: 22011033
+
+  atcase_t_and_r:
+    statement: "The low-activity T form of aspartate transcarbamoylase was crystallised with the inhibitor CTP, and the high-activity R form with the bisubstrate analogue PALA (N-phosphonacetyl-L-aspartate)."
+    source:
+      citation: "Kantrowitz ER, Lipscomb WN (1988) Escherichia coli aspartate transcarbamylase: the relation between structure and function. Science 241:669–674."
+      doi: "10.1126/science.3041592"
+      pmid: 3041592
+
+  atcase_pala_structure:
+    statement: "In the 2.1 Å structure with PALA, the bisubstrate analogue fills each active site, which takes two contacts from the 80s loop of the neighbouring catalytic chain; the PALA complex represents the R state."
+    source:
+      citation: "Jin L, Stec B, Lipscomb WN, Kantrowitz ER (1999) Insights into the mechanisms of catalysis and heterotropic regulation of Escherichia coli aspartate transcarbamoylase based upon a structure of the enzyme complexed with the bisubstrate analogue N-phosphonacetyl-L-aspartate at 2.1 Å. Proteins 37:729–742."
+      doi: "10.1002/(SICI)1097-0134(19991201)37:4<729::AID-PROT21>3.0.CO;2-F"
+      pmid: 10651286
+
+  # --- HIV protease ---------------------------------------------------------------------
+  hiv_protease_cyclic_urea:
+    statement: "These nonpeptide cyclic-urea inhibitors of HIV protease were designed so that the urea's carbonyl oxygen displaces a key structural water molecule and mimics its hydrogen bonds; X-ray structures confirmed the design."
+    source:
+      citation: "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384."
+      doi: "10.1126/science.8278812"
+      pmid: 8278812
+
+  hiv_protease_dimer:
+    value: 2
+    unit: count
+    measure: protease_chains
+    statement: "Active HIV-1 protease is a dimer of two identical subunits of 99 amino acids each."
+    source:
+      citation: "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621."
+      doi: "10.1126/science.2548279"
+      pmid: 2548279
+
+  hiv_protease_essential:
+    statement: "Replacing aspartate 25 of HIV protease with asparagine abolished its activity; virus particles made with the mutant protease kept their uncut Gag precursor and could not infect cells."
+    source:
+      citation: "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690."
+      doi: "10.1073/pnas.85.13.4686"
+      pmid: 3290901

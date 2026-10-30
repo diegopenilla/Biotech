@@ -1,0 +1,183 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chymotrypsin",
+ "number": 121,
+ "title": "Chymotrypsin",
+ "subtitle": "Ein Verdauungsenzym, das im Dünndarm Proteine zerschneidet",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Sein Schneidwerkzeug sind drei Aminosäuren, die Nummern 57, 102 und 195: weit auseinander in der Sequenz, Seite an Seite, sobald es gefaltet ist.",
+  "fact": "chymotrypsin_triad"
+ },
+ "habitat": "Dünndarm · gebildet in der Bauchspeicheldrüse",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hiv-protease",
+   "number": 123,
+   "title": "HIV-Protease",
+   "status": "available"
+  },
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "Hexokinase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "cattle",
+ "variants": [
+  {
+   "id": "cattle",
+   "label": "Rinderpankreas, aktives Zentrum leer",
+   "organism": "bos_taurus",
+   "pdb": "4CHA",
+   "pack": "packs/chymotrypsin/cattle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "a-chain",
+   "name": "A-Kette",
+   "short": null,
+   "note": "Reste 1–13, über eine Disulfidbrücke mit der B-Kette verbunden",
+   "label": true,
+   "color": "#e99a5c"
+  },
+  {
+   "id": "b-chain",
+   "name": "B-Kette",
+   "short": null,
+   "note": "Reste 16–146",
+   "label": true,
+   "color": "#c3cee0"
+  },
+  {
+   "id": "c-chain",
+   "name": "C-Kette",
+   "short": null,
+   "note": "Reste 149–245, über eine Disulfidbrücke mit der B-Kette verbunden",
+   "label": true,
+   "color": "#e4d8b8"
+  },
+  {
+   "id": "histidine-57",
+   "name": "Histidin 57",
+   "short": "His57",
+   "note": "Nimmt dem Serin ein Wasserstoffatom ab, damit das Serin angreifen kann",
+   "label": true,
+   "color": "#2d6cc0"
+  },
+  {
+   "id": "aspartate-102",
+   "name": "Aspartat 102",
+   "short": "Asp102",
+   "note": "Hinter dem Histidin vergraben; hält es in der richtigen Position",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "serine-195",
+   "name": "Serin 195",
+   "short": "Ser195",
+   "note": "Greift die zu spaltende Bindung an",
+   "label": true,
+   "color": "#1e9a58"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Ketten",
+   "measure": "chain_count"
+  }
+ ],
+ "facts": {
+  "chymotrypsin_triad": {
+   "statement": "Im freien α-Chymotrypsin bildet His57 eine starke Wasserstoffbrücke zu Ser195, wie im Ladungsrelais-System, zu dem auch das vergrabene Asp102 gehört.",
+   "source": {
+    "citation": "Tsukada H, Blow DM (1985) Structure of α-chymotrypsin refined at 1.68 Å resolution. J Mol Biol 184:703–711.",
+    "doi": "10.1016/0022-2836(85)90314-6",
+    "pmid": 4046030
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Von vorn"
+  },
+  {
+   "id": "back",
+   "label": "Von hinten"
+  },
+  {
+   "id": "triad-slice",
+   "label": "Schnitt durch das aktive Zentrum"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "back",
+   "lod": 0,
+   "title": "Drei Ketten aus einer",
+   "text": "Die Bauchspeicheldrüse bildet Chymotrypsin als eine einzige inaktive Kette, das Chymotrypsinogen. Im Darm schaltet ein erster Schnitt es an, und weitere Schnitte entfernen zwei kurze Stücke. Übrig bleiben die {a-chain}, die {b-chain} und die {c-chain}, noch immer durch Disulfidbrücken verbunden. Weil es erst im Darm aktiv wird, verdaut es nicht die Bauchspeicheldrüse selbst."
+  },
+  {
+   "id": "the-triad",
+   "view": "triad-slice",
+   "lod": 0,
+   "title": "Die katalytische Triade",
+   "text": "Durch das aktive Zentrum aufgeschnitten: {serine-195}, {histidine-57} und {aspartate-102} liegen in einer Reihe, verbunden durch Wasserstoffbrücken. Das Aspartat hält das Histidin an seinem Platz, und das Histidin zieht dem Serin ein Wasserstoffatom ab, sodass der Sauerstoff des Serins die zu spaltende Bindung angreifen kann.",
+   "predict": {
+    "question": "Das Serin bindet an das Protein, das es gerade schneidet. Was passiert nach einem Schnitt mit dem Chymotrypsin?",
+    "options": [
+     "Es ist verbraucht: Das Serin bleibt am Proteinstück hängen",
+     "Wasser löst das Serin, und das Enzym kann wieder schneiden",
+     "Es zerfällt in seine drei Ketten",
+     "Es wird Teil des Produkts"
+    ],
+    "answer": 1,
+    "reveal": "Wasser löst es. Das Serin hält eine Hälfte des geschnittenen Proteins kurz fest; dann bricht ein Wassermolekül, unterstützt vom selben Histidin, diese Bindung und setzt die Hälfte frei. Das Enzym endet genau so, wie es angefangen hat, und so kann ein einziges Chymotrypsin-Molekül eine Bindung nach der anderen spalten.",
+    "key": "02ee79b9337e"
+   }
+  },
+  {
+   "id": "where-it-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Wo es schneidet",
+   "text": "Das aktive Zentrum ist eine Furche an der Oberfläche, mit {serine-195} in der Mitte. Daneben liegt eine tiefe Tasche, in die eine große, ölige Seitenkette passt, etwa die von Phenylalanin oder Tyrosin. Deshalb schneidet Chymotrypsin vor allem direkt hinter diesen Aminosäuren."
+  }
+ ]
+}

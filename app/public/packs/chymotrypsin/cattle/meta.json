@@ -1,0 +1,996 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "chymotrypsin/cattle",
+ "entry": "chymotrypsin",
+ "variant": "cattle",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   3.358,
+   -1.865,
+   48.051
+  ],
+  "source_rotation": [
+   [
+    0.902014,
+    -0.385933,
+    -0.19346
+   ],
+   [
+    -0.41842,
+    -0.67123,
+    -0.611862
+   ],
+   [
+    0.106281,
+    0.632856,
+    -0.766941
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "4CHA",
+  "title": "STRUCTURE OF ALPHA-*CHYMOTRYPSIN REFINED AT 1.68 ANGSTROMS RESOLUTION",
+  "organism": "bos_taurus",
+  "method": "x-ray diffraction",
+  "resolution": 1.68,
+  "doi": "10.1016/0022-2836(85)90314-6",
+  "citation_title": "Structure of alpha-chymotrypsin refined at 1.68 A resolution.",
+  "journal": "J.Mol.Biol.",
+  "year": 1985,
+  "revision_date": "2024-10-23",
+  "sha256": "b13808add00735b12c01108b09a782629bcc5275f1ec41725258ceee7ee3f845",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/4CHA",
+  "chain_selection": [
+   "A",
+   "B",
+   "C"
+  ],
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "chymotrypsin_a_chain",
+  "chymotrypsin_b_chain",
+  "chymotrypsin_c_chain",
+  "catalytic_serine",
+  "catalytic_histidine",
+  "catalytic_aspartate"
+ ],
+ "parts": [
+  {
+   "id": "a-chain",
+   "roles": [
+    "chymotrypsin_a_chain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 74,
+   "residues": 11,
+   "centroid": [
+    -1.96,
+    7.25,
+    -14.21
+   ],
+   "radius": 15.08,
+   "aabb": [
+    [
+     -11.78,
+     -6.88,
+     -21.93
+    ],
+    [
+     11.56,
+     16.2,
+     -7.65
+    ]
+   ],
+   "anchors": [
+    [
+     -6.8,
+     -5.11,
+     -13.25,
+     -0.59,
+     -0.57,
+     -0.57
+    ],
+    [
+     8.2,
+     14.14,
+     -11.65,
+     0.6,
+     0.54,
+     -0.58
+    ],
+    [
+     -8.51,
+     12.6,
+     -12.13,
+     -0.41,
+     0.83,
+     -0.39
+    ],
+    [
+     -2.81,
+     7.59,
+     -20.29,
+     0.06,
+     0.24,
+     -0.97
+    ],
+    [
+     4.39,
+     6.2,
+     -12.57,
+     0.44,
+     0.22,
+     -0.87
+    ],
+    [
+     -7.51,
+     3.48,
+     -15.34,
+     -0.44,
+     -0.18,
+     -0.88
+    ],
+    [
+     -1.59,
+     11.27,
+     -14.79,
+     0.05,
+     0.48,
+     -0.87
+    ],
+    [
+     -7.52,
+     9.62,
+     -17.01,
+     -0.26,
+     0.28,
+     -0.92
+    ],
+    [
+     3.74,
+     13.73,
+     -15.18,
+     0.39,
+     0.53,
+     -0.75
+    ],
+    [
+     -3.46,
+     0.64,
+     -14.48,
+     -0.36,
+     -0.31,
+     -0.88
+    ],
+    [
+     -0.31,
+     7.24,
+     -12.93,
+     0.49,
+     0.29,
+     -0.82
+    ],
+    [
+     7.62,
+     9.73,
+     -11.25,
+     0.6,
+     0.37,
+     -0.71
+    ]
+   ]
+  },
+  {
+   "id": "b-chain",
+   "roles": [
+    "chymotrypsin_b_chain"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 962,
+   "residues": 129,
+   "centroid": [
+    -4.94,
+    1.63,
+    1.28
+   ],
+   "radius": 28.61,
+   "aabb": [
+    [
+     -24.1,
+     -23.28,
+     -18.16
+    ],
+    [
+     18.27,
+     25.39,
+     20.84
+    ]
+   ],
+   "anchors": [
+    [
+     15.52,
+     17.84,
+     8.08,
+     0.78,
+     0.62,
+     0.09
+    ],
+    [
+     -16.0,
+     -13.79,
+     8.34,
+     -0.42,
+     -0.61,
+     0.67
+    ],
+    [
+     -13.66,
+     11.36,
+     -16.52,
+     -0.56,
+     0.42,
+     -0.71
+    ],
+    [
+     10.97,
+     -11.89,
+     -12.3,
+     0.46,
+     -0.64,
+     -0.62
+    ],
+    [
+     -10.75,
+     11.95,
+     15.03,
+     -0.35,
+     0.82,
+     0.45
+    ],
+    [
+     8.96,
+     -9.91,
+     14.57,
+     0.33,
+     0.13,
+     0.94
+    ],
+    [
+     -3.11,
+     -0.3,
+     -2.49,
+     -0.47,
+     -0.05,
+     0.88
+    ],
+    [
+     0.02,
+     19.09,
+     -5.1,
+     0.14,
+     0.93,
+     -0.34
+    ],
+    [
+     -21.81,
+     2.33,
+     0.89,
+     -0.97,
+     0.26,
+     0.05
+    ],
+    [
+     -11.56,
+     23.93,
+     4.43,
+     -0.26,
+     0.92,
+     0.31
+    ],
+    [
+     0.7,
+     -21.64,
+     8.32,
+     0.09,
+     -1.0,
+     -0.01
+    ],
+    [
+     -6.34,
+     -2.61,
+     14.01,
+     0.2,
+     -0.31,
+     0.93
+    ]
+   ]
+  },
+  {
+   "id": "c-chain",
+   "roles": [
+    "chymotrypsin_c_chain"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 696,
+   "residues": 96,
+   "centroid": [
+    6.98,
+    -2.89,
+    -0.54
+   ],
+   "radius": 29.57,
+   "aabb": [
+    [
+     -19.69,
+     -23.3,
+     -22.42
+    ],
+    [
+     29.19,
+     24.09,
+     14.83
+    ]
+   ],
+   "anchors": [
+    [
+     -17.4,
+     -16.9,
+     0.83,
+     -0.73,
+     -0.68,
+     0.07
+    ],
+    [
+     27.55,
+     -7.07,
+     -1.19,
+     0.96,
+     0.01,
+     -0.27
+    ],
+    [
+     -0.4,
+     22.45,
+     0.27,
+     0.3,
+     0.95,
+     -0.11
+    ],
+    [
+     0.12,
+     -1.31,
+     -19.58,
+     0.16,
+     0.02,
+     -0.99
+    ],
+    [
+     5.92,
+     -2.42,
+     7.84,
+     0.42,
+     0.14,
+     0.9
+    ],
+    [
+     11.34,
+     -18.64,
+     0.87,
+     0.19,
+     -0.96,
+     -0.2
+    ],
+    [
+     15.83,
+     9.67,
+     -1.82,
+     0.62,
+     0.72,
+     -0.32
+    ],
+    [
+     12.15,
+     -4.66,
+     -7.45,
+     0.73,
+     -0.2,
+     -0.66
+    ],
+    [
+     -2.74,
+     -18.4,
+     -6.11,
+     -0.1,
+     -0.94,
+     -0.33
+    ],
+    [
+     9.88,
+     15.84,
+     10.54,
+     0.32,
+     0.71,
+     0.63
+    ],
+    [
+     18.25,
+     -8.0,
+     11.45,
+     0.34,
+     0.1,
+     0.93
+    ],
+    [
+     4.35,
+     11.68,
+     -9.1,
+     0.49,
+     0.53,
+     -0.7
+    ]
+   ]
+  },
+  {
+   "id": "histidine-57",
+   "roles": [
+    "catalytic_histidine"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 10,
+   "residues": 1,
+   "centroid": [
+    1.5,
+    -3.53,
+    10.35
+   ],
+   "radius": 4.42,
+   "aabb": [
+    [
+     -1.92,
+     -7.27,
+     6.58
+    ],
+    [
+     4.64,
+     0.08,
+     14.05
+    ]
+   ],
+   "anchors": [
+    [
+     2.82,
+     -1.56,
+     9.31,
+     0.3,
+     0.24,
+     0.92
+    ],
+    [
+     -0.06,
+     -3.08,
+     12.63,
+     0.17,
+     0.29,
+     0.94
+    ],
+    [
+     1.97,
+     -4.64,
+     11.06,
+     0.13,
+     0.43,
+     0.89
+    ],
+    [
+     0.43,
+     -4.93,
+     11.18,
+     0.03,
+     0.39,
+     0.92
+    ],
+    [
+     2.45,
+     -2.17,
+     10.47,
+     0.33,
+     0.21,
+     0.92
+    ]
+   ]
+  },
+  {
+   "id": "aspartate-102",
+   "roles": [
+    "catalytic_aspartate"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 8,
+   "residues": 1,
+   "centroid": [
+    1.99,
+    -7.72,
+    6.49
+   ],
+   "radius": 4.21,
+   "aabb": [
+    [
+     -0.92,
+     -11.82,
+     3.45
+    ],
+    [
+     4.83,
+     -4.28,
+     9.4
+    ]
+   ],
+   "anchors": [
+    [
+     2.95,
+     -7.91,
+     6.61,
+     0.27,
+     -0.14,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "serine-195",
+   "roles": [
+    "catalytic_serine"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 6,
+   "residues": 1,
+   "centroid": [
+    1.99,
+    1.49,
+    6.49
+   ],
+   "radius": 3.81,
+   "aabb": [
+    [
+     -1.38,
+     -0.82,
+     3.91
+    ],
+    [
+     5.02,
+     4.44,
+     9.59
+    ]
+   ],
+   "anchors": [
+    [
+     2.71,
+     2.8,
+     5.89,
+     0.44,
+     0.12,
+     0.89
+    ],
+    [
+     3.56,
+     0.89,
+     8.13,
+     0.23,
+     0.32,
+     0.92
+    ],
+    [
+     2.27,
+     1.06,
+     7.61,
+     0.44,
+     0.17,
+     0.88
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "ALPHA-CHYMOTRYPSIN A",
+   "polymer": true,
+   "role": "chymotrypsin_b_chain"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "ALPHA-CHYMOTRYPSIN A",
+   "polymer": true,
+   "role": "chymotrypsin_b_chain"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "ALPHA-CHYMOTRYPSIN A",
+   "polymer": true,
+   "role": "chymotrypsin_b_chain"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1756,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 239,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1756,
+  "exposed_atoms": 836,
+  "residues": 239,
+  "chains": 3
+ },
+ "measures": {
+  "height": {
+   "value": 48.7,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 53.3,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -23.3,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 25.4,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 30.3,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "chain_count": {
+   "value": 3,
+   "unit": "count",
+   "method": "chains in ['a-chain', 'b-chain', 'c-chain']"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    2.549,
+    1.045,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    57.551
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "back",
+   "kind": "elevation",
+   "target": [
+    2.549,
+    1.045,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    57.551
+   ],
+   "clip": null,
+   "ink": "ink/back.svg"
+  },
+  {
+   "id": "triad-slice",
+   "kind": "slice",
+   "target": [
+    5.5,
+    1.045,
+    -1.14
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    45.959
+   ],
+   "clip": [
+    1.0,
+    0.0,
+    0.0,
+    5.5
+   ],
+   "ink": "ink/triad-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    2.549,
+    1.045,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    57.551
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -1.191,
+    1.045,
+    1.191
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    51.086
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    1.045,
+    -0.787
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    46.721
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -0.12,
+    1.045,
+    -0.12
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    49.273
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    2.549,
+    1.045,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    57.551
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -1.191,
+    1.045,
+    1.191
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    51.086
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    1.045,
+    -0.787
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    46.721
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -0.12,
+    1.045,
+    -0.12
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.585,
+    49.273
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/back.svg": "2cce01f1d8da5f1376d93d2132d72e73fcbebbec58d07c5c3e7fc4f8fc6c4b05",
+  "ink/front.svg": "8883731393d527c6030e10756394a0f9e9dabf1f0ca12a97df1d74a1bb1e1446",
+  "ink/orbit-0.svg": "a472b304def50db7b33af1931164f84cea7b0991950845d41453e40fbe3a316a",
+  "ink/orbit-1.svg": "d8285699b101e02656eec3fb17d1fa914566849e3bcebba23343de7eb9b6957f",
+  "ink/orbit-2.svg": "7b479ec843f110bf1a93ee740216b5947162f4d2ca7f40dbcd8ef64aa3c50d60",
+  "ink/orbit-3.svg": "a8c9c19cd9be0334e16c0408cccda55715cd96184a4449acf4f7c4cc25eaa028",
+  "ink/orbit-4.svg": "964f504849c0c6346bb77faf04e101cbacb6697fbe5b3ce8cec2f27763b18f74",
+  "ink/orbit-5.svg": "e8d73e856fccb6ee3c63eb6917bc006d4c342f4bd9eb052fd407a84e8799574a",
+  "ink/orbit-6.svg": "e561671bf6652a548c59db01cf0ed7efaee6133f10de56fde6548482e73b40a2",
+  "ink/orbit-7.svg": "b8022d1ef88e8433e1f62adcb0de710d6d68ff3d2927362a3df12d46b8829dca",
+  "ink/triad-slice.svg": "e74eee17ff9273f8f855beb5835782923476f9e89eea37f62c3da6069e4b0fc5",
+  "l0.spk": "5378361e43605313fc274d8e8e39bd7c341d74a8d0a54d35c6fd30c820f2b48c",
+  "l1.spk": "f1b5200f53d776520e091e14695b62e73c1f3899d229c85dab990b57c278e2ce"
+ }
+}

@@ -1,0 +1,60 @@
+title: Quimotripsina
+subtitle: Uma enzima digestiva que corta as proteínas no intestino delgado
+habitat: Intestino delgado · produzida no pâncreas
+wonder:
+  text: 'Sua ferramenta de corte são três aminoácidos, os de número 57, 102 e 195: distantes na sequência, lado a lado depois que ela se enovela.'
+variants:
+  cattle:
+    label: Pâncreas de vaca, sítio ativo vazio
+views:
+  front:
+    label: De frente
+  back:
+    label: Por trás
+  triad-slice:
+    label: Corte pelo sítio ativo
+parts:
+  a-chain:
+    name: cadeia A
+    note: Resíduos 1–13, ligada à cadeia B por uma ponte dissulfeto
+  b-chain:
+    name: cadeia B
+    note: Resíduos 16–146
+  c-chain:
+    name: cadeia C
+    note: Resíduos 149–245, ligada à cadeia B por uma ponte dissulfeto
+  histidine-57:
+    name: histidina 57
+    short: His57
+    note: Tira um hidrogênio da serina, para que a serina possa atacar
+  aspartate-102:
+    name: aspartato 102
+    short: Asp102
+    note: Enterrado atrás da histidina; mantém a histidina na posição certa
+  serine-195:
+    name: serina 195
+    short: Ser195
+    note: Ataca a ligação a ser cortada
+stats:
+  height:
+    label: Altura
+  chain_count:
+    label: Cadeias
+tour:
+  three-chains:
+    title: Três cadeias a partir de uma
+    text: O pâncreas produz a quimotripsina como uma única cadeia inativa, o quimotripsinogênio. No intestino, um primeiro corte a ativa, e cortes seguintes removem dois pedaços curtos. Sobram a {a-chain}, a {b-chain} e a {c-chain}, ainda unidas por pontes dissulfeto. Como fica inativa até chegar ao intestino, ela não digere o próprio pâncreas.
+  the-triad:
+    title: A tríade catalítica
+    text: 'Aberta por um corte no sítio ativo: a {serine-195}, a {histidine-57} e o {aspartate-102} se alinham, unidos por ligações de hidrogênio. O aspartato mantém a histidina no lugar, e a histidina tira um hidrogênio da serina, para que o oxigênio da serina possa atacar a ligação a ser cortada.'
+    predict:
+      question: A serina se liga à proteína que está cortando. Depois de um corte, o que acontece com a quimotripsina?
+      options:
+      - 'Ela se gasta: a serina fica presa ao pedaço de proteína'
+      - A água libera a serina, e a enzima fica pronta para cortar de novo
+      - Ela se desmonta em suas três cadeias
+      - Ela passa a fazer parte do produto
+      reveal: A água a libera. A serina segura uma metade da proteína cortada por um instante; depois, uma molécula de água, ajudada pela mesma histidina, quebra essa ligação e a solta. A enzima termina exatamente como começou, então uma única molécula de quimotripsina pode cortar uma ligação atrás da outra.
+  where-it-cuts:
+    title: Onde ela corta
+    text: O sítio ativo é um sulco na superfície, com a {serine-195} no centro. Ao lado fica um bolso fundo onde cabe uma cadeia lateral grande e oleosa, como a da fenilalanina ou a da tirosina; por isso a quimotripsina corta principalmente logo depois desses aminoácidos.

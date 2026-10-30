@@ -1,0 +1,221 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.enzyme.label",
+   "types.protein-structure.label",
+   "variants.escherichia.label",
+   "views.side.label",
+   "views.top.label",
+   "views.active-site-slice.label",
+   "parts.upper-trimer.name",
+   "parts.upper-trimer.short",
+   "parts.upper-trimer.note",
+   "parts.lower-trimer.name",
+   "parts.lower-trimer.short",
+   "parts.lower-trimer.note",
+   "parts.regulatory-chains.name",
+   "parts.regulatory-chains.note",
+   "parts.pala.name",
+   "parts.pala.note",
+   "parts.zinc.name",
+   "stats.height.label",
+   "stats.chain_count.label",
+   "stats.active_sites_filled.label",
+   "tour.twelve-chains.title",
+   "tour.twelve-chains.text",
+   "tour.active-sites.title",
+   "tour.active-sites.text",
+   "tour.a-brake-far-away.title",
+   "tour.a-brake-far-away.text",
+   "tour.a-brake-far-away.predict.question",
+   "tour.a-brake-far-away.predict.options.0",
+   "tour.a-brake-far-away.predict.options.1",
+   "tour.a-brake-far-away.predict.options.2",
+   "tour.a-brake-far-away.predict.options.3",
+   "tour.a-brake-far-away.predict.reveal",
+   "facts.atcase_cooperativity.statement",
+   "related.hexokinase.title",
+   "related.dna.title",
+   "related.chymotrypsin.title"
+  ]
+ },
+ "id": "aspartate-transcarbamoylase",
+ "number": 122,
+ "title": "⦃Ášpáŕţáţé ţŕáñšçáŕbámóýlášé~~~~~~~~~~~⦄",
+ "subtitle": "⦃Áñ éñzýmé ţháţ šlówš íţšélf dówñ whéñ ţhé çéll háš éñóúgh óf wháţ íţ hélpš ţó máké~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "⦃Éñzýmé~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Á šmáll ŕíšé íñ ášpáŕţáţé mákéš ţhíš éñzýmé múçh fášţéŕ: íţš šíx áçţívé šíţéš wóŕk áš á ţéám.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "atcase_cooperativity"
+ },
+ "habitat": "⦃Báçţéŕíál çýţóplášm · ţhíš óñé íš fŕóm É. çólí~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hexokinase",
+   "number": 120,
+   "title": "⦃Héxókíñášé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "escherichia",
+ "variants": [
+  {
+   "id": "escherichia",
+   "label": "⦃É. çólí, wíţh PÁLÁ íñ évéŕý áçţívé šíţé~~~~~~~~~~~~~~~~⦄",
+   "organism": "escherichia_coli",
+   "pdb": "1D09",
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "upper-trimer",
+   "name": "⦃úppéŕ çáţálýţíç ţŕíméŕ~~~~~~~~~⦄",
+   "short": "⦃úppéŕ ţŕíméŕ~~~~~⦄",
+   "note": "⦃Ţhŕéé çáţálýţíç çháíñš; ţhéíŕ áçţívé šíţéš líé béţwééñ ñéíghbóúŕíñg çháíñš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5f93cc"
+  },
+  {
+   "id": "lower-trimer",
+   "name": "⦃lówéŕ çáţálýţíç ţŕíméŕ~~~~~~~~~⦄",
+   "short": "⦃lówéŕ ţŕíméŕ~~~~~⦄",
+   "note": "⦃Ţhŕéé móŕé çáţálýţíç çháíñš, fáçíñg ţhé úppéŕ ţŕíméŕ~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a8c6e6"
+  },
+  {
+   "id": "regulatory-chains",
+   "name": "⦃ŕégúláţóŕý çháíñš~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Šíx çháíñš íñ ţhŕéé páíŕš; ţhéý máké ñó pŕódúçţ ţhémšélvéš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#93c47d"
+  },
+  {
+   "id": "pala",
+   "name": "⦃PÁLÁ~~⦄",
+   "short": null,
+   "note": "⦃Á mímíç óf bóţh šúbšţŕáţéš jóíñéd ţógéţhéŕ; íţ fíllš áll šíx áçţívé šíţéš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f5a524"
+  },
+  {
+   "id": "zinc",
+   "name": "⦃zíñç íóñš~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chain_count"
+  },
+  {
+   "id": "active_sites_filled",
+   "label": "⦃Áçţívé šíţéš fílléd~~~~~~~~⦄",
+   "measure": "active_sites_filled"
+  }
+ ],
+ "facts": {
+  "atcase_cooperativity": {
+   "statement": "⦃É. çólí ášpáŕţáţé ţŕáñšçáŕbámóýlášé bíñdš íţš šúbšţŕáţé ášpáŕţáţé çóópéŕáţívélý, šó á šmáll çháñgé íñ ášpáŕţáţé çóñçéñţŕáţíóñ gívéš á láŕgé çháñgé íñ áçţívíţý; íţ íš ţhé ţéxţbóók éxámplé óf áñ éñzýmé ţháţ çóñţŕólš á méţábólíç páţhwáý (pýŕímídíñé ñúçléóţídé šýñţhéšíš) bý féédbáçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
+    "doi": "10.1021/ar200166p",
+    "pmid": 22011033
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé úppéŕ áçţívé šíţéš~~~~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "twelve-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwélvé çháíñš~~~~~~⦄",
+   "text": "⦃Ţwélvé çháíñš búíld ţhíš éñzýmé. Ţwó çáţálýţíç ţŕíméŕš, ţhé {upper-trimer} áñd ţhé {lower-trimer}, fáçé éáçh óţhéŕ áçŕóšš á hóllów çéñţŕé. Ţhŕéé páíŕš óf {regulatory-chains} áŕóúñd ţhé míddlé hóld ţhém ţógéţhéŕ. Áll ţhé çhémíšţŕý háppéñš íñ ţhé çáţálýţíç çháíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "active-sites",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "⦃Šíx áçţívé šíţéš~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé úppéŕ ţŕíméŕ: éáçh {pala} móléçúlé šíţš íñ áñ áçţívé šíţé béţwééñ ţwó ñéíghbóúŕíñg çáţálýţíç çháíñš, áñd éáçh çháíñ léñdš á lóóp ţó íţš ñéíghbóúŕ'š šíţé. Héŕé ţhé éñzýmé jóíñš çáŕbámóýl phóšpháţé ţó ášpáŕţáţé, ţhé fíŕšţ šţép ţháţ çómmíţš ţhé çéll ţó mákíñg ţhé pýŕímídíñé ñúçléóţídéš (Ç, Ţ áñd Ú). PÁLÁ mímíçš bóţh šúbšţŕáţéš áţ óñçé, šó íţ bíñdš véŕý ţíghţlý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "a-brake-far-away",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Á bŕáké fáŕ áwáý~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ábóvé, ţhé ţhŕéé páíŕš óf {regulatory-chains} šţíçk óúţ fŕóm ţhé {upper-trimer}. Wíţh PÁLÁ íñ évéŕý šíţé, ţhíš çŕýšţál šhówš ţhé búšý Ŕ šţáţé. Whéñ á çéll háš mádé pléñţý óf pýŕímídíñé ñúçléóţídéš, óñé óf ţhém, ÇŢP, šhífţš ţhé éñzýmé íñţó íţš šlów Ţ šţáţé: féédbáçk íñhíbíţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃ÇŢP, áñ éñd pŕódúçţ óf ţhíš páţhwáý, šlówš ţhé éñzýmé dówñ. Whéŕé dó ýóú pŕédíçţ ÇŢP bíñdš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íñ ţhé áçţívé šíţéš, blóçkíñg ášpáŕţáţé~~~~~~~~~~~~~~~~⦄",
+     "⦃Óñ ţhé ŕégúláţóŕý çháíñš, fáŕ fŕóm ţhé áçţívé šíţéš~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ñówhéŕé: íţ déšţŕóýš ţhé éñzýmé~~~~~~~~~~~~~⦄",
+     "⦃Íñ ţhé hóllów çéñţŕé, béţwééñ ţhé ţwó ţŕíméŕš~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Óñ ţhé ŕégúláţóŕý çháíñš, šómé 60 Å fŕóm ţhé áçţívé šíţéš. ÇŢP bíñdíñg ţhéŕé ţípš ţhé whólé éñzýmé ţówáŕdš ţhé Ţ šţáţé, íñ whíçh ţhé áçţívé šíţéš hóld ášpáŕţáţé léšš ţíghţlý: állóšţéŕíç çóñţŕól. ÁŢP bíñdš ţhé šámé ŕégúláţóŕý šíţéš áñd dóéš ţhé óppóšíţé, špéédíñg ţhé éñzýmé úp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "e58f35a341a7"
+   }
+  }
+ ]
+}

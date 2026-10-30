@@ -1,0 +1,60 @@
+title: Chymotrypsin
+subtitle: Ein Verdauungsenzym, das im Dünndarm Proteine zerschneidet
+habitat: Dünndarm · gebildet in der Bauchspeicheldrüse
+wonder:
+  text: 'Sein Schneidwerkzeug sind drei Aminosäuren, die Nummern 57, 102 und 195: weit auseinander in der Sequenz, Seite an Seite, sobald es gefaltet ist.'
+variants:
+  cattle:
+    label: Rinderpankreas, aktives Zentrum leer
+views:
+  front:
+    label: Von vorn
+  back:
+    label: Von hinten
+  triad-slice:
+    label: Schnitt durch das aktive Zentrum
+parts:
+  a-chain:
+    name: A-Kette
+    note: Reste 1–13, über eine Disulfidbrücke mit der B-Kette verbunden
+  b-chain:
+    name: B-Kette
+    note: Reste 16–146
+  c-chain:
+    name: C-Kette
+    note: Reste 149–245, über eine Disulfidbrücke mit der B-Kette verbunden
+  histidine-57:
+    name: Histidin 57
+    short: His57
+    note: Nimmt dem Serin ein Wasserstoffatom ab, damit das Serin angreifen kann
+  aspartate-102:
+    name: Aspartat 102
+    short: Asp102
+    note: Hinter dem Histidin vergraben; hält es in der richtigen Position
+  serine-195:
+    name: Serin 195
+    short: Ser195
+    note: Greift die zu spaltende Bindung an
+stats:
+  height:
+    label: Höhe
+  chain_count:
+    label: Ketten
+tour:
+  three-chains:
+    title: Drei Ketten aus einer
+    text: Die Bauchspeicheldrüse bildet Chymotrypsin als eine einzige inaktive Kette, das Chymotrypsinogen. Im Darm schaltet ein erster Schnitt es an, und weitere Schnitte entfernen zwei kurze Stücke. Übrig bleiben die {a-chain}, die {b-chain} und die {c-chain}, noch immer durch Disulfidbrücken verbunden. Weil es erst im Darm aktiv wird, verdaut es nicht die Bauchspeicheldrüse selbst.
+  the-triad:
+    title: Die katalytische Triade
+    text: 'Durch das aktive Zentrum aufgeschnitten: {serine-195}, {histidine-57} und {aspartate-102} liegen in einer Reihe, verbunden durch Wasserstoffbrücken. Das Aspartat hält das Histidin an seinem Platz, und das Histidin zieht dem Serin ein Wasserstoffatom ab, sodass der Sauerstoff des Serins die zu spaltende Bindung angreifen kann.'
+    predict:
+      question: Das Serin bindet an das Protein, das es gerade schneidet. Was passiert nach einem Schnitt mit dem Chymotrypsin?
+      options:
+      - 'Es ist verbraucht: Das Serin bleibt am Proteinstück hängen'
+      - Wasser löst das Serin, und das Enzym kann wieder schneiden
+      - Es zerfällt in seine drei Ketten
+      - Es wird Teil des Produkts
+      reveal: Wasser löst es. Das Serin hält eine Hälfte des geschnittenen Proteins kurz fest; dann bricht ein Wassermolekül, unterstützt vom selben Histidin, diese Bindung und setzt die Hälfte frei. Das Enzym endet genau so, wie es angefangen hat, und so kann ein einziges Chymotrypsin-Molekül eine Bindung nach der anderen spalten.
+  where-it-cuts:
+    title: Wo es schneidet
+    text: Das aktive Zentrum ist eine Furche an der Oberfläche, mit {serine-195} in der Mitte. Daneben liegt eine tiefe Tasche, in die eine große, ölige Seitenkette passt, etwa die von Phenylalanin oder Tyrosin. Deshalb schneidet Chymotrypsin vor allem direkt hinter diesen Aminosäuren.
