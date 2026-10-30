@@ -1,0 +1,203 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chaperonin",
+ "number": 102,
+ "title": "Chaperonin",
+ "subtitle": "A barrel with a lid, where new proteins fold in safety",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "E. coli bacteria cannot grow without this machine, at any temperature.",
+  "fact": "groe_essential"
+ },
+ "habitat": "Inside E. coli bacteria · relatives work in your mitochondria",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozyme",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Amyloid fibril",
+   "status": "available"
+  },
+  {
+   "id": "proteasome",
+   "number": 173,
+   "title": "Proteasome",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "E. coli GroEL, capped by GroES",
+   "organism": "escherichia_coli",
+   "pdb": "1AON",
+   "pack": "packs/chaperonin/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "name": "cis ring",
+   "short": null,
+   "note": "The GroEL ring capped by GroES: seven subunits around the folding chamber",
+   "label": true,
+   "color": "#6aa84f"
+  },
+  {
+   "id": "trans-ring",
+   "name": "trans ring",
+   "short": null,
+   "note": "The other GroEL ring, open, without a lid",
+   "label": true,
+   "color": "#b6d7a8"
+  },
+  {
+   "id": "groes",
+   "name": "GroES lid",
+   "short": "GroES",
+   "note": "A smaller ring of seven subunits that caps the cis ring",
+   "label": true,
+   "color": "#e69138"
+  },
+  {
+   "id": "adp",
+   "name": "ADP",
+   "short": null,
+   "note": "One in the ATP-binding site of each cis subunit",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "magnesium",
+   "name": "magnesium ions",
+   "short": null,
+   "note": "One with each ADP",
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "groel_subunits",
+   "label": "GroEL subunits",
+   "measure": "groel_subunits",
+   "fact": "groel_two_rings"
+  },
+  {
+   "id": "groes_subunits",
+   "label": "GroES subunits",
+   "measure": "groes_subunits"
+  },
+  {
+   "id": "adp_bound",
+   "label": "ADP bound",
+   "measure": "adp_bound"
+  }
+ ],
+ "facts": {
+  "groe_essential": {
+   "statement": "The groES and groEL genes of Escherichia coli are essential for bacterial growth at all temperatures, not only during heat shock.",
+   "source": {
+    "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
+    "doi": "10.1128/jb.171.3.1379-1385.1989",
+    "pmid": 2563997
+   }
+  },
+  "groel_two_rings": {
+   "value": 14,
+   "unit": "count",
+   "measure": "groel_subunits",
+   "statement": "GroEL is two rings of seven subunits stacked back to back; in this asymmetric complex, GroES and seven ADP are bound to one ring only, the cis ring.",
+   "source": {
+    "citation": "Xu Z, Horwich AL, Sigler PB (1997) The crystal structure of the asymmetric GroEL–GroES–(ADP)7 chaperonin complex. Nature 388:741–750.",
+    "doi": "10.1038/41944",
+    "pmid": 9285585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "chamber",
+   "label": "Up into the chamber"
+  },
+  {
+   "id": "halves",
+   "label": "Cut in half"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-rings",
+   "view": "side",
+   "lod": 0,
+   "title": "Two rings and a lid",
+   "text": "GroEL is two rings of seven subunits, stacked back to back: the {cis-ring} and the {trans-ring}. On top sits the {groes}, a smaller ring of seven that caps one ring like a lid. Each subunit of the capped ring holds an {adp|ADP} molecule: the machine runs on ATP."
+  },
+  {
+   "id": "folding-chamber",
+   "view": "chamber",
+   "lod": 0,
+   "title": "The folding chamber",
+   "text": "Cut across and seen from below, with the trans ring cut away: we look up into the {cis-ring}, whose seven subunits surround the folding chamber under the {groes}. When GroES binds, the tops of the subunits rise and twist, doubling the chamber's volume and lining it with water-loving groups. One unfolded protein chain shut inside can fold here, away from other chains it could clump with.",
+   "predict": {
+    "question": "A protein chain folds into its working shape inside this chamber. Where does the information for that shape come from?",
+    "options": [
+     "From GroEL, which moulds the chain like a cast",
+     "From the chain's own sequence of amino acids",
+     "From the GroES lid",
+     "From the ADP"
+    ],
+    "answer": 1,
+    "reveal": "From the chain's own amino-acid sequence. Christian Anfinsen showed that an unfolded protein can refold on its own in a test tube: the sequence holds the information for its final shape. GroEL does not mould the chain; it gives it a sheltered place to fold, away from other unfolded chains it could stick to.",
+    "key": "89fe9965d135"
+   }
+  },
+  {
+   "id": "the-open-ring",
+   "view": "halves",
+   "lod": 0,
+   "title": "The open ring",
+   "text": "Cut in half: the {cis-ring} holds its chamber closed under the lid, while the {trans-ring} below is open. Its inner rim carries water-fearing patches that grab unfolded chains, the same kind of patches that the cis ring hid away when GroES bound. The two rings take turns, one folding while the other waits for the next chain."
+  }
+ ]
+}

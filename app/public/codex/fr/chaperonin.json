@@ -1,0 +1,203 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chaperonin",
+ "number": 102,
+ "title": "Chaperonine",
+ "subtitle": "Un tonneau à couvercle, où les nouvelles protéines se replient à l’abri",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Les bactéries E. coli ne peuvent pas se multiplier sans cette machine, à aucune température.",
+  "fact": "groe_essential"
+ },
+ "habitat": "Dans les bactéries E. coli · des cousines travaillent dans vos mitochondries",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozyme",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Fibrille amyloïde",
+   "status": "available"
+  },
+  {
+   "id": "proteasome",
+   "number": 173,
+   "title": "Protéasome",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "GroEL d’E. coli, coiffée par GroES",
+   "organism": "escherichia_coli",
+   "pdb": "1AON",
+   "pack": "packs/chaperonin/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "name": "anneau cis",
+   "short": null,
+   "note": "L’anneau de GroEL coiffé par GroES : sept sous-unités autour de la chambre de repliement",
+   "label": true,
+   "color": "#6aa84f"
+  },
+  {
+   "id": "trans-ring",
+   "name": "anneau trans",
+   "short": null,
+   "note": "L’autre anneau de GroEL, ouvert et sans couvercle",
+   "label": true,
+   "color": "#b6d7a8"
+  },
+  {
+   "id": "groes",
+   "name": "couvercle GroES",
+   "short": "GroES",
+   "note": "Un anneau plus petit de sept sous-unités qui coiffe l’anneau cis",
+   "label": true,
+   "color": "#e69138"
+  },
+  {
+   "id": "adp",
+   "name": "ADP",
+   "short": null,
+   "note": "Un dans le site de fixation de l’ATP de chaque sous-unité cis",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "magnesium",
+   "name": "ions magnésium",
+   "short": null,
+   "note": "Un avec chaque ADP",
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "groel_subunits",
+   "label": "Sous-unités de GroEL",
+   "measure": "groel_subunits",
+   "fact": "groel_two_rings"
+  },
+  {
+   "id": "groes_subunits",
+   "label": "Sous-unités de GroES",
+   "measure": "groes_subunits"
+  },
+  {
+   "id": "adp_bound",
+   "label": "ADP fixé",
+   "measure": "adp_bound"
+  }
+ ],
+ "facts": {
+  "groe_essential": {
+   "statement": "Les gènes groES et groEL d’Escherichia coli sont indispensables à la croissance de la bactérie à toutes les températures, et pas seulement lors d’un choc thermique.",
+   "source": {
+    "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
+    "doi": "10.1128/jb.171.3.1379-1385.1989",
+    "pmid": 2563997
+   }
+  },
+  "groel_two_rings": {
+   "value": 14,
+   "unit": "count",
+   "measure": "groel_subunits",
+   "statement": "GroEL est formée de deux anneaux de sept sous-unités empilés dos à dos ; dans ce complexe asymétrique, GroES et sept ADP sont fixés sur un seul anneau, l’anneau cis.",
+   "source": {
+    "citation": "Xu Z, Horwich AL, Sigler PB (1997) The crystal structure of the asymmetric GroEL–GroES–(ADP)7 chaperonin complex. Nature 388:741–750.",
+    "doi": "10.1038/41944",
+    "pmid": 9285585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "chamber",
+   "label": "Vers le haut, dans la chambre"
+  },
+  {
+   "id": "halves",
+   "label": "Coupée en deux"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-rings",
+   "view": "side",
+   "lod": 0,
+   "title": "Deux anneaux et un couvercle",
+   "text": "GroEL est formée de deux anneaux de sept sous-unités, empilés dos à dos : l’{cis-ring} et l’{trans-ring}. Au-dessus se trouve le {groes}, un anneau plus petit de sept qui coiffe l’un des anneaux. Chaque sous-unité de l’anneau coiffé tient un {adp|ADP} : la machine fonctionne à l’ATP."
+  },
+  {
+   "id": "folding-chamber",
+   "view": "chamber",
+   "lod": 0,
+   "title": "La chambre de repliement",
+   "text": "Coupée en travers et vue d’en dessous, sans l’anneau trans : on regarde vers le haut dans l’{cis-ring}, dont les sept sous-unités entourent la chambre de repliement sous le {groes}. Quand GroES se fixe, le haut des sous-unités s’élève et tourne, ce qui double le volume de la chambre et la tapisse de groupes qui attirent l’eau. Une seule chaîne de protéine dépliée, enfermée ici, peut se replier loin des autres chaînes avec lesquelles elle pourrait s’agglutiner.",
+   "predict": {
+    "question": "Dans cette chambre, une chaîne de protéine se replie dans sa forme de travail. D’où vient l’information qui fixe cette forme ?",
+    "options": [
+     "De GroEL, qui moule la chaîne comme un moule",
+     "De la séquence d’acides aminés de la chaîne elle-même",
+     "Du couvercle GroES",
+     "De l’ADP"
+    ],
+    "answer": 1,
+    "reveal": "De la séquence d’acides aminés de la chaîne elle-même. Christian Anfinsen a montré qu’une protéine dépliée peut se replier seule dans un tube à essai : la séquence contient l’information de sa forme finale. GroEL ne moule pas la chaîne ; elle lui offre un abri pour se replier, loin d’autres chaînes dépliées auxquelles elle pourrait se coller.",
+    "key": "89fe9965d135"
+   }
+  },
+  {
+   "id": "the-open-ring",
+   "view": "halves",
+   "lod": 0,
+   "title": "L’anneau ouvert",
+   "text": "Coupée en deux : l’{cis-ring} garde sa chambre fermée sous le couvercle, tandis que l’{trans-ring}, en dessous, est ouvert. Son bord intérieur porte des zones qui repoussent l’eau et agrippent les chaînes dépliées, les mêmes que l’anneau cis a cachées quand GroES s’est fixé. Les deux anneaux se relaient : l’un replie pendant que l’autre attend la chaîne suivante."
+  }
+ ]
+}

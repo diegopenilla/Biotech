@@ -1,0 +1,69 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: lysozyme
+title: "Lysozyme"
+subtitle: "An enzyme that cuts open the walls of bacteria"
+types: [protein-structure]
+wonder:
+  text: "Lysozyme was the first enzyme whose 3D shape anyone ever saw, in 1965."
+  fact: lysozyme_first_enzyme_structure
+habitat: "Egg white · and, in people, tears and saliva"
+related: [myoglobin, chaperonin, chymotrypsin]
+
+default_variant: hen
+variants:
+  hen: { label: "Hen egg white" }
+
+parts:
+  chain: { name: "lysozyme chain", note: "One chain of 129 amino acids" }
+  cysteines: { name: "cysteines", note: "Eight cysteines, joined in pairs by four disulfide bridges" }
+  glu35: { name: "glutamate 35", short: "Glu35", note: "An acid in the cleft: it hands a proton to the bond being cut" }
+  asp52: { name: "aspartate 52", short: "Asp52", note: "An acid on the opposite wall of the cleft" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+
+default_view: front
+tour:
+  - id: one-chain
+    view: front
+    lod: 0
+    title: "One chain, one cleft"
+    text: >-
+      Lysozyme is a single {chain} of 129 amino acids, folded into a compact
+      shape with a deep cleft across its face. A bacterium's wall is woven
+      from long chains of sugars, and one of these chains fits along the
+      cleft. At the bottom wait two acidic amino acids, {glu35} and {asp52}.
+  - id: four-bridges
+    view: bridges
+    lod: 0
+    title: "Four bridges"
+    text: >-
+      Cut open, the fold shows its {cysteines} in yellow. Their sulfur atoms
+      join in pairs, making four disulfide bridges: strong covalent links that
+      help the folded chain keep its shape.
+    predict:
+      question: "Cysteine 6, near the start of the chain, is bridged to another cysteine. Where along the chain is its partner?"
+      options:
+        - "Position 7, right next to it"
+        - "Position 30, the next cysteine along the chain"
+        - "Position 127, near the other end of the chain"
+        - "On a second lysozyme molecule"
+      answer: 2
+      reveal: >-
+        Position 127, near the other end. Folding brings amino acids that are
+        far apart in the chain right next to each other: that 3D arrangement
+        is the protein's tertiary structure. The other bridges join 30 to 115,
+        64 to 80 and 76 to 94.
+  - id: the-cut
+    view: cleft-slice
+    lod: 0
+    title: "How it cuts"
+    text: >-
+      Sliced across the cleft: {glu35} and {asp52} sit on opposite walls,
+      less than a nanometre apart. Between them lies the bond that joins two
+      sugars of the wall. Glu35 hands a proton to that bond, Asp52 bonds
+      briefly to the sugar, and then water finishes the cut. With enough of
+      its wall cut, a bacterium can burst.

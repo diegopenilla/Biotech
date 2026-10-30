@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.oblique.label",
+   "views.down-the-fibril.label",
+   "views.ladder.label",
+   "parts.strand-1.name",
+   "parts.strand-1.note",
+   "parts.turn.name",
+   "parts.turn.note",
+   "parts.strand-2.name",
+   "parts.strand-2.note",
+   "stats.height.label",
+   "stats.molecules.label",
+   "tour.five-molecules.title",
+   "tour.five-molecules.text",
+   "tour.five-molecules.predict.question",
+   "tour.five-molecules.predict.options.0",
+   "tour.five-molecules.predict.options.1",
+   "tour.five-molecules.predict.options.2",
+   "tour.five-molecules.predict.options.3",
+   "tour.five-molecules.predict.reveal",
+   "tour.a-flat-u.title",
+   "tour.a-flat-u.text",
+   "tour.cross-beta.title",
+   "tour.cross-beta.text",
+   "facts.amyloid_common_core.statement",
+   "related.chaperonin.title",
+   "related.collagen.title",
+   "related.lysozyme.title"
+  ]
+ },
+ "id": "amyloid-fibril",
+ "number": 103,
+ "title": "⦃Ámýlóíd fíbŕíl~~~~~~⦄",
+ "subtitle": "⦃Míšfóldéd pŕóţéíñš šţáçkéd íñţó á fíbŕé, áš íñ Álzhéíméŕ'š díšéášé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Úñŕéláţéd pŕóţéíñš, íñ véŕý dífféŕéñţ díšéášéš, áll šţáçk íñţó ţhíš šámé çŕóšš-β çóŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "amyloid_common_core"
+ },
+ "habitat": "⦃Pláqúéš béţwééñ ñéŕvé çéllš íñ ţhé bŕáíñ, íñ Álzhéíméŕ'š díšéášé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "⦃Çhápéŕóñíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "collagen",
+   "number": 101,
+   "title": "⦃Çóllágéñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "⦃Lýšózýmé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ Áβ42, fíbŕílš gŕówñ íñ ţhé láb~~~~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "2BEG",
+   "pack": "packs/amyloid-fibril/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "strand-1",
+   "name": "⦃β-šţŕáñd 1~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 18–26 óf éáçh móléçúlé~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e3a33b"
+  },
+  {
+   "id": "turn",
+   "name": "⦃ţúŕñ~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 27–30, whéŕé éáçh çháíñ fóldš báçk~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9a8fc0"
+  },
+  {
+   "id": "strand-2",
+   "name": "⦃β-šţŕáñd 2~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕéšídúéš 31–42 óf éáçh móléçúlé~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f86c6"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "molecules",
+   "label": "⦃Áβ móléçúléš~~~~~⦄",
+   "measure": "molecules"
+  }
+ ],
+ "facts": {
+  "amyloid_common_core": {
+   "statement": "⦃Šíx dífféŕéñţ ámýlóíd fíbŕílš éxţŕáçţéd fŕóm ţíššúé áñd ţwó mádé íñ ţhé láb gávé šímíláŕ X-ŕáý fíbŕé páţţéŕñš: β-šhééţš páŕállél ţó ţhé fíbŕé áxíš, wíţh ţhéíŕ šţŕáñdš péŕpéñdíçúláŕ ţó íţ. Ámýlóíd fíbŕílš šháŕé ţhíš çóŕé, wháţévéŕ pŕóţéíñ ţhéý áŕé mádé fŕóm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
+    "doi": "10.1006/jmbi.1997.1348",
+    "pmid": 9356260
+   }
+  }
+ },
+ "default_view": "oblique",
+ "views": [
+  {
+   "id": "oblique",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "down-the-fibril",
+   "label": "⦃Dówñ ţhé fíbŕíl~~~~~~⦄"
+  },
+  {
+   "id": "ladder",
+   "label": "⦃Šlíçé álóñg á šhééţ~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "five-molecules",
+   "view": "oblique",
+   "lod": 0,
+   "title": "⦃Fívé móléçúléš, šţáçkéd~~~~~~~~~~⦄",
+   "text": "⦃Ţhíš íš á šhóŕţ píéçé óf áñ ámýlóíd fíbŕíl: fívé móléçúléš óf ámýlóíd-β (Áβ42), šţáçkéd óñé óñ ţóp óf ţhé ñéxţ. Éáçh ŕúñš {strand-1|á β-šţŕáñd}, á {turn}, ţhéñ {strand-2|á šéçóñd β-šţŕáñd}. Íñ ţhé bŕáíñ, múçh lóñgéŕ fíbŕílš líké ţhíš búíld úp íñ ţhé pláqúéš óf Álzhéíméŕ'š díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Whéŕé dóéš ţhé Áβ ţháţ fóŕmš ţhéšé fíbŕílš çómé fŕóm?~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Fŕóm géŕmš ţháţ íñféçţ ţhé bŕáíñ~~~~~~~~~~~~~⦄",
+     "⦃Fŕóm á ñóŕmál pŕóţéíñ ţháţ évéŕýóñé'š çéllš máké~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Óñlý fŕóm á múţáţíóñ íñ péóplé whó géţ Álzhéíméŕ'š~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Fŕóm fóód~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Fŕóm ñóŕmál çéllš, évéŕý dáý. Áβ íš á šhóŕţ píéçé çúţ fŕóm á láŕgéŕ pŕóţéíñ íñ ţhé çéll mémbŕáñé (ÁPP), áñd héálţhý çéllš ŕéléášé íţ áll ţhé ţímé. Díšéášé íš líñkéd ţó ţhéšé píéçéš šţáçkíñg íñţó fíbŕílš líké ţhíš óñé íñšţéád óf šţáýíñg díššólvéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "b7587684d4ab"
+   }
+  },
+  {
+   "id": "a-flat-u",
+   "view": "down-the-fibril",
+   "lod": 0,
+   "title": "⦃Á fláţ Ú~~~~⦄",
+   "text": "⦃Lóókíñg dówñ ţhé fíbŕíl, éáçh móléçúlé líéš fláţ, fóldéd íñţó á Ú: {strand-1}, á {turn}, ţhéñ {strand-2}. Óñlý ŕéšídúéš 17 ţó 42 áŕé dŕáwñ: ţhé fíŕšţ páŕţ óf éáçh çháíñ íš ţóó flóppý ţó píñ dówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "cross-beta",
+   "view": "ladder",
+   "lod": 0,
+   "title": "⦃Ţhé çŕóšš-β çóŕé~~~~~~~⦄",
+   "text": "⦃Šlíçéd álóñg á šhééţ: ţhé {strand-2|šéçóñd šţŕáñdš} óf ţhé fívé móléçúléš líé šídé bý šídé líké ţhé ŕúñgš óf á láddéŕ, léšš ţháñ hálf á ñáñóméţŕé ápáŕţ. Hýdŕógéñ bóñdš jóíñ éáçh šţŕáñd ţó ţhé óñéš ábóvé áñd bélów, šó ţhé šţŕáñdš búíld ţwó šhééţš ţháţ ŕúñ ţhé léñgţh óf ţhé fíbŕíl, whílé éáçh šţŕáñd çŕóššéš íţ. Ţhíš íš ţhé çŕóšš-β çóŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: collagen
+title: "Collagen"
+subtitle: "The rope-like protein of skin, tendons and bones"
+types: [protein-structure]
+wonder:
+  text: "Collagen is the most common protein in animals: about a third of all the protein in your body."
+  fact: collagen_most_abundant
+habitat: "Between the cells of skin, tendon, bone and cartilage"
+related: [dna, lysozyme, amyloid-fibril]
+
+default_variant: peptide
+variants:
+  peptide: { label: "A short collagen-like peptide, made in the lab" }
+
+parts:
+  chain-1: { name: "chain 1", note: "Its prolines and hydroxyprolines; its glycines are coloured separately" }
+  chain-2: { name: "chain 2", note: "The same sequence, one amino acid further along" }
+  chain-3: { name: "chain 3", note: "The same again, one more amino acid along" }
+  glycines: { name: "glycines", note: "Every third amino acid of each chain: the smallest one, with a single hydrogen atom as its side chain" }
+  alanines: { name: "alanines", note: "One per chain, in place of a glycine: alanine has a CH₃ group where glycine has a hydrogen atom" }
+  acetate: { name: "acetate ions", label: false, note: "From the solution the crystal grew in, not part of collagen" }
+
+stats:
+  - { label: "Length", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Chains", measure: chain_count, fact: collagen_triple_helix }
+
+default_view: side
+tour:
+  - id: three-chains
+    view: side
+    lod: 0
+    title: "Three chains, one rope"
+    text: >-
+      Three chains, {chain-1}, {chain-2} and {chain-3}, wind around one
+      another into a triple helix. This model is a short piece made in the
+      lab: 30 amino acids per chain, about 9 nm long. A real collagen molecule
+      is about 300 nm long, and many of them pack side by side into the
+      fibres of skin, tendon and bone.
+  - id: glycine-in-the-middle
+    view: cross-section
+    lod: 0
+    title: "Glycine in the middle"
+    text: >-
+      Sliced across the helix: the three chains crowd together at the
+      centre, where there is room only for the smallest amino acid. That is
+      why every third amino acid of each chain is a {glycines|glycine}, whose
+      side chain is a single hydrogen atom. Hydrogen bonds from each glycine
+      hold the next chain, while prolines and hydroxyprolines stay outside.
+  - id: one-swap
+    view: lengthwise
+    lod: 0
+    title: "One glycine swapped"
+    text: >-
+      Sliced lengthwise, the {glycines} form a column down the core. In this
+      lab-made peptide, one glycine in each chain was swapped for an
+      {alanines|alanine}, which carries a CH₃ group where glycine has a
+      single hydrogen atom.
+    predict:
+      question: "That is one small CH₃ group per chain. What does it do to the triple helix?"
+      options:
+        - "Nothing: one small group is too small to matter"
+        - "The helix falls apart into three separate chains"
+        - "The helix holds together, but untwists a little there"
+        - "The chains turn into α-helices"
+      answer: 2
+      reveal: >-
+        It holds together, but untwists a little there: the alanines are too
+        big for the crowded core, and water molecules take the place of some
+        hydrogen bonds between the chains. In people, mutations that swap a
+        single glycine in collagen are a cause of brittle bone disease
+        (osteogenesis imperfecta).

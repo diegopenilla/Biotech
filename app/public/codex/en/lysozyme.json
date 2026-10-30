@@ -1,0 +1,164 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "Lysozyme",
+ "subtitle": "An enzyme that cuts open the walls of bacteria",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "Lysozyme was the first enzyme whose 3D shape anyone ever saw, in 1965.",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "Egg white · and, in people, tears and saliva",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonin",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsin",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Hen egg white",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "lysozyme chain",
+   "short": null,
+   "note": "One chain of 129 amino acids",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "cysteines",
+   "short": null,
+   "note": "Eight cysteines, joined in pairs by four disulfide bridges",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamate 35",
+   "short": "Glu35",
+   "note": "An acid in the cleft: it hands a proton to the bond being cut",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartate 52",
+   "short": "Asp52",
+   "note": "An acid on the opposite wall of the cleft",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "Hen egg-white lysozyme was the first enzyme whose three-dimensional structure was determined by X-ray diffraction (Blake et al. 1965, at 2 Å resolution).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Into the cleft"
+  },
+  {
+   "id": "bridges",
+   "label": "Cut through the bridges"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Slice across the cleft"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "One chain, one cleft",
+   "text": "Lysozyme is a single {chain} of 129 amino acids, folded into a compact shape with a deep cleft across its face. A bacterium's wall is woven from long chains of sugars, and one of these chains fits along the cleft. At the bottom wait two acidic amino acids, {glu35} and {asp52}."
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "Four bridges",
+   "text": "Cut open, the fold shows its {cysteines} in yellow. Their sulfur atoms join in pairs, making four disulfide bridges: strong covalent links that help the folded chain keep its shape.",
+   "predict": {
+    "question": "Cysteine 6, near the start of the chain, is bridged to another cysteine. Where along the chain is its partner?",
+    "options": [
+     "Position 7, right next to it",
+     "Position 30, the next cysteine along the chain",
+     "Position 127, near the other end of the chain",
+     "On a second lysozyme molecule"
+    ],
+    "answer": 2,
+    "reveal": "Position 127, near the other end. Folding brings amino acids that are far apart in the chain right next to each other: that 3D arrangement is the protein's tertiary structure. The other bridges join 30 to 115, 64 to 80 and 76 to 94.",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "How it cuts",
+   "text": "Sliced across the cleft: {glu35} and {asp52} sit on opposite walls, less than a nanometre apart. Between them lies the bond that joins two sugars of the wall. Glu35 hands a proton to that bond, Asp52 bonds briefly to the sugar, and then water finishes the cut. With enough of its wall cut, a bacterium can burst."
+  }
+ ]
+}

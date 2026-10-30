@@ -1,0 +1,69 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: amyloid-fibril
+title: "Amyloid fibril"
+subtitle: "Misfolded proteins stacked into a fibre, as in Alzheimer's disease"
+types: [protein-structure]
+wonder:
+  text: "Unrelated proteins, in very different diseases, all stack into this same cross-β core."
+  fact: amyloid_common_core
+habitat: "Plaques between nerve cells in the brain, in Alzheimer's disease"
+related: [chaperonin, collagen, lysozyme]
+
+default_variant: human
+variants:
+  human: { label: "Human Aβ42, fibrils grown in the lab" }
+
+parts:
+  strand-1: { name: "β-strand 1", note: "Residues 18–26 of each molecule" }
+  turn: { name: "turn", note: "Residues 27–30, where each chain folds back" }
+  strand-2: { name: "β-strand 2", note: "Residues 31–42 of each molecule" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Aβ molecules", measure: molecules }
+
+default_view: oblique
+tour:
+  - id: five-molecules
+    view: oblique
+    lod: 0
+    title: "Five molecules, stacked"
+    text: >-
+      This is a short piece of an amyloid fibril: five molecules of
+      amyloid-β (Aβ42), stacked one on top of the next. Each runs
+      {strand-1|a β-strand}, a {turn}, then {strand-2|a second β-strand}.
+      In the brain, much longer fibrils like this build up in the plaques of
+      Alzheimer's disease.
+    predict:
+      question: "Where does the Aβ that forms these fibrils come from?"
+      options:
+        - "From germs that infect the brain"
+        - "From a normal protein that everyone's cells make"
+        - "Only from a mutation in people who get Alzheimer's"
+        - "From food"
+      answer: 1
+      reveal: >-
+        From normal cells, every day. Aβ is a short piece cut from a larger
+        protein in the cell membrane (APP), and healthy cells release it all
+        the time. Disease is linked to these pieces stacking into fibrils
+        like this one instead of staying dissolved.
+  - id: a-flat-u
+    view: down-the-fibril
+    lod: 0
+    title: "A flat U"
+    text: >-
+      Looking down the fibril, each molecule lies flat, folded into a U:
+      {strand-1}, a {turn}, then {strand-2}. Only residues 17 to 42 are
+      drawn: the first part of each chain is too floppy to pin down.
+  - id: cross-beta
+    view: ladder
+    lod: 0
+    title: "The cross-β core"
+    text: >-
+      Sliced along a sheet: the {strand-2|second strands} of the five
+      molecules lie side by side like the rungs of a ladder, less than half a
+      nanometre apart. Hydrogen bonds join each strand to the ones above and
+      below, so the strands build two sheets that run the length of the
+      fibril, while each strand crosses it. This is the cross-β core.

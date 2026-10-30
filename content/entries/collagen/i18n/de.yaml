@@ -1,0 +1,59 @@
+title: Kollagen
+subtitle: Das seilartige Protein von Haut, Sehnen und Knochen
+habitat: Zwischen den Zellen von Haut, Sehnen, Knochen und Knorpel
+wonder:
+  text: 'Kollagen ist das häufigste Protein der Tiere: etwa ein Drittel aller Proteine in deinem Körper.'
+variants:
+  peptide:
+    label: Ein kurzes kollagenähnliches Peptid aus dem Labor
+views:
+  side:
+    label: Seitenansicht
+  lengthwise:
+    label: Längsschnitt
+  cross-section:
+    label: Querschnitt durch die Helix
+parts:
+  chain-1:
+    name: Kette 1
+    note: Ihre Proline und Hydroxyproline; ihre Glycine sind gesondert gefärbt
+  chain-2:
+    name: Kette 2
+    note: Dieselbe Sequenz, um eine Aminosäure versetzt
+  chain-3:
+    name: Kette 3
+    note: Noch einmal dieselbe, um eine weitere Aminosäure versetzt
+  glycines:
+    name: Glycine
+    note: 'Jede dritte Aminosäure jeder Kette: die kleinste, mit einem einzigen Wasserstoffatom als Seitenkette'
+  alanines:
+    name: Alanine
+    note: 'Eines pro Kette, anstelle eines Glycins: Alanin hat eine CH₃-Gruppe, wo Glycin ein Wasserstoffatom hat'
+  acetate:
+    name: Acetat-Ionen
+    note: Aus der Lösung, in der der Kristall wuchs; kein Teil des Kollagens
+stats:
+  height:
+    label: Länge
+  width:
+    label: Breite
+  chain_count:
+    label: Ketten
+tour:
+  three-chains:
+    title: Drei Ketten, ein Seil
+    text: 'Drei Ketten, {chain-1}, {chain-2} und {chain-3}, winden sich umeinander zu einer Tripelhelix. Dieses Modell ist ein kurzes Stück aus dem Labor: 30 Aminosäuren pro Kette, etwa 9 nm lang. Ein echtes Kollagenmolekül ist etwa 300 nm lang, und viele davon lagern sich Seite an Seite zu den Fasern von Haut, Sehnen und Knochen zusammen.'
+  glycine-in-the-middle:
+    title: Glycin in der Mitte
+    text: 'Quer durch die Helix geschnitten: Die drei Ketten drängen sich in der Mitte zusammen, wo nur die kleinste Aminosäure Platz hat. Deshalb ist jede dritte Aminosäure jeder Kette ein {glycines|Glycin}, dessen Seitenkette ein einziges Wasserstoffatom ist. Wasserstoffbrücken von jedem Glycin halten die Nachbarkette fest, während Proline und Hydroxyproline außen bleiben.'
+  one-swap:
+    title: Ein Glycin ausgetauscht
+    text: Im Längsschnitt bilden die {glycines} eine Säule durch den Kern. In diesem Peptid aus dem Labor wurde in jeder Kette ein Glycin gegen ein {alanines|Alanin} ausgetauscht, das eine CH₃-Gruppe trägt, wo Glycin nur ein Wasserstoffatom hat.
+    predict:
+      question: Das ist nur eine kleine CH₃-Gruppe pro Kette. Was bewirkt sie in der Tripelhelix?
+      options:
+      - 'Nichts: Eine so kleine Gruppe spielt keine Rolle'
+      - Die Helix zerfällt in drei einzelne Ketten
+      - Die Helix hält, dreht sich dort aber ein wenig auf
+      - Die Ketten werden zu α-Helices
+      reveal: 'Sie hält, dreht sich dort aber ein wenig auf: Die Alanine sind zu groß für den engen Kern, und Wassermoleküle nehmen den Platz einiger Wasserstoffbrücken zwischen den Ketten ein. Beim Menschen sind Mutationen, die ein einziges Glycin im Kollagen austauschen, eine Ursache der Glasknochenkrankheit (Osteogenesis imperfecta).'

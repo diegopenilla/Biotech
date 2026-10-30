@@ -1,0 +1,797 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "lysozyme/hen",
+ "entry": "lysozyme",
+ "variant": "hen",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   -0.533,
+   20.604,
+   19.202
+  ],
+  "source_rotation": [
+   [
+    -0.051531,
+    0.891451,
+    0.450177
+   ],
+   [
+    0.629635,
+    -0.320897,
+    0.70752
+   ],
+   [
+    0.77518,
+    0.319907,
+    -0.544753
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1LYZ",
+  "title": "Real-space refinement of the structure of hen egg-white lysozyme",
+  "organism": "gallus_gallus",
+  "method": "x-ray diffraction",
+  "resolution": 2.0,
+  "doi": "10.1016/0022-2836(74)90598-1",
+  "citation_title": "Real-space refinement of the structure of hen egg-white lysozyme.",
+  "journal": "J.Mol.Biol.",
+  "year": 1974,
+  "revision_date": "2024-10-16",
+  "sha256": "5867ae21180bf1466378572bd1a9bf213651c740ff46d09a1243a54c2acf772f",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1LYZ",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "lysozyme",
+  "disulfide_cysteine",
+  "catalytic_acid"
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "roles": [
+    "lysozyme"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 936,
+   "residues": 119,
+   "centroid": [
+    0.06,
+    0.01,
+    -0.07
+   ],
+   "radius": 27.84,
+   "aabb": [
+    [
+     -16.91,
+     -24.73,
+     -15.16
+    ],
+    [
+     17.49,
+     25.23,
+     15.9
+    ]
+   ],
+   "anchors": [
+    [
+     -12.27,
+     -23.09,
+     0.89,
+     -0.83,
+     -0.5,
+     0.24
+    ],
+    [
+     9.57,
+     20.53,
+     -5.43,
+     0.7,
+     0.58,
+     -0.42
+    ],
+    [
+     11.39,
+     -5.25,
+     10.47,
+     0.49,
+     -0.15,
+     0.86
+    ],
+    [
+     -14.38,
+     5.06,
+     6.51,
+     -0.76,
+     0.45,
+     0.47
+    ],
+    [
+     3.5,
+     -3.72,
+     -12.38,
+     0.02,
+     -0.11,
+     -0.99
+    ],
+    [
+     5.22,
+     16.68,
+     14.02,
+     0.52,
+     0.26,
+     0.81
+    ],
+    [
+     8.13,
+     -18.29,
+     -1.19,
+     0.63,
+     -0.64,
+     -0.45
+    ],
+    [
+     -5.71,
+     11.11,
+     -7.69,
+     -0.61,
+     0.26,
+     -0.75
+    ],
+    [
+     -4.64,
+     -9.48,
+     6.81,
+     -0.36,
+     -0.53,
+     0.77
+    ],
+    [
+     14.91,
+     4.34,
+     -2.69,
+     0.86,
+     0.51,
+     0.06
+    ],
+    [
+     -11.43,
+     -6.3,
+     -10.44,
+     -0.74,
+     -0.24,
+     -0.62
+    ],
+    [
+     -4.14,
+     20.39,
+     3.24,
+     -0.56,
+     0.81,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "cysteines",
+   "roles": [
+    "disulfide_cysteine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 48,
+   "residues": 8,
+   "centroid": [
+    -1.33,
+    -1.54,
+    -0.78
+   ],
+   "radius": 20.54,
+   "aabb": [
+    [
+     -9.31,
+     -21.74,
+     -11.06
+    ],
+    [
+     11.3,
+     15.06,
+     9.06
+    ]
+   ],
+   "anchors": [
+    [
+     -5.41,
+     12.06,
+     0.06,
+     -0.96,
+     0.27,
+     -0.08
+    ],
+    [
+     -4.75,
+     -20.32,
+     -1.91,
+     -0.12,
+     -0.93,
+     -0.35
+    ],
+    [
+     8.81,
+     -7.04,
+     7.42,
+     0.64,
+     -0.26,
+     0.72
+    ],
+    [
+     -0.9,
+     4.36,
+     -7.25,
+     -0.28,
+     -0.14,
+     -0.95
+    ],
+    [
+     -6.44,
+     -13.67,
+     3.71,
+     -0.67,
+     -0.46,
+     0.58
+    ],
+    [
+     -2.64,
+     9.88,
+     -9.64,
+     -0.23,
+     0.27,
+     -0.93
+    ],
+    [
+     4.51,
+     -8.83,
+     6.29,
+     -0.19,
+     -0.31,
+     0.93
+    ],
+    [
+     -6.2,
+     -17.1,
+     2.69,
+     -0.53,
+     -0.71,
+     0.46
+    ],
+    [
+     -4.99,
+     -17.43,
+     -0.2,
+     -0.4,
+     -0.92,
+     -0.07
+    ],
+    [
+     -7.24,
+     -13.49,
+     0.96,
+     -0.9,
+     -0.36,
+     0.26
+    ],
+    [
+     -1.02,
+     8.42,
+     -8.0,
+     -0.03,
+     0.17,
+     -0.99
+    ],
+    [
+     -7.43,
+     -15.59,
+     2.48,
+     -0.69,
+     -0.59,
+     0.42
+    ]
+   ]
+  },
+  {
+   "id": "glu35",
+   "roles": [
+    "catalytic_acid"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 9,
+   "residues": 1,
+   "centroid": [
+    1.3,
+    0.12,
+    6.79
+   ],
+   "radius": 4.44,
+   "aabb": [
+    [
+     -2.4,
+     -4.0,
+     3.46
+    ],
+    [
+     5.4,
+     2.93,
+     9.76
+    ]
+   ],
+   "anchors": [
+    [
+     -0.95,
+     0.87,
+     8.34,
+     0.26,
+     0.16,
+     0.95
+    ],
+    [
+     3.94,
+     0.84,
+     5.62,
+     -0.07,
+     0.86,
+     0.5
+    ],
+    [
+     0.67,
+     -0.74,
+     7.37,
+     0.2,
+     0.39,
+     0.9
+    ],
+    [
+     2.55,
+     1.51,
+     6.86,
+     0.46,
+     0.34,
+     0.82
+    ],
+    [
+     2.66,
+     1.13,
+     5.98,
+     0.31,
+     0.51,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "asp52",
+   "roles": [
+    "catalytic_acid"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 8,
+   "residues": 1,
+   "centroid": [
+    -0.43,
+    8.38,
+    5.62
+   ],
+   "radius": 4.21,
+   "aabb": [
+    [
+     -4.48,
+     5.95,
+     3.16
+    ],
+    [
+     3.48,
+     11.63,
+     7.93
+    ]
+   ],
+   "anchors": [
+    [
+     1.59,
+     8.86,
+     5.16,
+     0.75,
+     -0.22,
+     0.62
+    ],
+    [
+     2.02,
+     7.43,
+     6.44,
+     0.74,
+     0.03,
+     0.67
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "HEN EGG WHITE LYSOZYME",
+   "polymer": true,
+   "role": "lysozyme"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1001,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 129,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1001,
+  "exposed_atoms": 508,
+  "residues": 129,
+  "chains": 1
+ },
+ "measures": {
+  "height": {
+   "value": 50.0,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 34.4,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -24.7,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 25.2,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 28.0,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    0.562,
+    0.724,
+    -0.816
+   ],
+   "direction": [
+    0.747,
+    0.149,
+    0.648
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    51.637,
+    37.085
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "bridges",
+   "kind": "slice",
+   "target": [
+    -0.491,
+    -0.29,
+    0.118
+   ],
+   "direction": [
+    -0.555,
+    0.231,
+    0.799
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.423,
+    36.098
+   ],
+   "clip": [
+    -0.555,
+    0.231,
+    0.799,
+    0.3
+   ],
+   "ink": "ink/bridges.svg"
+  },
+  {
+   "id": "cleft-slice",
+   "kind": "slice",
+   "target": [
+    -0.91,
+    -0.467,
+    1.763
+   ],
+   "direction": [
+    0.603,
+    0.151,
+    -0.784
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    49.825,
+    35.597
+   ],
+   "clip": [
+    0.603,
+    0.151,
+    -0.784,
+    -2.0
+   ],
+   "ink": "ink/cleft-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    0.29,
+    0.249,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.154
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.53,
+    0.249,
+    -0.53
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.47
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    0.249,
+    0.373
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    33.542
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -0.081,
+    0.249,
+    -0.081
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.553
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    0.29,
+    0.249,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.154
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.53,
+    0.249,
+    -0.53
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.47
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    0.249,
+    0.373
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    33.542
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -0.081,
+    0.249,
+    -0.081
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.957,
+    37.553
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/bridges.svg": "379bec6b78368ed170a7b8832a27ee255d95075d8c13884f8f68e14dd564d86d",
+  "ink/cleft-slice.svg": "930ada9b2c07d69122fd0718860ddd1dd034a789c5d218f7849ecdd309a7c181",
+  "ink/front.svg": "a8fe9aef8e74ca5b0efb86cc3a0ba4be31e5a87507682266eee773b3987ccfbd",
+  "ink/orbit-0.svg": "1347b4d0e33167e7ea572966e2d3310390e489291a220e0eed234e07990465cd",
+  "ink/orbit-1.svg": "81bf9d08cab65dd8276f13b535960ee7adfd2e6da6ac4d36e0d1aa4ea7a4474c",
+  "ink/orbit-2.svg": "568c04a03475adc868587743a285c446b4ee0051d28210e5be30f244de9e47a9",
+  "ink/orbit-3.svg": "3e9fcb8928ea8dc8d69e249cb127b15b1e451caa7db1fb14fe035d3d266a63f2",
+  "ink/orbit-4.svg": "9b345d1004c747fdbf8748c6272148f23c93f6f374e77067fb9299ef0deade78",
+  "ink/orbit-5.svg": "52b66ca2d693dc7704acb9c08bc96a666d9fc734f181fa1be7b4b1c1970ecc14",
+  "ink/orbit-6.svg": "837f664e32e4a87582dfb91e71d0c7fc3f2f266ee11b9ed7249500615220f6d3",
+  "ink/orbit-7.svg": "e08f2ac03e044b99207a129c54794bd5b2e7667357ae1273c384ba4e7ae03072",
+  "l0.spk": "b9b389ec38f5fba4a68579d22c76d4a357910b39185d8043bbc42f7752bb8778",
+  "l1.spk": "5ba2f0d5963d94eb818365252a403e51c1f7084b1b5e41263b4bc0473eb47624"
+ }
+}

@@ -1,0 +1,44 @@
+entry: chaperonin
+
+variants:
+  # The asymmetric GroEL-GroES-(ADP)7 complex at 3.0 Å (Xu, Horwich & Sigler 1997), deposited
+  # whole (assembly 1 = the deposited 21 chains, about 59,000 heavy atoms): GroEL chains A–G form
+  # the cis ring (capped by GroES, with ADP and Mg²⁺ in every subunit), H–N the trans ring, and
+  # O–U are GroES. Its entity is described as "GROEL/GROES COMPLEX" in the mmCIF.
+  - { id: ecoli, pdb: 1AON, organism: escherichia_coli, lineage: bacterial }
+
+roles:
+  - { entity: '^groel$', role: groel_cis }
+  - { entity: '^groel/groes complex$', role: groes }
+  - { ligand: [ADP], role: nucleotide }
+  - { ligand: [MG], role: ion }
+
+# Both GroEL rings are one entity, so the trans ring sets its own colour by chain.
+parts:
+  - { id: cis-ring, roles: [groel_cis], chains: [A, B, C, D, E, F, G] }
+  - { id: trans-ring, roles: [groel_cis], chains: [H, I, J, K, L, M, N], role: groel_trans }
+  - { id: groes, roles: [groes] }
+  - { id: adp, ligand: [ADP] }
+  - { id: magnesium, ligand: [MG] }
+
+# Origin at the centroid; +Y along the sevenfold axis, from the trans ring towards GroES,
+# so the lid is on top. X is the largest remaining spread (sign fixed by skew).
+frame:
+  strategy: principal
+  up_from: [trans-ring]
+  up_toward: [groes]
+
+measures:
+  groel_subunits: { count_instances: [cis-ring, trans-ring] }
+  groes_subunits: { count_instances: groes }
+  adp_bound: { count_instances: adp }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Cut across the floor of the cis ring (y = 8, just below the ADP) and seen from below, with the
+  # trans ring cut away: looking up into the folding chamber, with GroES as its ceiling.
+  - { id: chamber, label: "Up into the chamber", kind: slice, normal: [0, -1, 0], through: { y: -8 }, depth: 40 }
+  # Cut in half through the sevenfold axis: the capped cis ring above, the open trans ring below.
+  - { id: halves, label: "Cut in half", kind: slice, normal: [0, 0, 1], through: { y: 0 }, depth: 40 }
+
+orbit: { steps: 8 }

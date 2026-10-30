@@ -1,0 +1,53 @@
+title: Lisozima
+subtitle: Una enzima que corta la pared de las bacterias
+habitat: Clara de huevo · y, en las personas, lágrimas y saliva
+wonder:
+  text: La lisozima fue la primera enzima cuya forma en 3D se pudo ver, en 1965.
+variants:
+  hen:
+    label: Clara de huevo de gallina
+views:
+  front:
+    label: Hacia la hendidura
+  bridges:
+    label: Corte por los puentes
+  cleft-slice:
+    label: Corte a través de la hendidura
+parts:
+  chain:
+    name: cadena de lisozima
+    note: Una sola cadena de 129 aminoácidos
+  cysteines:
+    name: cisteínas
+    note: Ocho cisteínas, unidas por parejas mediante cuatro puentes disulfuro
+  glu35:
+    name: glutamato 35
+    short: Glu35
+    note: 'Un ácido en la hendidura: cede un protón al enlace que se corta'
+  asp52:
+    name: aspartato 52
+    short: Asp52
+    note: Un ácido en la pared opuesta de la hendidura
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+tour:
+  one-chain:
+    title: Una cadena, una hendidura
+    text: La lisozima es una sola {chain} de 129 aminoácidos, plegada en una forma compacta con una hendidura profunda que le atraviesa la cara. La pared de una bacteria está tejida con largas cadenas de azúcares, y una de esas cadenas encaja a lo largo de la hendidura. En el fondo esperan dos aminoácidos ácidos, el {glu35} y el {asp52}.
+  four-bridges:
+    title: Cuatro puentes
+    text: 'Abierta por un corte, la proteína plegada muestra sus {cysteines} en amarillo. Sus átomos de azufre se unen por parejas y forman cuatro puentes disulfuro: enlaces covalentes fuertes que ayudan a la cadena plegada a conservar su forma.'
+    predict:
+      question: La cisteína 6, cerca del principio de la cadena, está unida por un puente a otra cisteína. ¿En qué lugar de la cadena está su pareja?
+      options:
+      - En la posición 7, justo a su lado
+      - En la posición 30, la siguiente cisteína de la cadena
+      - En la posición 127, cerca del otro extremo de la cadena
+      - En otra molécula de lisozima
+      reveal: 'En la posición 127, cerca del otro extremo. El plegamiento junta aminoácidos que están muy separados en la cadena: esa disposición en 3D es la estructura terciaria de la proteína. Los otros puentes unen la 30 con la 115, la 64 con la 80 y la 76 con la 94.'
+  the-cut:
+    title: Cómo corta
+    text: En un corte a través de la hendidura, el {glu35} y el {asp52} quedan en paredes opuestas, a menos de un nanómetro el uno del otro. Entre ellos está el enlace que une dos azúcares de la pared. El Glu35 cede un protón a ese enlace, el Asp52 se une un instante al azúcar y después el agua completa el corte. Con suficientes cortes en su pared, una bacteria puede reventar.

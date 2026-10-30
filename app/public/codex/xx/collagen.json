@@ -1,0 +1,239 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.protein-structure.label",
+   "variants.peptide.label",
+   "views.side.label",
+   "views.lengthwise.label",
+   "views.cross-section.label",
+   "parts.chain-1.name",
+   "parts.chain-1.note",
+   "parts.chain-2.name",
+   "parts.chain-2.note",
+   "parts.chain-3.name",
+   "parts.chain-3.note",
+   "parts.glycines.name",
+   "parts.glycines.note",
+   "parts.alanines.name",
+   "parts.alanines.note",
+   "parts.acetate.name",
+   "parts.acetate.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.chain_count.label",
+   "tour.three-chains.title",
+   "tour.three-chains.text",
+   "tour.glycine-in-the-middle.title",
+   "tour.glycine-in-the-middle.text",
+   "tour.one-swap.title",
+   "tour.one-swap.text",
+   "tour.one-swap.predict.question",
+   "tour.one-swap.predict.options.0",
+   "tour.one-swap.predict.options.1",
+   "tour.one-swap.predict.options.2",
+   "tour.one-swap.predict.options.3",
+   "tour.one-swap.predict.reveal",
+   "facts.collagen_most_abundant.statement",
+   "facts.collagen_triple_helix.statement",
+   "related.dna.title",
+   "related.lysozyme.title",
+   "related.amyloid-fibril.title"
+  ]
+ },
+ "id": "collagen",
+ "number": 101,
+ "title": "⦃Çóllágéñ~~~~⦄",
+ "subtitle": "⦃Ţhé ŕópé-líké pŕóţéíñ óf škíñ, ţéñdóñš áñd bóñéš~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Çóllágéñ íš ţhé móšţ çómmóñ pŕóţéíñ íñ áñímálš: ábóúţ á ţhíŕd óf áll ţhé pŕóţéíñ íñ ýóúŕ bódý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "collagen_most_abundant"
+ },
+ "habitat": "⦃Béţwééñ ţhé çéllš óf škíñ, ţéñdóñ, bóñé áñd çáŕţílágé~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "⦃Lýšózýmé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "⦃Ámýlóíd fíbŕíl~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "peptide",
+ "variants": [
+  {
+   "id": "peptide",
+   "label": "⦃Á šhóŕţ çóllágéñ-líké pépţídé, mádé íñ ţhé láb~~~~~~~~~~~~~~~~~~~⦄",
+   "organism": "synthetic_construct",
+   "pdb": "1CGD",
+   "pack": "packs/collagen/peptide/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-1",
+   "name": "⦃çháíñ 1~~~⦄",
+   "short": null,
+   "note": "⦃Íţš pŕólíñéš áñd hýdŕóxýpŕólíñéš; íţš glýçíñéš áŕé çólóúŕéd šépáŕáţélý~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#ef8466"
+  },
+  {
+   "id": "chain-2",
+   "name": "⦃çháíñ 2~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šámé šéqúéñçé, óñé ámíñó áçíd fúŕţhéŕ álóñg~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e9bb45"
+  },
+  {
+   "id": "chain-3",
+   "name": "⦃çháíñ 3~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šámé ágáíñ, óñé móŕé ámíñó áçíd álóñg~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6fbfae"
+  },
+  {
+   "id": "glycines",
+   "name": "⦃glýçíñéš~~~~⦄",
+   "short": null,
+   "note": "⦃Évéŕý ţhíŕd ámíñó áçíd óf éáçh çháíñ: ţhé šmálléšţ óñé, wíţh á šíñglé hýdŕógéñ áţóm áš íţš šídé çháíñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b4c2d9"
+  },
+  {
+   "id": "alanines",
+   "name": "⦃áláñíñéš~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé péŕ çháíñ, íñ pláçé óf á glýçíñé: áláñíñé háš á ÇH₃ gŕóúp whéŕé glýçíñé háš á hýdŕógéñ áţóm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d63384"
+  },
+  {
+   "id": "acetate",
+   "name": "⦃áçéţáţé íóñš~~~~~⦄",
+   "short": null,
+   "note": "⦃Fŕóm ţhé šólúţíóñ ţhé çŕýšţál gŕéw íñ, ñóţ páŕţ óf çóllágéñ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Léñgţh~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chain_count",
+   "fact": "collagen_triple_helix"
+  }
+ ],
+ "facts": {
+  "collagen_most_abundant": {
+   "statement": "⦃Çóllágéñ íš ţhé móšţ ábúñdáñţ pŕóţéíñ íñ áñímálš; íñ húmáñš íţ mákéš úp óñé-ţhíŕd óf ţhé ţóţál pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_triple_helix": {
+   "value": 3,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "⦃Ţhé çóllágéñ ţŕíplé hélíx íš défíñéd bý ţhé šúpéŕçóílíñg óf ţhŕéé pólýpépţídé çháíñš, éáçh íñ á pólýpŕólíñé ÍÍ çóñfóŕmáţíóñ; ţhíš pépţídé, (Pŕó-Hýp-Glý)4-Pŕó-Hýp-Álá-(Pŕó-Hýp-Glý)5, šhówš íţ áţ 1.85 Å ŕéšólúţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
+    "doi": "10.1016/S0969-2126(01)00224-6",
+    "pmid": 8535783
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "lengthwise",
+   "label": "⦃Šlíçéd léñgţhwíšé~~~~~~~⦄"
+  },
+  {
+   "id": "cross-section",
+   "label": "⦃Šlíçé áçŕóšš ţhé hélíx~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţhŕéé çháíñš, óñé ŕópé~~~~~~~~~⦄",
+   "text": "⦃Ţhŕéé çháíñš, {chain-1}, {chain-2} áñd {chain-3}, wíñd áŕóúñd óñé áñóţhéŕ íñţó á ţŕíplé hélíx. Ţhíš módél íš á šhóŕţ píéçé mádé íñ ţhé láb: 30 ámíñó áçídš péŕ çháíñ, ábóúţ 9 ñm lóñg. Á ŕéál çóllágéñ móléçúlé íš ábóúţ 300 ñm lóñg, áñd máñý óf ţhém páçk šídé bý šídé íñţó ţhé fíbŕéš óf škíñ, ţéñdóñ áñd bóñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "glycine-in-the-middle",
+   "view": "cross-section",
+   "lod": 0,
+   "title": "⦃Glýçíñé íñ ţhé míddlé~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé hélíx: ţhé ţhŕéé çháíñš çŕówd ţógéţhéŕ áţ ţhé çéñţŕé, whéŕé ţhéŕé íš ŕóóm óñlý fóŕ ţhé šmálléšţ ámíñó áçíd. Ţháţ íš whý évéŕý ţhíŕd ámíñó áçíd óf éáçh çháíñ íš á {glycines|glýçíñé}, whóšé šídé çháíñ íš á šíñglé hýdŕógéñ áţóm. Hýdŕógéñ bóñdš fŕóm éáçh glýçíñé hóld ţhé ñéxţ çháíñ, whílé pŕólíñéš áñd hýdŕóxýpŕólíñéš šţáý óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "one-swap",
+   "view": "lengthwise",
+   "lod": 0,
+   "title": "⦃Óñé glýçíñé šwáppéd~~~~~~~~⦄",
+   "text": "⦃Šlíçéd léñgţhwíšé, ţhé {glycines} fóŕm á çólúmñ dówñ ţhé çóŕé. Íñ ţhíš láb-mádé pépţídé, óñé glýçíñé íñ éáçh çháíñ wáš šwáppéd fóŕ áñ {alanines|áláñíñé}, whíçh çáŕŕíéš á ÇH₃ gŕóúp whéŕé glýçíñé háš á šíñglé hýdŕógéñ áţóm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ţháţ íš óñé šmáll ÇH₃ gŕóúp péŕ çháíñ. Wháţ dóéš íţ dó ţó ţhé ţŕíplé hélíx?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñóţhíñg: óñé šmáll gŕóúp íš ţóó šmáll ţó máţţéŕ~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé hélíx fállš ápáŕţ íñţó ţhŕéé šépáŕáţé çháíñš~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé hélíx hóldš ţógéţhéŕ, búţ úñţwíšţš á líţţlé ţhéŕé~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé çháíñš ţúŕñ íñţó α-hélíçéš~~~~~~~~~~~~⦄"
+    ],
+    "answer": 2,
+    "reveal": "⦃Íţ hóldš ţógéţhéŕ, búţ úñţwíšţš á líţţlé ţhéŕé: ţhé áláñíñéš áŕé ţóó bíg fóŕ ţhé çŕówdéd çóŕé, áñd wáţéŕ móléçúléš ţáké ţhé pláçé óf šómé hýdŕógéñ bóñdš béţwééñ ţhé çháíñš. Íñ péóplé, múţáţíóñš ţháţ šwáp á šíñglé glýçíñé íñ çóllágéñ áŕé á çáúšé óf bŕíţţlé bóñé díšéášé (óšţéógéñéšíš ímpéŕféçţá).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "525696c1aa3a"
+   }
+  }
+ ]
+}

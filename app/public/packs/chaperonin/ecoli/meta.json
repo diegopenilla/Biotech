@@ -1,0 +1,1340 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "chaperonin/ecoli",
+ "entry": "chaperonin",
+ "variant": "ecoli",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   79.176,
+   -51.615,
+   -5.91
+  ],
+  "source_rotation": [
+   [
+    0.200682,
+    0.979656,
+    -0.000484
+   ],
+   [
+    0.000242,
+    -0.000544,
+    -1.0
+   ],
+   [
+    -0.979656,
+    0.200682,
+    -0.000346
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1AON",
+  "title": "CRYSTAL STRUCTURE OF THE ASYMMETRIC CHAPERONIN COMPLEX GROEL/GROES/(ADP)7",
+  "organism": "escherichia_coli",
+  "method": "x-ray diffraction",
+  "resolution": 3.0,
+  "doi": "10.1038/41944",
+  "citation_title": "The crystal structure of the asymmetric GroEL-GroES-(ADP)7 chaperonin complex.",
+  "journal": "Nature",
+  "year": 1997,
+  "revision_date": "2024-05-22",
+  "sha256": "369bbba2aa95fdd416195074c0f80326ce0f8d6a09bb56c368dfc40cc0154a7f",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1AON",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "nucleotide",
+  "ion",
+  "groel_cis",
+  "groel_trans",
+  "groes"
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "roles": [
+    "groel_cis"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "instances": 7,
+   "atoms": 26656,
+   "residues": 3668,
+   "centroid": [
+    0.04,
+    27.17,
+    -0.09
+   ],
+   "radius": 77.29,
+   "aabb": [
+    [
+     -70.04,
+     -12.97,
+     -70.22
+    ],
+    [
+     72.95,
+     78.1,
+     71.64
+    ]
+   ],
+   "anchors": [
+    [
+     41.75,
+     2.14,
+     -58.25,
+     0.88,
+     -0.05,
+     -0.47
+    ],
+    [
+     -35.57,
+     75.48,
+     42.82,
+     -0.69,
+     0.66,
+     0.29
+    ],
+    [
+     47.61,
+     2.55,
+     52.4,
+     0.35,
+     -0.07,
+     0.93
+    ],
+    [
+     -63.56,
+     -1.64,
+     -25.04,
+     -0.6,
+     -0.51,
+     -0.62
+    ],
+    [
+     41.5,
+     71.81,
+     -4.47,
+     0.42,
+     0.85,
+     0.31
+    ],
+    [
+     -33.48,
+     75.51,
+     -43.96,
+     -0.16,
+     0.66,
+     -0.73
+    ],
+    [
+     -31.31,
+     -4.21,
+     49.1,
+     -0.54,
+     -0.8,
+     0.28
+    ],
+    [
+     -19.32,
+     2.22,
+     -68.76,
+     0.19,
+     -0.06,
+     -0.98
+    ],
+    [
+     70.89,
+     2.28,
+     -4.74,
+     0.94,
+     -0.07,
+     0.32
+    ],
+    [
+     20.05,
+     56.11,
+     55.96,
+     0.6,
+     -0.09,
+     0.79
+    ],
+    [
+     3.19,
+     2.79,
+     -16.27,
+     -0.13,
+     -0.24,
+     0.96
+    ],
+    [
+     17.06,
+     53.5,
+     -58.87,
+     0.22,
+     -0.31,
+     -0.92
+    ]
+   ]
+  },
+  {
+   "id": "trans-ring",
+   "roles": [
+    "groel_trans"
+   ],
+   "chains": [
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "instances": 7,
+   "atoms": 26943,
+   "residues": 3668,
+   "centroid": [
+    -0.03,
+    -44.21,
+    0.08
+   ],
+   "radius": 76.61,
+   "aabb": [
+    [
+     -72.53,
+     -85.1,
+     -71.66
+    ],
+    [
+     73.84,
+     -5.16,
+     74.59
+    ]
+   ],
+   "anchors": [
+    [
+     67.88,
+     -18.8,
+     -18.83,
+     0.81,
+     0.35,
+     -0.48
+    ],
+    [
+     -68.39,
+     -73.3,
+     11.05,
+     -0.61,
+     -0.68,
+     0.41
+    ],
+    [
+     25.46,
+     -74.02,
+     63.76,
+     0.48,
+     -0.72,
+     0.49
+    ],
+    [
+     -23.42,
+     -19.08,
+     -62.86,
+     0.07,
+     0.44,
+     -0.89
+    ],
+    [
+     -25.65,
+     -6.79,
+     47.96,
+     -0.04,
+     -0.34,
+     0.94
+    ],
+    [
+     13.32,
+     -79.23,
+     -22.55,
+     -0.03,
+     -0.89,
+     0.46
+    ],
+    [
+     40.6,
+     -11.97,
+     41.54,
+     -0.19,
+     0.05,
+     0.98
+    ],
+    [
+     -63.88,
+     -15.26,
+     -13.7,
+     -0.62,
+     0.78,
+     -0.02
+    ],
+    [
+     -46.42,
+     -73.97,
+     -46.6,
+     -0.46,
+     -0.84,
+     -0.3
+    ],
+    [
+     65.23,
+     -71.41,
+     16.86,
+     0.44,
+     -0.64,
+     -0.63
+    ],
+    [
+     -33.41,
+     -65.2,
+     61.45,
+     -0.42,
+     -0.08,
+     0.91
+    ],
+    [
+     35.71,
+     -41.49,
+     -63.34,
+     0.69,
+     0.43,
+     -0.59
+    ]
+   ]
+  },
+  {
+   "id": "groes",
+   "roles": [
+    "groes"
+   ],
+   "chains": [
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U"
+   ],
+   "instances": 7,
+   "atoms": 5075,
+   "residues": 679,
+   "centroid": [
+    -0.03,
+    91.6,
+    0.08
+   ],
+   "radius": 54.05,
+   "aabb": [
+    [
+     -51.33,
+     68.34,
+     -51.19
+    ],
+    [
+     49.06,
+     116.18,
+     48.46
+    ]
+   ],
+   "anchors": [
+    [
+     47.18,
+     76.5,
+     16.33,
+     0.63,
+     0.78,
+     -0.01
+    ],
+    [
+     -49.45,
+     76.18,
+     5.65,
+     -0.57,
+     0.77,
+     0.27
+    ],
+    [
+     5.38,
+     76.27,
+     -49.31,
+     -0.2,
+     0.78,
+     -0.59
+    ],
+    [
+     -0.8,
+     110.92,
+     10.25,
+     -0.01,
+     0.99,
+     -0.16
+    ],
+    [
+     -15.3,
+     72.8,
+     41.98,
+     0.6,
+     0.48,
+     0.64
+    ],
+    [
+     30.97,
+     98.41,
+     -19.39,
+     0.88,
+     0.46,
+     -0.14
+    ],
+    [
+     -25.75,
+     98.2,
+     -25.67,
+     -0.37,
+     0.47,
+     -0.8
+    ],
+    [
+     15.08,
+     93.44,
+     37.13,
+     0.48,
+     0.03,
+     0.88
+    ],
+    [
+     1.9,
+     83.11,
+     -14.98,
+     -0.19,
+     -0.73,
+     0.66
+    ],
+    [
+     -18.48,
+     83.04,
+     12.1,
+     0.19,
+     -0.94,
+     -0.27
+    ],
+    [
+     27.53,
+     101.34,
+     9.91,
+     0.56,
+     0.82,
+     0.13
+    ],
+    [
+     -28.14,
+     70.82,
+     -16.18,
+     0.56,
+     0.0,
+     0.83
+    ]
+   ]
+  },
+  {
+   "id": "adp",
+   "roles": [
+    "nucleotide"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "instances": 7,
+   "atoms": 189,
+   "residues": 7,
+   "centroid": [
+    0.01,
+    10.21,
+    -0.11
+   ],
+   "radius": 59.31,
+   "aabb": [
+    [
+     -58.39,
+     4.59,
+     -55.38
+    ],
+    [
+     57.29,
+     15.22,
+     58.7
+    ]
+   ],
+   "anchors": [
+    [
+     45.39,
+     6.78,
+     34.67,
+     0.14,
+     0.42,
+     -0.9
+    ],
+    [
+     -29.04,
+     8.15,
+     -49.56,
+     -0.98,
+     0.16,
+     0.12
+    ],
+    [
+     -43.53,
+     6.5,
+     36.63,
+     0.63,
+     0.53,
+     0.57
+    ],
+    [
+     26.09,
+     10.3,
+     -48.47,
+     -0.44,
+     -0.9,
+     0.05
+    ],
+    [
+     1.46,
+     6.55,
+     56.82,
+     0.86,
+     0.45,
+     -0.24
+    ],
+    [
+     -56.13,
+     6.88,
+     -11.35,
+     0.16,
+     0.36,
+     0.92
+    ],
+    [
+     52.06,
+     12.42,
+     -10.22,
+     -0.28,
+     -0.05,
+     0.96
+    ],
+    [
+     -18.88,
+     13.05,
+     -42.09,
+     -0.33,
+     0.45,
+     -0.83
+    ],
+    [
+     -36.84,
+     13.42,
+     27.76,
+     -0.84,
+     0.45,
+     0.31
+    ],
+    [
+     -1.07,
+     13.42,
+     46.15,
+     -0.08,
+     0.37,
+     0.93
+    ],
+    [
+     -44.95,
+     13.35,
+     -11.26,
+     -0.84,
+     0.3,
+     -0.45
+    ],
+    [
+     35.62,
+     13.55,
+     29.74,
+     0.62,
+     0.49,
+     0.62
+    ]
+   ]
+  },
+  {
+   "id": "magnesium",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "instances": 7,
+   "atoms": 7,
+   "residues": 7,
+   "centroid": [
+    -0.0,
+    14.7,
+    0.02
+   ],
+   "radius": 50.48,
+   "aabb": [
+    [
+     -49.26,
+     12.89,
+     -45.75
+    ],
+    [
+     49.1,
+     16.57,
+     50.31
+    ]
+   ],
+   "anchors": [
+    [
+     -37.87,
+     14.84,
+     30.71,
+     0.08,
+     -0.52,
+     -0.85
+    ],
+    [
+     47.37,
+     14.77,
+     -11.35,
+     -0.2,
+     -0.52,
+     0.83
+    ],
+    [
+     -21.54,
+     14.68,
+     -43.37,
+     0.94,
+     -0.28,
+     0.17
+    ],
+    [
+     0.44,
+     14.63,
+     48.58,
+     -0.74,
+     -0.22,
+     -0.64
+    ],
+    [
+     38.33,
+     14.62,
+     29.84,
+     -0.94,
+     -0.21,
+     0.28
+    ],
+    [
+     20.78,
+     14.64,
+     -44.02,
+     0.38,
+     -0.46,
+     0.8
+    ],
+    [
+     -47.53,
+     14.72,
+     -10.24,
+     0.68,
+     -0.24,
+     -0.7
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "E",
+   "label_id": "E",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "F",
+   "label_id": "F",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "G",
+   "label_id": "G",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "H",
+   "label_id": "H",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "I",
+   "label_id": "I",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "J",
+   "label_id": "J",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "K",
+   "label_id": "K",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "L",
+   "label_id": "L",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "M",
+   "label_id": "M",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "N",
+   "label_id": "N",
+   "entity": "1",
+   "description": "GROEL",
+   "polymer": true,
+   "role": "groel_cis"
+  },
+  {
+   "id": "O",
+   "label_id": "O",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "P",
+   "label_id": "P",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "Q",
+   "label_id": "Q",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "R",
+   "label_id": "R",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "S",
+   "label_id": "S",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "T",
+   "label_id": "T",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "U",
+   "label_id": "U",
+   "entity": "2",
+   "description": "GROEL/GROES COMPLEX",
+   "polymer": true,
+   "role": "groes"
+  },
+  {
+   "id": "A",
+   "label_id": "V",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "W",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "B",
+   "label_id": "X",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "B",
+   "label_id": "Y",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "C",
+   "label_id": "Z",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "C",
+   "label_id": "AA",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "D",
+   "label_id": "BA",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "D",
+   "label_id": "CA",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "E",
+   "label_id": "DA",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "E",
+   "label_id": "EA",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "F",
+   "label_id": "FA",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "F",
+   "label_id": "GA",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  },
+  {
+   "id": "G",
+   "label_id": "HA",
+   "entity": "3",
+   "description": "MAGNESIUM ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "G",
+   "label_id": "IA",
+   "entity": "4",
+   "description": "ADENOSINE-5'-DIPHOSPHATE",
+   "polymer": false,
+   "role": "nucleotide"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 58870,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 8029,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 58870,
+  "exposed_atoms": 29854,
+  "residues": 8029,
+  "chains": 35
+ },
+ "measures": {
+  "height": {
+   "value": 201.3,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 146.4,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -85.1,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 116.2,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 117.2,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "groel_subunits": {
+   "value": 14,
+   "unit": "count",
+   "method": "chains in ['cis-ring', 'trans-ring']"
+  },
+  "groes_subunits": {
+   "value": 7,
+   "unit": "count",
+   "method": "chains in groes"
+  },
+  "adp_bound": {
+   "value": 7,
+   "unit": "count",
+   "method": "chains in adp"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    0.653,
+    15.541,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.073
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "chamber",
+   "kind": "slice",
+   "target": [
+    0.19,
+    8.0,
+    2.127
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    150.02,
+    151.698
+   ],
+   "clip": [
+    0.0,
+    -1.0,
+    0.0,
+    -8.0
+   ],
+   "ink": "ink/chamber.svg"
+  },
+  {
+   "id": "halves",
+   "kind": "slice",
+   "target": [
+    0.653,
+    15.541,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.073
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ink": "ink/halves.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    0.653,
+    15.541,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.073
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -0.57,
+    15.541,
+    0.57
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    157.634
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    15.541,
+    1.466
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    157.941
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.908,
+    15.541,
+    0.908
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.831
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    0.653,
+    15.541,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.073
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -0.57,
+    15.541,
+    0.57
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    157.634
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    15.541,
+    1.466
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    157.941
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.908,
+    15.541,
+    0.908
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    217.387,
+    158.831
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/chamber.svg": "3848761a00facd3eacf28ede64256f2e77358dfbdf31a902e3397a07c37ac76d",
+  "ink/halves.svg": "a225a2ac160feac53191f23d07ef2a2dcdd104c4255ed2c853690ea9594b4dd4",
+  "ink/orbit-0.svg": "eaee9ab3639dd488a246a774264d8e7f21b9bb99a21150f41257320af4634651",
+  "ink/orbit-1.svg": "8c62a4466fff12a2528bee188726b6efeb597ae0daebc2e8625cbd2cbee41bda",
+  "ink/orbit-2.svg": "1d8da394841e7feed8d2cd47ebaecd23ceb69de50f0cae7bbbd76c1ba86c9ecf",
+  "ink/orbit-3.svg": "5e255b3564b9fd1c4ffb563dba216c853a08905e71ca596da9e1e921f10fccbd",
+  "ink/orbit-4.svg": "f5d1d2a56d51c734531ee4c467b88bdd9e780110a2978040a25b134550974eb4",
+  "ink/orbit-5.svg": "753ac92b4296a405c8f78b967694bc58120fa48ac7455c2f017bc6068cc5a342",
+  "ink/orbit-6.svg": "6e175e95816b35e0c16b9afc4a974cd8811d38968fa5755a32243a875dff0897",
+  "ink/orbit-7.svg": "eb8fcf7c8357867fc7cda0e63538addc3783cc2f80ed8ab44eaf71816e20ea9c",
+  "ink/side.svg": "cdcab3f7b5bd285fd47b8bd299e5df86ade3fb716b1d8eb1a46d7ddaba35479f",
+  "l0.spk": "b3b61480aec69ef829156fa221e57c314cb9c1d62b8e15106d6ebd58e5b43ac6",
+  "l1.spk": "352ea4bae51b9c6462751b281dbb27a01d9119b1e9eb49167fc6f8bb89808c20"
+ }
+}

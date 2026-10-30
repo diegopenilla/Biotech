@@ -1,0 +1,59 @@
+title: Collagène
+subtitle: La protéine en forme de corde de la peau, des tendons et des os
+habitat: Entre les cellules de la peau, des tendons, des os et du cartilage
+wonder:
+  text: 'Le collagène est la protéine la plus courante chez les animaux : environ un tiers de toutes les protéines de votre corps.'
+variants:
+  peptide:
+    label: Un court peptide semblable au collagène, fabriqué en laboratoire
+views:
+  side:
+    label: Vue de côté
+  lengthwise:
+    label: Coupe dans la longueur
+  cross-section:
+    label: Coupe en travers de l’hélice
+parts:
+  chain-1:
+    name: chaîne 1
+    note: Ses prolines et hydroxyprolines ; ses glycines sont colorées à part
+  chain-2:
+    name: chaîne 2
+    note: La même séquence, décalée d’un acide aminé
+  chain-3:
+    name: chaîne 3
+    note: La même encore, décalée d’un acide aminé de plus
+  glycines:
+    name: glycines
+    note: 'Un acide aminé sur trois dans chaque chaîne : le plus petit, avec un seul atome d’hydrogène pour chaîne latérale'
+  alanines:
+    name: alanines
+    note: 'Une par chaîne, à la place d’une glycine : l’alanine porte un groupe CH₃ là où la glycine a un atome d’hydrogène'
+  acetate:
+    name: ions acétate
+    note: Issus de la solution où le cristal a poussé ; ils ne font pas partie du collagène
+stats:
+  height:
+    label: Longueur
+  width:
+    label: Largeur
+  chain_count:
+    label: Chaînes
+tour:
+  three-chains:
+    title: Trois chaînes, une corde
+    text: 'Trois chaînes, la {chain-1}, la {chain-2} et la {chain-3}, s’enroulent les unes autour des autres en une triple hélice. Ce modèle est un court morceau fabriqué en laboratoire : 30 acides aminés par chaîne et environ 9 nm de long. Une vraie molécule de collagène mesure environ 300 nm, et beaucoup d’entre elles s’alignent côte à côte dans les fibres de la peau, des tendons et des os.'
+  glycine-in-the-middle:
+    title: La glycine au centre
+    text: Coupées en travers de l’hélice, les trois chaînes se serrent au centre, où seul le plus petit acide aminé a sa place. Voilà pourquoi un acide aminé sur trois dans chaque chaîne est une {glycines|glycine}, dont la chaîne latérale est un seul atome d’hydrogène. Les liaisons hydrogène de chaque glycine retiennent la chaîne voisine, tandis que les prolines et les hydroxyprolines restent à l’extérieur.
+  one-swap:
+    title: Une glycine remplacée
+    text: Coupées dans la longueur, les {glycines} forment une colonne au cœur de l’hélice. Dans ce peptide fabriqué en laboratoire, une glycine de chaque chaîne a été remplacée par une {alanines|alanine}, qui porte un groupe CH₃ là où la glycine n’a qu’un atome d’hydrogène.
+    predict:
+      question: Ce n’est qu’un petit groupe CH₃ par chaîne. Quel effet a-t-il sur la triple hélice ?
+      options:
+      - 'Aucun : un si petit groupe ne peut rien changer'
+      - L’hélice se défait en trois chaînes séparées
+      - L’hélice tient, mais se détord un peu à cet endroit
+      - Les chaînes deviennent des hélices α
+      reveal: 'Elle tient, mais se détord un peu à cet endroit : les alanines sont trop grosses pour le cœur serré, et des molécules d’eau prennent la place de certaines liaisons hydrogène entre les chaînes. Chez l’humain, les mutations qui remplacent une seule glycine du collagène sont une cause de la maladie des os de verre (ostéogenèse imparfaite).'

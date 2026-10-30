@@ -1,0 +1,197 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "collagen",
+ "number": 101,
+ "title": "Collagen",
+ "subtitle": "The rope-like protein of skin, tendons and bones",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "Collagen is the most common protein in animals: about a third of all the protein in your body.",
+  "fact": "collagen_most_abundant"
+ },
+ "habitat": "Between the cells of skin, tendon, bone and cartilage",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozyme",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Amyloid fibril",
+   "status": "available"
+  }
+ ],
+ "default_variant": "peptide",
+ "variants": [
+  {
+   "id": "peptide",
+   "label": "A short collagen-like peptide, made in the lab",
+   "organism": "synthetic_construct",
+   "pdb": "1CGD",
+   "pack": "packs/collagen/peptide/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-1",
+   "name": "chain 1",
+   "short": null,
+   "note": "Its prolines and hydroxyprolines; its glycines are coloured separately",
+   "label": true,
+   "color": "#ef8466"
+  },
+  {
+   "id": "chain-2",
+   "name": "chain 2",
+   "short": null,
+   "note": "The same sequence, one amino acid further along",
+   "label": true,
+   "color": "#e9bb45"
+  },
+  {
+   "id": "chain-3",
+   "name": "chain 3",
+   "short": null,
+   "note": "The same again, one more amino acid along",
+   "label": true,
+   "color": "#6fbfae"
+  },
+  {
+   "id": "glycines",
+   "name": "glycines",
+   "short": null,
+   "note": "Every third amino acid of each chain: the smallest one, with a single hydrogen atom as its side chain",
+   "label": true,
+   "color": "#b4c2d9"
+  },
+  {
+   "id": "alanines",
+   "name": "alanines",
+   "short": null,
+   "note": "One per chain, in place of a glycine: alanine has a CH₃ group where glycine has a hydrogen atom",
+   "label": true,
+   "color": "#d63384"
+  },
+  {
+   "id": "acetate",
+   "name": "acetate ions",
+   "short": null,
+   "note": "From the solution the crystal grew in, not part of collagen",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Length",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chains",
+   "measure": "chain_count",
+   "fact": "collagen_triple_helix"
+  }
+ ],
+ "facts": {
+  "collagen_most_abundant": {
+   "statement": "Collagen is the most abundant protein in animals; in humans it makes up one-third of the total protein.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_triple_helix": {
+   "value": 3,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "The collagen triple helix is defined by the supercoiling of three polypeptide chains, each in a polyproline II conformation; this peptide, (Pro-Hyp-Gly)4-Pro-Hyp-Ala-(Pro-Hyp-Gly)5, shows it at 1.85 Å resolution.",
+   "source": {
+    "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
+    "doi": "10.1016/S0969-2126(01)00224-6",
+    "pmid": 8535783
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "lengthwise",
+   "label": "Sliced lengthwise"
+  },
+  {
+   "id": "cross-section",
+   "label": "Slice across the helix"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Three chains, one rope",
+   "text": "Three chains, {chain-1}, {chain-2} and {chain-3}, wind around one another into a triple helix. This model is a short piece made in the lab: 30 amino acids per chain, about 9 nm long. A real collagen molecule is about 300 nm long, and many of them pack side by side into the fibres of skin, tendon and bone."
+  },
+  {
+   "id": "glycine-in-the-middle",
+   "view": "cross-section",
+   "lod": 0,
+   "title": "Glycine in the middle",
+   "text": "Sliced across the helix: the three chains crowd together at the centre, where there is room only for the smallest amino acid. That is why every third amino acid of each chain is a {glycines|glycine}, whose side chain is a single hydrogen atom. Hydrogen bonds from each glycine hold the next chain, while prolines and hydroxyprolines stay outside."
+  },
+  {
+   "id": "one-swap",
+   "view": "lengthwise",
+   "lod": 0,
+   "title": "One glycine swapped",
+   "text": "Sliced lengthwise, the {glycines} form a column down the core. In this lab-made peptide, one glycine in each chain was swapped for an {alanines|alanine}, which carries a CH₃ group where glycine has a single hydrogen atom.",
+   "predict": {
+    "question": "That is one small CH₃ group per chain. What does it do to the triple helix?",
+    "options": [
+     "Nothing: one small group is too small to matter",
+     "The helix falls apart into three separate chains",
+     "The helix holds together, but untwists a little there",
+     "The chains turn into α-helices"
+    ],
+    "answer": 2,
+    "reveal": "It holds together, but untwists a little there: the alanines are too big for the crowded core, and water molecules take the place of some hydrogen bonds between the chains. In people, mutations that swap a single glycine in collagen are a cause of brittle bone disease (osteogenesis imperfecta).",
+    "key": "525696c1aa3a"
+   }
+  }
+ ]
+}

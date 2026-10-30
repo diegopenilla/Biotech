@@ -1,0 +1,48 @@
+title: Fibrille amyloïde
+subtitle: Des protéines mal repliées empilées en une fibre, comme dans la maladie d’Alzheimer
+habitat: Plaques entre les neurones du cerveau, dans la maladie d’Alzheimer
+wonder:
+  text: Des protéines sans aucun lien, dans des maladies très différentes, s’empilent toutes dans ce même cœur en β croisé.
+variants:
+  human:
+    label: Aβ42 humain, fibrilles formées en laboratoire
+views:
+  oblique:
+    label: Vue de côté
+  down-the-fibril:
+    label: Dans l’axe de la fibrille
+  ladder:
+    label: Coupe le long d’un feuillet
+parts:
+  strand-1:
+    name: brin β 1
+    note: Résidus 18 à 26 de chaque molécule
+  turn:
+    name: coude
+    note: Résidus 27 à 30, là où chaque chaîne se replie
+  strand-2:
+    name: brin β 2
+    note: Résidus 31 à 42 de chaque molécule
+stats:
+  height:
+    label: Hauteur
+  molecules:
+    label: Molécules d’Aβ
+tour:
+  five-molecules:
+    title: Cinq molécules empilées
+    text: 'Voici un court morceau de fibrille amyloïde : cinq molécules de peptide β-amyloïde (Aβ42), empilées les unes sur les autres. Chacune forme {strand-1|un brin β}, un {turn|coude}, puis {strand-2|un second brin β}. Dans le cerveau, des fibrilles bien plus longues comme celle-ci s’accumulent dans les plaques de la maladie d’Alzheimer.'
+    predict:
+      question: D’où vient l’Aβ qui forme ces fibrilles ?
+      options:
+      - De microbes qui infectent le cerveau
+      - D’une protéine normale que les cellules de chacun fabriquent
+      - Seulement d’une mutation chez les personnes atteintes d’Alzheimer
+      - De l’alimentation
+      reveal: De cellules normales, tous les jours. L’Aβ est un court fragment découpé dans une protéine plus grande de la membrane cellulaire (l’APP), et les cellules saines en libèrent en permanence. La maladie est liée à l’empilement de ces fragments en fibrilles comme celle-ci, au lieu qu’ils restent dissous.
+  a-flat-u:
+    title: Un U à plat
+    text: 'Vue dans l’axe de la fibrille, chaque molécule est couchée à plat, repliée en U : le {strand-1}, un {turn}, puis le {strand-2}. Seuls les résidus 17 à 42 sont dessinés : le début de chaque chaîne bouge trop pour être fixé.'
+  cross-beta:
+    title: Le cœur en β croisé
+    text: 'Coupés le long d’un feuillet, les {strand-2|seconds brins} des cinq molécules sont côte à côte comme les barreaux d’une échelle, à moins d’un demi-nanomètre les uns des autres. Des liaisons hydrogène relient chaque brin à ceux du dessus et du dessous : les brins forment ainsi deux feuillets qui suivent toute la longueur de la fibrille, tandis que chaque brin la traverse. C’est le cœur en β croisé.'

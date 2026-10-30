@@ -1,0 +1,197 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "collagen",
+ "number": 101,
+ "title": "Colágeno",
+ "subtitle": "La proteína en forma de cuerda de la piel, los tendones y los huesos",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "El colágeno es la proteína más común de los animales: cerca de un tercio de todas las proteínas de tu cuerpo.",
+  "fact": "collagen_most_abundant"
+ },
+ "habitat": "Entre las células de la piel, los tendones, los huesos y el cartílago",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lisozima",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Fibrilla amiloide",
+   "status": "available"
+  }
+ ],
+ "default_variant": "peptide",
+ "variants": [
+  {
+   "id": "peptide",
+   "label": "Un péptido corto parecido al colágeno, hecho en el laboratorio",
+   "organism": "synthetic_construct",
+   "pdb": "1CGD",
+   "pack": "packs/collagen/peptide/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-1",
+   "name": "cadena 1",
+   "short": null,
+   "note": "Sus prolinas e hidroxiprolinas; sus glicinas van en otro color",
+   "label": true,
+   "color": "#ef8466"
+  },
+  {
+   "id": "chain-2",
+   "name": "cadena 2",
+   "short": null,
+   "note": "La misma secuencia, desplazada un aminoácido",
+   "label": true,
+   "color": "#e9bb45"
+  },
+  {
+   "id": "chain-3",
+   "name": "cadena 3",
+   "short": null,
+   "note": "La misma otra vez, desplazada un aminoácido más",
+   "label": true,
+   "color": "#6fbfae"
+  },
+  {
+   "id": "glycines",
+   "name": "glicinas",
+   "short": null,
+   "note": "Uno de cada tres aminoácidos de cada cadena: el más pequeño, con un solo átomo de hidrógeno como cadena lateral",
+   "label": true,
+   "color": "#b4c2d9"
+  },
+  {
+   "id": "alanines",
+   "name": "alaninas",
+   "short": null,
+   "note": "Una por cadena, en lugar de una glicina: la alanina tiene un grupo CH₃ donde la glicina tiene un átomo de hidrógeno",
+   "label": true,
+   "color": "#d63384"
+  },
+  {
+   "id": "acetate",
+   "name": "iones acetato",
+   "short": null,
+   "note": "De la solución en la que creció el cristal; no forman parte del colágeno",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Longitud",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Cadenas",
+   "measure": "chain_count",
+   "fact": "collagen_triple_helix"
+  }
+ ],
+ "facts": {
+  "collagen_most_abundant": {
+   "statement": "El colágeno es la proteína más abundante de los animales; en los seres humanos constituye un tercio de las proteínas totales.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_triple_helix": {
+   "value": 3,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "La triple hélice del colágeno se define por el superenrollamiento de tres cadenas polipeptídicas, cada una en conformación de poliprolina II; este péptido, (Pro-Hyp-Gly)4-Pro-Hyp-Ala-(Pro-Hyp-Gly)5, la muestra a 1,85 Å de resolución.",
+   "source": {
+    "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
+    "doi": "10.1016/S0969-2126(01)00224-6",
+    "pmid": 8535783
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "lengthwise",
+   "label": "Corte a lo largo"
+  },
+  {
+   "id": "cross-section",
+   "label": "Corte transversal de la hélice"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Tres cadenas, una cuerda",
+   "text": "Tres cadenas, la {chain-1}, la {chain-2} y la {chain-3}, se enrollan unas alrededor de otras y forman una triple hélice. Este modelo es un trozo corto hecho en el laboratorio: 30 aminoácidos por cadena y unos 9 nm de largo. Una molécula de colágeno real mide unos 300 nm, y muchas de ellas se empaquetan lado a lado en las fibras de la piel, los tendones y los huesos."
+  },
+  {
+   "id": "glycine-in-the-middle",
+   "view": "cross-section",
+   "lod": 0,
+   "title": "Glicina en el centro",
+   "text": "En un corte transversal de la hélice, las tres cadenas se aprietan en el centro, donde solo cabe el aminoácido más pequeño. Por eso uno de cada tres aminoácidos de cada cadena es una {glycines|glicina}, cuya cadena lateral es un solo átomo de hidrógeno. Los puentes de hidrógeno de cada glicina sujetan a la cadena vecina, mientras las prolinas y las hidroxiprolinas quedan fuera."
+  },
+  {
+   "id": "one-swap",
+   "view": "lengthwise",
+   "lod": 0,
+   "title": "Una glicina cambiada",
+   "text": "En un corte a lo largo, las {glycines} forman una columna por el centro. En este péptido hecho en el laboratorio, una glicina de cada cadena se cambió por una {alanines|alanina}, que lleva un grupo CH₃ donde la glicina tiene un solo átomo de hidrógeno.",
+   "predict": {
+    "question": "Es un pequeño grupo CH₃ por cadena. ¿Qué le hace a la triple hélice?",
+    "options": [
+     "Nada: un grupo tan pequeño no puede importar",
+     "La hélice se deshace en tres cadenas sueltas",
+     "La hélice se mantiene, pero ahí se desenrolla un poco",
+     "Las cadenas se convierten en hélices α"
+    ],
+    "answer": 2,
+    "reveal": "Se mantiene, pero ahí se desenrolla un poco: las alaninas son demasiado grandes para el centro apretado, y unas moléculas de agua ocupan el lugar de algunos puentes de hidrógeno entre las cadenas. En las personas, las mutaciones que cambian una sola glicina del colágeno son una causa de la enfermedad de los huesos de cristal (osteogénesis imperfecta).",
+    "key": "525696c1aa3a"
+   }
+  }
+ ]
+}

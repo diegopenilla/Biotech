@@ -1,0 +1,197 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "collagen",
+ "number": 101,
+ "title": "Kollagen",
+ "subtitle": "Das seilartige Protein von Haut, Sehnen und Knochen",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Kollagen ist das häufigste Protein der Tiere: etwa ein Drittel aller Proteine in deinem Körper.",
+  "fact": "collagen_most_abundant"
+ },
+ "habitat": "Zwischen den Zellen von Haut, Sehnen, Knochen und Knorpel",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozym",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Amyloidfibrille",
+   "status": "available"
+  }
+ ],
+ "default_variant": "peptide",
+ "variants": [
+  {
+   "id": "peptide",
+   "label": "Ein kurzes kollagenähnliches Peptid aus dem Labor",
+   "organism": "synthetic_construct",
+   "pdb": "1CGD",
+   "pack": "packs/collagen/peptide/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-1",
+   "name": "Kette 1",
+   "short": null,
+   "note": "Ihre Proline und Hydroxyproline; ihre Glycine sind gesondert gefärbt",
+   "label": true,
+   "color": "#ef8466"
+  },
+  {
+   "id": "chain-2",
+   "name": "Kette 2",
+   "short": null,
+   "note": "Dieselbe Sequenz, um eine Aminosäure versetzt",
+   "label": true,
+   "color": "#e9bb45"
+  },
+  {
+   "id": "chain-3",
+   "name": "Kette 3",
+   "short": null,
+   "note": "Noch einmal dieselbe, um eine weitere Aminosäure versetzt",
+   "label": true,
+   "color": "#6fbfae"
+  },
+  {
+   "id": "glycines",
+   "name": "Glycine",
+   "short": null,
+   "note": "Jede dritte Aminosäure jeder Kette: die kleinste, mit einem einzigen Wasserstoffatom als Seitenkette",
+   "label": true,
+   "color": "#b4c2d9"
+  },
+  {
+   "id": "alanines",
+   "name": "Alanine",
+   "short": null,
+   "note": "Eines pro Kette, anstelle eines Glycins: Alanin hat eine CH₃-Gruppe, wo Glycin ein Wasserstoffatom hat",
+   "label": true,
+   "color": "#d63384"
+  },
+  {
+   "id": "acetate",
+   "name": "Acetat-Ionen",
+   "short": null,
+   "note": "Aus der Lösung, in der der Kristall wuchs; kein Teil des Kollagens",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Länge",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Ketten",
+   "measure": "chain_count",
+   "fact": "collagen_triple_helix"
+  }
+ ],
+ "facts": {
+  "collagen_most_abundant": {
+   "statement": "Kollagen ist das häufigste Protein der Tiere; beim Menschen macht es ein Drittel des gesamten Proteins aus.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_triple_helix": {
+   "value": 3,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "Die Tripelhelix des Kollagens ist durch die Superhelix aus drei Polypeptidketten definiert, jede in Polyprolin-II-Konformation; dieses Peptid, (Pro-Hyp-Gly)4-Pro-Hyp-Ala-(Pro-Hyp-Gly)5, zeigt sie bei 1,85 Å Auflösung.",
+   "source": {
+    "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
+    "doi": "10.1016/S0969-2126(01)00224-6",
+    "pmid": 8535783
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "lengthwise",
+   "label": "Längsschnitt"
+  },
+  {
+   "id": "cross-section",
+   "label": "Querschnitt durch die Helix"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Drei Ketten, ein Seil",
+   "text": "Drei Ketten, {chain-1}, {chain-2} und {chain-3}, winden sich umeinander zu einer Tripelhelix. Dieses Modell ist ein kurzes Stück aus dem Labor: 30 Aminosäuren pro Kette, etwa 9 nm lang. Ein echtes Kollagenmolekül ist etwa 300 nm lang, und viele davon lagern sich Seite an Seite zu den Fasern von Haut, Sehnen und Knochen zusammen."
+  },
+  {
+   "id": "glycine-in-the-middle",
+   "view": "cross-section",
+   "lod": 0,
+   "title": "Glycin in der Mitte",
+   "text": "Quer durch die Helix geschnitten: Die drei Ketten drängen sich in der Mitte zusammen, wo nur die kleinste Aminosäure Platz hat. Deshalb ist jede dritte Aminosäure jeder Kette ein {glycines|Glycin}, dessen Seitenkette ein einziges Wasserstoffatom ist. Wasserstoffbrücken von jedem Glycin halten die Nachbarkette fest, während Proline und Hydroxyproline außen bleiben."
+  },
+  {
+   "id": "one-swap",
+   "view": "lengthwise",
+   "lod": 0,
+   "title": "Ein Glycin ausgetauscht",
+   "text": "Im Längsschnitt bilden die {glycines} eine Säule durch den Kern. In diesem Peptid aus dem Labor wurde in jeder Kette ein Glycin gegen ein {alanines|Alanin} ausgetauscht, das eine CH₃-Gruppe trägt, wo Glycin nur ein Wasserstoffatom hat.",
+   "predict": {
+    "question": "Das ist nur eine kleine CH₃-Gruppe pro Kette. Was bewirkt sie in der Tripelhelix?",
+    "options": [
+     "Nichts: Eine so kleine Gruppe spielt keine Rolle",
+     "Die Helix zerfällt in drei einzelne Ketten",
+     "Die Helix hält, dreht sich dort aber ein wenig auf",
+     "Die Ketten werden zu α-Helices"
+    ],
+    "answer": 2,
+    "reveal": "Sie hält, dreht sich dort aber ein wenig auf: Die Alanine sind zu groß für den engen Kern, und Wassermoleküle nehmen den Platz einiger Wasserstoffbrücken zwischen den Ketten ein. Beim Menschen sind Mutationen, die ein einziges Glycin im Kollagen austauschen, eine Ursache der Glasknochenkrankheit (Osteogenesis imperfecta).",
+    "key": "525696c1aa3a"
+   }
+  }
+ ]
+}

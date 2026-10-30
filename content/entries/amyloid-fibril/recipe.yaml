@@ -1,0 +1,40 @@
+entry: amyloid-fibril
+
+variants:
+  # Aβ(1–42) fibril (Lührs et al. 2005), five molecules A–E stacked along the fibril axis. An NMR
+  # ensemble of 10 models: the pipeline reads model 1, which the mmCIF names as the representative
+  # conformer (fewest restraint violations). Residues 1–16 are disordered and not in the model;
+  # Leu17–Ala42 are. Hydrogens (deposited for NMR) are dropped like any others.
+  - { id: human, pdb: 2BEG, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'amyloid beta', role: abeta_strand_1 }
+
+# One entity, so the parts set their own colours by residue number, in all five molecules:
+# β1 = 18–26 and β2 = 31–42 (Lührs 2005), with Leu17 kept with β1 and 27–30 as the turn.
+parts:
+  - { id: strand-1, roles: [abeta_strand_1], residues: [17, 26] }
+  - { id: turn, roles: [abeta_strand_1], residues: [27, 30], role: abeta_turn }
+  - { id: strand-2, roles: [abeta_strand_1], residues: [31, 42], role: abeta_strand_2 }
+
+# Origin at the centroid; +Y from the turns towards the strands, so each molecule stands as an
+# upright U. The molecules (A to E) then stack about 4.6 Å apart along (0.89, 0, 0.45): the
+# fibril axis lies across the view, and the two sheets sit about 11 Å apart along (-0.45, 0, 0.89).
+frame:
+  strategy: principal
+  up_from: [turn]
+  up_toward: [strand-1, strand-2]
+
+measures:
+  molecules: { count_instances: [strand-1, turn, strand-2] }
+
+views:
+  # Three-quarter view of the β2 sheet's face, with the fibril axis across the page.
+  - { id: oblique, label: "Side", kind: elevation, direction: [0.312, 0, 0.950], up: [0, 1, 0] }
+  # Down the fibril axis: the top molecule's U hides the four below it.
+  - { id: down-the-fibril, label: "Down the fibril", kind: elevation, direction: [0.892, 0, 0.451], up: [0, 1, 0] }
+  # Cut along the β2 sheet (its backbone lies near 5.5 Å along the normal): the strands of the
+  # five molecules stand side by side.
+  - { id: ladder, label: "Slice along a sheet", kind: slice, normal: [-0.451, 0, 0.892], through: { y: 3.5 }, depth: 20 }
+
+orbit: { steps: 8 }

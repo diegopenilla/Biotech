@@ -1,0 +1,59 @@
+title: Chaperonin
+subtitle: Ein Fass mit Deckel, in dem sich neue Proteine geschützt falten
+habitat: In E.-coli-Bakterien · Verwandte arbeiten in deinen Mitochondrien
+wonder:
+  text: Ohne diese Maschine können E.-coli-Bakterien nicht wachsen, bei keiner Temperatur.
+variants:
+  ecoli:
+    label: GroEL aus E. coli, mit GroES-Deckel
+views:
+  side:
+    label: Seitenansicht
+  chamber:
+    label: Von unten in die Kammer
+  halves:
+    label: Halbiert
+parts:
+  cis-ring:
+    name: cis-Ring
+    note: 'Der GroEL-Ring mit dem GroES-Deckel: sieben Untereinheiten rund um die Faltungskammer'
+  trans-ring:
+    name: trans-Ring
+    note: Der andere GroEL-Ring, offen und ohne Deckel
+  groes:
+    name: GroES-Deckel
+    short: GroES
+    note: Ein kleinerer Ring aus sieben Untereinheiten, der den cis-Ring abdeckt
+  adp:
+    name: ADP
+    note: Eines in der ATP-Bindestelle jeder cis-Untereinheit
+  magnesium:
+    name: Magnesium-Ionen
+    note: Eines bei jedem ADP
+stats:
+  height:
+    label: Höhe
+  groel_subunits:
+    label: GroEL-Untereinheiten
+  groes_subunits:
+    label: GroES-Untereinheiten
+  adp_bound:
+    label: Gebundenes ADP
+tour:
+  two-rings:
+    title: Zwei Ringe und ein Deckel
+    text: 'GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP.'
+  folding-chamber:
+    title: Die Faltungskammer
+    text: 'Quer geschnitten und von unten gesehen, ohne den trans-Ring: Wir blicken hinauf in den {cis-ring}, dessen sieben Untereinheiten die Faltungskammer unter dem {groes} umgeben. Wenn GroES bindet, heben und drehen sich die oberen Teile der Untereinheiten; das verdoppelt das Volumen der Kammer und kleidet sie mit wasserliebenden Gruppen aus. Eine einzelne ungefaltete Proteinkette, die hier eingeschlossen ist, kann sich falten, fern von anderen Ketten, mit denen sie verklumpen könnte.'
+    predict:
+      question: In dieser Kammer faltet sich eine Proteinkette in ihre Arbeitsform. Woher stammt die Information für diese Form?
+      options:
+      - Von GroEL, das die Kette wie eine Gussform formt
+      - Aus der eigenen Aminosäuresequenz der Kette
+      - Vom GroES-Deckel
+      - Vom ADP
+      reveal: 'Aus der eigenen Aminosäuresequenz der Kette. Christian Anfinsen zeigte, dass sich ein entfaltetes Protein im Reagenzglas von selbst wieder falten kann: Die Sequenz enthält die Information für seine endgültige Form. GroEL formt die Kette nicht; es bietet ihr einen geschützten Ort zum Falten, fern von anderen ungefalteten Ketten, an denen sie haften bleiben könnte.'
+  the-open-ring:
+    title: Der offene Ring
+    text: 'Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet.'

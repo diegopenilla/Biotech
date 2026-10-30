@@ -1,0 +1,53 @@
+title: Lysozyme
+subtitle: Une enzyme qui perce la paroi des bactéries
+habitat: Blanc d’œuf · et, chez l’humain, larmes et salive
+wonder:
+  text: Le lysozyme est la première enzyme dont on a vu la forme en 3D, en 1965.
+variants:
+  hen:
+    label: Blanc d’œuf de poule
+views:
+  front:
+    label: Dans la fente
+  bridges:
+    label: Coupe par les ponts
+  cleft-slice:
+    label: Coupe à travers la fente
+parts:
+  chain:
+    name: chaîne du lysozyme
+    note: Une seule chaîne de 129 acides aminés
+  cysteines:
+    name: cystéines
+    note: Huit cystéines, reliées deux à deux par quatre ponts disulfure
+  glu35:
+    name: glutamate 35
+    short: Glu35
+    note: 'Un acide dans la fente : il cède un proton à la liaison à couper'
+  asp52:
+    name: aspartate 52
+    short: Asp52
+    note: Un acide sur la paroi opposée de la fente
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+tour:
+  one-chain:
+    title: Une chaîne, une fente
+    text: Le lysozyme est une seule {chain|chaîne} de 129 acides aminés, repliée en une forme compacte creusée d’une fente profonde. La paroi d’une bactérie est tissée de longues chaînes de sucres, et l’une d’elles se loge le long de la fente. Au fond attendent deux acides aminés acides, le {glu35} et l’{asp52}.
+  four-bridges:
+    title: Quatre ponts
+    text: 'Ouverte par une coupe, la protéine repliée montre ses {cysteines} en jaune. Leurs atomes de soufre s’unissent deux à deux et forment quatre ponts disulfure : des liaisons covalentes solides qui aident la chaîne repliée à garder sa forme.'
+    predict:
+      question: La cystéine 6, près du début de la chaîne, est reliée par un pont à une autre cystéine. Où se trouve sa partenaire le long de la chaîne ?
+      options:
+      - En position 7, juste à côté
+      - En position 30, la cystéine suivante sur la chaîne
+      - En position 127, près de l’autre bout de la chaîne
+      - Sur une autre molécule de lysozyme
+      reveal: 'En position 127, près de l’autre bout. Le repliement rapproche des acides aminés très éloignés le long de la chaîne : cet agencement en 3D est la structure tertiaire de la protéine. Les autres ponts relient 30 à 115, 64 à 80 et 76 à 94.'
+  the-cut:
+    title: Comment il coupe
+    text: 'Coupé à travers la fente : le {glu35} et l’{asp52} sont sur des parois opposées, à moins d’un nanomètre l’un de l’autre. Entre eux se trouve la liaison qui unit deux sucres de la paroi. Glu35 cède un proton à cette liaison, Asp52 se lie un instant au sucre, puis l’eau achève la coupure. Une bactérie dont la paroi est assez coupée peut éclater.'

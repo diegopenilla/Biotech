@@ -1,0 +1,164 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "Lisozima",
+ "subtitle": "Uma enzima que corta a parede das bactérias",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "A lisozima foi a primeira enzima a ter a sua forma 3D revelada, em 1965.",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "Clara do ovo · e, nas pessoas, lágrimas e saliva",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Mioglobina",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonina",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Clara de ovo de galinha",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "cadeia da lisozima",
+   "short": null,
+   "note": "Uma única cadeia de 129 aminoácidos",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "cisteínas",
+   "short": null,
+   "note": "Oito cisteínas, unidas aos pares por quatro pontes dissulfeto",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamato 35",
+   "short": "Glu35",
+   "note": "Um ácido na fenda: doa um próton à ligação que vai ser cortada",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartato 52",
+   "short": "Asp52",
+   "note": "Um ácido na parede oposta da fenda",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "A lisozima da clara do ovo de galinha foi a primeira enzima cuja estrutura tridimensional foi determinada por difração de raios X (Blake e colaboradores, 1965, com resolução de 2 Å).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Para dentro da fenda"
+  },
+  {
+   "id": "bridges",
+   "label": "Corte pelas pontes"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Corte através da fenda"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "Uma cadeia, uma fenda",
+   "text": "A lisozima é uma única {chain} de 129 aminoácidos, dobrada numa forma compacta com uma fenda funda que atravessa a sua face. A parede de uma bactéria é tecida com longas cadeias de açúcares, e uma dessas cadeias se encaixa ao longo da fenda. No fundo esperam dois aminoácidos ácidos, o {glu35} e o {asp52}."
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "Quatro pontes",
+   "text": "Aberta por um corte, a proteína dobrada mostra as suas {cysteines} em amarelo. Os átomos de enxofre delas se unem aos pares e formam quatro pontes dissulfeto: ligações covalentes fortes que ajudam a cadeia dobrada a manter a sua forma.",
+   "predict": {
+    "question": "A cisteína 6, perto do início da cadeia, está ligada por uma ponte a outra cisteína. Em que ponto da cadeia fica a sua parceira?",
+    "options": [
+     "Na posição 7, logo ao lado",
+     "Na posição 30, a próxima cisteína da cadeia",
+     "Na posição 127, perto da outra ponta da cadeia",
+     "Em outra molécula de lisozima"
+    ],
+    "answer": 2,
+    "reveal": "Na posição 127, perto da outra ponta. O dobramento aproxima aminoácidos que estão muito distantes na cadeia: esse arranjo em 3D é a estrutura terciária da proteína. As outras pontes ligam a 30 à 115, a 64 à 80 e a 76 à 94.",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Como ela corta",
+   "text": "Num corte através da fenda, o {glu35} e o {asp52} ficam em paredes opostas, a menos de um nanômetro um do outro. Entre eles fica a ligação que une dois açúcares da parede. O Glu35 doa um próton a essa ligação, o Asp52 se liga por um instante ao açúcar e então a água completa o corte. Com cortes suficientes na parede, uma bactéria pode estourar."
+  }
+ ]
+}

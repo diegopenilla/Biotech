@@ -1,0 +1,164 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "Lysozyme",
+ "subtitle": "Une enzyme qui perce la paroi des bactéries",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Le lysozyme est la première enzyme dont on a vu la forme en 3D, en 1965.",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "Blanc d’œuf · et, chez l’humain, larmes et salive",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobine",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonine",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsine",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Blanc d’œuf de poule",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "chaîne du lysozyme",
+   "short": null,
+   "note": "Une seule chaîne de 129 acides aminés",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "cystéines",
+   "short": null,
+   "note": "Huit cystéines, reliées deux à deux par quatre ponts disulfure",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamate 35",
+   "short": "Glu35",
+   "note": "Un acide dans la fente : il cède un proton à la liaison à couper",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartate 52",
+   "short": "Asp52",
+   "note": "Un acide sur la paroi opposée de la fente",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "Le lysozyme du blanc d’œuf de poule est la première enzyme dont la structure tridimensionnelle a été déterminée par diffraction des rayons X (Blake et al., 1965, à 2 Å de résolution).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Dans la fente"
+  },
+  {
+   "id": "bridges",
+   "label": "Coupe par les ponts"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Coupe à travers la fente"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "Une chaîne, une fente",
+   "text": "Le lysozyme est une seule {chain|chaîne} de 129 acides aminés, repliée en une forme compacte creusée d’une fente profonde. La paroi d’une bactérie est tissée de longues chaînes de sucres, et l’une d’elles se loge le long de la fente. Au fond attendent deux acides aminés acides, le {glu35} et l’{asp52}."
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "Quatre ponts",
+   "text": "Ouverte par une coupe, la protéine repliée montre ses {cysteines} en jaune. Leurs atomes de soufre s’unissent deux à deux et forment quatre ponts disulfure : des liaisons covalentes solides qui aident la chaîne repliée à garder sa forme.",
+   "predict": {
+    "question": "La cystéine 6, près du début de la chaîne, est reliée par un pont à une autre cystéine. Où se trouve sa partenaire le long de la chaîne ?",
+    "options": [
+     "En position 7, juste à côté",
+     "En position 30, la cystéine suivante sur la chaîne",
+     "En position 127, près de l’autre bout de la chaîne",
+     "Sur une autre molécule de lysozyme"
+    ],
+    "answer": 2,
+    "reveal": "En position 127, près de l’autre bout. Le repliement rapproche des acides aminés très éloignés le long de la chaîne : cet agencement en 3D est la structure tertiaire de la protéine. Les autres ponts relient 30 à 115, 64 à 80 et 76 à 94.",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Comment il coupe",
+   "text": "Coupé à travers la fente : le {glu35} et l’{asp52} sont sur des parois opposées, à moins d’un nanomètre l’un de l’autre. Entre eux se trouve la liaison qui unit deux sucres de la paroi. Glu35 cède un proton à cette liaison, Asp52 se lie un instant au sucre, puis l’eau achève la coupure. Une bactérie dont la paroi est assez coupée peut éclater."
+  }
+ ]
+}

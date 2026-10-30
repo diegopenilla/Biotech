@@ -1,0 +1,202 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.protein-structure.label",
+   "variants.hen.label",
+   "views.front.label",
+   "views.bridges.label",
+   "views.cleft-slice.label",
+   "parts.chain.name",
+   "parts.chain.note",
+   "parts.cysteines.name",
+   "parts.cysteines.note",
+   "parts.glu35.name",
+   "parts.glu35.short",
+   "parts.glu35.note",
+   "parts.asp52.name",
+   "parts.asp52.short",
+   "parts.asp52.note",
+   "stats.height.label",
+   "stats.width.label",
+   "tour.one-chain.title",
+   "tour.one-chain.text",
+   "tour.four-bridges.title",
+   "tour.four-bridges.text",
+   "tour.four-bridges.predict.question",
+   "tour.four-bridges.predict.options.0",
+   "tour.four-bridges.predict.options.1",
+   "tour.four-bridges.predict.options.2",
+   "tour.four-bridges.predict.options.3",
+   "tour.four-bridges.predict.reveal",
+   "tour.the-cut.title",
+   "tour.the-cut.text",
+   "facts.lysozyme_first_enzyme_structure.statement",
+   "related.myoglobin.title",
+   "related.chaperonin.title",
+   "related.chymotrypsin.title"
+  ]
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "⦃Lýšózýmé~~~~⦄",
+ "subtitle": "⦃Áñ éñzýmé ţháţ çúţš ópéñ ţhé wállš óf báçţéŕíá~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Lýšózýmé wáš ţhé fíŕšţ éñzýmé whóšé 3D šhápé áñýóñé évéŕ šáw, íñ 1965.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "⦃Égg whíţé · áñd, íñ péóplé, ţéáŕš áñd šálívá~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "⦃Çhápéŕóñíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "⦃Héñ égg whíţé~~~~~~⦄",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "⦃lýšózýmé çháíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé çháíñ óf 129 ámíñó áçídš~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "⦃çýšţéíñéš~~~~⦄",
+   "short": null,
+   "note": "⦃Éíghţ çýšţéíñéš, jóíñéd íñ páíŕš bý fóúŕ díšúlfídé bŕídgéš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "⦃glúţámáţé 35~~~~~⦄",
+   "short": "⦃Glú35~~⦄",
+   "note": "⦃Áñ áçíd íñ ţhé çléfţ: íţ háñdš á pŕóţóñ ţó ţhé bóñd béíñg çúţ~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "⦃ášpáŕţáţé 52~~~~~⦄",
+   "short": "⦃Ášp52~~⦄",
+   "note": "⦃Áñ áçíd óñ ţhé óppóšíţé wáll óf ţhé çléfţ~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "⦃Héñ égg-whíţé lýšózýmé wáš ţhé fíŕšţ éñzýmé whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd bý X-ŕáý díffŕáçţíóñ (Bláké éţ ál. 1965, áţ 2 Å ŕéšólúţíóñ).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Íñţó ţhé çléfţ~~~~~~⦄"
+  },
+  {
+   "id": "bridges",
+   "label": "⦃Çúţ ţhŕóúgh ţhé bŕídgéš~~~~~~~~~~⦄"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "⦃Šlíçé áçŕóšš ţhé çléfţ~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Óñé çháíñ, óñé çléfţ~~~~~~~~⦄",
+   "text": "⦃Lýšózýmé íš á šíñglé {chain} óf 129 ámíñó áçídš, fóldéd íñţó á çómpáçţ šhápé wíţh á déép çléfţ áçŕóšš íţš fáçé. Á báçţéŕíúm'š wáll íš wóvéñ fŕóm lóñg çháíñš óf šúgáŕš, áñd óñé óf ţhéšé çháíñš fíţš álóñg ţhé çléfţ. Áţ ţhé bóţţóm wáíţ ţwó áçídíç ámíñó áçídš, {glu35} áñd {asp52}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "⦃Fóúŕ bŕídgéš~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé fóld šhówš íţš {cysteines} íñ ýéllów. Ţhéíŕ šúlfúŕ áţómš jóíñ íñ páíŕš, mákíñg fóúŕ díšúlfídé bŕídgéš: šţŕóñg çóváléñţ líñkš ţháţ hélp ţhé fóldéd çháíñ kéép íţš šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Çýšţéíñé 6, ñéáŕ ţhé šţáŕţ óf ţhé çháíñ, íš bŕídgéd ţó áñóţhéŕ çýšţéíñé. Whéŕé álóñg ţhé çháíñ íš íţš páŕţñéŕ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Póšíţíóñ 7, ŕíghţ ñéxţ ţó íţ~~~~~~~~~~~~⦄",
+     "⦃Póšíţíóñ 30, ţhé ñéxţ çýšţéíñé álóñg ţhé çháíñ~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Póšíţíóñ 127, ñéáŕ ţhé óţhéŕ éñd óf ţhé çháíñ~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Óñ á šéçóñd lýšózýmé móléçúlé~~~~~~~~~~~~⦄"
+    ],
+    "answer": 2,
+    "reveal": "⦃Póšíţíóñ 127, ñéáŕ ţhé óţhéŕ éñd. Fóldíñg bŕíñgš ámíñó áçídš ţháţ áŕé fáŕ ápáŕţ íñ ţhé çháíñ ŕíghţ ñéxţ ţó éáçh óţhéŕ: ţháţ 3D áŕŕáñgéméñţ íš ţhé pŕóţéíñ'š ţéŕţíáŕý šţŕúçţúŕé. Ţhé óţhéŕ bŕídgéš jóíñ 30 ţó 115, 64 ţó 80 áñd 76 ţó 94.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "⦃Hów íţ çúţš~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé çléfţ: {glu35} áñd {asp52} šíţ óñ óppóšíţé wállš, léšš ţháñ á ñáñóméţŕé ápáŕţ. Béţwééñ ţhém líéš ţhé bóñd ţháţ jóíñš ţwó šúgáŕš óf ţhé wáll. Glú35 háñdš á pŕóţóñ ţó ţháţ bóñd, Ášp52 bóñdš bŕíéflý ţó ţhé šúgáŕ, áñd ţhéñ wáţéŕ fíñíšhéš ţhé çúţ. Wíţh éñóúgh óf íţš wáll çúţ, á báçţéŕíúm çáñ búŕšţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

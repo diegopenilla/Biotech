@@ -1,0 +1,164 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme",
+ "number": 100,
+ "title": "Lisozima",
+ "subtitle": "Una enzima que corta la pared de las bacterias",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "La lisozima fue la primera enzima cuya forma en 3D se pudo ver, en 1965.",
+  "fact": "lysozyme_first_enzyme_structure"
+ },
+ "habitat": "Clara de huevo · y, en las personas, lágrimas y saliva",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Mioglobina",
+   "status": "available"
+  },
+  {
+   "id": "chaperonin",
+   "number": 102,
+   "title": "Chaperonina",
+   "status": "available"
+  },
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Quimotripsina",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Clara de huevo de gallina",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain",
+   "name": "cadena de lisozima",
+   "short": null,
+   "note": "Una sola cadena de 129 aminoácidos",
+   "label": true,
+   "color": "#8fbfae"
+  },
+  {
+   "id": "cysteines",
+   "name": "cisteínas",
+   "short": null,
+   "note": "Ocho cisteínas, unidas por parejas mediante cuatro puentes disulfuro",
+   "label": true,
+   "color": "#e5c13d"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamato 35",
+   "short": "Glu35",
+   "note": "Un ácido en la hendidura: cede un protón al enlace que se corta",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartato 52",
+   "short": "Asp52",
+   "note": "Un ácido en la pared opuesta de la hendidura",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "lysozyme_first_enzyme_structure": {
+   "statement": "La lisozima de clara de huevo de gallina fue la primera enzima cuya estructura tridimensional se determinó por difracción de rayos X (Blake y colaboradores, 1965, a 2 Å de resolución).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "doi": "10.1038/206757a0",
+    "pmid": 11518970
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Hacia la hendidura"
+  },
+  {
+   "id": "bridges",
+   "label": "Corte por los puentes"
+  },
+  {
+   "id": "cleft-slice",
+   "label": "Corte a través de la hendidura"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-chain",
+   "view": "front",
+   "lod": 0,
+   "title": "Una cadena, una hendidura",
+   "text": "La lisozima es una sola {chain} de 129 aminoácidos, plegada en una forma compacta con una hendidura profunda que le atraviesa la cara. La pared de una bacteria está tejida con largas cadenas de azúcares, y una de esas cadenas encaja a lo largo de la hendidura. En el fondo esperan dos aminoácidos ácidos, el {glu35} y el {asp52}."
+  },
+  {
+   "id": "four-bridges",
+   "view": "bridges",
+   "lod": 0,
+   "title": "Cuatro puentes",
+   "text": "Abierta por un corte, la proteína plegada muestra sus {cysteines} en amarillo. Sus átomos de azufre se unen por parejas y forman cuatro puentes disulfuro: enlaces covalentes fuertes que ayudan a la cadena plegada a conservar su forma.",
+   "predict": {
+    "question": "La cisteína 6, cerca del principio de la cadena, está unida por un puente a otra cisteína. ¿En qué lugar de la cadena está su pareja?",
+    "options": [
+     "En la posición 7, justo a su lado",
+     "En la posición 30, la siguiente cisteína de la cadena",
+     "En la posición 127, cerca del otro extremo de la cadena",
+     "En otra molécula de lisozima"
+    ],
+    "answer": 2,
+    "reveal": "En la posición 127, cerca del otro extremo. El plegamiento junta aminoácidos que están muy separados en la cadena: esa disposición en 3D es la estructura terciaria de la proteína. Los otros puentes unen la 30 con la 115, la 64 con la 80 y la 76 con la 94.",
+    "key": "69b2f0f5398e"
+   }
+  },
+  {
+   "id": "the-cut",
+   "view": "cleft-slice",
+   "lod": 0,
+   "title": "Cómo corta",
+   "text": "En un corte a través de la hendidura, el {glu35} y el {asp52} quedan en paredes opuestas, a menos de un nanómetro el uno del otro. Entre ellos está el enlace que une dos azúcares de la pared. El Glu35 cede un protón a ese enlace, el Asp52 se une un instante al azúcar y después el agua completa el corte. Con suficientes cortes en su pared, una bacteria puede reventar."
+  }
+ ]
+}
