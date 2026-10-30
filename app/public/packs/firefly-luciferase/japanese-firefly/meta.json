@@ -1,0 +1,870 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "firefly-luciferase/japanese-firefly",
+ "entry": "firefly-luciferase",
+ "variant": "japanese-firefly",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   15.954,
+   21.691,
+   13.103
+  ],
+  "source_rotation": [
+   [
+    0.368488,
+    0.086819,
+    -0.92557
+   ],
+   [
+    0.677183,
+    0.657045,
+    0.331232
+   ],
+   [
+    0.636898,
+    -0.748835,
+    0.183321
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "2D1S",
+  "title": "Crystal structure of the thermostable Japanese Firefly Luciferase complexed with High-energy intermediate analogue",
+  "organism": "luciola_cruciata",
+  "method": "x-ray diffraction",
+  "resolution": 1.3,
+  "doi": "10.1038/nature04542",
+  "citation_title": "Structural basis for the spectral difference in luciferase bioluminescence.",
+  "journal": "Nature",
+  "year": 2006,
+  "revision_date": "2024-10-30",
+  "sha256": "52335d9157da7f2a5db3667aaa5cb441638d398fb8750110a36efb1630d6ab31",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/2D1S",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "ion",
+  "luciferase_n_domain",
+  "luciferase_c_domain",
+  "luciferyl_adenylate"
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "roles": [
+    "luciferase_n_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 3316,
+   "residues": 433,
+   "centroid": [
+    -0.04,
+    -5.88,
+    0.02
+   ],
+   "radius": 38.94,
+   "aabb": [
+    [
+     -32.18,
+     -37.02,
+     -28.71
+    ],
+    [
+     35.92,
+     20.55,
+     33.4
+    ]
+   ],
+   "anchors": [
+    [
+     26.14,
+     11.04,
+     -20.02,
+     0.75,
+     -0.03,
+     -0.66
+    ],
+    [
+     -21.2,
+     -34.18,
+     0.42,
+     -0.62,
+     -0.72,
+     0.3
+    ],
+    [
+     -0.51,
+     9.28,
+     31.98,
+     0.4,
+     0.24,
+     0.88
+    ],
+    [
+     -18.17,
+     11.86,
+     -14.64,
+     -0.34,
+     0.88,
+     -0.34
+    ],
+    [
+     15.27,
+     -17.84,
+     6.46,
+     0.55,
+     -0.77,
+     0.32
+    ],
+    [
+     -2.73,
+     -16.51,
+     -18.93,
+     -0.02,
+     -0.03,
+     -1.0
+    ],
+    [
+     -14.19,
+     -6.5,
+     11.02,
+     -0.95,
+     0.28,
+     0.11
+    ],
+    [
+     17.33,
+     11.45,
+     8.28,
+     0.33,
+     0.77,
+     0.54
+    ],
+    [
+     -27.02,
+     -9.31,
+     -9.31,
+     -0.86,
+     -0.26,
+     -0.44
+    ],
+    [
+     6.76,
+     3.37,
+     -9.14,
+     -0.61,
+     0.6,
+     -0.52
+    ],
+    [
+     -3.56,
+     -25.06,
+     13.46,
+     -0.1,
+     -0.81,
+     0.58
+    ],
+    [
+     -3.78,
+     11.18,
+     7.79,
+     -0.91,
+     -0.01,
+     -0.42
+    ]
+   ]
+  },
+  {
+   "id": "c-domain",
+   "roles": [
+    "luciferase_c_domain"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 784,
+   "residues": 106,
+   "centroid": [
+    -0.04,
+    24.7,
+    0.02
+   ],
+   "radius": 25.14,
+   "aabb": [
+    [
+     -17.87,
+     1.25,
+     -18.54
+    ],
+    [
+     17.1,
+     41.96,
+     19.55
+    ]
+   ],
+   "anchors": [
+    [
+     -8.6,
+     3.33,
+     -3.33,
+     -0.2,
+     0.9,
+     0.38
+    ],
+    [
+     -0.25,
+     40.08,
+     7.59,
+     0.17,
+     0.98,
+     0.11
+    ],
+    [
+     13.48,
+     21.33,
+     -12.89,
+     0.58,
+     0.12,
+     -0.8
+    ],
+    [
+     -13.05,
+     20.77,
+     16.88,
+     -0.82,
+     -0.33,
+     0.47
+    ],
+    [
+     -9.64,
+     27.16,
+     -14.73,
+     -0.34,
+     0.13,
+     -0.93
+    ],
+    [
+     8.49,
+     20.79,
+     12.01,
+     0.7,
+     0.45,
+     0.56
+    ],
+    [
+     4.95,
+     38.12,
+     -14.65,
+     0.01,
+     0.92,
+     -0.4
+    ],
+    [
+     12.79,
+     31.91,
+     0.36,
+     0.92,
+     0.38,
+     0.08
+    ],
+    [
+     -10.74,
+     23.11,
+     1.04,
+     -1.0,
+     0.06,
+     0.04
+    ],
+    [
+     1.24,
+     12.13,
+     -10.33,
+     -0.11,
+     0.02,
+     -0.99
+    ],
+    [
+     -0.5,
+     31.05,
+     -4.6,
+     -0.31,
+     0.95,
+     -0.01
+    ],
+    [
+     12.85,
+     18.95,
+     -0.12,
+     0.72,
+     0.4,
+     0.56
+    ]
+   ]
+  },
+  {
+   "id": "adenylate",
+   "roles": [
+    "luciferyl_adenylate"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 40,
+   "residues": 1,
+   "centroid": [
+    4.8,
+    3.33,
+    -1.51
+   ],
+   "radius": 10.04,
+   "aabb": [
+    [
+     -1.29,
+     -4.28,
+     -8.38
+    ],
+    [
+     9.39,
+     10.52,
+     7.18
+    ]
+   ],
+   "anchors": [
+    [
+     6.98,
+     -0.74,
+     5.72,
+     -0.41,
+     -0.71,
+     0.57
+    ],
+    [
+     5.44,
+     8.57,
+     -5.08,
+     -0.15,
+     0.48,
+     -0.86
+    ],
+    [
+     1.68,
+     2.72,
+     -6.96,
+     -0.43,
+     0.53,
+     -0.73
+    ],
+    [
+     7.7,
+     7.9,
+     0.83,
+     0.12,
+     0.89,
+     0.44
+    ],
+    [
+     4.81,
+     -1.5,
+     0.7,
+     -0.02,
+     -0.52,
+     0.85
+    ],
+    [
+     3.61,
+     4.6,
+     -5.55,
+     -0.25,
+     0.53,
+     -0.81
+    ],
+    [
+     5.98,
+     6.34,
+     -6.65,
+     -0.22,
+     0.35,
+     -0.91
+    ],
+    [
+     6.3,
+     -2.25,
+     4.03,
+     -0.67,
+     -0.64,
+     0.39
+    ],
+    [
+     6.52,
+     8.39,
+     -1.15,
+     -0.09,
+     0.9,
+     0.43
+    ],
+    [
+     4.06,
+     5.99,
+     -5.19,
+     -0.04,
+     0.53,
+     -0.85
+    ],
+    [
+     2.19,
+     4.57,
+     -5.39,
+     -0.46,
+     0.25,
+     -0.85
+    ],
+    [
+     7.29,
+     8.76,
+     -0.13,
+     0.15,
+     0.86,
+     0.49
+    ]
+   ]
+  },
+  {
+   "id": "chloride",
+   "roles": [
+    "ion"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 2,
+   "atoms": 2,
+   "residues": 2,
+   "centroid": [
+    -4.85,
+    7.22,
+    -4.31
+   ],
+   "radius": 4.11,
+   "aabb": [
+    [
+     -8.57,
+     4.9,
+     -7.22
+    ],
+    [
+     -1.12,
+     9.53,
+     -1.4
+    ]
+   ],
+   "anchors": [
+    [
+     -6.82,
+     6.65,
+     -5.47,
+     -0.59,
+     0.8,
+     0.05
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "Luciferin 4-monooxygenase",
+   "polymer": true,
+   "role": "luciferase_n_domain"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "2",
+   "description": "CHLORIDE ION",
+   "polymer": false,
+   "role": "ion"
+  },
+  {
+   "id": "A",
+   "label_id": "D",
+   "entity": "3",
+   "description": "5'-O-[N-(DEHYDROLUCIFERYL)-SULFAMOYL] ADENOSINE",
+   "polymer": false,
+   "role": "luciferyl_adenylate"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 4142,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 542,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 4142,
+  "exposed_atoms": 1840,
+  "residues": 542,
+  "chains": 4
+ },
+ "measures": {
+  "height": {
+   "value": 79.0,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 68.1,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -37.0,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 42.0,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 43.0,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "luciferase_ligand_count": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in adenylate"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    1.869,
+    2.471,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    73.549
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "back",
+   "kind": "elevation",
+   "target": [
+    1.869,
+    2.471,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    73.549
+   ],
+   "clip": null,
+   "ink": "ink/back.svg"
+  },
+  {
+   "id": "active-site-slice",
+   "kind": "slice",
+   "target": [
+    1.869,
+    2.282,
+    7.5
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    84.888,
+    73.549
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    7.5
+   ],
+   "ink": "ink/active-site-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    1.869,
+    2.471,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    73.549
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    2.483,
+    2.471,
+    -2.483
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    66.975
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    2.471,
+    2.342
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    67.078
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -1.245,
+    2.471,
+    -1.245
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    66.491
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    1.869,
+    2.471,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    73.549
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    2.483,
+    2.471,
+    -2.483
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    66.975
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    2.471,
+    2.342
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    67.078
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -1.245,
+    2.471,
+    -1.245
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    85.297,
+    66.491
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/active-site-slice.svg": "6f86a00f1f24264f141beccea84096646af295732ae712abcc96195a3d837786",
+  "ink/back.svg": "34f919ed65014324072fb2d476de9b1c180819ba1c70b7122ab2d95a6ad20e50",
+  "ink/orbit-0.svg": "f5db0d582ac7711ff7713ed57688a55f2753036075216d98ec182c6cd0ed256b",
+  "ink/orbit-1.svg": "8d62aed0437f5511275971d043eb48b1a7563204a04e9aade3848bfd8600f81b",
+  "ink/orbit-2.svg": "e94c482485eca79bac954fd8efd7192adaf56631c69ed8b3b9710d5005abac91",
+  "ink/orbit-3.svg": "ea7ce67e66761d255cc81c9fa6c1747e8b0427eb72d7447064698bf1cbcf7f1b",
+  "ink/orbit-4.svg": "fd4130ab6ae6e2022f6aa0dca951b99900641c3bbadf3e7a36ea950e8124fd20",
+  "ink/orbit-5.svg": "9a483d80645aa5f87bf478089c16c41117bd3efdd2c66fd86133ce762c56cd31",
+  "ink/orbit-6.svg": "99ca7a6f78c565402cd80c3f98be0cd3d0d0b2cfd7c288dc2698b46e95c063be",
+  "ink/orbit-7.svg": "2a3a60843fa7eaf4706f64e4d29d6ef17f81b9276c8c09d317a1ff3dbe8ef9a0",
+  "ink/side.svg": "ef179d41c9fb81bb99775ee45abb69f5acfbfb96d52cc9dca4840b106cd68572",
+  "l0.spk": "1a216fac4858aafef1d881d6bf64b8020b262368d66c7c2d84f10f1d9b58eee3",
+  "l1.spk": "721736dfc4484baf8ca9711f7f5d4c887ac1ab296797f5bd8596fa15863ec5f9"
+ }
+}

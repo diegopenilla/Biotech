@@ -1,0 +1,78 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: green-fluorescent-protein
+title: "Green fluorescent protein"
+subtitle: "The jellyfish protein that glows green, now a tag for watching life"
+types: [protein-structure, biotechnology]
+wonder:
+  text: "This glowing jellyfish protein won the 2008 Nobel Prize in Chemistry."
+  fact: gfp_nobel
+habitat: "Light organs of the jellyfish Aequorea victoria · now in labs everywhere"
+related: [aequorin, firefly-luciferase, bacteriorhodopsin]
+
+default_variant: aequorea
+variants:
+  aequorea: { label: "Jellyfish GFP (brighter S65T form)" }
+
+parts:
+  barrel: { name: "β-barrel", term: beta-barrel, note: "Eleven β-strands wrapped into a can" }
+  top-cap: { name: "top cap", note: "Loops closing one end of the can; both ends of the chain start here" }
+  bottom-cap: { name: "bottom cap", note: "Loops closing the other end of the can" }
+  central-helix: { name: "central helix", note: "Runs up the middle of the can" }
+  chromophore: { name: "chromophore", term: chromophore, note: "Made from three of GFP's own amino acids: the part that glows" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Chromophores", measure: gfp_chromophore_count, fact: gfp_chromophore }
+
+default_view: side
+tour:
+  - id: a-can
+    view: side
+    lod: 0
+    title: "A can with a light inside"
+    text: >-
+      GFP is one chain of 238 amino acids. Eleven strands wrap into a
+      {barrel}, shaped like a can, and loops close its two ends: the
+      {top-cap} and the {bottom-cap}. Inside, hidden from view, is the part
+      that glows.
+  - id: inside-the-can
+    view: barrel-slice
+    lod: 0
+    title: "Made from its own amino acids"
+    text: >-
+      Cut open, the can shows a {central-helix} running up its middle. The
+      {chromophore} at its centre is not a separate molecule: three of the
+      helix's own amino acids link up into a new ring and react with oxygen. The walls
+      of the {barrel} shield it, and without them it does not glow.
+  - id: light-needs-light
+    view: cross-slice
+    lod: 0
+    title: "A light that needs light"
+    text: >-
+      Cut across, the strands of the {barrel} make a closed ring round the
+      {central-helix}. The {chromophore} is buried at the centre, out of reach
+      of the water around the protein.
+    predict:
+      question: "You put pure GFP in a test tube and close it in a completely dark room. What do you see?"
+      options:
+        - "A steady green glow"
+        - "Nothing: it glows only while light shines on it"
+        - "A blue glow"
+        - "A green glow that slowly fades as its fuel runs out"
+      answer: 1
+      reveal: >-
+        Nothing. GFP is fluorescent, not bioluminescent: it makes no light of
+        its own. It absorbs blue or ultraviolet light and gives the energy back
+        as green light. In the jellyfish, the energy comes from aequorin, which
+        is set off by calcium and passes it to GFP.
+  - id: a-glowing-tag
+    view: side
+    lod: 0
+    title: "A tag for any protein"
+    text: >-
+      Because the {chromophore} forms by itself, the gene for GFP works in
+      bacteria, worms, plants and people. Joined to another gene, it makes
+      that protein glow green, so biologists can watch where it goes in a
+      living cell.

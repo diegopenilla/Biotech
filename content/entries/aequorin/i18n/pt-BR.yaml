@@ -1,0 +1,49 @@
+title: Aequorina
+subtitle: A proteína de água-viva que pisca em azul quando chega o cálcio
+habitat: Órgãos luminosos na borda da água-viva Aequorea
+wonder:
+  text: 'Biólogos colocam aequorina dentro das células como alarme de cálcio: ela pisca onde quer que o cálcio suba.'
+variants:
+  aequorea:
+    label: Água-viva, carregada e à espera do cálcio
+views:
+  side:
+    label: Lateral
+  back:
+    label: Por trás
+  pocket-slice:
+    label: Corte pela cavidade do combustível
+parts:
+  protein:
+    name: aequorina
+    note: Uma cadeia de 189 aminoácidos, dobrada em quatro mãos EF
+  calcium-loops:
+    name: alças de ligação ao cálcio
+    short: alças de Ca²⁺
+    note: Três alças de mão EF, cada uma capaz de ligar um Ca²⁺
+  coelenterazine:
+    name: coelenterazina
+    note: O combustível, já ligado ao oxigênio e esperando no núcleo
+stats:
+  height:
+    label: Altura
+  coelenterazine_count:
+    label: Coelenterazina
+tour:
+  loaded:
+    title: Carregada e à espera
+    text: A {protein|aequorina} é uma proteína pequena e redonda que guarda seu combustível, a {coelenterazine}, já ligada a uma molécula de oxigênio. Carregada assim, ela fica apagada até o cálcio chegar.
+  fuel-in-the-core:
+    title: Combustível no núcleo
+    text: No corte, a {coelenterazine} aparece numa cavidade no centro, cercada de cadeias laterais oleosas e isolada da água de fora. As hélices da {protein|aequorina} a envolvem por todos os lados.
+  calcium-trigger:
+    title: O cálcio puxa o gatilho
+    text: Na superfície, três {calcium-loops} esperam cada uma um íon de cálcio. Quando o cálcio se liga, a {coelenterazine} reage com seu oxigênio, liberando CO₂ e um clarão de luz azul. Na água-viva, a GFP recebe essa energia e brilha em verde.
+    predict:
+      question: Quantos clarões uma molécula de aequorina pode dar antes de ser recarregada?
+      options:
+      - Um
+      - Uns dez
+      - Milhares, como uma enzima
+      - Tantos quantos forem os íons de cálcio ao redor
+      reveal: 'Um. A aequorina não é uma enzima que trabalha de novo e de novo: o clarão gasta sua coelenterazina e deixa para trás o produto usado, a coelenteramida. O cálcio é só o gatilho, não o combustível. Para brilhar de novo, a proteína precisa receber coelenterazina nova e oxigênio.'

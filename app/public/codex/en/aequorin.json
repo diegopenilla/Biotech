@@ -1,0 +1,175 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aequorin",
+ "number": 213,
+ "title": "Aequorin",
+ "subtitle": "The jellyfish protein that flashes blue when calcium arrives",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescence"
+  },
+  {
+   "id": "signaling",
+   "label": "Cell signaling"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  }
+ ],
+ "wonder": {
+  "text": "Biologists put aequorin into cells as a calcium alarm: it flashes wherever calcium rises.",
+  "fact": "aequorin_calcium_probe"
+ },
+ "habitat": "Light organs around the rim of the jellyfish Aequorea",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Green fluorescent protein",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmodulin",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Firefly luciferase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Jellyfish, loaded and waiting for calcium",
+   "organism": "aequorea_aequorea",
+   "pdb": "1EJ3",
+   "pack": "packs/aequorin/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "aequorin",
+   "short": null,
+   "note": "One chain of 189 amino acids, folded into four EF hands",
+   "label": true,
+   "color": "#86bcd0"
+  },
+  {
+   "id": "calcium-loops",
+   "name": "calcium-binding loops",
+   "short": "Ca²⁺ loops",
+   "note": "Three EF-hand loops, each able to bind one Ca²⁺",
+   "label": true,
+   "color": "#d9483b"
+  },
+  {
+   "id": "coelenterazine",
+   "name": "coelenterazine",
+   "short": null,
+   "note": "The fuel, already joined to oxygen and waiting in the core",
+   "label": true,
+   "color": "#f2b632"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "coelenterazine_count",
+   "label": "Coelenterazine",
+   "measure": "coelenterazine_count",
+   "fact": "aequorin_coelenterazine"
+  }
+ ],
+ "facts": {
+  "aequorin_calcium_probe": {
+   "statement": "Because it is highly sensitive to calcium ions and biologically harmless, aequorin is widely used as a probe to monitor the level of free calcium inside cells.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  },
+  "aequorin_coelenterazine": {
+   "value": 1,
+   "unit": "count",
+   "measure": "coelenterazine_count",
+   "statement": "Aequorin is a globular protein with four EF-hand domains, three of which can bind calcium; a hydrophobic cavity in its core holds one coelenterazine-2-hydroperoxide. When calcium binds, the complex breaks down into apoaequorin, coelenteramide and CO₂, and light is emitted.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "back",
+   "label": "Back"
+  },
+  {
+   "id": "pocket-slice",
+   "label": "Slice through the fuel pocket"
+  }
+ ],
+ "tour": [
+  {
+   "id": "loaded",
+   "view": "side",
+   "lod": 0,
+   "title": "Loaded and waiting",
+   "text": "{protein|Aequorin} is a small, round protein that holds its fuel, {coelenterazine}, already joined to a molecule of oxygen. Loaded like this, it stays dark until calcium arrives."
+  },
+  {
+   "id": "fuel-in-the-core",
+   "view": "pocket-slice",
+   "lod": 0,
+   "title": "Fuel in the core",
+   "text": "Cut open, the {coelenterazine} lies in a pocket at the centre, lined with oily side chains and sealed off from the water outside. The helices of {protein|aequorin} close around it on every side."
+  },
+  {
+   "id": "calcium-trigger",
+   "view": "back",
+   "lod": 0,
+   "title": "Calcium pulls the trigger",
+   "text": "On the surface, three {calcium-loops} each wait for a calcium ion. When calcium binds, the {coelenterazine} reacts with its oxygen, giving off CO₂ and a flash of blue light. In the jellyfish, GFP takes that energy and glows green instead.",
+   "predict": {
+    "question": "How many flashes can one aequorin molecule give before it is reloaded?",
+    "options": [
+     "One",
+     "About ten",
+     "Thousands, like an enzyme",
+     "As many as there are calcium ions around it"
+    ],
+    "answer": 0,
+    "reveal": "One. Aequorin is not an enzyme that works again and again: the flash uses up its coelenterazine and leaves the spent product, coelenteramide, behind. Calcium is only the trigger, not the fuel. To glow again, the protein must take up a fresh coelenterazine and oxygen.",
+    "key": "bf5c9f666c26"
+   }
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.bioluminescence.label",
+   "types.signaling.label",
+   "types.biotechnology.label",
+   "variants.aequorea.label",
+   "views.side.label",
+   "views.back.label",
+   "views.pocket-slice.label",
+   "parts.protein.name",
+   "parts.protein.note",
+   "parts.calcium-loops.name",
+   "parts.calcium-loops.short",
+   "parts.calcium-loops.note",
+   "parts.coelenterazine.name",
+   "parts.coelenterazine.note",
+   "stats.height.label",
+   "stats.coelenterazine_count.label",
+   "tour.loaded.title",
+   "tour.loaded.text",
+   "tour.fuel-in-the-core.title",
+   "tour.fuel-in-the-core.text",
+   "tour.calcium-trigger.title",
+   "tour.calcium-trigger.text",
+   "tour.calcium-trigger.predict.question",
+   "tour.calcium-trigger.predict.options.0",
+   "tour.calcium-trigger.predict.options.1",
+   "tour.calcium-trigger.predict.options.2",
+   "tour.calcium-trigger.predict.options.3",
+   "tour.calcium-trigger.predict.reveal",
+   "facts.aequorin_calcium_probe.statement",
+   "facts.aequorin_coelenterazine.statement",
+   "related.green-fluorescent-protein.title",
+   "related.calmodulin.title",
+   "related.firefly-luciferase.title"
+  ]
+ },
+ "id": "aequorin",
+ "number": 213,
+ "title": "⦃Áéqúóŕíñ~~~~⦄",
+ "subtitle": "⦃Ţhé jéllýfíšh pŕóţéíñ ţháţ flášhéš blúé whéñ çálçíúm áŕŕívéš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "⦃Bíólúmíñéšçéñçé~~~~~~⦄"
+  },
+  {
+   "id": "signaling",
+   "label": "⦃Çéll šígñálíñg~~~~~~⦄"
+  },
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Bíólógíšţš púţ áéqúóŕíñ íñţó çéllš áš á çálçíúm áláŕm: íţ flášhéš whéŕévéŕ çálçíúm ŕíšéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "aequorin_calcium_probe"
+ },
+ "habitat": "⦃Líghţ óŕgáñš áŕóúñd ţhé ŕím óf ţhé jéllýfíšh Áéqúóŕéá~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "⦃Çálmódúlíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "⦃Fíŕéflý lúçíféŕášé~~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "⦃Jéllýfíšh, lóádéd áñd wáíţíñg fóŕ çálçíúm~~~~~~~~~~~~~~~~~⦄",
+   "organism": "aequorea_aequorea",
+   "pdb": "1EJ3",
+   "pack": "packs/aequorin/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "⦃áéqúóŕíñ~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé çháíñ óf 189 ámíñó áçídš, fóldéd íñţó fóúŕ ÉF háñdš~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#86bcd0"
+  },
+  {
+   "id": "calcium-loops",
+   "name": "⦃çálçíúm-bíñdíñg lóópš~~~~~~~~~⦄",
+   "short": "⦃Çá²⁺ lóópš~~~~⦄",
+   "note": "⦃Ţhŕéé ÉF-háñd lóópš, éáçh áblé ţó bíñd óñé Çá²⁺~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d9483b"
+  },
+  {
+   "id": "coelenterazine",
+   "name": "⦃çóéléñţéŕázíñé~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé fúél, álŕéádý jóíñéd ţó óxýgéñ áñd wáíţíñg íñ ţhé çóŕé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2b632"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "coelenterazine_count",
+   "label": "⦃Çóéléñţéŕázíñé~~~~~~⦄",
+   "measure": "coelenterazine_count",
+   "fact": "aequorin_coelenterazine"
+  }
+ ],
+ "facts": {
+  "aequorin_calcium_probe": {
+   "statement": "⦃Béçáúšé íţ íš híghlý šéñšíţívé ţó çálçíúm íóñš áñd bíólógíçállý háŕmléšš, áéqúóŕíñ íš wídélý úšéd áš á pŕóbé ţó móñíţóŕ ţhé lévél óf fŕéé çálçíúm íñšídé çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  },
+  "aequorin_coelenterazine": {
+   "value": 1,
+   "unit": "count",
+   "measure": "coelenterazine_count",
+   "statement": "⦃Áéqúóŕíñ íš á glóbúláŕ pŕóţéíñ wíţh fóúŕ ÉF-háñd dómáíñš, ţhŕéé óf whíçh çáñ bíñd çálçíúm; á hýdŕóphóbíç çávíţý íñ íţš çóŕé hóldš óñé çóéléñţéŕázíñé-2-hýdŕópéŕóxídé. Whéñ çálçíúm bíñdš, ţhé çómpléx bŕéákš dówñ íñţó ápóáéqúóŕíñ, çóéléñţéŕámídé áñd ÇÓ₂, áñd líghţ íš émíţţéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "pocket-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé fúél póçkéţ~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "loaded",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Lóádéd áñd wáíţíñg~~~~~~~~⦄",
+   "text": "⦃{protein|Áéqúóŕíñ} íš á šmáll, ŕóúñd pŕóţéíñ ţháţ hóldš íţš fúél, {coelenterazine}, álŕéádý jóíñéd ţó á móléçúlé óf óxýgéñ. Lóádéd líké ţhíš, íţ šţáýš dáŕk úñţíl çálçíúm áŕŕívéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "fuel-in-the-core",
+   "view": "pocket-slice",
+   "lod": 0,
+   "title": "⦃Fúél íñ ţhé çóŕé~~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé {coelenterazine} líéš íñ á póçkéţ áţ ţhé çéñţŕé, líñéd wíţh óílý šídé çháíñš áñd šéáléd óff fŕóm ţhé wáţéŕ óúţšídé. Ţhé hélíçéš óf {protein|áéqúóŕíñ} çlóšé áŕóúñd íţ óñ évéŕý šídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "calcium-trigger",
+   "view": "back",
+   "lod": 0,
+   "title": "⦃Çálçíúm púllš ţhé ţŕíggéŕ~~~~~~~~~~⦄",
+   "text": "⦃Óñ ţhé šúŕfáçé, ţhŕéé {calcium-loops} éáçh wáíţ fóŕ á çálçíúm íóñ. Whéñ çálçíúm bíñdš, ţhé {coelenterazine} ŕéáçţš wíţh íţš óxýgéñ, gívíñg óff ÇÓ₂ áñd á flášh óf blúé líghţ. Íñ ţhé jéllýfíšh, GFP ţákéš ţháţ éñéŕgý áñd glówš gŕééñ íñšţéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hów máñý flášhéš çáñ óñé áéqúóŕíñ móléçúlé gívé béfóŕé íţ íš ŕélóádéd?~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Óñé~~⦄",
+     "⦃Ábóúţ ţéñ~~~~⦄",
+     "⦃Ţhóúšáñdš, líké áñ éñzýmé~~~~~~~~~~⦄",
+     "⦃Áš máñý áš ţhéŕé áŕé çálçíúm íóñš áŕóúñd íţ~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 0,
+    "reveal": "⦃Óñé. Áéqúóŕíñ íš ñóţ áñ éñzýmé ţháţ wóŕkš ágáíñ áñd ágáíñ: ţhé flášh úšéš úp íţš çóéléñţéŕázíñé áñd léávéš ţhé špéñţ pŕódúçţ, çóéléñţéŕámídé, béhíñd. Çálçíúm íš óñlý ţhé ţŕíggéŕ, ñóţ ţhé fúél. Ţó glów ágáíñ, ţhé pŕóţéíñ múšţ ţáké úp á fŕéšh çóéléñţéŕázíñé áñd óxýgéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "bf5c9f666c26"
+   }
+  }
+ ]
+}

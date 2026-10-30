@@ -1,0 +1,75 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: firefly-luciferase
+title: "Firefly luciferase"
+subtitle: "The enzyme that turns a firefly's chemical fuel into light"
+types: [bioluminescence, enzyme, biotechnology]
+wonder:
+  text: "Measured in the test tube, about four of every ten luciferin molecules it uses give off a photon of light."
+  fact: luciferase_quantum_yield
+habitat: "The light organ (lantern) in a firefly's abdomen"
+related: [aequorin, green-fluorescent-protein, atp-synthase]
+
+default_variant: japanese-firefly
+variants:
+  japanese-firefly: { label: "Japanese firefly (Genji-botaru)" }
+
+parts:
+  n-domain: { name: "large domain", note: "About 430 amino acids: holds the active site" }
+  c-domain: { name: "small domain", note: "About 110 amino acids, joined to the large domain by a hinge" }
+  adenylate: { name: "luciferyl-AMP mimic", short: "luciferyl-AMP", note: "A stable copy of the reaction's intermediate: luciferin joined to AMP" }
+  chloride: { name: "chloride ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Intermediate mimic", measure: luciferase_ligand_count, fact: luciferase_intermediate }
+
+default_view: side
+tour:
+  - id: two-domains
+    view: side
+    lod: 0
+    title: "Two domains and a hinge"
+    text: >-
+      Luciferase is one chain folded into a {n-domain} and a {c-domain}, joined
+      by a short hinge. Between them, in a pocket of the large domain, sits
+      the fuel: here a {adenylate|mimic of luciferyl-AMP}.
+  - id: two-steps
+    view: active-site-slice
+    lod: 0
+    title: "Fuel in two steps"
+    text: >-
+      Cut open, the pocket shows the {adenylate} in place. First the enzyme
+      uses ATP to join AMP to luciferin, making luciferyl-AMP. Then oxygen
+      reacts with it, releasing CO₂ and AMP and leaving oxyluciferin in an
+      excited state, which gives off the light.
+  - id: where-the-energy-comes-from
+    view: side
+    lod: 0
+    title: "Where the light comes from"
+    text: >-
+      The reaction needs three things: luciferin, ATP and oxygen. The
+      {adenylate} shows where the first two have already been joined.
+    predict:
+      question: "Firefly luciferase needs ATP to make light. Where does the energy of each photon come from?"
+      options:
+        - "From splitting ATP"
+        - "From oxygen reacting with luciferin"
+        - "From the firefly's body heat"
+        - "From sunlight stored during the day"
+      answer: 1
+      reveal: >-
+        From oxygen reacting with luciferin. ATP only prepares the luciferin by
+        joining AMP to it; the energy of the light comes from the oxidation that
+        follows. A photon of yellow-green light carries about four times as
+        much energy as splitting one ATP releases in a cell, so ATP alone could
+        not pay for it.
+  - id: colour
+    view: back
+    lod: 0
+    title: "Changing the colour"
+    text: >-
+      The colour depends on how tightly the pocket holds the glowing
+      oxyluciferin. In this firefly's luciferase, changing a single amino acid
+      in the {n-domain} turns the light from yellow-green to red.

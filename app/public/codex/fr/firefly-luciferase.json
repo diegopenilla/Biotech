@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "Luciférase de luciole",
+ "subtitle": "L’enzyme qui transforme le carburant chimique de la luciole en lumière",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescence"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  }
+ ],
+ "wonder": {
+  "text": "Mesuré en tube à essai, environ quatre molécules de luciférine sur dix qu’elle utilise émettent un photon de lumière.",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "L’organe lumineux (lanterne) dans l’abdomen d’une luciole",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorine",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Protéine fluorescente verte",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "Luciole japonaise (Genji-botaru)",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "grand domaine",
+   "short": null,
+   "note": "Environ 430 acides aminés : il porte le site actif",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "petit domaine",
+   "short": null,
+   "note": "Environ 110 acides aminés, relié au grand domaine par une charnière",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "imitation de luciféryl-AMP",
+   "short": "luciféryl-AMP",
+   "note": "Une copie stable de l’intermédiaire de la réaction : la luciférine liée à l’AMP",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "ions chlorure",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "Imitation de l’intermédiaire",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "La luciférase de la luciole japonaise Luciola cruciata a été cristallisée avec une molécule de DLSA, un analogue de l’intermédiaire de haute énergie ; la réaction utilise luciférine, Mg-ATP et O₂ pour former de l’oxyluciférine excitée, qui émet la lumière, et le changement d’un seul acide aminé (S286N) fait passer la lumière du jaune-vert au rouge.",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "Mesuré avec un spectromètre à flux total de photons, le rendement quantique le plus élevé de la bioluminescence luciférine–luciférase de luciole était de 41 % : environ quatre photons pour dix molécules de luciférine qui réagissent.",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Profil"
+  },
+  {
+   "id": "back",
+   "label": "Arrière"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Coupe à travers le site actif"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Deux domaines et une charnière",
+   "text": "La luciférase est une chaîne repliée en un {n-domain} et un {c-domain}, reliés par une courte charnière. Entre eux, dans une poche du grand domaine, se trouve le carburant : ici, une {adenylate|imitation de luciféryl-AMP}."
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Le carburant en deux étapes",
+   "text": "En coupe, la poche montre l’{adenylate} en place. D’abord l’enzyme utilise l’ATP pour lier l’AMP à la luciférine, ce qui donne du luciféryl-AMP. Puis l’oxygène réagit avec lui, libérant du CO₂ et de l’AMP et laissant de l’oxyluciférine dans un état excité, qui émet la lumière."
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "D’où vient la lumière",
+   "text": "La réaction a besoin de trois choses : luciférine, ATP et oxygène. L’{adenylate} montre où les deux premiers sont déjà réunis.",
+   "predict": {
+    "question": "La luciférase de luciole a besoin d’ATP pour produire de la lumière. D’où vient l’énergie de chaque photon ?",
+    "options": [
+     "De la coupure de l’ATP",
+     "De l’oxygène qui réagit avec la luciférine",
+     "De la chaleur du corps de la luciole",
+     "De la lumière du soleil stockée pendant la journée"
+    ],
+    "answer": 1,
+    "reveal": "De l’oxygène qui réagit avec la luciférine. L’ATP ne fait que préparer la luciférine en lui liant l’AMP ; l’énergie de la lumière vient de l’oxydation qui suit. Un photon de lumière jaune-vert porte environ quatre fois plus d’énergie que n’en libère l’hydrolyse d’un ATP dans la cellule : l’ATP seul ne pourrait pas la fournir.",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "Changer la couleur",
+   "text": "La couleur dépend de la fermeté avec laquelle la poche tient l’oxyluciférine qui brille. Dans la luciférase de cette luciole, changer un seul acide aminé du {n-domain} fait passer la lumière du jaune-vert au rouge."
+  }
+ ]
+}

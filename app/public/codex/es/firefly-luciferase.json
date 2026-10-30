@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "Luciferasa de luciérnaga",
+ "subtitle": "La enzima que convierte el combustible químico de la luciérnaga en luz",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminiscencia"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  }
+ ],
+ "wonder": {
+  "text": "Medido en el tubo de ensayo, unas cuatro de cada diez moléculas de luciferina que usa emiten un fotón de luz.",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "El órgano luminoso (farol) del abdomen de una luciérnaga",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorina",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintasa",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "Luciérnaga japonesa (Genji-botaru)",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "dominio grande",
+   "short": null,
+   "note": "Unos 430 aminoácidos: contiene el sitio activo",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "dominio pequeño",
+   "short": null,
+   "note": "Unos 110 aminoácidos, unido al dominio grande por una bisagra",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "imitación de luciferil-AMP",
+   "short": "luciferil-AMP",
+   "note": "Una copia estable del intermediario de la reacción: luciferina unida a AMP",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "iones cloruro",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "Imitación del intermediario",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "La luciferasa de la luciérnaga japonesa Luciola cruciata se cristalizó con una molécula de DLSA, un análogo del intermediario de alta energía; la reacción usa luciferina, Mg-ATP y O₂ para formar oxiluciferina excitada, que emite luz, y un solo cambio de aminoácido (S286N) vuelve la luz de amarillo-verdosa a roja.",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "Medido con un espectrómetro de flujo total de fotones, el rendimiento cuántico más alto de la bioluminiscencia luciferina–luciferasa de luciérnaga fue del 41 %: unos cuatro fotones por cada diez moléculas de luciferina que reaccionan.",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "back",
+   "label": "Detrás"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte por el sitio activo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Dos dominios y una bisagra",
+   "text": "La luciferasa es una cadena plegada en un {n-domain} y un {c-domain}, unidos por una bisagra corta. Entre ellos, en un hueco del dominio grande, está el combustible: aquí, una {adenylate|imitación de luciferil-AMP}."
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Combustible en dos pasos",
+   "text": "En el corte, el hueco muestra la {adenylate} en su sitio. Primero la enzima usa ATP para unir AMP a la luciferina y forma luciferil-AMP. Después el oxígeno reacciona con él, libera CO₂ y AMP y deja oxiluciferina en un estado excitado, que emite la luz."
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "De dónde viene la luz",
+   "text": "La reacción necesita tres cosas: luciferina, ATP y oxígeno. La {adenylate} muestra dónde ya se han unido las dos primeras.",
+   "predict": {
+    "question": "La luciferasa de luciérnaga necesita ATP para producir luz. ¿De dónde sale la energía de cada fotón?",
+    "options": [
+     "De romper el ATP",
+     "Del oxígeno que reacciona con la luciferina",
+     "Del calor del cuerpo de la luciérnaga",
+     "De la luz del sol almacenada durante el día"
+    ],
+    "answer": 1,
+    "reveal": "Del oxígeno que reacciona con la luciferina. El ATP solo prepara la luciferina uniéndole AMP; la energía de la luz viene de la oxidación que sigue. Un fotón de luz amarillo-verdosa lleva unas cuatro veces más energía de la que libera la hidrólisis de un ATP en la célula, así que el ATP solo no podría pagarla.",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "Cambiar el color",
+   "text": "El color depende de lo firmemente que el hueco sujeta la oxiluciferina que brilla. En la luciferasa de esta luciérnaga, cambiar un solo aminoácido del {n-domain} vuelve la luz de amarillo-verdosa a roja."
+  }
+ ]
+}

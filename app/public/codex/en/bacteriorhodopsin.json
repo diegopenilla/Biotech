@@ -1,0 +1,232 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "bacteriorhodopsin",
+ "number": 211,
+ "title": "Bacteriorhodopsin",
+ "subtitle": "A light-driven pump that pushes protons out of a salt-loving archaeon",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Its seven helices, crossing the membrane, were first seen in 1975, in a 3D map made by electron microscopy.",
+  "fact": "bacteriorhodopsin_seven_helices"
+ },
+ "habitat": "The purple membrane of Halobacterium salinarum · salt ponds and brines",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "rhodopsin",
+   "number": 253,
+   "title": "Rhodopsin",
+   "status": "locked"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Green fluorescent protein",
+   "status": "available"
+  }
+ ],
+ "default_variant": "halobacterium",
+ "variants": [
+  {
+   "id": "halobacterium",
+   "label": "Halobacterium, in the dark (ground state)",
+   "organism": "halobacterium_salinarum",
+   "pdb": "2NTU",
+   "pack": "packs/bacteriorhodopsin/halobacterium/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "helices",
+   "name": "membrane helices",
+   "short": null,
+   "note": "Seven in each copy, crossing the membrane",
+   "label": true,
+   "color": "#a184c4"
+  },
+  {
+   "id": "cytoplasmic-loops",
+   "name": "cytoplasmic loops",
+   "short": null,
+   "note": "Join the helices on the cytoplasm side",
+   "label": true,
+   "color": "#6fb3a2"
+  },
+  {
+   "id": "outer-loops",
+   "name": "outer loops",
+   "short": null,
+   "note": "Join the helices on the outside of the cell",
+   "label": true,
+   "color": "#d9c68f"
+  },
+  {
+   "id": "retinal",
+   "name": "retinal",
+   "short": null,
+   "note": "The light-catching molecule, made from vitamin A",
+   "label": true,
+   "color": "#f29a1f"
+  },
+  {
+   "id": "lysine",
+   "name": "lysine 216",
+   "short": "Lys216",
+   "note": "Holds the retinal by a Schiff base, a link that carries a proton",
+   "label": true,
+   "color": "#1d5fa8"
+  },
+  {
+   "id": "asp85",
+   "name": "aspartate 85",
+   "short": "Asp85",
+   "note": "Takes the proton from the Schiff base, on the outer side",
+   "label": true,
+   "color": "#d23c55"
+  },
+  {
+   "id": "asp96",
+   "name": "aspartate 96",
+   "short": "Asp96",
+   "note": "Hands the Schiff base a new proton from the cytoplasm",
+   "label": true,
+   "color": "#d23c55"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "bacteriorhodopsin_copies",
+   "label": "Copies in the trimer",
+   "measure": "bacteriorhodopsin_copies",
+   "fact": "bacteriorhodopsin_trimer"
+  },
+  {
+   "id": "retinal_count",
+   "label": "Retinals",
+   "measure": "retinal_count",
+   "fact": "bacteriorhodopsin_retinal"
+  }
+ ],
+ "facts": {
+  "bacteriorhodopsin_retinal": {
+   "statement": "In the L intermediate of the photocycle, the photoisomerized 13-cis retinal stays connected through a bound water to the proton acceptor Asp85; structures from the same crystals before and after illumination were refined at 1.53-1.73 Å.",
+   "source": {
+    "citation": "Lanyi JK, Schobert B (2007) Structural changes in the L photointermediate of bacteriorhodopsin. J Mol Biol 365:1379–1392.",
+    "doi": "10.1016/j.jmb.2006.11.016",
+    "pmid": 17141271
+   }
+  },
+  "bacteriorhodopsin_seven_helices": {
+   "statement": "A 7 Å map of the purple membrane, made by electron microscopy of unstained specimens, showed that the protein contains seven closely packed α-helical segments running roughly perpendicular to the membrane.",
+   "source": {
+    "citation": "Henderson R, Unwin PNT (1975) Three-dimensional model of purple membrane obtained by electron microscopy. Nature 257:28–32.",
+    "doi": "10.1038/257028a0",
+    "pmid": 1161000
+   }
+  },
+  "bacteriorhodopsin_trimer": {
+   "value": 3,
+   "unit": "count",
+   "measure": "bacteriorhodopsin_copies",
+   "statement": "Bacteriorhodopsin, a light-driven ion pump with seven transmembrane helices, sits in the membrane as trimers; in the 1.55 Å structure, retinal is bound to Lys216, Asp85 is the proton acceptor and Asp96 the proton donor, and lipids make almost all contacts between trimers.",
+   "source": {
+    "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
+    "doi": "10.1006/jmbi.1999.3027",
+    "pmid": 10452895
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  },
+  {
+   "id": "retinal-slice",
+   "label": "Slice through the retinals"
+  },
+  {
+   "id": "pump-slice",
+   "label": "Slice through one pump"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-pumps",
+   "view": "side",
+   "lod": 0,
+   "title": "Three pumps in a membrane",
+   "text": "Seen edge-on in its membrane, with the cytoplasm at the top: three copies of bacteriorhodopsin sit side by side. Each is seven {helices} that cross the membrane, joined by {cytoplasmic-loops} at the top and {outer-loops} at the bottom. In the living cell, membrane lipids, not shown here, fill the gaps."
+  },
+  {
+   "id": "retinal-catches-light",
+   "view": "retinal-slice",
+   "lod": 0,
+   "title": "Retinal catches the light",
+   "text": "Cut across the middle of the membrane, each ring of seven helices surrounds one {retinal}, the same light-catching molecule as in our own eyes. It is bound to {lysine}. When it absorbs a photon, the retinal bends at one double bond, from all-trans to 13-cis."
+  },
+  {
+   "id": "proton-path",
+   "view": "pump-slice",
+   "lod": 0,
+   "title": "One proton out",
+   "text": "Sliced through one pump, the path runs top to bottom. The bend hands the proton on the link between {lysine} and the retinal to {asp85}, and from there it passes to the outside. Then {asp96} gives the link a new proton, taken from the cytoplasm. Each turn of this cycle moves one proton out of the cell."
+  },
+  {
+   "id": "light-to-atp",
+   "view": "top",
+   "lod": 0,
+   "title": "From light to ATP",
+   "text": "Seen from the cytoplasm, the three copies pack together, with their {cytoplasmic-loops} facing you. Pumping protons out leaves the cell with more of them outside than in.",
+   "predict": {
+    "question": "Halobacterium uses bacteriorhodopsin to harvest energy from light. How does that light end up as ATP?",
+    "options": [
+     "Bacteriorhodopsin makes ATP itself, next to the retinal",
+     "The pumped protons flow back in through ATP synthase, which makes ATP",
+     "The light splits water, as in plant photosynthesis",
+     "The retinal is broken down to release its energy"
+    ],
+    "answer": 1,
+    "reveal": "Through ATP synthase. Bacteriorhodopsin only pumps protons: it makes no ATP and splits no water, and its retinal is used again and again. The protons flow back into the cell through ATP synthase, which turns their flow into ATP, the same way mitochondria and chloroplasts do.",
+    "key": "3131aaf0f735"
+   }
+  }
+ ]
+}

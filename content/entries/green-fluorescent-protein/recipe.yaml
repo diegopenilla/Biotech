@@ -1,0 +1,52 @@
+entry: green-fluorescent-protein
+
+variants:
+  # Green fluorescent protein from the jellyfish Aequorea victoria (Ormö et al. 1996, 1.9 Å),
+  # deposited whole: one chain, residues 2-229 modelled. It is the brighter S65T variant,
+  # crystallised with selenomethionine (MSE) in place of methionine. The chromophore, formed
+  # from residues 65-67 (Thr-Tyr-Gly), is one modified residue, CRO 66.
+  - { id: aequorea, pdb: 1EMA, organism: aequorea_victoria, lineage: eukaryotic }
+
+roles:
+  - { entity: '^green\ fluorescent\ protein$', role: gfp_barrel }
+
+# Eleven β-strands make the wall of the can; the loops between them cap its two ends. The
+# central helix runs up the axis of the can (56-72), with the chromophore at its middle.
+# Loops were sorted into caps by where they lie along the axis: the top cap holds both ends
+# of the chain (1-11 and 228-238).
+parts:
+  - { id: barrel, any: [{ roles: [gfp_barrel], residues: [12, 22] }, { roles: [gfp_barrel], residues: [25, 36] },
+                        { roles: [gfp_barrel], residues: [41, 48] }, { roles: [gfp_barrel], residues: [92, 100] },
+                        { roles: [gfp_barrel], residues: [105, 115] }, { roles: [gfp_barrel], residues: [118, 128] },
+                        { roles: [gfp_barrel], residues: [148, 152] }, { roles: [gfp_barrel], residues: [160, 170] },
+                        { roles: [gfp_barrel], residues: [176, 187] }, { roles: [gfp_barrel], residues: [199, 207] },
+                        { roles: [gfp_barrel], residues: [220, 227] }] }
+  - { id: top-cap, role: gfp_cap,
+      any: [{ roles: [gfp_barrel], residues: [1, 11] }, { roles: [gfp_barrel], residues: [37, 40] },
+            { roles: [gfp_barrel], residues: [73, 91] }, { roles: [gfp_barrel], residues: [116, 117] },
+            { roles: [gfp_barrel], residues: [153, 159] }, { roles: [gfp_barrel], residues: [188, 198] },
+            { roles: [gfp_barrel], residues: [228, 238] }] }
+  - { id: bottom-cap, role: gfp_cap,
+      any: [{ roles: [gfp_barrel], residues: [23, 24] }, { roles: [gfp_barrel], residues: [49, 55] },
+            { roles: [gfp_barrel], residues: [101, 104] }, { roles: [gfp_barrel], residues: [129, 147] },
+            { roles: [gfp_barrel], residues: [171, 175] }, { roles: [gfp_barrel], residues: [208, 219] }] }
+  - { id: central-helix, role: gfp_central_helix,
+      any: [{ roles: [gfp_barrel], residues: [56, 65] }, { roles: [gfp_barrel], residues: [67, 72] }] }
+  - { id: chromophore, roles: [gfp_barrel], residues: [66, 66], role: gfp_chromophore }
+
+# Origin at the centroid; +Y along the axis of the can (its longest axis, sign fixed by skew).
+frame: { strategy: principal }
+
+measures:
+  gfp_chromophore_count: { count_instances: chromophore }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Cut lengthwise just in front of the chromophore (its atoms reach z = 4.2), so it stays
+  # whole inside the opened can, against the back wall.
+  - { id: barrel-slice, label: "Slice through the barrel", kind: slice, normal: [0, 0, 1], through: { y: 4.6 }, depth: 26 }
+  # Cut across the can through the chromophore (its atoms span y = -2.7 to 5.1), seen from the top:
+  # a ring of strands round the central helix.
+  - { id: cross-slice, label: "Slice across the barrel", kind: slice, normal: [0, 1, 0], through: { y: 1.5 }, depth: 12 }
+
+orbit: { steps: 8 }

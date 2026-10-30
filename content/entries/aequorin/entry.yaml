@@ -1,0 +1,66 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: aequorin
+title: "Aequorin"
+subtitle: "The jellyfish protein that flashes blue when calcium arrives"
+types: [bioluminescence, signaling, biotechnology]
+wonder:
+  text: "Biologists put aequorin into cells as a calcium alarm: it flashes wherever calcium rises."
+  fact: aequorin_calcium_probe
+habitat: "Light organs around the rim of the jellyfish Aequorea"
+related: [green-fluorescent-protein, calmodulin, firefly-luciferase]
+
+default_variant: aequorea
+variants:
+  aequorea: { label: "Jellyfish, loaded and waiting for calcium" }
+
+parts:
+  protein: { name: "aequorin", note: "One chain of 189 amino acids, folded into four EF hands" }
+  calcium-loops: { name: "calcium-binding loops", short: "Ca²⁺ loops", note: "Three EF-hand loops, each able to bind one Ca²⁺" }
+  coelenterazine: { name: "coelenterazine", note: "The fuel, already joined to oxygen and waiting in the core" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Coelenterazine", measure: coelenterazine_count, fact: aequorin_coelenterazine }
+
+default_view: side
+tour:
+  - id: loaded
+    view: side
+    lod: 0
+    title: "Loaded and waiting"
+    text: >-
+      {protein|Aequorin} is a small, round protein that holds its fuel,
+      {coelenterazine}, already joined to a molecule of oxygen. Loaded like
+      this, it stays dark until calcium arrives.
+  - id: fuel-in-the-core
+    view: pocket-slice
+    lod: 0
+    title: "Fuel in the core"
+    text: >-
+      Cut open, the {coelenterazine} lies in a pocket at the centre, lined with
+      oily side chains and sealed off from the water outside. The helices of
+      {protein|aequorin} close around it on every side.
+  - id: calcium-trigger
+    view: back
+    lod: 0
+    title: "Calcium pulls the trigger"
+    text: >-
+      On the surface, three {calcium-loops} each wait for a calcium ion. When
+      calcium binds, the {coelenterazine} reacts with its oxygen, giving off
+      CO₂ and a flash of blue light. In the jellyfish, GFP
+      takes that energy and glows green instead.
+    predict:
+      question: "How many flashes can one aequorin molecule give before it is reloaded?"
+      options:
+        - "One"
+        - "About ten"
+        - "Thousands, like an enzyme"
+        - "As many as there are calcium ions around it"
+      answer: 0
+      reveal: >-
+        One. Aequorin is not an enzyme that works again and again: the flash
+        uses up its coelenterazine and leaves the spent product,
+        coelenteramide, behind. Calcium is only the trigger, not the fuel. To
+        glow again, the protein must take up a fresh coelenterazine and oxygen.

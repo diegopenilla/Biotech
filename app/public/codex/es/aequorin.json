@@ -1,0 +1,175 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aequorin",
+ "number": 213,
+ "title": "Ecuorina",
+ "subtitle": "La proteína de medusa que destella en azul cuando llega el calcio",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminiscencia"
+  },
+  {
+   "id": "signaling",
+   "label": "Señalización celular"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  }
+ ],
+ "wonder": {
+  "text": "Los biólogos introducen ecuorina en las células como alarma de calcio: destella allí donde sube el calcio.",
+  "fact": "aequorin_calcium_probe"
+ },
+ "habitat": "Órganos luminosos en el borde de la medusa Aequorea",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmodulina",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Luciferasa de luciérnaga",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Medusa, cargada y a la espera del calcio",
+   "organism": "aequorea_aequorea",
+   "pdb": "1EJ3",
+   "pack": "packs/aequorin/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "ecuorina",
+   "short": null,
+   "note": "Una cadena de 189 aminoácidos, plegada en cuatro manos EF",
+   "label": true,
+   "color": "#86bcd0"
+  },
+  {
+   "id": "calcium-loops",
+   "name": "bucles de unión al calcio",
+   "short": "bucles de Ca²⁺",
+   "note": "Tres bucles de mano EF, cada uno capaz de unir un Ca²⁺",
+   "label": true,
+   "color": "#d9483b"
+  },
+  {
+   "id": "coelenterazine",
+   "name": "coelenterazina",
+   "short": null,
+   "note": "El combustible, ya unido al oxígeno y esperando en el núcleo",
+   "label": true,
+   "color": "#f2b632"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "coelenterazine_count",
+   "label": "Coelenterazina",
+   "measure": "coelenterazine_count",
+   "fact": "aequorin_coelenterazine"
+  }
+ ],
+ "facts": {
+  "aequorin_calcium_probe": {
+   "statement": "Como es muy sensible a los iones de calcio e inocua para los seres vivos, la ecuorina se usa mucho como sonda para medir el nivel de calcio libre dentro de las células.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  },
+  "aequorin_coelenterazine": {
+   "value": 1,
+   "unit": "count",
+   "measure": "coelenterazine_count",
+   "statement": "La ecuorina es una proteína globular con cuatro dominios de mano EF, tres de los cuales pueden unir calcio; una cavidad hidrofóbica en su núcleo alberga una coelenterazina-2-hidroperóxido. Cuando se une el calcio, el complejo se descompone en apoecuorina, coelenteramida y CO₂, y se emite luz.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "back",
+   "label": "Detrás"
+  },
+  {
+   "id": "pocket-slice",
+   "label": "Corte por el hueco del combustible"
+  }
+ ],
+ "tour": [
+  {
+   "id": "loaded",
+   "view": "side",
+   "lod": 0,
+   "title": "Cargada y a la espera",
+   "text": "La {protein|ecuorina} es una proteína pequeña y redonda que guarda su combustible, la {coelenterazine}, ya unida a una molécula de oxígeno. Así cargada, permanece a oscuras hasta que llega el calcio."
+  },
+  {
+   "id": "fuel-in-the-core",
+   "view": "pocket-slice",
+   "lod": 0,
+   "title": "Combustible en el núcleo",
+   "text": "En el corte, la {coelenterazine} aparece en un hueco en el centro, rodeado de cadenas laterales aceitosas y aislado del agua exterior. Las hélices de la {protein|ecuorina} la encierran por todos lados."
+  },
+  {
+   "id": "calcium-trigger",
+   "view": "back",
+   "lod": 0,
+   "title": "El calcio aprieta el gatillo",
+   "text": "En la superficie, tres {calcium-loops} esperan cada uno un ion de calcio. Cuando el calcio se une, la {coelenterazine} reacciona con su oxígeno y desprende CO₂ y un destello de luz azul. En la medusa, la GFP toma esa energía y brilla en verde.",
+   "predict": {
+    "question": "¿Cuántos destellos puede dar una molécula de ecuorina antes de recargarse?",
+    "options": [
+     "Uno",
+     "Unos diez",
+     "Miles, como una enzima",
+     "Tantos como iones de calcio haya a su alrededor"
+    ],
+    "answer": 0,
+    "reveal": "Uno. La ecuorina no es una enzima que actúa una y otra vez: el destello gasta su coelenterazina y deja atrás el producto usado, la coelenteramida. El calcio solo es el gatillo, no el combustible. Para volver a brillar, la proteína debe tomar coelenterazina nueva y oxígeno.",
+    "key": "bf5c9f666c26"
+   }
+  }
+ ]
+}

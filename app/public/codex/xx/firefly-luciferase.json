@@ -1,0 +1,232 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.bioluminescence.label",
+   "types.enzyme.label",
+   "types.biotechnology.label",
+   "variants.japanese-firefly.label",
+   "views.side.label",
+   "views.back.label",
+   "views.active-site-slice.label",
+   "parts.n-domain.name",
+   "parts.n-domain.note",
+   "parts.c-domain.name",
+   "parts.c-domain.note",
+   "parts.adenylate.name",
+   "parts.adenylate.short",
+   "parts.adenylate.note",
+   "parts.chloride.name",
+   "stats.height.label",
+   "stats.luciferase_ligand_count.label",
+   "tour.two-domains.title",
+   "tour.two-domains.text",
+   "tour.two-steps.title",
+   "tour.two-steps.text",
+   "tour.where-the-energy-comes-from.title",
+   "tour.where-the-energy-comes-from.text",
+   "tour.where-the-energy-comes-from.predict.question",
+   "tour.where-the-energy-comes-from.predict.options.0",
+   "tour.where-the-energy-comes-from.predict.options.1",
+   "tour.where-the-energy-comes-from.predict.options.2",
+   "tour.where-the-energy-comes-from.predict.options.3",
+   "tour.where-the-energy-comes-from.predict.reveal",
+   "tour.colour.title",
+   "tour.colour.text",
+   "facts.luciferase_intermediate.statement",
+   "facts.luciferase_quantum_yield.statement",
+   "related.aequorin.title",
+   "related.green-fluorescent-protein.title",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "⦃Fíŕéflý lúçíféŕášé~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ ţúŕñš á fíŕéflý'š çhémíçál fúél íñţó líghţ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "⦃Bíólúmíñéšçéñçé~~~~~~⦄"
+  },
+  {
+   "id": "enzyme",
+   "label": "⦃Éñzýmé~~~⦄"
+  },
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Méášúŕéd íñ ţhé ţéšţ ţúbé, ábóúţ fóúŕ óf évéŕý ţéñ lúçíféŕíñ móléçúléš íţ úšéš gívé óff á phóţóñ óf líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "⦃Ţhé líghţ óŕgáñ (láñţéŕñ) íñ á fíŕéflý'š ábdóméñ~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "⦃Áéqúóŕíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "⦃Jápáñéšé fíŕéflý (Géñjí-bóţáŕú)~~~~~~~~~~~~~⦄",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "⦃láŕgé dómáíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Ábóúţ 430 ámíñó áçídš: hóldš ţhé áçţívé šíţé~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "⦃šmáll dómáíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Ábóúţ 110 ámíñó áçídš, jóíñéd ţó ţhé láŕgé dómáíñ bý á híñgé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "⦃lúçíféŕýl-ÁMP mímíç~~~~~~~~⦄",
+   "short": "⦃lúçíféŕýl-ÁMP~~~~~~⦄",
+   "note": "⦃Á šţáblé çópý óf ţhé ŕéáçţíóñ'š íñţéŕmédíáţé: lúçíféŕíñ jóíñéd ţó ÁMP~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "⦃çhlóŕídé íóñš~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "⦃Íñţéŕmédíáţé mímíç~~~~~~~~⦄",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "⦃Lúçíféŕášé óf ţhé Jápáñéšé fíŕéflý Lúçíólá çŕúçíáţá wáš çŕýšţállíšéd wíţh óñé DLŠÁ, áñ áñálógúé óf ţhé hígh-éñéŕgý íñţéŕmédíáţé; ţhé ŕéáçţíóñ úšéš lúçíféŕíñ, Mg-ÁŢP áñd Ó₂ ţó máké éxçíţéd óxýlúçíféŕíñ, whíçh émíţš líghţ, áñd á šíñglé ámíñó-áçíd çháñgé (Š286Ñ) ţúŕñš ţhé líghţ fŕóm ýéllów-gŕééñ ţó ŕéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "⦃Méášúŕéd wíţh á ţóţál-phóţóñ-flúx špéçţŕóméţéŕ, ţhé híghéšţ qúáñţúm ýíéld óf fíŕéflý lúçíféŕíñ–lúçíféŕášé bíólúmíñéšçéñçé wáš 41%: ábóúţ fóúŕ phóţóñš fóŕ évéŕý ţéñ lúçíféŕíñ móléçúléš ţháţ ŕéáçţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé áçţívé šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó dómáíñš áñd á híñgé~~~~~~~~~~⦄",
+   "text": "⦃Lúçíféŕášé íš óñé çháíñ fóldéd íñţó á {n-domain} áñd á {c-domain}, jóíñéd bý á šhóŕţ híñgé. Béţwééñ ţhém, íñ á póçkéţ óf ţhé láŕgé dómáíñ, šíţš ţhé fúél: héŕé á {adenylate|mímíç óf lúçíféŕýl-ÁMP}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "⦃Fúél íñ ţwó šţépš~~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé póçkéţ šhówš ţhé {adenylate} íñ pláçé. Fíŕšţ ţhé éñzýmé úšéš ÁŢP ţó jóíñ ÁMP ţó lúçíféŕíñ, mákíñg lúçíféŕýl-ÁMP. Ţhéñ óxýgéñ ŕéáçţš wíţh íţ, ŕéléášíñg ÇÓ₂ áñd ÁMP áñd léávíñg óxýlúçíféŕíñ íñ áñ éxçíţéd šţáţé, whíçh gívéš óff ţhé líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Whéŕé ţhé líghţ çóméš fŕóm~~~~~~~~~~~⦄",
+   "text": "⦃Ţhé ŕéáçţíóñ ñéédš ţhŕéé ţhíñgš: lúçíféŕíñ, ÁŢP áñd óxýgéñ. Ţhé {adenylate} šhówš whéŕé ţhé fíŕšţ ţwó hávé álŕéádý bééñ jóíñéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Fíŕéflý lúçíféŕášé ñéédš ÁŢP ţó máké líghţ. Whéŕé dóéš ţhé éñéŕgý óf éáçh phóţóñ çómé fŕóm?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Fŕóm šplíţţíñg ÁŢP~~~~~~~~⦄",
+     "⦃Fŕóm óxýgéñ ŕéáçţíñg wíţh lúçíféŕíñ~~~~~~~~~~~~~~⦄",
+     "⦃Fŕóm ţhé fíŕéflý'š bódý héáţ~~~~~~~~~~~~⦄",
+     "⦃Fŕóm šúñlíghţ šţóŕéd dúŕíñg ţhé dáý~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Fŕóm óxýgéñ ŕéáçţíñg wíţh lúçíféŕíñ. ÁŢP óñlý pŕépáŕéš ţhé lúçíféŕíñ bý jóíñíñg ÁMP ţó íţ; ţhé éñéŕgý óf ţhé líghţ çóméš fŕóm ţhé óxídáţíóñ ţháţ fóllówš. Á phóţóñ óf ýéllów-gŕééñ líghţ çáŕŕíéš ábóúţ fóúŕ ţíméš áš múçh éñéŕgý áš šplíţţíñg óñé ÁŢP ŕéléášéš íñ á çéll, šó ÁŢP álóñé çóúld ñóţ páý fóŕ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "⦃Çháñgíñg ţhé çólóúŕ~~~~~~~~⦄",
+   "text": "⦃Ţhé çólóúŕ dépéñdš óñ hów ţíghţlý ţhé póçkéţ hóldš ţhé glówíñg óxýlúçíféŕíñ. Íñ ţhíš fíŕéflý'š lúçíféŕášé, çháñgíñg á šíñglé ámíñó áçíd íñ ţhé {n-domain} ţúŕñš ţhé líghţ fŕóm ýéllów-gŕééñ ţó ŕéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

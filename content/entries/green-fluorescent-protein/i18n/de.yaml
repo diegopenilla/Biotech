@@ -1,0 +1,57 @@
+title: Grün fluoreszierendes Protein
+subtitle: Das Quallenprotein, das grün leuchtet – heute eine Markierung, um Leben zu beobachten
+habitat: Leuchtorgane der Qualle Aequorea victoria · heute in Laboren auf der ganzen Welt
+wonder:
+  text: Dieses leuchtende Quallenprotein brachte den Chemie-Nobelpreis 2008.
+variants:
+  aequorea:
+    label: Quallen-GFP (hellere Form S65T)
+views:
+  side:
+    label: Seite
+  barrel-slice:
+    label: Schnitt längs durch das Fass
+  cross-slice:
+    label: Schnitt quer durch das Fass
+parts:
+  barrel:
+    name: β-Fass
+    note: Elf β-Stränge, zu einer Dose gerollt
+  top-cap:
+    name: oberer Deckel
+    note: Schleifen, die ein Ende der Dose schließen; hier beginnen beide Enden der Kette
+  bottom-cap:
+    name: unterer Deckel
+    note: Schleifen, die das andere Ende der Dose schließen
+  central-helix:
+    name: zentrale Helix
+    note: Läuft mitten durch die Dose nach oben
+  chromophore:
+    name: Chromophor
+    note: 'Aus drei Aminosäuren des GFP selbst gebildet: der Teil, der leuchtet'
+stats:
+  height:
+    label: Höhe
+  gfp_chromophore_count:
+    label: Chromophore
+tour:
+  a-can:
+    title: Eine Dose mit Licht darin
+    text: 'GFP ist eine einzige Kette aus 238 Aminosäuren. Elf Stränge rollen sich zu einem {barrel}, geformt wie eine Dose, und Schleifen schließen ihre beiden Enden: den {top-cap|oberen Deckel} und den {bottom-cap|unteren Deckel}. Innen, nicht zu sehen, liegt der Teil, der leuchtet.'
+  inside-the-can:
+    title: Aus eigenen Aminosäuren gemacht
+    text: 'Aufgeschnitten zeigt die Dose eine {central-helix}, die mitten hindurch nach oben läuft. Der {chromophore} in ihrer Mitte ist kein eigenes Molekül: Drei Aminosäuren der Helix selbst verbinden sich zu einem neuen Ring und reagieren mit Sauerstoff. Die Wände des {barrel|β-Fasses} schirmen ihn ab, und ohne sie leuchtet er nicht.'
+  light-needs-light:
+    title: Ein Licht, das Licht braucht
+    text: Quer geschnitten bilden die Stränge des {barrel|β-Fasses} einen geschlossenen Ring um die {central-helix}. Der {chromophore} liegt tief in der Mitte, außer Reichweite des Wassers um das Protein.
+    predict:
+      question: Du gibst reines GFP in ein Reagenzglas und schließt es in einem völlig dunklen Raum ein. Was siehst du?
+      options:
+      - Ein gleichmäßiges grünes Leuchten
+      - 'Nichts: Es leuchtet nur, solange Licht darauf fällt'
+      - Ein blaues Leuchten
+      - Ein grünes Leuchten, das langsam schwächer wird, wenn der Brennstoff ausgeht
+      reveal: 'Nichts. GFP ist fluoreszierend, nicht biolumineszent: Es erzeugt kein eigenes Licht. Es nimmt blaues oder ultraviolettes Licht auf und gibt die Energie als grünes Licht wieder ab. In der Qualle stammt die Energie vom Aequorin, das durch Calcium ausgelöst wird und sie an GFP weitergibt.'
+  a-glowing-tag:
+    title: Eine Markierung für jedes Protein
+    text: Weil sich der {chromophore} von selbst bildet, funktioniert das GFP-Gen in Bakterien, Würmern, Pflanzen und Menschen. An ein anderes Gen gekoppelt, lässt es dieses Protein grün leuchten, sodass Biologen verfolgen können, wohin es in einer lebenden Zelle wandert.

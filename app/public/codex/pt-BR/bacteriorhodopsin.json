@@ -1,0 +1,232 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "bacteriorhodopsin",
+ "number": 211,
+ "title": "Bacteriorrodopsina",
+ "subtitle": "Uma bomba movida a luz que expulsa prótons de uma arqueia que adora sal",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "energy",
+   "label": "Energia"
+  },
+  {
+   "id": "transport",
+   "label": "Transporte"
+  }
+ ],
+ "wonder": {
+  "text": "Suas sete hélices, atravessando a membrana, foram vistas pela primeira vez em 1975, num mapa 3D feito por microscopia eletrônica.",
+  "fact": "bacteriorhodopsin_seven_helices"
+ },
+ "habitat": "A membrana púrpura de Halobacterium salinarum · salinas e salmouras",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintase",
+   "status": "available"
+  },
+  {
+   "id": "rhodopsin",
+   "number": 253,
+   "title": "Rodopsina",
+   "status": "locked"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  }
+ ],
+ "default_variant": "halobacterium",
+ "variants": [
+  {
+   "id": "halobacterium",
+   "label": "Halobacterium, no escuro (estado fundamental)",
+   "organism": "halobacterium_salinarum",
+   "pdb": "2NTU",
+   "pack": "packs/bacteriorhodopsin/halobacterium/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "helices",
+   "name": "hélices de membrana",
+   "short": null,
+   "note": "Sete em cada cópia, atravessando a membrana",
+   "label": true,
+   "color": "#a184c4"
+  },
+  {
+   "id": "cytoplasmic-loops",
+   "name": "alças citoplasmáticas",
+   "short": null,
+   "note": "Ligam as hélices do lado do citoplasma",
+   "label": true,
+   "color": "#6fb3a2"
+  },
+  {
+   "id": "outer-loops",
+   "name": "alças externas",
+   "short": null,
+   "note": "Ligam as hélices do lado de fora da célula",
+   "label": true,
+   "color": "#d9c68f"
+  },
+  {
+   "id": "retinal",
+   "name": "retinal",
+   "short": null,
+   "note": "A molécula que capta a luz, derivada da vitamina A",
+   "label": true,
+   "color": "#f29a1f"
+  },
+  {
+   "id": "lysine",
+   "name": "lisina 216",
+   "short": "Lys216",
+   "note": "Prende o retinal por uma base de Schiff, uma ligação que carrega um próton",
+   "label": true,
+   "color": "#1d5fa8"
+  },
+  {
+   "id": "asp85",
+   "name": "aspartato 85",
+   "short": "Asp85",
+   "note": "Recebe o próton da base de Schiff, no lado de fora",
+   "label": true,
+   "color": "#d23c55"
+  },
+  {
+   "id": "asp96",
+   "name": "aspartato 96",
+   "short": "Asp96",
+   "note": "Dá à base de Schiff um próton novo, vindo do citoplasma",
+   "label": true,
+   "color": "#d23c55"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "bacteriorhodopsin_copies",
+   "label": "Cópias no trímero",
+   "measure": "bacteriorhodopsin_copies",
+   "fact": "bacteriorhodopsin_trimer"
+  },
+  {
+   "id": "retinal_count",
+   "label": "Retinais",
+   "measure": "retinal_count",
+   "fact": "bacteriorhodopsin_retinal"
+  }
+ ],
+ "facts": {
+  "bacteriorhodopsin_retinal": {
+   "statement": "No intermediário L do fotociclo, o retinal 13-cis fotoisomerizado continua ligado, por meio de uma molécula de água, ao aceptor de prótons Asp85; as estruturas dos mesmos cristais antes e depois da iluminação foram refinadas a 1,53-1,73 Å.",
+   "source": {
+    "citation": "Lanyi JK, Schobert B (2007) Structural changes in the L photointermediate of bacteriorhodopsin. J Mol Biol 365:1379–1392.",
+    "doi": "10.1016/j.jmb.2006.11.016",
+    "pmid": 17141271
+   }
+  },
+  "bacteriorhodopsin_seven_helices": {
+   "statement": "Um mapa a 7 Å da membrana púrpura, obtido por microscopia eletrônica de amostras sem coloração, mostrou que a proteína contém sete segmentos em hélice α bem juntos, quase perpendiculares à membrana.",
+   "source": {
+    "citation": "Henderson R, Unwin PNT (1975) Three-dimensional model of purple membrane obtained by electron microscopy. Nature 257:28–32.",
+    "doi": "10.1038/257028a0",
+    "pmid": 1161000
+   }
+  },
+  "bacteriorhodopsin_trimer": {
+   "value": 3,
+   "unit": "count",
+   "measure": "bacteriorhodopsin_copies",
+   "statement": "A bacteriorrodopsina, uma bomba de íons movida a luz com sete hélices transmembrana, fica na membrana na forma de trímeros; na estrutura a 1,55 Å, o retinal está ligado à Lys216, o Asp85 é o aceptor de prótons e o Asp96 o doador, e os lipídios fazem quase todos os contatos entre trímeros.",
+   "source": {
+    "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
+    "doi": "10.1006/jmbi.1999.3027",
+    "pmid": 10452895
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "top",
+   "label": "De cima"
+  },
+  {
+   "id": "retinal-slice",
+   "label": "Corte pelos retinais"
+  },
+  {
+   "id": "pump-slice",
+   "label": "Corte por uma bomba"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-pumps",
+   "view": "side",
+   "lod": 0,
+   "title": "Três bombas numa membrana",
+   "text": "Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços."
+  },
+  {
+   "id": "retinal-catches-light",
+   "view": "retinal-slice",
+   "lod": 0,
+   "title": "O retinal capta a luz",
+   "text": "Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis."
+  },
+  {
+   "id": "proton-path",
+   "view": "pump-slice",
+   "lod": 0,
+   "title": "Um próton para fora",
+   "text": "No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula."
+  },
+  {
+   "id": "light-to-atp",
+   "view": "top",
+   "lod": 0,
+   "title": "Da luz ao ATP",
+   "text": "Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro.",
+   "predict": {
+    "question": "Halobacterium usa a bacteriorrodopsina para obter energia da luz. Como essa luz acaba virando ATP?",
+    "options": [
+     "A própria bacteriorrodopsina produz ATP, ao lado do retinal",
+     "Os prótons bombeados voltam a entrar pela ATP sintase, que produz ATP",
+     "A luz quebra moléculas de água, como na fotossíntese das plantas",
+     "O retinal é degradado para liberar sua energia"
+    ],
+    "answer": 1,
+    "reveal": "Pela ATP sintase. A bacteriorrodopsina só bombeia prótons: não produz ATP nem quebra água, e seu retinal é usado de novo e de novo. Os prótons voltam para a célula pela ATP sintase, que transforma esse fluxo em ATP, do mesmo jeito que nas mitocôndrias e nos cloroplastos.",
+    "key": "3131aaf0f735"
+   }
+  }
+ ]
+}

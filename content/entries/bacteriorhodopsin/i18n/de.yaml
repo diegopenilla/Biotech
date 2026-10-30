@@ -1,0 +1,70 @@
+title: Bakteriorhodopsin
+subtitle: Eine lichtgetriebene Pumpe, die Protonen aus einer salzliebenden Archaee hinausbefördert
+habitat: Die Purpurmembran von Halobacterium salinarum · Salzteiche und Solen
+wonder:
+  text: Seine sieben Helices, die die Membran durchqueren, wurden 1975 zum ersten Mal gesehen, in einer 3D-Karte aus der Elektronenmikroskopie.
+variants:
+  halobacterium:
+    label: Halobacterium, im Dunkeln (Grundzustand)
+views:
+  side:
+    label: Seite
+  top:
+    label: Von oben
+  retinal-slice:
+    label: Schnitt durch die Retinale
+  pump-slice:
+    label: Schnitt durch eine Pumpe
+parts:
+  helices:
+    name: Membranhelices
+    note: Sieben in jeder Kopie, quer durch die Membran
+  retinal:
+    name: Retinal
+    note: Das lichtfangende Molekül, aus Vitamin A gebildet
+  lysine:
+    name: Lysin 216
+    short: Lys216
+    note: Hält das Retinal über eine Schiff-Base, eine Bindung, die ein Proton trägt
+  asp85:
+    name: Aspartat 85
+    short: Asp85
+    note: Übernimmt das Proton von der Schiff-Base, auf der Außenseite
+  asp96:
+    name: Aspartat 96
+    short: Asp96
+    note: Gibt der Schiff-Base ein neues Proton aus dem Cytoplasma
+  cytoplasmic-loops:
+    name: cytoplasmatische Schleifen
+    note: Verbinden die Helices auf der Seite des Cytoplasmas
+  outer-loops:
+    name: äußere Schleifen
+    note: Verbinden die Helices auf der Außenseite der Zelle
+stats:
+  height:
+    label: Höhe
+  bacteriorhodopsin_copies:
+    label: Kopien im Trimer
+  retinal_count:
+    label: Retinale
+tour:
+  three-pumps:
+    title: Drei Pumpen in einer Membran
+    text: 'Von der Kante gesehen in seiner Membran, das Cytoplasma oben: Drei Kopien von Bakteriorhodopsin liegen nebeneinander. Jede besteht aus sieben {helices}, die die Membran durchqueren, verbunden durch {cytoplasmic-loops|cytoplasmatische Schleifen} oben und {outer-loops|äußere Schleifen} unten. In der lebenden Zelle füllen Membranlipide, hier nicht gezeigt, die Lücken.'
+  retinal-catches-light:
+    title: Retinal fängt das Licht
+    text: Quer durch die Mitte der Membran geschnitten, umgibt jeder Ring aus sieben Helices ein {retinal}, dasselbe lichtfangende Molekül wie in unseren Augen. Es ist an {lysine} gebunden. Wenn es ein Photon aufnimmt, knickt das Retinal an einer Doppelbindung ab, von all-trans zu 13-cis.
+  proton-path:
+    title: Ein Proton hinaus
+    text: Im Schnitt durch eine Pumpe verläuft der Weg von oben nach unten. Durch den Knick gibt das Retinal das Proton der Bindung zwischen {lysine} und Retinal an {asp85} ab, und von dort gelangt es nach außen. Dann gibt {asp96} der Bindung ein neues Proton aus dem Cytoplasma. Jede Runde dieses Zyklus befördert ein Proton aus der Zelle.
+  light-to-atp:
+    title: Vom Licht zum ATP
+    text: Vom Cytoplasma aus gesehen liegen die drei Kopien dicht beisammen, ihre {cytoplasmic-loops|cytoplasmatischen Schleifen} dir zugewandt. Das Hinauspumpen von Protonen lässt außen mehr Protonen zurück als innen.
+    predict:
+      question: Halobacterium nutzt Bakteriorhodopsin, um Energie aus Licht zu gewinnen. Wie wird aus diesem Licht ATP?
+      options:
+      - Bakteriorhodopsin stellt selbst ATP her, neben dem Retinal
+      - Die gepumpten Protonen strömen durch die ATP-Synthase zurück, die ATP herstellt
+      - Das Licht spaltet Wasser, wie bei der Fotosynthese der Pflanzen
+      - Das Retinal wird abgebaut, um seine Energie freizusetzen
+      reveal: 'Über die ATP-Synthase. Bakteriorhodopsin pumpt nur Protonen: Es stellt kein ATP her, spaltet kein Wasser, und sein Retinal wird immer wieder verwendet. Die Protonen strömen durch die ATP-Synthase in die Zelle zurück, und diese macht aus ihrem Fluss ATP – genauso wie in Mitochondrien und Chloroplasten.'

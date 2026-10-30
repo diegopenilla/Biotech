@@ -1,0 +1,70 @@
+title: Bacteriorrodopsina
+subtitle: Uma bomba movida a luz que expulsa prótons de uma arqueia que adora sal
+habitat: A membrana púrpura de Halobacterium salinarum · salinas e salmouras
+wonder:
+  text: Suas sete hélices, atravessando a membrana, foram vistas pela primeira vez em 1975, num mapa 3D feito por microscopia eletrônica.
+variants:
+  halobacterium:
+    label: Halobacterium, no escuro (estado fundamental)
+views:
+  side:
+    label: Lateral
+  top:
+    label: De cima
+  retinal-slice:
+    label: Corte pelos retinais
+  pump-slice:
+    label: Corte por uma bomba
+parts:
+  helices:
+    name: hélices de membrana
+    note: Sete em cada cópia, atravessando a membrana
+  retinal:
+    name: retinal
+    note: A molécula que capta a luz, derivada da vitamina A
+  lysine:
+    name: lisina 216
+    short: Lys216
+    note: Prende o retinal por uma base de Schiff, uma ligação que carrega um próton
+  asp85:
+    name: aspartato 85
+    short: Asp85
+    note: Recebe o próton da base de Schiff, no lado de fora
+  asp96:
+    name: aspartato 96
+    short: Asp96
+    note: Dá à base de Schiff um próton novo, vindo do citoplasma
+  cytoplasmic-loops:
+    name: alças citoplasmáticas
+    note: Ligam as hélices do lado do citoplasma
+  outer-loops:
+    name: alças externas
+    note: Ligam as hélices do lado de fora da célula
+stats:
+  height:
+    label: Altura
+  bacteriorhodopsin_copies:
+    label: Cópias no trímero
+  retinal_count:
+    label: Retinais
+tour:
+  three-pumps:
+    title: Três bombas numa membrana
+    text: 'Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços.'
+  retinal-catches-light:
+    title: O retinal capta a luz
+    text: Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis.
+  proton-path:
+    title: Um próton para fora
+    text: No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula.
+  light-to-atp:
+    title: Da luz ao ATP
+    text: Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro.
+    predict:
+      question: Halobacterium usa a bacteriorrodopsina para obter energia da luz. Como essa luz acaba virando ATP?
+      options:
+      - A própria bacteriorrodopsina produz ATP, ao lado do retinal
+      - Os prótons bombeados voltam a entrar pela ATP sintase, que produz ATP
+      - A luz quebra moléculas de água, como na fotossíntese das plantas
+      - O retinal é degradado para liberar sua energia
+      reveal: 'Pela ATP sintase. A bacteriorrodopsina só bombeia prótons: não produz ATP nem quebra água, e seu retinal é usado de novo e de novo. Os prótons voltam para a célula pela ATP sintase, que transforma esse fluxo em ATP, do mesmo jeito que nas mitocôndrias e nos cloroplastos.'

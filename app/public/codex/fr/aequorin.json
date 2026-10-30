@@ -1,0 +1,175 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aequorin",
+ "number": 213,
+ "title": "Aequorine",
+ "subtitle": "La protéine de méduse qui émet un éclair bleu quand le calcium arrive",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescence"
+  },
+  {
+   "id": "signaling",
+   "label": "Signalisation cellulaire"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  }
+ ],
+ "wonder": {
+  "text": "Les biologistes placent de l’aequorine dans les cellules comme alarme à calcium : elle s’allume partout où le calcium monte.",
+  "fact": "aequorin_calcium_probe"
+ },
+ "habitat": "Organes lumineux au bord de l’ombrelle de la méduse Aequorea",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Protéine fluorescente verte",
+   "status": "available"
+  },
+  {
+   "id": "calmodulin",
+   "number": 133,
+   "title": "Calmoduline",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Luciférase de luciole",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Méduse, chargée et en attente du calcium",
+   "organism": "aequorea_aequorea",
+   "pdb": "1EJ3",
+   "pack": "packs/aequorin/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "name": "aequorine",
+   "short": null,
+   "note": "Une chaîne de 189 acides aminés, repliée en quatre mains EF",
+   "label": true,
+   "color": "#86bcd0"
+  },
+  {
+   "id": "calcium-loops",
+   "name": "boucles de liaison au calcium",
+   "short": "boucles Ca²⁺",
+   "note": "Trois boucles de main EF, chacune capable de fixer un Ca²⁺",
+   "label": true,
+   "color": "#d9483b"
+  },
+  {
+   "id": "coelenterazine",
+   "name": "cœlentérazine",
+   "short": null,
+   "note": "Le carburant, déjà lié à l’oxygène, qui attend au cœur",
+   "label": true,
+   "color": "#f2b632"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "coelenterazine_count",
+   "label": "Cœlentérazine",
+   "measure": "coelenterazine_count",
+   "fact": "aequorin_coelenterazine"
+  }
+ ],
+ "facts": {
+  "aequorin_calcium_probe": {
+   "statement": "Parce qu’elle est très sensible aux ions calcium et sans danger pour le vivant, l’aequorine est très utilisée comme sonde pour suivre le niveau de calcium libre dans les cellules.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  },
+  "aequorin_coelenterazine": {
+   "value": 1,
+   "unit": "count",
+   "measure": "coelenterazine_count",
+   "statement": "L’aequorine est une protéine globulaire à quatre domaines en main EF, dont trois peuvent fixer le calcium ; une cavité hydrophobe en son cœur contient une cœlentérazine-2-hydroperoxyde. Quand le calcium se fixe, le complexe se décompose en apoaequorine, cœlentéramide et CO₂, avec émission de lumière.",
+   "source": {
+    "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
+    "doi": "10.1038/35012659",
+    "pmid": 10830969
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Profil"
+  },
+  {
+   "id": "back",
+   "label": "Arrière"
+  },
+  {
+   "id": "pocket-slice",
+   "label": "Coupe à travers la poche du carburant"
+  }
+ ],
+ "tour": [
+  {
+   "id": "loaded",
+   "view": "side",
+   "lod": 0,
+   "title": "Chargée et en attente",
+   "text": "L’{protein|aequorine} est une petite protéine ronde qui garde son carburant, la {coelenterazine}, déjà liée à une molécule d’oxygène. Ainsi chargée, elle reste éteinte jusqu’à l’arrivée du calcium."
+  },
+  {
+   "id": "fuel-in-the-core",
+   "view": "pocket-slice",
+   "lod": 0,
+   "title": "Le carburant au cœur",
+   "text": "En coupe, la {coelenterazine} apparaît dans une poche au centre, tapissée de chaînes latérales huileuses et isolée de l’eau extérieure. Les hélices de l’{protein|aequorine} l’enferment de tous les côtés."
+  },
+  {
+   "id": "calcium-trigger",
+   "view": "back",
+   "lod": 0,
+   "title": "Le calcium appuie sur la détente",
+   "text": "En surface, trois {calcium-loops} attendent chacune un ion calcium. Quand le calcium se fixe, la {coelenterazine} réagit avec son oxygène, en libérant du CO₂ et un éclair de lumière bleue. Chez la méduse, la GFP récupère cette énergie et brille en vert à la place.",
+   "predict": {
+    "question": "Combien d’éclairs une molécule d’aequorine peut-elle produire avant d’être rechargée ?",
+    "options": [
+     "Un seul",
+     "Une dizaine",
+     "Des milliers, comme une enzyme",
+     "Autant qu’il y a d’ions calcium autour"
+    ],
+    "answer": 0,
+    "reveal": "Un seul. L’aequorine n’est pas une enzyme qui travaille encore et encore : l’éclair consomme sa cœlentérazine et laisse le produit usé, la cœlentéramide. Le calcium n’est que la détente, pas le carburant. Pour briller de nouveau, la protéine doit reprendre une cœlentérazine neuve et de l’oxygène.",
+    "key": "bf5c9f666c26"
+   }
+  }
+ ]
+}

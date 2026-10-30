@@ -215,7 +215,23 @@
    "c3_alpha": "#dcb9a4",
    "c3a": "#b5446e",
    "c3_ted": "#3d9970",
-   "c3_thioester": "#ffd23f"
+   "c3_thioester": "#ffd23f",
+   "gfp_barrel": "#b7dcae",
+   "gfp_central_helix": "#4f7fbf",
+   "gfp_cap": "#d8b26e",
+   "gfp_chromophore": "#0e8a3e",
+   "bacteriorhodopsin": "#a184c4",
+   "bacteriorhodopsin_retinal": "#f29a1f",
+   "bacteriorhodopsin_lysine": "#1d5fa8",
+   "bacteriorhodopsin_aspartate": "#d23c55",
+   "bacteriorhodopsin_cytoplasmic_loops": "#6fb3a2",
+   "bacteriorhodopsin_outer_loops": "#d9c68f",
+   "aequorin": "#86bcd0",
+   "aequorin_calcium_loop": "#d9483b",
+   "coelenterazine": "#f2b632",
+   "luciferase_n_domain": "#dcc27a",
+   "luciferase_c_domain": "#6f9a54",
+   "luciferyl_adenylate": "#c2367a"
   },
   "labels": {
    "f1_alpha": "Subunidades α do F1 (não catalíticas)",
@@ -390,7 +406,23 @@
    "c3_alpha": "Cadeia α do complemento C3",
    "c3a": "C3a (domínio anafilatoxina)",
    "c3_ted": "Domínio com tioéster (TED)",
-   "c3_thioester": "Ligação tioéster (Cys988–Gln991)"
+   "c3_thioester": "Ligação tioéster (Cys988–Gln991)",
+   "gfp_barrel": "Barril β da GFP",
+   "gfp_central_helix": "Hélice central da GFP",
+   "gfp_cap": "Tampas das pontas da GFP (alças)",
+   "gfp_chromophore": "Cromóforo da GFP",
+   "bacteriorhodopsin": "Bacteriorrodopsina",
+   "bacteriorhodopsin_retinal": "Retinal (na bacteriorrodopsina)",
+   "bacteriorhodopsin_lysine": "Lisina que prende o retinal",
+   "bacteriorhodopsin_aspartate": "Aspartatos do caminho do próton",
+   "bacteriorhodopsin_cytoplasmic_loops": "Alças da bacteriorrodopsina (lado do citoplasma)",
+   "bacteriorhodopsin_outer_loops": "Alças da bacteriorrodopsina (lado externo)",
+   "aequorin": "Aequorina",
+   "aequorin_calcium_loop": "Alças de ligação ao cálcio (mãos EF)",
+   "coelenterazine": "Coelenterazina",
+   "luciferase_n_domain": "Domínio grande (N-terminal) da luciferase",
+   "luciferase_c_domain": "Domínio pequeno (C-terminal) da luciferase",
+   "luciferyl_adenylate": "Imitação de luciferil-adenilato"
   }
  },
  "entries": [
@@ -1744,43 +1776,61 @@
    "id": "bacteriorhodopsin",
    "number": 211,
    "title": "Bacteriorrodopsina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "7",
      "27"
     ]
+   },
+   "thumbnail": "packs/bacteriorhodopsin/halobacterium/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "green-fluorescent-protein",
    "number": 212,
    "title": "Proteína verde fluorescente",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "6",
      "7"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "20",
      "33"
     ]
+   },
+   "thumbnail": "packs/green-fluorescent-protein/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "aequorin",
    "number": 213,
    "title": "Aequorina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "4",
      "7"
     ],
     "ngss": [
@@ -1789,23 +1839,37 @@
     "campbell-12e": [
      "33"
     ]
+   },
+   "thumbnail": "packs/aequorin/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "firefly-luciferase",
    "number": 214,
    "title": "Luciferase de vaga-lume",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "8",
      "33"
     ]
+   },
+   "thumbnail": "packs/firefly-luciferase/japanese-firefly/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 4,
+    "checks": 1
    }
   },
   {

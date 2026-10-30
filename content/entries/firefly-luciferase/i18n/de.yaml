@@ -1,0 +1,54 @@
+title: Glühwürmchen-Luciferase
+subtitle: Das Enzym, das den chemischen Brennstoff eines Glühwürmchens in Licht verwandelt
+habitat: Das Leuchtorgan (die Laterne) im Hinterleib eines Glühwürmchens
+wonder:
+  text: Im Reagenzglas gemessen geben etwa vier von zehn Luciferin-Molekülen, die es umsetzt, ein Lichtphoton ab.
+variants:
+  japanese-firefly:
+    label: Japanisches Glühwürmchen (Genji-botaru)
+views:
+  side:
+    label: Seite
+  back:
+    label: Rückseite
+  active-site-slice:
+    label: Schnitt durch das aktive Zentrum
+parts:
+  n-domain:
+    name: große Domäne
+    note: 'Etwa 430 Aminosäuren: enthält das aktive Zentrum'
+  c-domain:
+    name: kleine Domäne
+    note: Etwa 110 Aminosäuren, über ein Gelenk mit der großen Domäne verbunden
+  adenylate:
+    name: Luciferyl-AMP-Imitat
+    short: Luciferyl-AMP
+    note: 'Eine stabile Kopie des Zwischenprodukts der Reaktion: Luciferin, an AMP gebunden'
+  chloride:
+    name: Chloridionen
+stats:
+  height:
+    label: Höhe
+  luciferase_ligand_count:
+    label: Imitat des Zwischenprodukts
+tour:
+  two-domains:
+    title: Zwei Domänen und ein Gelenk
+    text: 'Luciferase ist eine Kette, gefaltet zu einer {n-domain|großen Domäne} und einer {c-domain|kleinen Domäne}, verbunden durch ein kurzes Gelenk. Zwischen ihnen, in einer Tasche der großen Domäne, sitzt der Brennstoff: hier ein {adenylate|Imitat von Luciferyl-AMP}.'
+  two-steps:
+    title: Brennstoff in zwei Schritten
+    text: Aufgeschnitten zeigt die Tasche das {adenylate} an seinem Platz. Zuerst verknüpft das Enzym mithilfe von ATP AMP mit Luciferin zu Luciferyl-AMP. Dann reagiert Sauerstoff damit, setzt CO₂ und AMP frei und hinterlässt Oxyluciferin in einem angeregten Zustand, das das Licht abgibt.
+  where-the-energy-comes-from:
+    title: Woher das Licht kommt
+    text: 'Die Reaktion braucht drei Dinge: Luciferin, ATP und Sauerstoff. Das {adenylate} zeigt, wo die ersten beiden schon verbunden sind.'
+    predict:
+      question: Glühwürmchen-Luciferase braucht ATP, um Licht zu erzeugen. Woher stammt die Energie jedes Photons?
+      options:
+      - Aus der Spaltung von ATP
+      - Aus der Reaktion von Sauerstoff mit Luciferin
+      - Aus der Körperwärme des Glühwürmchens
+      - Aus tagsüber gespeichertem Sonnenlicht
+      reveal: Aus der Reaktion von Sauerstoff mit Luciferin. ATP bereitet das Luciferin nur vor, indem es AMP daran knüpft; die Energie des Lichts stammt aus der folgenden Oxidation. Ein Photon gelbgrünen Lichts trägt etwa viermal so viel Energie, wie die Spaltung eines ATP in der Zelle freisetzt – ATP allein könnte es also nicht bezahlen.
+  colour:
+    title: Die Farbe ändern
+    text: Die Farbe hängt davon ab, wie fest die Tasche das leuchtende Oxyluciferin hält. In der Luciferase dieses Glühwürmchens färbt der Austausch einer einzigen Aminosäure in der {n-domain|großen Domäne} das Licht von Gelbgrün zu Rot um.

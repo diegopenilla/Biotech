@@ -1,0 +1,39 @@
+entry: aequorin
+
+variants:
+  # Aequorin loaded with its fuel, before calcium arrives (Head et al. 2000, 2.3 Å). Two copies
+  # are deposited; assembly 1 is the first: one chain (residues 3-189) and one
+  # 2-hydroperoxycoelenterazine (CZH). No calcium is bound.
+  - { id: aequorea, pdb: 1EJ3, organism: aequorea_aequorea, lineage: eukaryotic, assembly: "1" }
+
+roles:
+  - { entity: '^aequorin$', role: aequorin }
+  - { ligand: [CZH], role: coelenterazine }
+
+# Four EF hands; three of them (loops 24-35, 117-128 and 153-164, each D-x-D/N-x-N/D-G-x-x-x-x-x-E)
+# can bind Ca²⁺. The second EF hand's loop lacks that pattern and binds none.
+parts:
+  - { id: protein, any: [{ roles: [aequorin], residues: [1, 23] }, { roles: [aequorin], residues: [36, 116] },
+                         { roles: [aequorin], residues: [129, 152] }, { roles: [aequorin], residues: [165, 196] }] }
+  - { id: calcium-loops, role: aequorin_calcium_loop,
+      any: [{ roles: [aequorin], residues: [24, 35] }, { roles: [aequorin], residues: [117, 128] },
+            { roles: [aequorin], residues: [153, 164] }] }
+  - { id: coelenterazine, roles: [coelenterazine] }
+
+# Origin at the centroid; +Y from the coelenterazine towards the calcium-binding loops.
+frame:
+  strategy: principal
+  up_from: [coelenterazine]
+  up_toward: [calcium-loops]
+
+measures:
+  coelenterazine_count: { count_instances: coelenterazine }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  # Cut through the coelenterazine (its atoms span z = -5.6 to 6.0), so its cut face shows in
+  # the opened pocket (atoms are kept or cut whole, by their centres).
+  - { id: pocket-slice, label: "Slice through the fuel pocket", kind: slice, normal: [0, 0, 1], through: { y: 1.0 }, depth: 24 }
+
+orbit: { steps: 8 }
