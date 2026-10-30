@@ -1,0 +1,261 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-i",
+ "number": 42,
+ "title": "Complex I",
+ "subtitle": "The entrance to the electron transport chain, where NADH unloads",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
+ ],
+ "wonder": {
+  "text": "Of its 45 subunits, the 14 that do the chemistry are shared with bacteria.",
+  "fact": "complex_i_core_subunits"
+ },
+ "habitat": "Inner mitochondrial membrane · simpler versions in many bacteria",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrion",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complex III",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrome c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complex IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human",
+   "organism": "homo_sapiens",
+   "pdb": "5XTD",
+   "pack": "packs/complex-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix-arm",
+   "name": "matrix arm",
+   "short": null,
+   "note": "Seven core subunits: NADH enters at the tip, ubiquinone is reduced at the base",
+   "label": true,
+   "color": "#5b8fc9"
+  },
+  {
+   "id": "membrane-arm",
+   "name": "membrane arm",
+   "short": null,
+   "note": "Core subunits lying flat in the inner membrane",
+   "label": true,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "nd1",
+   "name": "ND1 subunit",
+   "short": "ND1",
+   "note": "Where the two arms meet: it lines the ubiquinone site",
+   "label": false,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "accessory",
+   "name": "accessory subunits",
+   "short": null,
+   "note": "31 extra chains that mammals add around the core",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "fmn",
+   "name": "flavin (FMN)",
+   "short": "FMN",
+   "note": "Takes two electrons from NADH at once",
+   "label": true,
+   "color": "#e8c22c"
+  },
+  {
+   "id": "fe-s",
+   "name": "iron–sulfur clusters",
+   "short": null,
+   "note": "Pass the electrons one at a time down the matrix arm",
+   "label": true,
+   "color": "#b8461f"
+  },
+  {
+   "id": "lipids",
+   "name": "lipids",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#e6d79c"
+  },
+  {
+   "id": "other-ligands",
+   "name": "other small molecules",
+   "short": null,
+   "note": "NADPH and a fatty-acid chain bound to accessory subunits",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Length",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_i_chains",
+   "label": "Subunits",
+   "measure": "complex_i_chains",
+   "fact": "complex_i_subunits"
+  },
+  {
+   "id": "complex_i_fes_clusters",
+   "label": "Iron–sulfur clusters",
+   "measure": "complex_i_fes_clusters"
+  }
+ ],
+ "facts": {
+  "complex_i_core_subunits": {
+   "value": 14,
+   "unit": "count",
+   "statement": "The 14 core subunits of complex I house its catalytic machinery and are conserved from bacteria to humans.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  },
+  "complex_i_subunits": {
+   "value": 45,
+   "unit": "count",
+   "measure": "complex_i_chains",
+   "tolerance": 0,
+   "statement": "Mammalian complex I has 45 subunits: 14 core subunits and 31 supernumerary subunits.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "l-slice",
+   "label": "Slice through both arms"
+  },
+  {
+   "id": "arm-slice",
+   "label": "Slice along the clusters"
+  }
+ ],
+ "tour": [
+  {
+   "id": "an-l-shape",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "An L in the membrane",
+   "text": "Complex I is the first stop of the electron transport chain. Sliced through the middle, its {membrane-arm} lies flat in the inner membrane and its {matrix-arm} rises into the matrix: together they make an L."
+  },
+  {
+   "id": "where-nadh-enters",
+   "view": "arm-slice",
+   "lod": 0,
+   "title": "Where NADH unloads",
+   "text": "Sliced open: at the far tip of the {matrix-arm}, NADH hands two electrons to a {fmn|flavin (FMN)}. A chain of {fe-s} then passes them on one at a time, down the arm to ubiquinone, which waits where the two arms meet."
+  },
+  {
+   "id": "what-crosses",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "A long arm with a job",
+   "text": "The {membrane-arm} stretches far beyond the corner of the L, where the electrons stop.",
+   "predict": {
+    "question": "The electrons end their trip on ubiquinone, near the corner of the L. What crosses the membrane through the long membrane arm?",
+    "options": [
+     "The electrons",
+     "Protons (H⁺)",
+     "NADH",
+     "Oxygen"
+    ],
+    "answer": 1,
+    "reveal": "Protons. No electron crosses the membrane here. The energy released as ubiquinone is reduced drives protons from the matrix across the membrane arm, far from the electrons' path; how that energy travels so far is still being worked out. Those protons later power ATP synthase.",
+    "key": "a3abe247db28"
+   }
+  },
+  {
+   "id": "core-and-extras",
+   "view": "side",
+   "lod": 0,
+   "title": "A core of 14, plus extras",
+   "text": "The {matrix-arm}, the {membrane-arm} and {nd1} are the 14 core subunits: bacteria have them too, and they do all the chemistry. In mammals, 31 {accessory|accessory subunits} wrap around this core; the jobs of many are still being worked out."
+  }
+ ]
+}

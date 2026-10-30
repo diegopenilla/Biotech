@@ -1,0 +1,261 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-i",
+ "number": 42,
+ "title": "Komplex I",
+ "subtitle": "Der Eingang der Elektronentransportkette, wo NADH seine Fracht ablädt",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "energy",
+   "label": "Energie"
+  }
+ ],
+ "wonder": {
+  "text": "Von seinen 45 Untereinheiten kommen die 14, die die Chemie erledigen, auch in Bakterien vor.",
+  "fact": "complex_i_core_subunits"
+ },
+ "habitat": "Innere Mitochondrienmembran · einfachere Versionen in vielen Bakterien",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrium",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Komplex III",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrom c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Komplex IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Mensch",
+   "organism": "homo_sapiens",
+   "pdb": "5XTD",
+   "pack": "packs/complex-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix-arm",
+   "name": "Matrixarm",
+   "short": null,
+   "note": "Sieben Kernuntereinheiten: NADH tritt an der Spitze ein, Ubichinon wird an der Basis reduziert",
+   "label": true,
+   "color": "#5b8fc9"
+  },
+  {
+   "id": "membrane-arm",
+   "name": "Membranarm",
+   "short": null,
+   "note": "Kernuntereinheiten, die flach in der inneren Membran liegen",
+   "label": true,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "nd1",
+   "name": "Untereinheit ND1",
+   "short": "ND1",
+   "note": "Wo sich die beiden Arme treffen: Sie kleidet die Ubichinon-Bindestelle aus",
+   "label": false,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "accessory",
+   "name": "akzessorische Untereinheiten",
+   "short": null,
+   "note": "31 zusätzliche Ketten, die Säugetiere um den Kern herum anlagern",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "fmn",
+   "name": "Flavin (FMN)",
+   "short": "FMN",
+   "note": "Nimmt dem NADH zwei Elektronen auf einmal ab",
+   "label": true,
+   "color": "#e8c22c"
+  },
+  {
+   "id": "fe-s",
+   "name": "Eisen-Schwefel-Cluster",
+   "short": null,
+   "note": "Reichen die Elektronen einzeln den Matrixarm hinunter",
+   "label": true,
+   "color": "#b8461f"
+  },
+  {
+   "id": "lipids",
+   "name": "Lipide",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#e6d79c"
+  },
+  {
+   "id": "other-ligands",
+   "name": "weitere kleine Moleküle",
+   "short": null,
+   "note": "NADPH und eine Fettsäurekette, gebunden an akzessorische Untereinheiten",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Länge",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_i_chains",
+   "label": "Untereinheiten",
+   "measure": "complex_i_chains",
+   "fact": "complex_i_subunits"
+  },
+  {
+   "id": "complex_i_fes_clusters",
+   "label": "Eisen-Schwefel-Cluster",
+   "measure": "complex_i_fes_clusters"
+  }
+ ],
+ "facts": {
+  "complex_i_core_subunits": {
+   "value": 14,
+   "unit": "count",
+   "statement": "Die 14 Kernuntereinheiten von Komplex I beherbergen seine katalytische Maschinerie und sind von Bakterien bis zum Menschen konserviert.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  },
+  "complex_i_subunits": {
+   "value": 45,
+   "unit": "count",
+   "measure": "complex_i_chains",
+   "tolerance": 0,
+   "statement": "Komplex I von Säugetieren hat 45 Untereinheiten: 14 Kernuntereinheiten und 31 zusätzliche (supernumeräre) Untereinheiten.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "l-slice",
+   "label": "Schnitt durch beide Arme"
+  },
+  {
+   "id": "arm-slice",
+   "label": "Schnitt entlang der Cluster"
+  }
+ ],
+ "tour": [
+  {
+   "id": "an-l-shape",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "Ein L in der Membran",
+   "text": "Komplex I ist die erste Station der Elektronentransportkette. In der Mitte aufgeschnitten liegt sein {membrane-arm} flach in der inneren Membran, und sein {matrix-arm} ragt in die Matrix: Zusammen bilden sie ein L."
+  },
+  {
+   "id": "where-nadh-enters",
+   "view": "arm-slice",
+   "lod": 0,
+   "title": "Wo NADH ablädt",
+   "text": "Aufgeschnitten: An der Spitze des {matrix-arm|Matrixarms} gibt NADH zwei Elektronen an ein {fmn|Flavin (FMN)} ab. Eine Kette von {fe-s|Eisen-Schwefel-Clustern} reicht sie dann einzeln den Arm hinunter bis zum Ubichinon, das dort wartet, wo sich die beiden Arme treffen."
+  },
+  {
+   "id": "what-crosses",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "Ein langer Arm mit einer Aufgabe",
+   "text": "Der {membrane-arm} reicht weit über die Ecke des L hinaus, an der die Elektronen haltmachen.",
+   "predict": {
+    "question": "Die Elektronen beenden ihre Reise am Ubichinon, nahe der Ecke des L. Was durchquert die Membran durch den langen Membranarm?",
+    "options": [
+     "Die Elektronen",
+     "Protonen (H⁺)",
+     "NADH",
+     "Sauerstoff"
+    ],
+    "answer": 1,
+    "reveal": "Protonen. Hier durchquert kein Elektron die Membran. Die Energie, die bei der Reduktion des Ubichinons frei wird, treibt Protonen aus der Matrix durch den Membranarm, weit weg vom Weg der Elektronen; wie diese Energie so weit gelangt, wird noch erforscht. Diese Protonen treiben später die ATP-Synthase an.",
+    "key": "a3abe247db28"
+   }
+  },
+  {
+   "id": "core-and-extras",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Kern aus 14, dazu Extras",
+   "text": "Der {matrix-arm}, der {membrane-arm} und die {nd1} sind die 14 Kernuntereinheiten: Bakterien haben sie auch, und sie erledigen die ganze Chemie. Bei Säugetieren umhüllen 31 {accessory|akzessorische Untereinheiten} diesen Kern; die Aufgaben vieler davon werden noch erforscht."
+  }
+ ]
+}

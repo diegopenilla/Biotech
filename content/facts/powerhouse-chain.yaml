@@ -1,0 +1,68 @@
+# Fact sheet: the electron transport chain (The Powerhouse Zoom).
+# Measure names are entry-specific, so a fact is only checked against its own entry.
+
+facts:
+  complex_i_subunits:
+    value: 45
+    unit: count
+    measure: complex_i_chains
+    tolerance: 0
+    statement: "Mammalian complex I has 45 subunits: 14 core subunits and 31 supernumerary subunits."
+    source:
+      citation: "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358."
+      doi: "10.1038/nature19095"
+      pmid: 27509854
+
+  complex_i_core_subunits:
+    value: 14
+    unit: count
+    statement: "The 14 core subunits of complex I house its catalytic machinery and are conserved from bacteria to humans."
+    source:
+      citation: "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358."
+      doi: "10.1038/nature19095"
+      pmid: 27509854
+
+  complex_iii_subunits:
+    value: 22
+    unit: count
+    measure: complex_iii_chains
+    tolerance: 0
+    statement: "Bovine cytochrome bc1 (complex III) is a dimer of 11-subunit halves: 22 chains."
+    source:
+      citation: "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71."
+      doi: "10.1126/science.281.5373.64"
+      pmid: 9651245
+
+  complex_iii_presequence:
+    statement: "The mitochondrial targeting presequence of the Rieske protein (subunit 9) is lodged between the two core subunits at the matrix side of the bc1 complex."
+    source:
+      citation: "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71."
+      doi: "10.1126/science.281.5373.64"
+      pmid: 9651245
+
+  cytochrome_c_apoptosis:
+    statement: "Cytochrome c released from mitochondria into the cytosol is required, with dATP, to start the apoptotic program in cell-free extracts; cells undergoing apoptosis release cytochrome c into the cytosol."
+    source:
+      citation: "Liu X, Kim CN, Yang J, Jemmerson R, Wang X (1996) Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c. Cell 86:147–157."
+      doi: "10.1016/S0092-8674(00)80085-9"
+      pmid: 8689682
+
+  complex_iv_subunits:
+    value: 13
+    unit: count
+    measure: complex_iv_chains
+    tolerance: 0
+    statement: "Bovine heart cytochrome c oxidase has 13 subunits, each different from the other."
+    source:
+      citation: "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144."
+      doi: "10.1126/science.272.5265.1136"
+      pmid: 8638158
+
+  complex_iv_fe_cub_distance:
+    value: 4.5
+    unit: angstrom
+    statement: "The O₂ binding site of cytochrome c oxidase contains the heme a3 iron and a copper atom (CuB) 4.5 Å apart."
+    source:
+      citation: "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074."
+      doi: "10.1126/science.7652554"
+      pmid: 7652554

@@ -1,0 +1,51 @@
+# Pipeline recipe: how source structures become packs for this entry.
+# Complex I as it sits in the human respiratory megacomplex (5XTD: complex I only,
+# 45 chains, deposited whole). Chain ids are the deposited author ids.
+
+entry: complex-i
+
+variants:
+  - { id: human, pdb: 5XTD, organism: homo_sapiens, lineage: mitochondrial }
+
+# Every protein starts as an accessory subunit; parts below recolour the 14 core
+# subunits by chain (the entity names are too uneven to match by regex).
+roles:
+  - { entity: '.', role: etc_accessory }
+  - { ligand: [FMN], role: flavin }
+  - { ligand: [SF4, FES], role: iron_sulfur }
+  - { ligand: [CDL, PEE, PLX], role: lipid }
+  - { ligand: [NDP, 8Q1], role: small_molecule }
+
+parts:
+  # Matrix (hydrophilic) arm core: NDUFV1 (A), NDUFS8 (B), NDUFS7 (C), NDUFS1 (M),
+  # NDUFV2 (O), NDUFS3 (P), NDUFS2 (Q).
+  - { id: matrix-arm, role: ci_matrix_arm, chains: [A, B, C, M, O, P, Q], roles: [etc_accessory] }
+  # Membrane arm core: ND2 (i), ND3 (j), ND4L (k), ND5 (l), ND6 (m), ND4 (r).
+  - { id: membrane-arm, role: ci_membrane_arm, chains: [i, j, k, l, m, r], roles: [etc_accessory] }
+  # ND1 (s): the membrane subunit right under the matrix arm, where the two arms meet.
+  # Its own part so the frame can point +Y from it into the matrix arm (membrane normal up).
+  - { id: nd1, role: ci_membrane_arm, chains: [s], roles: [etc_accessory] }
+  # The 31 accessory (supernumerary) subunits, ACP twice (G, X).
+  - { id: accessory, roles: [etc_accessory], chains: [E, F, G, H, I, J, K, L, N, S, T, U, V, W, X, Y, Z, a, b, c, d, e, f, g, h, n, o, p, u, v, w] }
+  - { id: fmn, roles: [flavin] }
+  - { id: fe-s, roles: [iron_sulfur] }
+  - { id: lipids, roles: [lipid] }
+  - { id: other-ligands, roles: [small_molecule] }
+
+frame:
+  strategy: principal
+  up_from: [nd1]
+  up_toward: [matrix-arm]
+
+measures:
+  complex_i_chains: { count_instances: [matrix-arm, membrane-arm, nd1, accessory] }
+  complex_i_fes_clusters: { count_instances: fe-s }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Through the middle of both arms: the core L without the accessory shell in front.
+  - { id: l-slice, label: "Slice through both arms", kind: slice, normal: [0, 0, 1], through: { centroid: [matrix-arm, membrane-arm] }, depth: 40 }
+  # Tilted to lie along the chain of clusters, cut just in front of them (offset along the normal).
+  - { id: arm-slice, label: "Slice along the clusters", kind: slice, normal: [0.167, -0.279, 0.946], through: { y: -19 }, depth: 30 }
+
+orbit: { steps: 8 }

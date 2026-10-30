@@ -1,0 +1,71 @@
+title: Komplex I
+subtitle: Der Eingang der Elektronentransportkette, wo NADH seine Fracht ablädt
+habitat: Innere Mitochondrienmembran · einfachere Versionen in vielen Bakterien
+wonder:
+  text: Von seinen 45 Untereinheiten kommen die 14, die die Chemie erledigen, auch in Bakterien vor.
+variants:
+  human:
+    label: Mensch
+views:
+  side:
+    label: Seitenansicht
+  l-slice:
+    label: Schnitt durch beide Arme
+  arm-slice:
+    label: Schnitt entlang der Cluster
+parts:
+  matrix-arm:
+    name: Matrixarm
+    note: 'Sieben Kernuntereinheiten: NADH tritt an der Spitze ein, Ubichinon wird an der Basis reduziert'
+  membrane-arm:
+    name: Membranarm
+    note: Kernuntereinheiten, die flach in der inneren Membran liegen
+  nd1:
+    name: Untereinheit ND1
+    short: ND1
+    note: 'Wo sich die beiden Arme treffen: Sie kleidet die Ubichinon-Bindestelle aus'
+  accessory:
+    name: akzessorische Untereinheiten
+    note: 31 zusätzliche Ketten, die Säugetiere um den Kern herum anlagern
+  fmn:
+    name: Flavin (FMN)
+    short: FMN
+    note: Nimmt dem NADH zwei Elektronen auf einmal ab
+  fe-s:
+    name: Eisen-Schwefel-Cluster
+    note: Reichen die Elektronen einzeln den Matrixarm hinunter
+  lipids:
+    name: Lipide
+  other-ligands:
+    name: weitere kleine Moleküle
+    note: NADPH und eine Fettsäurekette, gebunden an akzessorische Untereinheiten
+stats:
+  width:
+    label: Länge
+  height:
+    label: Höhe
+  complex_i_chains:
+    label: Untereinheiten
+  complex_i_fes_clusters:
+    label: Eisen-Schwefel-Cluster
+tour:
+  an-l-shape:
+    title: Ein L in der Membran
+    text: 'Komplex I ist die erste Station der Elektronentransportkette. In der Mitte aufgeschnitten liegt sein {membrane-arm} flach in der inneren Membran, und sein {matrix-arm} ragt in die Matrix: Zusammen bilden sie ein L.'
+  where-nadh-enters:
+    title: Wo NADH ablädt
+    text: 'Aufgeschnitten: An der Spitze des {matrix-arm|Matrixarms} gibt NADH zwei Elektronen an ein {fmn|Flavin (FMN)} ab. Eine Kette von {fe-s|Eisen-Schwefel-Clustern} reicht sie dann einzeln den Arm hinunter bis zum Ubichinon, das dort wartet, wo sich die beiden Arme treffen.'
+  what-crosses:
+    title: Ein langer Arm mit einer Aufgabe
+    text: Der {membrane-arm} reicht weit über die Ecke des L hinaus, an der die Elektronen haltmachen.
+    predict:
+      question: Die Elektronen beenden ihre Reise am Ubichinon, nahe der Ecke des L. Was durchquert die Membran durch den langen Membranarm?
+      options:
+      - Die Elektronen
+      - Protonen (H⁺)
+      - NADH
+      - Sauerstoff
+      reveal: Protonen. Hier durchquert kein Elektron die Membran. Die Energie, die bei der Reduktion des Ubichinons frei wird, treibt Protonen aus der Matrix durch den Membranarm, weit weg vom Weg der Elektronen; wie diese Energie so weit gelangt, wird noch erforscht. Diese Protonen treiben später die ATP-Synthase an.
+  core-and-extras:
+    title: Ein Kern aus 14, dazu Extras
+    text: 'Der {matrix-arm}, der {membrane-arm} und die {nd1} sind die 14 Kernuntereinheiten: Bakterien haben sie auch, und sie erledigen die ganze Chemie. Bei Säugetieren umhüllen 31 {accessory|akzessorische Untereinheiten} diesen Kern; die Aufgaben vieler davon werden noch erforscht.'

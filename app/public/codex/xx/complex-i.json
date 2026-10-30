@@ -1,0 +1,317 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.membrane.label",
+   "types.energy.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.l-slice.label",
+   "views.arm-slice.label",
+   "parts.matrix-arm.name",
+   "parts.matrix-arm.note",
+   "parts.membrane-arm.name",
+   "parts.membrane-arm.note",
+   "parts.nd1.name",
+   "parts.nd1.short",
+   "parts.nd1.note",
+   "parts.accessory.name",
+   "parts.accessory.note",
+   "parts.fmn.name",
+   "parts.fmn.short",
+   "parts.fmn.note",
+   "parts.fe-s.name",
+   "parts.fe-s.note",
+   "parts.lipids.name",
+   "parts.other-ligands.name",
+   "parts.other-ligands.note",
+   "stats.width.label",
+   "stats.height.label",
+   "stats.complex_i_chains.label",
+   "stats.complex_i_fes_clusters.label",
+   "tour.an-l-shape.title",
+   "tour.an-l-shape.text",
+   "tour.where-nadh-enters.title",
+   "tour.where-nadh-enters.text",
+   "tour.what-crosses.title",
+   "tour.what-crosses.text",
+   "tour.what-crosses.predict.question",
+   "tour.what-crosses.predict.options.0",
+   "tour.what-crosses.predict.options.1",
+   "tour.what-crosses.predict.options.2",
+   "tour.what-crosses.predict.options.3",
+   "tour.what-crosses.predict.reveal",
+   "tour.core-and-extras.title",
+   "tour.core-and-extras.text",
+   "facts.complex_i_core_subunits.statement",
+   "facts.complex_i_subunits.statement",
+   "zoom_trail.cell.title",
+   "zoom_trail.mitochondrion.title",
+   "zoom_trail.crista.title",
+   "related.complex-iii.title",
+   "related.cytochrome-c.title",
+   "related.complex-iv.title",
+   "related.atp-synthase.title"
+  ]
+ },
+ "id": "complex-i",
+ "number": 42,
+ "title": "⦃Çómpléx Í~~~~⦄",
+ "subtitle": "⦃Ţhé éñţŕáñçé ţó ţhé éléçţŕóñ ţŕáñšpóŕţ çháíñ, whéŕé ÑÁDH úñlóádš~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Óf íţš 45 šúbúñíţš, ţhé 14 ţháţ dó ţhé çhémíšţŕý áŕé šháŕéd wíţh báçţéŕíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "complex_i_core_subunits"
+ },
+ "habitat": "⦃Íññéŕ míţóçhóñdŕíál mémbŕáñé · šímpléŕ véŕšíóñš íñ máñý báçţéŕíá~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "⦃Míţóçhóñdŕíóñ~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "⦃Çŕíšţá~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "⦃Çýţóçhŕómé ç~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "⦃Çómpléx ÍV~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "5XTD",
+   "pack": "packs/complex-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix-arm",
+   "name": "⦃máţŕíx áŕm~~~~⦄",
+   "short": null,
+   "note": "⦃Šévéñ çóŕé šúbúñíţš: ÑÁDH éñţéŕš áţ ţhé ţíp, úbíqúíñóñé íš ŕédúçéd áţ ţhé bášé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5b8fc9"
+  },
+  {
+   "id": "membrane-arm",
+   "name": "⦃mémbŕáñé áŕm~~~~~⦄",
+   "short": null,
+   "note": "⦃Çóŕé šúbúñíţš lýíñg fláţ íñ ţhé íññéŕ mémbŕáñé~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "nd1",
+   "name": "⦃ÑD1 šúbúñíţ~~~~~⦄",
+   "short": "⦃ÑD1~~⦄",
+   "note": "⦃Whéŕé ţhé ţwó áŕmš mééţ: íţ líñéš ţhé úbíqúíñóñé šíţé~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "accessory",
+   "name": "⦃áççéššóŕý šúbúñíţš~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃31 éxţŕá çháíñš ţháţ mámmálš ádd áŕóúñd ţhé çóŕé~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "fmn",
+   "name": "⦃flávíñ (FMÑ)~~~~~⦄",
+   "short": "⦃FMÑ~~⦄",
+   "note": "⦃Ţákéš ţwó éléçţŕóñš fŕóm ÑÁDH áţ óñçé~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e8c22c"
+  },
+  {
+   "id": "fe-s",
+   "name": "⦃íŕóñ–šúlfúŕ çlúšţéŕš~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Pášš ţhé éléçţŕóñš óñé áţ á ţímé dówñ ţhé máţŕíx áŕm~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b8461f"
+  },
+  {
+   "id": "lipids",
+   "name": "⦃lípídš~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#e6d79c"
+  },
+  {
+   "id": "other-ligands",
+   "name": "⦃óţhéŕ šmáll móléçúléš~~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃ÑÁDPH áñd á fáţţý-áçíd çháíñ bóúñd ţó áççéššóŕý šúbúñíţš~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "width",
+   "label": "⦃Léñgţh~~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_i_chains",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "complex_i_chains",
+   "fact": "complex_i_subunits"
+  },
+  {
+   "id": "complex_i_fes_clusters",
+   "label": "⦃Íŕóñ–šúlfúŕ çlúšţéŕš~~~~~~~~⦄",
+   "measure": "complex_i_fes_clusters"
+  }
+ ],
+ "facts": {
+  "complex_i_core_subunits": {
+   "value": 14,
+   "unit": "count",
+   "statement": "⦃Ţhé 14 çóŕé šúbúñíţš óf çómpléx Í hóúšé íţš çáţálýţíç máçhíñéŕý áñd áŕé çóñšéŕvéd fŕóm báçţéŕíá ţó húmáñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  },
+  "complex_i_subunits": {
+   "value": 45,
+   "unit": "count",
+   "measure": "complex_i_chains",
+   "tolerance": 0,
+   "statement": "⦃Mámmálíáñ çómpléx Í háš 45 šúbúñíţš: 14 çóŕé šúbúñíţš áñd 31 šúpéŕñúméŕáŕý šúbúñíţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "l-slice",
+   "label": "⦃Šlíçé ţhŕóúgh bóţh áŕmš~~~~~~~~~~⦄"
+  },
+  {
+   "id": "arm-slice",
+   "label": "⦃Šlíçé álóñg ţhé çlúšţéŕš~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "an-l-shape",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "⦃Áñ L íñ ţhé mémbŕáñé~~~~~~~~⦄",
+   "text": "⦃Çómpléx Í íš ţhé fíŕšţ šţóp óf ţhé éléçţŕóñ ţŕáñšpóŕţ çháíñ. Šlíçéd ţhŕóúgh ţhé míddlé, íţš {membrane-arm} líéš fláţ íñ ţhé íññéŕ mémbŕáñé áñd íţš {matrix-arm} ŕíšéš íñţó ţhé máţŕíx: ţógéţhéŕ ţhéý máké áñ L.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "where-nadh-enters",
+   "view": "arm-slice",
+   "lod": 0,
+   "title": "⦃Whéŕé ÑÁDH úñlóádš~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ: áţ ţhé fáŕ ţíp óf ţhé {matrix-arm}, ÑÁDH háñdš ţwó éléçţŕóñš ţó á {fmn|flávíñ (FMÑ)}. Á çháíñ óf {fe-s} ţhéñ páššéš ţhém óñ óñé áţ á ţímé, dówñ ţhé áŕm ţó úbíqúíñóñé, whíçh wáíţš whéŕé ţhé ţwó áŕmš mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "what-crosses",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "⦃Á lóñg áŕm wíţh á jób~~~~~~~~~⦄",
+   "text": "⦃Ţhé {membrane-arm} šţŕéţçhéš fáŕ béýóñd ţhé çóŕñéŕ óf ţhé L, whéŕé ţhé éléçţŕóñš šţóp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ţhé éléçţŕóñš éñd ţhéíŕ ţŕíp óñ úbíqúíñóñé, ñéáŕ ţhé çóŕñéŕ óf ţhé L. Wháţ çŕóššéš ţhé mémbŕáñé ţhŕóúgh ţhé lóñg mémbŕáñé áŕm?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhé éléçţŕóñš~~~~~~⦄",
+     "⦃Pŕóţóñš (H⁺)~~~~~⦄",
+     "⦃ÑÁDH~~⦄",
+     "⦃Óxýgéñ~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Pŕóţóñš. Ñó éléçţŕóñ çŕóššéš ţhé mémbŕáñé héŕé. Ţhé éñéŕgý ŕéléášéd áš úbíqúíñóñé íš ŕédúçéd dŕívéš pŕóţóñš fŕóm ţhé máţŕíx áçŕóšš ţhé mémbŕáñé áŕm, fáŕ fŕóm ţhé éléçţŕóñš' páţh; hów ţháţ éñéŕgý ţŕávélš šó fáŕ íš šţíll béíñg wóŕkéd óúţ. Ţhóšé pŕóţóñš láţéŕ pówéŕ ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "a3abe247db28"
+   }
+  },
+  {
+   "id": "core-and-extras",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á çóŕé óf 14, plúš éxţŕáš~~~~~~~~~~⦄",
+   "text": "⦃Ţhé {matrix-arm}, ţhé {membrane-arm} áñd {nd1} áŕé ţhé 14 çóŕé šúbúñíţš: báçţéŕíá hávé ţhém ţóó, áñd ţhéý dó áll ţhé çhémíšţŕý. Íñ mámmálš, 31 {accessory|áççéššóŕý šúbúñíţš} wŕáp áŕóúñd ţhíš çóŕé; ţhé jóbš óf máñý áŕé šţíll béíñg wóŕkéd óúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

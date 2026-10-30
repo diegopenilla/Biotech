@@ -1,0 +1,261 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-i",
+ "number": 42,
+ "title": "Complexo I",
+ "subtitle": "A entrada da cadeia transportadora de elétrons, onde o NADH descarrega",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "energy",
+   "label": "Energia"
+  }
+ ],
+ "wonder": {
+  "text": "Das suas 45 subunidades, as 14 que fazem a química também existem nas bactérias.",
+  "fact": "complex_i_core_subunits"
+ },
+ "habitat": "Membrana mitocondrial interna · versões mais simples em muitas bactérias",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitocôndria",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complexo III",
+   "status": "available"
+  },
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Citocromo c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iv",
+   "number": 45,
+   "title": "Complexo IV",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humano",
+   "organism": "homo_sapiens",
+   "pdb": "5XTD",
+   "pack": "packs/complex-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix-arm",
+   "name": "braço da matriz",
+   "short": null,
+   "note": "Sete subunidades centrais: o NADH entra pela ponta e a ubiquinona é reduzida na base",
+   "label": true,
+   "color": "#5b8fc9"
+  },
+  {
+   "id": "membrane-arm",
+   "name": "braço de membrana",
+   "short": null,
+   "note": "Subunidades centrais deitadas na membrana interna",
+   "label": true,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "nd1",
+   "name": "subunidade ND1",
+   "short": "ND1",
+   "note": "Onde os dois braços se encontram: forma parte do sítio da ubiquinona",
+   "label": false,
+   "color": "#3f9a8c"
+  },
+  {
+   "id": "accessory",
+   "name": "subunidades acessórias",
+   "short": null,
+   "note": "31 cadeias extras que os mamíferos acrescentam ao redor do núcleo",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "fmn",
+   "name": "flavina (FMN)",
+   "short": "FMN",
+   "note": "Recebe dois elétrons do NADH de uma vez",
+   "label": true,
+   "color": "#e8c22c"
+  },
+  {
+   "id": "fe-s",
+   "name": "centros ferro-enxofre",
+   "short": null,
+   "note": "Passam os elétrons um de cada vez ao longo do braço da matriz",
+   "label": true,
+   "color": "#b8461f"
+  },
+  {
+   "id": "lipids",
+   "name": "lipídios",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#e6d79c"
+  },
+  {
+   "id": "other-ligands",
+   "name": "outras moléculas pequenas",
+   "short": null,
+   "note": "NADPH e uma cadeia de ácido graxo ligados a subunidades acessórias",
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Comprimento",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_i_chains",
+   "label": "Subunidades",
+   "measure": "complex_i_chains",
+   "fact": "complex_i_subunits"
+  },
+  {
+   "id": "complex_i_fes_clusters",
+   "label": "Centros ferro-enxofre",
+   "measure": "complex_i_fes_clusters"
+  }
+ ],
+ "facts": {
+  "complex_i_core_subunits": {
+   "value": 14,
+   "unit": "count",
+   "statement": "As 14 subunidades centrais do complexo I abrigam sua maquinaria catalítica e são conservadas das bactérias aos humanos.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  },
+  "complex_i_subunits": {
+   "value": 45,
+   "unit": "count",
+   "measure": "complex_i_chains",
+   "tolerance": 0,
+   "statement": "O complexo I dos mamíferos tem 45 subunidades: 14 subunidades centrais e 31 supranumerárias.",
+   "source": {
+    "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
+    "doi": "10.1038/nature19095",
+    "pmid": 27509854
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "l-slice",
+   "label": "Corte pelos dois braços"
+  },
+  {
+   "id": "arm-slice",
+   "label": "Corte ao longo dos centros"
+  }
+ ],
+ "tour": [
+  {
+   "id": "an-l-shape",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "Um L na membrana",
+   "text": "O complexo I é a primeira parada da cadeia transportadora de elétrons. Cortado ao meio, seu {membrane-arm} fica deitado na membrana interna e seu {matrix-arm} sobe para a matriz: juntos, formam um L."
+  },
+  {
+   "id": "where-nadh-enters",
+   "view": "arm-slice",
+   "lod": 0,
+   "title": "Onde o NADH descarrega",
+   "text": "Aberto por um corte: na ponta do {matrix-arm}, o NADH entrega dois elétrons a uma {fmn|flavina (FMN)}. Uma cadeia de {fe-s} os passa depois um de cada vez, descendo pelo braço até a ubiquinona, que espera onde os dois braços se encontram."
+  },
+  {
+   "id": "what-crosses",
+   "view": "l-slice",
+   "lod": 0,
+   "title": "Um braço longo com uma tarefa",
+   "text": "O {membrane-arm} se estende muito além do canto do L, onde os elétrons param.",
+   "predict": {
+    "question": "Os elétrons terminam a viagem na ubiquinona, perto do canto do L. O que atravessa a membrana pelo longo braço de membrana?",
+    "options": [
+     "Os elétrons",
+     "Prótons (H⁺)",
+     "NADH",
+     "Oxigênio"
+    ],
+    "answer": 1,
+    "reveal": "Prótons. Aqui nenhum elétron atravessa a membrana. A energia liberada quando a ubiquinona é reduzida impulsiona prótons da matriz através do braço de membrana, longe do caminho dos elétrons; como essa energia viaja tão longe ainda está sendo investigado. Esses prótons depois movem a ATP sintase.",
+    "key": "a3abe247db28"
+   }
+  },
+  {
+   "id": "core-and-extras",
+   "view": "side",
+   "lod": 0,
+   "title": "Um núcleo de 14, mais extras",
+   "text": "O {matrix-arm}, o {membrane-arm} e a {nd1} são as 14 subunidades centrais: as bactérias também as têm, e elas fazem toda a química. Nos mamíferos, 31 {accessory|subunidades acessórias} envolvem esse núcleo; a função de muitas ainda está sendo investigada."
+  }
+ ]
+}
