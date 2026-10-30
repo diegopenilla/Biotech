@@ -91,9 +91,12 @@ def test_assembly_builds_the_whole_molecule_from_a_deposited_fragment(sandbox, t
 
 
 def test_aquaporin_is_a_tetramer(sandbox, tmp_path):
-    r = scaffold(None, "aquaporin", assembly="1")  # planned in codex.yaml with pdb: 1J4N
+    # The live aquaporin entry is built from 7UZE; this plans its own line on 1J4N, which
+    # deposits one chain and builds the tetramer by symmetry.
+    _plan(sandbox, '  - { id: aqp-plan, number: 903, title: "Aquaporin plan", status: locked, pdb: 1J4N }')
+    r = scaffold(None, "aqp-plan", assembly="1")
     assert (r.pdb, r.planned) == ("1J4N", True)
-    meta = build_variant("aquaporin", content.recipe("aquaporin").variants[0].id, tmp_path / "packs")
+    meta = build_variant("aqp-plan", content.recipe("aqp-plan").variants[0].id, tmp_path / "packs")
     assert len(polymer_instances(meta)) == 4
     assert meta["counts"]["heavy_atoms"] == independent_heavy_atoms("1J4N", "1")
 

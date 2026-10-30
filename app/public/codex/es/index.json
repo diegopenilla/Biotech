@@ -165,7 +165,41 @@
    "hemocyanin_domain_3": "#a9cdb0",
    "synthetase_catalytic": "#7fa7d6",
    "synthetase_anticodon_binding": "#b9a6e0",
-   "amp": "#f0b429"
+   "amp": "#f0b429",
+   "channel_subunit": "#9fc4e2",
+   "channel_subunit_highlight": "#3b74ad",
+   "channel_tail": "#bccfa6",
+   "selectivity_filter": "#f2b134",
+   "npa_motif": "#e0663a",
+   "channel_gate": "#5aa36b",
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c",
+   "cftr_tmd1": "#4f86c2",
+   "cftr_tmd2": "#a8cbea",
+   "cftr_nbd1": "#e08a3c",
+   "cftr_nbd2": "#f4c98d",
+   "cftr_r_domain": "#5fa34f",
+   "disease_site": "#b5172b",
+   "lysozyme": "#8fbfae",
+   "disulfide_cysteine": "#e5c13d",
+   "catalytic_acid": "#c2417e",
+   "collagen_chain_1": "#ef8466",
+   "collagen_chain_2": "#e9bb45",
+   "collagen_chain_3": "#6fbfae",
+   "collagen_glycine": "#b4c2d9",
+   "glycine_substitute": "#d63384",
+   "groel_cis": "#6aa84f",
+   "groel_trans": "#b6d7a8",
+   "groes": "#e69138",
+   "abeta_strand_1": "#e3a33b",
+   "abeta_turn": "#9a8fc0",
+   "abeta_strand_2": "#4f86c6"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -290,7 +324,41 @@
    "hemocyanin_domain_3": "Hemocianina, tercer dominio",
    "synthetase_catalytic": "Dominio catalítico de la sintetasa",
    "synthetase_anticodon_binding": "Dominio de unión al anticodón de la sintetasa",
-   "amp": "AMP (en el sitio del ATP)"
+   "amp": "AMP (en el sitio del ATP)",
+   "channel_subunit": "Subunidades de canal",
+   "channel_subunit_highlight": "Una subunidad de canal (resaltada)",
+   "channel_tail": "Colas del canal dentro de la célula",
+   "selectivity_filter": "Filtro de selectividad",
+   "npa_motif": "Motivos NPA (acuaporina)",
+   "channel_gate": "Compuerta del canal (cruce de las hélices internas)",
+   "potassium_ion": "Iones de potasio (K⁺), o Rb⁺ en su lugar",
+   "pump_membrane_domain": "Dominio de membrana de la bomba (subunidad α)",
+   "pump_nucleotide_domain": "Dominio de unión a nucleótidos (N)",
+   "pump_phosphorylation_domain": "Dominio de fosforilación (P)",
+   "pump_actuator_domain": "Dominio actuador (A)",
+   "pump_beta": "Subunidad β de la bomba",
+   "pump_gamma": "Subunidad γ de la bomba (FXYD)",
+   "phosphate_mimic": "Sustituto del fosfato (MgF₄²⁻)",
+   "cftr_tmd1": "Dominio de membrana 1 del CFTR",
+   "cftr_tmd2": "Dominio de membrana 2 del CFTR",
+   "cftr_nbd1": "Dominio de unión a nucleótidos 1 del CFTR",
+   "cftr_nbd2": "Dominio de unión a nucleótidos 2 del CFTR",
+   "cftr_r_domain": "Dominio regulador (R) del CFTR",
+   "disease_site": "Aminoácido alterado en una enfermedad",
+   "lysozyme": "Cadena de lisozima",
+   "disulfide_cysteine": "Cisteínas unidas por puentes disulfuro",
+   "catalytic_acid": "Ácidos catalíticos (sitio activo)",
+   "collagen_chain_1": "Cadena de colágeno 1",
+   "collagen_chain_2": "Cadena de colágeno 2",
+   "collagen_chain_3": "Cadena de colágeno 3",
+   "collagen_glycine": "Glicinas (uno de cada tres residuos)",
+   "glycine_substitute": "Alanina en lugar de una glicina",
+   "groel_cis": "Anillo de GroEL tapado por GroES (cis)",
+   "groel_trans": "Anillo de GroEL sin tapa (trans)",
+   "groes": "Tapa GroES",
+   "abeta_strand_1": "Hebra β 1 de Aβ",
+   "abeta_turn": "Giro de Aβ",
+   "abeta_strand_2": "Hebra β 2 de Aβ"
   }
  },
  "entries": [
@@ -578,24 +646,33 @@
    "id": "lysozyme",
    "number": 100,
    "title": "Lisozima",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "3"
     ],
     "ngss": [
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "5"
+     "5",
+     "8",
+     "43"
     ]
+   },
+   "thumbnail": "packs/lysozyme/hen/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "collagen",
    "number": 101,
    "title": "Colágeno",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
@@ -606,30 +683,44 @@
     "campbell-12e": [
      "5"
     ]
+   },
+   "thumbnail": "packs/collagen/peptide/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "chaperonin",
    "number": 102,
    "title": "Chaperonina",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "6"
     ],
     "ngss": [
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "5"
+     "5",
+     "17"
     ]
+   },
+   "thumbnail": "packs/chaperonin/ecoli/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "amyloid-fibril",
    "number": 103,
    "title": "Fibrilla amiloide",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
@@ -640,6 +731,12 @@
     "campbell-12e": [
      "5"
     ]
+   },
+   "thumbnail": "packs/amyloid-fibril/human/ink/oblique.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
@@ -711,27 +808,10 @@
    }
   },
   {
-   "id": "aquaporin",
-   "number": 110,
-   "title": "Acuaporina",
-   "status": "locked",
-   "curriculum": {
-    "ap-bio": [
-     "2"
-    ],
-    "ngss": [
-     "HS-LS1-2"
-    ],
-    "campbell-12e": [
-     "7"
-    ]
-   }
-  },
-  {
    "id": "potassium-channel",
    "number": 111,
    "title": "Canal de potasio",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -740,15 +820,22 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
+   },
+   "thumbnail": "packs/potassium-channel/streptomyces/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "Bomba sodio-potasio",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -757,25 +844,40 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cftr",
    "number": 113,
    "title": "Canal de cloruro CFTR",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "2"
+     "2",
+     "6"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS1-2"
     ],
     "campbell-12e": [
      "7"
     ]
+   },
+   "thumbnail": "packs/cftr/human/ink/side.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
@@ -870,6 +972,29 @@
    "counts": {
     "parts": 5,
     "stops": 3,
+    "checks": 1
+   }
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Acuaporina",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "2"
+    ],
+    "ngss": [
+     "HS-LS1-2"
+    ],
+    "campbell-12e": [
+     "7"
+    ]
+   },
+   "thumbnail": "packs/aquaporin/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
     "checks": 1
    }
   },

@@ -26,7 +26,6 @@
    "entries.complex-iii.title",
    "entries.cytochrome-c.title",
    "entries.complex-iv.title",
-   "entries.aquaporin.title",
    "entries.potassium-channel.title",
    "entries.sodium-potassium-pump.title",
    "entries.cftr.title",
@@ -34,6 +33,7 @@
    "entries.chymotrypsin.title",
    "entries.aspartate-transcarbamoylase.title",
    "entries.hiv-protease.title",
+   "entries.aquaporin.title",
    "entries.light-harvesting-complex.title",
    "entries.photosystem-ii.title",
    "entries.photosystem-i.title",
@@ -273,6 +273,40 @@
    "palette.labels.synthetase_catalytic",
    "palette.labels.synthetase_anticodon_binding",
    "palette.labels.amp",
+   "palette.labels.channel_subunit",
+   "palette.labels.channel_subunit_highlight",
+   "palette.labels.channel_tail",
+   "palette.labels.selectivity_filter",
+   "palette.labels.npa_motif",
+   "palette.labels.channel_gate",
+   "palette.labels.potassium_ion",
+   "palette.labels.pump_membrane_domain",
+   "palette.labels.pump_nucleotide_domain",
+   "palette.labels.pump_phosphorylation_domain",
+   "palette.labels.pump_actuator_domain",
+   "palette.labels.pump_beta",
+   "palette.labels.pump_gamma",
+   "palette.labels.phosphate_mimic",
+   "palette.labels.cftr_tmd1",
+   "palette.labels.cftr_tmd2",
+   "palette.labels.cftr_nbd1",
+   "palette.labels.cftr_nbd2",
+   "palette.labels.cftr_r_domain",
+   "palette.labels.disease_site",
+   "palette.labels.lysozyme",
+   "palette.labels.disulfide_cysteine",
+   "palette.labels.catalytic_acid",
+   "palette.labels.collagen_chain_1",
+   "palette.labels.collagen_chain_2",
+   "palette.labels.collagen_chain_3",
+   "palette.labels.collagen_glycine",
+   "palette.labels.glycine_substitute",
+   "palette.labels.groel_cis",
+   "palette.labels.groel_trans",
+   "palette.labels.groes",
+   "palette.labels.abeta_strand_1",
+   "palette.labels.abeta_turn",
+   "palette.labels.abeta_strand_2",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -487,7 +521,41 @@
    "hemocyanin_domain_3": "#a9cdb0",
    "synthetase_catalytic": "#7fa7d6",
    "synthetase_anticodon_binding": "#b9a6e0",
-   "amp": "#f0b429"
+   "amp": "#f0b429",
+   "channel_subunit": "#9fc4e2",
+   "channel_subunit_highlight": "#3b74ad",
+   "channel_tail": "#bccfa6",
+   "selectivity_filter": "#f2b134",
+   "npa_motif": "#e0663a",
+   "channel_gate": "#5aa36b",
+   "potassium_ion": "#7b4fb5",
+   "pump_membrane_domain": "#5fa8a0",
+   "pump_nucleotide_domain": "#d9644f",
+   "pump_phosphorylation_domain": "#6c8fd1",
+   "pump_actuator_domain": "#e2a650",
+   "pump_beta": "#9cc069",
+   "pump_gamma": "#d79ac8",
+   "phosphate_mimic": "#f3d13c",
+   "cftr_tmd1": "#4f86c2",
+   "cftr_tmd2": "#a8cbea",
+   "cftr_nbd1": "#e08a3c",
+   "cftr_nbd2": "#f4c98d",
+   "cftr_r_domain": "#5fa34f",
+   "disease_site": "#b5172b",
+   "lysozyme": "#8fbfae",
+   "disulfide_cysteine": "#e5c13d",
+   "catalytic_acid": "#c2417e",
+   "collagen_chain_1": "#ef8466",
+   "collagen_chain_2": "#e9bb45",
+   "collagen_chain_3": "#6fbfae",
+   "collagen_glycine": "#b4c2d9",
+   "glycine_substitute": "#d63384",
+   "groel_cis": "#6aa84f",
+   "groel_trans": "#b6d7a8",
+   "groes": "#e69138",
+   "abeta_strand_1": "#e3a33b",
+   "abeta_turn": "#9a8fc0",
+   "abeta_strand_2": "#4f86c6"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -612,7 +680,41 @@
    "hemocyanin_domain_3": "⦃Hémóçýáñíñ, ţhíŕd dómáíñ~~~~~~~~~~⦄",
    "synthetase_catalytic": "⦃Šýñţhéţášé çáţálýţíç dómáíñ~~~~~~~~~~~⦄",
    "synthetase_anticodon_binding": "⦃Šýñţhéţášé áñţíçódóñ-bíñdíñg dómáíñ~~~~~~~~~~~~~~⦄",
-   "amp": "⦃ÁMP (íñ ţhé ÁŢP šíţé)~~~~~~~~~⦄"
+   "amp": "⦃ÁMP (íñ ţhé ÁŢP šíţé)~~~~~~~~~⦄",
+   "channel_subunit": "⦃Çháññél šúbúñíţš~~~~~~~⦄",
+   "channel_subunit_highlight": "⦃Óñé çháññél šúbúñíţ (híghlíghţéd)~~~~~~~~~~~~~~⦄",
+   "channel_tail": "⦃Çháññél ţáílš íñšídé ţhé çéll~~~~~~~~~~~~⦄",
+   "selectivity_filter": "⦃Šéléçţívíţý fílţéŕ~~~~~~~~⦄",
+   "npa_motif": "⦃ÑPÁ móţífš (áqúápóŕíñ)~~~~~~~~~⦄",
+   "channel_gate": "⦃Çháññél gáţé (íññéŕ hélíx çŕóššíñg)~~~~~~~~~~~~~~⦄",
+   "potassium_ion": "⦃Póţáššíúm íóñš (K⁺), óŕ Ŕb⁺ íñ ţhéíŕ pláçé~~~~~~~~~~~~~~~~~⦄",
+   "pump_membrane_domain": "⦃Púmp mémbŕáñé dómáíñ (α šúbúñíţ)~~~~~~~~~~~~~⦄",
+   "pump_nucleotide_domain": "⦃Ñúçléóţídé-bíñdíñg (Ñ) dómáíñ~~~~~~~~~~~~⦄",
+   "pump_phosphorylation_domain": "⦃Phóšphóŕýláţíóñ (P) dómáíñ~~~~~~~~~~~⦄",
+   "pump_actuator_domain": "⦃Áçţúáţóŕ (Á) dómáíñ~~~~~~~~⦄",
+   "pump_beta": "⦃Púmp β šúbúñíţ~~~~~~⦄",
+   "pump_gamma": "⦃Púmp γ šúbúñíţ (FXÝD)~~~~~~~~~⦄",
+   "phosphate_mimic": "⦃Phóšpháţé šţáñd-íñ (MgF₄²⁻)~~~~~~~~~~~⦄",
+   "cftr_tmd1": "⦃ÇFŢŔ mémbŕáñé dómáíñ 1~~~~~~~~~⦄",
+   "cftr_tmd2": "⦃ÇFŢŔ mémbŕáñé dómáíñ 2~~~~~~~~~⦄",
+   "cftr_nbd1": "⦃ÇFŢŔ ñúçléóţídé-bíñdíñg dómáíñ 1~~~~~~~~~~~~~⦄",
+   "cftr_nbd2": "⦃ÇFŢŔ ñúçléóţídé-bíñdíñg dómáíñ 2~~~~~~~~~~~~~⦄",
+   "cftr_r_domain": "⦃ÇFŢŔ ŕégúláţóŕý (Ŕ) dómáíñ~~~~~~~~~~~⦄",
+   "disease_site": "⦃Ámíñó áçíd çháñgéd íñ á díšéášé~~~~~~~~~~~~~⦄",
+   "lysozyme": "⦃Lýšózýmé çháíñ~~~~~~⦄",
+   "disulfide_cysteine": "⦃Çýšţéíñéš jóíñéd bý díšúlfídé bŕídgéš~~~~~~~~~~~~~~~⦄",
+   "catalytic_acid": "⦃Çáţálýţíç áçídš (áçţívé šíţé)~~~~~~~~~~~~⦄",
+   "collagen_chain_1": "⦃Çóllágéñ çháíñ 1~~~~~~~⦄",
+   "collagen_chain_2": "⦃Çóllágéñ çháíñ 2~~~~~~~⦄",
+   "collagen_chain_3": "⦃Çóllágéñ çháíñ 3~~~~~~~⦄",
+   "collagen_glycine": "⦃Glýçíñéš (évéŕý ţhíŕd ŕéšídúé)~~~~~~~~~~~~⦄",
+   "glycine_substitute": "⦃Áláñíñé íñ pláçé óf á glýçíñé~~~~~~~~~~~~⦄",
+   "groel_cis": "⦃GŕóÉL ŕíñg çáppéd bý GŕóÉŠ (çíš)~~~~~~~~~~~~~⦄",
+   "groel_trans": "⦃GŕóÉL ŕíñg wíţhóúţ á líd (ţŕáñš)~~~~~~~~~~~~~⦄",
+   "groes": "⦃GŕóÉŠ líd~~~~⦄",
+   "abeta_strand_1": "⦃Áβ β-šţŕáñd 1~~~~~~⦄",
+   "abeta_turn": "⦃Áβ ţúŕñ~~~⦄",
+   "abeta_strand_2": "⦃Áβ β-šţŕáñd 2~~~~~~⦄"
   }
  },
  "entries": [
@@ -900,24 +1002,33 @@
    "id": "lysozyme",
    "number": 100,
    "title": "⦃Lýšózýmé~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "3"
     ],
     "ngss": [
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "5"
+     "5",
+     "8",
+     "43"
     ]
+   },
+   "thumbnail": "packs/lysozyme/hen/ink/front.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "collagen",
    "number": 101,
    "title": "⦃Çóllágéñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
@@ -928,30 +1039,44 @@
     "campbell-12e": [
      "5"
     ]
+   },
+   "thumbnail": "packs/collagen/peptide/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "chaperonin",
    "number": 102,
    "title": "⦃Çhápéŕóñíñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "6"
     ],
     "ngss": [
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "5"
+     "5",
+     "17"
     ]
+   },
+   "thumbnail": "packs/chaperonin/ecoli/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "amyloid-fibril",
    "number": 103,
    "title": "⦃Ámýlóíd fíbŕíl~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
@@ -962,6 +1087,12 @@
     "campbell-12e": [
      "5"
     ]
+   },
+   "thumbnail": "packs/amyloid-fibril/human/ink/oblique.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
@@ -1033,27 +1164,10 @@
    }
   },
   {
-   "id": "aquaporin",
-   "number": 110,
-   "title": "⦃Áqúápóŕíñ~~~~⦄",
-   "status": "locked",
-   "curriculum": {
-    "ap-bio": [
-     "2"
-    ],
-    "ngss": [
-     "HS-LS1-2"
-    ],
-    "campbell-12e": [
-     "7"
-    ]
-   }
-  },
-  {
    "id": "potassium-channel",
    "number": 111,
    "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -1062,15 +1176,22 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
+   },
+   "thumbnail": "packs/potassium-channel/streptomyces/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "sodium-potassium-pump",
    "number": 112,
    "title": "⦃Šódíúm–póţáššíúm púmp~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "2"
@@ -1079,25 +1200,40 @@
      "HS-LS1-2"
     ],
     "campbell-12e": [
-     "7"
+     "7",
+     "48"
     ]
+   },
+   "thumbnail": "packs/sodium-potassium-pump/pig/ink/side.svg",
+   "counts": {
+    "parts": 8,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cftr",
    "number": 113,
    "title": "⦃ÇFŢŔ çhlóŕídé çháññél~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "2"
+     "2",
+     "6"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS1-2"
     ],
     "campbell-12e": [
      "7"
     ]
+   },
+   "thumbnail": "packs/cftr/human/ink/side.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
@@ -1192,6 +1328,29 @@
    "counts": {
     "parts": 5,
     "stops": 3,
+    "checks": 1
+   }
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "⦃Áqúápóŕíñ~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "2"
+    ],
+    "ngss": [
+     "HS-LS1-2"
+    ],
+    "campbell-12e": [
+     "7"
+    ]
+   },
+   "thumbnail": "packs/aquaporin/human/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
     "checks": 1
    }
   },

@@ -26,7 +26,7 @@ parts:
 stats:
   - { label: "Length", measure: height, unit: nm }
   - { label: "Width", measure: width, unit: nm }
-  - { label: "Chains", measure: chain_count, fact: collagen_triple_helix }
+  - { id: chain_count, label: "Chains", measure: collagen_chains, fact: collagen_triple_helix }
 
 default_view: side
 tour:
