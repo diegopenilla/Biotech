@@ -1,0 +1,1314 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "antibody-drug/herceptin",
+ "entry": "antibody-drug",
+ "variant": "herceptin",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   16.305,
+   74.902,
+   114.169
+  ],
+  "source_rotation": [
+   [
+    0.146165,
+    -0.934184,
+    -0.325479
+   ],
+   [
+    -0.788097,
+    -0.308827,
+    0.532474
+   ],
+   [
+    -0.597945,
+    0.17868,
+    -0.781367
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1N8Z",
+  "title": "Crystal structure of extracellular domain of human HER2 complexed with Herceptin Fab",
+  "organism": "homo_sapiens",
+  "method": "x-ray diffraction",
+  "resolution": 2.52,
+  "doi": "10.1038/nature01392",
+  "citation_title": "Structure of the Extracellular Region of HER2 Alone and in Complex with the Herceptin Fab",
+  "journal": "Nature",
+  "year": 2003,
+  "revision_date": "2024-10-30",
+  "sha256": "3a59b29e39203f1bacc9147a8b143071c77b103c597a0a9e3bdfc6c965b70951",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1N8Z",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "small_molecule",
+  "trastuzumab_light",
+  "trastuzumab_heavy",
+  "trastuzumab_loops",
+  "her2_receptor",
+  "her2_domain_iv"
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "roles": [
+    "trastuzumab_light"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1438,
+   "residues": 187,
+   "centroid": [
+    34.22,
+    -30.7,
+    2.68
+   ],
+   "radius": 40.94,
+   "aabb": [
+    [
+     -3.49,
+     -55.51,
+     -18.06
+    ],
+    [
+     67.44,
+     1.29,
+     21.42
+    ]
+   ],
+   "anchors": [
+    [
+     -1.5,
+     -47.07,
+     1.91,
+     -0.33,
+     -0.93,
+     0.16
+    ],
+    [
+     65.98,
+     -14.94,
+     0.63,
+     0.98,
+     -0.01,
+     -0.2
+    ],
+    [
+     39.95,
+     -46.86,
+     -1.26,
+     0.43,
+     -0.84,
+     -0.34
+    ],
+    [
+     36.42,
+     -17.26,
+     11.82,
+     -0.21,
+     -0.43,
+     0.88
+    ],
+    [
+     16.36,
+     -26.45,
+     -6.75,
+     0.68,
+     -0.05,
+     -0.73
+    ],
+    [
+     45.7,
+     -2.4,
+     -4.17,
+     -0.12,
+     0.83,
+     -0.55
+    ],
+    [
+     19.89,
+     -42.4,
+     9.96,
+     0.32,
+     -0.4,
+     0.86
+    ],
+    [
+     17.64,
+     -48.49,
+     -13.41,
+     -0.02,
+     -0.67,
+     -0.75
+    ],
+    [
+     54.95,
+     -30.42,
+     11.41,
+     0.76,
+     -0.38,
+     0.53
+    ],
+    [
+     54.15,
+     -6.57,
+     16.72,
+     0.14,
+     0.37,
+     0.92
+    ],
+    [
+     -0.59,
+     -28.47,
+     10.26,
+     -0.34,
+     0.25,
+     0.91
+    ],
+    [
+     32.56,
+     -33.95,
+     -12.85,
+     -0.27,
+     0.03,
+     -0.96
+    ]
+   ]
+  },
+  {
+   "id": "heavy-chain",
+   "roles": [
+    "trastuzumab_heavy"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 1333,
+   "residues": 182,
+   "centroid": [
+    25.67,
+    -16.27,
+    -3.86
+   ],
+   "radius": 35.64,
+   "aabb": [
+    [
+     -5.17,
+     -34.41,
+     -24.95
+    ],
+    [
+     60.45,
+     1.07,
+     17.69
+    ]
+   ],
+   "anchors": [
+    [
+     58.49,
+     -24.61,
+     -0.89,
+     0.94,
+     -0.32,
+     -0.14
+    ],
+    [
+     -3.29,
+     -14.75,
+     -16.01,
+     -0.65,
+     0.53,
+     -0.54
+    ],
+    [
+     21.43,
+     -5.11,
+     13.35,
+     0.31,
+     0.28,
+     0.91
+    ],
+    [
+     32.15,
+     -18.17,
+     -18.53,
+     -0.73,
+     0.05,
+     -0.68
+    ],
+    [
+     11.27,
+     -28.35,
+     5.09,
+     -0.04,
+     0.21,
+     0.98
+    ],
+    [
+     42.24,
+     -7.06,
+     -0.38,
+     -0.53,
+     0.84,
+     -0.14
+    ],
+    [
+     14.07,
+     -28.65,
+     -18.79,
+     0.63,
+     -0.43,
+     -0.65
+    ],
+    [
+     14.64,
+     -10.96,
+     -6.1,
+     0.41,
+     0.79,
+     -0.46
+    ],
+    [
+     31.97,
+     -24.38,
+     2.23,
+     -0.96,
+     -0.09,
+     0.25
+    ],
+    [
+     51.59,
+     -20.7,
+     -23.49,
+     0.47,
+     0.09,
+     -0.88
+    ],
+    [
+     4.24,
+     -12.16,
+     9.85,
+     -0.66,
+     0.27,
+     0.71
+    ],
+    [
+     44.34,
+     -27.93,
+     -9.81,
+     -0.31,
+     -0.79,
+     -0.53
+    ]
+   ]
+  },
+  {
+   "id": "binding-loops",
+   "roles": [
+    "trastuzumab_loops"
+   ],
+   "chains": [
+    "A",
+    "B"
+   ],
+   "instances": 2,
+   "atoms": 516,
+   "residues": 65,
+   "centroid": [
+    1.21,
+    -30.04,
+    -3.47
+   ],
+   "radius": 26.57,
+   "aabb": [
+    [
+     -14.77,
+     -49.11,
+     -22.16
+    ],
+    [
+     15.45,
+     -9.47,
+     15.26
+    ]
+   ],
+   "anchors": [
+    [
+     7.73,
+     -46.98,
+     13.62,
+     0.11,
+     -0.52,
+     0.85
+    ],
+    [
+     1.22,
+     -20.44,
+     -20.13,
+     -0.26,
+     -0.14,
+     -0.96
+    ],
+    [
+     0.85,
+     -15.07,
+     9.97,
+     -0.61,
+     0.19,
+     0.77
+    ],
+    [
+     13.57,
+     -44.77,
+     -12.38,
+     0.01,
+     -0.63,
+     -0.78
+    ],
+    [
+     -13.31,
+     -20.15,
+     -4.31,
+     -0.35,
+     0.74,
+     -0.58
+    ],
+    [
+     1.27,
+     -34.0,
+     -1.19,
+     -0.6,
+     -0.7,
+     -0.38
+    ],
+    [
+     11.29,
+     -29.23,
+     -15.01,
+     0.54,
+     -0.37,
+     -0.76
+    ],
+    [
+     -2.34,
+     -36.4,
+     12.12,
+     -0.57,
+     0.09,
+     0.81
+    ],
+    [
+     -4.47,
+     -31.47,
+     -13.54,
+     -0.53,
+     0.04,
+     -0.85
+    ],
+    [
+     -1.67,
+     -16.64,
+     -5.56,
+     -0.45,
+     0.89,
+     0.02
+    ],
+    [
+     -5.11,
+     -25.6,
+     4.93,
+     -0.37,
+     -0.05,
+     0.93
+    ],
+    [
+     -4.42,
+     -44.7,
+     0.01,
+     -0.24,
+     -0.8,
+     0.56
+    ]
+   ]
+  },
+  {
+   "id": "her2",
+   "roles": [
+    "her2_receptor"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 3654,
+   "residues": 472,
+   "centroid": [
+    -18.54,
+    27.72,
+    0.65
+   ],
+   "radius": 49.6,
+   "aabb": [
+    [
+     -52.25,
+     -7.13,
+     -32.94
+    ],
+    [
+     30.36,
+     65.87,
+     24.56
+    ]
+   ],
+   "anchors": [
+    [
+     28.94,
+     19.64,
+     1.88,
+     0.99,
+     0.08,
+     0.12
+    ],
+    [
+     -50.1,
+     0.48,
+     6.73,
+     -0.82,
+     -0.54,
+     0.2
+    ],
+    [
+     -22.95,
+     63.81,
+     17.55,
+     -0.23,
+     0.83,
+     0.5
+    ],
+    [
+     -18.27,
+     28.95,
+     -19.35,
+     -0.04,
+     0.97,
+     -0.25
+    ],
+    [
+     6.32,
+     41.68,
+     22.5,
+     0.6,
+     0.03,
+     0.8
+    ],
+    [
+     -25.48,
+     25.96,
+     16.6,
+     -0.22,
+     -0.4,
+     0.89
+    ],
+    [
+     -2.66,
+     5.07,
+     -0.32,
+     0.1,
+     -0.98,
+     0.15
+    ],
+    [
+     -34.3,
+     0.23,
+     -22.17,
+     -0.45,
+     -0.71,
+     -0.54
+    ],
+    [
+     -44.71,
+     42.09,
+     -5.22,
+     -0.75,
+     -0.04,
+     -0.66
+    ],
+    [
+     -6.54,
+     52.34,
+     -3.68,
+     0.33,
+     0.68,
+     -0.65
+    ],
+    [
+     -35.25,
+     17.88,
+     -4.72,
+     -0.44,
+     0.56,
+     -0.7
+    ],
+    [
+     -4.3,
+     29.52,
+     4.0,
+     -0.19,
+     0.21,
+     -0.96
+    ]
+   ]
+  },
+  {
+   "id": "her2-domain-iv",
+   "roles": [
+    "her2_domain_iv"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 837,
+   "residues": 109,
+   "centroid": [
+    -18.54,
+    -25.38,
+    0.65
+   ],
+   "radius": 40.38,
+   "aabb": [
+    [
+     -40.52,
+     -55.05,
+     -23.22
+    ],
+    [
+     7.61,
+     7.61,
+     21.07
+    ]
+   ],
+   "anchors": [
+    [
+     0.69,
+     -53.17,
+     -17.8,
+     -0.05,
+     -0.95,
+     -0.3
+    ],
+    [
+     -29.76,
+     3.31,
+     12.59,
+     -0.28,
+     0.09,
+     0.96
+    ],
+    [
+     -26.61,
+     -37.62,
+     7.91,
+     -0.67,
+     -0.72,
+     0.18
+    ],
+    [
+     -13.47,
+     -15.7,
+     4.73,
+     0.8,
+     0.57,
+     0.21
+    ],
+    [
+     -18.45,
+     -38.96,
+     -16.18,
+     -0.76,
+     -0.02,
+     -0.65
+    ],
+    [
+     -6.64,
+     -47.49,
+     3.76,
+     -0.39,
+     -0.58,
+     0.71
+    ],
+    [
+     -31.38,
+     -16.28,
+     12.73,
+     -0.48,
+     -0.53,
+     0.7
+    ],
+    [
+     -5.59,
+     -31.67,
+     -5.14,
+     -0.76,
+     0.22,
+     -0.61
+    ],
+    [
+     -31.7,
+     -6.12,
+     -1.67,
+     -0.27,
+     -0.66,
+     -0.71
+    ],
+    [
+     -26.27,
+     -25.29,
+     -2.44,
+     -0.61,
+     -0.06,
+     -0.79
+    ],
+    [
+     -12.0,
+     -29.91,
+     8.62,
+     0.53,
+     -0.05,
+     0.85
+    ],
+    [
+     -3.59,
+     -39.63,
+     -16.73,
+     -0.04,
+     0.39,
+     -0.92
+    ]
+   ]
+  },
+  {
+   "id": "sugars",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 2,
+   "atoms": 28,
+   "residues": 2,
+   "centroid": [
+    -21.4,
+    43.58,
+    5.19
+   ],
+   "radius": 26.14,
+   "aabb": [
+    [
+     -41.24,
+     27.07,
+     -10.42
+    ],
+    [
+     -2.6,
+     58.34,
+     20.11
+    ]
+   ],
+   "anchors": [
+    [
+     -5.12,
+     28.53,
+     16.02,
+     -0.33,
+     -0.36,
+     0.87
+    ],
+    [
+     -39.78,
+     54.27,
+     -5.08,
+     -0.79,
+     0.13,
+     -0.6
+    ],
+    [
+     -4.64,
+     36.89,
+     13.98,
+     -0.61,
+     -0.31,
+     0.73
+    ],
+    [
+     -35.25,
+     53.4,
+     -8.96,
+     -0.42,
+     0.25,
+     -0.87
+    ],
+    [
+     -36.86,
+     56.46,
+     -1.88,
+     -0.62,
+     0.64,
+     -0.46
+    ],
+    [
+     -6.72,
+     34.21,
+     17.01,
+     -0.47,
+     -0.2,
+     0.86
+    ],
+    [
+     -35.96,
+     54.51,
+     -5.06,
+     -0.57,
+     0.38,
+     -0.72
+    ],
+    [
+     -5.37,
+     32.11,
+     18.65,
+     -0.4,
+     -0.28,
+     0.87
+    ],
+    [
+     -38.92,
+     52.88,
+     -7.54,
+     -0.68,
+     -0.02,
+     -0.74
+    ],
+    [
+     -5.04,
+     31.0,
+     15.2,
+     -0.35,
+     -0.42,
+     0.84
+    ],
+    [
+     -39.12,
+     55.97,
+     -2.5,
+     -0.78,
+     0.47,
+     -0.42
+    ],
+    [
+     -5.4,
+     33.4,
+     15.18,
+     -0.49,
+     -0.3,
+     0.82
+    ]
+   ]
+  },
+  {
+   "id": "sulfate",
+   "roles": [
+    "small_molecule"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 5,
+   "residues": 1,
+   "centroid": [
+    -39.73,
+    13.84,
+    5.76
+   ],
+   "radius": 2.91,
+   "aabb": [
+    [
+     -42.08,
+     11.26,
+     3.22
+    ],
+    [
+     -36.93,
+     16.46,
+     8.11
+    ]
+   ],
+   "anchors": [
+    [
+     -39.83,
+     12.68,
+     6.69,
+     -0.28,
+     0.41,
+     0.87
+    ],
+    [
+     -40.66,
+     13.78,
+     4.64,
+     -0.46,
+     0.52,
+     0.72
+    ],
+    [
+     -40.07,
+     15.04,
+     6.44,
+     -0.41,
+     0.35,
+     0.84
+    ],
+    [
+     -39.72,
+     13.81,
+     5.75,
+     -0.39,
+     0.46,
+     0.8
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "Herceptin Fab (antibody) - light chain",
+   "polymer": true,
+   "role": "trastuzumab_light"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "Herceptin Fab (antibody) - heavy chain",
+   "polymer": true,
+   "role": "trastuzumab_heavy"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "Receptor protein-tyrosine kinase erbB-2",
+   "polymer": true,
+   "role": "her2_receptor"
+  },
+  {
+   "id": "C",
+   "label_id": "D",
+   "entity": "4",
+   "description": "2-acetamido-2-deoxy-beta-D-glucopyranose",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "C",
+   "label_id": "E",
+   "entity": "4",
+   "description": "2-acetamido-2-deoxy-beta-D-glucopyranose",
+   "polymer": false,
+   "role": "small_molecule"
+  },
+  {
+   "id": "C",
+   "label_id": "F",
+   "entity": "5",
+   "description": "SULFATE ION",
+   "polymer": false,
+   "role": "small_molecule"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 7811,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 1018,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 7811,
+  "exposed_atoms": 3745,
+  "residues": 1018,
+  "chains": 6
+ },
+ "measures": {
+  "height": {
+   "value": 121.4,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 119.7,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -55.5,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 65.9,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 73.3,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "fab_chain_count": {
+   "value": 2,
+   "unit": "count",
+   "method": "chains in ['light-chain', 'heavy-chain', 'binding-loops']"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    7.593,
+    5.18,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    129.259
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "end-of-arm",
+   "kind": "elevation",
+   "target": [
+    -0.0,
+    5.18,
+    -4.191
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    62.105
+   ],
+   "clip": null,
+   "ink": "ink/end-of-arm.svg"
+  },
+  {
+   "id": "contact-slice",
+   "kind": "slice",
+   "target": [
+    7.122,
+    1.493,
+    -3.468
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    122.133,
+    119.226
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    -3.468
+   ],
+   "ink": "ink/contact-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    7.593,
+    5.18,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    129.259
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    4.103,
+    5.18,
+    -4.103
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    105.301
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    5.18,
+    -4.191
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    62.105
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    1.894,
+    5.18,
+    1.894
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    111.356
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    7.593,
+    5.18,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    129.259
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    4.103,
+    5.18,
+    -4.103
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    105.301
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    5.18,
+    -4.191
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    62.105
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    1.894,
+    5.18,
+    1.894
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    131.081,
+    111.356
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/contact-slice.svg": "bd1a8bde15ee82b7fb01a3e164e4368daeab07d6ad92220aa556d52e19c5caac",
+  "ink/end-of-arm.svg": "f7951a6c7a77a980c0c834c57b43181e014e7f94953c5a2389ba3682475bb2f7",
+  "ink/front.svg": "27c42305c62f7b487a34dd318f44634b8ef73109092a1b4cac8ca393500af5b0",
+  "ink/orbit-0.svg": "d2f609b629ae5836c708df0d09acdc39ccb2eb5d6b4baa3dca38497584681cb0",
+  "ink/orbit-1.svg": "f7e31ac1d6acf11e48de83db063719559785b4f20c4d325d206a30148de33e51",
+  "ink/orbit-2.svg": "bc85a7d1e1aeacaea6ca7bd9bca3335f8575c857fe8b000e2259d4d8142a3c61",
+  "ink/orbit-3.svg": "27a8b9bf1e8a679f58a9447c5bdf9596de5f0d5ea488eb0741d633d1c3da6612",
+  "ink/orbit-4.svg": "9926bd104b52373e61d26ce44462adad8f775efa1540ef68fa4219d88305c9b0",
+  "ink/orbit-5.svg": "b217dd7d6be1ff3bf84ad0a6250c649838f76c398c0ce95f5a5677dbdd110d99",
+  "ink/orbit-6.svg": "8e4b3705333fbbce392879b4e2fb4f1bb3806d112b2b350a649b67bbf3d9f6b5",
+  "ink/orbit-7.svg": "8235a1cb6719bbce9bf4a2e4a3b640424be8e9d4a9fe1bf503480f52cbfb9c69",
+  "l0.spk": "007d35d0795e57e83afa4965dc91bf9fad6e8c3c1b9784208c96fe3a629ffbca",
+  "l1.spk": "7d42a05bfe057c912638411a3a634f0fcdbccd2937a83f2670e0da043b6ea84b"
+ }
+}

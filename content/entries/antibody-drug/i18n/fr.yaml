@@ -1,0 +1,60 @@
+title: Anticorps thérapeutique
+subtitle: 'Trastuzumab (Herceptin) : un anticorps devenu médicament contre le cancer'
+habitat: Fabriqué par des cellules modifiées · sa cible, HER2, se trouve à la surface de cellules humaines
+wonder:
+  text: 'Herceptin était au départ un anticorps de souris : les scientifiques ont gardé ses boucles de liaison et reconstruit presque tout le reste avec des pièces d’anticorps humains.'
+variants:
+  herceptin:
+    label: Fab d’Herceptin lié au HER2 humain
+views:
+  front:
+    label: De face
+  end-of-arm:
+    label: Depuis le bout du bras
+  contact-slice:
+    label: Coupe à travers le contact
+parts:
+  light-chain:
+    name: chaîne légère
+    note: La plus petite des deux chaînes de ce bras de l’anticorps
+  heavy-chain:
+    name: chaîne lourde
+    note: La plus grande ; dans un anticorps entier, elle se prolonge jusque dans le pied du Y
+  binding-loops:
+    name: boucles de liaison
+    note: 'Six courtes boucles, trois sur chaque chaîne : la seule partie qui touche HER2'
+  her2:
+    name: récepteur HER2
+    short: HER2
+    note: Les domaines I–III de la partie de HER2 située hors de la cellule
+  her2-domain-iv:
+    name: domaine IV de HER2
+    short: domaine IV
+    note: La partie de HER2 la plus proche de la membrane cellulaire, où le médicament se fixe
+  sugars:
+    name: sucres
+  sulfate:
+    name: ion sulfate
+stats:
+  height:
+    label: Hauteur
+  fab_chain_count:
+    label: Chaînes d’anticorps
+tour:
+  one-arm-of-the-y:
+    title: Un bras du Y
+    text: Un anticorps a la forme d’un Y. Voici un bras du Y, appelé Fab, formé d’une {light-chain} et d’une {heavy-chain}. Vu depuis le bout du bras, il cache sa pointe contre HER2, un récepteur dressé à la surface des cellules.
+    predict:
+      question: Quelle partie de l’anticorps touche réellement HER2 ?
+      options:
+      - Le bras entier, enroulé autour de HER2
+      - Quelques courtes boucles au bout du bras
+      - Seulement la chaîne lourde
+      - Le pied du Y
+      reveal: 'Quelques courtes boucles au bout : six, trois sur chaque chaîne. Leurs acides aminés changent d’un anticorps à l’autre, et c’est ainsi que chaque anticorps s’ajuste à sa propre cible. Le reste de l’anticorps suit le même plan chez tous.'
+  grip-near-the-membrane:
+    title: Une prise près de la membrane
+    text: 'De face : le {her2} s’élève depuis la surface de la cellule, qui se trouverait sous l’image. Le médicament saisit le {her2-domain-iv}, la partie la plus proche de la membrane. Dans certains cancers du sein, les cellules fabriquent beaucoup trop de HER2, ce qui contribue à leur croissance ; le médicament s’y accroche.'
+  six-loops:
+    title: Six boucles au bout
+    text: 'Coupe à travers le contact : seules les {binding-loops} touchent le {her2-domain-iv|domaine IV}. Ces boucles viennent d’un anticorps de souris ; les scientifiques les ont greffées sur une charpente d’anticorps humain, pour que le système immunitaire du patient risque moins d’attaquer le médicament comme un intrus. Un test sur la tumeur montre si ses cellules portent l’excès de HER2 dont le médicament a besoin.'

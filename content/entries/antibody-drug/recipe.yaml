@@ -1,0 +1,54 @@
+entry: antibody-drug
+
+variants:
+  # The Fab of trastuzumab (Herceptin) bound to the extracellular region of human HER2 (Cho et
+  # al. 2003, 2.5 Å), deposited whole: light chain A, heavy chain B, HER2 C (residues 1–607 of
+  # the mature protein), two N-linked sugars and a sulfate. The Fab is humanised: mouse binding
+  # loops on a human antibody frame (Carter et al. 1992), so its source reads "mouse, human".
+  - { id: herceptin, pdb: 1N8Z, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'light chain', role: trastuzumab_light }
+  - { entity: 'heavy chain', role: trastuzumab_heavy }
+  - { entity: 'erbb-2', role: her2_receptor }
+  - { ligand: [NAG, SO4], role: small_molecule }
+
+# Binding loops (CDRs) located by sequence in this deposition's numbering: light chain
+# 24–34, 50–56, 89–97 (Kabat); heavy chain 26–35, 50–66, 99–109 (Kabat, with H1 widened to
+# the structural loop from 26). HER2 domain IV starts at 489 (SCOP domain split of 1N8Z C);
+# Herceptin binds it next to the membrane (Cho et al. 2003).
+parts:
+  - { id: light-chain, any: [{ chains: [A], residues: [1, 23] }, { chains: [A], residues: [35, 49] },
+                             { chains: [A], residues: [57, 88] }, { chains: [A], residues: [98, 214] }] }
+  - { id: heavy-chain, any: [{ chains: [B], residues: [1, 25] }, { chains: [B], residues: [36, 49] },
+                             { chains: [B], residues: [67, 98] }, { chains: [B], residues: [110, 220] }] }
+  - { id: binding-loops, role: trastuzumab_loops,
+      any: [{ chains: [A], residues: [24, 34] }, { chains: [A], residues: [50, 56] }, { chains: [A], residues: [89, 97] },
+            { chains: [B], residues: [26, 35] }, { chains: [B], residues: [50, 66] }, { chains: [B], residues: [99, 109] }] }
+  - { id: her2, roles: [her2_receptor], residues: [1, 488] }
+  - { id: her2-domain-iv, roles: [her2_receptor], residues: [489, 607], role: her2_domain_iv }
+  - { id: sugars, ligand: [NAG] }
+  - { id: sulfate, ligand: [SO4] }
+groups:
+  - { id: antibody, parts: [light-chain, heavy-chain, binding-loops] }
+  - { id: receptor, parts: [her2, her2-domain-iv, sugars] }
+
+# Origin at the centroid; +Y from domain IV (next to the cell membrane) towards domains I–III,
+# so the receptor stands up from a membrane that would lie below the picture.
+frame:
+  strategy: principal
+  up_from: [her2-domain-iv]
+  up_toward: [her2]
+
+measures:
+  fab_chain_count: { count_instances: [light-chain, heavy-chain, binding-loops] }
+
+# HER2 stands on the left, the Fab reaches in from the right near the base (along +X).
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # From the Fab's far end: the arm hides its own binding loops.
+  - { id: end-of-arm, label: "From the end of the arm", kind: elevation, direction: [1, 0, 0], up: [0, 1, 0] }
+  # Cut through the contact, removing the front half of the Fab and of domain IV.
+  - { id: contact-slice, label: "Slice through the contact", kind: slice, normal: [0, 0, 1], through: { centroid: [binding-loops] }, depth: 20 }
+
+orbit: { steps: 8 }

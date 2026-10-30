@@ -1,0 +1,220 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody-drug",
+ "number": 193,
+ "title": "Anticuerpo terapéutico",
+ "subtitle": "Trastuzumab (Herceptin): un anticuerpo convertido en medicamento contra el cáncer",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  },
+  {
+   "id": "medicine",
+   "label": "Medicina"
+  }
+ ],
+ "wonder": {
+  "text": "Herceptin empezó siendo un anticuerpo de ratón: los científicos conservaron sus bucles de unión y reconstruyeron casi todo lo demás con piezas de anticuerpos humanos.",
+  "fact": "trastuzumab_humanized"
+ },
+ "habitat": "Lo fabrican células modificadas · su diana, HER2, está en la superficie de células humanas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticuerpo",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restricción",
+   "status": "available"
+  }
+ ],
+ "default_variant": "herceptin",
+ "variants": [
+  {
+   "id": "herceptin",
+   "label": "Fab de Herceptin unido a HER2 humano",
+   "organism": "homo_sapiens",
+   "pdb": "1N8Z",
+   "pack": "packs/antibody-drug/herceptin/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "name": "cadena ligera",
+   "short": null,
+   "note": "La más pequeña de las dos cadenas de este brazo del anticuerpo",
+   "label": true,
+   "color": "#f2cf86"
+  },
+  {
+   "id": "heavy-chain",
+   "name": "cadena pesada",
+   "short": null,
+   "note": "La más grande; en un anticuerpo completo continúa hasta el tallo de la Y",
+   "label": true,
+   "color": "#d99a4e"
+  },
+  {
+   "id": "binding-loops",
+   "name": "bucles de unión",
+   "short": null,
+   "note": "Seis bucles cortos, tres en cada cadena: la única parte que toca HER2",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "her2",
+   "name": "receptor HER2",
+   "short": "HER2",
+   "note": "Los dominios I–III de la parte de HER2 que queda fuera de la célula",
+   "label": true,
+   "color": "#bfaedb"
+  },
+  {
+   "id": "her2-domain-iv",
+   "name": "dominio IV de HER2",
+   "short": "dominio IV",
+   "note": "La parte de HER2 más cercana a la membrana celular, donde se une el fármaco",
+   "label": true,
+   "color": "#7d63b8"
+  },
+  {
+   "id": "sugars",
+   "name": "azúcares",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "sulfate",
+   "name": "ion sulfato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "fab_chain_count",
+   "label": "Cadenas del anticuerpo",
+   "measure": "fab_chain_count",
+   "fact": "herceptin_fab_her2"
+  }
+ ],
+ "facts": {
+  "herceptin_fab_her2": {
+   "value": 2,
+   "unit": "count",
+   "measure": "fab_chain_count",
+   "statement": "La estructura muestra la región extracelular del HER2 humano unida al fragmento de unión al antígeno (Fab) de Herceptin (trastuzumab), con una cadena ligera y una pesada; Herceptin se une a la región yuxtamembrana de HER2.",
+   "source": {
+    "citation": "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760.",
+    "doi": "10.1038/nature01392",
+    "pmid": 12610629
+   }
+  },
+  "trastuzumab_humanized": {
+   "statement": "El anticuerpo de ratón mumAb4D5 contra HER2 se humanizó conservando solo sus bucles de unión al antígeno sobre armazones de región variable humanos, con dominios constantes de IgG1 humana; la variante rediseñada humAb4D5-8 (trastuzumab) se unía a HER2 tres veces más fuerte que el anticuerpo de ratón.",
+   "source": {
+    "citation": "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289.",
+    "doi": "10.1073/pnas.89.10.4285",
+    "pmid": 1350088
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "end-of-arm",
+   "label": "Desde el extremo del brazo"
+  },
+  {
+   "id": "contact-slice",
+   "label": "Corte por el contacto"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-arm-of-the-y",
+   "view": "end-of-arm",
+   "lod": 0,
+   "title": "Un brazo de la Y",
+   "text": "Un anticuerpo tiene forma de Y. Esto es un brazo de la Y, llamado Fab, formado por una {light-chain} y una {heavy-chain}. Visto desde el extremo del brazo, esconde su punta contra HER2, un receptor que se alza en la superficie de las células.",
+   "predict": {
+    "question": "¿Qué parte del anticuerpo toca realmente HER2?",
+    "options": [
+     "Todo el brazo, enrollado alrededor de HER2",
+     "Unos pocos bucles cortos en la punta del brazo",
+     "Solo la cadena pesada",
+     "El tallo de la Y"
+    ],
+    "answer": 1,
+    "reveal": "Unos pocos bucles cortos en la punta: seis, tres en cada cadena. Sus aminoácidos cambian de un anticuerpo a otro, y así cada anticuerpo encaja con su propia diana. El resto del anticuerpo sigue el mismo plan en todos ellos.",
+    "key": "c5479b82b6c6"
+   }
+  },
+  {
+   "id": "grip-near-the-membrane",
+   "view": "front",
+   "lod": 0,
+   "title": "Un agarre junto a la membrana",
+   "text": "De frente: el {her2} se alza desde la superficie celular, que quedaría debajo de la imagen. El fármaco agarra el {her2-domain-iv}, la parte más cercana a la membrana. En algunos cánceres de mama, las células fabrican demasiado HER2, lo que ayuda a impulsar su crecimiento; allí el fármaco se aferra a él."
+  },
+  {
+   "id": "six-loops",
+   "view": "contact-slice",
+   "lod": 0,
+   "title": "Seis bucles en la punta",
+   "text": "Un corte por el contacto: solo los {binding-loops} tocan el {her2-domain-iv|dominio IV}. Estos bucles proceden de un anticuerpo de ratón; los científicos los injertaron en un armazón de anticuerpo humano, para que el sistema inmunitario del paciente tenga menos probabilidades de atacar el fármaco como algo extraño. Una prueba del tumor muestra si sus células tienen el HER2 extra que el fármaco necesita."
+  }
+ ]
+}

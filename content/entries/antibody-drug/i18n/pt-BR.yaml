@@ -1,0 +1,60 @@
+title: Anticorpo terapêutico
+subtitle: 'Trastuzumabe (Herceptin): um anticorpo transformado em remédio contra o câncer'
+habitat: Produzido por células modificadas · seu alvo, o HER2, fica na superfície de células humanas
+wonder:
+  text: 'O Herceptin começou como um anticorpo de camundongo: os cientistas mantiveram suas alças de ligação e reconstruíram quase todo o resto com peças de anticorpos humanos.'
+variants:
+  herceptin:
+    label: Fab do Herceptin ligado ao HER2 humano
+views:
+  front:
+    label: De frente
+  end-of-arm:
+    label: Da ponta do braço
+  contact-slice:
+    label: Corte pelo contato
+parts:
+  light-chain:
+    name: cadeia leve
+    note: A menor das duas cadeias deste braço do anticorpo
+  heavy-chain:
+    name: cadeia pesada
+    note: A maior; num anticorpo completo, ela continua até a haste do Y
+  binding-loops:
+    name: alças de ligação
+    note: 'Seis alças curtas, três em cada cadeia: a única parte que toca o HER2'
+  her2:
+    name: receptor HER2
+    short: HER2
+    note: Os domínios I–III da parte do HER2 que fica fora da célula
+  her2-domain-iv:
+    name: domínio IV do HER2
+    short: domínio IV
+    note: A parte do HER2 mais próxima da membrana celular, onde o remédio se liga
+  sugars:
+    name: açúcares
+  sulfate:
+    name: íon sulfato
+stats:
+  height:
+    label: Altura
+  fab_chain_count:
+    label: Cadeias do anticorpo
+tour:
+  one-arm-of-the-y:
+    title: Um braço do Y
+    text: Um anticorpo tem forma de Y. Este é um braço do Y, chamado Fab, formado por uma {light-chain} e uma {heavy-chain}. Visto da ponta do braço, ele esconde sua extremidade contra o HER2, um receptor que se ergue na superfície das células.
+    predict:
+      question: Que parte do anticorpo realmente toca o HER2?
+      options:
+      - O braço inteiro, enrolado em volta do HER2
+      - Algumas alças curtas na ponta do braço
+      - Só a cadeia pesada
+      - A haste do Y
+      reveal: 'Algumas alças curtas na ponta: seis, três em cada cadeia. Seus aminoácidos mudam de um anticorpo para outro, e é assim que cada anticorpo se encaixa no seu próprio alvo. O resto do anticorpo segue o mesmo plano em todos eles.'
+  grip-near-the-membrane:
+    title: Uma pegada perto da membrana
+    text: 'De frente: o {her2} se ergue da superfície da célula, que ficaria abaixo da imagem. O remédio agarra o {her2-domain-iv}, a parte mais próxima da membrana. Em alguns cânceres de mama, as células produzem HER2 demais, o que ajuda a impulsionar seu crescimento; ali o remédio se prende a ele.'
+  six-loops:
+    title: Seis alças na ponta
+    text: 'Um corte pelo contato: só as {binding-loops} tocam o {her2-domain-iv|domínio IV}. Essas alças vieram de um anticorpo de camundongo; os cientistas as enxertaram numa estrutura de anticorpo humano, para que o sistema imune do paciente tenha menos chance de atacar o remédio como algo estranho. Um teste do tumor mostra se suas células têm o HER2 extra de que o remédio precisa.'

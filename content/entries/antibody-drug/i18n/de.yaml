@@ -1,0 +1,60 @@
+title: Therapeutischer Antikörper
+subtitle: 'Trastuzumab (Herceptin): ein Antikörper als Krebsmedikament'
+habitat: Hergestellt von gentechnisch veränderten Zellen · sein Ziel, HER2, sitzt auf der Oberfläche menschlicher Zellen
+wonder:
+  text: 'Herceptin war ursprünglich ein Mausantikörper: Forschende behielten seine Bindungsschleifen und bauten fast den ganzen Rest aus Teilen menschlicher Antikörper neu.'
+variants:
+  herceptin:
+    label: Herceptin-Fab, gebunden an menschliches HER2
+views:
+  front:
+    label: Von vorn
+  end-of-arm:
+    label: Vom Ende des Arms
+  contact-slice:
+    label: Schnitt durch den Kontakt
+parts:
+  light-chain:
+    name: leichte Kette
+    note: Die kleinere der beiden Ketten in diesem Arm des Antikörpers
+  heavy-chain:
+    name: schwere Kette
+    note: Die größere Kette; in einem ganzen Antikörper setzt sie sich bis in den Stiel des Y fort
+  binding-loops:
+    name: Bindungsschleifen
+    note: 'Sechs kurze Schleifen, drei an jeder Kette: der einzige Teil, der HER2 berührt'
+  her2:
+    name: HER2-Rezeptor
+    short: HER2
+    note: Die Domänen I–III des Teils von HER2, der außerhalb der Zelle liegt
+  her2-domain-iv:
+    name: HER2-Domäne IV
+    short: Domäne IV
+    note: Der Teil von HER2, der der Zellmembran am nächsten liegt; hier bindet das Medikament
+  sugars:
+    name: Zucker
+  sulfate:
+    name: Sulfat-Ion
+stats:
+  height:
+    label: Höhe
+  fab_chain_count:
+    label: Antikörperketten
+tour:
+  one-arm-of-the-y:
+    title: Ein Arm des Y
+    text: Ein Antikörper hat die Form eines Y. Hier ist ein Arm des Y, Fab genannt; er besteht aus einer {light-chain|leichten Kette} und einer {heavy-chain|schweren Kette}. Vom Ende des Arms aus gesehen verbirgt er seine Spitze an HER2, einem Rezeptor, der auf der Oberfläche von Zellen steht.
+    predict:
+      question: Welcher Teil des Antikörpers berührt HER2 tatsächlich?
+      options:
+      - Der ganze Arm, der sich um HER2 legt
+      - Ein paar kurze Schleifen an der Spitze des Arms
+      - Nur die schwere Kette
+      - Der Stiel des Y
+      reveal: 'Ein paar kurze Schleifen an der Spitze: sechs, drei an jeder Kette. Ihre Aminosäuren unterscheiden sich von Antikörper zu Antikörper, und so passt jeder Antikörper zu seinem eigenen Ziel. Der Rest des Antikörpers ist bei allen nach demselben Plan gebaut.'
+  grip-near-the-membrane:
+    title: Ein Griff nahe der Membran
+    text: 'Von vorn: Der {her2} ragt von der Zelloberfläche auf, die unterhalb des Bildes läge. Das Medikament packt die {her2-domain-iv}, den Teil, der der Membran am nächsten liegt. Bei manchen Brustkrebsarten bilden die Zellen viel zu viel HER2, was ihr Wachstum mit antreibt; dort hält sich das Medikament daran fest.'
+  six-loops:
+    title: Sechs Schleifen an der Spitze
+    text: 'Ein Schnitt durch den Kontakt: Nur die {binding-loops} berühren die {her2-domain-iv|Domäne IV}. Diese Schleifen stammen aus einem Mausantikörper; Forschende haben sie auf ein menschliches Antikörpergerüst verpflanzt, damit das Immunsystem von Patientinnen und Patienten das Medikament seltener als fremd angreift. Ein Test am Tumor zeigt, ob seine Zellen das zusätzliche HER2 tragen, das das Medikament braucht.'
