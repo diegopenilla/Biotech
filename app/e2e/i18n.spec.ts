@@ -109,7 +109,7 @@ async function revealEverything(page: Page) {
   await page.locator(".contents input").fill("zzz"); // the empty-search message
 }
 
-for (const entry of ["atp-synthase", "ribosome", "hemoglobin", "myoglobin", "dna", "nucleosome", "rna-polymerase-ii", "trna", "sickle-cell-hemoglobin", "lysozyme", "chymotrypsin", "potassium-channel", "calmodulin", "cas9"]) {
+for (const entry of ["atp-synthase", "ribosome", "hemoglobin", "myoglobin", "dna", "nucleosome", "rna-polymerase-ii", "trna", "sickle-cell-hemoglobin", "lysozyme", "chymotrypsin", "potassium-channel", "calmodulin", "cas9", "antibody", "cytochrome-c", "green-fluorescent-protein"]) {
   test(`pseudo-locale: no untranslated text on the ${entry} page`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors: string[] = [];
