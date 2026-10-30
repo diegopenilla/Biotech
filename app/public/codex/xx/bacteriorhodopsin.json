@@ -1,0 +1,285 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.membrane.label",
+   "types.energy.label",
+   "types.transport.label",
+   "variants.halobacterium.label",
+   "views.side.label",
+   "views.top.label",
+   "views.retinal-slice.label",
+   "views.pump-slice.label",
+   "parts.helices.name",
+   "parts.helices.note",
+   "parts.cytoplasmic-loops.name",
+   "parts.cytoplasmic-loops.note",
+   "parts.outer-loops.name",
+   "parts.outer-loops.note",
+   "parts.retinal.name",
+   "parts.retinal.note",
+   "parts.lysine.name",
+   "parts.lysine.short",
+   "parts.lysine.note",
+   "parts.asp85.name",
+   "parts.asp85.short",
+   "parts.asp85.note",
+   "parts.asp96.name",
+   "parts.asp96.short",
+   "parts.asp96.note",
+   "stats.height.label",
+   "stats.bacteriorhodopsin_copies.label",
+   "stats.retinal_count.label",
+   "tour.three-pumps.title",
+   "tour.three-pumps.text",
+   "tour.retinal-catches-light.title",
+   "tour.retinal-catches-light.text",
+   "tour.proton-path.title",
+   "tour.proton-path.text",
+   "tour.light-to-atp.title",
+   "tour.light-to-atp.text",
+   "tour.light-to-atp.predict.question",
+   "tour.light-to-atp.predict.options.0",
+   "tour.light-to-atp.predict.options.1",
+   "tour.light-to-atp.predict.options.2",
+   "tour.light-to-atp.predict.options.3",
+   "tour.light-to-atp.predict.reveal",
+   "facts.bacteriorhodopsin_retinal.statement",
+   "facts.bacteriorhodopsin_seven_helices.statement",
+   "facts.bacteriorhodopsin_trimer.statement",
+   "related.atp-synthase.title",
+   "related.rhodopsin.title",
+   "related.green-fluorescent-protein.title"
+  ]
+ },
+ "id": "bacteriorhodopsin",
+ "number": 211,
+ "title": "⦃Báçţéŕíóŕhódópšíñ~~~~~~~⦄",
+ "subtitle": "⦃Á líghţ-dŕívéñ púmp ţháţ púšhéš pŕóţóñš óúţ óf á šálţ-lóvíñg áŕçháéóñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "energy",
+   "label": "⦃Éñéŕgý~~~⦄"
+  },
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íţš šévéñ hélíçéš, çŕóššíñg ţhé mémbŕáñé, wéŕé fíŕšţ šééñ íñ 1975, íñ á 3D máp mádé bý éléçţŕóñ míçŕóšçópý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "bacteriorhodopsin_seven_helices"
+ },
+ "habitat": "⦃Ţhé púŕplé mémbŕáñé óf Hálóbáçţéŕíúm šálíñáŕúm · šálţ póñdš áñd bŕíñéš~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "rhodopsin",
+   "number": 253,
+   "title": "⦃Ŕhódópšíñ~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "halobacterium",
+ "variants": [
+  {
+   "id": "halobacterium",
+   "label": "⦃Hálóbáçţéŕíúm, íñ ţhé dáŕk (gŕóúñd šţáţé)~~~~~~~~~~~~~~~~~⦄",
+   "organism": "halobacterium_salinarum",
+   "pdb": "2NTU",
+   "pack": "packs/bacteriorhodopsin/halobacterium/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "helices",
+   "name": "⦃mémbŕáñé hélíçéš~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Šévéñ íñ éáçh çópý, çŕóššíñg ţhé mémbŕáñé~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a184c4"
+  },
+  {
+   "id": "cytoplasmic-loops",
+   "name": "⦃çýţóplášmíç lóópš~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Jóíñ ţhé hélíçéš óñ ţhé çýţóplášm šídé~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6fb3a2"
+  },
+  {
+   "id": "outer-loops",
+   "name": "⦃óúţéŕ lóópš~~~~~⦄",
+   "short": null,
+   "note": "⦃Jóíñ ţhé hélíçéš óñ ţhé óúţšídé óf ţhé çéll~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d9c68f"
+  },
+  {
+   "id": "retinal",
+   "name": "⦃ŕéţíñál~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé líghţ-çáţçhíñg móléçúlé, mádé fŕóm víţámíñ Á~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f29a1f"
+  },
+  {
+   "id": "lysine",
+   "name": "⦃lýšíñé 216~~~~⦄",
+   "short": "⦃Lýš216~~~⦄",
+   "note": "⦃Hóldš ţhé ŕéţíñál bý á Šçhíff bášé, á líñk ţháţ çáŕŕíéš á pŕóţóñ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#1d5fa8"
+  },
+  {
+   "id": "asp85",
+   "name": "⦃ášpáŕţáţé 85~~~~~⦄",
+   "short": "⦃Ášp85~~⦄",
+   "note": "⦃Ţákéš ţhé pŕóţóñ fŕóm ţhé Šçhíff bášé, óñ ţhé óúţéŕ šídé~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d23c55"
+  },
+  {
+   "id": "asp96",
+   "name": "⦃ášpáŕţáţé 96~~~~~⦄",
+   "short": "⦃Ášp96~~⦄",
+   "note": "⦃Háñdš ţhé Šçhíff bášé á ñéw pŕóţóñ fŕóm ţhé çýţóplášm~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d23c55"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "bacteriorhodopsin_copies",
+   "label": "⦃Çópíéš íñ ţhé ţŕíméŕ~~~~~~~~⦄",
+   "measure": "bacteriorhodopsin_copies",
+   "fact": "bacteriorhodopsin_trimer"
+  },
+  {
+   "id": "retinal_count",
+   "label": "⦃Ŕéţíñálš~~~~⦄",
+   "measure": "retinal_count",
+   "fact": "bacteriorhodopsin_retinal"
+  }
+ ],
+ "facts": {
+  "bacteriorhodopsin_retinal": {
+   "statement": "⦃Íñ ţhé L íñţéŕmédíáţé óf ţhé phóţóçýçlé, ţhé phóţóíšóméŕízéd 13-çíš ŕéţíñál šţáýš çóññéçţéd ţhŕóúgh á bóúñd wáţéŕ ţó ţhé pŕóţóñ áççépţóŕ Ášp85; šţŕúçţúŕéš fŕóm ţhé šámé çŕýšţálš béfóŕé áñd áfţéŕ íllúmíñáţíóñ wéŕé ŕéfíñéd áţ 1.53-1.73 Å.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lanyi JK, Schobert B (2007) Structural changes in the L photointermediate of bacteriorhodopsin. J Mol Biol 365:1379–1392.",
+    "doi": "10.1016/j.jmb.2006.11.016",
+    "pmid": 17141271
+   }
+  },
+  "bacteriorhodopsin_seven_helices": {
+   "statement": "⦃Á 7 Å máp óf ţhé púŕplé mémbŕáñé, mádé bý éléçţŕóñ míçŕóšçópý óf úñšţáíñéd špéçíméñš, šhówéd ţháţ ţhé pŕóţéíñ çóñţáíñš šévéñ çlóšélý páçkéd α-hélíçál šégméñţš ŕúññíñg ŕóúghlý péŕpéñdíçúláŕ ţó ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Henderson R, Unwin PNT (1975) Three-dimensional model of purple membrane obtained by electron microscopy. Nature 257:28–32.",
+    "doi": "10.1038/257028a0",
+    "pmid": 1161000
+   }
+  },
+  "bacteriorhodopsin_trimer": {
+   "value": 3,
+   "unit": "count",
+   "measure": "bacteriorhodopsin_copies",
+   "statement": "⦃Báçţéŕíóŕhódópšíñ, á líghţ-dŕívéñ íóñ púmp wíţh šévéñ ţŕáñšmémbŕáñé hélíçéš, šíţš íñ ţhé mémbŕáñé áš ţŕíméŕš; íñ ţhé 1.55 Å šţŕúçţúŕé, ŕéţíñál íš bóúñd ţó Lýš216, Ášp85 íš ţhé pŕóţóñ áççépţóŕ áñd Ášp96 ţhé pŕóţóñ dóñóŕ, áñd lípídš máké álmóšţ áll çóñţáçţš béţwééñ ţŕíméŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
+    "doi": "10.1006/jmbi.1999.3027",
+    "pmid": 10452895
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "retinal-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé ŕéţíñálš~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "pump-slice",
+   "label": "⦃Šlíçé ţhŕóúgh óñé púmp~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-pumps",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţhŕéé púmpš íñ á mémbŕáñé~~~~~~~~~~⦄",
+   "text": "⦃Šééñ édgé-óñ íñ íţš mémbŕáñé, wíţh ţhé çýţóplášm áţ ţhé ţóp: ţhŕéé çópíéš óf báçţéŕíóŕhódópšíñ šíţ šídé bý šídé. Éáçh íš šévéñ {helices} ţháţ çŕóšš ţhé mémbŕáñé, jóíñéd bý {cytoplasmic-loops} áţ ţhé ţóp áñd {outer-loops} áţ ţhé bóţţóm. Íñ ţhé lívíñg çéll, mémbŕáñé lípídš, ñóţ šhówñ héŕé, fíll ţhé gápš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "retinal-catches-light",
+   "view": "retinal-slice",
+   "lod": 0,
+   "title": "⦃Ŕéţíñál çáţçhéš ţhé líghţ~~~~~~~~~~⦄",
+   "text": "⦃Çúţ áçŕóšš ţhé míddlé óf ţhé mémbŕáñé, éáçh ŕíñg óf šévéñ hélíçéš šúŕŕóúñdš óñé {retinal}, ţhé šámé líghţ-çáţçhíñg móléçúlé áš íñ óúŕ ówñ éýéš. Íţ íš bóúñd ţó {lysine}. Whéñ íţ ábšóŕbš á phóţóñ, ţhé ŕéţíñál béñdš áţ óñé dóúblé bóñd, fŕóm áll-ţŕáñš ţó 13-çíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "proton-path",
+   "view": "pump-slice",
+   "lod": 0,
+   "title": "⦃Óñé pŕóţóñ óúţ~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh óñé púmp, ţhé páţh ŕúñš ţóp ţó bóţţóm. Ţhé béñd háñdš ţhé pŕóţóñ óñ ţhé líñk béţwééñ {lysine} áñd ţhé ŕéţíñál ţó {asp85}, áñd fŕóm ţhéŕé íţ páššéš ţó ţhé óúţšídé. Ţhéñ {asp96} gívéš ţhé líñk á ñéw pŕóţóñ, ţákéñ fŕóm ţhé çýţóplášm. Éáçh ţúŕñ óf ţhíš çýçlé móvéš óñé pŕóţóñ óúţ óf ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "light-to-atp",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Fŕóm líghţ ţó ÁŢP~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ţhé çýţóplášm, ţhé ţhŕéé çópíéš páçk ţógéţhéŕ, wíţh ţhéíŕ {cytoplasmic-loops} fáçíñg ýóú. Púmpíñg pŕóţóñš óúţ léávéš ţhé çéll wíţh móŕé óf ţhém óúţšídé ţháñ íñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hálóbáçţéŕíúm úšéš báçţéŕíóŕhódópšíñ ţó háŕvéšţ éñéŕgý fŕóm líghţ. Hów dóéš ţháţ líghţ éñd úp áš ÁŢP?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Báçţéŕíóŕhódópšíñ mákéš ÁŢP íţšélf, ñéxţ ţó ţhé ŕéţíñál~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé púmpéd pŕóţóñš flów báçk íñ ţhŕóúgh ÁŢP šýñţhášé, whíçh mákéš ÁŢP~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé líghţ šplíţš wáţéŕ, áš íñ pláñţ phóţóšýñţhéšíš~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ŕéţíñál íš bŕókéñ dówñ ţó ŕéléášé íţš éñéŕgý~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ţhŕóúgh ÁŢP šýñţhášé. Báçţéŕíóŕhódópšíñ óñlý púmpš pŕóţóñš: íţ mákéš ñó ÁŢP áñd šplíţš ñó wáţéŕ, áñd íţš ŕéţíñál íš úšéd ágáíñ áñd ágáíñ. Ţhé pŕóţóñš flów báçk íñţó ţhé çéll ţhŕóúgh ÁŢP šýñţhášé, whíçh ţúŕñš ţhéíŕ flów íñţó ÁŢP, ţhé šámé wáý míţóçhóñdŕíá áñd çhlóŕóplášţš dó.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "3131aaf0f735"
+   }
+  }
+ ]
+}

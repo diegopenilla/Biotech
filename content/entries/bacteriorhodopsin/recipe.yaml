@@ -1,0 +1,61 @@
+entry: bacteriorhodopsin
+
+variants:
+  # Bacteriorhodopsin from the archaeon Halobacterium salinarum, before illumination (Lanyi &
+  # Schobert 2007, 1.53 Å): the ground state from the crystals they then trapped in the L
+  # intermediate. One monomer is deposited with its retinal; assembly 1 builds the trimer of
+  # the purple membrane from three symmetry copies. Chosen over 1C3W because 1C3W also models
+  # 14 long lipid chains, which a one-bead-per-residue far view cannot stand in for (the L1
+  # envelope test fails); this entry has no lipids, so the membrane itself is not drawn.
+  - { id: halobacterium, pdb: 2NTU, organism: halobacterium_salinarum, lineage: archaeal, assembly: "1" }
+
+roles:
+  - { entity: '^bacteriorhodopsin', role: bacteriorhodopsin }
+  - { ligand: [RET], role: bacteriorhodopsin_retinal }
+
+# Seven helices cross the membrane. Retinal is bound to Lys216 (a Schiff base) in the middle
+# of the membrane; Asp85 on the extracellular side takes the proton from the Schiff base, and
+# Asp96 on the cytoplasmic side gives it a new one.
+parts:
+  - { id: helices, any: [{ roles: [bacteriorhodopsin], residues: [9, 31] }, { roles: [bacteriorhodopsin], residues: [36, 63] },
+                         { roles: [bacteriorhodopsin], residues: [80, 84] }, { roles: [bacteriorhodopsin], residues: [86, 95] },
+                         { roles: [bacteriorhodopsin], residues: [97, 101] }, { roles: [bacteriorhodopsin], residues: [104, 128] },
+                         { roles: [bacteriorhodopsin], residues: [130, 155] }, { roles: [bacteriorhodopsin], residues: [164, 192] },
+                         { roles: [bacteriorhodopsin], residues: [200, 215] }, { roles: [bacteriorhodopsin], residues: [217, 226] }] }
+  # Loops sorted by where they lie along the membrane normal: the AB, CD and EF loops and the
+  # C-terminal tail face the cytoplasm; the N-terminus and the BC (with its small β-sheet),
+  # DE and FG loops face outside.
+  - { id: cytoplasmic-loops, role: bacteriorhodopsin_cytoplasmic_loops,
+      any: [{ roles: [bacteriorhodopsin], residues: [32, 35] }, { roles: [bacteriorhodopsin], residues: [102, 103] },
+            { roles: [bacteriorhodopsin], residues: [156, 163] }, { roles: [bacteriorhodopsin], residues: [227, 262] }] }
+  - { id: outer-loops, role: bacteriorhodopsin_outer_loops,
+      any: [{ roles: [bacteriorhodopsin], residues: [1, 8] }, { roles: [bacteriorhodopsin], residues: [64, 79] },
+            { roles: [bacteriorhodopsin], residues: [129, 129] }, { roles: [bacteriorhodopsin], residues: [193, 199] }] }
+  - { id: retinal, roles: [bacteriorhodopsin_retinal] }
+  - { id: lysine, roles: [bacteriorhodopsin], residues: [216, 216], role: bacteriorhodopsin_lysine }
+  - { id: asp85, roles: [bacteriorhodopsin], residues: [85, 85], role: bacteriorhodopsin_aspartate }
+  - { id: asp96, roles: [bacteriorhodopsin], residues: [96, 96], role: bacteriorhodopsin_aspartate }
+
+# Origin at the centroid; +Y along the membrane normal, from the extracellular side (Asp85)
+# towards the cytoplasm (Asp96). Averaged over the three copies, both lie on the trimer axis.
+frame:
+  strategy: principal
+  up_from: [asp85]
+  up_toward: [asp96]
+
+measures:
+  bacteriorhodopsin_copies: { count_instances: helices }
+  retinal_count: { count_instances: retinal }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # A cut across the membrane just above the retinals, seen from the cytoplasm: three rings
+  # of seven helices, each round its retinal.
+  - { id: retinal-slice, label: "Slice through the retinals", kind: slice, normal: [0, 1, 0], through: { y: 3.5 }, depth: 16 }
+  # A cut parallel to the side view through the copy nearest the camera, so its Asp96,
+  # Lys216, Asp85 and retinal lie just behind the plane, stacked from the cytoplasm (top) to
+  # the outside (bottom).
+  - { id: pump-slice, label: "Slice through one pump", kind: slice, normal: [0, 0, 1], through: { y: 21.5 }, depth: 18 }
+
+orbit: { steps: 8 }

@@ -1,0 +1,70 @@
+title: Bactériorhodopsine
+subtitle: Une pompe actionnée par la lumière qui expulse des protons d’une archée amie du sel
+habitat: La membrane pourpre d’Halobacterium salinarum · marais salants et saumures
+wonder:
+  text: Ses sept hélices, qui traversent la membrane, ont été vues pour la première fois en 1975, sur une carte 3D obtenue par microscopie électronique.
+variants:
+  halobacterium:
+    label: Halobacterium, dans le noir (état fondamental)
+views:
+  side:
+    label: Profil
+  top:
+    label: Vue du dessus
+  retinal-slice:
+    label: Coupe à travers les rétinals
+  pump-slice:
+    label: Coupe à travers une pompe
+parts:
+  helices:
+    name: hélices membranaires
+    note: Sept dans chaque copie, qui traversent la membrane
+  retinal:
+    name: rétinal
+    note: La molécule qui capte la lumière, issue de la vitamine A
+  lysine:
+    name: lysine 216
+    short: Lys216
+    note: Tient le rétinal par une base de Schiff, une liaison qui porte un proton
+  asp85:
+    name: aspartate 85
+    short: Asp85
+    note: Prend le proton de la base de Schiff, côté extérieur
+  asp96:
+    name: aspartate 96
+    short: Asp96
+    note: Redonne un proton à la base de Schiff, pris dans le cytoplasme
+  cytoplasmic-loops:
+    name: boucles cytoplasmiques
+    note: Relient les hélices du côté du cytoplasme
+  outer-loops:
+    name: boucles externes
+    note: Relient les hélices du côté extérieur de la cellule
+stats:
+  height:
+    label: Hauteur
+  bacteriorhodopsin_copies:
+    label: Copies dans le trimère
+  retinal_count:
+    label: Rétinals
+tour:
+  three-pumps:
+    title: Trois pompes dans une membrane
+    text: 'Vue par la tranche dans sa membrane, le cytoplasme en haut : trois copies de bactériorhodopsine sont côte à côte. Chacune est faite de sept {helices} qui traversent la membrane, reliées par des {cytoplasmic-loops} en haut et des {outer-loops} en bas. Dans la cellule vivante, les lipides de la membrane, non montrés ici, comblent les espaces.'
+  retinal-catches-light:
+    title: Le rétinal capte la lumière
+    text: En coupe au milieu de la membrane, chaque anneau de sept hélices entoure un {retinal}, la même molécule qui capte la lumière dans nos yeux. Il est lié à la {lysine}. Quand il absorbe un photon, le rétinal se plie au niveau d’une double liaison, passant de tout-trans à 13-cis.
+  proton-path:
+    title: Un proton dehors
+    text: Dans la coupe à travers une pompe, le trajet va de haut en bas. En se pliant, le rétinal cède le proton de la liaison entre la {lysine} et le rétinal à l’{asp85}, d’où il passe à l’extérieur. Puis l’{asp96} redonne à la liaison un proton, pris dans le cytoplasme. Chaque tour de ce cycle fait sortir un proton de la cellule.
+  light-to-atp:
+    title: De la lumière à l’ATP
+    text: Vues depuis le cytoplasme, les trois copies se serrent, leurs {cytoplasmic-loops} tournées vers vous. En pompant des protons vers l’extérieur, la cellule se retrouve avec plus de protons dehors que dedans.
+    predict:
+      question: Halobacterium utilise la bactériorhodopsine pour tirer de l’énergie de la lumière. Comment cette lumière finit-elle en ATP ?
+      options:
+      - La bactériorhodopsine fabrique elle-même l’ATP, près du rétinal
+      - Les protons pompés rentrent par l’ATP synthase, qui fabrique l’ATP
+      - La lumière casse des molécules d’eau, comme dans la photosynthèse des plantes
+      - Le rétinal est dégradé pour libérer son énergie
+      reveal: 'Par l’ATP synthase. La bactériorhodopsine ne fait que pomper des protons : elle ne fabrique pas d’ATP, ne casse pas l’eau, et son rétinal sert encore et encore. Les protons rentrent dans la cellule par l’ATP synthase, qui transforme leur flux en ATP, comme dans les mitochondries et les chloroplastes.'
