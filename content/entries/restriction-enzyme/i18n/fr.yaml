@@ -1,0 +1,61 @@
+title: Enzyme de restriction
+subtitle: Des ciseaux moléculaires qui coupent l’ADN à une seule séquence de six lettres
+habitat: Bactéries (E. coli) · aujourd’hui un outil courant des laboratoires d’ADN
+wonder:
+  text: Avant de couper, EcoRV coude son ADN d’environ 50°, en plein milieu du site de six lettres.
+variants:
+  ecorv:
+    label: EcoRV d’E. coli, fixée sur son site d’ADN
+views:
+  end-on:
+    label: Dans l’axe de l’ADN
+  site-slice:
+    label: Coupe à travers le site
+  dna-slice:
+    label: Coupe le long de l’ADN
+parts:
+  subunit-a:
+    name: sous-unité A
+    note: L’une des deux moitiés identiques de l’enzyme
+  subunit-b:
+    name: sous-unité B
+    note: Sa partenaire identique, tournée d’un demi-tour autour de l’ADN
+  recognition-loops:
+    name: boucles de reconnaissance
+    short: boucles
+    note: 'Acides aminés 182–186 de chaque sous-unité : elles lisent les bases dans le grand sillon'
+  cutting-residues:
+    name: résidus de coupure
+    note: 'Asp74, Asp90 et Lys92 de chaque sous-unité : avec le magnésium, ils coupent le squelette de l’ADN'
+  strand-1:
+    name: brin 1
+    note: AAAGATATCTT, lu de 5′ à 3′
+  strand-2:
+    name: brin 2
+    note: La même séquence, dans l’autre sens
+  recognition-site:
+    name: site de reconnaissance
+    note: 'GATATC : identique sur les deux brins lus de 5′ à 3′'
+stats:
+  height:
+    label: Hauteur
+  ecorv_subunit_count:
+    label: Sous-unités
+tour:
+  a-clamp-for-dna:
+    title: Une pince pour l’ADN
+    text: 'Les bactéries fabriquent des enzymes de restriction pour découper l’ADN des virus qui les envahissent. EcoRV est faite de deux moitiés identiques, la {subunit-a} et la {subunit-b}, qui se referment autour de la double hélice comme deux mains. Elle ne coupe que là où elle trouve six lettres à la suite, GATATC : son {recognition-site}.'
+    predict:
+      question: Pour repérer GATATC, EcoRV doit-elle séparer les deux brins de l’ADN ?
+      options:
+      - 'Oui : elle ouvre l’ADN comme une fermeture éclair pour lire les bases'
+      - 'Non : elle lit les bords des paires de bases depuis un sillon'
+      - 'Non : elle ne lit que le squelette sucre-phosphate'
+      - 'Oui : elle lit un brin à la fois'
+      reveal: Non. Les bords des paires de bases sont accessibles dans les sillons de l’ADN. Une courte boucle de chaque sous-unité s’enfonce dans le grand sillon et forme des liaisons hydrogène avec les bases de GATATC, tandis que les deux brins restent appariés. Beaucoup de protéines qui se lient à l’ADN le lisent ainsi.
+  reading-without-unzipping:
+    title: Lire sans ouvrir
+    text: 'Une fine coupe au milieu du site. Chaque sous-unité enfonce sa {recognition-loops|boucle de reconnaissance} dans le grand sillon, où elle touche les bases du {recognition-site}. GATATC est un palindrome : lus de 5′ à 3′, les deux brins disent la même chose, donc chaque sous-unité identique lit une moitié.'
+  kinked-then-cut:
+    title: Coudé, puis coupé
+    text: 'Coupé dans sa longueur, l’ADN apparaît coudé : EcoRV le plie d’environ 50° au milieu du {recognition-site}. Le squelette de chaque brin se trouve alors contre les {cutting-residues}, qui, avec le magnésium, coupent les deux brins entre le T et le A, en laissant des extrémités franches. La bactérie marque ses propres sites GATATC avec des groupes méthyle, si bien que seul l’ADN étranger est coupé.'

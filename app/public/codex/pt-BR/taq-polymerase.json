@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "taq-polymerase",
+ "number": 191,
+ "title": "Taq polimerase",
+ "subtitle": "A copiadora de DNA resistente ao calor que faz a PCR funcionar",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  }
+ ],
+ "wonder": {
+  "text": "A bactéria que produz esta enzima foi encontrada pela primeira vez nas fontes termais do Parque Nacional de Yellowstone.",
+  "fact": "thermus_hot_springs"
+ },
+ "habitat": "Fontes termais (Thermus aquaticus) · hoje, em tubos de PCR do mundo todo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna-polymerase",
+   "number": 160,
+   "title": "DNA polimerase",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Dupla hélice de DNA",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restrição",
+   "status": "available"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  }
+ ],
+ "default_variant": "thermus",
+ "variants": [
+  {
+   "id": "thermus",
+   "label": "Thermus aquaticus, sem DNA",
+   "organism": "thermus_aquaticus",
+   "pdb": "1TAQ",
+   "pack": "packs/taq-polymerase/thermus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "nuclease-domain",
+   "name": "domínio nuclease 5′",
+   "short": "nuclease 5′",
+   "note": "Corta DNA ou RNA no caminho da polimerase; na bactéria, remove os primers de RNA",
+   "label": true,
+   "color": "#e6cf9a"
+  },
+  {
+   "id": "exo-domain",
+   "name": "domínio revisor vestigial",
+   "short": "vestígio",
+   "note": "Tem a forma de um domínio revisor, mas perdeu seu sítio de corte: a Taq não consegue revisar",
+   "label": true,
+   "color": "#c9bcd9"
+  },
+  {
+   "id": "thumb",
+   "name": "polegar",
+   "short": null,
+   "note": "Segura a dupla hélice recém-formada",
+   "label": true,
+   "color": "#6fae6a"
+  },
+  {
+   "id": "palm",
+   "name": "palma",
+   "short": null,
+   "note": "O fundo da fenda, onde a nova fita de DNA é construída",
+   "label": true,
+   "color": "#e2735a"
+  },
+  {
+   "id": "fingers",
+   "name": "dedos",
+   "short": null,
+   "note": "Seguram cada nucleotídeo que chega junto à fita molde",
+   "label": true,
+   "color": "#6f9fd8"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "aspartatos catalíticos",
+   "short": "Asp610, Asp785",
+   "note": "Asp610 e Asp785: seguram os íons metálicos que ligam cada nucleotídeo",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "zinc",
+   "name": "íon de zinco",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "detergent",
+   "name": "molécula de detergente",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "polymerase-domain",
+   "parts": [
+    "thumb",
+    "palm",
+    "fingers",
+    "catalytic-aspartates"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Comprimento",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "taq_chain_count",
+   "label": "Cadeias proteicas",
+   "measure": "taq_chain_count",
+   "fact": "taq_one_chain"
+  },
+  {
+   "id": "thermus_hot_springs",
+   "label": "Sua bactéria cresce a",
+   "unit_label": "°C",
+   "fact": "thermus_hot_springs"
+  }
+ ],
+ "facts": {
+  "taq_one_chain": {
+   "value": 1,
+   "unit": "count",
+   "measure": "taq_chain_count",
+   "statement": "A Taq polimerase é uma única cadeia proteica: um domínio nuclease 5′ na extremidade N (resíduos 1–290), um domínio intermediário que perdeu a atividade exonuclease 3′–5′ (de revisão) e um domínio polimerase na extremidade C.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "thermus_hot_springs": {
+   "range": [
+    40,
+    79
+   ],
+   "unit": "celsius",
+   "statement": "Thermus aquaticus foi isolada de fontes termais do Parque Nacional de Yellowstone e da Califórnia; cresce de cerca de 40 °C até 79 °C, melhor a 70 °C.",
+   "source": {
+    "citation": "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297.",
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "pmid": 5781580
+   }
+  }
+ },
+ "default_view": "hand",
+ "views": [
+  {
+   "id": "hand",
+   "label": "Para dentro da fenda"
+  },
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte pelo sítio ativo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-hand-that-copies",
+   "view": "hand",
+   "lod": 0,
+   "title": "Uma mão que copia DNA",
+   "text": "Como outras DNA polimerases, a Taq tem um domínio copiador em forma de mão direita: uma {palm}, os {fingers} e um {thumb}. O DNA fica na fenda entre os dedos e o polegar, e a nova fita é construída sobre a palma. Ao lado ficam mais dois domínios: um {nuclease-domain} e um {exo-domain|domínio que antes fazia revisão}.",
+   "predict": {
+    "question": "Na PCR, o tubo é aquecido a cerca de 95 °C em cada ciclo para separar as fitas de DNA. O que acontece com a Taq polimerase?",
+    "options": [
+     "É destruída, então se adiciona enzima nova após cada aquecimento",
+     "Sobrevive e continua copiando, ciclo após ciclo",
+     "Só copia DNA enquanto o tubo está a 95 °C",
+     "O tubo fabrica Taq nova a partir do DNA que contém"
+    ],
+    "answer": 1,
+    "reveal": "Sobrevive. A Taq vem de uma bactéria que vive em fontes termais, e seu enovelamento resiste aos breves aquecimentos, então uma única dose de enzima dura a reação inteira; ela copia DNA mais rápido perto de 80 °C. Os primeiros experimentos de PCR usavam uma polimerase de E. coli que o calor destruía, por isso era preciso adicionar enzima nova depois de cada aquecimento.",
+    "key": "537ba758b1ef"
+   }
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Dentro da fenda",
+   "text": "Um corte através da fenda: os dois {catalytic-aspartates} ficam sobre a {palm}, no fundo do sulco onde o DNA se liga. Com dois íons de magnésio, eles ligam cada novo nucleotídeo à fita que cresce. O {thumb} envolve a nova dupla hélice, e os {fingers} se fecham sobre cada nucleotídeo que chega."
+  },
+  {
+   "id": "no-proofreading",
+   "view": "side",
+   "lod": 0,
+   "title": "Sem revisão",
+   "text": "De lado. O {exo-domain} tem a forma do domínio que faz a revisão na polimerase de E. coli, mas faltam nele os aminoácidos que cortam os erros. Por isso a Taq não consegue corrigir os próprios erros. Quando as cópias precisam ser perfeitas, os laboratórios costumam usar outras polimerases resistentes ao calor que fazem revisão."
+  }
+ ]
+}

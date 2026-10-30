@@ -1,0 +1,97 @@
+# Fact sheet: Tools of Biotech (restriction enzyme, Taq polymerase, Cas9, antibody drug).
+# Each source was checked on CrossRef and PubMed (abstracts) on 2026-10-30.
+
+facts:
+  ecorv_dimer:
+    value: 2
+    unit: count
+    measure: ecorv_subunit_count
+    statement: "EcoRV binds its DNA site as a dimer of two identical subunits."
+    source:
+      citation: "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696."
+      doi: "10.1021/bi00002a036"
+      pmid: 7819264
+
+  ecorv_dna_kink:
+    value: 50
+    unit: degree
+    statement: "In the complex with its cognate DNA, EcoRV kinks the DNA by about 50° at the central TA step of GATATC, compressing the major groove; all base-specific contacts come from one short surface loop (residues 182–186)."
+    source:
+      citation: "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795."
+      doi: "10.1002/j.1460-2075.1993.tb05826.x"
+      pmid: 8491171
+
+  taq_one_chain:
+    value: 1
+    unit: count
+    measure: taq_chain_count
+    statement: "Taq polymerase is one protein chain: an N-terminal 5′ nuclease domain (residues 1–290), an intervening domain that has lost the 3′–5′ exonuclease (proofreading) activity, and a C-terminal polymerase domain."
+    source:
+      citation: "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616."
+      doi: "10.1038/376612a0"
+      pmid: 7637814
+
+  thermus_hot_springs:
+    range: [40, 79]
+    unit: celsius
+    statement: "Thermus aquaticus was isolated from hot springs in Yellowstone National Park and in California; it grows from about 40 °C up to 79 °C, best at 70 °C."
+    source:
+      citation: "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297."
+      doi: "10.1128/jb.98.1.289-297.1969"
+      pmid: 5781580
+
+  taq_optimum_temperature:
+    value: 80
+    unit: celsius
+    statement: "The DNA polymerase purified from Thermus aquaticus works best at 80 °C."
+    source:
+      citation: "Chien A, Edgar DB, Trela JM (1976) Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. J Bacteriol 127:1550–1557."
+      doi: "10.1128/jb.127.3.1550-1557.1976"
+      pmid: 8432
+
+  pcr_with_taq:
+    statement: "Using the heat-stable DNA polymerase of Thermus aquaticus greatly simplified PCR and, by letting the copying run at higher temperatures, improved its specificity, yield, sensitivity and the length of the copies."
+    source:
+      citation: "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491."
+      doi: "10.1126/science.2448875"
+      pmid: 2448875
+
+  cas9_complex:
+    value: 3
+    unit: count
+    measure: cas9_molecule_count
+    statement: "The crystal holds Streptococcus pyogenes Cas9 with a 98-nucleotide single-guide RNA and a 23-nucleotide target DNA; the guide–target heteroduplex lies in a positively charged groove between the recognition (REC) and nuclease (NUC) lobes."
+    source:
+      citation: "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949."
+      doi: "10.1016/j.cell.2014.02.001"
+      pmid: 24529477
+
+  cas9_two_nucleases:
+    statement: "Guided by a dual RNA, or by a single engineered guide RNA, Cas9 cuts both DNA strands at a site that matches the guide: its HNH domain cuts the complementary strand and its RuvC-like domain the non-complementary strand."
+    source:
+      citation: "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E (2012) A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science 337:816–821."
+      doi: "10.1126/science.1225829"
+      pmid: 22745249
+
+  crispr_nobel_2020:
+    statement: "The 2020 Nobel Prize in Chemistry was awarded to Emmanuelle Charpentier and Jennifer A. Doudna for the development of a method for genome editing."
+    source:
+      citation: "The Nobel Prize in Chemistry 2020. NobelPrize.org, Nobel Prize Outreach."
+      url: "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+
+  herceptin_fab_her2:
+    value: 2
+    unit: count
+    measure: fab_chain_count
+    statement: "The structure shows the extracellular region of human HER2 bound to the antigen-binding fragment (Fab) of Herceptin (trastuzumab), one light and one heavy chain; Herceptin binds the juxtamembrane region of HER2."
+    source:
+      citation: "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760."
+      doi: "10.1038/nature01392"
+      pmid: 12610629
+
+  trastuzumab_humanized:
+    statement: "The mouse antibody mumAb4D5 against HER2 was humanised by keeping only its antigen-binding loops on human variable-region frameworks with human IgG1 constant domains; the redesigned variant humAb4D5-8 (trastuzumab) bound HER2 three times more tightly than the mouse antibody."
+    source:
+      citation: "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289."
+      doi: "10.1073/pnas.89.10.4285"
+      pmid: 1350088

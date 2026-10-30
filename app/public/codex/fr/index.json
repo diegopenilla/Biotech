@@ -128,7 +128,29 @@
    "protease_monomer": "#9cc3dc",
    "protease_partner_monomer": "#cdb8e0",
    "protease_flap": "#3c8f7c",
-   "enzyme_inhibitor": "#f2c12e"
+   "enzyme_inhibitor": "#f2c12e",
+   "restriction_enzyme_subunit": "#dcc28e",
+   "restriction_enzyme_partner": "#b3cba6",
+   "restriction_loop": "#1f7480",
+   "restriction_active_site": "#6b2d8f",
+   "restriction_site": "#ef8d2b",
+   "taq_fingers": "#6f9fd8",
+   "taq_palm": "#e2735a",
+   "taq_thumb": "#6fae6a",
+   "taq_active_site": "#6b2d8f",
+   "taq_nuclease": "#e6cf9a",
+   "taq_exo_remnant": "#c9bcd9",
+   "cas9_rec_lobe": "#d8c597",
+   "cas9_ruvc": "#82b878",
+   "cas9_hnh": "#e8954a",
+   "cas9_pi": "#9f8bc6",
+   "guide_rna_spacer": "#c42f6a",
+   "guide_rna_scaffold": "#eeb0c5",
+   "trastuzumab_light": "#f2cf86",
+   "trastuzumab_heavy": "#d99a4e",
+   "trastuzumab_loops": "#1f7480",
+   "her2_receptor": "#bfaedb",
+   "her2_domain_iv": "#7d63b8"
   },
   "labels": {
    "f1_alpha": "Sous-unités α de F1 (non catalytiques)",
@@ -216,7 +238,29 @@
    "protease_monomer": "Chaîne de la protéase",
    "protease_partner_monomer": "Chaîne partenaire de la protéase",
    "protease_flap": "Volets",
-   "enzyme_inhibitor": "Inhibiteur (candidat médicament)"
+   "enzyme_inhibitor": "Inhibiteur (candidat médicament)",
+   "restriction_enzyme_subunit": "Sous-unité de l’enzyme de restriction",
+   "restriction_enzyme_partner": "Sous-unité partenaire de l’enzyme de restriction",
+   "restriction_loop": "Boucle de reconnaissance (lit les bases de l’ADN)",
+   "restriction_active_site": "Résidus de coupure (site actif de l’enzyme de restriction)",
+   "restriction_site": "Site de reconnaissance sur l’ADN",
+   "taq_fingers": "Doigts de la polymérase",
+   "taq_palm": "Paume de la polymérase",
+   "taq_thumb": "Pouce de la polymérase",
+   "taq_active_site": "Résidus catalytiques (site actif de la polymérase)",
+   "taq_nuclease": "Domaine nucléase 5′",
+   "taq_exo_remnant": "Domaine de relecture inactif",
+   "cas9_rec_lobe": "Lobe de reconnaissance de Cas9",
+   "cas9_ruvc": "Domaine nucléase RuvC de Cas9",
+   "cas9_hnh": "Domaine nucléase HNH de Cas9",
+   "cas9_pi": "Domaine d’interaction avec le PAM de Cas9",
+   "guide_rna_spacer": "Séquence guide (s’apparie à l’ADN cible)",
+   "guide_rna_scaffold": "Échafaudage de l’ARN guide",
+   "trastuzumab_light": "Chaîne légère de l’anticorps",
+   "trastuzumab_heavy": "Chaîne lourde de l’anticorps",
+   "trastuzumab_loops": "Boucles de liaison de l’anticorps (CDR)",
+   "her2_receptor": "Récepteur HER2",
+   "her2_domain_iv": "Domaine IV de HER2 (près de la membrane)"
   }
  },
  "entries": [
@@ -1327,7 +1371,7 @@
    "id": "restriction-enzyme",
    "number": 190,
    "title": "Enzyme de restriction",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1338,13 +1382,19 @@
     "campbell-12e": [
      "20"
     ]
+   },
+   "thumbnail": "packs/restriction-enzyme/ecorv/ink/end-on.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "taq-polymerase",
    "number": 191,
    "title": "Taq polymérase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1353,15 +1403,22 @@
      "HS-LS3-1"
     ],
     "campbell-12e": [
+     "16",
      "20"
     ]
+   },
+   "thumbnail": "packs/taq-polymerase/thermus/ink/hand.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "cas9",
    "number": 192,
    "title": "Cas9",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1372,23 +1429,37 @@
     "campbell-12e": [
      "20"
     ]
+   },
+   "thumbnail": "packs/cas9/spcas9/ink/front.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "antibody-drug",
    "number": 193,
    "title": "Anticorps thérapeutique",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS3-1"
     ],
     "campbell-12e": [
-     "20"
+     "20",
+     "43"
     ]
+   },
+   "thumbnail": "packs/antibody-drug/herceptin/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

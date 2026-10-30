@@ -1,0 +1,275 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.biotechnology.label",
+   "types.molecular-machine.label",
+   "variants.spcas9.label",
+   "views.front.label",
+   "views.back.label",
+   "views.duplex-slice.label",
+   "parts.rec-lobe.name",
+   "parts.rec-lobe.short",
+   "parts.rec-lobe.note",
+   "parts.ruvc.name",
+   "parts.ruvc.short",
+   "parts.ruvc.note",
+   "parts.hnh.name",
+   "parts.hnh.short",
+   "parts.hnh.note",
+   "parts.pam-interacting.name",
+   "parts.pam-interacting.short",
+   "parts.pam-interacting.note",
+   "parts.guide-sequence.name",
+   "parts.guide-sequence.note",
+   "parts.rna-scaffold.name",
+   "parts.rna-scaffold.short",
+   "parts.rna-scaffold.note",
+   "parts.target-dna.name",
+   "parts.target-dna.short",
+   "parts.target-dna.note",
+   "stats.height.label",
+   "stats.cas9_molecule_count.label",
+   "tour.two-lobes-and-a-guide.title",
+   "tour.two-lobes-and-a-guide.text",
+   "tour.two-lobes-and-a-guide.predict.question",
+   "tour.two-lobes-and-a-guide.predict.options.0",
+   "tour.two-lobes-and-a-guide.predict.options.1",
+   "tour.two-lobes-and-a-guide.predict.options.2",
+   "tour.two-lobes-and-a-guide.predict.options.3",
+   "tour.two-lobes-and-a-guide.predict.reveal",
+   "tour.guide-meets-target.title",
+   "tour.guide-meets-target.text",
+   "tour.two-cuts.title",
+   "tour.two-cuts.text",
+   "facts.cas9_complex.statement",
+   "facts.crispr_nobel_2020.statement",
+   "related.restriction-enzyme.title",
+   "related.argonaute.title",
+   "related.dna.title",
+   "related.taq-polymerase.title"
+  ]
+ },
+ "id": "cas9",
+ "number": 192,
+ "title": "⦃Çáš9~~⦄",
+ "subtitle": "⦃Ţhé ŔÑÁ-gúídéd DÑÁ çúţţéŕ béhíñd ÇŔÍŠPŔ géñé édíţíñg~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Émmáñúéllé Çháŕpéñţíéŕ áñd Jéññíféŕ Dóúdñá wóñ ţhé 2020 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ ţúŕñíñg Çáš9 íñţó á ţóól fóŕ édíţíñg géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "crispr_nobel_2020"
+ },
+ "habitat": "⦃Báçţéŕíá (Šţŕépţóçóççúš pýógéñéš) · ñów íñ géñé-édíţíñg lábš wóŕldwídé~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "⦃Ŕéšţŕíçţíóñ éñzýmé~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "argonaute",
+   "number": 172,
+   "title": "⦃Áŕgóñáúţé~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "⦃Ţáq pólýméŕášé~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "spcas9",
+ "variants": [
+  {
+   "id": "spcas9",
+   "label": "⦃Šţŕépţóçóççúš pýógéñéš Çáš9, gúídé ŔÑÁ áñd ţáŕgéţ DÑÁ~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "organism": "streptococcus_pyogenes",
+   "pdb": "4OO8",
+   "pack": "packs/cas9/spcas9/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rec-lobe",
+   "name": "⦃ŕéçógñíţíóñ lóbé~~~~~~~⦄",
+   "short": "⦃ŔÉÇ lóbé~~~~⦄",
+   "note": "⦃Hóldš ţhé gúídé ŔÑÁ áñd gŕípš íţš páíŕíñg wíţh ţhé DÑÁ~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d8c597"
+  },
+  {
+   "id": "ruvc",
+   "name": "⦃ŔúvÇ ñúçléášé~~~~~~⦄",
+   "short": "⦃ŔúvÇ~~⦄",
+   "note": "⦃Çúţš ţhé DÑÁ šţŕáñd ţháţ dóéš ñóţ páíŕ wíţh ţhé gúídé (ábšéñţ fŕóm ţhíš çŕýšţál)~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#82b878"
+  },
+  {
+   "id": "hnh",
+   "name": "⦃HÑH ñúçléášé~~~~~⦄",
+   "short": "⦃HÑH~~⦄",
+   "note": "⦃Çúţš ţhé ţáŕgéţ šţŕáñd, ţhé óñé ţháţ páíŕš wíţh ţhé gúídé~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e8954a"
+  },
+  {
+   "id": "pam-interacting",
+   "name": "⦃PÁM-íñţéŕáçţíñg dómáíñ~~~~~~~~~⦄",
+   "short": "⦃PÁM ŕéádéŕ~~~~⦄",
+   "note": "⦃Ŕéádš ţhé šhóŕţ PÁM šéqúéñçé (ÑGG) ţháţ múšţ šíţ ñéxţ ţó ţhé ţáŕgéţ~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9f8bc6"
+  },
+  {
+   "id": "guide-sequence",
+   "name": "⦃gúídé šéqúéñçé~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé fíŕšţ 20 ñúçléóţídéš óf ţhé gúídé ŔÑÁ: ţhéý páíŕ wíţh ţhé ţáŕgéţ DÑÁ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c42f6a"
+  },
+  {
+   "id": "rna-scaffold",
+   "name": "⦃gúídé ŔÑÁ šçáffóld~~~~~~~~⦄",
+   "short": "⦃šçáffóld~~~~⦄",
+   "note": "⦃Ţhé ŕéšţ óf ţhé gúídé ŔÑÁ: íţš šţémš áñd lóópš hóld íţ íñ Çáš9~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#eeb0c5"
+  },
+  {
+   "id": "target-dna",
+   "name": "⦃ţáŕgéţ DÑÁ šţŕáñd~~~~~~~⦄",
+   "short": "⦃ţáŕgéţ DÑÁ~~~~⦄",
+   "note": "⦃Ţhé DÑÁ šţŕáñd ţháţ páíŕš wíţh ţhé gúídé šéqúéñçé~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f7cb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "nuc-lobe",
+   "parts": [
+    "ruvc",
+    "hnh",
+    "pam-interacting"
+   ]
+  },
+  {
+   "id": "guide-rna",
+   "parts": [
+    "guide-sequence",
+    "rna-scaffold"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "cas9_molecule_count",
+   "label": "⦃Móléçúléš~~~~⦄",
+   "measure": "cas9_molecule_count",
+   "fact": "cas9_complex"
+  }
+ ],
+ "facts": {
+  "cas9_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "cas9_molecule_count",
+   "statement": "⦃Ţhé çŕýšţál hóldš Šţŕépţóçóççúš pýógéñéš Çáš9 wíţh á 98-ñúçléóţídé šíñglé-gúídé ŔÑÁ áñd á 23-ñúçléóţídé ţáŕgéţ DÑÁ; ţhé gúídé–ţáŕgéţ héţéŕódúpléx líéš íñ á póšíţívélý çháŕgéd gŕóóvé béţwééñ ţhé ŕéçógñíţíóñ (ŔÉÇ) áñd ñúçléášé (ÑÚÇ) lóbéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
+    "doi": "10.1016/j.cell.2014.02.001",
+    "pmid": 24529477
+   }
+  },
+  "crispr_nobel_2020": {
+   "statement": "⦃Ţhé 2020 Ñóbél Pŕízé íñ Çhémíšţŕý wáš áwáŕdéd ţó Émmáñúéllé Çháŕpéñţíéŕ áñd Jéññíféŕ Á. Dóúdñá fóŕ ţhé dévélópméñţ óf á méţhód fóŕ géñómé édíţíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2020. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "duplex-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé gúídé áñd ţáŕgéţ~~~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes-and-a-guide",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwó lóbéš áñd á gúídé~~~~~~~~~⦄",
+   "text": "⦃Çáš9 íš óñé láŕgé pŕóţéíñ fóldéd íñţó ţwó lóbéš. Ţhé {rec-lobe} šíţš óñ ţóp; ţhé ñúçléášé lóbé bélów çáŕŕíéš ţwó çúţţíñg dómáíñš, {ruvc} áñd {hnh}, áñd á {pam-interacting}. Çáš9 álšó çáŕŕíéš á gúídé ŔÑÁ, whóšé {rna-scaffold} šţíçkš óúţ óf ţhé pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Óúţ óf bíllíóñš óf DÑÁ léţţéŕš, hów dóéš Çáš9 fíñd ţhé óñé pláçé íţ šhóúld çúţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhé pŕóţéíñ ŕéçógñíšéš ţhé géñé bý íţš šhápé~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţš gúídé ŔÑÁ páíŕš wíţh ţhé máţçhíñg DÑÁ šéqúéñçé~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ çúţš áţ ŕáñdóm, áñd ţhé çéll kéépš ţhé ŕíghţ çúţš~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ óñlý çúţš géñéš ţháţ áŕé šwíţçhéd óñ~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Wíţh íţš gúídé ŔÑÁ. Á 20-léţţéŕ gúídé šéqúéñçé páíŕš, bášé bý bášé, wíţh ţhé ţáŕgéţ DÑÁ, šó çháñgíñg ţhóšé 20 léţţéŕš šéñdš Çáš9 ţó á dífféŕéñţ géñé. Ţhé pŕóţéíñ áddš óñé çhéçk óf íţš ówñ: íţ çúţš óñlý ñéxţ ţó á šhóŕţ PÁM šéqúéñçé (ÑGG), whíçh ţhé PÁM-íñţéŕáçţíñg dómáíñ ŕéádš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "b2a7110e9558"
+   }
+  },
+  {
+   "id": "guide-meets-target",
+   "view": "duplex-slice",
+   "lod": 0,
+   "title": "⦃Gúídé mééţš ţáŕgéţ~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé míddlé: ţhé {guide-sequence} áñd ţhé {target-dna} fóŕm á šhóŕţ ŔÑÁ–DÑÁ dóúblé hélíx, ábóúţ 20 bášé páíŕš lóñg, lýíñg íñ á gŕóóvé béţwééñ ţhé ţwó lóbéš. Ţhé {rec-lobe} çlóšéš óvéŕ íţ fŕóm ábóvé, áñd ţhé {rna-scaffold} áñçhóŕš ţhé gúídé íñ pláçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "two-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwó bládéš, óñé bŕéák~~~~~~~~~⦄",
+   "text": "⦃{hnh|HÑH} çúţš ţhé ţáŕgéţ šţŕáñd áñd {ruvc|ŔúvÇ} çúţš ţhé óţhéŕ DÑÁ šţŕáñd, whíçh íš míššíñg fŕóm ţhíš çŕýšţál: ţógéţhéŕ ţhéý bŕéák ţhé dóúblé hélíx. Whéñ ţhé çéll ŕépáíŕš ţhé bŕéák, ţhé géñé çáñ bé çháñgéd. Ţhíš Çáš9 hád ţwó óf íţš çúţţíñg ámíñó áçídš šwáppéd (D10Á, H840Á), šó íţ héld ţhé DÑÁ wíţhóúţ çúţţíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

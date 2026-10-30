@@ -1,0 +1,264 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.biotechnology.label",
+   "types.medicine.label",
+   "variants.herceptin.label",
+   "views.front.label",
+   "views.end-of-arm.label",
+   "views.contact-slice.label",
+   "parts.light-chain.name",
+   "parts.light-chain.note",
+   "parts.heavy-chain.name",
+   "parts.heavy-chain.note",
+   "parts.binding-loops.name",
+   "parts.binding-loops.note",
+   "parts.her2.name",
+   "parts.her2.short",
+   "parts.her2.note",
+   "parts.her2-domain-iv.name",
+   "parts.her2-domain-iv.short",
+   "parts.her2-domain-iv.note",
+   "parts.sugars.name",
+   "parts.sulfate.name",
+   "stats.height.label",
+   "stats.fab_chain_count.label",
+   "tour.one-arm-of-the-y.title",
+   "tour.one-arm-of-the-y.text",
+   "tour.one-arm-of-the-y.predict.question",
+   "tour.one-arm-of-the-y.predict.options.0",
+   "tour.one-arm-of-the-y.predict.options.1",
+   "tour.one-arm-of-the-y.predict.options.2",
+   "tour.one-arm-of-the-y.predict.options.3",
+   "tour.one-arm-of-the-y.predict.reveal",
+   "tour.grip-near-the-membrane.title",
+   "tour.grip-near-the-membrane.text",
+   "tour.six-loops.title",
+   "tour.six-loops.text",
+   "facts.herceptin_fab_her2.statement",
+   "facts.trastuzumab_humanized.statement",
+   "related.antibody.title",
+   "related.cas9.title",
+   "related.restriction-enzyme.title"
+  ]
+ },
+ "id": "antibody-drug",
+ "number": 193,
+ "title": "⦃Áñţíbódý dŕúg~~~~~~⦄",
+ "subtitle": "⦃Ţŕášţúzúmáb (Héŕçépţíñ): áñ áñţíbódý mádé íñţó á çáñçéŕ médíçíñé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  },
+  {
+   "id": "medicine",
+   "label": "⦃Médíçíñé~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Héŕçépţíñ bégáñ áš á móúšé áñţíbódý: šçíéñţíšţš képţ íţš bíñdíñg lóópš áñd ŕébúílţ álmóšţ áll ţhé ŕéšţ fŕóm húmáñ áñţíbódý páŕţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "trastuzumab_humanized"
+ },
+ "habitat": "⦃Mádé bý éñgíñééŕéd çéllš · íţš ţáŕgéţ, HÉŔ2, šíţš óñ ţhé šúŕfáçé óf húmáñ çéllš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "⦃Áñţíbódý~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "⦃Çáš9~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "⦃Ŕéšţŕíçţíóñ éñzýmé~~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "herceptin",
+ "variants": [
+  {
+   "id": "herceptin",
+   "label": "⦃Héŕçépţíñ Fáb bóúñd ţó húmáñ HÉŔ2~~~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1N8Z",
+   "pack": "packs/antibody-drug/herceptin/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "name": "⦃líghţ çháíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šmálléŕ óf ţhé ţwó çháíñš íñ ţhíš áŕm óf ţhé áñţíbódý~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2cf86"
+  },
+  {
+   "id": "heavy-chain",
+   "name": "⦃héávý çháíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé láŕgéŕ çháíñ; íñ á whólé áñţíbódý íţ çáŕŕíéš óñ íñţó ţhé šţém óf ţhé Ý~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d99a4e"
+  },
+  {
+   "id": "binding-loops",
+   "name": "⦃bíñdíñg lóópš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Šíx šhóŕţ lóópš, ţhŕéé óñ éáçh çháíñ: ţhé óñlý páŕţ ţháţ ţóúçhéš HÉŔ2~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "her2",
+   "name": "⦃HÉŔ2 ŕéçépţóŕ~~~~~~⦄",
+   "short": "⦃HÉŔ2~~⦄",
+   "note": "⦃Dómáíñš Í–ÍÍÍ óf ţhé páŕţ óf HÉŔ2 óúţšídé ţhé çéll~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#bfaedb"
+  },
+  {
+   "id": "her2-domain-iv",
+   "name": "⦃HÉŔ2 dómáíñ ÍV~~~~~~⦄",
+   "short": "⦃dómáíñ ÍV~~~~⦄",
+   "note": "⦃Ţhé páŕţ óf HÉŔ2 çlóšéšţ ţó ţhé çéll mémbŕáñé, whéŕé ţhé dŕúg bíñdš~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#7d63b8"
+  },
+  {
+   "id": "sugars",
+   "name": "⦃šúgáŕš~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "sulfate",
+   "name": "⦃šúlfáţé íóñ~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "fab_chain_count",
+   "label": "⦃Áñţíbódý çháíñš~~~~~~⦄",
+   "measure": "fab_chain_count",
+   "fact": "herceptin_fab_her2"
+  }
+ ],
+ "facts": {
+  "herceptin_fab_her2": {
+   "value": 2,
+   "unit": "count",
+   "measure": "fab_chain_count",
+   "statement": "⦃Ţhé šţŕúçţúŕé šhówš ţhé éxţŕáçéllúláŕ ŕégíóñ óf húmáñ HÉŔ2 bóúñd ţó ţhé áñţígéñ-bíñdíñg fŕágméñţ (Fáb) óf Héŕçépţíñ (ţŕášţúzúmáb), óñé líghţ áñd óñé héávý çháíñ; Héŕçépţíñ bíñdš ţhé júxţámémbŕáñé ŕégíóñ óf HÉŔ2.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760.",
+    "doi": "10.1038/nature01392",
+    "pmid": 12610629
+   }
+  },
+  "trastuzumab_humanized": {
+   "statement": "⦃Ţhé móúšé áñţíbódý múmÁb4D5 ágáíñšţ HÉŔ2 wáš húmáñíšéd bý kéépíñg óñlý íţš áñţígéñ-bíñdíñg lóópš óñ húmáñ váŕíáblé-ŕégíóñ fŕáméwóŕkš wíţh húmáñ ÍgG1 çóñšţáñţ dómáíñš; ţhé ŕédéšígñéd váŕíáñţ húmÁb4D5-8 (ţŕášţúzúmáb) bóúñd HÉŔ2 ţhŕéé ţíméš móŕé ţíghţlý ţháñ ţhé móúšé áñţíbódý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289.",
+    "doi": "10.1073/pnas.89.10.4285",
+    "pmid": 1350088
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "end-of-arm",
+   "label": "⦃Fŕóm ţhé éñd óf ţhé áŕm~~~~~~~~~~⦄"
+  },
+  {
+   "id": "contact-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé çóñţáçţ~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-arm-of-the-y",
+   "view": "end-of-arm",
+   "lod": 0,
+   "title": "⦃Óñé áŕm óf ţhé Ý~~~~~~~⦄",
+   "text": "⦃Áñ áñţíbódý íš šhápéd líké á Ý. Ţhíš íš óñé áŕm óf ţhé Ý, çálléd á Fáb, mádé óf á {light-chain} áñd á {heavy-chain}. Šééñ fŕóm ţhé éñd óf ţhé áŕm, íţ hídéš íţš ţíp ágáíñšţ HÉŔ2, á ŕéçépţóŕ ţháţ šţáñdš óñ ţhé šúŕfáçé óf çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Whíçh páŕţ óf ţhé áñţíbódý áçţúállý ţóúçhéš HÉŔ2?~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhé whólé áŕm, wŕáppéd áŕóúñd HÉŔ2~~~~~~~~~~~~~~⦄",
+     "⦃Á féw šhóŕţ lóópš áţ ţhé ţíp óf ţhé áŕm~~~~~~~~~~~~~~~~⦄",
+     "⦃Óñlý ţhé héávý çháíñ~~~~~~~~⦄",
+     "⦃Ţhé šţém óf ţhé Ý~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Á féw šhóŕţ lóópš áţ ţhé ţíp: šíx óf ţhém, ţhŕéé óñ éáçh çháíñ. Ţhéíŕ ámíñó áçídš dífféŕ fŕóm óñé áñţíbódý ţó ţhé ñéxţ, whíçh íš hów éáçh áñţíbódý fíţš íţš ówñ ţáŕgéţ. Ţhé ŕéšţ óf ţhé áñţíbódý íš búílţ ţó ţhé šámé pláñ íñ áll óf ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "c5479b82b6c6"
+   }
+  },
+  {
+   "id": "grip-near-the-membrane",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Á gŕíp ñéáŕ ţhé mémbŕáñé~~~~~~~~~~⦄",
+   "text": "⦃Fŕóm ţhé fŕóñţ: ţhé {her2} ŕíšéš fŕóm ţhé çéll šúŕfáçé, whíçh wóúld líé bélów ţhé píçţúŕé. Ţhé dŕúg gŕípš {her2-domain-iv}, ţhé páŕţ çlóšéšţ ţó ţhé mémbŕáñé. Íñ šómé bŕéášţ çáñçéŕš, ţhé çéllš máké fáŕ ţóó múçh HÉŔ2, whíçh hélpš dŕívé ţhéíŕ gŕówţh; ţhé dŕúg láţçhéš óñ ţó íţ ţhéŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "six-loops",
+   "view": "contact-slice",
+   "lod": 0,
+   "title": "⦃Šíx lóópš áţ ţhé ţíp~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé çóñţáçţ: óñlý ţhé {binding-loops} ţóúçh {her2-domain-iv|dómáíñ ÍV}. Ţhéšé lóópš çámé fŕóm á móúšé áñţíbódý; šçíéñţíšţš gŕáfţéd ţhém óñţó á húmáñ áñţíbódý fŕámé, šó ţháţ á páţíéñţ'š ímmúñé šýšţém íš léšš líkélý ţó áţţáçk ţhé dŕúg áš fóŕéígñ. Á ţéšţ óñ ţhé ţúmóúŕ šhówš whéţhéŕ íţš çéllš çáŕŕý ţhé éxţŕá HÉŔ2 ţhé dŕúg ñéédš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

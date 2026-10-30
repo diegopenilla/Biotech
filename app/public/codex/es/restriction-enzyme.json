@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "restriction-enzyme",
+ "number": 190,
+ "title": "Enzima de restricción",
+ "subtitle": "Tijeras moleculares que cortan el ADN en una sola secuencia de seis letras",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  }
+ ],
+ "wonder": {
+  "text": "Antes de cortar, EcoRV dobla su ADN unos 50°, justo en el centro del sitio de seis letras.",
+  "fact": "ecorv_dna_kink"
+ },
+ "habitat": "Bacterias (E. coli) · hoy, una herramienta habitual en los laboratorios de ADN",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "dna-ligase",
+   "number": 162,
+   "title": "ADN ligasa",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polimerasa",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecorv",
+ "variants": [
+  {
+   "id": "ecorv",
+   "label": "EcoRV de E. coli, sujetando su sitio en el ADN",
+   "organism": "escherichia_coli",
+   "pdb": "1RVA",
+   "pack": "packs/restriction-enzyme/ecorv/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "name": "subunidad A",
+   "short": null,
+   "note": "Una de las dos mitades idénticas de la enzima",
+   "label": true,
+   "color": "#dcc28e"
+  },
+  {
+   "id": "subunit-b",
+   "name": "subunidad B",
+   "short": null,
+   "note": "Su compañera idéntica, girada media vuelta alrededor del ADN",
+   "label": true,
+   "color": "#b3cba6"
+  },
+  {
+   "id": "recognition-loops",
+   "name": "bucles de reconocimiento",
+   "short": "bucles",
+   "note": "Aminoácidos 182–186 de cada subunidad: leen las bases en el surco mayor",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "cutting-residues",
+   "name": "residuos de corte",
+   "short": null,
+   "note": "Asp74, Asp90 y Lys92 de cada subunidad: con magnesio, cortan el esqueleto del ADN",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "strand-1",
+   "name": "cadena 1",
+   "short": null,
+   "note": "AAAGATATCTT, leída de 5′ a 3′",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "cadena 2",
+   "short": null,
+   "note": "La misma secuencia, en sentido contrario",
+   "label": true,
+   "color": "#9dc0e4"
+  },
+  {
+   "id": "recognition-site",
+   "name": "sitio de reconocimiento",
+   "short": null,
+   "note": "GATATC: igual en las dos cadenas si se leen de 5′ a 3′",
+   "label": true,
+   "color": "#ef8d2b"
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ecorv_subunit_count",
+   "label": "Subunidades",
+   "measure": "ecorv_subunit_count",
+   "fact": "ecorv_dimer"
+  }
+ ],
+ "facts": {
+  "ecorv_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "ecorv_subunit_count",
+   "statement": "EcoRV se une a su sitio en el ADN como un dímero de dos subunidades idénticas.",
+   "source": {
+    "citation": "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696.",
+    "doi": "10.1021/bi00002a036",
+    "pmid": 7819264
+   }
+  },
+  "ecorv_dna_kink": {
+   "value": 50,
+   "unit": "degree",
+   "statement": "En el complejo con su ADN afín, EcoRV dobla el ADN unos 50° en el paso TA central de GATATC y comprime el surco mayor; todos los contactos específicos con las bases proceden de un único bucle corto de la superficie (residuos 182–186).",
+   "source": {
+    "citation": "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795.",
+    "doi": "10.1002/j.1460-2075.1993.tb05826.x",
+    "pmid": 8491171
+   }
+  }
+ },
+ "default_view": "end-on",
+ "views": [
+  {
+   "id": "end-on",
+   "label": "A lo largo del ADN"
+  },
+  {
+   "id": "site-slice",
+   "label": "Corte a través del sitio"
+  },
+  {
+   "id": "dna-slice",
+   "label": "Corte a lo largo del ADN"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-clamp-for-dna",
+   "view": "end-on",
+   "lod": 0,
+   "title": "Una pinza para el ADN",
+   "text": "Las bacterias fabrican enzimas de restricción para trocear el ADN de los virus que las invaden. EcoRV está formada por dos mitades idénticas, la {subunit-a} y la {subunit-b}, que se cierran alrededor de la doble hélice como dos manos. Solo corta donde encuentra seis letras seguidas, GATATC: su {recognition-site}.",
+   "predict": {
+    "question": "Para buscar GATATC, ¿tiene EcoRV que separar las dos cadenas del ADN?",
+    "options": [
+     "Sí: abre el ADN como una cremallera para leer las bases",
+     "No: lee los bordes de los pares de bases desde un surco",
+     "No: solo lee el esqueleto de azúcar y fosfato",
+     "Sí: lee una cadena cada vez"
+    ],
+    "answer": 1,
+    "reveal": "No. Los bordes de los pares de bases quedan al descubierto en los surcos del ADN. Un bucle corto de cada subunidad entra en el surco mayor y forma puentes de hidrógeno con las bases de GATATC, mientras las dos cadenas siguen emparejadas. Muchas proteínas que se unen al ADN lo leen así.",
+    "key": "ba5a4ceaea9e"
+   }
+  },
+  {
+   "id": "reading-without-unzipping",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Leer sin abrir",
+   "text": "Un corte fino por el centro del sitio. Cada subunidad mete su {recognition-loops|bucle de reconocimiento} en el surco mayor, donde toca las bases del {recognition-site}. GATATC es un palíndromo: leídas de 5′ a 3′, las dos cadenas dicen lo mismo, así que cada subunidad idéntica lee una mitad."
+  },
+  {
+   "id": "kinked-then-cut",
+   "view": "dna-slice",
+   "lod": 0,
+   "title": "Doblado y cortado",
+   "text": "En un corte a lo largo del ADN se ve el codo: EcoRV dobla la doble hélice unos 50° en el centro del {recognition-site}. El esqueleto de cada cadena queda entonces junto a los {cutting-residues}, que, con magnesio, cortan las dos cadenas entre la T y la A y dejan extremos romos. La bacteria marca sus propios sitios GATATC con grupos metilo, así que solo se corta el ADN ajeno."
+  }
+ ]
+}

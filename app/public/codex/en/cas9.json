@@ -1,0 +1,224 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cas9",
+ "number": 192,
+ "title": "Cas9",
+ "subtitle": "The RNA-guided DNA cutter behind CRISPR gene editing",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  }
+ ],
+ "wonder": {
+  "text": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for turning Cas9 into a tool for editing genes.",
+  "fact": "crispr_nobel_2020"
+ },
+ "habitat": "Bacteria (Streptococcus pyogenes) · now in gene-editing labs worldwide",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Restriction enzyme",
+   "status": "available"
+  },
+  {
+   "id": "argonaute",
+   "number": 172,
+   "title": "Argonaute",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq polymerase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "spcas9",
+ "variants": [
+  {
+   "id": "spcas9",
+   "label": "Streptococcus pyogenes Cas9, guide RNA and target DNA",
+   "organism": "streptococcus_pyogenes",
+   "pdb": "4OO8",
+   "pack": "packs/cas9/spcas9/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rec-lobe",
+   "name": "recognition lobe",
+   "short": "REC lobe",
+   "note": "Holds the guide RNA and grips its pairing with the DNA",
+   "label": true,
+   "color": "#d8c597"
+  },
+  {
+   "id": "ruvc",
+   "name": "RuvC nuclease",
+   "short": "RuvC",
+   "note": "Cuts the DNA strand that does not pair with the guide (absent from this crystal)",
+   "label": true,
+   "color": "#82b878"
+  },
+  {
+   "id": "hnh",
+   "name": "HNH nuclease",
+   "short": "HNH",
+   "note": "Cuts the target strand, the one that pairs with the guide",
+   "label": true,
+   "color": "#e8954a"
+  },
+  {
+   "id": "pam-interacting",
+   "name": "PAM-interacting domain",
+   "short": "PAM reader",
+   "note": "Reads the short PAM sequence (NGG) that must sit next to the target",
+   "label": true,
+   "color": "#9f8bc6"
+  },
+  {
+   "id": "guide-sequence",
+   "name": "guide sequence",
+   "short": null,
+   "note": "The first 20 nucleotides of the guide RNA: they pair with the target DNA",
+   "label": true,
+   "color": "#c42f6a"
+  },
+  {
+   "id": "rna-scaffold",
+   "name": "guide RNA scaffold",
+   "short": "scaffold",
+   "note": "The rest of the guide RNA: its stems and loops hold it in Cas9",
+   "label": true,
+   "color": "#eeb0c5"
+  },
+  {
+   "id": "target-dna",
+   "name": "target DNA strand",
+   "short": "target DNA",
+   "note": "The DNA strand that pairs with the guide sequence",
+   "label": true,
+   "color": "#4f7cb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "nuc-lobe",
+   "parts": [
+    "ruvc",
+    "hnh",
+    "pam-interacting"
+   ]
+  },
+  {
+   "id": "guide-rna",
+   "parts": [
+    "guide-sequence",
+    "rna-scaffold"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "cas9_molecule_count",
+   "label": "Molecules",
+   "measure": "cas9_molecule_count",
+   "fact": "cas9_complex"
+  }
+ ],
+ "facts": {
+  "cas9_complex": {
+   "value": 3,
+   "unit": "count",
+   "measure": "cas9_molecule_count",
+   "statement": "The crystal holds Streptococcus pyogenes Cas9 with a 98-nucleotide single-guide RNA and a 23-nucleotide target DNA; the guide–target heteroduplex lies in a positively charged groove between the recognition (REC) and nuclease (NUC) lobes.",
+   "source": {
+    "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
+    "doi": "10.1016/j.cell.2014.02.001",
+    "pmid": 24529477
+   }
+  },
+  "crispr_nobel_2020": {
+   "statement": "The 2020 Nobel Prize in Chemistry was awarded to Emmanuelle Charpentier and Jennifer A. Doudna for the development of a method for genome editing.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2020. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "back",
+   "label": "Back"
+  },
+  {
+   "id": "duplex-slice",
+   "label": "Slice through the guide and target"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-lobes-and-a-guide",
+   "view": "front",
+   "lod": 0,
+   "title": "Two lobes and a guide",
+   "text": "Cas9 is one large protein folded into two lobes. The {rec-lobe} sits on top; the nuclease lobe below carries two cutting domains, {ruvc} and {hnh}, and a {pam-interacting}. Cas9 also carries a guide RNA, whose {rna-scaffold} sticks out of the protein.",
+   "predict": {
+    "question": "Out of billions of DNA letters, how does Cas9 find the one place it should cut?",
+    "options": [
+     "The protein recognises the gene by its shape",
+     "Its guide RNA pairs with the matching DNA sequence",
+     "It cuts at random, and the cell keeps the right cuts",
+     "It only cuts genes that are switched on"
+    ],
+    "answer": 1,
+    "reveal": "With its guide RNA. A 20-letter guide sequence pairs, base by base, with the target DNA, so changing those 20 letters sends Cas9 to a different gene. The protein adds one check of its own: it cuts only next to a short PAM sequence (NGG), which the PAM-interacting domain reads.",
+    "key": "b2a7110e9558"
+   }
+  },
+  {
+   "id": "guide-meets-target",
+   "view": "duplex-slice",
+   "lod": 0,
+   "title": "Guide meets target",
+   "text": "Sliced through the middle: the {guide-sequence} and the {target-dna} form a short RNA–DNA double helix, about 20 base pairs long, lying in a groove between the two lobes. The {rec-lobe} closes over it from above, and the {rna-scaffold} anchors the guide in place."
+  },
+  {
+   "id": "two-cuts",
+   "view": "front",
+   "lod": 0,
+   "title": "Two blades, one break",
+   "text": "{hnh|HNH} cuts the target strand and {ruvc|RuvC} cuts the other DNA strand, which is missing from this crystal: together they break the double helix. When the cell repairs the break, the gene can be changed. This Cas9 had two of its cutting amino acids swapped (D10A, H840A), so it held the DNA without cutting."
+  }
+ ]
+}

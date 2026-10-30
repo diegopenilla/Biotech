@@ -1,0 +1,220 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody-drug",
+ "number": 193,
+ "title": "Anticorpo terapêutico",
+ "subtitle": "Trastuzumabe (Herceptin): um anticorpo transformado em remédio contra o câncer",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  },
+  {
+   "id": "medicine",
+   "label": "Medicina"
+  }
+ ],
+ "wonder": {
+  "text": "O Herceptin começou como um anticorpo de camundongo: os cientistas mantiveram suas alças de ligação e reconstruíram quase todo o resto com peças de anticorpos humanos.",
+  "fact": "trastuzumab_humanized"
+ },
+ "habitat": "Produzido por células modificadas · seu alvo, o HER2, fica na superfície de células humanas",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticorpo",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzima de restrição",
+   "status": "available"
+  }
+ ],
+ "default_variant": "herceptin",
+ "variants": [
+  {
+   "id": "herceptin",
+   "label": "Fab do Herceptin ligado ao HER2 humano",
+   "organism": "homo_sapiens",
+   "pdb": "1N8Z",
+   "pack": "packs/antibody-drug/herceptin/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "name": "cadeia leve",
+   "short": null,
+   "note": "A menor das duas cadeias deste braço do anticorpo",
+   "label": true,
+   "color": "#f2cf86"
+  },
+  {
+   "id": "heavy-chain",
+   "name": "cadeia pesada",
+   "short": null,
+   "note": "A maior; num anticorpo completo, ela continua até a haste do Y",
+   "label": true,
+   "color": "#d99a4e"
+  },
+  {
+   "id": "binding-loops",
+   "name": "alças de ligação",
+   "short": null,
+   "note": "Seis alças curtas, três em cada cadeia: a única parte que toca o HER2",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "her2",
+   "name": "receptor HER2",
+   "short": "HER2",
+   "note": "Os domínios I–III da parte do HER2 que fica fora da célula",
+   "label": true,
+   "color": "#bfaedb"
+  },
+  {
+   "id": "her2-domain-iv",
+   "name": "domínio IV do HER2",
+   "short": "domínio IV",
+   "note": "A parte do HER2 mais próxima da membrana celular, onde o remédio se liga",
+   "label": true,
+   "color": "#7d63b8"
+  },
+  {
+   "id": "sugars",
+   "name": "açúcares",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "sulfate",
+   "name": "íon sulfato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "fab_chain_count",
+   "label": "Cadeias do anticorpo",
+   "measure": "fab_chain_count",
+   "fact": "herceptin_fab_her2"
+  }
+ ],
+ "facts": {
+  "herceptin_fab_her2": {
+   "value": 2,
+   "unit": "count",
+   "measure": "fab_chain_count",
+   "statement": "A estrutura mostra a região extracelular do HER2 humano ligada ao fragmento de ligação ao antígeno (Fab) do Herceptin (trastuzumabe), com uma cadeia leve e uma pesada; o Herceptin se liga à região justamembrana do HER2.",
+   "source": {
+    "citation": "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760.",
+    "doi": "10.1038/nature01392",
+    "pmid": 12610629
+   }
+  },
+  "trastuzumab_humanized": {
+   "statement": "O anticorpo de camundongo mumAb4D5 contra o HER2 foi humanizado mantendo apenas suas alças de ligação ao antígeno sobre arcabouços de região variável humanos, com domínios constantes de IgG1 humana; a variante redesenhada humAb4D5-8 (trastuzumabe) se ligava ao HER2 três vezes mais fortemente que o anticorpo de camundongo.",
+   "source": {
+    "citation": "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289.",
+    "doi": "10.1073/pnas.89.10.4285",
+    "pmid": 1350088
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "end-of-arm",
+   "label": "Da ponta do braço"
+  },
+  {
+   "id": "contact-slice",
+   "label": "Corte pelo contato"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-arm-of-the-y",
+   "view": "end-of-arm",
+   "lod": 0,
+   "title": "Um braço do Y",
+   "text": "Um anticorpo tem forma de Y. Este é um braço do Y, chamado Fab, formado por uma {light-chain} e uma {heavy-chain}. Visto da ponta do braço, ele esconde sua extremidade contra o HER2, um receptor que se ergue na superfície das células.",
+   "predict": {
+    "question": "Que parte do anticorpo realmente toca o HER2?",
+    "options": [
+     "O braço inteiro, enrolado em volta do HER2",
+     "Algumas alças curtas na ponta do braço",
+     "Só a cadeia pesada",
+     "A haste do Y"
+    ],
+    "answer": 1,
+    "reveal": "Algumas alças curtas na ponta: seis, três em cada cadeia. Seus aminoácidos mudam de um anticorpo para outro, e é assim que cada anticorpo se encaixa no seu próprio alvo. O resto do anticorpo segue o mesmo plano em todos eles.",
+    "key": "c5479b82b6c6"
+   }
+  },
+  {
+   "id": "grip-near-the-membrane",
+   "view": "front",
+   "lod": 0,
+   "title": "Uma pegada perto da membrana",
+   "text": "De frente: o {her2} se ergue da superfície da célula, que ficaria abaixo da imagem. O remédio agarra o {her2-domain-iv}, a parte mais próxima da membrana. Em alguns cânceres de mama, as células produzem HER2 demais, o que ajuda a impulsionar seu crescimento; ali o remédio se prende a ele."
+  },
+  {
+   "id": "six-loops",
+   "view": "contact-slice",
+   "lod": 0,
+   "title": "Seis alças na ponta",
+   "text": "Um corte pelo contato: só as {binding-loops} tocam o {her2-domain-iv|domínio IV}. Essas alças vieram de um anticorpo de camundongo; os cientistas as enxertaram numa estrutura de anticorpo humano, para que o sistema imune do paciente tenha menos chance de atacar o remédio como algo estranho. Um teste do tumor mostra se suas células têm o HER2 extra de que o remédio precisa."
+  }
+ ]
+}

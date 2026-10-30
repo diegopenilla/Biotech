@@ -1,0 +1,67 @@
+title: Taq polymérase
+subtitle: La copieuse d’ADN résistante à la chaleur qui fait marcher la PCR
+habitat: Sources chaudes (Thermus aquaticus) · aujourd’hui dans les tubes de PCR du monde entier
+wonder:
+  text: La bactérie qui fabrique cette enzyme a d’abord été trouvée dans les sources chaudes du parc national de Yellowstone.
+variants:
+  thermus:
+    label: Thermus aquaticus, sans ADN
+views:
+  hand:
+    label: Dans la fente
+  side:
+    label: Vue de côté
+  active-site-slice:
+    label: Coupe à travers le site actif
+parts:
+  fingers:
+    name: doigts
+    note: Tiennent chaque nucléotide entrant face au brin matrice
+  palm:
+    name: paume
+    note: Le fond de la fente, où le nouveau brin d’ADN est construit
+  thumb:
+    name: pouce
+    note: Enserre la double hélice nouvellement formée
+  catalytic-aspartates:
+    name: aspartates catalytiques
+    short: Asp610, Asp785
+    note: 'Asp610 et Asp785 : ils tiennent les ions métalliques qui ajoutent chaque nucléotide'
+  nuclease-domain:
+    name: domaine nucléase 5′
+    short: nucléase 5′
+    note: Coupe l’ADN ou l’ARN sur le chemin de la polymérase ; chez la bactérie, il retire les amorces d’ARN
+  exo-domain:
+    name: domaine de relecture vestigial
+    short: vestige
+    note: 'A la forme d’un domaine de relecture, mais a perdu son site de coupure : Taq ne peut pas se relire'
+  zinc:
+    name: ion zinc
+  detergent:
+    name: molécule de détergent
+stats:
+  width:
+    label: Longueur
+  taq_chain_count:
+    label: Chaînes protéiques
+  thermus_hot_springs:
+    label: Sa bactérie vit à
+    unit_label: °C
+tour:
+  a-hand-that-copies:
+    title: Une main qui copie l’ADN
+    text: 'Comme d’autres ADN polymérases, Taq possède un domaine copieur en forme de main droite : une {palm}, des {fingers} et un {thumb}. L’ADN se loge dans la fente entre les doigts et le pouce, et le nouveau brin est construit sur la paume. Deux autres domaines se trouvent à côté : un {nuclease-domain} et un {exo-domain|domaine qui relisait autrefois}.'
+    predict:
+      question: En PCR, le tube est chauffé à environ 95 °C à chaque cycle pour séparer les brins d’ADN. Qu’arrive-t-il à la Taq polymérase ?
+      options:
+      - Elle est détruite, donc on ajoute de l’enzyme neuve après chaque chauffage
+      - Elle survit et continue de copier, cycle après cycle
+      - Elle ne copie l’ADN que lorsque le tube est à 95 °C
+      - Le tube fabrique de la Taq neuve à partir de l’ADN qu’il contient
+      reveal: 'Elle survit. Taq vient d’une bactérie qui vit dans des sources chaudes, et son repliement résiste aux brefs chauffages : une seule dose d’enzyme suffit pour toute la réaction. Elle copie l’ADN le plus vite vers 80 °C. Les premières expériences de PCR utilisaient une polymérase d’E. coli que la chaleur détruisait, si bien qu’il fallait ajouter de l’enzyme neuve après chaque chauffage.'
+  inside-the-cleft:
+    title: Dans la fente
+    text: 'Coupe à travers la fente : les deux {catalytic-aspartates} reposent sur la {palm}, au fond du sillon où l’ADN se fixe. Avec deux ions magnésium, ils attachent chaque nouveau nucléotide au brin en croissance. Le {thumb} entoure la nouvelle double hélice, et les {fingers} se referment sur chaque nucléotide entrant.'
+  no-proofreading:
+    title: Pas de relecture
+    text: Vue de côté. Le {exo-domain} a la forme du domaine qui assure la relecture chez la polymérase d’E. coli, mais il lui manque les acides aminés qui coupent les erreurs. Taq ne peut donc pas corriger ses propres erreurs. Quand les copies doivent être parfaites, les laboratoires utilisent souvent d’autres polymérases résistantes à la chaleur, capables de relecture.

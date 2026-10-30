@@ -1,0 +1,79 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: restriction-enzyme
+title: "Restriction enzyme"
+subtitle: "Molecular scissors that cut DNA at one six-letter sequence"
+types: [biotechnology, nucleic-acid]
+wonder:
+  text: "Before it cuts, EcoRV kinks its DNA by about 50°, right in the middle of the six-letter site."
+  fact: ecorv_dna_kink
+habitat: "Bacteria (E. coli) · now a standard tool in DNA labs"
+related: [dna, dna-ligase, cas9, taq-polymerase]
+
+default_variant: ecorv
+variants:
+  ecorv: { label: "EcoRV from E. coli, holding its DNA site" }
+
+parts:
+  subunit-a: { name: "subunit A", note: "One of the two identical halves of the enzyme" }
+  subunit-b: { name: "subunit B", note: "The identical partner, turned half a turn around the DNA" }
+  recognition-loops: { name: "recognition loops", short: "loops",
+                       note: "Amino acids 182–186 of each subunit: they read the bases in the major groove" }
+  cutting-residues: { name: "cutting residues",
+                      note: "Asp74, Asp90 and Lys92 of each subunit: with magnesium, they cut the backbone" }
+  strand-1: { name: "strand 1", note: "AAAGATATCTT, read from 5′ to 3′" }
+  strand-2: { name: "strand 2", note: "The same sequence, running the opposite way" }
+  recognition-site: { name: "recognition site", term: recognition-site,
+                      note: "GATATC: the same on both strands when read 5′ to 3′" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Subunits", measure: ecorv_subunit_count, fact: ecorv_dimer }
+
+default_view: end-on
+tour:
+  - id: a-clamp-for-dna
+    view: end-on
+    lod: 0
+    title: "A clamp for DNA"
+    text: >-
+      Bacteria make restriction enzymes to chop up the DNA of viruses that
+      invade them. EcoRV is built from two identical halves, {subunit-a} and
+      {subunit-b}, which close around the double helix like two hands. It
+      cuts only where it finds six letters in a row, GATATC: its
+      {recognition-site}.
+    predict:
+      question: "To check for GATATC, does EcoRV have to pull the two DNA strands apart?"
+      options:
+        - "Yes: it unzips the DNA to read the bases"
+        - "No: it reads the edges of the base pairs from a groove"
+        - "No: it reads only the sugar–phosphate backbone"
+        - "Yes: it reads one strand at a time"
+      answer: 1
+      reveal: >-
+        No. The edges of the base pairs are open to the outside in the DNA's
+        grooves. A short loop from each subunit reaches into the major groove
+        and forms hydrogen bonds with the bases of GATATC, while the two
+        strands stay paired. Many proteins that bind DNA read it this way.
+  - id: reading-without-unzipping
+    view: site-slice
+    lod: 0
+    title: "Reading without unzipping"
+    text: >-
+      A thin slice across the middle of the site. Each subunit pushes its
+      {recognition-loops|recognition loop} into the major groove, where it
+      touches the bases of the {recognition-site}. GATATC is a palindrome:
+      read from 5′ to 3′, both strands say the same, so each identical
+      subunit reads one half.
+  - id: kinked-then-cut
+    view: dna-slice
+    lod: 0
+    title: "Kinked, then cut"
+    text: >-
+      Sliced along the DNA, you can see it bent: EcoRV kinks the double helix
+      by about 50° in the middle of the {recognition-site}. The backbone of
+      each strand then lies against the {cutting-residues}, which, with
+      magnesium, cut both strands between T and A, leaving blunt ends. The
+      bacterium tags its own GATATC sites with methyl groups, so only foreign
+      DNA is cut.

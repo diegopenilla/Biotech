@@ -1,0 +1,66 @@
+title: Cas9
+subtitle: O cortador de DNA guiado por RNA por trás da edição gênica com CRISPR
+habitat: Bactérias (Streptococcus pyogenes) · hoje, em laboratórios de edição gênica do mundo todo
+wonder:
+  text: Emmanuelle Charpentier e Jennifer Doudna ganharam o Prêmio Nobel de Química de 2020 por transformar a Cas9 em uma ferramenta para editar genes.
+variants:
+  spcas9:
+    label: Cas9 de Streptococcus pyogenes, RNA guia e DNA-alvo
+views:
+  front:
+    label: De frente
+  back:
+    label: De trás
+  duplex-slice:
+    label: Corte pela guia e pelo alvo
+parts:
+  rec-lobe:
+    name: lobo de reconhecimento
+    short: lobo REC
+    note: Segura o RNA guia e envolve seu pareamento com o DNA
+  ruvc:
+    name: nuclease RuvC
+    short: RuvC
+    note: Corta a fita de DNA que não pareia com a guia (ausente deste cristal)
+  hnh:
+    name: nuclease HNH
+    short: HNH
+    note: Corta a fita-alvo, a que pareia com a guia
+  pam-interacting:
+    name: domínio de interação com o PAM
+    short: leitor de PAM
+    note: Lê a curta sequência PAM (NGG), que precisa estar ao lado do alvo
+  guide-sequence:
+    name: sequência guia
+    note: 'Os primeiros 20 nucleotídeos do RNA guia: eles pareiam com o DNA-alvo'
+  rna-scaffold:
+    name: arcabouço do RNA guia
+    short: arcabouço
+    note: 'O resto do RNA guia: suas hastes e alças o prendem na Cas9'
+  target-dna:
+    name: fita de DNA-alvo
+    short: DNA-alvo
+    note: A fita de DNA que pareia com a sequência guia
+stats:
+  height:
+    label: Altura
+  cas9_molecule_count:
+    label: Moléculas
+tour:
+  two-lobes-and-a-guide:
+    title: Dois lobos e uma guia
+    text: A Cas9 é uma única proteína grande dobrada em dois lobos. O {rec-lobe} fica em cima; o lobo nuclease, embaixo, carrega dois domínios de corte, a {ruvc} e a {hnh}, e um {pam-interacting}. A Cas9 também carrega um RNA guia, cujo {rna-scaffold} se projeta para fora da proteína.
+    predict:
+      question: Entre bilhões de letras de DNA, como a Cas9 encontra o único lugar que deve cortar?
+      options:
+      - A proteína reconhece o gene pela forma
+      - Seu RNA guia pareia com a sequência de DNA correspondente
+      - Ela corta ao acaso, e a célula mantém os cortes certos
+      - Ela só corta genes que estão ativos
+      reveal: 'Com seu RNA guia. Uma sequência guia de 20 letras pareia, base a base, com o DNA-alvo, então trocar essas 20 letras leva a Cas9 a outro gene. A proteína faz uma verificação própria: só corta ao lado de uma sequência curta chamada PAM (NGG), que o domínio de interação com o PAM lê.'
+  guide-meets-target:
+    title: A guia encontra o alvo
+    text: 'Um corte pelo meio: a {guide-sequence} e a {target-dna} formam uma dupla hélice curta de RNA e DNA, com cerca de 20 pares de bases, deitada em um sulco entre os dois lobos. O {rec-lobe} se fecha sobre ela por cima, e o {rna-scaffold} mantém a guia no lugar.'
+  two-cuts:
+    title: Duas lâminas, uma quebra
+    text: 'A {hnh|HNH} corta a fita-alvo e a {ruvc|RuvC} corta a outra fita de DNA, que falta neste cristal: juntas elas quebram a dupla hélice. Quando a célula conserta a quebra, o gene pode ser alterado. Esta Cas9 teve dois aminoácidos de corte trocados (D10A, H840A), por isso segurava o DNA sem cortá-lo.'

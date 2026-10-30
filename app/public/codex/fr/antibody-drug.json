@@ -1,0 +1,220 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody-drug",
+ "number": 193,
+ "title": "Anticorps thérapeutique",
+ "subtitle": "Trastuzumab (Herceptin) : un anticorps devenu médicament contre le cancer",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "medicine",
+   "label": "Médecine"
+  }
+ ],
+ "wonder": {
+  "text": "Herceptin était au départ un anticorps de souris : les scientifiques ont gardé ses boucles de liaison et reconstruit presque tout le reste avec des pièces d’anticorps humains.",
+  "fact": "trastuzumab_humanized"
+ },
+ "habitat": "Fabriqué par des cellules modifiées · sa cible, HER2, se trouve à la surface de cellules humaines",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticorps",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Enzyme de restriction",
+   "status": "available"
+  }
+ ],
+ "default_variant": "herceptin",
+ "variants": [
+  {
+   "id": "herceptin",
+   "label": "Fab d’Herceptin lié au HER2 humain",
+   "organism": "homo_sapiens",
+   "pdb": "1N8Z",
+   "pack": "packs/antibody-drug/herceptin/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "name": "chaîne légère",
+   "short": null,
+   "note": "La plus petite des deux chaînes de ce bras de l’anticorps",
+   "label": true,
+   "color": "#f2cf86"
+  },
+  {
+   "id": "heavy-chain",
+   "name": "chaîne lourde",
+   "short": null,
+   "note": "La plus grande ; dans un anticorps entier, elle se prolonge jusque dans le pied du Y",
+   "label": true,
+   "color": "#d99a4e"
+  },
+  {
+   "id": "binding-loops",
+   "name": "boucles de liaison",
+   "short": null,
+   "note": "Six courtes boucles, trois sur chaque chaîne : la seule partie qui touche HER2",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "her2",
+   "name": "récepteur HER2",
+   "short": "HER2",
+   "note": "Les domaines I–III de la partie de HER2 située hors de la cellule",
+   "label": true,
+   "color": "#bfaedb"
+  },
+  {
+   "id": "her2-domain-iv",
+   "name": "domaine IV de HER2",
+   "short": "domaine IV",
+   "note": "La partie de HER2 la plus proche de la membrane cellulaire, où le médicament se fixe",
+   "label": true,
+   "color": "#7d63b8"
+  },
+  {
+   "id": "sugars",
+   "name": "sucres",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "sulfate",
+   "name": "ion sulfate",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "fab_chain_count",
+   "label": "Chaînes d’anticorps",
+   "measure": "fab_chain_count",
+   "fact": "herceptin_fab_her2"
+  }
+ ],
+ "facts": {
+  "herceptin_fab_her2": {
+   "value": 2,
+   "unit": "count",
+   "measure": "fab_chain_count",
+   "statement": "La structure montre la région extracellulaire du HER2 humain liée au fragment de liaison à l’antigène (Fab) d’Herceptin (trastuzumab), une chaîne légère et une chaîne lourde ; Herceptin se fixe à la région juxtamembranaire de HER2.",
+   "source": {
+    "citation": "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760.",
+    "doi": "10.1038/nature01392",
+    "pmid": 12610629
+   }
+  },
+  "trastuzumab_humanized": {
+   "statement": "L’anticorps de souris mumAb4D5 dirigé contre HER2 a été humanisé en ne gardant que ses boucles de liaison à l’antigène, placées sur des charpentes de régions variables humaines avec des domaines constants d’IgG1 humaine ; le variant remanié humAb4D5-8 (trastuzumab) se liait à HER2 trois fois plus fortement que l’anticorps de souris.",
+   "source": {
+    "citation": "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289.",
+    "doi": "10.1073/pnas.89.10.4285",
+    "pmid": 1350088
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "end-of-arm",
+   "label": "Depuis le bout du bras"
+  },
+  {
+   "id": "contact-slice",
+   "label": "Coupe à travers le contact"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-arm-of-the-y",
+   "view": "end-of-arm",
+   "lod": 0,
+   "title": "Un bras du Y",
+   "text": "Un anticorps a la forme d’un Y. Voici un bras du Y, appelé Fab, formé d’une {light-chain} et d’une {heavy-chain}. Vu depuis le bout du bras, il cache sa pointe contre HER2, un récepteur dressé à la surface des cellules.",
+   "predict": {
+    "question": "Quelle partie de l’anticorps touche réellement HER2 ?",
+    "options": [
+     "Le bras entier, enroulé autour de HER2",
+     "Quelques courtes boucles au bout du bras",
+     "Seulement la chaîne lourde",
+     "Le pied du Y"
+    ],
+    "answer": 1,
+    "reveal": "Quelques courtes boucles au bout : six, trois sur chaque chaîne. Leurs acides aminés changent d’un anticorps à l’autre, et c’est ainsi que chaque anticorps s’ajuste à sa propre cible. Le reste de l’anticorps suit le même plan chez tous.",
+    "key": "c5479b82b6c6"
+   }
+  },
+  {
+   "id": "grip-near-the-membrane",
+   "view": "front",
+   "lod": 0,
+   "title": "Une prise près de la membrane",
+   "text": "De face : le {her2} s’élève depuis la surface de la cellule, qui se trouverait sous l’image. Le médicament saisit le {her2-domain-iv}, la partie la plus proche de la membrane. Dans certains cancers du sein, les cellules fabriquent beaucoup trop de HER2, ce qui contribue à leur croissance ; le médicament s’y accroche."
+  },
+  {
+   "id": "six-loops",
+   "view": "contact-slice",
+   "lod": 0,
+   "title": "Six boucles au bout",
+   "text": "Coupe à travers le contact : seules les {binding-loops} touchent le {her2-domain-iv|domaine IV}. Ces boucles viennent d’un anticorps de souris ; les scientifiques les ont greffées sur une charpente d’anticorps humain, pour que le système immunitaire du patient risque moins d’attaquer le médicament comme un intrus. Un test sur la tumeur montre si ses cellules portent l’excès de HER2 dont le médicament a besoin."
+  }
+ ]
+}

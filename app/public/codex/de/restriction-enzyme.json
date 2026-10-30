@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "restriction-enzyme",
+ "number": 190,
+ "title": "Restriktionsenzym",
+ "subtitle": "Eine molekulare Schere, die DNA an einer einzigen Folge aus sechs Buchstaben schneidet",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  }
+ ],
+ "wonder": {
+  "text": "Bevor EcoRV schneidet, knickt es seine DNA um etwa 50°, genau in der Mitte der Erkennungssequenz aus sechs Buchstaben.",
+  "fact": "ecorv_dna_kink"
+ },
+ "habitat": "Bakterien (E. coli) · heute ein Standardwerkzeug in DNA-Laboren",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "dna-ligase",
+   "number": 162,
+   "title": "DNA-Ligase",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "taq-polymerase",
+   "number": 191,
+   "title": "Taq-Polymerase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "ecorv",
+ "variants": [
+  {
+   "id": "ecorv",
+   "label": "EcoRV aus E. coli, an seiner DNA-Stelle",
+   "organism": "escherichia_coli",
+   "pdb": "1RVA",
+   "pack": "packs/restriction-enzyme/ecorv/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-a",
+   "name": "Untereinheit A",
+   "short": null,
+   "note": "Eine der beiden identischen Hälften des Enzyms",
+   "label": true,
+   "color": "#dcc28e"
+  },
+  {
+   "id": "subunit-b",
+   "name": "Untereinheit B",
+   "short": null,
+   "note": "Ihr identisches Gegenstück, um eine halbe Drehung um die DNA versetzt",
+   "label": true,
+   "color": "#b3cba6"
+  },
+  {
+   "id": "recognition-loops",
+   "name": "Erkennungsschleifen",
+   "short": "Schleifen",
+   "note": "Aminosäuren 182–186 jeder Untereinheit: Sie lesen die Basen in der großen Furche",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "cutting-residues",
+   "name": "katalytische Reste",
+   "short": null,
+   "note": "Asp74, Asp90 und Lys92 jeder Untereinheit: Mit Magnesium schneiden sie das DNA-Rückgrat",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "strand-1",
+   "name": "Strang 1",
+   "short": null,
+   "note": "AAAGATATCTT, von 5′ nach 3′ gelesen",
+   "label": true,
+   "color": "#4f7cb5"
+  },
+  {
+   "id": "strand-2",
+   "name": "Strang 2",
+   "short": null,
+   "note": "Dieselbe Sequenz, in Gegenrichtung",
+   "label": true,
+   "color": "#9dc0e4"
+  },
+  {
+   "id": "recognition-site",
+   "name": "Erkennungssequenz",
+   "short": null,
+   "note": "GATATC: auf beiden Strängen gleich, jeweils von 5′ nach 3′ gelesen",
+   "label": true,
+   "color": "#ef8d2b"
+  }
+ ],
+ "groups": [
+  {
+   "id": "enzyme",
+   "parts": [
+    "subunit-a",
+    "subunit-b",
+    "recognition-loops",
+    "cutting-residues"
+   ]
+  },
+  {
+   "id": "dna",
+   "parts": [
+    "strand-1",
+    "strand-2",
+    "recognition-site"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "ecorv_subunit_count",
+   "label": "Untereinheiten",
+   "measure": "ecorv_subunit_count",
+   "fact": "ecorv_dimer"
+  }
+ ],
+ "facts": {
+  "ecorv_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "ecorv_subunit_count",
+   "statement": "EcoRV bindet als Dimer aus zwei identischen Untereinheiten an seine DNA-Stelle.",
+   "source": {
+    "citation": "Kostrewa D, Winkler FK (1995) Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 Å resolution. Biochemistry 34:683–696.",
+    "doi": "10.1021/bi00002a036",
+    "pmid": 7819264
+   }
+  },
+  "ecorv_dna_kink": {
+   "value": 50,
+   "unit": "degree",
+   "statement": "Im Komplex mit seiner passenden DNA knickt EcoRV die DNA am zentralen TA-Schritt von GATATC um etwa 50° und staucht dabei die große Furche; alle basenspezifischen Kontakte stammen von einer einzigen kurzen Oberflächenschleife (Reste 182–186).",
+   "source": {
+    "citation": "Winkler FK, Banner DW, Oefner C, Tsernoglou D, Brown RS, Heathman SP, Bryan RK, Martin PD, Petratos K, Wilson KS (1993) The crystal structure of EcoRV endonuclease and of its complexes with cognate and non-cognate DNA fragments. EMBO J 12:1781–1795.",
+    "doi": "10.1002/j.1460-2075.1993.tb05826.x",
+    "pmid": 8491171
+   }
+  }
+ },
+ "default_view": "end-on",
+ "views": [
+  {
+   "id": "end-on",
+   "label": "Entlang der DNA"
+  },
+  {
+   "id": "site-slice",
+   "label": "Schnitt quer durch die Stelle"
+  },
+  {
+   "id": "dna-slice",
+   "label": "Schnitt entlang der DNA"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-clamp-for-dna",
+   "view": "end-on",
+   "lod": 0,
+   "title": "Eine Klammer für DNA",
+   "text": "Bakterien bilden Restriktionsenzyme, um die DNA eindringender Viren zu zerschneiden. EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}.",
+   "predict": {
+    "question": "Muss EcoRV die beiden DNA-Stränge trennen, um GATATC zu finden?",
+    "options": [
+     "Ja: Es öffnet die DNA wie einen Reißverschluss, um die Basen zu lesen",
+     "Nein: Es liest die Kanten der Basenpaare von einer Furche aus",
+     "Nein: Es liest nur das Zucker-Phosphat-Rückgrat",
+     "Ja: Es liest einen Strang nach dem anderen"
+    ],
+    "answer": 1,
+    "reveal": "Nein. Die Kanten der Basenpaare liegen in den Furchen der DNA offen. Eine kurze Schleife jeder Untereinheit greift in die große Furche und bildet Wasserstoffbrücken mit den Basen von GATATC, während die beiden Stränge gepaart bleiben. Viele DNA-bindende Proteine lesen DNA auf diese Weise.",
+    "key": "ba5a4ceaea9e"
+   }
+  },
+  {
+   "id": "reading-without-unzipping",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Lesen, ohne zu öffnen",
+   "text": "Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte."
+  },
+  {
+   "id": "kinked-then-cut",
+   "view": "dna-slice",
+   "lod": 0,
+   "title": "Geknickt, dann geschnitten",
+   "text": "Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird."
+  }
+ ]
+}

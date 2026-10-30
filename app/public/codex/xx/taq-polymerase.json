@@ -1,0 +1,288 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.biotechnology.label",
+   "types.molecular-machine.label",
+   "variants.thermus.label",
+   "views.hand.label",
+   "views.side.label",
+   "views.active-site-slice.label",
+   "parts.nuclease-domain.name",
+   "parts.nuclease-domain.short",
+   "parts.nuclease-domain.note",
+   "parts.exo-domain.name",
+   "parts.exo-domain.short",
+   "parts.exo-domain.note",
+   "parts.thumb.name",
+   "parts.thumb.note",
+   "parts.palm.name",
+   "parts.palm.note",
+   "parts.fingers.name",
+   "parts.fingers.note",
+   "parts.catalytic-aspartates.name",
+   "parts.catalytic-aspartates.short",
+   "parts.catalytic-aspartates.note",
+   "parts.zinc.name",
+   "parts.detergent.name",
+   "stats.width.label",
+   "stats.taq_chain_count.label",
+   "stats.thermus_hot_springs.label",
+   "stats.thermus_hot_springs.unit_label",
+   "tour.a-hand-that-copies.title",
+   "tour.a-hand-that-copies.text",
+   "tour.a-hand-that-copies.predict.question",
+   "tour.a-hand-that-copies.predict.options.0",
+   "tour.a-hand-that-copies.predict.options.1",
+   "tour.a-hand-that-copies.predict.options.2",
+   "tour.a-hand-that-copies.predict.options.3",
+   "tour.a-hand-that-copies.predict.reveal",
+   "tour.inside-the-cleft.title",
+   "tour.inside-the-cleft.text",
+   "tour.no-proofreading.title",
+   "tour.no-proofreading.text",
+   "facts.taq_one_chain.statement",
+   "facts.thermus_hot_springs.statement",
+   "related.dna-polymerase.title",
+   "related.dna.title",
+   "related.restriction-enzyme.title",
+   "related.cas9.title"
+  ]
+ },
+ "id": "taq-polymerase",
+ "number": 191,
+ "title": "⦃Ţáq pólýméŕášé~~~~~~⦄",
+ "subtitle": "⦃Ţhé héáţ-pŕóóf DÑÁ çópíéŕ ţháţ mákéš PÇŔ wóŕk~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhé báçţéŕíúm ţháţ mákéš ţhíš éñzýmé wáš fíŕšţ fóúñd íñ ţhé hóţ špŕíñgš óf Ýéllówšţóñé Ñáţíóñál Páŕk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "thermus_hot_springs"
+ },
+ "habitat": "⦃Hóţ špŕíñgš (Ţhéŕmúš áqúáţíçúš) · ñów íñ PÇŔ ţúbéš áŕóúñd ţhé wóŕld~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna-polymerase",
+   "number": 160,
+   "title": "⦃DÑÁ pólýméŕášé~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "⦃Ŕéšţŕíçţíóñ éñzýmé~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "⦃Çáš9~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "thermus",
+ "variants": [
+  {
+   "id": "thermus",
+   "label": "⦃Ţhéŕmúš áqúáţíçúš, wíţhóúţ DÑÁ~~~~~~~~~~~~⦄",
+   "organism": "thermus_aquaticus",
+   "pdb": "1TAQ",
+   "pack": "packs/taq-polymerase/thermus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "nuclease-domain",
+   "name": "⦃5′ ñúçléášé dómáíñ~~~~~~~~⦄",
+   "short": "⦃5′ ñúçléášé~~~~~⦄",
+   "note": "⦃Çúţš áwáý DÑÁ óŕ ŔÑÁ íñ ţhé pólýméŕášé'š páţh; íñ ţhé báçţéŕíúm íţ ŕémóvéš ŔÑÁ pŕíméŕš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e6cf9a"
+  },
+  {
+   "id": "exo-domain",
+   "name": "⦃pŕóófŕéádíñg ŕémñáñţ~~~~~~~~⦄",
+   "short": "⦃ŕémñáñţ~~~⦄",
+   "note": "⦃Šhápéd líké á pŕóófŕéádíñg dómáíñ, búţ íţš çúţţíñg šíţé wáš lóšţ: Ţáq çáññóţ pŕóófŕéád~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c9bcd9"
+  },
+  {
+   "id": "thumb",
+   "name": "⦃ţhúmb~~⦄",
+   "short": null,
+   "note": "⦃Gŕípš ţhé ñéwlý mádé dóúblé hélíx~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6fae6a"
+  },
+  {
+   "id": "palm",
+   "name": "⦃pálm~~⦄",
+   "short": null,
+   "note": "⦃Ţhé flóóŕ óf ţhé çléfţ, whéŕé ţhé ñéw DÑÁ šţŕáñd íš búílţ~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e2735a"
+  },
+  {
+   "id": "fingers",
+   "name": "⦃fíñgéŕš~~~⦄",
+   "short": null,
+   "note": "⦃Hóld éáçh íñçómíñg ñúçléóţídé ágáíñšţ ţhé ţémpláţé šţŕáñd~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6f9fd8"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "⦃çáţálýţíç ášpáŕţáţéš~~~~~~~~⦄",
+   "short": "⦃Ášp610, Ášp785~~~~~~⦄",
+   "note": "⦃Ášp610 áñd Ášp785: ţhéý hóld ţhé méţál íóñš ţháţ jóíñ éáçh ñúçléóţídé óñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "zinc",
+   "name": "⦃zíñç íóñ~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "detergent",
+   "name": "⦃déţéŕgéñţ móléçúlé~~~~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "polymerase-domain",
+   "parts": [
+    "thumb",
+    "palm",
+    "fingers",
+    "catalytic-aspartates"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "⦃Léñgţh~~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "taq_chain_count",
+   "label": "⦃Pŕóţéíñ çháíñš~~~~~~⦄",
+   "measure": "taq_chain_count",
+   "fact": "taq_one_chain"
+  },
+  {
+   "id": "thermus_hot_springs",
+   "label": "⦃Íţš báçţéŕíúm gŕówš áţ~~~~~~~~~⦄",
+   "unit_label": "⦃°Ç~⦄",
+   "fact": "thermus_hot_springs"
+  }
+ ],
+ "facts": {
+  "taq_one_chain": {
+   "value": 1,
+   "unit": "count",
+   "measure": "taq_chain_count",
+   "statement": "⦃Ţáq pólýméŕášé íš óñé pŕóţéíñ çháíñ: áñ Ñ-ţéŕmíñál 5′ ñúçléášé dómáíñ (ŕéšídúéš 1–290), áñ íñţéŕvéñíñg dómáíñ ţháţ háš lóšţ ţhé 3′–5′ éxóñúçléášé (pŕóófŕéádíñg) áçţívíţý, áñd á Ç-ţéŕmíñál pólýméŕášé dómáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "thermus_hot_springs": {
+   "range": [
+    40,
+    79
+   ],
+   "unit": "celsius",
+   "statement": "⦃Ţhéŕmúš áqúáţíçúš wáš íšóláţéd fŕóm hóţ špŕíñgš íñ Ýéllówšţóñé Ñáţíóñál Páŕk áñd íñ Çálífóŕñíá; íţ gŕówš fŕóm ábóúţ 40 °Ç úp ţó 79 °Ç, béšţ áţ 70 °Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297.",
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "pmid": 5781580
+   }
+  }
+ },
+ "default_view": "hand",
+ "views": [
+  {
+   "id": "hand",
+   "label": "⦃Íñţó ţhé çléfţ~~~~~~⦄"
+  },
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé áçţívé šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-hand-that-copies",
+   "view": "hand",
+   "lod": 0,
+   "title": "⦃Á háñd ţháţ çópíéš DÑÁ~~~~~~~~~⦄",
+   "text": "⦃Líké óţhéŕ DÑÁ pólýméŕášéš, Ţáq háš á çópýíñg dómáíñ šhápéd líké á ŕíghţ háñd: á {palm}, {fingers} áñd á {thumb}. Ţhé DÑÁ líéš íñ ţhé çléfţ béţwééñ fíñgéŕš áñd ţhúmb, áñd ţhé ñéw šţŕáñd íš búílţ óñ ţhé pálm. Ţwó móŕé dómáíñš šíţ álóñgšídé: á {nuclease-domain} áñd á {exo-domain|dómáíñ ţháţ óñçé pŕóófŕéád}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Íñ PÇŔ, ţhé ţúbé íš héáţéd ţó ábóúţ 95 °Ç íñ évéŕý çýçlé ţó púll ţhé DÑÁ šţŕáñdš ápáŕţ. Wháţ háppéñš ţó Ţáq pólýméŕášé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íţ íš déšţŕóýéd, šó fŕéšh éñzýmé íš áddéd áfţéŕ éáçh héáţíñg~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ šúŕvívéš áñd kéépš çópýíñg, çýçlé áfţéŕ çýçlé~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ çópíéš DÑÁ óñlý whílé ţhé ţúbé íš áţ 95 °Ç~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ţúbé mákéš ñéw Ţáq fŕóm ţhé DÑÁ íñ íţ~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţ šúŕvívéš. Ţáq çóméš fŕóm á báçţéŕíúm ţháţ lívéš íñ hóţ špŕíñgš, áñd íţš fóld wíţhšţáñdš ţhé šhóŕţ héáţíñg šţépš, šó óñé dóšé óf éñzýmé lášţš ţhé whólé ŕúñ; íţ çópíéš DÑÁ fášţéšţ ñéáŕ 80 °Ç. Ţhé fíŕšţ PÇŔ éxpéŕíméñţš úšéd á pólýméŕášé fŕóm É. çólí ţháţ ţhé héáţ déšţŕóýéd, šó fŕéšh éñzýmé hád ţó bé áddéd áfţéŕ évéŕý héáţíñg šţép.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "537ba758b1ef"
+   }
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé çléfţ~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé çléfţ: ţhé ţwó {catalytic-aspartates} šíţ óñ ţhé {palm}, áţ ţhé bóţţóm óf ţhé gŕóóvé whéŕé ţhé DÑÁ bíñdš. Wíţh ţwó mágñéšíúm íóñš, ţhéý jóíñ éáçh ñéw ñúçléóţídé ţó ţhé gŕówíñg šţŕáñd. Ţhé {thumb} wŕápš áŕóúñd ţhé ñéw dóúblé hélíx, áñd ţhé {fingers} çlóšé óvéŕ éáçh íñçómíñg ñúçléóţídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "no-proofreading",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ñó pŕóófŕéádíñg~~~~~~⦄",
+   "text": "⦃Šídé óñ. Ţhé {exo-domain} háš ţhé šhápé óf ţhé dómáíñ ţháţ pŕóófŕéádš íñ ţhé É. çólí pólýméŕášé, búţ ţhé ámíñó áçídš ţháţ çúţ óúţ míšţákéš áŕé míššíñg. Šó Ţáq çáññóţ fíx íţš ówñ éŕŕóŕš. Fóŕ çópíéš ţháţ múšţ bé péŕféçţ, lábš ófţéñ úšé óţhéŕ héáţ-šţáblé pólýméŕášéš ţháţ çáñ pŕóófŕéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

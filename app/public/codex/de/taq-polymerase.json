@@ -1,0 +1,238 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "taq-polymerase",
+ "number": 191,
+ "title": "Taq-Polymerase",
+ "subtitle": "Der hitzefeste DNA-Kopierer, der die PCR möglich macht",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  }
+ ],
+ "wonder": {
+  "text": "Das Bakterium, das dieses Enzym bildet, wurde zuerst in den heißen Quellen des Yellowstone-Nationalparks gefunden.",
+  "fact": "thermus_hot_springs"
+ },
+ "habitat": "Heiße Quellen (Thermus aquaticus) · heute in PCR-Röhrchen auf der ganzen Welt",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna-polymerase",
+   "number": 160,
+   "title": "DNA-Polymerase",
+   "status": "locked"
+  },
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Restriktionsenzym",
+   "status": "available"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  }
+ ],
+ "default_variant": "thermus",
+ "variants": [
+  {
+   "id": "thermus",
+   "label": "Thermus aquaticus, ohne DNA",
+   "organism": "thermus_aquaticus",
+   "pdb": "1TAQ",
+   "pack": "packs/taq-polymerase/thermus/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "nuclease-domain",
+   "name": "5′-Nuklease-Domäne",
+   "short": "5′-Nuklease",
+   "note": "Schneidet DNA oder RNA im Weg der Polymerase; im Bakterium entfernt sie RNA-Primer",
+   "label": true,
+   "color": "#e6cf9a"
+  },
+  {
+   "id": "exo-domain",
+   "name": "rudimentäre Korrekturlese-Domäne",
+   "short": "Rudiment",
+   "note": "Geformt wie eine Korrekturlese-Domäne, doch ihr Schneidezentrum ging verloren: Taq kann nicht Korrektur lesen",
+   "label": true,
+   "color": "#c9bcd9"
+  },
+  {
+   "id": "thumb",
+   "name": "Daumen",
+   "short": null,
+   "note": "Umgreift die frisch gebaute Doppelhelix",
+   "label": true,
+   "color": "#6fae6a"
+  },
+  {
+   "id": "palm",
+   "name": "Handfläche",
+   "short": null,
+   "note": "Der Boden des Spalts, wo der neue DNA-Strang gebaut wird",
+   "label": true,
+   "color": "#e2735a"
+  },
+  {
+   "id": "fingers",
+   "name": "Finger",
+   "short": null,
+   "note": "Halten jedes ankommende Nukleotid an den Matrizenstrang",
+   "label": true,
+   "color": "#6f9fd8"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "katalytische Aspartate",
+   "short": "Asp610, Asp785",
+   "note": "Asp610 und Asp785: Sie halten die Metall-Ionen, die jedes Nukleotid anhängen",
+   "label": true,
+   "color": "#6b2d8f"
+  },
+  {
+   "id": "zinc",
+   "name": "Zink-Ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "detergent",
+   "name": "Detergens-Molekül",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "polymerase-domain",
+   "parts": [
+    "thumb",
+    "palm",
+    "fingers",
+    "catalytic-aspartates"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "width",
+   "label": "Länge",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "taq_chain_count",
+   "label": "Proteinketten",
+   "measure": "taq_chain_count",
+   "fact": "taq_one_chain"
+  },
+  {
+   "id": "thermus_hot_springs",
+   "label": "Ihr Bakterium wächst bei",
+   "unit_label": "°C",
+   "fact": "thermus_hot_springs"
+  }
+ ],
+ "facts": {
+  "taq_one_chain": {
+   "value": 1,
+   "unit": "count",
+   "measure": "taq_chain_count",
+   "statement": "Die Taq-Polymerase ist eine einzige Proteinkette: eine N-terminale 5′-Nuklease-Domäne (Reste 1–290), eine mittlere Domäne, die die 3′–5′-Exonuklease-Aktivität (Korrekturlesen) verloren hat, und eine C-terminale Polymerase-Domäne.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "thermus_hot_springs": {
+   "range": [
+    40,
+    79
+   ],
+   "unit": "celsius",
+   "statement": "Thermus aquaticus wurde aus heißen Quellen im Yellowstone-Nationalpark und in Kalifornien isoliert; es wächst von etwa 40 °C bis 79 °C, am besten bei 70 °C.",
+   "source": {
+    "citation": "Brock TD, Freeze H (1969) Thermus aquaticus gen. n. and sp. n., a nonsporulating extreme thermophile. J Bacteriol 98:289–297.",
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "pmid": 5781580
+   }
+  }
+ },
+ "default_view": "hand",
+ "views": [
+  {
+   "id": "hand",
+   "label": "In den Spalt"
+  },
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Schnitt durch das aktive Zentrum"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-hand-that-copies",
+   "view": "hand",
+   "lod": 0,
+   "title": "Eine Hand, die DNA kopiert",
+   "text": "Wie andere DNA-Polymerasen hat die Taq eine Kopierdomäne in Form einer rechten Hand: eine {palm}, {fingers} und einen {thumb}. Die DNA liegt im Spalt zwischen Fingern und Daumen, und der neue Strang wird auf der Handfläche gebaut. Daneben sitzen zwei weitere Domänen: eine {nuclease-domain} und eine {exo-domain|Domäne, die früher Korrektur las}.",
+   "predict": {
+    "question": "Bei der PCR wird das Röhrchen in jedem Zyklus auf etwa 95 °C erhitzt, um die DNA-Stränge zu trennen. Was passiert mit der Taq-Polymerase?",
+    "options": [
+     "Sie wird zerstört, deshalb gibt man nach jedem Erhitzen neues Enzym dazu",
+     "Sie übersteht es und kopiert Zyklus für Zyklus weiter",
+     "Sie kopiert DNA nur, solange das Röhrchen 95 °C heiß ist",
+     "Das Röhrchen bildet aus der DNA darin neue Taq"
+    ],
+    "answer": 1,
+    "reveal": "Sie übersteht es. Taq stammt aus einem Bakterium, das in heißen Quellen lebt, und ihre Faltung hält die kurzen Heizschritte aus, sodass eine einzige Portion Enzym für den ganzen Lauf reicht; am schnellsten kopiert sie DNA bei etwa 80 °C. Die ersten PCR-Versuche nutzten eine Polymerase aus E. coli, die von der Hitze zerstört wurde, sodass nach jedem Heizschritt neues Enzym zugegeben werden musste.",
+    "key": "537ba758b1ef"
+   }
+  },
+  {
+   "id": "inside-the-cleft",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Im Spalt",
+   "text": "Ein Schnitt durch den Spalt: Die beiden {catalytic-aspartates|katalytischen Aspartate} sitzen auf der {palm}, am Grund der Furche, in der die DNA bindet. Mit zwei Magnesium-Ionen hängen sie jedes neue Nukleotid an den wachsenden Strang. Der {thumb} umgreift die neue Doppelhelix, und die {fingers} schließen sich über jedem ankommenden Nukleotid."
+  },
+  {
+   "id": "no-proofreading",
+   "view": "side",
+   "lod": 0,
+   "title": "Kein Korrekturlesen",
+   "text": "Von der Seite. Die {exo-domain} hat die Form der Domäne, die bei der Polymerase von E. coli Korrektur liest, doch ihr fehlen die Aminosäuren, die Fehler herausschneiden. Deshalb kann Taq ihre eigenen Fehler nicht korrigieren. Für Kopien, die fehlerfrei sein müssen, nehmen Labore oft andere hitzestabile Polymerasen, die Korrektur lesen können."
+  }
+ ]
+}

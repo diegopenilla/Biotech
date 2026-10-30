@@ -1,0 +1,66 @@
+title: Cas9
+subtitle: El cortador de ADN guiado por ARN de la edición genética con CRISPR
+habitat: Bacterias (Streptococcus pyogenes) · hoy, en laboratorios de edición genética de todo el mundo
+wonder:
+  text: Emmanuelle Charpentier y Jennifer Doudna ganaron el Premio Nobel de Química 2020 por convertir Cas9 en una herramienta para editar genes.
+variants:
+  spcas9:
+    label: Cas9 de Streptococcus pyogenes, ARN guía y ADN diana
+views:
+  front:
+    label: De frente
+  back:
+    label: Por detrás
+  duplex-slice:
+    label: Corte por la guía y la diana
+parts:
+  rec-lobe:
+    name: lóbulo de reconocimiento
+    short: lóbulo REC
+    note: Sujeta el ARN guía y abraza su emparejamiento con el ADN
+  ruvc:
+    name: nucleasa RuvC
+    short: RuvC
+    note: Corta la cadena de ADN que no se empareja con la guía (ausente en este cristal)
+  hnh:
+    name: nucleasa HNH
+    short: HNH
+    note: Corta la cadena diana, la que se empareja con la guía
+  pam-interacting:
+    name: dominio de interacción con el PAM
+    short: lector de PAM
+    note: Lee la corta secuencia PAM (NGG) que debe estar junto a la diana
+  guide-sequence:
+    name: secuencia guía
+    note: 'Los primeros 20 nucleótidos del ARN guía: se emparejan con el ADN diana'
+  rna-scaffold:
+    name: andamio del ARN guía
+    short: andamio
+    note: 'El resto del ARN guía: sus tallos y bucles lo sujetan dentro de Cas9'
+  target-dna:
+    name: cadena de ADN diana
+    short: ADN diana
+    note: La cadena de ADN que se empareja con la secuencia guía
+stats:
+  height:
+    label: Altura
+  cas9_molecule_count:
+    label: Moléculas
+tour:
+  two-lobes-and-a-guide:
+    title: Dos lóbulos y una guía
+    text: Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína.
+    predict:
+      question: Entre miles de millones de letras de ADN, ¿cómo encuentra Cas9 el único lugar que debe cortar?
+      options:
+      - La proteína reconoce el gen por su forma
+      - Su ARN guía se empareja con la secuencia de ADN que coincide
+      - Corta al azar, y la célula conserva los cortes correctos
+      - Solo corta los genes que están activos
+      reveal: 'Con su ARN guía. Una secuencia guía de 20 letras se empareja, base a base, con el ADN diana, así que al cambiar esas 20 letras Cas9 se dirige a otro gen. La proteína añade una comprobación propia: solo corta junto a una secuencia corta llamada PAM (NGG), que lee el dominio de interacción con el PAM.'
+  guide-meets-target:
+    title: La guía encuentra la diana
+    text: 'Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio.'
+  two-cuts:
+    title: Dos cuchillas, una rotura
+    text: 'La {hnh|HNH} corta la cadena diana y la {ruvc|RuvC} corta la otra cadena de ADN, que falta en este cristal: juntas rompen la doble hélice. Cuando la célula repara la rotura, el gen puede cambiar. A esta Cas9 se le cambiaron dos aminoácidos de corte (D10A, H840A), así que sujetaba el ADN sin cortarlo.'

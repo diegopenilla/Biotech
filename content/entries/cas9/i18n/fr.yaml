@@ -1,0 +1,66 @@
+title: Cas9
+subtitle: Le coupeur d’ADN guidé par un ARN, au cœur de l’édition génétique CRISPR
+habitat: Bactéries (Streptococcus pyogenes) · aujourd’hui dans les laboratoires d’édition génétique du monde entier
+wonder:
+  text: Emmanuelle Charpentier et Jennifer Doudna ont reçu le prix Nobel de chimie 2020 pour avoir fait de Cas9 un outil d’édition des gènes.
+variants:
+  spcas9:
+    label: Cas9 de Streptococcus pyogenes, ARN guide et ADN cible
+views:
+  front:
+    label: De face
+  back:
+    label: De dos
+  duplex-slice:
+    label: Coupe à travers le guide et la cible
+parts:
+  rec-lobe:
+    name: lobe de reconnaissance
+    short: lobe REC
+    note: Tient l’ARN guide et enserre son appariement avec l’ADN
+  ruvc:
+    name: nucléase RuvC
+    short: RuvC
+    note: Coupe le brin d’ADN qui ne s’apparie pas au guide (absent de ce cristal)
+  hnh:
+    name: nucléase HNH
+    short: HNH
+    note: Coupe le brin cible, celui qui s’apparie au guide
+  pam-interacting:
+    name: domaine d’interaction avec le PAM
+    short: lecteur de PAM
+    note: Lit la courte séquence PAM (NGG), qui doit se trouver à côté de la cible
+  guide-sequence:
+    name: séquence guide
+    note: 'Les 20 premiers nucléotides de l’ARN guide : ils s’apparient à l’ADN cible'
+  rna-scaffold:
+    name: échafaudage de l’ARN guide
+    short: échafaudage
+    note: 'Le reste de l’ARN guide : ses tiges et ses boucles le maintiennent dans Cas9'
+  target-dna:
+    name: brin d’ADN cible
+    short: ADN cible
+    note: Le brin d’ADN qui s’apparie à la séquence guide
+stats:
+  height:
+    label: Hauteur
+  cas9_molecule_count:
+    label: Molécules
+tour:
+  two-lobes-and-a-guide:
+    title: Deux lobes et un guide
+    text: Cas9 est une seule grande protéine repliée en deux lobes. Le {rec-lobe} se trouve en haut ; le lobe nucléase, en dessous, porte deux domaines de coupure, la {ruvc} et la {hnh}, et un {pam-interacting}. Cas9 porte aussi un ARN guide, dont l’{rna-scaffold} dépasse de la protéine.
+    predict:
+      question: Parmi des milliards de lettres d’ADN, comment Cas9 trouve-t-elle le seul endroit qu’elle doit couper ?
+      options:
+      - La protéine reconnaît le gène à sa forme
+      - Son ARN guide s’apparie à la séquence d’ADN correspondante
+      - Elle coupe au hasard, et la cellule garde les bonnes coupures
+      - Elle ne coupe que les gènes actifs
+      reveal: 'Grâce à son ARN guide. Une séquence guide de 20 lettres s’apparie, base par base, à l’ADN cible : en changeant ces 20 lettres, on envoie Cas9 vers un autre gène. La protéine ajoute sa propre vérification : elle ne coupe qu’à côté d’une courte séquence appelée PAM (NGG), que lit le domaine d’interaction avec le PAM.'
+  guide-meets-target:
+    title: Le guide rencontre la cible
+    text: 'Coupe par le milieu : la {guide-sequence} et le {target-dna} forment une courte double hélice ARN–ADN d’environ 20 paires de bases, couchée dans un sillon entre les deux lobes. Le {rec-lobe} se referme dessus par le haut, et l’{rna-scaffold} maintient le guide en place.'
+  two-cuts:
+    title: Deux lames, une cassure
+    text: 'La {hnh|HNH} coupe le brin cible et la {ruvc|RuvC} coupe l’autre brin d’ADN, absent de ce cristal : ensemble, elles cassent la double hélice. Quand la cellule répare la cassure, le gène peut être modifié. Dans cette Cas9, deux acides aminés de coupure ont été remplacés (D10A, H840A) : elle tenait l’ADN sans le couper.'

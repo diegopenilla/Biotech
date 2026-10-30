@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: cas9
+title: "Cas9"
+subtitle: "The RNA-guided DNA cutter behind CRISPR gene editing"
+types: [biotechnology, molecular-machine]
+wonder:
+  text: "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for turning Cas9 into a tool for editing genes."
+  fact: crispr_nobel_2020
+habitat: "Bacteria (Streptococcus pyogenes) · now in gene-editing labs worldwide"
+related: [restriction-enzyme, argonaute, dna, taq-polymerase]
+
+default_variant: spcas9
+variants:
+  spcas9: { label: "Streptococcus pyogenes Cas9, guide RNA and target DNA" }
+
+parts:
+  rec-lobe: { name: "recognition lobe", short: "REC lobe", note: "Holds the guide RNA and grips its pairing with the DNA" }
+  ruvc: { name: "RuvC nuclease", short: "RuvC", note: "Cuts the DNA strand that does not pair with the guide (absent from this crystal)" }
+  hnh: { name: "HNH nuclease", short: "HNH", note: "Cuts the target strand, the one that pairs with the guide" }
+  pam-interacting: { name: "PAM-interacting domain", short: "PAM reader", note: "Reads the short PAM sequence (NGG) that must sit next to the target" }
+  guide-sequence: { name: "guide sequence", note: "The first 20 nucleotides of the guide RNA: they pair with the target DNA" }
+  rna-scaffold: { name: "guide RNA scaffold", short: "scaffold", note: "The rest of the guide RNA: its stems and loops hold it in Cas9" }
+  target-dna: { name: "target DNA strand", short: "target DNA", note: "The DNA strand that pairs with the guide sequence" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Molecules", measure: cas9_molecule_count, fact: cas9_complex }
+
+default_view: front
+tour:
+  - id: two-lobes-and-a-guide
+    view: front
+    lod: 0
+    title: "Two lobes and a guide"
+    text: >-
+      Cas9 is one large protein folded into two lobes. The {rec-lobe} sits on
+      top; the nuclease lobe below carries two cutting domains, {ruvc} and
+      {hnh}, and a {pam-interacting}. Cas9 also carries a guide RNA, whose
+      {rna-scaffold} sticks out of the protein.
+    predict:
+      question: "Out of billions of DNA letters, how does Cas9 find the one place it should cut?"
+      options:
+        - "The protein recognises the gene by its shape"
+        - "Its guide RNA pairs with the matching DNA sequence"
+        - "It cuts at random, and the cell keeps the right cuts"
+        - "It only cuts genes that are switched on"
+      answer: 1
+      reveal: >-
+        With its guide RNA. A 20-letter guide sequence pairs, base by base,
+        with the target DNA, so changing those 20 letters sends Cas9 to a
+        different gene. The protein adds one check of its own: it cuts only
+        next to a short PAM sequence (NGG), which the PAM-interacting domain
+        reads.
+  - id: guide-meets-target
+    view: duplex-slice
+    lod: 0
+    title: "Guide meets target"
+    text: >-
+      Sliced through the middle: the {guide-sequence} and the {target-dna}
+      form a short RNA–DNA double helix, about 20 base pairs long, lying in
+      a groove between the two lobes. The {rec-lobe} closes over it from
+      above, and the {rna-scaffold} anchors the guide in place.
+  - id: two-cuts
+    view: front
+    lod: 0
+    title: "Two blades, one break"
+    text: >-
+      {hnh|HNH} cuts the target strand and {ruvc|RuvC} cuts the other DNA
+      strand, which is missing from this crystal: together they break the
+      double helix. When the cell repairs the break, the gene can be changed.
+      This Cas9 had two of its cutting amino acids swapped (D10A, H840A), so
+      it held the DNA without cutting.

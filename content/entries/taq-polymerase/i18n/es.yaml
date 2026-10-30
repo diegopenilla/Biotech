@@ -1,0 +1,67 @@
+title: Taq polimerasa
+subtitle: La copiadora de ADN resistente al calor que hace funcionar la PCR
+habitat: Fuentes termales (Thermus aquaticus) · hoy, en tubos de PCR de todo el mundo
+wonder:
+  text: La bacteria que fabrica esta enzima se descubrió en las fuentes termales del Parque Nacional de Yellowstone.
+variants:
+  thermus:
+    label: Thermus aquaticus, sin ADN
+views:
+  hand:
+    label: Hacia la hendidura
+  side:
+    label: Lateral
+  active-site-slice:
+    label: Corte por el sitio activo
+parts:
+  fingers:
+    name: dedos
+    note: Sujetan cada nucleótido que llega frente a la cadena molde
+  palm:
+    name: palma
+    note: El fondo de la hendidura, donde se construye la nueva cadena de ADN
+  thumb:
+    name: pulgar
+    note: Sujeta la doble hélice recién hecha
+  catalytic-aspartates:
+    name: aspartatos catalíticos
+    short: Asp610, Asp785
+    note: 'Asp610 y Asp785: sujetan los iones metálicos que unen cada nucleótido'
+  nuclease-domain:
+    name: dominio nucleasa 5′
+    short: nucleasa 5′
+    note: Corta el ADN o el ARN que la polimerasa encuentra en su camino; en la bacteria elimina los cebadores de ARN
+  exo-domain:
+    name: dominio corrector vestigial
+    short: vestigio
+    note: 'Tiene forma de dominio corrector, pero perdió su sitio de corte: Taq no puede corregir errores'
+  zinc:
+    name: ion de zinc
+  detergent:
+    name: molécula de detergente
+stats:
+  width:
+    label: Longitud
+  taq_chain_count:
+    label: Cadenas proteicas
+  thermus_hot_springs:
+    label: Su bacteria crece a
+    unit_label: °C
+tour:
+  a-hand-that-copies:
+    title: Una mano que copia ADN
+    text: 'Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la nueva cadena se construye sobre la palma. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.'
+    predict:
+      question: En la PCR, el tubo se calienta a unos 95 °C en cada ciclo para separar las cadenas de ADN. ¿Qué le pasa a la Taq polimerasa?
+      options:
+      - Se destruye, así que se añade enzima nueva tras cada calentamiento
+      - Sobrevive y sigue copiando, ciclo tras ciclo
+      - Solo copia ADN mientras el tubo está a 95 °C
+      - El tubo fabrica Taq nueva a partir del ADN que contiene
+      reveal: Sobrevive. Taq procede de una bacteria que vive en fuentes termales, y su plegamiento resiste los breves calentamientos, así que una sola dosis de enzima dura toda la reacción; copia el ADN más deprisa cerca de los 80 °C. Los primeros experimentos de PCR usaban una polimerasa de E. coli que el calor destruía, por lo que había que añadir enzima nueva después de cada calentamiento.
+  inside-the-cleft:
+    title: Dentro de la hendidura
+    text: 'Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega.'
+  no-proofreading:
+    title: Sin corrección de errores
+    text: De lado. El {exo-domain} tiene la forma del dominio que corrige errores en la polimerasa de E. coli, pero le faltan los aminoácidos que eliminan los fallos. Por eso Taq no puede corregir sus propios errores. Cuando las copias deben ser perfectas, los laboratorios suelen usar otras polimerasas resistentes al calor que sí corrigen.

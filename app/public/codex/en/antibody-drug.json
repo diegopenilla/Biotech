@@ -1,0 +1,220 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody-drug",
+ "number": 193,
+ "title": "Antibody drug",
+ "subtitle": "Trastuzumab (Herceptin): an antibody made into a cancer medicine",
+ "types": [
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  },
+  {
+   "id": "medicine",
+   "label": "Medicine"
+  }
+ ],
+ "wonder": {
+  "text": "Herceptin began as a mouse antibody: scientists kept its binding loops and rebuilt almost all the rest from human antibody parts.",
+  "fact": "trastuzumab_humanized"
+ },
+ "habitat": "Made by engineered cells · its target, HER2, sits on the surface of human cells",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Antibody",
+   "status": "locked"
+  },
+  {
+   "id": "cas9",
+   "number": 192,
+   "title": "Cas9",
+   "status": "available"
+  },
+  {
+   "id": "restriction-enzyme",
+   "number": 190,
+   "title": "Restriction enzyme",
+   "status": "available"
+  }
+ ],
+ "default_variant": "herceptin",
+ "variants": [
+  {
+   "id": "herceptin",
+   "label": "Herceptin Fab bound to human HER2",
+   "organism": "homo_sapiens",
+   "pdb": "1N8Z",
+   "pack": "packs/antibody-drug/herceptin/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "light-chain",
+   "name": "light chain",
+   "short": null,
+   "note": "The smaller of the two chains in this arm of the antibody",
+   "label": true,
+   "color": "#f2cf86"
+  },
+  {
+   "id": "heavy-chain",
+   "name": "heavy chain",
+   "short": null,
+   "note": "The larger chain; in a whole antibody it carries on into the stem of the Y",
+   "label": true,
+   "color": "#d99a4e"
+  },
+  {
+   "id": "binding-loops",
+   "name": "binding loops",
+   "short": null,
+   "note": "Six short loops, three on each chain: the only part that touches HER2",
+   "label": true,
+   "color": "#1f7480"
+  },
+  {
+   "id": "her2",
+   "name": "HER2 receptor",
+   "short": "HER2",
+   "note": "Domains I–III of the part of HER2 outside the cell",
+   "label": true,
+   "color": "#bfaedb"
+  },
+  {
+   "id": "her2-domain-iv",
+   "name": "HER2 domain IV",
+   "short": "domain IV",
+   "note": "The part of HER2 closest to the cell membrane, where the drug binds",
+   "label": true,
+   "color": "#7d63b8"
+  },
+  {
+   "id": "sugars",
+   "name": "sugars",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  },
+  {
+   "id": "sulfate",
+   "name": "sulfate ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [
+  {
+   "id": "antibody",
+   "parts": [
+    "light-chain",
+    "heavy-chain",
+    "binding-loops"
+   ]
+  },
+  {
+   "id": "receptor",
+   "parts": [
+    "her2",
+    "her2-domain-iv",
+    "sugars"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "fab_chain_count",
+   "label": "Antibody chains",
+   "measure": "fab_chain_count",
+   "fact": "herceptin_fab_her2"
+  }
+ ],
+ "facts": {
+  "herceptin_fab_her2": {
+   "value": 2,
+   "unit": "count",
+   "measure": "fab_chain_count",
+   "statement": "The structure shows the extracellular region of human HER2 bound to the antigen-binding fragment (Fab) of Herceptin (trastuzumab), one light and one heavy chain; Herceptin binds the juxtamembrane region of HER2.",
+   "source": {
+    "citation": "Cho HS, Mason K, Ramyar KX, Stanley AM, Gabelli SB, Denney DW Jr, Leahy DJ (2003) Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab. Nature 421:756–760.",
+    "doi": "10.1038/nature01392",
+    "pmid": 12610629
+   }
+  },
+  "trastuzumab_humanized": {
+   "statement": "The mouse antibody mumAb4D5 against HER2 was humanised by keeping only its antigen-binding loops on human variable-region frameworks with human IgG1 constant domains; the redesigned variant humAb4D5-8 (trastuzumab) bound HER2 three times more tightly than the mouse antibody.",
+   "source": {
+    "citation": "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289.",
+    "doi": "10.1073/pnas.89.10.4285",
+    "pmid": 1350088
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "end-of-arm",
+   "label": "From the end of the arm"
+  },
+  {
+   "id": "contact-slice",
+   "label": "Slice through the contact"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-arm-of-the-y",
+   "view": "end-of-arm",
+   "lod": 0,
+   "title": "One arm of the Y",
+   "text": "An antibody is shaped like a Y. This is one arm of the Y, called a Fab, made of a {light-chain} and a {heavy-chain}. Seen from the end of the arm, it hides its tip against HER2, a receptor that stands on the surface of cells.",
+   "predict": {
+    "question": "Which part of the antibody actually touches HER2?",
+    "options": [
+     "The whole arm, wrapped around HER2",
+     "A few short loops at the tip of the arm",
+     "Only the heavy chain",
+     "The stem of the Y"
+    ],
+    "answer": 1,
+    "reveal": "A few short loops at the tip: six of them, three on each chain. Their amino acids differ from one antibody to the next, which is how each antibody fits its own target. The rest of the antibody is built to the same plan in all of them.",
+    "key": "c5479b82b6c6"
+   }
+  },
+  {
+   "id": "grip-near-the-membrane",
+   "view": "front",
+   "lod": 0,
+   "title": "A grip near the membrane",
+   "text": "From the front: the {her2} rises from the cell surface, which would lie below the picture. The drug grips {her2-domain-iv}, the part closest to the membrane. In some breast cancers, the cells make far too much HER2, which helps drive their growth; the drug latches on to it there."
+  },
+  {
+   "id": "six-loops",
+   "view": "contact-slice",
+   "lod": 0,
+   "title": "Six loops at the tip",
+   "text": "Sliced through the contact: only the {binding-loops} touch {her2-domain-iv|domain IV}. These loops came from a mouse antibody; scientists grafted them onto a human antibody frame, so that a patient's immune system is less likely to attack the drug as foreign. A test on the tumour shows whether its cells carry the extra HER2 the drug needs."
+  }
+ ]
+}
