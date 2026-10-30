@@ -1,0 +1,62 @@
+title: Anticuerpo
+subtitle: Una proteína en forma de Y que atrapa a un microbio y lo marca para su destrucción
+habitat: Sangre y líquidos corporales · lo fabrican los linfocitos B
+wonder:
+  text: 'Este anticuerpo es asimétrico: su tallo está inclinado respecto a sus brazos, y los dos brazos se doblan con ángulos de codo que difieren en 16°.'
+variants:
+  mouse:
+    label: Anticuerpo de ratón (IgG2a)
+views:
+  front:
+    label: De frente
+  inside:
+    label: Abierto
+parts:
+  heavy-chains:
+    name: cadenas pesadas
+    short: pesadas
+    note: Cada una recorre un brazo y sigue hasta el tallo, donde se muestra más oscura
+  fc:
+    name: tallo Fc
+    short: Fc
+    note: Las mitades inferiores de las dos cadenas pesadas
+  light-chains:
+    name: cadenas ligeras
+    short: ligeras
+    note: Una en cada brazo
+  antigen-loops:
+    name: bucles de unión al antígeno
+    short: bucles de unión
+    note: Seis bucles en cada punta; es donde más se diferencian los anticuerpos
+  sugars:
+    name: cadenas de azúcar
+    short: azúcares
+    note: Una en cada cadena pesada, metida dentro del tallo
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+  chain_count:
+    label: Cadenas
+tour:
+  two-arms-and-a-stem:
+    title: Dos brazos y un tallo
+    text: Un anticuerpo tiene forma de Y. Cada brazo, llamado Fab, es una {light-chains|cadena ligera} unida a la mitad superior de una {heavy-chains|cadena pesada}. Las mitades inferiores de las dos cadenas pesadas se emparejan y forman el tallo, el {fc|Fc}. En total son cuatro cadenas, dos pesadas y dos ligeras, unidas por puentes disulfuro.
+  tips-that-fit:
+    title: Puntas que encajan con un blanco
+    text: Al final de cada brazo, seis {antigen-loops|bucles}, tres de cada cadena, forman un sitio de unión. Estos bucles cambian de un anticuerpo a otro, así que cada anticuerpo encaja con una forma concreta, su antígeno. Las dos puntas de un mismo anticuerpo son idénticas, de modo que puede sujetar dos copias de su antígeno a la vez.
+    predict:
+      question: Un anticuerpo se ha enganchado a una bacteria. ¿Qué pasa después?
+      options:
+      - El anticuerpo le abre un agujero a la bacteria y la mata
+      - El anticuerpo digiere la bacteria con enzimas
+      - Otras partes del sistema inmunitario reconocen el tallo del anticuerpo y destruyen la bacteria
+      - 'Nada más: unirse es todo su trabajo'
+      reveal: 'Un anticuerpo no tiene armas propias. Bloquea y señala: cuando muchos anticuerpos recubren un microbio, sus tallos Fc quedan hacia fuera, y los glóbulos blancos con receptores de Fc se tragan el microbio, mientras las proteínas del complemento lo atacan. Los anticuerpos también pueden bloquear un virus o una toxina solo con cubrirlos.'
+  inside-the-stem:
+    title: Dentro del tallo
+    text: 'Abierto por la mitad, el {fc|tallo Fc} no es macizo: sus dos mitades se mantienen separadas en la parte de arriba, y entre ellas hay dos {sugars|cadenas de azúcar}, una en cada cadena pesada. El tallo es el asa que agarra el resto del sistema inmunitario, casi igual en todos los anticuerpos de esta clase, se unan a lo que se unan sus puntas.'
+  a-flexible-hinge:
+    title: Una bisagra flexible
+    text: Donde los brazos se unen al tallo, cada {heavy-chains|cadena pesada} pasa por una bisagra estirada. En este cristal la bisagra es móvil y los brazos se doblan con ángulos distintos, así que la Y no es simétrica. Esa holgura permite que las dos puntas alcancen antígenos situados a distancias diferentes, como dos copias de una proteína en la superficie de una bacteria.

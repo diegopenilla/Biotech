@@ -1,0 +1,60 @@
+title: C3 del complemento
+subtitle: Una proteína de la sangre que, una vez cortada, se pega a los microbios y los marca
+habitat: Plasma sanguíneo · la fabrica sobre todo el hígado
+wonder:
+  text: Esta sola proteína se pliega en trece dominios y guarda dentro un enlace químico reactivo, protegido del agua por partida doble.
+variants:
+  human:
+    label: C3 humano, del plasma sanguíneo
+views:
+  front:
+    label: De frente
+  back:
+    label: Por detrás
+  thioester-cut:
+    label: Corte en el tioéster
+parts:
+  beta-chain:
+    name: cadena β
+    note: La más pequeña de las dos cadenas de C3, plegada en un anillo de dominios
+  alpha-chain:
+    name: cadena α
+    note: La cadena más grande; cambia de forma cuando C3 se activa
+  c3a:
+    name: C3a
+    note: El trozo pequeño que se corta cuando C3 se activa; ayuda a desencadenar la inflamación
+  ted:
+    name: dominio tioéster
+    short: TED
+    note: Lleva el tioéster; en el C3 activado se despliega hacia fuera para encontrar una superficie
+  thioester:
+    name: enlace tioéster
+    short: tioéster
+    note: Una unión reactiva entre una cisteína y una glutamina (Cys988–Gln991)
+  sugars:
+    name: cadenas de azúcar
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+  chains:
+    label: Cadenas
+tour:
+  waiting-in-the-blood:
+    title: Esperando en la sangre
+    text: C3 es una proteína grande que circula por tu sangre, apagada. Sus dos cadenas, la {beta-chain} y la {alpha-chain}, se pliegan en trece dominios. A un lado está el {ted|dominio tioéster}, que esconde dentro un enlace reactivo. C3 es la proteína en la que se juntan todas las vías del sistema del complemento.
+  cut-to-switch-on:
+    title: Un corte para activarse
+    text: 'Cuando se dispara el complemento, una enzima corta el pequeño trozo {c3a} de la cadena α. C3a se aleja y ayuda a provocar la inflamación, la hinchazón y el enrojecimiento alrededor de una infección. El resto, que ahora se llama C3b, cambia de forma: su cadena α se reordena y el {ted|dominio tioéster} se despliega hacia fuera.'
+  a-hidden-bond:
+    title: Un enlace escondido
+    text: 'Abierto a la altura del {thioester}: esta unión reactiva entre una cisteína y una glutamina del {ted|dominio tioéster} está pegada al resto de la proteína, donde el agua no llega con facilidad. Cuando C3b la despliega, el enlace reacciona con la superficie más cercana y deja C3b fijado a ella. Después, los glóbulos blancos reconocen la superficie marcada y se la tragan.'
+    predict:
+      question: El C3b activado se pega a la superficie que tenga más cerca. ¿Cómo evitan tus propias células ser marcadas y destruidas?
+      options:
+      - C3b reconoce a las bacterias y nunca toca las células humanas
+      - C3b también cae sobre tus células, pero unas proteínas de tus células lo desactivan enseguida
+      - Tus células están cubiertas de anticuerpos que lo bloquean
+      - Las células humanas no tienen grupos en su superficie a los que pueda unirse
+      reveal: 'C3b no elige: su tioéster reacciona con lo que tenga más cerca, incluidas tus propias células. Lo que te protege es un conjunto de proteínas reguladoras, en tus células y en tu sangre, que degradan o desactivan el C3b sobre las superficies humanas. La mayoría de los microbios no tienen esos protectores, así que el C3b se acumula sobre ellos.'

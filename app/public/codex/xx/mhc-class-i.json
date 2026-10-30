@@ -1,0 +1,207 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.immunity.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.top.label",
+   "views.groove-cut.label",
+   "parts.groove.name",
+   "parts.groove.short",
+   "parts.groove.note",
+   "parts.alpha3.name",
+   "parts.alpha3.short",
+   "parts.alpha3.note",
+   "parts.b2m.name",
+   "parts.b2m.short",
+   "parts.b2m.note",
+   "parts.peptide.name",
+   "parts.peptide.note",
+   "stats.height.label",
+   "stats.chains.label",
+   "tour.a-display-stand.title",
+   "tour.a-display-stand.text",
+   "tour.a-display-stand.predict.question",
+   "tour.a-display-stand.predict.options.0",
+   "tour.a-display-stand.predict.options.1",
+   "tour.a-display-stand.predict.options.2",
+   "tour.a-display-stand.predict.options.3",
+   "tour.a-display-stand.predict.reveal",
+   "tour.a-peptide-in-the-groove.title",
+   "tour.a-peptide-in-the-groove.text",
+   "tour.held-by-both-ends.title",
+   "tour.held-by-both-ends.text",
+   "facts.mhc_peptide_middles.statement",
+   "related.t-cell-receptor.title",
+   "related.antibody.title",
+   "related.complement-c3.title"
+  ]
+ },
+ "id": "mhc-class-i",
+ "number": 231,
+ "title": "⦃MHÇ çlášš Í~~~~~⦄",
+ "subtitle": "⦃Hóldš úp píéçéš óf á çéll'š pŕóţéíñš fóŕ Ţ çéllš ţó íñšpéçţ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "⦃Ímmúñé šýšţém~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Évéŕý pépţídé íš gŕíppéd bý íţš ţwó éñdš, búţ íţš míddlé çáñ póíñţ úp, dówñ óŕ šídéwáýš, šó éáçh óñé šhówš Ţ çéllš á fáçé óf íţš ówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "mhc_peptide_middles"
+ },
+ "habitat": "⦃Šúŕfáçé óf ñéáŕlý évéŕý çéll ţháţ háš á ñúçléúš~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "⦃Áñţíbódý~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ HLÁ-Á2, šhówíñg á víŕúš pépţídé~~~~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1HHK",
+   "pack": "packs/mhc-class-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "⦃pépţídé-bíñdíñg gŕóóvé~~~~~~~~~⦄",
+   "short": "⦃gŕóóvé~~~⦄",
+   "note": "⦃Ţhé α1 áñd α2 dómáíñš óf ţhé héávý çháíñ: ţwó hélíçéš óñ á β-šhééţ flóóŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "⦃α3 dómáíñ~~~~⦄",
+   "short": "⦃α3~⦄",
+   "note": "⦃Ţhé héávý çháíñ'š ţhíŕd dómáíñ; íñ á çéll íţ çóñţíñúéš íñţó ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "⦃β2-míçŕóglóbúlíñ~~~~~~~⦄",
+   "short": "⦃β2m~~⦄",
+   "note": "⦃Á šmáll páŕţñéŕ çháíñ ţhé héávý çháíñ ñéédš ţó šţáý fóldéd~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "⦃pépţídé~~~⦄",
+   "short": null,
+   "note": "⦃Ñíñé ámíñó áçídš fŕóm ţhé Ţáx pŕóţéíñ óf ţhé HŢLV-1 víŕúš~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f07f2a"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "mhc_peptide_middles": {
+   "statement": "⦃Íñ fívé víŕál pépţídéš bóúñd ţó HLÁ-Á2, ţhé éñdš áñd ţhé áñçhóŕ šídé çháíñš bíñd álíké, búţ ţhé míddlé óf éáçh pépţídé ţákéš á šţŕíkíñglý dífféŕéñţ šhápé: á çéñţŕál ŕéšídúé póíñţš úp íñ šómé pépţídéš áñd dówñ óŕ šídéwáýš íñ óţhéŕš, whéŕé á Ţ-çéll ŕéçépţóŕ çáñ ţéll ţhém ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
+    "doi": "10.1016/0092-8674(93)90490-H",
+    "pmid": 7694806
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "groove-cut",
+   "label": "⦃Áçŕóšš ţhé gŕóóvé~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-display-stand",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á díšpláý šţáñd~~~~~~⦄",
+   "text": "⦃MHÇ çlášš Í šíţš óñ ţhé šúŕfáçé óf ñéáŕlý évéŕý çéll íñ ýóúŕ bódý. Óñé lóñg héávý çháíñ fóldš íñţó ţhé {groove|pépţídé-bíñdíñg gŕóóvé} óñ ţóp áñd ţhé {alpha3} bélów, whíçh íñ á lívíñg çéll çóñţíñúéš íñţó ţhé mémbŕáñé; ţhíš módél šţópš júšţ šhóŕţ óf íţ. Á šmáll páŕţñéŕ, {b2m}, ţúçkš íñ béšídé α3, úñdéŕ ţhé gŕóóvé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Héálţhý, úñíñféçţéd çéllš álšó çáŕŕý MHÇ çlášš Í. Wháţ dóéš íţ hóld óñ ţhém?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñóţhíñg: ţhé gŕóóvé šţáýš émpţý úñţíl á víŕúš áŕŕívéš~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Píéçéš óf ţhé çéll'š ówñ pŕóţéíñš~~~~~~~~~~~~~~⦄",
+     "⦃Whólé pŕóţéíñš fŕóm ţhé blóód~~~~~~~~~~~~⦄",
+     "⦃Áñţíbódíéš~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Píéçéš óf ţhé çéll'š ówñ pŕóţéíñš. Íñšídé évéŕý çéll, šómé óf éáçh pŕóţéíñ íš çhóppéd íñţó šhóŕţ pépţídéš, whíçh áŕé lóádéd íñţó MHÇ çlášš Í; wíţhóúţ á pépţídé, ţhé móléçúlé íš úñšţáblé. Ţ çéllš ñóŕmállý ígñóŕé ţhéšé šélf pépţídéš. Whéñ á víŕúš ţákéš óvéŕ á çéll, víŕál pépţídéš áppéáŕ ámóñg ţhém, líké ţhé óñé íñ ţhíš módél, áñd á Ţ çéll ţháţ ŕéçógñízéš óñé çáñ kíll ţhé íñféçţéd çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "f5e133cbd310"
+   }
+  },
+  {
+   "id": "a-peptide-in-the-groove",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Á pépţídé íñ ţhé gŕóóvé~~~~~~~~~~⦄",
+   "text": "⦃Fŕóm ábóvé: ţwó lóñg hélíçéš líñé ţhé {groove}, wíţh á β-šhééţ áš íţš flóóŕ. Lýíñg íñ íţ íš á {peptide} ñíñé ámíñó áçídš lóñg, çúţ fŕóm á pŕóţéíñ óf ţhé HŢLV-1 víŕúš. Póçkéţš áţ éáçh éñd óf ţhé gŕóóvé gŕíp ţhé pépţídé'š ţwó éñdš áñd á çóúplé óf íţš šídé çháíñš, çálléd áñçhóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "held-by-both-ends",
+   "view": "groove-cut",
+   "lod": 0,
+   "title": "⦃Héld bý bóţh éñdš~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé míddlé óf ţhé gŕóóvé: ţhé {peptide} šíţš béţwééñ ţhé ţwó hélíçéš óf ţhé {groove|gŕóóvé}, óñ ţhé šhééţ flóóŕ. Íţš éñdš áŕé ţúçkéd íñţó póçkéţš, búţ íţš míddlé ŕíšéš ţówáŕdš ţhé ţóp, whéŕé íţ çáñ bé šééñ fŕóm óúţšídé. Á Ţ çéll'š ŕéçépţóŕ ŕéádš ţháţ éxpóšéd míddlé ţógéţhéŕ wíţh ţhé ţópš óf ţhé ţwó hélíçéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "t-cell-receptor",
+ "number": 232,
+ "title": "Receptor de células T",
+ "subtitle": "Como um linfócito T lê um peptídeo exibido por outra célula",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Sistema imunológico"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Este receptor e outro, chamado A6, leem o mesmo peptídeo de vírus no mesmo MHC. Eles diferem em 16 dos 17 aminoácidos que o tocam e, mesmo assim, os dois se deitam sobre ele na mesma diagonal.",
+  "fact": "tcr_same_diagonal"
+ },
+ "habitat": "Superfície dos linfócitos T, diante da superfície de outra célula",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC de classe I",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticorpo",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Complemento C3",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Receptor humano B7 sobre HLA-A2 com um peptídeo de vírus",
+   "organism": "homo_sapiens",
+   "pdb": "1BD2",
+   "pack": "packs/t-cell-receptor/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "fenda de ligação ao peptídeo",
+   "short": "fenda",
+   "note": "O topo da cadeia pesada do MHC de classe I",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "domínio α3",
+   "short": "α3",
+   "note": "O terceiro domínio da cadeia pesada do MHC, o mais próximo da membrana da célula apresentadora",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobulina",
+   "short": "β2m",
+   "note": "A pequena cadeia parceira do MHC",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "peptídeo",
+   "short": null,
+   "note": "Nove aminoácidos da proteína Tax do vírus HTLV-1",
+   "label": true,
+   "color": "#f07f2a"
+  },
+  {
+   "id": "tcr-alpha",
+   "name": "cadeia α",
+   "short": null,
+   "note": "Uma das duas cadeias do receptor",
+   "label": true,
+   "color": "#e3c27a"
+  },
+  {
+   "id": "tcr-beta",
+   "name": "cadeia β",
+   "short": null,
+   "note": "A outra cadeia do receptor",
+   "label": true,
+   "color": "#5f7fc4"
+  },
+  {
+   "id": "cdr3",
+   "name": "alças CDR3",
+   "short": "CDR3",
+   "note": "As alças mais variáveis, uma de cada cadeia, sobre o meio do peptídeo",
+   "label": true,
+   "color": "#d1495b"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Cadeias",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "tcr_same_diagonal": {
+   "statement": "O receptor de células T humano B7 difere do receptor A6 em 16 dos 17 resíduos que tocam o HLA-A2/Tax, mas ainda assim se liga ao complexo numa diagonal semelhante, apenas um pouco inclinado e girado em relação ao A6.",
+   "source": {
+    "citation": "Ding YH, Smith KJ, Garboczi DN, Utz U, Biddison WE, Wiley DC (1998) Two human T cell receptors bind in a similar diagonal mode to the HLA-A2/Tax peptide complex using different TCR amino acids. Immunity 8:403–411.",
+    "doi": "10.1016/S1074-7613(00)80546-4",
+    "pmid": 9586631
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "De lado"
+  },
+  {
+   "id": "end",
+   "label": "Ao longo da fenda"
+  },
+  {
+   "id": "cut",
+   "label": "Corte pelo peptídeo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-cells-meet",
+   "view": "side",
+   "lod": 0,
+   "title": "Duas células se encontram",
+   "text": "Um receptor de um linfócito T (em cima) segura uma molécula de MHC de classe I de outra célula (embaixo). O receptor tem duas cadeias, uma {tcr-alpha} e uma {tcr-beta}, cada uma com uma parte variável na ponta e uma parte constante perto do linfócito T. Embaixo, a {groove|fenda} do MHC segura um {peptide} de vírus, o mesmo mostrado no verbete do MHC de classe I.",
+   "predict": {
+    "question": "Quantos tipos diferentes de receptor um único linfócito T carrega na superfície?",
+    "options": [
+     "Muitas cópias de um só tipo",
+     "Dois tipos, um para vírus e outro para bactérias",
+     "Milhares de tipos, um para cada micróbio",
+     "Nenhum até encontrar um micróbio"
+    ],
+    "answer": 0,
+    "reveal": "Muitas cópias de um só tipo. Enquanto amadurece, cada linfócito T rearranja segmentos de genes para montar um receptor só seu, por isso linfócitos T diferentes carregam receptores diferentes. Juntos eles reconhecem uma variedade enorme de peptídeos, mas cada célula responde apenas aos poucos que se encaixam no seu receptor.",
+    "key": "dd8d816dbe4c"
+   }
+  },
+  {
+   "id": "reading-the-peptide",
+   "view": "cut",
+   "lod": 0,
+   "title": "Lendo o peptídeo",
+   "text": "Corte pelo peptídeo: as alças do receptor pressionam a {groove|fenda}. As duas {cdr3|alças CDR3}, as partes mais variáveis do receptor, ficam sobre o meio do {peptide}. As outras alças se apoiam no topo das duas hélices do MHC, então o receptor lê o peptídeo e o MHC juntos."
+  },
+  {
+   "id": "helpers-at-the-membrane",
+   "view": "end",
+   "lod": 0,
+   "title": "Ajudantes na membrana",
+   "text": "O receptor não trabalha sozinho. Num linfócito T, suas partes constantes ficam ao lado de proteínas CD3, que levam o sinal para dentro da célula, e um correceptor chamado CD8 segura de lado o {alpha3} do MHC. Assim, um linfócito T citotóxico inspeciona as células que encontra e destrói aquela que mostra um peptídeo de vírus que se encaixa no seu receptor."
+  }
+ ]
+}

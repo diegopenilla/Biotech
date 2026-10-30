@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complement-c3",
+ "number": 233,
+ "title": "Protéine C3 du complément",
+ "subtitle": "Une protéine du sang qui, une fois coupée, se colle aux microbes et les marque",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Système immunitaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Cette seule protéine se replie en treize domaines et garde à l’intérieur une liaison chimique réactive, doublement protégée de l’eau.",
+  "fact": "c3_thirteen_domains"
+ },
+ "habitat": "Plasma sanguin · fabriquée surtout par le foie",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticorps",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "CMH de classe I",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Récepteur des lymphocytes T",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "C3 humaine, issue du plasma sanguin",
+   "organism": "homo_sapiens",
+   "pdb": "2A73",
+   "pack": "packs/complement-c3/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "beta-chain",
+   "name": "chaîne β",
+   "short": null,
+   "note": "La plus petite des deux chaînes de C3, repliée en un anneau de domaines",
+   "label": true,
+   "color": "#8fb3d9"
+  },
+  {
+   "id": "alpha-chain",
+   "name": "chaîne α",
+   "short": null,
+   "note": "La plus grande chaîne ; elle change de forme quand C3 est activée",
+   "label": true,
+   "color": "#dcb9a4"
+  },
+  {
+   "id": "c3a",
+   "name": "C3a",
+   "short": null,
+   "note": "Le petit fragment coupé quand C3 est activée ; il aide à déclencher l’inflammation",
+   "label": true,
+   "color": "#b5446e"
+  },
+  {
+   "id": "ted",
+   "name": "domaine thioester",
+   "short": "TED",
+   "note": "Porte le thioester ; dans C3 activée, il pivote vers l’extérieur pour rencontrer une surface",
+   "label": true,
+   "color": "#3d9970"
+  },
+  {
+   "id": "thioester",
+   "name": "liaison thioester",
+   "short": "thioester",
+   "note": "Une liaison réactive entre une cystéine et une glutamine (Cys988–Gln991)",
+   "label": true,
+   "color": "#ffd23f"
+  },
+  {
+   "id": "sugars",
+   "name": "chaînes de sucres",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Chaînes",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "c3_thirteen_domains": {
+   "statement": "La protéine C3 du complément humaine native (1 641 résidus) se replie en treize domaines, et un double mécanisme empêche l’hydrolyse de son groupe thioester, indispensable à la fixation covalente de C3 activée sur les surfaces cibles.",
+   "source": {
+    "citation": "Janssen BJC, Huizinga EG, Raaijmakers HCA, Roos A, Daha MR, Nilsson-Ekdahl K, Nilsson B, Gros P (2005) Structures of complement component C3 provide insights into the function and evolution of immunity. Nature 437:505–511.",
+    "doi": "10.1038/nature04005",
+    "pmid": 16177781
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "back",
+   "label": "De dos"
+  },
+  {
+   "id": "thioester-cut",
+   "label": "Coupe au thioester"
+  }
+ ],
+ "tour": [
+  {
+   "id": "waiting-in-the-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "En attente dans le sang",
+   "text": "C3 est une grosse protéine qui circule dans ton sang, au repos. Ses deux chaînes, la {beta-chain} et la {alpha-chain}, se replient en treize domaines. D’un côté se trouve le {ted|domaine thioester}, qui cache une liaison réactive. C3 est la protéine où se rejoignent toutes les voies du système du complément."
+  },
+  {
+   "id": "cut-to-switch-on",
+   "view": "back",
+   "lod": 0,
+   "title": "Coupée pour s’activer",
+   "text": "Quand le complément est déclenché, une enzyme coupe le petit fragment {c3a} de la chaîne α. C3a s’éloigne et aide à provoquer l’inflammation, le gonflement et la rougeur autour d’une infection. Le reste, appelé désormais C3b, change de forme : sa chaîne α se réarrange et le {ted|domaine thioester} pivote vers l’extérieur."
+  },
+  {
+   "id": "a-hidden-bond",
+   "view": "thioester-cut",
+   "lod": 0,
+   "title": "Une liaison cachée",
+   "text": "Coupée au niveau de la {thioester} : cette liaison réactive entre une cystéine et une glutamine du {ted|domaine thioester} est blottie contre le reste de la protéine, là où l’eau a du mal à l’atteindre. Une fois que C3b l’a fait pivoter vers l’extérieur, la liaison réagit avec la surface la plus proche et y fixe C3b. Les globules blancs reconnaissent alors la surface marquée et l’avalent.",
+   "predict": {
+    "question": "C3b activée se colle à la surface la plus proche. Comment tes propres cellules évitent-elles d’être marquées et détruites ?",
+    "options": [
+     "C3b reconnaît les bactéries et ne touche jamais les cellules humaines",
+     "C3b se pose aussi sur tes cellules, mais des protéines de tes cellules la désactivent vite",
+     "Tes cellules sont couvertes d’anticorps qui la bloquent",
+     "Les cellules humaines n’ont pas de groupes en surface auxquels elle peut se lier"
+    ],
+    "answer": 1,
+    "reveal": "C3b ne choisit pas : son thioester réagit avec ce qui est le plus proche, y compris tes propres cellules. Ce qui te protège, c’est un ensemble de protéines régulatrices, sur tes cellules et dans ton sang, qui dégradent ou désactivent C3b sur les surfaces humaines. La plupart des microbes n’ont pas ces protecteurs : C3b s’accumule donc sur eux.",
+    "key": "ba2b6e11ea2b"
+   }
+  }
+ ]
+}

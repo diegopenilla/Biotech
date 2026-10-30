@@ -1,0 +1,77 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: t-cell-receptor
+title: "T-cell receptor"
+subtitle: "How a T cell reads a peptide held up by another cell"
+types: [immunity, protein-structure]
+wonder:
+  text: "This receptor and another, called A6, read the same virus peptide on the same MHC. They differ in 16 of the 17 amino acids that touch it, yet both lie across it on the same diagonal."
+  fact: tcr_same_diagonal
+habitat: "Surface of T cells, meeting the surface of another cell"
+related: [mhc-class-i, antibody, complement-c3]
+
+default_variant: human
+variants:
+  human: { label: "Human receptor B7 on HLA-A2 with a virus peptide" }
+
+parts:
+  tcr-alpha: { name: "α chain", note: "One of the receptor's two chains" }
+  tcr-beta: { name: "β chain", note: "The receptor's other chain" }
+  cdr3: { name: "CDR3 loops", short: "CDR3", note: "The most variable loops, one from each chain, over the middle of the peptide" }
+  peptide: { name: "peptide", note: "Nine amino acids from the Tax protein of the HTLV-1 virus" }
+  groove: { name: "peptide-binding groove", short: "groove", term: peptide-binding-groove,
+            note: "The top of the MHC class I heavy chain" }
+  alpha3: { name: "α3 domain", short: "α3", note: "The MHC heavy chain's third domain, nearest the presenting cell's membrane" }
+  b2m: { name: "β2-microglobulin", short: "β2m", term: b2-microglobulin, note: "The MHC's small partner chain" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Chains", measure: chains }
+
+default_view: side
+tour:
+  - id: two-cells-meet
+    view: side
+    lod: 0
+    title: "Two cells meet"
+    text: >-
+      A receptor from a T cell (top) grips an MHC class I molecule from
+      another cell (bottom). The receptor has two chains, an {tcr-alpha} and a
+      {tcr-beta}, each with a variable part at its tip and a constant part
+      near the T cell. Below, the MHC's {groove|groove} holds a virus
+      {peptide}, the same one shown in the MHC class I entry.
+    predict:
+      question: "How many different kinds of receptor does a single T cell carry on its surface?"
+      options:
+        - "Many copies of one kind"
+        - "Two kinds, one for viruses and one for bacteria"
+        - "Thousands of kinds, one for each germ"
+        - "None until it meets a germ"
+      answer: 0
+      reveal: >-
+        Many copies of one kind. As each T cell matures, it shuffles gene
+        segments to build one receptor of its own, so different T cells
+        carry different receptors. Together they can recognize an enormous
+        range of peptides, but each cell responds only to the few that fit
+        its receptor.
+  - id: reading-the-peptide
+    view: cut
+    lod: 0
+    title: "Reading the peptide"
+    text: >-
+      Cut through the peptide: the receptor's loops press down onto the
+      {groove|groove}. The two {cdr3|CDR3 loops}, the most variable parts of
+      the receptor, sit over the middle of the {peptide}. The other loops
+      rest on the tops of the MHC's two helices, so the receptor reads
+      peptide and MHC together.
+  - id: helpers-at-the-membrane
+    view: end
+    lod: 0
+    title: "Helpers at the membrane"
+    text: >-
+      The receptor does not work alone. On a T cell, its constant parts sit
+      beside CD3 proteins, which carry the signal into the cell, and a
+      co-receptor called CD8 grips the MHC's {alpha3} from the side. In this
+      way a killer T cell checks the cells it meets, and destroys one that
+      shows a virus peptide its receptor fits.

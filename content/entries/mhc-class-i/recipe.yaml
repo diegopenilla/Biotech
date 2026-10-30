@@ -1,0 +1,40 @@
+entry: mhc-class-i
+
+variants:
+  # HLA-A2 with the HTLV-1 Tax peptide (LLFGYPVYV), 2.5 Å; Madden, Garboczi & Wiley 1993.
+  # Two complexes in the asymmetric unit (assemblies 1 and 2); build the first copy,
+  # chains A (heavy chain), B (β2-microglobulin) and C (peptide). Refolded from E. coli
+  # without the membrane anchor: the heavy chain stops at residue 275.
+  - { id: human, pdb: 1HHK, organism: homo_sapiens, lineage: eukaryotic, chains: [A, B, C] }
+
+roles:
+  - { entity: 'histocompatibility antigen', role: mhc_groove }
+  - { entity: 'beta 2-microglobulin', role: b2_microglobulin }
+  - { entity: 'peptide', role: peptide_antigen }
+
+# HLA-A2 numbering: α1 (1–90) and α2 (91–180) form the groove; α3 (181–275) is the
+# immunoglobulin-like domain that reaches towards the membrane.
+parts:
+  - { id: groove, roles: [mhc_groove], residues: [1, 180] }
+  - { id: alpha3, roles: [mhc_groove], residues: [181, 275], role: mhc_alpha3 }
+  - { id: b2m, roles: [b2_microglobulin] }
+  - { id: peptide, roles: [peptide_antigen] }
+
+# Origin at the centroid; +Y from α3 and β2-microglobulin up to the groove, so the
+# peptide faces the top, where a T cell would meet it.
+frame:
+  strategy: principal
+  up_from: [alpha3, b2m]
+  up_toward: [groove]
+
+measures:
+  chains: { count_instances: [groove, alpha3, b2m, peptide] }
+
+# In this frame the peptide runs along about (0.62, 0, 0.78). The side view and the view
+# from above look across the groove, so it runs left to right; the slice looks along it.
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0.78, 0, -0.62], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0.78, 0, -0.62] }
+  - { id: groove-cut, label: "Across the groove", kind: slice, normal: [0.62, 0, 0.78], through: { centroid: [peptide] }, depth: 30 }
+
+orbit: { steps: 8 }

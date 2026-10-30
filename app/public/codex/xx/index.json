@@ -307,6 +307,22 @@
    "palette.labels.abeta_strand_1",
    "palette.labels.abeta_turn",
    "palette.labels.abeta_strand_2",
+   "palette.labels.antibody_heavy",
+   "palette.labels.antibody_fc",
+   "palette.labels.antibody_light",
+   "palette.labels.cdr_loops",
+   "palette.labels.glycan",
+   "palette.labels.mhc_groove",
+   "palette.labels.mhc_alpha3",
+   "palette.labels.b2_microglobulin",
+   "palette.labels.peptide_antigen",
+   "palette.labels.tcr_alpha",
+   "palette.labels.tcr_beta",
+   "palette.labels.c3_beta",
+   "palette.labels.c3_alpha",
+   "palette.labels.c3a",
+   "palette.labels.c3_ted",
+   "palette.labels.c3_thioester",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -555,7 +571,23 @@
    "groes": "#e69138",
    "abeta_strand_1": "#e3a33b",
    "abeta_turn": "#9a8fc0",
-   "abeta_strand_2": "#4f86c6"
+   "abeta_strand_2": "#4f86c6",
+   "antibody_heavy": "#5b8fd6",
+   "antibody_fc": "#24467e",
+   "antibody_light": "#f0c35a",
+   "cdr_loops": "#d1495b",
+   "glycan": "#a8d08d",
+   "mhc_groove": "#3f9e93",
+   "mhc_alpha3": "#a6d6cc",
+   "b2_microglobulin": "#b79fd6",
+   "peptide_antigen": "#f07f2a",
+   "tcr_alpha": "#e3c27a",
+   "tcr_beta": "#5f7fc4",
+   "c3_beta": "#8fb3d9",
+   "c3_alpha": "#dcb9a4",
+   "c3a": "#b5446e",
+   "c3_ted": "#3d9970",
+   "c3_thioester": "#ffd23f"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -714,7 +746,23 @@
    "groes": "⦃GŕóÉŠ líd~~~~⦄",
    "abeta_strand_1": "⦃Áβ β-šţŕáñd 1~~~~~~⦄",
    "abeta_turn": "⦃Áβ ţúŕñ~~~⦄",
-   "abeta_strand_2": "⦃Áβ β-šţŕáñd 2~~~~~~⦄"
+   "abeta_strand_2": "⦃Áβ β-šţŕáñd 2~~~~~~⦄",
+   "antibody_heavy": "⦃Áñţíbódý héávý çháíñš (íñ ţhé áŕmš)~~~~~~~~~~~~~~⦄",
+   "antibody_fc": "⦃Áñţíbódý Fç šţém~~~~~~~⦄",
+   "antibody_light": "⦃Áñţíbódý líghţ çháíñš~~~~~~~~~⦄",
+   "cdr_loops": "⦃Áñţígéñ-bíñdíñg lóópš (ÇDŔš)~~~~~~~~~~~~⦄",
+   "glycan": "⦃Šúgáŕ çháíñš (glýçáñš)~~~~~~~~~⦄",
+   "mhc_groove": "⦃MHÇ pépţídé-bíñdíñg gŕóóvé (α1 áñd α2)~~~~~~~~~~~~~~~~⦄",
+   "mhc_alpha3": "⦃MHÇ α3 dómáíñ~~~~~~⦄",
+   "b2_microglobulin": "⦃β2-míçŕóglóbúlíñ~~~~~~~⦄",
+   "peptide_antigen": "⦃Pŕéšéñţéd pépţídé~~~~~~~⦄",
+   "tcr_alpha": "⦃Ţ-çéll ŕéçépţóŕ α çháíñ~~~~~~~~~~⦄",
+   "tcr_beta": "⦃Ţ-çéll ŕéçépţóŕ β çháíñ~~~~~~~~~~⦄",
+   "c3_beta": "⦃Çómpléméñţ Ç3 β çháíñ~~~~~~~~~⦄",
+   "c3_alpha": "⦃Çómpléméñţ Ç3 α çháíñ~~~~~~~~~⦄",
+   "c3a": "⦃Ç3á (áñáphýláţóxíñ dómáíñ)~~~~~~~~~~~⦄",
+   "c3_ted": "⦃Ţhíóéšţéŕ-çóñţáíñíñg dómáíñ (ŢÉD)~~~~~~~~~~~~~~⦄",
+   "c3_thioester": "⦃Ţhíóéšţéŕ bóñd (Çýš988–Glñ991)~~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -2284,7 +2332,7 @@
    "id": "antibody",
    "number": 230,
    "title": "⦃Áñţíbódý~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -2295,13 +2343,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/antibody/mouse/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "mhc-class-i",
    "number": 231,
    "title": "⦃MHÇ çlášš Í~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -2312,13 +2366,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/mhc-class-i/human/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "t-cell-receptor",
    "number": 232,
    "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -2329,13 +2389,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/t-cell-receptor/human/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complement-c3",
    "number": 233,
    "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -2346,6 +2412,12 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/complement-c3/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

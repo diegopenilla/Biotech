@@ -1,0 +1,75 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: mhc-class-i
+title: "MHC class I"
+subtitle: "Holds up pieces of a cell's proteins for T cells to inspect"
+types: [immunity, protein-structure]
+wonder:
+  text: "Every peptide is gripped by its two ends, but its middle can point up, down or sideways, so each one shows T cells a face of its own."
+  fact: mhc_peptide_middles
+habitat: "Surface of nearly every cell that has a nucleus"
+related: [t-cell-receptor, antibody, complement-c3]
+
+default_variant: human
+variants:
+  human: { label: "Human HLA-A2, showing a virus peptide" }
+
+parts:
+  groove: { name: "peptide-binding groove", short: "groove", term: peptide-binding-groove,
+            note: "The α1 and α2 domains of the heavy chain: two helices on a β-sheet floor" }
+  alpha3: { name: "α3 domain", short: "α3", note: "The heavy chain's third domain; in a cell it continues into the membrane" }
+  b2m: { name: "β2-microglobulin", short: "β2m", term: b2-microglobulin,
+         note: "A small partner chain the heavy chain needs to stay folded" }
+  peptide: { name: "peptide", note: "Nine amino acids from the Tax protein of the HTLV-1 virus" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Chains", measure: chains }
+
+default_view: side
+tour:
+  - id: a-display-stand
+    view: side
+    lod: 0
+    title: "A display stand"
+    text: >-
+      MHC class I sits on the surface of nearly every cell in your body. One
+      long heavy chain folds into the {groove|peptide-binding groove} on top and
+      the {alpha3} below, which in a living cell continues into the membrane;
+      this model stops just short of it. A small partner,
+      {b2m}, tucks in beside α3, under the groove.
+    predict:
+      question: "Healthy, uninfected cells also carry MHC class I. What does it hold on them?"
+      options:
+        - "Nothing: the groove stays empty until a virus arrives"
+        - "Pieces of the cell's own proteins"
+        - "Whole proteins from the blood"
+        - "Antibodies"
+      answer: 1
+      reveal: >-
+        Pieces of the cell's own proteins. Inside every cell, some of each
+        protein is chopped into short peptides, which are loaded into MHC
+        class I; without a peptide, the molecule is unstable. T cells
+        normally ignore these self peptides. When a virus takes over a cell,
+        viral peptides appear among them, like the one in this model, and a
+        T cell that recognizes one can kill the infected cell.
+  - id: a-peptide-in-the-groove
+    view: top
+    lod: 0
+    title: "A peptide in the groove"
+    text: >-
+      From above: two long helices line the {groove}, with a β-sheet as its
+      floor. Lying in it is a {peptide} nine amino acids long, cut from a
+      protein of the HTLV-1 virus. Pockets at each end of the groove grip the
+      peptide's two ends and a couple of its side chains, called anchors.
+  - id: held-by-both-ends
+    view: groove-cut
+    lod: 0
+    title: "Held by both ends"
+    text: >-
+      Sliced across the middle of the groove: the {peptide} sits between the
+      two helices of the {groove|groove}, on the sheet floor. Its ends are
+      tucked into pockets, but its middle rises towards the top, where it
+      can be seen from outside. A T cell's receptor reads that exposed middle
+      together with the tops of the two helices.

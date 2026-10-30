@@ -1,0 +1,954 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "mhc-class-i/human",
+ "entry": "mhc-class-i",
+ "variant": "human",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   0.643,
+   0.956,
+   -0.745
+  ],
+  "source_rotation": [
+   [
+    -0.732799,
+    0.425335,
+    -0.531127
+   ],
+   [
+    0.190271,
+    0.877506,
+    0.440204
+   ],
+   [
+    0.653302,
+    0.221523,
+    -0.723964
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1HHK",
+  "title": "THE ANTIGENIC IDENTITY OF PEPTIDE(SLASH)MHC COMPLEXES: A COMPARISON OF THE CONFORMATION OF FIVE PEPTIDES PRESENTED BY HLA-A2",
+  "organism": "homo_sapiens",
+  "method": "x-ray diffraction",
+  "resolution": 2.5,
+  "doi": "10.1016/0092-8674(93)90490-H",
+  "citation_title": "The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2.",
+  "journal": "Cell(Cambridge,Mass.)",
+  "year": 1993,
+  "revision_date": "2024-11-20",
+  "sha256": "5c9880d0421f1cd5575cf88fe94b1f1d52f65973365a8620a3f0d54962632329",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1HHK",
+  "chain_selection": [
+   "A",
+   "B",
+   "C"
+  ],
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "mhc_groove",
+  "mhc_alpha3",
+  "b2_microglobulin",
+  "peptide_antigen"
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "roles": [
+    "mhc_groove"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1478,
+   "residues": 180,
+   "centroid": [
+    -0.02,
+    14.84,
+    0.01
+   ],
+   "radius": 31.12,
+   "aabb": [
+    [
+     -26.78,
+     -2.85,
+     -26.12
+    ],
+    [
+     28.68,
+     35.33,
+     27.35
+    ]
+   ],
+   "anchors": [
+    [
+     -22.5,
+     3.74,
+     -14.94,
+     -0.93,
+     -0.16,
+     -0.34
+    ],
+    [
+     22.43,
+     19.25,
+     18.59,
+     0.56,
+     0.19,
+     0.8
+    ],
+    [
+     -13.7,
+     28.01,
+     13.98,
+     -0.62,
+     0.64,
+     0.44
+    ],
+    [
+     14.24,
+     9.86,
+     -17.39,
+     0.58,
+     -0.32,
+     -0.75
+    ],
+    [
+     -1.67,
+     7.2,
+     1.9,
+     -0.53,
+     -0.85,
+     0.01
+    ],
+    [
+     -4.96,
+     23.51,
+     -18.5,
+     -0.41,
+     0.84,
+     -0.35
+    ],
+    [
+     -24.6,
+     15.94,
+     1.46,
+     -0.77,
+     0.59,
+     0.23
+    ],
+    [
+     26.19,
+     12.63,
+     -1.07,
+     0.92,
+     0.02,
+     -0.38
+    ],
+    [
+     6.24,
+     28.57,
+     11.9,
+     0.54,
+     0.84,
+     -0.1
+    ],
+    [
+     -3.36,
+     4.62,
+     -19.88,
+     0.21,
+     -0.62,
+     -0.76
+    ],
+    [
+     11.76,
+     22.34,
+     -4.99,
+     0.51,
+     0.7,
+     -0.5
+    ],
+    [
+     8.54,
+     9.61,
+     15.43,
+     -0.02,
+     -0.37,
+     0.93
+    ]
+   ]
+  },
+  {
+   "id": "alpha3",
+   "roles": [
+    "mhc_alpha3"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 769,
+   "residues": 95,
+   "centroid": [
+    -10.12,
+    -19.51,
+    3.85
+   ],
+   "radius": 27.37,
+   "aabb": [
+    [
+     -29.74,
+     -42.23,
+     -14.42
+    ],
+    [
+     4.6,
+     1.73,
+     23.67
+    ]
+   ],
+   "anchors": [
+    [
+     2.05,
+     -40.62,
+     12.64,
+     0.5,
+     -0.84,
+     0.23
+    ],
+    [
+     -16.47,
+     -2.12,
+     -10.02,
+     -0.74,
+     -0.26,
+     -0.62
+    ],
+    [
+     -19.96,
+     -20.71,
+     20.38,
+     -0.58,
+     0.26,
+     0.77
+    ],
+    [
+     -0.27,
+     -15.4,
+     4.81,
+     0.57,
+     -0.03,
+     0.82
+    ],
+    [
+     -16.96,
+     -34.25,
+     -0.29,
+     -0.37,
+     -0.6,
+     -0.71
+    ],
+    [
+     -28.1,
+     -17.77,
+     -1.57,
+     -0.85,
+     -0.49,
+     -0.19
+    ],
+    [
+     -0.11,
+     -7.22,
+     -9.53,
+     -0.4,
+     0.71,
+     -0.58
+    ],
+    [
+     -11.71,
+     -4.03,
+     5.48,
+     0.08,
+     0.67,
+     0.74
+    ],
+    [
+     -12.06,
+     -17.64,
+     -5.5,
+     -0.43,
+     -0.51,
+     -0.74
+    ],
+    [
+     -5.1,
+     -17.07,
+     21.78,
+     0.5,
+     0.27,
+     0.82
+    ],
+    [
+     -11.31,
+     -32.06,
+     15.22,
+     -0.04,
+     -0.44,
+     0.9
+    ],
+    [
+     -0.71,
+     -29.94,
+     2.65,
+     0.7,
+     -0.54,
+     -0.47
+    ]
+   ]
+  },
+  {
+   "id": "b2m",
+   "roles": [
+    "b2_microglobulin"
+   ],
+   "chains": [
+    "B"
+   ],
+   "instances": 1,
+   "atoms": 837,
+   "residues": 100,
+   "centroid": [
+    9.26,
+    -10.43,
+    -3.52
+   ],
+   "radius": 28.3,
+   "aabb": [
+    [
+     -8.91,
+     -35.67,
+     -22.45
+    ],
+    [
+     26.17,
+     12.32,
+     18.0
+    ]
+   ],
+   "anchors": [
+    [
+     -7.27,
+     6.1,
+     9.29,
+     -0.29,
+     -0.65,
+     0.7
+    ],
+    [
+     7.67,
+     -34.21,
+     -12.49,
+     -0.07,
+     -0.99,
+     0.1
+    ],
+    [
+     23.37,
+     -10.23,
+     8.46,
+     0.86,
+     -0.27,
+     0.44
+    ],
+    [
+     10.86,
+     -5.71,
+     -18.36,
+     0.21,
+     0.48,
+     -0.85
+    ],
+    [
+     1.13,
+     -13.73,
+     1.56,
+     0.54,
+     -0.36,
+     0.76
+    ],
+    [
+     16.9,
+     8.71,
+     12.67,
+     0.69,
+     -0.33,
+     0.64
+    ],
+    [
+     19.61,
+     -19.94,
+     -7.32,
+     0.85,
+     -0.52,
+     0.07
+    ],
+    [
+     8.24,
+     4.03,
+     -2.46,
+     0.83,
+     -0.29,
+     -0.47
+    ],
+    [
+     -4.12,
+     -14.12,
+     -14.49,
+     -0.61,
+     -0.05,
+     -0.79
+    ],
+    [
+     -0.47,
+     -27.14,
+     -2.69,
+     0.27,
+     -0.77,
+     -0.58
+    ],
+    [
+     11.03,
+     -4.56,
+     10.41,
+     -0.11,
+     -0.49,
+     0.86
+    ],
+    [
+     14.96,
+     -7.3,
+     -5.5,
+     0.7,
+     0.71,
+     0.02
+    ]
+   ]
+  },
+  {
+   "id": "peptide",
+   "roles": [
+    "peptide_antigen"
+   ],
+   "chains": [
+    "C"
+   ],
+   "instances": 1,
+   "atoms": 77,
+   "residues": 9,
+   "centroid": [
+    0.92,
+    23.39,
+    -0.27
+   ],
+   "radius": 15.11,
+   "aabb": [
+    [
+     -9.05,
+     14.04,
+     -12.34
+    ],
+    [
+     11.32,
+     31.91,
+     12.17
+    ]
+   ],
+   "anchors": [
+    [
+     -6.27,
+     18.98,
+     -10.46,
+     -0.55,
+     0.83,
+     -0.12
+    ],
+    [
+     9.12,
+     24.45,
+     8.87,
+     0.35,
+     0.93,
+     -0.11
+    ],
+    [
+     -2.35,
+     29.79,
+     -2.51,
+     -0.11,
+     0.92,
+     -0.36
+    ],
+    [
+     9.17,
+     27.07,
+     -0.0,
+     0.1,
+     0.98,
+     -0.15
+    ],
+    [
+     -4.21,
+     22.78,
+     -0.57,
+     0.12,
+     0.82,
+     -0.56
+    ],
+    [
+     3.31,
+     24.49,
+     3.6,
+     0.36,
+     0.91,
+     -0.22
+    ],
+    [
+     3.86,
+     27.14,
+     -1.71,
+     0.19,
+     0.97,
+     -0.12
+    ],
+    [
+     -4.04,
+     20.36,
+     -5.71,
+     -0.38,
+     0.87,
+     -0.33
+    ],
+    [
+     -1.01,
+     25.17,
+     -3.62,
+     -0.06,
+     0.96,
+     -0.28
+    ],
+    [
+     6.86,
+     20.34,
+     8.53,
+     -0.56,
+     0.81,
+     -0.16
+    ],
+    [
+     7.65,
+     25.5,
+     5.22,
+     0.2,
+     0.97,
+     -0.16
+    ],
+    [
+     0.77,
+     24.35,
+     -0.36,
+     0.05,
+     0.99,
+     -0.12
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "CLASS I HISTOCOMPATIBILITY ANTIGEN (HLA-A*0201) (ALPHA CHAIN)",
+   "polymer": true,
+   "role": "mhc_groove"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "BETA 2-MICROGLOBULIN",
+   "polymer": true,
+   "role": "b2_microglobulin"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "3",
+   "description": "NONAMERIC PEPTIDE FROM HTLV-1 TAX PROTEIN (RESIDUES 11-19)",
+   "polymer": true,
+   "role": "peptide_antigen"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 3161,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 384,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 3161,
+  "exposed_atoms": 1639,
+  "residues": 384,
+  "chains": 3
+ },
+ "measures": {
+  "height": {
+   "value": 77.6,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 58.4,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -42.2,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 35.3,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 44.5,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "chains": {
+   "value": 3,
+   "unit": "count",
+   "method": "chains in ['groove', 'alpha3', 'b2m', 'peptide']"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    0.876,
+    -3.449,
+    1.102
+   ],
+   "direction": [
+    0.783,
+    0.0,
+    -0.622
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    62.085
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "top",
+   "kind": "elevation",
+   "target": [
+    0.248,
+    0.0,
+    1.601
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.78,
+    0.0,
+    -0.62
+   ],
+   "extent": [
+    62.572,
+    62.085
+   ],
+   "clip": null,
+   "ink": "ink/top.svg"
+  },
+  {
+   "id": "groove-cut",
+   "kind": "slice",
+   "target": [
+    0.228,
+    -2.516,
+    0.278
+   ],
+   "direction": [
+    0.622,
+    0.0,
+    0.783
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    74.363,
+    58.294
+   ],
+   "clip": [
+    0.622,
+    0.0,
+    0.783,
+    0.36
+   ],
+   "ink": "ink/groove-cut.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    -0.529,
+    -3.449,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    63.093
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    -0.834,
+    -3.449,
+    0.834
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    62.228
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    -3.449,
+    0.616
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    57.747
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.896,
+    -3.449,
+    0.896
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    63.461
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    -0.529,
+    -3.449,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    63.093
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    -0.834,
+    -3.449,
+    0.834
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    62.228
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    -3.449,
+    0.616
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    57.747
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.896,
+    -3.449,
+    0.896
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    83.768,
+    63.461
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/groove-cut.svg": "4e8c4d715fe01f2f9e9c937e42aa5ec7464a190471778141fc73ffa4e68c7900",
+  "ink/orbit-0.svg": "893ba97a7937a6d6c0ec7f5bd2bc4cf4731acb2f7a54651f7cc14b84f75fd77b",
+  "ink/orbit-1.svg": "d1312b917e0a575005c3d086f9a2b3ea482c4d44ee455b5fd48b392496062e39",
+  "ink/orbit-2.svg": "2fe088616f2e7c7b23587dc6d745b837315ce3369968ce3fdd1dadc0268b2759",
+  "ink/orbit-3.svg": "96c0066ec27676e24d005907cf612dd69437ca01cb9f17a15cdef9158b255851",
+  "ink/orbit-4.svg": "8af04c25858d78ed7f723d9eb630ab783e2d539842b65ae6754afa67e1ce99b3",
+  "ink/orbit-5.svg": "00c4318c73155271fd75cf2e91e7a1c6a3d1d025f50c1e39ab4eddad21476fbd",
+  "ink/orbit-6.svg": "247334a908cb4bac425da3ccead0dac5a8bf1f92548da583a90a9d568767cfec",
+  "ink/orbit-7.svg": "2fa433bfaeb07044c94b60e6b7d6e32e00e854deb62dffca1fc0e3e04ab1a24a",
+  "ink/side.svg": "6a896cba4cdb8e835f1a2f1a1999c97fb2a06980d2cd1419cb2ffbeec4654faa",
+  "ink/top.svg": "8da2061cb9dcc9c21b64b3fabe12b4774b527e0f1c4418ba79cf5a7957bfb19c",
+  "l0.spk": "e53ffa70abd1c1e45741e29e7e9a0038fa90d6abfa43edde9428856c02c86d1f",
+  "l1.spk": "10e7127371b7e2e68844c38ece3ea9aa25aa0bff6cfd0a580afad9549da5d6f7"
+ }
+}

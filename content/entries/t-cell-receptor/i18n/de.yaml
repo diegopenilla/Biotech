@@ -1,0 +1,64 @@
+title: T-Zell-Rezeptor
+subtitle: Wie eine T-Zelle ein Peptid liest, das ihr eine andere Zelle zeigt
+habitat: Oberfläche von T-Zellen, gegenüber der Oberfläche einer anderen Zelle
+wonder:
+  text: Dieser Rezeptor und ein anderer namens A6 lesen dasselbe Viruspeptid auf demselben MHC. Sie unterscheiden sich in 16 der 17 Aminosäuren, die es berühren, und doch legen sich beide in derselben Diagonale darüber.
+variants:
+  human:
+    label: Menschlicher Rezeptor B7 auf HLA-A2 mit einem Viruspeptid
+views:
+  side:
+    label: Seitenansicht
+  end:
+    label: Entlang der Furche
+  cut:
+    label: Schnitt durch das Peptid
+parts:
+  tcr-alpha:
+    name: α-Kette
+    note: Eine der beiden Ketten des Rezeptors
+  tcr-beta:
+    name: β-Kette
+    note: Die andere Kette des Rezeptors
+  cdr3:
+    name: CDR3-Schleifen
+    short: CDR3
+    note: Die variabelsten Schleifen, eine aus jeder Kette, über der Mitte des Peptids
+  peptide:
+    name: Peptid
+    note: Neun Aminosäuren aus dem Tax-Protein des Virus HTLV-1
+  groove:
+    name: Peptidbindungsfurche
+    short: Furche
+    note: Die Oberseite der schweren Kette des MHC-Klasse-I-Moleküls
+  alpha3:
+    name: α3-Domäne
+    short: α3
+    note: Die dritte Domäne der schweren MHC-Kette, am nächsten an der Membran der präsentierenden Zelle
+  b2m:
+    name: β2-Mikroglobulin
+    short: β2m
+    note: Die kleine Partnerkette des MHC
+stats:
+  height:
+    label: Höhe
+  chains:
+    label: Ketten
+tour:
+  two-cells-meet:
+    title: Zwei Zellen begegnen sich
+    text: Ein Rezeptor einer T-Zelle (oben) packt ein MHC-Klasse-I-Molekül einer anderen Zelle (unten). Der Rezeptor hat zwei Ketten, eine {tcr-alpha} und eine {tcr-beta}, jede mit einem variablen Teil an der Spitze und einem konstanten Teil nahe der T-Zelle. Unten hält die {groove|Furche} des MHC ein {peptide|Peptid} eines Virus, dasselbe wie im Eintrag zum MHC-Klasse-I-Molekül.
+    predict:
+      question: Wie viele verschiedene Sorten von Rezeptoren trägt eine einzelne T-Zelle auf ihrer Oberfläche?
+      options:
+      - Viele Kopien einer einzigen Sorte
+      - Zwei Sorten, eine für Viren und eine für Bakterien
+      - Tausende Sorten, eine für jeden Erreger
+      - Keine, bis sie einem Erreger begegnet
+      reveal: Viele Kopien einer einzigen Sorte. Während jede T-Zelle reift, mischt sie Gensegmente neu und baut daraus ihren eigenen Rezeptor, deshalb tragen verschiedene T-Zellen verschiedene Rezeptoren. Zusammen erkennen sie eine riesige Vielfalt von Peptiden, doch jede Zelle reagiert nur auf die wenigen, die zu ihrem Rezeptor passen.
+  reading-the-peptide:
+    title: Das Peptid lesen
+    text: 'Schnitt durch das Peptid: Die Schleifen des Rezeptors drücken sich auf die {groove|Furche}. Die beiden {cdr3|CDR3-Schleifen}, die variabelsten Teile des Rezeptors, liegen über der Mitte des {peptide|Peptids}. Die übrigen Schleifen ruhen auf den Oberseiten der beiden Helices des MHC, so liest der Rezeptor Peptid und MHC zusammen.'
+  helpers-at-the-membrane:
+    title: Helfer an der Membran
+    text: Der Rezeptor arbeitet nicht allein. Auf einer T-Zelle liegen seine konstanten Teile neben CD3-Proteinen, die das Signal ins Zellinnere weiterleiten, und ein Korezeptor namens CD8 packt die {alpha3|α3-Domäne} des MHC von der Seite. So prüft eine Killer-T-Zelle die Zellen, denen sie begegnet, und zerstört eine, die ein Viruspeptid zeigt, das zu ihrem Rezeptor passt.

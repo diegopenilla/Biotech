@@ -1,0 +1,64 @@
+title: Receptor de células T
+subtitle: Como um linfócito T lê um peptídeo exibido por outra célula
+habitat: Superfície dos linfócitos T, diante da superfície de outra célula
+wonder:
+  text: Este receptor e outro, chamado A6, leem o mesmo peptídeo de vírus no mesmo MHC. Eles diferem em 16 dos 17 aminoácidos que o tocam e, mesmo assim, os dois se deitam sobre ele na mesma diagonal.
+variants:
+  human:
+    label: Receptor humano B7 sobre HLA-A2 com um peptídeo de vírus
+views:
+  side:
+    label: De lado
+  end:
+    label: Ao longo da fenda
+  cut:
+    label: Corte pelo peptídeo
+parts:
+  tcr-alpha:
+    name: cadeia α
+    note: Uma das duas cadeias do receptor
+  tcr-beta:
+    name: cadeia β
+    note: A outra cadeia do receptor
+  cdr3:
+    name: alças CDR3
+    short: CDR3
+    note: As alças mais variáveis, uma de cada cadeia, sobre o meio do peptídeo
+  peptide:
+    name: peptídeo
+    note: Nove aminoácidos da proteína Tax do vírus HTLV-1
+  groove:
+    name: fenda de ligação ao peptídeo
+    short: fenda
+    note: O topo da cadeia pesada do MHC de classe I
+  alpha3:
+    name: domínio α3
+    short: α3
+    note: O terceiro domínio da cadeia pesada do MHC, o mais próximo da membrana da célula apresentadora
+  b2m:
+    name: β2-microglobulina
+    short: β2m
+    note: A pequena cadeia parceira do MHC
+stats:
+  height:
+    label: Altura
+  chains:
+    label: Cadeias
+tour:
+  two-cells-meet:
+    title: Duas células se encontram
+    text: Um receptor de um linfócito T (em cima) segura uma molécula de MHC de classe I de outra célula (embaixo). O receptor tem duas cadeias, uma {tcr-alpha} e uma {tcr-beta}, cada uma com uma parte variável na ponta e uma parte constante perto do linfócito T. Embaixo, a {groove|fenda} do MHC segura um {peptide} de vírus, o mesmo mostrado no verbete do MHC de classe I.
+    predict:
+      question: Quantos tipos diferentes de receptor um único linfócito T carrega na superfície?
+      options:
+      - Muitas cópias de um só tipo
+      - Dois tipos, um para vírus e outro para bactérias
+      - Milhares de tipos, um para cada micróbio
+      - Nenhum até encontrar um micróbio
+      reveal: Muitas cópias de um só tipo. Enquanto amadurece, cada linfócito T rearranja segmentos de genes para montar um receptor só seu, por isso linfócitos T diferentes carregam receptores diferentes. Juntos eles reconhecem uma variedade enorme de peptídeos, mas cada célula responde apenas aos poucos que se encaixam no seu receptor.
+  reading-the-peptide:
+    title: Lendo o peptídeo
+    text: 'Corte pelo peptídeo: as alças do receptor pressionam a {groove|fenda}. As duas {cdr3|alças CDR3}, as partes mais variáveis do receptor, ficam sobre o meio do {peptide}. As outras alças se apoiam no topo das duas hélices do MHC, então o receptor lê o peptídeo e o MHC juntos.'
+  helpers-at-the-membrane:
+    title: Ajudantes na membrana
+    text: O receptor não trabalha sozinho. Num linfócito T, suas partes constantes ficam ao lado de proteínas CD3, que levam o sinal para dentro da célula, e um correceptor chamado CD8 segura de lado o {alpha3} do MHC. Assim, um linfócito T citotóxico inspeciona as células que encontra e destrói aquela que mostra um peptídeo de vírus que se encaixa no seu receptor.

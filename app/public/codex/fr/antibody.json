@@ -1,0 +1,202 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody",
+ "number": 230,
+ "title": "Anticorps",
+ "subtitle": "Une protéine en forme de Y qui saisit un microbe et le désigne pour qu’il soit détruit",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Système immunitaire"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Cet anticorps est de travers : sa tige est inclinée par rapport à ses bras, et les deux bras se plient selon des angles de coude qui diffèrent de 16°.",
+  "fact": "antibody_asymmetry"
+ },
+ "habitat": "Sang et liquides du corps · fabriqué par les lymphocytes B",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Protéine C3 du complément",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Récepteur des lymphocytes T",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "CMH de classe I",
+   "status": "available"
+  },
+  {
+   "id": "antibody-drug",
+   "number": 193,
+   "title": "Anticorps thérapeutique",
+   "status": "available"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Anticorps de souris (IgG2a)",
+   "organism": "mus_musculus",
+   "pdb": "1IGT",
+   "pack": "packs/antibody/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "name": "chaînes lourdes",
+   "short": "lourdes",
+   "note": "Chacune parcourt un bras puis descend dans la tige, où elle est plus foncée",
+   "label": true,
+   "color": "#5b8fd6"
+  },
+  {
+   "id": "fc",
+   "name": "tige Fc",
+   "short": "Fc",
+   "note": "Les moitiés inférieures des deux chaînes lourdes",
+   "label": true,
+   "color": "#24467e"
+  },
+  {
+   "id": "light-chains",
+   "name": "chaînes légères",
+   "short": "légères",
+   "note": "Une dans chaque bras",
+   "label": true,
+   "color": "#f0c35a"
+  },
+  {
+   "id": "antigen-loops",
+   "name": "boucles de liaison à l’antigène",
+   "short": "boucles de liaison",
+   "note": "Six boucles à chaque extrémité ; c’est là que les anticorps diffèrent le plus",
+   "label": true,
+   "color": "#d1495b"
+  },
+  {
+   "id": "sugars",
+   "name": "chaînes de sucres",
+   "short": "sucres",
+   "note": "Une sur chaque chaîne lourde, nichée dans la tige",
+   "label": true,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chaînes",
+   "measure": "antibody_chain_count",
+   "fact": "antibody_chains"
+  }
+ ],
+ "facts": {
+  "antibody_asymmetry": {
+   "statement": "L’IgG2a de souris intacte Mab231 n’a pas de symétrie d’ensemble : son Fc est placé en oblique par rapport aux deux Fab, dont les angles de coude diffèrent de 16°, et sa charnière étirée est très mobile.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  },
+  "antibody_chains": {
+   "value": 4,
+   "unit": "count",
+   "measure": "antibody_chain_count",
+   "statement": "Un anticorps IgG est formé de deux chaînes lourdes et de deux chaînes légères ; dans cette structure d’une IgG2a intacte, les quatre sont visibles, avec la charnière et les chaînes de sucres.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "inside",
+   "label": "Ouvert"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-arms-and-a-stem",
+   "view": "front",
+   "lod": 0,
+   "title": "Deux bras et une tige",
+   "text": "Un anticorps a la forme d’un Y. Chaque bras, appelé Fab, est une {light-chains|chaîne légère} associée à la moitié haute d’une {heavy-chains|chaîne lourde}. Les moitiés basses des deux chaînes lourdes s’associent pour former la tige, le {fc|Fc}. Quatre chaînes en tout, deux lourdes et deux légères, reliées par des ponts disulfure."
+  },
+  {
+   "id": "tips-that-fit",
+   "view": "front",
+   "lod": 0,
+   "title": "Des extrémités faites pour une cible",
+   "text": "Au bout de chaque bras, six {antigen-loops|boucles}, trois de chaque chaîne, forment un site de liaison. Ces boucles changent d’un anticorps à l’autre, si bien que chaque anticorps s’ajuste à une forme précise, son antigène. Les deux extrémités d’un même anticorps sont identiques : il peut donc tenir deux exemplaires de son antigène à la fois.",
+   "predict": {
+    "question": "Un anticorps s’est accroché à une bactérie. Que se passe-t-il ensuite ?",
+    "options": [
+     "L’anticorps perce un trou dans la bactérie et la tue",
+     "L’anticorps digère la bactérie avec des enzymes",
+     "D’autres acteurs du système immunitaire reconnaissent la tige de l’anticorps et détruisent la bactérie",
+     "Rien de plus : se fixer, c’est tout son travail"
+    ],
+    "answer": 2,
+    "reveal": "Un anticorps n’a pas d’arme à lui. Il bloque et il signale : quand de nombreux anticorps recouvrent un microbe, leurs tiges Fc pointent vers l’extérieur ; les globules blancs porteurs de récepteurs du Fc avalent alors le microbe, tandis que les protéines du complément l’attaquent. Les anticorps peuvent aussi bloquer un virus ou une toxine simplement en les recouvrant.",
+    "key": "7ef4135ae56d"
+   }
+  },
+  {
+   "id": "inside-the-stem",
+   "view": "inside",
+   "lod": 0,
+   "title": "Dans la tige",
+   "text": "Coupée en deux, la {fc|tige Fc} n’est pas pleine : ses deux moitiés restent écartées en haut, et entre elles se logent deux {sugars|chaînes de sucres}, une sur chaque chaîne lourde. La tige est la poignée que saisit le reste du système immunitaire, presque la même pour tous les anticorps de cette classe, quelle que soit la cible de leurs extrémités."
+  },
+  {
+   "id": "a-flexible-hinge",
+   "view": "front",
+   "lod": 0,
+   "title": "Une charnière souple",
+   "text": "Là où les bras rejoignent la tige, chaque {heavy-chains|chaîne lourde} traverse une charnière étirée. Dans ce cristal, la charnière est mobile et les bras se plient selon des angles différents : le Y n’est donc pas symétrique. Cette souplesse permet aux deux extrémités d’atteindre des antigènes plus ou moins éloignés, comme deux exemplaires d’une protéine à la surface d’une bactérie."
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody",
+ "number": 230,
+ "title": "Anticorpo",
+ "subtitle": "Uma proteína em forma de Y que agarra um micróbio e o marca para ser destruído",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Sistema imunológico"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Este anticorpo é assimétrico: sua haste fica inclinada em relação aos braços, e os dois braços se dobram em ângulos de cotovelo que diferem em 16°.",
+  "fact": "antibody_asymmetry"
+ },
+ "habitat": "Sangue e fluidos corporais · produzido pelos linfócitos B",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Complemento C3",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Receptor de células T",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC de classe I",
+   "status": "available"
+  },
+  {
+   "id": "antibody-drug",
+   "number": 193,
+   "title": "Anticorpo terapêutico",
+   "status": "available"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Anticorpo de camundongo (IgG2a)",
+   "organism": "mus_musculus",
+   "pdb": "1IGT",
+   "pack": "packs/antibody/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "name": "cadeias pesadas",
+   "short": "pesadas",
+   "note": "Cada uma percorre um braço e segue até a haste, onde aparece mais escura",
+   "label": true,
+   "color": "#5b8fd6"
+  },
+  {
+   "id": "fc",
+   "name": "haste Fc",
+   "short": "Fc",
+   "note": "As metades inferiores das duas cadeias pesadas",
+   "label": true,
+   "color": "#24467e"
+  },
+  {
+   "id": "light-chains",
+   "name": "cadeias leves",
+   "short": "leves",
+   "note": "Uma em cada braço",
+   "label": true,
+   "color": "#f0c35a"
+  },
+  {
+   "id": "antigen-loops",
+   "name": "alças de ligação ao antígeno",
+   "short": "alças de ligação",
+   "note": "Seis alças em cada ponta; é onde os anticorpos mais diferem",
+   "label": true,
+   "color": "#d1495b"
+  },
+  {
+   "id": "sugars",
+   "name": "cadeias de açúcar",
+   "short": "açúcares",
+   "note": "Uma em cada cadeia pesada, escondida dentro da haste",
+   "label": true,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Cadeias",
+   "measure": "antibody_chain_count",
+   "fact": "antibody_chains"
+  }
+ ],
+ "facts": {
+  "antibody_asymmetry": {
+   "statement": "A IgG2a de camundongo intacta Mab231 não tem simetria global: sua Fc fica oblíqua em relação aos dois Fab, cujos ângulos de cotovelo diferem em 16°, e sua dobradiça estendida é muito móvel.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  },
+  "antibody_chains": {
+   "value": 4,
+   "unit": "count",
+   "measure": "antibody_chain_count",
+   "statement": "Um anticorpo IgG é formado por duas cadeias pesadas e duas leves; nesta estrutura de uma IgG2a intacta as quatro são visíveis, junto com a dobradiça e as cadeias de açúcar.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "inside",
+   "label": "Aberto"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-arms-and-a-stem",
+   "view": "front",
+   "lod": 0,
+   "title": "Dois braços e uma haste",
+   "text": "Um anticorpo tem forma de Y. Cada braço, chamado Fab, é uma {light-chains|cadeia leve} pareada com a metade de cima de uma {heavy-chains|cadeia pesada}. As metades de baixo das duas cadeias pesadas se juntam e formam a haste, a {fc|Fc}. São quatro cadeias ao todo, duas pesadas e duas leves, unidas por pontes dissulfeto."
+  },
+  {
+   "id": "tips-that-fit",
+   "view": "front",
+   "lod": 0,
+   "title": "Pontas que se encaixam em um alvo",
+   "text": "Na ponta de cada braço, seis {antigen-loops|alças}, três de cada cadeia, formam um sítio de ligação. Essas alças mudam de um anticorpo para outro, então cada anticorpo se encaixa em uma forma específica, o seu antígeno. As duas pontas de um mesmo anticorpo são idênticas, por isso ele pode segurar duas cópias do seu antígeno ao mesmo tempo.",
+   "predict": {
+    "question": "Um anticorpo se prendeu a uma bactéria. O que acontece em seguida?",
+    "options": [
+     "O anticorpo faz um furo na bactéria e a mata",
+     "O anticorpo digere a bactéria com enzimas",
+     "Outras partes do sistema imunológico reconhecem a haste do anticorpo e destroem a bactéria",
+     "Mais nada: ligar-se é todo o trabalho"
+    ],
+    "answer": 2,
+    "reveal": "Um anticorpo não tem arma própria. Ele bloqueia e sinaliza: quando muitos anticorpos cobrem um micróbio, suas hastes Fc ficam voltadas para fora, e os glóbulos brancos com receptores de Fc engolem o micróbio, enquanto as proteínas do complemento o atacam. Anticorpos também podem bloquear um vírus ou uma toxina só de cobri-los.",
+    "key": "7ef4135ae56d"
+   }
+  },
+  {
+   "id": "inside-the-stem",
+   "view": "inside",
+   "lod": 0,
+   "title": "Dentro da haste",
+   "text": "Cortada ao meio, a {fc|haste Fc} não é maciça: suas duas metades ficam afastadas na parte de cima, e entre elas estão duas {sugars|cadeias de açúcar}, uma em cada cadeia pesada. A haste é a alça que o resto do sistema imunológico agarra, quase igual em todos os anticorpos desta classe, seja qual for o alvo das pontas."
+  },
+  {
+   "id": "a-flexible-hinge",
+   "view": "front",
+   "lod": 0,
+   "title": "Uma dobradiça flexível",
+   "text": "Onde os braços encontram a haste, cada {heavy-chains|cadeia pesada} passa por uma dobradiça esticada. Neste cristal a dobradiça é móvel e os braços se dobram em ângulos diferentes, por isso o Y não é simétrico. Essa folga permite que as duas pontas alcancem antígenos a distâncias diferentes, como duas cópias de uma proteína na superfície de uma bactéria."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+title: Récepteur des lymphocytes T
+subtitle: Comment un lymphocyte T lit un peptide que lui présente une autre cellule
+habitat: Surface des lymphocytes T, face à la surface d’une autre cellule
+wonder:
+  text: Ce récepteur et un autre, appelé A6, lisent le même peptide de virus sur le même CMH. Ils diffèrent par 16 des 17 acides aminés qui le touchent, et pourtant tous deux se posent dessus selon la même diagonale.
+variants:
+  human:
+    label: Récepteur humain B7 sur HLA-A2 avec un peptide de virus
+views:
+  side:
+    label: De côté
+  end:
+    label: Dans l’axe du sillon
+  cut:
+    label: Coupe à travers le peptide
+parts:
+  tcr-alpha:
+    name: chaîne α
+    note: L’une des deux chaînes du récepteur
+  tcr-beta:
+    name: chaîne β
+    note: L’autre chaîne du récepteur
+  cdr3:
+    name: boucles CDR3
+    short: CDR3
+    note: Les boucles les plus variables, une par chaîne, au-dessus du milieu du peptide
+  peptide:
+    name: peptide
+    note: Neuf acides aminés de la protéine Tax du virus HTLV-1
+  groove:
+    name: sillon de liaison au peptide
+    short: sillon
+    note: Le sommet de la chaîne lourde du CMH de classe I
+  alpha3:
+    name: domaine α3
+    short: α3
+    note: Le troisième domaine de la chaîne lourde du CMH, le plus proche de la membrane de la cellule présentatrice
+  b2m:
+    name: β2-microglobuline
+    short: β2m
+    note: La petite chaîne partenaire du CMH
+stats:
+  height:
+    label: Hauteur
+  chains:
+    label: Chaînes
+tour:
+  two-cells-meet:
+    title: Deux cellules se rencontrent
+    text: Un récepteur d’un lymphocyte T (en haut) saisit une molécule de CMH de classe I d’une autre cellule (en bas). Le récepteur a deux chaînes, une {tcr-alpha} et une {tcr-beta}, chacune avec une partie variable à son extrémité et une partie constante près du lymphocyte T. En bas, le {groove|sillon} du CMH tient un {peptide} de virus, le même que dans la fiche du CMH de classe I.
+    predict:
+      question: Combien de sortes de récepteurs différents un seul lymphocyte T porte-t-il à sa surface ?
+      options:
+      - De nombreux exemplaires d’une seule sorte
+      - Deux sortes, une pour les virus et une pour les bactéries
+      - Des milliers de sortes, une pour chaque microbe
+      - Aucun tant qu’il n’a pas rencontré de microbe
+      reveal: 'De nombreux exemplaires d’une seule sorte. En mûrissant, chaque lymphocyte T réarrange des segments de gènes pour construire un récepteur bien à lui : des lymphocytes T différents portent donc des récepteurs différents. Ensemble, ils reconnaissent une variété immense de peptides, mais chaque cellule ne répond qu’aux quelques-uns qui s’ajustent à son récepteur.'
+  reading-the-peptide:
+    title: Lire le peptide
+    text: 'Coupe à travers le peptide : les boucles du récepteur appuient sur le {groove|sillon}. Les deux {cdr3|boucles CDR3}, les parties les plus variables du récepteur, se placent au-dessus du milieu du {peptide}. Les autres boucles reposent sur le sommet des deux hélices du CMH : le récepteur lit donc le peptide et le CMH ensemble.'
+  helpers-at-the-membrane:
+    title: Des aides à la membrane
+    text: Le récepteur ne travaille pas seul. Sur un lymphocyte T, ses parties constantes se trouvent à côté de protéines CD3, qui transmettent le signal à l’intérieur de la cellule, et un corécepteur appelé CD8 saisit par le côté le {alpha3} du CMH. Ainsi, un lymphocyte T tueur inspecte les cellules qu’il rencontre et détruit celle qui présente un peptide de virus adapté à son récepteur.

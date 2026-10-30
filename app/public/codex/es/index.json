@@ -199,7 +199,23 @@
    "groes": "#e69138",
    "abeta_strand_1": "#e3a33b",
    "abeta_turn": "#9a8fc0",
-   "abeta_strand_2": "#4f86c6"
+   "abeta_strand_2": "#4f86c6",
+   "antibody_heavy": "#5b8fd6",
+   "antibody_fc": "#24467e",
+   "antibody_light": "#f0c35a",
+   "cdr_loops": "#d1495b",
+   "glycan": "#a8d08d",
+   "mhc_groove": "#3f9e93",
+   "mhc_alpha3": "#a6d6cc",
+   "b2_microglobulin": "#b79fd6",
+   "peptide_antigen": "#f07f2a",
+   "tcr_alpha": "#e3c27a",
+   "tcr_beta": "#5f7fc4",
+   "c3_beta": "#8fb3d9",
+   "c3_alpha": "#dcb9a4",
+   "c3a": "#b5446e",
+   "c3_ted": "#3d9970",
+   "c3_thioester": "#ffd23f"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -358,7 +374,23 @@
    "groes": "Tapa GroES",
    "abeta_strand_1": "Hebra β 1 de Aβ",
    "abeta_turn": "Giro de Aβ",
-   "abeta_strand_2": "Hebra β 2 de Aβ"
+   "abeta_strand_2": "Hebra β 2 de Aβ",
+   "antibody_heavy": "Cadenas pesadas del anticuerpo (en los brazos)",
+   "antibody_fc": "Tallo Fc del anticuerpo",
+   "antibody_light": "Cadenas ligeras del anticuerpo",
+   "cdr_loops": "Bucles de unión al antígeno (CDR)",
+   "glycan": "Cadenas de azúcar (glicanos)",
+   "mhc_groove": "Surco de unión al péptido del CMH (α1 y α2)",
+   "mhc_alpha3": "Dominio α3 del CMH",
+   "b2_microglobulin": "β2-microglobulina",
+   "peptide_antigen": "Péptido presentado",
+   "tcr_alpha": "Cadena α del receptor de linfocitos T",
+   "tcr_beta": "Cadena β del receptor de linfocitos T",
+   "c3_beta": "Cadena β del C3 del complemento",
+   "c3_alpha": "Cadena α del C3 del complemento",
+   "c3a": "C3a (dominio anafilatoxina)",
+   "c3_ted": "Dominio con tioéster (TED)",
+   "c3_thioester": "Enlace tioéster (Cys988–Gln991)"
   }
  },
  "entries": [
@@ -1928,7 +1960,7 @@
    "id": "antibody",
    "number": 230,
    "title": "Anticuerpo",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1939,13 +1971,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/antibody/mouse/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "mhc-class-i",
    "number": 231,
    "title": "CMH de clase I",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1956,13 +1994,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/mhc-class-i/human/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "t-cell-receptor",
    "number": 232,
    "title": "Receptor de linfocitos T",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1973,13 +2017,19 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/t-cell-receptor/human/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "complement-c3",
    "number": 233,
    "title": "C3 del complemento",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1990,6 +2040,12 @@
     "campbell-12e": [
      "43"
     ]
+   },
+   "thumbnail": "packs/complement-c3/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

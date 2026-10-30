@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complement-c3",
+ "number": 233,
+ "title": "Komplementfaktor C3",
+ "subtitle": "Ein Blutprotein, das nach einem Schnitt an Erregern haften bleibt und sie markiert",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immunsystem"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Dieses eine Protein faltet sich zu dreizehn Domänen und verbirgt in seinem Inneren eine reaktive chemische Bindung, doppelt vor Wasser geschützt.",
+  "fact": "c3_thirteen_domains"
+ },
+ "habitat": "Blutplasma · gebildet vor allem in der Leber",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Antikörper",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC-Klasse-I-Molekül",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "T-Zell-Rezeptor",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschliches C3 aus Blutplasma",
+   "organism": "homo_sapiens",
+   "pdb": "2A73",
+   "pack": "packs/complement-c3/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "beta-chain",
+   "name": "β-Kette",
+   "short": null,
+   "note": "Die kleinere der beiden Ketten von C3, gefaltet zu einem Ring aus Domänen",
+   "label": true,
+   "color": "#8fb3d9"
+  },
+  {
+   "id": "alpha-chain",
+   "name": "α-Kette",
+   "short": null,
+   "note": "Die größere Kette; sie ändert ihre Form, wenn C3 aktiviert wird",
+   "label": true,
+   "color": "#dcb9a4"
+  },
+  {
+   "id": "c3a",
+   "name": "C3a",
+   "short": null,
+   "note": "Das kleine Stück, das bei der Aktivierung von C3 abgeschnitten wird; es hilft, eine Entzündung auszulösen",
+   "label": true,
+   "color": "#b5446e"
+  },
+  {
+   "id": "ted",
+   "name": "Thioesterdomäne",
+   "short": "TED",
+   "note": "Trägt den Thioester; in aktiviertem C3 schwenkt sie nach außen, einer Oberfläche entgegen",
+   "label": true,
+   "color": "#3d9970"
+  },
+  {
+   "id": "thioester",
+   "name": "Thioesterbindung",
+   "short": "Thioester",
+   "note": "Eine reaktive Verknüpfung zwischen einem Cystein und einem Glutamin (Cys988–Gln991)",
+   "label": true,
+   "color": "#ffd23f"
+  },
+  {
+   "id": "sugars",
+   "name": "Zuckerketten",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Ketten",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "c3_thirteen_domains": {
+   "statement": "Natives menschliches Komplement-C3 (1641 Reste) faltet sich zu dreizehn Domänen, und ein doppelter Mechanismus verhindert die Hydrolyse seiner Thioestergruppe, die für die kovalente Anheftung von aktiviertem C3 an Zieloberflächen unerlässlich ist.",
+   "source": {
+    "citation": "Janssen BJC, Huizinga EG, Raaijmakers HCA, Roos A, Daha MR, Nilsson-Ekdahl K, Nilsson B, Gros P (2005) Structures of complement component C3 provide insights into the function and evolution of immunity. Nature 437:505–511.",
+    "doi": "10.1038/nature04005",
+    "pmid": 16177781
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vorderansicht"
+  },
+  {
+   "id": "back",
+   "label": "Rückansicht"
+  },
+  {
+   "id": "thioester-cut",
+   "label": "Schnitt am Thioester"
+  }
+ ],
+ "tour": [
+  {
+   "id": "waiting-in-the-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "Wartend im Blut",
+   "text": "C3 ist ein großes Protein, das ausgeschaltet durch dein Blut treibt. Seine beiden Ketten, die {beta-chain} und die {alpha-chain}, falten sich zu dreizehn Domänen. Auf einer Seite sitzt die {ted|Thioesterdomäne}, die eine reaktive Bindung in sich verbirgt. C3 ist das Protein, in dem alle Wege des Komplementsystems zusammenlaufen."
+  },
+  {
+   "id": "cut-to-switch-on",
+   "view": "back",
+   "lod": 0,
+   "title": "Ein Schnitt schaltet es an",
+   "text": "Wird das Komplementsystem ausgelöst, schneidet ein Enzym das kleine Stück {c3a} von der α-Kette ab. C3a treibt davon und hilft, eine Entzündung anzufachen, die Schwellung und Rötung rund um eine Infektion. Der Rest, nun C3b genannt, ändert seine Form: Seine α-Kette ordnet sich um, und die {ted|Thioesterdomäne} schwenkt nach außen."
+  },
+  {
+   "id": "a-hidden-bond",
+   "view": "thioester-cut",
+   "lod": 0,
+   "title": "Eine versteckte Bindung",
+   "text": "Aufgeschnitten an der {thioester}: Diese reaktive Verknüpfung zwischen einem Cystein und einem Glutamin der {ted|Thioesterdomäne} liegt dicht am Rest des Proteins, wo Wasser sie kaum erreicht. Hat C3b sie nach außen geschwenkt, reagiert die Bindung mit der nächstgelegenen Oberfläche und heftet C3b daran fest. Weiße Blutkörperchen erkennen dann die markierte Oberfläche und verschlingen sie.",
+   "predict": {
+    "question": "Aktiviertes C3b haftet an der Oberfläche, die ihm am nächsten ist. Wie verhindern deine eigenen Zellen, dass sie markiert und zerstört werden?",
+    "options": [
+     "C3b erkennt Bakterien und berührt nie menschliche Zellen",
+     "C3b landet auch auf deinen Zellen, aber Proteine auf deinen Zellen schalten es rasch ab",
+     "Deine Zellen sind mit Antikörpern bedeckt, die es blockieren",
+     "Menschliche Zellen haben keine Oberflächengruppen, an die es binden kann"
+    ],
+    "answer": 1,
+    "reveal": "C3b ist nicht wählerisch: Sein Thioester reagiert mit dem, was am nächsten liegt, auch mit deinen eigenen Zellen. Geschützt wirst du durch eine Reihe von Regulatorproteinen auf deinen Zellen und in deinem Blut, die C3b auf menschlichen Oberflächen abbauen oder abschalten. Den meisten Erregern fehlen diese Schutzproteine, deshalb sammelt sich C3b auf ihnen an.",
+    "key": "ba2b6e11ea2b"
+   }
+  }
+ ]
+}

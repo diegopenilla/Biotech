@@ -1,0 +1,64 @@
+title: Receptor de linfocitos T
+subtitle: Cómo un linfocito T lee un péptido que le muestra otra célula
+habitat: Superficie de los linfocitos T, frente a la superficie de otra célula
+wonder:
+  text: Este receptor y otro, llamado A6, leen el mismo péptido de virus en el mismo CMH. Se diferencian en 16 de los 17 aminoácidos que lo tocan y, aun así, los dos se apoyan sobre él en la misma diagonal.
+variants:
+  human:
+    label: Receptor humano B7 sobre HLA-A2 con un péptido de virus
+views:
+  side:
+    label: De lado
+  end:
+    label: A lo largo del surco
+  cut:
+    label: Corte por el péptido
+parts:
+  tcr-alpha:
+    name: cadena α
+    note: Una de las dos cadenas del receptor
+  tcr-beta:
+    name: cadena β
+    note: La otra cadena del receptor
+  cdr3:
+    name: bucles CDR3
+    short: CDR3
+    note: Los bucles más variables, uno de cada cadena, sobre el centro del péptido
+  peptide:
+    name: péptido
+    note: Nueve aminoácidos de la proteína Tax del virus HTLV-1
+  groove:
+    name: surco de unión al péptido
+    short: surco
+    note: La parte de arriba de la cadena pesada del CMH de clase I
+  alpha3:
+    name: dominio α3
+    short: α3
+    note: El tercer dominio de la cadena pesada del CMH, el más cercano a la membrana de la célula presentadora
+  b2m:
+    name: β2-microglobulina
+    short: β2m
+    note: La pequeña cadena compañera del CMH
+stats:
+  height:
+    label: Altura
+  chains:
+    label: Cadenas
+tour:
+  two-cells-meet:
+    title: Dos células se encuentran
+    text: Un receptor de un linfocito T (arriba) sujeta una molécula de CMH de clase I de otra célula (abajo). El receptor tiene dos cadenas, una {tcr-alpha} y una {tcr-beta}, cada una con una parte variable en la punta y una parte constante cerca del linfocito T. Abajo, el {groove|surco} del CMH sostiene un {peptide} de virus, el mismo que aparece en la entrada del CMH de clase I.
+    predict:
+      question: ¿Cuántos tipos distintos de receptor lleva un solo linfocito T en su superficie?
+      options:
+      - Muchas copias de un solo tipo
+      - Dos tipos, uno para virus y otro para bacterias
+      - Miles de tipos, uno para cada microbio
+      - Ninguno hasta que encuentra un microbio
+      reveal: Muchas copias de un solo tipo. Mientras madura, cada linfocito T reordena segmentos de genes para construir un receptor propio, así que linfocitos T distintos llevan receptores distintos. Juntos pueden reconocer una variedad enorme de péptidos, pero cada célula responde solo a los pocos que encajan en su receptor.
+  reading-the-peptide:
+    title: Leer el péptido
+    text: 'Corte por el péptido: los bucles del receptor presionan sobre el {groove|surco}. Los dos {cdr3|bucles CDR3}, las partes más variables del receptor, quedan sobre el centro del {peptide}. Los demás bucles se apoyan en la parte alta de las dos hélices del CMH, así que el receptor lee el péptido y el CMH a la vez.'
+  helpers-at-the-membrane:
+    title: Ayudantes en la membrana
+    text: El receptor no trabaja solo. En un linfocito T, sus partes constantes están junto a proteínas CD3, que llevan la señal al interior de la célula, y un correceptor llamado CD8 sujeta por un lado el {alpha3} del CMH. Así, un linfocito T citotóxico revisa las células que encuentra y destruye la que muestra un péptido de virus que encaja en su receptor.

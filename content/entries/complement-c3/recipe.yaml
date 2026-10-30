@@ -1,0 +1,49 @@
+entry: complement-c3
+
+variants:
+  # Native human complement C3 purified from plasma, 3.3 Å; Janssen et al. 2005.
+  # Deposited whole (= assembly 1): β chain (A, residues 1–643) and α chain (B, 650–1641,
+  # mature numbering), plus two N-linked sugar chains.
+  - { id: human, pdb: 2A73, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  # Both chains share one description, so the parts set the colours by chain and range.
+  - { entity: 'complement c3', role: c3_alpha }
+  - { ligand: [NAG, BMA, MAN], role: glycan }
+
+# Mature numbering (UniProt P01024 minus the 22-residue signal peptide): C3a is 650–726
+# (its last residues, 720–728, are not modelled); the thioester-containing domain (TED)
+# is 963–1268, with the thioester between Cys988 and Gln991 (C-G-E-Q). Every selector
+# names a role, because the sugar chains carry the protein chains' author ids.
+parts:
+  - { id: beta-chain, roles: [c3_alpha], chains: [A], role: c3_beta }
+  - id: alpha-chain
+    any:
+      - { roles: [c3_alpha], chains: [B], residues: [727, 962] }
+      - { roles: [c3_alpha], chains: [B], residues: [1269, 1700] }
+  - { id: c3a, roles: [c3_alpha], chains: [B], residues: [650, 726], role: c3a }
+  - id: ted
+    role: c3_ted
+    any:
+      - { roles: [c3_alpha], chains: [B], residues: [963, 987] }
+      - { roles: [c3_alpha], chains: [B], residues: [992, 1268] }
+  - { id: thioester, roles: [c3_alpha], chains: [B], residues: [988, 991], role: c3_thioester }
+  - { id: sugars, roles: [glycan] }
+
+# Origin at the centroid; +Y from the β chain towards the α chain. In this frame the TED
+# sits on the +X side, C3a towards -Z, and the thioester between the TED and the core.
+frame:
+  strategy: principal
+  up_from: [beta-chain]
+  up_toward: [alpha-chain]
+
+measures:
+  chains: { count_instances: [beta-chain, alpha-chain, c3a, ted, thioester] }
+
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  # Cut away the front half down to the thioester, which faces the core.
+  - { id: thioester-cut, label: "Cut at the thioester", kind: slice, normal: [0, 0, 1], through: { centroid: [thioester] }, depth: 30 }
+
+orbit: { steps: 8 }

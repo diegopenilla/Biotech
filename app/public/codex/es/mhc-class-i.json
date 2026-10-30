@@ -1,0 +1,167 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "mhc-class-i",
+ "number": 231,
+ "title": "CMH de clase I",
+ "subtitle": "Muestra trozos de las proteínas de una célula para que los linfocitos T los inspeccionen",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Sistema inmunitario"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Cada péptido queda sujeto por sus dos extremos, pero su parte central puede apuntar hacia arriba, hacia abajo o de lado: así cada uno muestra a los linfocitos T una cara propia.",
+  "fact": "mhc_peptide_middles"
+ },
+ "habitat": "Superficie de casi todas las células con núcleo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Receptor de linfocitos T",
+   "status": "available"
+  },
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticuerpo",
+   "status": "available"
+  },
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "C3 del complemento",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "HLA-A2 humano, con un péptido de virus",
+   "organism": "homo_sapiens",
+   "pdb": "1HHK",
+   "pack": "packs/mhc-class-i/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "groove",
+   "name": "surco de unión al péptido",
+   "short": "surco",
+   "note": "Los dominios α1 y α2 de la cadena pesada: dos hélices sobre un suelo de lámina β",
+   "label": true,
+   "color": "#3f9e93"
+  },
+  {
+   "id": "alpha3",
+   "name": "dominio α3",
+   "short": "α3",
+   "note": "El tercer dominio de la cadena pesada; en la célula continúa hasta la membrana",
+   "label": true,
+   "color": "#a6d6cc"
+  },
+  {
+   "id": "b2m",
+   "name": "β2-microglobulina",
+   "short": "β2m",
+   "note": "Una pequeña cadena compañera que la cadena pesada necesita para mantenerse plegada",
+   "label": true,
+   "color": "#b79fd6"
+  },
+  {
+   "id": "peptide",
+   "name": "péptido",
+   "short": null,
+   "note": "Nueve aminoácidos de la proteína Tax del virus HTLV-1",
+   "label": true,
+   "color": "#f07f2a"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Cadenas",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "mhc_peptide_middles": {
+   "statement": "En cinco péptidos virales unidos a HLA-A2, los extremos y las cadenas laterales de anclaje se unen igual, pero la parte central de cada péptido adopta una forma muy distinta: un residuo central apunta hacia arriba en unos péptidos y hacia abajo o de lado en otros, donde un receptor de linfocitos T puede distinguirlos.",
+   "source": {
+    "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
+    "doi": "10.1016/0092-8674(93)90490-H",
+    "pmid": 7694806
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "De lado"
+  },
+  {
+   "id": "top",
+   "label": "Desde arriba"
+  },
+  {
+   "id": "groove-cut",
+   "label": "A través del surco"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-display-stand",
+   "view": "side",
+   "lod": 0,
+   "title": "Un expositor",
+   "text": "El CMH de clase I está en la superficie de casi todas las células de tu cuerpo. Una larga cadena pesada se pliega formando arriba el {groove|surco de unión al péptido} y debajo el {alpha3}, que en una célula viva continúa hasta la membrana; este modelo se detiene justo antes. Una pequeña compañera, la {b2m}, se acomoda junto a α3, bajo el surco.",
+   "predict": {
+    "question": "Las células sanas, sin infectar, también llevan CMH de clase I. ¿Qué sostiene en ellas?",
+    "options": [
+     "Nada: el surco queda vacío hasta que llega un virus",
+     "Trozos de las propias proteínas de la célula",
+     "Proteínas enteras de la sangre",
+     "Anticuerpos"
+    ],
+    "answer": 1,
+    "reveal": "Trozos de las propias proteínas de la célula. Dentro de cada célula, una parte de cada proteína se corta en péptidos cortos que se cargan en el CMH de clase I; sin un péptido, la molécula es inestable. Los linfocitos T normalmente ignoran estos péptidos propios. Cuando un virus se apodera de una célula, aparecen péptidos virales entre ellos, como el de este modelo, y un linfocito T que reconozca uno puede matar a la célula infectada.",
+    "key": "f5e133cbd310"
+   }
+  },
+  {
+   "id": "a-peptide-in-the-groove",
+   "view": "top",
+   "lod": 0,
+   "title": "Un péptido en el surco",
+   "text": "Desde arriba: dos largas hélices bordean el {groove}, que tiene una lámina β como suelo. En él descansa un {peptide} de nueve aminoácidos, cortado de una proteína del virus HTLV-1. Unos bolsillos en cada extremo del surco sujetan los dos extremos del péptido y un par de sus cadenas laterales, llamadas anclas."
+  },
+  {
+   "id": "held-by-both-ends",
+   "view": "groove-cut",
+   "lod": 0,
+   "title": "Sujeto por los dos extremos",
+   "text": "Cortado por la mitad del surco: el {peptide} está entre las dos hélices del {groove|surco}, sobre el suelo de lámina. Sus extremos quedan metidos en bolsillos, pero su parte central sube hacia arriba, donde se puede ver desde fuera. El receptor de un linfocito T lee esa parte central expuesta junto con la parte alta de las dos hélices."
+  }
+ ]
+}

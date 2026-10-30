@@ -1,0 +1,250 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.immunity.label",
+   "types.protein-structure.label",
+   "variants.mouse.label",
+   "views.front.label",
+   "views.inside.label",
+   "parts.heavy-chains.name",
+   "parts.heavy-chains.short",
+   "parts.heavy-chains.note",
+   "parts.fc.name",
+   "parts.fc.short",
+   "parts.fc.note",
+   "parts.light-chains.name",
+   "parts.light-chains.short",
+   "parts.light-chains.note",
+   "parts.antigen-loops.name",
+   "parts.antigen-loops.short",
+   "parts.antigen-loops.note",
+   "parts.sugars.name",
+   "parts.sugars.short",
+   "parts.sugars.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.chain_count.label",
+   "tour.two-arms-and-a-stem.title",
+   "tour.two-arms-and-a-stem.text",
+   "tour.tips-that-fit.title",
+   "tour.tips-that-fit.text",
+   "tour.tips-that-fit.predict.question",
+   "tour.tips-that-fit.predict.options.0",
+   "tour.tips-that-fit.predict.options.1",
+   "tour.tips-that-fit.predict.options.2",
+   "tour.tips-that-fit.predict.options.3",
+   "tour.tips-that-fit.predict.reveal",
+   "tour.inside-the-stem.title",
+   "tour.inside-the-stem.text",
+   "tour.a-flexible-hinge.title",
+   "tour.a-flexible-hinge.text",
+   "facts.antibody_asymmetry.statement",
+   "facts.antibody_chains.statement",
+   "related.complement-c3.title",
+   "related.t-cell-receptor.title",
+   "related.mhc-class-i.title",
+   "related.antibody-drug.title"
+  ]
+ },
+ "id": "antibody",
+ "number": 230,
+ "title": "⦃Áñţíbódý~~~~⦄",
+ "subtitle": "⦃Á Ý-šhápéd pŕóţéíñ ţháţ gŕábš á géŕm áñd flágš íţ fóŕ déšţŕúçţíóñ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "⦃Ímmúñé šýšţém~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš áñţíbódý íš lópšídéd: íţš šţém šíţš áţ á šláñţ ţó íţš áŕmš, áñd ţhé ţwó áŕmš béñd áţ élbów áñgléš 16° ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "antibody_asymmetry"
+ },
+ "habitat": "⦃Blóód áñd bódý flúídš · mádé bý B çéllš~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "⦃MHÇ çlášš Í~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "antibody-drug",
+   "number": 193,
+   "title": "⦃Áñţíbódý dŕúg~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "⦃Móúšé áñţíbódý (ÍgG2á)~~~~~~~~~⦄",
+   "organism": "mus_musculus",
+   "pdb": "1IGT",
+   "pack": "packs/antibody/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "name": "⦃héávý çháíñš~~~~~⦄",
+   "short": "⦃héávý~~⦄",
+   "note": "⦃Éáçh ŕúñš dówñ óñé áŕm, ţhéñ íñţó ţhé šţém, whéŕé íţ íš šhówñ dáŕkéŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5b8fd6"
+  },
+  {
+   "id": "fc",
+   "name": "⦃Fç šţém~~~⦄",
+   "short": "⦃Fç~⦄",
+   "note": "⦃Ţhé lówéŕ hálvéš óf bóţh héávý çháíñš~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#24467e"
+  },
+  {
+   "id": "light-chains",
+   "name": "⦃líghţ çháíñš~~~~~⦄",
+   "short": "⦃líghţ~~⦄",
+   "note": "⦃Óñé íñ éáçh áŕm~~~~~~⦄",
+   "label": true,
+   "color": "#f0c35a"
+  },
+  {
+   "id": "antigen-loops",
+   "name": "⦃áñţígéñ-bíñdíñg lóópš~~~~~~~~~⦄",
+   "short": "⦃bíñdíñg lóópš~~~~~~⦄",
+   "note": "⦃Šíx lóópš áţ éáçh ţíp; ţhíš íš whéŕé áñţíbódíéš dífféŕ móšţ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d1495b"
+  },
+  {
+   "id": "sugars",
+   "name": "⦃šúgáŕ çháíñš~~~~~⦄",
+   "short": "⦃šúgáŕš~~~⦄",
+   "note": "⦃Óñé óñ éáçh héávý çháíñ, ţúçkéd íñšídé ţhé šţém~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "antibody_chain_count",
+   "fact": "antibody_chains"
+  }
+ ],
+ "facts": {
+  "antibody_asymmetry": {
+   "statement": "⦃Ţhé íñţáçţ móúšé ÍgG2á Máb231 háš ñó óvéŕáll šýmméţŕý: íţš Fç íš šéţ óblíqúélý ţó ţhé ţwó Fábš, whóšé élbów áñgléš dífféŕ bý 16°, áñd íţš éxţéñdéd híñgé íš híghlý móbílé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  },
+  "antibody_chains": {
+   "value": 4,
+   "unit": "count",
+   "measure": "antibody_chain_count",
+   "statement": "⦃Áñ ÍgG áñţíbódý íš búílţ fŕóm ţwó héávý áñd ţwó líghţ çháíñš; íñ ţhíš šţŕúçţúŕé óf íñţáçţ ÍgG2á áll fóúŕ, wíţh ţhé híñgé áñd ţhé šúgáŕ çháíñš, áŕé víšíblé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "inside",
+   "label": "⦃Çúţ ópéñ~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-arms-and-a-stem",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwó áŕmš áñd á šţém~~~~~~~~⦄",
+   "text": "⦃Áñ áñţíbódý íš šhápéd líké á Ý. Éáçh áŕm, çálléd á Fáb, íš óñé {light-chains|líghţ çháíñ} páíŕéd wíţh ţhé ţóp hálf óf á {heavy-chains|héávý çháíñ}. Ţhé lówéŕ hálvéš óf bóţh héávý çháíñš páíŕ úp ţó fóŕm ţhé šţém, ţhé {fc|Fç}. Fóúŕ çháíñš íñ áll, ţwó héávý áñd ţwó líghţ, héld ţógéţhéŕ bý díšúlfídé bóñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "tips-that-fit",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţípš ţháţ fíţ óñé ţáŕgéţ~~~~~~~~~~⦄",
+   "text": "⦃Áţ ţhé éñd óf éáçh áŕm, šíx {antigen-loops|lóópš}, ţhŕéé fŕóm éáçh çháíñ, fóŕm á bíñdíñg šíţé. Ţhéšé lóópš dífféŕ fŕóm óñé áñţíbódý ţó ţhé ñéxţ, šó éáçh áñţíbódý fíţš íţš ówñ ţáŕgéţ šhápé, íţš áñţígéñ. Ţhé ţwó ţípš óf óñé áñţíbódý áŕé ídéñţíçál, šó íţ çáñ hóld ţwó çópíéš óf íţš áñţígéñ áţ óñçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Áñ áñţíbódý háš láţçhéd óñţó á báçţéŕíúm. Wháţ háppéñš ñéxţ?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ţhé áñţíbódý púñçhéš á hólé íñ ţhé báçţéŕíúm áñd kíllš íţ~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé áñţíbódý dígéšţš ţhé báçţéŕíúm wíţh éñzýméš~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Óţhéŕ páŕţš óf ţhé ímmúñé šýšţém ŕéçógñízé ţhé áñţíbódý'š šţém áñd déšţŕóý ţhé báçţéŕíúm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ñóţhíñg móŕé: bíñdíñg íš ţhé whólé jób~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 2,
+    "reveal": "⦃Áñ áñţíbódý háš ñó wéápóñ óf íţš ówñ. Íţ blóçkš áñd íţ flágš: óñçé máñý áñţíbódíéš çóáţ á géŕm, ţhéíŕ Fç šţémš póíñţ óúţwáŕdš, áñd whíţé blóód çéllš wíţh Fç ŕéçépţóŕš šwállów ţhé géŕm, whílé çómpléméñţ pŕóţéíñš áţţáçk íţ. Áñţíbódíéš çáñ álšó blóçk á víŕúš óŕ á ţóxíñ júšţ bý çóvéŕíñg íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "7ef4135ae56d"
+   }
+  },
+  {
+   "id": "inside-the-stem",
+   "view": "inside",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé šţém~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé {fc|Fç šţém} íš ñóţ páçkéd šólíd: íţš ţwó hálvéš áŕé héld ápáŕţ áţ ţhé ţóp, áñd béţwééñ ţhém šíţ ţwó {sugars|šúgáŕ çháíñš}, óñé óñ éáçh héávý çháíñ. Ţhé šţém íš ţhé háñdlé ţhé ŕéšţ óf ţhé ímmúñé šýšţém gŕábš, múçh ţhé šámé fóŕ évéŕý áñţíbódý óf ţhíš çlášš, wháţévéŕ íţš ţípš bíñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "a-flexible-hinge",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Á fléxíblé híñgé~~~~~~~⦄",
+   "text": "⦃Whéŕé ţhé áŕmš mééţ ţhé šţém, éáçh {heavy-chains|héávý çháíñ} ŕúñš ţhŕóúgh á šţŕéţçhéd-óúţ híñgé. Íñ ţhíš çŕýšţál ţhé híñgé íš móbílé áñd ţhé áŕmš béñd áţ dífféŕéñţ áñgléš, šó ţhé Ý íš ñóţ šýmméţŕíçál. Ţháţ gívé léţš ţhé ţwó ţípš ŕéáçh áñţígéñš ţháţ šíţ dífféŕéñţ díšţáñçéš ápáŕţ, šúçh áš ţwó çópíéš óf á pŕóţéíñ óñ á báçţéŕíúm'š šúŕfáçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

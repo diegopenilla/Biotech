@@ -1,0 +1,202 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody",
+ "number": 230,
+ "title": "Antikörper",
+ "subtitle": "Ein Y-förmiges Protein, das einen Krankheitserreger packt und ihn zur Zerstörung markiert",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immunsystem"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Dieser Antikörper ist schief: Sein Stiel steht schräg zu den Armen, und die beiden Arme knicken in Ellbogenwinkeln ab, die sich um 16° unterscheiden.",
+  "fact": "antibody_asymmetry"
+ },
+ "habitat": "Blut und Körperflüssigkeiten · gebildet von B-Zellen",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Komplementfaktor C3",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "T-Zell-Rezeptor",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC-Klasse-I-Molekül",
+   "status": "available"
+  },
+  {
+   "id": "antibody-drug",
+   "number": 193,
+   "title": "Therapeutischer Antikörper",
+   "status": "available"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Maus-Antikörper (IgG2a)",
+   "organism": "mus_musculus",
+   "pdb": "1IGT",
+   "pack": "packs/antibody/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "name": "schwere Ketten",
+   "short": "schwer",
+   "note": "Jede läuft durch einen Arm und weiter in den Stiel, wo sie dunkler dargestellt ist",
+   "label": true,
+   "color": "#5b8fd6"
+  },
+  {
+   "id": "fc",
+   "name": "Fc-Stiel",
+   "short": "Fc",
+   "note": "Die unteren Hälften beider schweren Ketten",
+   "label": true,
+   "color": "#24467e"
+  },
+  {
+   "id": "light-chains",
+   "name": "leichte Ketten",
+   "short": "leicht",
+   "note": "Eine in jedem Arm",
+   "label": true,
+   "color": "#f0c35a"
+  },
+  {
+   "id": "antigen-loops",
+   "name": "antigenbindende Schleifen",
+   "short": "Bindeschleifen",
+   "note": "Sechs Schleifen an jeder Spitze; hier unterscheiden sich Antikörper am stärksten",
+   "label": true,
+   "color": "#d1495b"
+  },
+  {
+   "id": "sugars",
+   "name": "Zuckerketten",
+   "short": "Zucker",
+   "note": "Eine an jeder schweren Kette, im Inneren des Stiels",
+   "label": true,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Ketten",
+   "measure": "antibody_chain_count",
+   "fact": "antibody_chains"
+  }
+ ],
+ "facts": {
+  "antibody_asymmetry": {
+   "statement": "Das intakte Maus-IgG2a Mab231 hat keine Gesamtsymmetrie: Sein Fc-Teil steht schräg zu den beiden Fab-Armen, deren Ellbogenwinkel sich um 16° unterscheiden, und seine gestreckte Hinge-Region ist sehr beweglich.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  },
+  "antibody_chains": {
+   "value": 4,
+   "unit": "count",
+   "measure": "antibody_chain_count",
+   "statement": "Ein IgG-Antikörper besteht aus zwei schweren und zwei leichten Ketten; in dieser Struktur eines intakten IgG2a sind alle vier sichtbar, dazu die Hinge-Region und die Zuckerketten.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vorderansicht"
+  },
+  {
+   "id": "inside",
+   "label": "Aufgeschnitten"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-arms-and-a-stem",
+   "view": "front",
+   "lod": 0,
+   "title": "Zwei Arme und ein Stiel",
+   "text": "Ein Antikörper hat die Form eines Y. Jeder Arm, Fab genannt, besteht aus einer {light-chains|leichten Kette}, die mit der oberen Hälfte einer {heavy-chains|schweren Kette} gepaart ist. Die unteren Hälften beider schweren Ketten lagern sich zum Stiel zusammen, dem {fc|Fc-Teil}. Insgesamt sind es vier Ketten, zwei schwere und zwei leichte, verbunden durch Disulfidbrücken."
+  },
+  {
+   "id": "tips-that-fit",
+   "view": "front",
+   "lod": 0,
+   "title": "Spitzen, die zu einem Ziel passen",
+   "text": "Am Ende jedes Arms bilden sechs {antigen-loops|Schleifen}, drei von jeder Kette, eine Bindestelle. Diese Schleifen sind von Antikörper zu Antikörper verschieden, deshalb passt jeder Antikörper zu einer bestimmten Form, seinem Antigen. Die beiden Spitzen eines Antikörpers sind gleich, er kann also zwei Exemplare seines Antigens zugleich festhalten.",
+   "predict": {
+    "question": "Ein Antikörper hat sich an ein Bakterium geheftet. Was passiert als Nächstes?",
+    "options": [
+     "Der Antikörper stanzt ein Loch in das Bakterium und tötet es",
+     "Der Antikörper verdaut das Bakterium mit Enzymen",
+     "Andere Teile des Immunsystems erkennen den Stiel des Antikörpers und zerstören das Bakterium",
+     "Nichts weiter: Binden ist seine ganze Aufgabe"
+    ],
+    "answer": 2,
+    "reveal": "Ein Antikörper hat keine eigene Waffe. Er blockiert und markiert: Wenn viele Antikörper einen Erreger bedecken, zeigen ihre Fc-Stiele nach außen; weiße Blutkörperchen mit Fc-Rezeptoren verschlingen dann den Erreger, und Proteine des Komplementsystems greifen ihn an. Antikörper können ein Virus oder ein Gift auch blockieren, indem sie es einfach bedecken.",
+    "key": "7ef4135ae56d"
+   }
+  },
+  {
+   "id": "inside-the-stem",
+   "view": "inside",
+   "lod": 0,
+   "title": "Im Inneren des Stiels",
+   "text": "Aufgeschnitten zeigt sich: Der {fc|Fc-Stiel} ist nicht massiv. Seine beiden Hälften werden oben auseinandergehalten, und dazwischen liegen zwei {sugars|Zuckerketten}, eine an jeder schweren Kette. Der Stiel ist der Griff, an dem das übrige Immunsystem anpackt, bei allen Antikörpern dieser Klasse fast gleich, egal woran ihre Spitzen binden."
+  },
+  {
+   "id": "a-flexible-hinge",
+   "view": "front",
+   "lod": 0,
+   "title": "Ein bewegliches Gelenk",
+   "text": "Wo die Arme auf den Stiel treffen, läuft jede {heavy-chains|schwere Kette} durch ein gestrecktes Gelenk, die Hinge-Region. In diesem Kristall ist das Gelenk beweglich, und die Arme knicken unterschiedlich stark ab, daher ist das Y nicht symmetrisch. Dieser Spielraum lässt die beiden Spitzen Antigene erreichen, die verschieden weit auseinanderliegen, etwa zwei Kopien eines Proteins auf der Oberfläche eines Bakteriums."
+  }
+ ]
+}
