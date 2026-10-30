@@ -1,0 +1,49 @@
+title: Ecuorina
+subtitle: La proteína de medusa que destella en azul cuando llega el calcio
+habitat: Órganos luminosos en el borde de la medusa Aequorea
+wonder:
+  text: 'Los biólogos introducen ecuorina en las células como alarma de calcio: destella allí donde sube el calcio.'
+variants:
+  aequorea:
+    label: Medusa, cargada y a la espera del calcio
+views:
+  side:
+    label: Lateral
+  back:
+    label: Detrás
+  pocket-slice:
+    label: Corte por el hueco del combustible
+parts:
+  protein:
+    name: ecuorina
+    note: Una cadena de 189 aminoácidos, plegada en cuatro manos EF
+  calcium-loops:
+    name: bucles de unión al calcio
+    short: bucles de Ca²⁺
+    note: Tres bucles de mano EF, cada uno capaz de unir un Ca²⁺
+  coelenterazine:
+    name: coelenterazina
+    note: El combustible, ya unido al oxígeno y esperando en el núcleo
+stats:
+  height:
+    label: Altura
+  coelenterazine_count:
+    label: Coelenterazina
+tour:
+  loaded:
+    title: Cargada y a la espera
+    text: La {protein|ecuorina} es una proteína pequeña y redonda que guarda su combustible, la {coelenterazine}, ya unida a una molécula de oxígeno. Así cargada, permanece a oscuras hasta que llega el calcio.
+  fuel-in-the-core:
+    title: Combustible en el núcleo
+    text: En el corte, la {coelenterazine} aparece en un hueco en el centro, rodeado de cadenas laterales aceitosas y aislado del agua exterior. Las hélices de la {protein|ecuorina} la encierran por todos lados.
+  calcium-trigger:
+    title: El calcio aprieta el gatillo
+    text: En la superficie, tres {calcium-loops} esperan cada uno un ion de calcio. Cuando el calcio se une, la {coelenterazine} reacciona con su oxígeno y desprende CO₂ y un destello de luz azul. En la medusa, la GFP toma esa energía y brilla en verde.
+    predict:
+      question: ¿Cuántos destellos puede dar una molécula de ecuorina antes de recargarse?
+      options:
+      - Uno
+      - Unos diez
+      - Miles, como una enzima
+      - Tantos como iones de calcio haya a su alrededor
+      reveal: 'Uno. La ecuorina no es una enzima que actúa una y otra vez: el destello gasta su coelenterazina y deja atrás el producto usado, la coelenteramida. El calcio solo es el gatillo, no el combustible. Para volver a brillar, la proteína debe tomar coelenterazina nueva y oxígeno.'

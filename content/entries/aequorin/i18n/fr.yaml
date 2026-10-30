@@ -1,0 +1,49 @@
+title: Aequorine
+subtitle: La protéine de méduse qui émet un éclair bleu quand le calcium arrive
+habitat: Organes lumineux au bord de l’ombrelle de la méduse Aequorea
+wonder:
+  text: 'Les biologistes placent de l’aequorine dans les cellules comme alarme à calcium : elle s’allume partout où le calcium monte.'
+variants:
+  aequorea:
+    label: Méduse, chargée et en attente du calcium
+views:
+  side:
+    label: Profil
+  back:
+    label: Arrière
+  pocket-slice:
+    label: Coupe à travers la poche du carburant
+parts:
+  protein:
+    name: aequorine
+    note: Une chaîne de 189 acides aminés, repliée en quatre mains EF
+  calcium-loops:
+    name: boucles de liaison au calcium
+    short: boucles Ca²⁺
+    note: Trois boucles de main EF, chacune capable de fixer un Ca²⁺
+  coelenterazine:
+    name: cœlentérazine
+    note: Le carburant, déjà lié à l’oxygène, qui attend au cœur
+stats:
+  height:
+    label: Hauteur
+  coelenterazine_count:
+    label: Cœlentérazine
+tour:
+  loaded:
+    title: Chargée et en attente
+    text: L’{protein|aequorine} est une petite protéine ronde qui garde son carburant, la {coelenterazine}, déjà liée à une molécule d’oxygène. Ainsi chargée, elle reste éteinte jusqu’à l’arrivée du calcium.
+  fuel-in-the-core:
+    title: Le carburant au cœur
+    text: En coupe, la {coelenterazine} apparaît dans une poche au centre, tapissée de chaînes latérales huileuses et isolée de l’eau extérieure. Les hélices de l’{protein|aequorine} l’enferment de tous les côtés.
+  calcium-trigger:
+    title: Le calcium appuie sur la détente
+    text: En surface, trois {calcium-loops} attendent chacune un ion calcium. Quand le calcium se fixe, la {coelenterazine} réagit avec son oxygène, en libérant du CO₂ et un éclair de lumière bleue. Chez la méduse, la GFP récupère cette énergie et brille en vert à la place.
+    predict:
+      question: Combien d’éclairs une molécule d’aequorine peut-elle produire avant d’être rechargée ?
+      options:
+      - Un seul
+      - Une dizaine
+      - Des milliers, comme une enzyme
+      - Autant qu’il y a d’ions calcium autour
+      reveal: 'Un seul. L’aequorine n’est pas une enzyme qui travaille encore et encore : l’éclair consomme sa cœlentérazine et laisse le produit usé, la cœlentéramide. Le calcium n’est que la détente, pas le carburant. Pour briller de nouveau, la protéine doit reprendre une cœlentérazine neuve et de l’oxygène.'

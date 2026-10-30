@@ -1,0 +1,49 @@
+title: Aequorin
+subtitle: Das Quallenprotein, das blau aufblitzt, wenn Calcium kommt
+habitat: Leuchtorgane am Schirmrand der Qualle Aequorea
+wonder:
+  text: 'Biologen bringen Aequorin als Calcium-Alarm in Zellen: Es blitzt überall dort auf, wo Calcium ansteigt.'
+variants:
+  aequorea:
+    label: Qualle, geladen und wartend auf Calcium
+views:
+  side:
+    label: Seite
+  back:
+    label: Rückseite
+  pocket-slice:
+    label: Schnitt durch die Brennstofftasche
+parts:
+  protein:
+    name: Aequorin
+    note: Eine Kette aus 189 Aminosäuren, gefaltet zu vier EF-Händen
+  calcium-loops:
+    name: calciumbindende Schleifen
+    short: Ca²⁺-Schleifen
+    note: Drei EF-Hand-Schleifen, jede kann ein Ca²⁺ binden
+  coelenterazine:
+    name: Coelenterazin
+    note: Der Brennstoff, schon an Sauerstoff gebunden und im Inneren wartend
+stats:
+  height:
+    label: Höhe
+  coelenterazine_count:
+    label: Coelenterazin
+tour:
+  loaded:
+    title: Geladen und wartend
+    text: '{protein|Aequorin} ist ein kleines, rundes Protein, das seinen Brennstoff hält, {coelenterazine}, schon an ein Sauerstoffmolekül gebunden. So geladen bleibt es dunkel, bis Calcium kommt.'
+  fuel-in-the-core:
+    title: Brennstoff im Inneren
+    text: Aufgeschnitten liegt das {coelenterazine} in einer Tasche in der Mitte, ausgekleidet mit öligen Seitenketten und vom Wasser draußen abgeschirmt. Die Helices des {protein|Aequorins} schließen es von allen Seiten ein.
+  calcium-trigger:
+    title: Calcium drückt den Auslöser
+    text: An der Oberfläche warten drei {calcium-loops|calciumbindende Schleifen} auf je ein Calcium-Ion. Bindet Calcium, reagiert das {coelenterazine} mit seinem Sauerstoff und gibt CO₂ und einen blauen Lichtblitz ab. In der Qualle übernimmt GFP diese Energie und leuchtet stattdessen grün.
+    predict:
+      question: Wie viele Blitze kann ein Aequorin-Molekül geben, bevor es neu geladen wird?
+      options:
+      - Einen
+      - Etwa zehn
+      - Tausende, wie ein Enzym
+      - So viele, wie Calcium-Ionen in der Nähe sind
+      reveal: 'Einen. Aequorin ist kein Enzym, das immer wieder arbeitet: Der Blitz verbraucht sein Coelenterazin und lässt das verbrauchte Produkt, Coelenteramid, zurück. Calcium ist nur der Auslöser, nicht der Brennstoff. Um wieder zu leuchten, muss das Protein frisches Coelenterazin und Sauerstoff aufnehmen.'

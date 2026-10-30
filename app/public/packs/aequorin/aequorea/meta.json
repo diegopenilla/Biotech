@@ -1,0 +1,731 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "aequorin/aequorea",
+ "entry": "aequorin",
+ "variant": "aequorea",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   60.359,
+   23.418,
+   9.528
+  ],
+  "source_rotation": [
+   [
+    0.062886,
+    -0.56987,
+    -0.819325
+   ],
+   [
+    -0.501257,
+    0.691858,
+    -0.519685
+   ],
+   [
+    0.86301,
+    0.443374,
+    -0.242143
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1EJ3",
+  "title": "CRYSTAL STRUCTURE OF AEQUORIN",
+  "organism": "aequorea_aequorea",
+  "method": "x-ray diffraction",
+  "resolution": 2.3,
+  "doi": "10.1038/35012659",
+  "citation_title": "The crystal structure of the photoprotein aequorin at 2.3 A resolution.",
+  "journal": "Nature",
+  "year": 2000,
+  "revision_date": "2024-02-07",
+  "sha256": "1643ee935f389db1f29393b6554eb845ea5ea2938fcf0ce3cc98460147c23156",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1EJ3",
+  "chain_selection": null,
+  "assembly": {
+   "id": "1",
+   "details": "author_defined_assembly",
+   "oligomeric_count": 1
+  },
+  "coarse_chains": []
+ },
+ "roles": [
+  "aequorin",
+  "aequorin_calcium_loop",
+  "coelenterazine"
+ ],
+ "parts": [
+  {
+   "id": "protein",
+   "roles": [
+    "aequorin"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1220,
+   "residues": 151,
+   "centroid": [
+    -0.38,
+    -1.59,
+    0.26
+   ],
+   "radius": 26.05,
+   "aabb": [
+    [
+     -21.2,
+     -23.13,
+     -18.43
+    ],
+    [
+     22.09,
+     18.22,
+     21.91
+    ]
+   ],
+   "anchors": [
+    [
+     -9.31,
+     12.22,
+     -16.97,
+     -0.39,
+     0.29,
+     -0.88
+    ],
+    [
+     -4.74,
+     -10.82,
+     20.27,
+     0.14,
+     -0.66,
+     0.74
+    ],
+    [
+     20.21,
+     9.6,
+     6.19,
+     0.98,
+     0.19,
+     0.08
+    ],
+    [
+     5.65,
+     -20.67,
+     -6.77,
+     0.11,
+     -0.98,
+     -0.14
+    ],
+    [
+     -18.12,
+     -3.41,
+     -0.15,
+     -1.0,
+     0.08,
+     -0.02
+    ],
+    [
+     7.55,
+     0.39,
+     -7.55,
+     0.28,
+     0.0,
+     -0.96
+    ],
+    [
+     0.41,
+     7.12,
+     10.98,
+     0.04,
+     0.23,
+     0.97
+    ],
+    [
+     15.58,
+     -9.69,
+     5.11,
+     0.76,
+     -0.18,
+     0.63
+    ],
+    [
+     -11.61,
+     -19.14,
+     -2.24,
+     -0.28,
+     -0.96,
+     -0.03
+    ],
+    [
+     -7.03,
+     -4.21,
+     -11.66,
+     -0.2,
+     0.06,
+     -0.98
+    ],
+    [
+     -12.68,
+     11.11,
+     2.42,
+     -0.9,
+     0.28,
+     0.34
+    ],
+    [
+     -0.01,
+     -8.19,
+     3.87,
+     0.94,
+     0.23,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "calcium-loops",
+   "roles": [
+    "aequorin_calcium_loop"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 276,
+   "residues": 36,
+   "centroid": [
+    1.5,
+    6.98,
+    -1.02
+   ],
+   "radius": 29.91,
+   "aabb": [
+    [
+     -18.83,
+     -19.31,
+     -19.31
+    ],
+    [
+     19.04,
+     26.46,
+     13.76
+    ]
+   ],
+   "anchors": [
+    [
+     13.25,
+     -17.35,
+     -9.32,
+     0.65,
+     -0.63,
+     -0.41
+    ],
+    [
+     -7.84,
+     23.75,
+     -3.14,
+     -0.17,
+     0.98,
+     -0.13
+    ],
+    [
+     9.06,
+     15.07,
+     10.16,
+     0.4,
+     0.51,
+     0.76
+    ],
+    [
+     -7.84,
+     6.35,
+     8.61,
+     -0.59,
+     0.22,
+     0.78
+    ],
+    [
+     11.78,
+     -9.29,
+     4.04,
+     0.6,
+     -0.4,
+     0.7
+    ],
+    [
+     9.19,
+     -3.39,
+     -11.89,
+     0.46,
+     0.59,
+     -0.66
+    ],
+    [
+     -17.37,
+     12.84,
+     1.38,
+     -0.87,
+     0.28,
+     0.4
+    ],
+    [
+     2.02,
+     15.27,
+     -2.68,
+     0.46,
+     0.75,
+     -0.47
+    ],
+    [
+     6.42,
+     24.82,
+     2.36,
+     0.36,
+     0.89,
+     -0.29
+    ],
+    [
+     -7.0,
+     15.53,
+     3.72,
+     -0.38,
+     0.72,
+     0.58
+    ],
+    [
+     -0.47,
+     15.03,
+     10.63,
+     -0.26,
+     0.37,
+     0.89
+    ],
+    [
+     13.33,
+     -6.16,
+     -4.06,
+     0.86,
+     0.13,
+     -0.49
+    ]
+   ]
+  },
+  {
+   "id": "coelenterazine",
+   "roles": [
+    "coelenterazine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 34,
+   "residues": 1,
+   "centroid": [
+    1.5,
+    0.28,
+    -1.02
+   ],
+   "radius": 9.61,
+   "aabb": [
+    [
+     -3.31,
+     -8.67,
+     -5.55
+    ],
+    [
+     9.3,
+     7.26,
+     5.96
+    ]
+   ],
+   "anchors": [
+    [
+     5.93,
+     0.89,
+     -2.6,
+     0.34,
+     -0.44,
+     -0.83
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "AEQUORIN",
+   "polymer": true,
+   "role": "aequorin",
+   "copy": 0
+  },
+  {
+   "id": "A",
+   "label_id": "C",
+   "entity": "2",
+   "description": "C2-HYDROPEROXY-COELENTERAZINE",
+   "polymer": false,
+   "role": "coelenterazine",
+   "copy": 0
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1530,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 188,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1530,
+  "exposed_atoms": 722,
+  "residues": 188,
+  "chains": 2
+ },
+ "measures": {
+  "height": {
+   "value": 49.6,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 43.3,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -23.1,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 26.5,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 27.6,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "coelenterazine_count": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in coelenterazine"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    0.446,
+    1.662,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.752
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "back",
+   "kind": "elevation",
+   "target": [
+    0.446,
+    1.662,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.752
+   ],
+   "clip": null,
+   "ink": "ink/back.svg"
+  },
+  {
+   "id": "pocket-slice",
+   "kind": "slice",
+   "target": [
+    -0.282,
+    1.039,
+    1.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    52.212,
+    44.88
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ink": "ink/pocket-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    0.446,
+    1.662,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.752
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.064,
+    1.662,
+    -0.064
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    47.393
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    1.662,
+    1.303
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    44.516
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    1.079,
+    1.662,
+    1.079
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.848
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    0.446,
+    1.662,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.752
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.064,
+    1.662,
+    -0.064
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    47.393
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    1.662,
+    1.303
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    44.516
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    1.079,
+    1.662,
+    1.079
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    53.557,
+    46.848
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/back.svg": "610486f2782e8b2af28d038c212b93914c5c6629450a53a963090be680b99ddb",
+  "ink/orbit-0.svg": "d3d297bcfb73fff6f3388ac6e2b33aaae96675da9bc94d23061eb0fd788c3796",
+  "ink/orbit-1.svg": "f59cf8530fa8336e53d67d5a6fd475e841a18834d786224047927c719c9fc061",
+  "ink/orbit-2.svg": "6da04054e3ce2e60cf2a3aaf81b49ae68645f416b462d46fd68af363eee53c5e",
+  "ink/orbit-3.svg": "a8a12bb8de5583e50bc64fcd554f6526de167051e96735901b458c329e1e6767",
+  "ink/orbit-4.svg": "488bb4f393707d436d0f51c37c6f83f5e5c9c9ca08af27466edb9bf894780c99",
+  "ink/orbit-5.svg": "3162da261fed20394fe571d9deb1b452187fa1cda28d7362ac99ceb8e8baa912",
+  "ink/orbit-6.svg": "252d9f54e5dc582c7a4961ace3e80805f9bfed50281dc01e4588fd4e6f3e763f",
+  "ink/orbit-7.svg": "d8a907b5cf61067999ac10a7980977dcce7ee03530989a08ab0f919fc3fed6c5",
+  "ink/pocket-slice.svg": "954592380d4f861e6421a2f0731ad817efcd08fd79ccee1cbdc0425abc807dab",
+  "ink/side.svg": "a876e5a2c315e818c14621c33ed6fb1e7a8b68f86e56f75758dd193f18b8f994",
+  "l0.spk": "c10b5f776c9951d3d602463d74dd6de7d9a0ce1ed89ad2cfc4da2a089deda28d",
+  "l1.spk": "6d79f37394e45044dc70406235aadc044e314e65d2a306b54da1b78f4b0c177b"
+ }
+}
