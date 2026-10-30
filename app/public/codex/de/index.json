@@ -96,7 +96,11 @@
    "active_site_lining": "#9fc6dc",
    "metal_histidine": "#2f7d6b",
    "proton_shuttle": "#d0603a",
-   "zinc": "#6b4fb3"
+   "zinc": "#6b4fb3",
+   "copper": "#c0622b",
+   "hemocyanin_domain_1": "#c8b6e2",
+   "hemocyanin_domain_2": "#f0d58c",
+   "hemocyanin_domain_3": "#a9cdb0"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -152,7 +156,11 @@
    "active_site_lining": "Aminosäuren, die das aktive Zentrum auskleiden",
    "metal_histidine": "Histidine, die ein Metall-Ion halten",
    "proton_shuttle": "Protonen-Shuttle (Histidin 64)",
-   "zinc": "Zink-Ion"
+   "zinc": "Zink-Ion",
+   "copper": "Kupfer-Ionen",
+   "hemocyanin_domain_1": "Hämocyanin, erste Domäne",
+   "hemocyanin_domain_2": "Hämocyanin, zweite Domäne (Kupferzentrum)",
+   "hemocyanin_domain_3": "Hämocyanin, dritte Domäne"
   }
  },
  "entries": [
@@ -1501,18 +1509,22 @@
    "id": "hemocyanin",
    "number": 26,
    "title": "Hämocyanin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-2"
     ],
     "campbell-12e": [
+     "5",
+     "33",
      "42"
     ]
-   }
+   },
+   "thumbnail": "packs/hemocyanin/horseshoe-crab/ink/side.svg"
   },
   {
    "id": "antibody",

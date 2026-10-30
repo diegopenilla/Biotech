@@ -1,0 +1,218 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hemocyanin",
+ "number": 26,
+ "title": "Hemocyanin",
+ "subtitle": "A copper protein that carries oxygen for many arthropods and molluscs",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "In the horseshoe crab, 48 subunits like this one build a single giant of 3.5 million daltons.",
+  "fact": "limulus_hemocyanin_giant"
+ },
+ "habitat": "Hemolymph (blood) of the Atlantic horseshoe crab",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horseshoe-crab",
+ "variants": [
+  {
+   "id": "horseshoe-crab",
+   "label": "Horseshoe crab, with oxygen",
+   "organism": "limulus_polyphemus",
+   "pdb": "1NOL",
+   "pack": "packs/hemocyanin/horseshoe-crab/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "domain-1",
+   "name": "first domain",
+   "short": null,
+   "note": "Mostly helices",
+   "label": true,
+   "color": "#c8b6e2"
+  },
+  {
+   "id": "domain-2",
+   "name": "second domain",
+   "short": null,
+   "note": "Holds the two copper ions",
+   "label": true,
+   "color": "#f0d58c"
+  },
+  {
+   "id": "domain-3",
+   "name": "third domain",
+   "short": null,
+   "note": "Mostly β strands",
+   "label": true,
+   "color": "#a9cdb0"
+  },
+  {
+   "id": "copper-histidines",
+   "name": "copper histidines",
+   "short": "6 His",
+   "note": "Six histidines, three for each copper ion",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "copper",
+   "name": "copper ions",
+   "short": null,
+   "note": "Two Cu ions, 3.6 Å apart with O₂ bound",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Held between the two copper ions",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "calcium",
+   "name": "calcium ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "nitrate",
+   "name": "nitrate ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "copper_ions",
+   "label": "Copper ions",
+   "measure": "copper_ions",
+   "fact": "hemocyanin_copper_site"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "O₂ bound",
+   "measure": "oxygen_bound",
+   "fact": "hemocyanin_oxygen"
+  }
+ ],
+ "facts": {
+  "hemocyanin_copper_site": {
+   "value": 2,
+   "unit": "count",
+   "measure": "copper_ions",
+   "statement": "The oxygen-binding site of horseshoe crab (Limulus) subunit II hemocyanin holds two copper ions, each bound by three histidines; without oxygen they are 4.6 Å apart.",
+   "source": {
+    "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
+    "doi": "10.1002/pro.5560020411",
+    "pmid": 8518732
+   }
+  },
+  "hemocyanin_oxygen": {
+   "value": 1,
+   "unit": "count",
+   "measure": "oxygen_bound",
+   "statement": "In oxygenated Limulus subunit II hemocyanin, one O₂ molecule binds symmetrically between the two copper ions of the second domain, which are then 3.6 ± 0.2 Å apart: about 1 Å closer than without oxygen.",
+   "source": {
+    "citation": "Magnus KA, Hazes B, Ton-That H, Bonaventura C, Bonaventura J, Hol WG (1994) Crystallographic analysis of oxygenated and deoxygenated states of arthropod hemocyanin shows unusual differences. Proteins 19:302–309.",
+    "doi": "10.1002/prot.340190405",
+    "pmid": 7984626
+   }
+  },
+  "limulus_hemocyanin_giant": {
+   "statement": "Horseshoe crab (Limulus polyphemus) hemocyanin is among the largest respiratory proteins found in nature, 3.5 MDa: 48 subunits arranged as eight hexamers, with highly cooperative oxygen binding.",
+   "source": {
+    "citation": "Martin AG, Depoix F, Stohr M, Meissner U, Hagner-Holler S, Hammouti K, Burmester T, Heyd J, Wriggers W, Markl J (2007) Limulus polyphemus hemocyanin: 10 Å cryo-EM structure, sequence analysis, molecular modelling and rigid-body fitting reveal the interfaces between the eight hexamers. J Mol Biol 366:1332–1350.",
+    "doi": "10.1016/j.jmb.2006.11.075",
+    "pmid": 17207812
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "copper-slice",
+   "label": "Slice through the copper site"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "One subunit, three domains",
+   "text": "This is one subunit of the oxygen carrier of the Atlantic horseshoe crab. Its single chain folds into three domains: the {domain-1}, the {domain-2}, which holds the oxygen-binding site, and the {domain-3}. There is no heme anywhere in it.",
+   "predict": {
+    "question": "The horseshoe crab carries O₂ with hemocyanin, not hemoglobin. What colour is its blood when it is full of oxygen?",
+    "options": [
+     "Red, like ours",
+     "Blue",
+     "Green",
+     "Colourless"
+    ],
+    "answer": 1,
+    "reveal": "Blue. Hemocyanin binds O₂ between two copper ions, not on a heme iron, and the copper–oxygen site gives oxygen-rich blood a blue colour. Without oxygen it is almost colourless. Our blood is red because of the iron-holding heme groups in hemoglobin.",
+    "key": "979f6f3f6109"
+   }
+  },
+  {
+   "id": "copper-site",
+   "view": "copper-slice",
+   "lod": 0,
+   "title": "Two coppers, one O₂",
+   "text": "Sliced open through the second domain: two {copper|copper ions}, each held by three {copper-histidines|histidines}, grip one {oxygen|O₂ molecule} between them. When O₂ binds, the two coppers move about 1 Å closer together, to 3.6 Å apart."
+  },
+  {
+   "id": "giant",
+   "view": "side",
+   "lod": 0,
+   "title": "Built into a giant",
+   "text": "In the crab's blood, 48 of these subunits join, in groups of six, into one giant molecule. Like hemoglobin's four chains they work as a team: once some subunits take up O₂, the others take it up more readily, so the giant loads oxygen at the gills and unloads it in the tissues."
+  }
+ ]
+}

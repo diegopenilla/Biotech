@@ -1,0 +1,62 @@
+title: Hemocianina
+subtitle: Uma proteína com cobre que transporta oxigênio em muitos artrópodes e moluscos
+habitat: Hemolinfa (sangue) do caranguejo-ferradura do Atlântico
+wonder:
+  text: No caranguejo-ferradura, 48 subunidades como esta formam um único gigante de 3,5 milhões de daltons.
+variants:
+  horseshoe-crab:
+    label: Caranguejo-ferradura, com oxigênio
+views:
+  side:
+    label: Lateral
+  copper-slice:
+    label: Corte pelo sítio do cobre
+parts:
+  domain-1:
+    name: primeiro domínio
+    note: Principalmente hélices
+  domain-2:
+    name: segundo domínio
+    note: Prende os dois íons de cobre
+  domain-3:
+    name: terceiro domínio
+    note: Principalmente fitas β
+  copper-histidines:
+    name: histidinas do cobre
+    short: 6 His
+    note: Seis histidinas, três para cada íon de cobre
+  copper:
+    name: íons de cobre
+    note: Dois íons Cu, a 3,6 Å um do outro com o O₂ ligado
+  oxygen:
+    name: O₂
+    note: Preso entre os dois íons de cobre
+  calcium:
+    name: íon cálcio
+  nitrate:
+    name: íon nitrato
+stats:
+  height:
+    label: Altura
+  copper_ions:
+    label: Íons de cobre
+  oxygen_bound:
+    label: O₂ ligado
+tour:
+  three-domains:
+    title: Uma subunidade, três domínios
+    text: 'Esta é uma subunidade do transportador de oxigênio do caranguejo-ferradura do Atlântico. Sua única cadeia se dobra em três domínios: o {domain-1}, o {domain-2}, que abriga o sítio de ligação do oxigênio, e o {domain-3}. Não há nenhum grupo heme nela.'
+    predict:
+      question: O caranguejo-ferradura transporta O₂ com hemocianina, não com hemoglobina. De que cor é o sangue dele quando está cheio de oxigênio?
+      options:
+      - Vermelho, como o nosso
+      - Azul
+      - Verde
+      - Incolor
+      reveal: Azul. A hemocianina liga o O₂ entre dois íons de cobre, não no ferro de um heme, e o sítio de cobre e oxigênio dá ao sangue oxigenado uma cor azul. Sem oxigênio, ele é quase incolor. O nosso sangue é vermelho por causa dos grupos heme, com ferro, da hemoglobina.
+  copper-site:
+    title: Dois cobres, um O₂
+    text: 'Corte pelo segundo domínio: dois {copper|íons de cobre}, cada um preso por três {copper-histidines|histidinas}, seguram uma {oxygen|molécula de O₂} entre eles. Quando o O₂ se liga, os dois cobres se aproximam cerca de 1 Å, ficando a 3,6 Å um do outro.'
+  giant:
+    title: Unidas num gigante
+    text: 'No sangue do caranguejo, 48 dessas subunidades se juntam, em grupos de seis, numa única molécula gigante. Como as quatro cadeias da hemoglobina, elas trabalham em equipe: quando algumas subunidades pegam O₂, as outras o pegam com mais facilidade, então o gigante carrega oxigênio nas brânquias e o descarrega nos tecidos.'
