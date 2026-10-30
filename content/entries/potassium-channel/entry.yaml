@@ -25,7 +25,7 @@ parts:
 stats:
   - { label: "Height", measure: height, unit: nm }
   - { label: "Width", measure: width, unit: nm }
-  - { label: "Subunits", measure: subunits, fact: kcsa_four_subunits }
+  - { id: subunits, label: "Subunits", measure: kcsa_subunits, fact: kcsa_four_subunits }
 
 default_view: side
 tour:
