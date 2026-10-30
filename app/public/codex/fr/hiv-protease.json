@@ -1,0 +1,192 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hiv-protease",
+ "number": 123,
+ "title": "Protéase du VIH",
+ "subtitle": "L’enzyme dont le VIH a besoin pour découper ses protéines en pièces utiles",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Cet inhibiteur a été conçu pour chasser de l’enzyme une molécule d’eau bien précise et prendre sa place.",
+  "fact": "hiv_protease_cyclic_urea"
+ },
+ "habitat": "Dans les nouvelles particules de VIH · fabriquée dans des cellules humaines infectées",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "Chymotrypsine",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "Aspartate transcarbamylase",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hiv1",
+ "variants": [
+  {
+   "id": "hiv1",
+   "label": "VIH-1, avec un inhibiteur conçu sur mesure",
+   "organism": "human_immunodeficiency_virus_1",
+   "pdb": "1HVR",
+   "pack": "packs/hiv-protease/hiv1/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-a",
+   "name": "chaîne A",
+   "short": null,
+   "note": "L’une des deux chaînes identiques, de 99 acides aminés chacune",
+   "label": true,
+   "color": "#9cc3dc"
+  },
+  {
+   "id": "chain-b",
+   "name": "chaîne B",
+   "short": null,
+   "note": "La chaîne partenaire, identique",
+   "label": true,
+   "color": "#cdb8e0"
+  },
+  {
+   "id": "flaps",
+   "name": "volets",
+   "short": null,
+   "note": "Deux boucles souples, une par chaîne, qui se referment sur le site actif",
+   "label": true,
+   "color": "#3c8f7c"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "aspartates catalytiques",
+   "short": "Asp25",
+   "note": "L’aspartate 25 de chaque chaîne : ensemble, ils se servent d’une molécule d’eau pour couper une chaîne protéique",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "inhibitor",
+   "name": "inhibiteur",
+   "short": null,
+   "note": "Un candidat médicament conçu à partir de la structure de l’enzyme ; il remplit le site actif et ne peut pas être coupé",
+   "label": true,
+   "color": "#f2c12e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "protease_chains",
+   "label": "Chaînes",
+   "measure": "protease_chains",
+   "fact": "hiv_protease_dimer"
+  },
+  {
+   "id": "inhibitor_bound",
+   "label": "Inhibiteur fixé",
+   "measure": "inhibitor_bound"
+  }
+ ],
+ "facts": {
+  "hiv_protease_cyclic_urea": {
+   "statement": "Ces inhibiteurs non peptidiques de la protéase du VIH, de type urée cyclique, ont été conçus pour que l’oxygène du carbonyle de l’urée déplace une molécule d’eau structurale clé et imite ses liaisons hydrogène ; des structures aux rayons X ont confirmé cette conception.",
+   "source": {
+    "citation": "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384.",
+    "doi": "10.1126/science.8278812",
+    "pmid": 8278812
+   }
+  },
+  "hiv_protease_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "protease_chains",
+   "statement": "La protéase active du VIH-1 est un dimère de deux sous-unités identiques de 99 acides aminés chacune.",
+   "source": {
+    "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
+    "doi": "10.1126/science.2548279",
+    "pmid": 2548279
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De face"
+  },
+  {
+   "id": "top",
+   "label": "Vue de dessus"
+  },
+  {
+   "id": "tunnel-slice",
+   "label": "Coupe à travers le site actif"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-chains",
+   "view": "front",
+   "lod": 0,
+   "title": "Deux chaînes, un site actif",
+   "text": "La protéase du VIH, ce sont deux chaînes identiques, la {chain-a} et la {chain-b}, de 99 acides aminés chacune. Ensemble, elles forment un seul site actif, un tunnel qui la traverse en son milieu, et chaque chaîne y apporte un aspartate : les deux {catalytic-aspartates}. Dans ce cristal, un {inhibitor} remplit le tunnel."
+  },
+  {
+   "id": "jammed",
+   "view": "tunnel-slice",
+   "lod": 0,
+   "title": "Bloquée",
+   "text": "Ouverte par une coupe à travers le tunnel : les deux {flaps} se rabattent sur l’{inhibitor} et le tiennent par le haut, tandis que les {catalytic-aspartates} se trouvent juste en dessous. Des chimistes ont conçu cette molécule à partir de la structure 3D de l’enzyme. Elle s’y emboîte parfaitement, mais elle n’a aucune liaison peptidique que la protéase puisse couper : l’enzyme reste bloquée."
+  },
+  {
+   "id": "why-block-it",
+   "view": "top",
+   "lod": 0,
+   "title": "Pourquoi la bloquer ?",
+   "text": "Vus de dessus, les {flaps} ferment le tunnel comme un couvercle. Le VIH fabrique ses protéines attachées bout à bout en longues chaînes, et cette protéase les sépare en les coupant. C’est une enzyme du virus lui-même, fabriquée à partir de ses propres gènes.",
+   "predict": {
+    "question": "Un médicament bloque la protéase du VIH. Que devient le virus ?",
+    "options": [
+     "Ses gènes sont détruits",
+     "De nouvelles particules se forment encore, mais restent immatures et ne peuvent pas infecter de cellules",
+     "Toutes les cellules infectées meurent d’un coup",
+     "Rien : un médicament ne peut pas freiner un virus"
+    ],
+    "answer": 1,
+    "reveal": "Elles restent immatures. Si ses longues chaînes protéiques ne sont pas coupées, une nouvelle particule virale ne peut pas infecter d’autres cellules. Des chercheurs l’ont montré en remplaçant un seul acide aminé de la protéase, l’aspartate 25, par une asparagine : l’enzyme ne fonctionnait plus, et les particules produites n’étaient pas infectieuses. Les inhibiteurs de protéase font aujourd’hui partie du traitement du VIH.",
+    "key": "4d3a4a4788e5"
+   }
+  }
+ ]
+}

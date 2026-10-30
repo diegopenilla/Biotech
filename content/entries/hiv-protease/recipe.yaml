@@ -1,0 +1,44 @@
+entry: hiv-protease
+
+variants:
+  # HIV-1 protease with the cyclic-urea inhibitor XK263 in its active site (Lam et al. 1994,
+  # 1.8 Å), deposited whole: the dimer of two identical 99-residue chains plus one inhibitor.
+  # Cys67 is deposited oxidised (CSO), as part of the chain.
+  - { id: hiv1, pdb: 1HVR, organism: human_immunodeficiency_virus_1, lineage: viral }
+
+roles:
+  - { entity: 'protease', role: protease_monomer }
+  - { ligand: [XK2], role: enzyme_inhibitor }
+
+# Both chains are one entity; the parts colour them apart. Flaps: residues 43–58 of each
+# chain; the catalytic Asp25 of each chain meet at the bottom of the active site.
+parts:
+  - { id: chain-a, any: [{ chains: [A], residues: [1, 24] }, { chains: [A], residues: [26, 42] },
+                         { chains: [A], residues: [59, 99] }] }
+  - { id: chain-b, any: [{ chains: [B], residues: [1, 24] }, { chains: [B], residues: [26, 42] },
+                         { chains: [B], residues: [59, 99] }], role: protease_partner_monomer }
+  - { id: flaps, roles: [protease_monomer], residues: [43, 58], role: protease_flap }
+  - { id: catalytic-aspartates, roles: [protease_monomer], residues: [25, 25], role: catalytic_aspartate }
+  - { id: inhibitor, roles: [enzyme_inhibitor] }
+
+# Origin at the centroid; +Y up the twofold axis, from the two aspartates to the flaps.
+frame:
+  strategy: principal
+  up_from: [catalytic-aspartates]
+  up_toward: [flaps]
+
+measures:
+  protease_chains: { count_instances: [chain-a, chain-b] }
+  inhibitor_bound: { count_instances: inhibitor }
+
+# Chain A lies towards -X and chain B towards +X; the active-site tunnel runs along Z. The front
+# view turns a little off the tunnel axis: straight down the see-through tunnel, the ink outline
+# falls just short of the silhouette check (IoU 0.968 < 0.97; 0.975 from here).
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0.2, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # Cut across the tunnel through the inhibitor (z from -6.2 to 6.2), just in front of the two
+  # aspartates (z from -1.6 to 1.6), so both stay whole below the cut inhibitor.
+  - { id: tunnel-slice, label: "Slice through the active site", kind: slice, normal: [0, 0, 1], through: { y: 1.8 }, depth: 30 }
+
+orbit: { steps: 8 }

@@ -1,0 +1,57 @@
+title: Proteasa del VIH
+subtitle: La enzima que el VIH necesita para cortar sus proteínas en piezas útiles
+habitat: Dentro de las nuevas partículas del VIH · se fabrica en células humanas infectadas
+wonder:
+  text: Este inhibidor se diseñó para expulsar de la enzima una molécula de agua concreta y ocupar su lugar.
+variants:
+  hiv1:
+    label: VIH-1, con un inhibidor diseñado
+views:
+  front:
+    label: De frente
+  top:
+    label: Desde arriba
+  tunnel-slice:
+    label: Corte por el sitio activo
+parts:
+  chain-a:
+    name: cadena A
+    note: Una de dos cadenas idénticas, de 99 aminoácidos cada una
+  chain-b:
+    name: cadena B
+    note: La cadena compañera, idéntica
+  flaps:
+    name: solapas
+    note: Dos lazos flexibles, uno de cada cadena, que se cierran sobre el sitio activo
+  catalytic-aspartates:
+    name: aspartatos catalíticos
+    short: Asp25
+    note: 'El aspartato 25 de cada cadena: juntos usan una molécula de agua para cortar una cadena de proteína'
+  inhibitor:
+    name: inhibidor
+    note: Un candidato a fármaco diseñado a partir de la estructura de la enzima; llena el sitio activo y no se puede cortar
+stats:
+  height:
+    label: Altura
+  protease_chains:
+    label: Cadenas
+  inhibitor_bound:
+    label: Inhibidor unido
+tour:
+  two-chains:
+    title: Dos cadenas, un sitio activo
+    text: 'La proteasa del VIH son dos cadenas idénticas, la {chain-a} y la {chain-b}, de 99 aminoácidos cada una. Juntas forman un único sitio activo, un túnel que la atraviesa por el medio, y cada cadena aporta un aspartato: los dos {catalytic-aspartates}. En este cristal, un {inhibitor} llena el túnel.'
+  jammed:
+    title: Atascada
+    text: 'Abierta por un corte a través del túnel: las dos {flaps} se pliegan sobre el {inhibitor} y lo sujetan desde arriba, mientras los {catalytic-aspartates} quedan justo debajo. Unos químicos diseñaron esta molécula a partir de la estructura 3D de la enzima. Encaja muy bien, pero no tiene ningún enlace peptídico que la proteasa pueda cortar, así que la enzima queda atascada.'
+  why-block-it:
+    title: ¿Por qué bloquearla?
+    text: Desde arriba, las {flaps} cierran el túnel como una tapa. El VIH fabrica sus proteínas unidas una tras otra en largas cadenas, y esta proteasa las separa cortándolas. Es una enzima del propio virus, fabricada a partir de sus propios genes.
+    predict:
+      question: Un fármaco bloquea la proteasa del VIH. ¿Qué le pasa al virus?
+      options:
+      - Sus genes se destruyen
+      - Se siguen formando partículas nuevas, pero quedan inmaduras y no pueden infectar células
+      - Todas las células infectadas mueren de golpe
+      - 'Nada: los fármacos no pueden frenar a un virus'
+      reveal: 'Quedan inmaduras. Si sus largas cadenas de proteína no se cortan, una partícula nueva no puede infectar otras células. Unos investigadores lo demostraron cambiando un solo aminoácido de la proteasa, el aspartato 25, por asparagina: la enzima dejó de funcionar y las partículas que se formaban no eran infecciosas. Hoy los inhibidores de la proteasa forman parte del tratamiento contra el VIH.'

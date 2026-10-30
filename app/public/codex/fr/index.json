@@ -103,7 +103,11 @@
    "atcase_catalytic": "#5f93cc",
    "atcase_catalytic_lower": "#a8c6e6",
    "atcase_regulatory": "#93c47d",
-   "substrate_mimic": "#f5a524"
+   "substrate_mimic": "#f5a524",
+   "protease_monomer": "#9cc3dc",
+   "protease_partner_monomer": "#cdb8e0",
+   "protease_flap": "#3c8f7c",
+   "enzyme_inhibitor": "#f2c12e"
   },
   "labels": {
    "f1_alpha": "Sous-unités α de F1 (non catalytiques)",
@@ -166,7 +170,11 @@
    "atcase_catalytic": "Chaînes catalytiques (trimère supérieur)",
    "atcase_catalytic_lower": "Chaînes catalytiques (trimère inférieur)",
    "atcase_regulatory": "Chaînes régulatrices",
-   "substrate_mimic": "Analogue de substrat (PALA)"
+   "substrate_mimic": "Analogue de substrat (PALA)",
+   "protease_monomer": "Chaîne de la protéase",
+   "protease_partner_monomer": "Chaîne partenaire de la protéase",
+   "protease_flap": "Volets",
+   "enzyme_inhibitor": "Inhibiteur (candidat médicament)"
   }
  },
  "entries": [
@@ -674,7 +682,7 @@
    "id": "hiv-protease",
    "number": 123,
    "title": "Protéase du VIH",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "3"
@@ -683,9 +691,11 @@
      "HS-LS1-1"
     ],
     "campbell-12e": [
-     "8"
+     "8",
+     "19"
     ]
-   }
+   },
+   "thumbnail": "packs/hiv-protease/hiv1/ink/front.svg"
   },
   {
    "id": "light-harvesting-complex",

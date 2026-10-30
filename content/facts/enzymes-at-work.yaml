@@ -67,3 +67,28 @@ facts:
       citation: "Jin L, Stec B, Lipscomb WN, Kantrowitz ER (1999) Insights into the mechanisms of catalysis and heterotropic regulation of Escherichia coli aspartate transcarbamoylase based upon a structure of the enzyme complexed with the bisubstrate analogue N-phosphonacetyl-L-aspartate at 2.1 Å. Proteins 37:729–742."
       doi: "10.1002/(SICI)1097-0134(19991201)37:4<729::AID-PROT21>3.0.CO;2-F"
       pmid: 10651286
+
+  # --- HIV protease ---------------------------------------------------------------------
+  hiv_protease_cyclic_urea:
+    statement: "These nonpeptide cyclic-urea inhibitors of HIV protease were designed so that the urea's carbonyl oxygen displaces a key structural water molecule and mimics its hydrogen bonds; X-ray structures confirmed the design."
+    source:
+      citation: "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384."
+      doi: "10.1126/science.8278812"
+      pmid: 8278812
+
+  hiv_protease_dimer:
+    value: 2
+    unit: count
+    measure: protease_chains
+    statement: "Active HIV-1 protease is a dimer of two identical subunits of 99 amino acids each."
+    source:
+      citation: "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621."
+      doi: "10.1126/science.2548279"
+      pmid: 2548279
+
+  hiv_protease_essential:
+    statement: "Replacing aspartate 25 of HIV protease with asparagine abolished its activity; virus particles made with the mutant protease kept their uncut Gag precursor and could not infect cells."
+    source:
+      citation: "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690."
+      doi: "10.1073/pnas.85.13.4686"
+      pmid: 3290901

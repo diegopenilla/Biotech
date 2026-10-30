@@ -1,0 +1,234 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.enzyme.label",
+   "types.protein-structure.label",
+   "variants.hiv1.label",
+   "views.front.label",
+   "views.top.label",
+   "views.tunnel-slice.label",
+   "parts.chain-a.name",
+   "parts.chain-a.note",
+   "parts.chain-b.name",
+   "parts.chain-b.note",
+   "parts.flaps.name",
+   "parts.flaps.note",
+   "parts.catalytic-aspartates.name",
+   "parts.catalytic-aspartates.short",
+   "parts.catalytic-aspartates.note",
+   "parts.inhibitor.name",
+   "parts.inhibitor.note",
+   "stats.height.label",
+   "stats.protease_chains.label",
+   "stats.inhibitor_bound.label",
+   "tour.two-chains.title",
+   "tour.two-chains.text",
+   "tour.jammed.title",
+   "tour.jammed.text",
+   "tour.why-block-it.title",
+   "tour.why-block-it.text",
+   "tour.why-block-it.predict.question",
+   "tour.why-block-it.predict.options.0",
+   "tour.why-block-it.predict.options.1",
+   "tour.why-block-it.predict.options.2",
+   "tour.why-block-it.predict.options.3",
+   "tour.why-block-it.predict.reveal",
+   "facts.hiv_protease_cyclic_urea.statement",
+   "facts.hiv_protease_dimer.statement",
+   "related.chymotrypsin.title",
+   "related.aspartate-transcarbamoylase.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "hiv-protease",
+ "number": 123,
+ "title": "⦃HÍV pŕóţéášé~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé HÍV ñéédš ţó çúţ íţš pŕóţéíñš íñţó wóŕkíñg páŕţš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "enzyme",
+   "label": "⦃Éñzýmé~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš íñhíbíţóŕ wáš déšígñéd ţó púšh óñé páŕţíçúláŕ wáţéŕ móléçúlé óúţ óf ţhé éñzýmé áñd ţáké íţš pláçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "hiv_protease_cyclic_urea"
+ },
+ "habitat": "⦃Íñšídé ñéw HÍV páŕţíçléš · mádé íñ íñféçţéd húmáñ çéllš~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "chymotrypsin",
+   "number": 121,
+   "title": "⦃Çhýmóţŕýpšíñ~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "aspartate-transcarbamoylase",
+   "number": 122,
+   "title": "⦃Ášpáŕţáţé ţŕáñšçáŕbámóýlášé~~~~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hiv1",
+ "variants": [
+  {
+   "id": "hiv1",
+   "label": "⦃HÍV-1, hóldíñg á déšígñéd íñhíbíţóŕ~~~~~~~~~~~~~~⦄",
+   "organism": "human_immunodeficiency_virus_1",
+   "pdb": "1HVR",
+   "pack": "packs/hiv-protease/hiv1/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chain-a",
+   "name": "⦃çháíñ Á~~~⦄",
+   "short": null,
+   "note": "⦃Óñé óf ţwó ídéñţíçál çháíñš, 99 ámíñó áçídš éáçh~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9cc3dc"
+  },
+  {
+   "id": "chain-b",
+   "name": "⦃çháíñ B~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ídéñţíçál páŕţñéŕ çháíñ~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#cdb8e0"
+  },
+  {
+   "id": "flaps",
+   "name": "⦃flápš~~⦄",
+   "short": null,
+   "note": "⦃Ţwó fléxíblé lóópš, óñé fŕóm éáçh çháíñ, ţháţ çlóšé óvéŕ ţhé áçţívé šíţé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3c8f7c"
+  },
+  {
+   "id": "catalytic-aspartates",
+   "name": "⦃çáţálýţíç ášpáŕţáţéš~~~~~~~~⦄",
+   "short": "⦃Ášp25~~⦄",
+   "note": "⦃Ášpáŕţáţé 25 óf éáçh çháíñ: ţógéţhéŕ ţhéý úšé á wáţéŕ móléçúlé ţó çúţ á pŕóţéíñ çháíñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c22f6c"
+  },
+  {
+   "id": "inhibitor",
+   "name": "⦃íñhíbíţóŕ~~~~⦄",
+   "short": null,
+   "note": "⦃Á dŕúg çáñdídáţé déšígñéd fŕóm ţhé éñzýmé'š šţŕúçţúŕé; íţ fíllš ţhé áçţívé šíţé áñd çáññóţ bé çúţ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2c12e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "protease_chains",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "protease_chains",
+   "fact": "hiv_protease_dimer"
+  },
+  {
+   "id": "inhibitor_bound",
+   "label": "⦃Íñhíbíţóŕ bóúñd~~~~~~⦄",
+   "measure": "inhibitor_bound"
+  }
+ ],
+ "facts": {
+  "hiv_protease_cyclic_urea": {
+   "statement": "⦃Ţhéšé ñóñpépţídé çýçlíç-úŕéá íñhíbíţóŕš óf HÍV pŕóţéášé wéŕé déšígñéd šó ţháţ ţhé úŕéá'š çáŕbóñýl óxýgéñ díšpláçéš á kéý šţŕúçţúŕál wáţéŕ móléçúlé áñd mímíçš íţš hýdŕógéñ bóñdš; X-ŕáý šţŕúçţúŕéš çóñfíŕméd ţhé déšígñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lam PYS, Jadhav PK, Eyermann CJ, Hodge CN, Ru Y, Bacheler LT, Meek JL, Otto MJ, Rayner MM, Wong YN, Chang CH, Weber PC, Jackson DA, Sharpe TR, Erickson-Viitanen S (1994) Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. Science 263:380–384.",
+    "doi": "10.1126/science.8278812",
+    "pmid": 8278812
+   }
+  },
+  "hiv_protease_dimer": {
+   "value": 2,
+   "unit": "count",
+   "measure": "protease_chains",
+   "statement": "⦃Áçţívé HÍV-1 pŕóţéášé íš á díméŕ óf ţwó ídéñţíçál šúbúñíţš óf 99 ámíñó áçídš éáçh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
+    "doi": "10.1126/science.2548279",
+    "pmid": 2548279
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "tunnel-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé áçţívé šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-chains",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţwó çháíñš, óñé áçţívé šíţé~~~~~~~~~~~⦄",
+   "text": "⦃HÍV pŕóţéášé íš ţwó ídéñţíçál çháíñš, {chain-a} áñd {chain-b}, óf 99 ámíñó áçídš éáçh. Ţógéţhéŕ ţhéý búíld á šíñglé áçţívé šíţé, á ţúññél ţhŕóúgh ţhé míddlé, áñd éáçh çháíñ gívéš íţ óñé ášpáŕţáţé: ţhé ţwó {catalytic-aspartates}. Íñ ţhíš çŕýšţál áñ {inhibitor} fíllš ţhé ţúññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "jammed",
+   "view": "tunnel-slice",
+   "lod": 0,
+   "title": "⦃Jámméd šhúţ~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé ţúññél: ţhé ţwó {flaps} fóld dówñ óvéŕ ţhé {inhibitor} áñd hóld íţ fŕóm ábóvé, whílé ţhé {catalytic-aspartates} šíţ júšţ bélów. Çhémíšţš déšígñéd ţhíš móléçúlé úšíñg ţhé éñzýmé'š 3D šţŕúçţúŕé. Íţ fíţš šñúglý, búţ íţ háš ñó pépţídé bóñd fóŕ ţhé pŕóţéášé ţó çúţ, šó ţhé éñzýmé šţáýš jámméd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "why-block-it",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Whý blóçk íţ?~~~~~~⦄",
+   "text": "⦃Fŕóm ábóvé, ţhé {flaps} çlóšé óvéŕ ţhé ţúññél líké á líd. HÍV mákéš íţš pŕóţéíñš jóíñéd éñd ţó éñd íñ lóñg çháíñš, áñd ţhíš pŕóţéášé çúţš ţhém ápáŕţ. Íţ íš ţhé víŕúš'š ówñ éñzýmé, mádé fŕóm ţhé víŕúš'š ówñ géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Á dŕúg blóçkš HÍV pŕóţéášé. Wháţ háppéñš ţó ţhé víŕúš?~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íţš géñéš áŕé déšţŕóýéd~~~~~~~~~~⦄",
+     "⦃Ñéw víŕúš páŕţíçléš šţíll fóŕm, búţ šţáý ímmáţúŕé áñd çáññóţ íñféçţ çéllš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Évéŕý íñféçţéd çéll díéš áţ óñçé~~~~~~~~~~~~~⦄",
+     "⦃Ñóţhíñg: dŕúgš çáññóţ šlów dówñ á víŕúš~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ţhéý šţáý ímmáţúŕé. Wíţh íţš lóñg pŕóţéíñ çháíñš léfţ úñçúţ, á ñéw víŕúš páŕţíçlé çáññóţ íñféçţ óţhéŕ çéllš. Ŕéšéáŕçhéŕš šhówéd ţhíš bý çháñgíñg óñé ámíñó áçíd óf ţhé pŕóţéášé, ášpáŕţáţé 25, íñţó ášpáŕágíñé: ţhé éñzýmé šţóppéd wóŕkíñg, áñd ţhé páŕţíçléš íţ mádé wéŕé ñóţ íñféçţíóúš. Pŕóţéášé íñhíbíţóŕš áŕé ñów páŕţ óf HÍV ţŕéáţméñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "4d3a4a4788e5"
+   }
+  }
+ ]
+}
