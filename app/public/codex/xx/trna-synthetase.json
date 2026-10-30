@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.translation.label",
+   "types.nucleic-acid.label",
+   "variants.e-coli.label",
+   "views.front.label",
+   "views.back.label",
+   "views.active-site-slice.label",
+   "parts.catalytic-domain.name",
+   "parts.catalytic-domain.note",
+   "parts.anticodon-binding-domain.name",
+   "parts.anticodon-binding-domain.short",
+   "parts.anticodon-binding-domain.note",
+   "parts.trna.name",
+   "parts.trna.short",
+   "parts.trna.note",
+   "parts.anticodon.name",
+   "parts.anticodon.note",
+   "parts.cca-end.name",
+   "parts.cca-end.note",
+   "parts.amp.name",
+   "parts.amp.note",
+   "stats.height.label",
+   "stats.width.label",
+   "tour.along-the-l.title",
+   "tour.along-the-l.text",
+   "tour.reading-the-anticodon.title",
+   "tour.reading-the-anticodon.text",
+   "tour.loading.title",
+   "tour.loading.text",
+   "tour.trust.title",
+   "tour.trust.text",
+   "tour.trust.predict.question",
+   "tour.trust.predict.options.0",
+   "tour.trust.predict.options.1",
+   "tour.trust.predict.options.2",
+   "tour.trust.predict.options.3",
+   "tour.trust.predict.reveal",
+   "facts.glnrs_crystals_work.statement",
+   "related.trna.title",
+   "related.ribosome.title"
+  ]
+ },
+ "id": "trna-synthetase",
+ "number": 59,
+ "title": "⦃Ámíñóáçýl-ţŔÑÁ šýñţhéţášé~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ lóádš éáçh ţŔÑÁ wíţh íţš ámíñó áçíd~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "translation",
+   "label": "⦃Ţŕáñšláţíóñ~~~~~⦄"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "⦃Ñúçléíç áçíd~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Çŕýšţálš óf ţhíš éñzýmé áñd íţš ţŔÑÁ šţíll wóŕk: šóákéd íñ glúţámíñé, ţhéý šplíţ ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "glnrs_crystals_work"
+ },
+ "habitat": "⦃Çýţóplášm · ţhíš óñé fŕóm ţhé báçţéŕíúm É. çólí~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "⦃Ţŕáñšféŕ ŔÑÁ~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "e-coli",
+ "variants": [
+  {
+   "id": "e-coli",
+   "label": "⦃É. çólí, ţhé éñzýmé fóŕ glúţámíñé~~~~~~~~~~~~~~⦄",
+   "organism": "escherichia_coli",
+   "pdb": "1GTS",
+   "pack": "packs/trna-synthetase/e-coli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "catalytic-domain",
+   "name": "⦃çáţálýţíç dómáíñ~~~~~~~⦄",
+   "short": null,
+   "note": "⦃Hóldš ÁŢP, glúţámíñé áñd ţhé ţŔÑÁ'š áççépţóŕ éñd~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#7fa7d6"
+  },
+  {
+   "id": "anticodon-binding-domain",
+   "name": "⦃áñţíçódóñ-bíñdíñg dómáíñ~~~~~~~~~~⦄",
+   "short": "⦃áñţíçódóñ bíñdéŕ~~~~~~~⦄",
+   "note": "⦃Ţhé fáŕ éñd óf ţhé éñzýmé: íţ gŕípš ţhé áñţíçódóñ~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b9a6e0"
+  },
+  {
+   "id": "trna",
+   "name": "⦃ţŔÑÁ fóŕ glúţámíñé~~~~~~~~⦄",
+   "short": "⦃ţŔÑÁ~~⦄",
+   "note": "⦃Ţhé ádápţéŕ ţhíš éñzýmé lóádš~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "anticodon",
+   "name": "⦃áñţíçódóñ~~~~⦄",
+   "short": null,
+   "note": "⦃ÇÚG: íţ páíŕš wíţh ţhé çódóñ ÇÁG, fóŕ glúţámíñé~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "cca-end",
+   "name": "⦃ÇÇÁ éñd~~~⦄",
+   "short": null,
+   "note": "⦃Glúţámíñé íš áţţáçhéd ţó íţš lášţ Á~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "amp",
+   "name": "⦃ÁMP~~⦄",
+   "short": null,
+   "note": "⦃Ádéñóšíñé móñóphóšpháţé, íñ ţhé šíţé whéŕé ÁŢP bíñdš~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f0b429"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "glnrs_crystals_work": {
+   "statement": "⦃Çŕýšţálš óf É. çólí glúţámíñýl-ţŔÑÁ šýñţhéţášé bóúñd ţó ţŔÑÁ(Glñ) áñd ÁŢP áŕé çáţálýţíçállý áçţívé: šóákéd íñ á šólúţíóñ çóñţáíñíñg glúţámíñé, ţhéý šplíţ ÁŢP áñd ŕéléášé pýŕóphóšpháţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Perona JJ, Rould MA, Steitz TA (1993) Structural basis for transfer RNA aminoacylation by Escherichia coli glutaminyl-tRNA synthetase. Biochemistry 32:8758–8771.",
+    "doi": "10.1021/bi00085a006",
+    "pmid": 8364025
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé áçţívé šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "along-the-l",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Áñ éñzýmé álóñg ţhé L~~~~~~~~~⦄",
+   "text": "⦃Ţhíš šýñţhéţášé lóádš ţŔÑÁš wíţh ţhé ámíñó áçíd glúţámíñé. Íţ líéš álóñg ţhé íñšídé óf ţhé L-šhápéd {trna}: íţš {anticodon-binding-domain} hóldš ţhé {anticodon} áţ ţhé bóţţóm, áñd íţš {catalytic-domain} hóldš ţhé {cca-end} áţ ţhé ţóp, móŕé ţháñ 5 ñm áwáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "reading-the-anticodon",
+   "view": "back",
+   "lod": 0,
+   "title": "⦃Ŕéádíñg ţhé áñţíçódóñ~~~~~~~~~⦄",
+   "text": "⦃Ţhé éñzýmé dóéš ñóţ páíŕ wíţh ţhé áñţíçódóñ ţhé wáý á çódóñ dóéš. Íţ úñšţáçkš ţhé ţhŕéé bášéš óf ţhé {anticodon}, Ç, Ú áñd G, áñd ţúçkš éáçh íñţó íţš ówñ póçkéţ íñ ţhé {anticodon-binding-domain}. Wíţh fúŕţhéŕ çóñţáçţš óñ ţhé áççépţóŕ šţém, ţhíš léţš íţ píçk óúţ ţhé ţŔÑÁš fóŕ glúţámíñé fŕóm áll ţhé óţhéŕš íñ ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "loading",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "⦃Lóádíñg ţhé ámíñó áçíd~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé áçţívé šíţé: ţhé {cca-end} béñdš báçk íñţó á póçkéţ óf ţhé {catalytic-domain}, béšídé áñ {amp|ÁMP}. Héŕé ţhé éñzýmé šplíţš ÁŢP íñţó ÁMP áñd pýŕóphóšpháţé, áñd úšéš ţhé éñéŕgý ţó jóíñ glúţámíñé ţó ţhé ţŔÑÁ'š lášţ Á. Ţhé lóádéd ţŔÑÁ ţhéñ çáŕŕíéš íţš glúţámíñé ţó ţhé ŕíbóšómé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "trust",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Ţhé ŕíbóšómé ţŕúšţš ţhé ţŔÑÁ~~~~~~~~~~~~⦄",
+   "text": "⦃Çéllš hávé á šéţ óf ţhéšé éñzýméš, ţýpíçállý óñé fóŕ éáçh óf ţhé 20 ámíñó áçídš, áñd éáçh múšţ píçk bóţh ţhé ŕíghţ ámíñó áçíd áñd ţhé ŕíghţ {trna|ţŔÑÁš}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Šúppóšé á ţŔÑÁ fóŕ glúţámíñé wéŕé lóádéd wíţh ţhé wŕóñg ámíñó áçíd. Wháţ wóúld ţhé ŕíbóšómé dó?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñóţíçé ţhé wŕóñg ámíñó áçíd áñd ŕéjéçţ ţhé ţŔÑÁ~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Búíld ţhé wŕóñg ámíñó áçíd íñţó ţhé pŕóţéíñ~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Šwáp íñ glúţámíñé íţšélf~~~~~~~~~~⦄",
+     "⦃Šţóp mákíñg ţhé pŕóţéíñ~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Búíld íţ íñ. Ţhé ŕíbóšómé çhéçkš ţháţ ţhé áñţíçódóñ páíŕš wíţh ţhé çódóñ, ñóţ whíçh ámíñó áçíd ţhé ţŔÑÁ çáŕŕíéš. Á çláššíç 1962 éxpéŕíméñţ šhówéd ţhíš: á ţŔÑÁ fóŕ çýšţéíñé whóšé ámíñó áçíd hád bééñ çhémíçállý çháñgéd ţó áláñíñé púţ áláñíñé whéŕé çýšţéíñé bélóñgéd. Ţhé géñéţíç çódé íš ŕéállý ápplíéd héŕé, bý ţhé šýñţhéţášéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "e13e02edf897"
+   }
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna-synthetase",
+ "number": 59,
+ "title": "Aminoacyl-tRNA synthetase",
+ "subtitle": "The enzyme that loads each tRNA with its amino acid",
+ "types": [
+  {
+   "id": "translation",
+   "label": "Translation"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  }
+ ],
+ "wonder": {
+  "text": "Crystals of this enzyme and its tRNA still work: soaked in glutamine, they split ATP.",
+  "fact": "glnrs_crystals_work"
+ },
+ "habitat": "Cytoplasm · this one from the bacterium E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "Transfer RNA",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "e-coli",
+ "variants": [
+  {
+   "id": "e-coli",
+   "label": "E. coli, the enzyme for glutamine",
+   "organism": "escherichia_coli",
+   "pdb": "1GTS",
+   "pack": "packs/trna-synthetase/e-coli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "catalytic-domain",
+   "name": "catalytic domain",
+   "short": null,
+   "note": "Holds ATP, glutamine and the tRNA's acceptor end",
+   "label": true,
+   "color": "#7fa7d6"
+  },
+  {
+   "id": "anticodon-binding-domain",
+   "name": "anticodon-binding domain",
+   "short": "anticodon binder",
+   "note": "The far end of the enzyme: it grips the anticodon",
+   "label": true,
+   "color": "#b9a6e0"
+  },
+  {
+   "id": "trna",
+   "name": "tRNA for glutamine",
+   "short": "tRNA",
+   "note": "The adapter this enzyme loads",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticodon",
+   "short": null,
+   "note": "CUG: it pairs with the codon CAG, for glutamine",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "cca-end",
+   "name": "CCA end",
+   "short": null,
+   "note": "Glutamine is attached to its last A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "amp",
+   "name": "AMP",
+   "short": null,
+   "note": "Adenosine monophosphate, in the site where ATP binds",
+   "label": true,
+   "color": "#f0b429"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "glnrs_crystals_work": {
+   "statement": "Crystals of E. coli glutaminyl-tRNA synthetase bound to tRNA(Gln) and ATP are catalytically active: soaked in a solution containing glutamine, they split ATP and release pyrophosphate.",
+   "source": {
+    "citation": "Perona JJ, Rould MA, Steitz TA (1993) Structural basis for transfer RNA aminoacylation by Escherichia coli glutaminyl-tRNA synthetase. Biochemistry 32:8758–8771.",
+    "doi": "10.1021/bi00085a006",
+    "pmid": 8364025
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "back",
+   "label": "Back"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Slice through the active site"
+  }
+ ],
+ "tour": [
+  {
+   "id": "along-the-l",
+   "view": "front",
+   "lod": 0,
+   "title": "An enzyme along the L",
+   "text": "This synthetase loads tRNAs with the amino acid glutamine. It lies along the inside of the L-shaped {trna}: its {anticodon-binding-domain} holds the {anticodon} at the bottom, and its {catalytic-domain} holds the {cca-end} at the top, more than 5 nm away."
+  },
+  {
+   "id": "reading-the-anticodon",
+   "view": "back",
+   "lod": 0,
+   "title": "Reading the anticodon",
+   "text": "The enzyme does not pair with the anticodon the way a codon does. It unstacks the three bases of the {anticodon}, C, U and G, and tucks each into its own pocket in the {anticodon-binding-domain}. With further contacts on the acceptor stem, this lets it pick out the tRNAs for glutamine from all the others in the cell."
+  },
+  {
+   "id": "loading",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Loading the amino acid",
+   "text": "Sliced through the active site: the {cca-end} bends back into a pocket of the {catalytic-domain}, beside an {amp|AMP}. Here the enzyme splits ATP into AMP and pyrophosphate, and uses the energy to join glutamine to the tRNA's last A. The loaded tRNA then carries its glutamine to the ribosome."
+  },
+  {
+   "id": "trust",
+   "view": "front",
+   "lod": 0,
+   "title": "The ribosome trusts the tRNA",
+   "text": "Cells have a set of these enzymes, typically one for each of the 20 amino acids, and each must pick both the right amino acid and the right {trna|tRNAs}.",
+   "predict": {
+    "question": "Suppose a tRNA for glutamine were loaded with the wrong amino acid. What would the ribosome do?",
+    "options": [
+     "Notice the wrong amino acid and reject the tRNA",
+     "Build the wrong amino acid into the protein",
+     "Swap in glutamine itself",
+     "Stop making the protein"
+    ],
+    "answer": 1,
+    "reveal": "Build it in. The ribosome checks that the anticodon pairs with the codon, not which amino acid the tRNA carries. A classic 1962 experiment showed this: a tRNA for cysteine whose amino acid had been chemically changed to alanine put alanine where cysteine belonged. The genetic code is really applied here, by the synthetases.",
+    "key": "e13e02edf897"
+   }
+  }
+ ]
+}

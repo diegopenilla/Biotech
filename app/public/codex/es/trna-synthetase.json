@@ -1,0 +1,185 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna-synthetase",
+ "number": 59,
+ "title": "Aminoacil-ARNt sintetasa",
+ "subtitle": "La enzima que carga cada ARNt con su aminoácido",
+ "types": [
+  {
+   "id": "translation",
+   "label": "Traducción"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  }
+ ],
+ "wonder": {
+  "text": "Los cristales de esta enzima con su ARNt siguen funcionando: sumergidos en glutamina, descomponen ATP.",
+  "fact": "glnrs_crystals_work"
+ },
+ "habitat": "Citoplasma · esta, de la bacteria E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transferencia",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "e-coli",
+ "variants": [
+  {
+   "id": "e-coli",
+   "label": "E. coli, la enzima de la glutamina",
+   "organism": "escherichia_coli",
+   "pdb": "1GTS",
+   "pack": "packs/trna-synthetase/e-coli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "catalytic-domain",
+   "name": "dominio catalítico",
+   "short": null,
+   "note": "Sujeta el ATP, la glutamina y el extremo aceptor del ARNt",
+   "label": true,
+   "color": "#7fa7d6"
+  },
+  {
+   "id": "anticodon-binding-domain",
+   "name": "dominio de unión al anticodón",
+   "short": "unión al anticodón",
+   "note": "El extremo lejano de la enzima: sujeta el anticodón",
+   "label": true,
+   "color": "#b9a6e0"
+  },
+  {
+   "id": "trna",
+   "name": "ARNt de la glutamina",
+   "short": "ARNt",
+   "note": "El adaptador que carga esta enzima",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticodón",
+   "short": null,
+   "note": "CUG: se aparea con el codón CAG, de la glutamina",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "cca-end",
+   "name": "extremo CCA",
+   "short": null,
+   "note": "La glutamina se une a su última A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "amp",
+   "name": "AMP",
+   "short": null,
+   "note": "Adenosín monofosfato, en el sitio donde se une el ATP",
+   "label": true,
+   "color": "#f0b429"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "glnrs_crystals_work": {
+   "statement": "Los cristales de la glutaminil-ARNt sintetasa de E. coli unida a ARNt(Gln) y ATP son catalíticamente activos: sumergidos en una solución con glutamina, hidrolizan ATP y liberan pirofosfato.",
+   "source": {
+    "citation": "Perona JJ, Rould MA, Steitz TA (1993) Structural basis for transfer RNA aminoacylation by Escherichia coli glutaminyl-tRNA synthetase. Biochemistry 32:8758–8771.",
+    "doi": "10.1021/bi00085a006",
+    "pmid": 8364025
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Frente"
+  },
+  {
+   "id": "back",
+   "label": "Detrás"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte por el sitio activo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "along-the-l",
+   "view": "front",
+   "lod": 0,
+   "title": "Una enzima a lo largo de la L",
+   "text": "Esta sintetasa carga los ARNt con el aminoácido glutamina. Se extiende por el interior de la L que forma el {trna}: su {anticodon-binding-domain} sujeta el {anticodon} abajo, y su {catalytic-domain} sujeta el {cca-end} arriba, a más de 5 nm."
+  },
+  {
+   "id": "reading-the-anticodon",
+   "view": "back",
+   "lod": 0,
+   "title": "Leer el anticodón",
+   "text": "La enzima no se aparea con el anticodón como lo haría un codón. Separa las tres bases del {anticodon}, C, U y G, y mete cada una en su propio bolsillo del {anticodon-binding-domain}. Junto con otros contactos en el brazo aceptor, así distingue los ARNt de la glutamina de todos los demás de la célula."
+  },
+  {
+   "id": "loading",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Cargar el aminoácido",
+   "text": "Corte por el sitio activo: el {cca-end} se dobla hacia atrás, dentro de un bolsillo del {catalytic-domain}, junto a un {amp|AMP}. Aquí la enzima rompe ATP en AMP y pirofosfato, y usa esa energía para unir la glutamina a la última A del ARNt. Después, el ARNt cargado lleva su glutamina al ribosoma."
+  },
+  {
+   "id": "trust",
+   "view": "front",
+   "lod": 0,
+   "title": "El ribosoma se fía del ARNt",
+   "text": "Las células tienen un juego de estas enzimas, normalmente una para cada uno de los 20 aminoácidos, y cada una debe elegir tanto el aminoácido correcto como los {trna|ARNt} correctos.",
+   "predict": {
+    "question": "Supón que un ARNt de la glutamina se cargara con un aminoácido equivocado. ¿Qué haría el ribosoma?",
+    "options": [
+     "Notar el aminoácido equivocado y rechazar el ARNt",
+     "Poner el aminoácido equivocado en la proteína",
+     "Cambiarlo él mismo por glutamina",
+     "Dejar de fabricar la proteína"
+    ],
+    "answer": 1,
+    "reveal": "Ponerlo en la proteína. El ribosoma comprueba que el anticodón se aparee con el codón, no qué aminoácido lleva el ARNt. Un experimento clásico de 1962 lo demostró: un ARNt de la cisteína cuyo aminoácido se había convertido químicamente en alanina colocó alanina donde correspondía cisteína. El código genético se aplica de verdad aquí, en las sintetasas.",
+    "key": "e13e02edf897"
+   }
+  }
+ ]
+}
