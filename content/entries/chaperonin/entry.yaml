@@ -1,0 +1,76 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: chaperonin
+title: "Chaperonin"
+subtitle: "A barrel with a lid, where new proteins fold in safety"
+types: [molecular-machine, protein-structure]
+wonder:
+  text: "E. coli bacteria cannot grow without this machine, at any temperature."
+  fact: groe_essential
+habitat: "Inside E. coli bacteria · relatives work in your mitochondria"
+related: [ribosome, lysozyme, amyloid-fibril, proteasome]
+
+default_variant: ecoli
+variants:
+  ecoli: { label: "E. coli GroEL, capped by GroES" }
+
+parts:
+  cis-ring: { name: "cis ring", note: "The GroEL ring capped by GroES: seven subunits around the folding chamber" }
+  trans-ring: { name: "trans ring", note: "The other GroEL ring, open, without a lid" }
+  groes: { name: "GroES lid", short: "GroES", note: "A smaller ring of seven subunits that caps the cis ring" }
+  adp: { name: "ADP", note: "One in the ATP-binding site of each cis subunit" }
+  magnesium: { name: "magnesium ions", label: false, note: "One with each ADP" }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "GroEL subunits", measure: groel_subunits, fact: groel_two_rings }
+  - { label: "GroES subunits", measure: groes_subunits }
+  - { label: "ADP bound", measure: adp_bound }
+
+default_view: side
+tour:
+  - id: two-rings
+    view: side
+    lod: 0
+    title: "Two rings and a lid"
+    text: >-
+      GroEL is two rings of seven subunits, stacked back to back: the
+      {cis-ring} and the {trans-ring}. On top sits the {groes}, a smaller
+      ring of seven that caps one ring like a lid. Each subunit of the capped
+      ring holds an {adp|ADP} molecule: the machine runs on ATP.
+  - id: folding-chamber
+    view: chamber
+    lod: 0
+    title: "The folding chamber"
+    text: >-
+      Cut across and seen from below, with the trans ring cut away: we look
+      up into the {cis-ring}, whose seven subunits surround the folding
+      chamber under the {groes}. When GroES binds, the tops of the subunits
+      rise and twist, doubling the chamber's volume and lining it with
+      water-loving groups. One unfolded protein chain shut inside can fold
+      here, away from other chains it could clump with.
+    predict:
+      question: "A protein chain folds into its working shape inside this chamber. Where does the information for that shape come from?"
+      options:
+        - "From GroEL, which moulds the chain like a cast"
+        - "From the chain's own sequence of amino acids"
+        - "From the GroES lid"
+        - "From the ADP"
+      answer: 1
+      reveal: >-
+        From the chain's own amino-acid sequence. Christian Anfinsen showed
+        that an unfolded protein can refold on its own in a test tube: the
+        sequence holds the information for its final shape. GroEL does not
+        mould the chain; it gives it a sheltered place to fold, away from
+        other unfolded chains it could stick to.
+  - id: the-open-ring
+    view: halves
+    lod: 0
+    title: "The open ring"
+    text: >-
+      Cut in half: the {cis-ring} holds its chamber closed under the lid,
+      while the {trans-ring} below is open. Its inner rim carries
+      water-fearing patches that grab unfolded chains, the same kind of
+      patches that the cis ring hid away when GroES bound. The two rings take
+      turns, one folding while the other waits for the next chain.

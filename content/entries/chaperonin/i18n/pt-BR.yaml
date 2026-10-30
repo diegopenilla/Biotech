@@ -1,0 +1,59 @@
+title: Chaperonina
+subtitle: Um barril com tampa, onde as proteínas novas se dobram em segurança
+habitat: Dentro das bactérias E. coli · parentes trabalham nas suas mitocôndrias
+wonder:
+  text: As bactérias E. coli não conseguem crescer sem esta máquina, em nenhuma temperatura.
+variants:
+  ecoli:
+    label: GroEL de E. coli, com a tampa GroES
+views:
+  side:
+    label: Lateral
+  chamber:
+    label: Para cima, dentro da câmara
+  halves:
+    label: Cortada ao meio
+parts:
+  cis-ring:
+    name: anel cis
+    note: 'O anel de GroEL tampado por GroES: sete subunidades em volta da câmara de dobramento'
+  trans-ring:
+    name: anel trans
+    note: O outro anel de GroEL, aberto e sem tampa
+  groes:
+    name: tampa GroES
+    short: GroES
+    note: Um anel menor de sete subunidades que tampa o anel cis
+  adp:
+    name: ADP
+    note: Um no sítio de ligação do ATP de cada subunidade cis
+  magnesium:
+    name: íons de magnésio
+    note: Um junto de cada ADP
+stats:
+  height:
+    label: Altura
+  groel_subunits:
+    label: Subunidades de GroEL
+  groes_subunits:
+    label: Subunidades de GroES
+  adp_bound:
+    label: ADP ligado
+tour:
+  two-rings:
+    title: Dois anéis e uma tampa
+    text: 'O GroEL é formado por dois anéis de sete subunidades, empilhados costas com costas: o {cis-ring} e o {trans-ring}. Em cima fica a {groes}, um anel menor de sete que tampa um dos anéis. Cada subunidade do anel tampado segura uma molécula de {adp|ADP}: a máquina funciona com ATP.'
+  folding-chamber:
+    title: A câmara de dobramento
+    text: 'Cortada de través e vista de baixo, sem o anel trans: olhamos para cima, dentro do {cis-ring}, cujas sete subunidades cercam a câmara de dobramento sob a {groes}. Quando o GroES se liga, a parte de cima das subunidades sobe e gira, o que dobra o volume da câmara e a reveste de grupos que atraem água. Uma única cadeia de proteína desdobrada, fechada aqui, pode se dobrar longe de outras cadeias com as quais poderia se embolar.'
+    predict:
+      question: Dentro desta câmara, uma cadeia de proteína se dobra na sua forma de trabalho. De onde vem a informação para essa forma?
+      options:
+      - Do GroEL, que molda a cadeia como uma fôrma
+      - Da própria sequência de aminoácidos da cadeia
+      - Da tampa GroES
+      - Do ADP
+      reveal: 'Da própria sequência de aminoácidos da cadeia. Christian Anfinsen mostrou que uma proteína desdobrada pode se dobrar de novo sozinha num tubo de ensaio: a sequência contém a informação da sua forma final. O GroEL não molda a cadeia; ele oferece um lugar protegido para ela se dobrar, longe de outras cadeias desdobradas às quais poderia grudar.'
+  the-open-ring:
+    title: O anel aberto
+    text: 'Cortada ao meio: o {cis-ring} mantém a sua câmara fechada sob a tampa, enquanto o {trans-ring} embaixo está aberto. A sua borda interna tem regiões que repelem a água e agarram cadeias desdobradas, as mesmas que o anel cis escondeu quando o GroES se ligou. Os dois anéis se revezam: um dobra enquanto o outro espera a próxima cadeia.'

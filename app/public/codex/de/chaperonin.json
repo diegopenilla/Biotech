@@ -1,0 +1,203 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chaperonin",
+ "number": 102,
+ "title": "Chaperonin",
+ "subtitle": "Ein Fass mit Deckel, in dem sich neue Proteine geschützt falten",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molekulare Maschine"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Ohne diese Maschine können E.-coli-Bakterien nicht wachsen, bei keiner Temperatur.",
+  "fact": "groe_essential"
+ },
+ "habitat": "In E.-coli-Bakterien · Verwandte arbeiten in deinen Mitochondrien",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozym",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Amyloidfibrille",
+   "status": "locked"
+  },
+  {
+   "id": "proteasome",
+   "number": 173,
+   "title": "Proteasom",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "GroEL aus E. coli, mit GroES-Deckel",
+   "organism": "escherichia_coli",
+   "pdb": "1AON",
+   "pack": "packs/chaperonin/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "name": "cis-Ring",
+   "short": null,
+   "note": "Der GroEL-Ring mit dem GroES-Deckel: sieben Untereinheiten rund um die Faltungskammer",
+   "label": true,
+   "color": "#6aa84f"
+  },
+  {
+   "id": "trans-ring",
+   "name": "trans-Ring",
+   "short": null,
+   "note": "Der andere GroEL-Ring, offen und ohne Deckel",
+   "label": true,
+   "color": "#b6d7a8"
+  },
+  {
+   "id": "groes",
+   "name": "GroES-Deckel",
+   "short": "GroES",
+   "note": "Ein kleinerer Ring aus sieben Untereinheiten, der den cis-Ring abdeckt",
+   "label": true,
+   "color": "#e69138"
+  },
+  {
+   "id": "adp",
+   "name": "ADP",
+   "short": null,
+   "note": "Eines in der ATP-Bindestelle jeder cis-Untereinheit",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesium-Ionen",
+   "short": null,
+   "note": "Eines bei jedem ADP",
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "groel_subunits",
+   "label": "GroEL-Untereinheiten",
+   "measure": "groel_subunits",
+   "fact": "groel_two_rings"
+  },
+  {
+   "id": "groes_subunits",
+   "label": "GroES-Untereinheiten",
+   "measure": "groes_subunits"
+  },
+  {
+   "id": "adp_bound",
+   "label": "Gebundenes ADP",
+   "measure": "adp_bound"
+  }
+ ],
+ "facts": {
+  "groe_essential": {
+   "statement": "Die Gene groES und groEL von Escherichia coli sind für das Wachstum der Bakterien bei allen Temperaturen unverzichtbar, nicht nur beim Hitzeschock.",
+   "source": {
+    "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
+    "doi": "10.1128/jb.171.3.1379-1385.1989",
+    "pmid": 2563997
+   }
+  },
+  "groel_two_rings": {
+   "value": 14,
+   "unit": "count",
+   "measure": "groel_subunits",
+   "statement": "GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt; in diesem asymmetrischen Komplex sind GroES und sieben ADP nur an einen Ring gebunden, den cis-Ring.",
+   "source": {
+    "citation": "Xu Z, Horwich AL, Sigler PB (1997) The crystal structure of the asymmetric GroEL–GroES–(ADP)7 chaperonin complex. Nature 388:741–750.",
+    "doi": "10.1038/41944",
+    "pmid": 9285585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "chamber",
+   "label": "Von unten in die Kammer"
+  },
+  {
+   "id": "halves",
+   "label": "Halbiert"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-rings",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei Ringe und ein Deckel",
+   "text": "GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP."
+  },
+  {
+   "id": "folding-chamber",
+   "view": "chamber",
+   "lod": 0,
+   "title": "Die Faltungskammer",
+   "text": "Quer geschnitten und von unten gesehen, ohne den trans-Ring: Wir blicken hinauf in den {cis-ring}, dessen sieben Untereinheiten die Faltungskammer unter dem {groes} umgeben. Wenn GroES bindet, heben und drehen sich die oberen Teile der Untereinheiten; das verdoppelt das Volumen der Kammer und kleidet sie mit wasserliebenden Gruppen aus. Eine einzelne ungefaltete Proteinkette, die hier eingeschlossen ist, kann sich falten, fern von anderen Ketten, mit denen sie verklumpen könnte.",
+   "predict": {
+    "question": "In dieser Kammer faltet sich eine Proteinkette in ihre Arbeitsform. Woher stammt die Information für diese Form?",
+    "options": [
+     "Von GroEL, das die Kette wie eine Gussform formt",
+     "Aus der eigenen Aminosäuresequenz der Kette",
+     "Vom GroES-Deckel",
+     "Vom ADP"
+    ],
+    "answer": 1,
+    "reveal": "Aus der eigenen Aminosäuresequenz der Kette. Christian Anfinsen zeigte, dass sich ein entfaltetes Protein im Reagenzglas von selbst wieder falten kann: Die Sequenz enthält die Information für seine endgültige Form. GroEL formt die Kette nicht; es bietet ihr einen geschützten Ort zum Falten, fern von anderen ungefalteten Ketten, an denen sie haften bleiben könnte.",
+    "key": "89fe9965d135"
+   }
+  },
+  {
+   "id": "the-open-ring",
+   "view": "halves",
+   "lod": 0,
+   "title": "Der offene Ring",
+   "text": "Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet."
+  }
+ ]
+}

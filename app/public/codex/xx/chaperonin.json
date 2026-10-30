@@ -1,0 +1,247 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.molecular-machine.label",
+   "types.protein-structure.label",
+   "variants.ecoli.label",
+   "views.side.label",
+   "views.chamber.label",
+   "views.halves.label",
+   "parts.cis-ring.name",
+   "parts.cis-ring.note",
+   "parts.trans-ring.name",
+   "parts.trans-ring.note",
+   "parts.groes.name",
+   "parts.groes.short",
+   "parts.groes.note",
+   "parts.adp.name",
+   "parts.adp.note",
+   "parts.magnesium.name",
+   "parts.magnesium.note",
+   "stats.height.label",
+   "stats.groel_subunits.label",
+   "stats.groes_subunits.label",
+   "stats.adp_bound.label",
+   "tour.two-rings.title",
+   "tour.two-rings.text",
+   "tour.folding-chamber.title",
+   "tour.folding-chamber.text",
+   "tour.folding-chamber.predict.question",
+   "tour.folding-chamber.predict.options.0",
+   "tour.folding-chamber.predict.options.1",
+   "tour.folding-chamber.predict.options.2",
+   "tour.folding-chamber.predict.options.3",
+   "tour.folding-chamber.predict.reveal",
+   "tour.the-open-ring.title",
+   "tour.the-open-ring.text",
+   "facts.groe_essential.statement",
+   "facts.groel_two_rings.statement",
+   "related.ribosome.title",
+   "related.lysozyme.title",
+   "related.amyloid-fibril.title",
+   "related.proteasome.title"
+  ]
+ },
+ "id": "chaperonin",
+ "number": 102,
+ "title": "⦃Çhápéŕóñíñ~~~~⦄",
+ "subtitle": "⦃Á báŕŕél wíţh á líd, whéŕé ñéw pŕóţéíñš fóld íñ šáféţý~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃É. çólí báçţéŕíá çáññóţ gŕów wíţhóúţ ţhíš máçhíñé, áţ áñý ţémpéŕáţúŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "groe_essential"
+ },
+ "habitat": "⦃Íñšídé É. çólí báçţéŕíá · ŕéláţívéš wóŕk íñ ýóúŕ míţóçhóñdŕíá~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "⦃Ŕíbóšómé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "⦃Lýšózýmé~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "⦃Ámýlóíd fíbŕíl~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "proteasome",
+   "number": 173,
+   "title": "⦃Pŕóţéášómé~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "⦃É. çólí GŕóÉL, çáppéd bý GŕóÉŠ~~~~~~~~~~~~⦄",
+   "organism": "escherichia_coli",
+   "pdb": "1AON",
+   "pack": "packs/chaperonin/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "name": "⦃çíš ŕíñg~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé GŕóÉL ŕíñg çáppéd bý GŕóÉŠ: šévéñ šúbúñíţš áŕóúñd ţhé fóldíñg çhámbéŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6aa84f"
+  },
+  {
+   "id": "trans-ring",
+   "name": "⦃ţŕáñš ŕíñg~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé óţhéŕ GŕóÉL ŕíñg, ópéñ, wíţhóúţ á líd~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b6d7a8"
+  },
+  {
+   "id": "groes",
+   "name": "⦃GŕóÉŠ líd~~~~⦄",
+   "short": "⦃GŕóÉŠ~~⦄",
+   "note": "⦃Á šmálléŕ ŕíñg óf šévéñ šúbúñíţš ţháţ çápš ţhé çíš ŕíñg~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e69138"
+  },
+  {
+   "id": "adp",
+   "name": "⦃ÁDP~~⦄",
+   "short": null,
+   "note": "⦃Óñé íñ ţhé ÁŢP-bíñdíñg šíţé óf éáçh çíš šúbúñíţ~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "magnesium",
+   "name": "⦃mágñéšíúm íóñš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé wíţh éáçh ÁDP~~~~~~~⦄",
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "groel_subunits",
+   "label": "⦃GŕóÉL šúbúñíţš~~~~~~⦄",
+   "measure": "groel_subunits",
+   "fact": "groel_two_rings"
+  },
+  {
+   "id": "groes_subunits",
+   "label": "⦃GŕóÉŠ šúbúñíţš~~~~~~⦄",
+   "measure": "groes_subunits"
+  },
+  {
+   "id": "adp_bound",
+   "label": "⦃ÁDP bóúñd~~~~⦄",
+   "measure": "adp_bound"
+  }
+ ],
+ "facts": {
+  "groe_essential": {
+   "statement": "⦃Ţhé gŕóÉŠ áñd gŕóÉL géñéš óf Éšçhéŕíçhíá çólí áŕé éššéñţíál fóŕ báçţéŕíál gŕówţh áţ áll ţémpéŕáţúŕéš, ñóţ óñlý dúŕíñg héáţ šhóçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
+    "doi": "10.1128/jb.171.3.1379-1385.1989",
+    "pmid": 2563997
+   }
+  },
+  "groel_two_rings": {
+   "value": 14,
+   "unit": "count",
+   "measure": "groel_subunits",
+   "statement": "⦃GŕóÉL íš ţwó ŕíñgš óf šévéñ šúbúñíţš šţáçkéd báçk ţó báçk; íñ ţhíš ášýmméţŕíç çómpléx, GŕóÉŠ áñd šévéñ ÁDP áŕé bóúñd ţó óñé ŕíñg óñlý, ţhé çíš ŕíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Xu Z, Horwich AL, Sigler PB (1997) The crystal structure of the asymmetric GroEL–GroES–(ADP)7 chaperonin complex. Nature 388:741–750.",
+    "doi": "10.1038/41944",
+    "pmid": 9285585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "chamber",
+   "label": "⦃Úp íñţó ţhé çhámbéŕ~~~~~~~~⦄"
+  },
+  {
+   "id": "halves",
+   "label": "⦃Çúţ íñ hálf~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-rings",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţwó ŕíñgš áñd á líd~~~~~~~~⦄",
+   "text": "⦃GŕóÉL íš ţwó ŕíñgš óf šévéñ šúbúñíţš, šţáçkéd báçk ţó báçk: ţhé {cis-ring} áñd ţhé {trans-ring}. Óñ ţóp šíţš ţhé {groes}, á šmálléŕ ŕíñg óf šévéñ ţháţ çápš óñé ŕíñg líké á líd. Éáçh šúbúñíţ óf ţhé çáppéd ŕíñg hóldš áñ {adp|ÁDP} móléçúlé: ţhé máçhíñé ŕúñš óñ ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "folding-chamber",
+   "view": "chamber",
+   "lod": 0,
+   "title": "⦃Ţhé fóldíñg çhámbéŕ~~~~~~~~⦄",
+   "text": "⦃Çúţ áçŕóšš áñd šééñ fŕóm bélów, wíţh ţhé ţŕáñš ŕíñg çúţ áwáý: wé lóók úp íñţó ţhé {cis-ring}, whóšé šévéñ šúbúñíţš šúŕŕóúñd ţhé fóldíñg çhámbéŕ úñdéŕ ţhé {groes}. Whéñ GŕóÉŠ bíñdš, ţhé ţópš óf ţhé šúbúñíţš ŕíšé áñd ţwíšţ, dóúblíñg ţhé çhámbéŕ'š vólúmé áñd líñíñg íţ wíţh wáţéŕ-lóvíñg gŕóúpš. Óñé úñfóldéd pŕóţéíñ çháíñ šhúţ íñšídé çáñ fóld héŕé, áwáý fŕóm óţhéŕ çháíñš íţ çóúld çlúmp wíţh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Á pŕóţéíñ çháíñ fóldš íñţó íţš wóŕkíñg šhápé íñšídé ţhíš çhámbéŕ. Whéŕé dóéš ţhé íñfóŕmáţíóñ fóŕ ţháţ šhápé çómé fŕóm?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Fŕóm GŕóÉL, whíçh móúldš ţhé çháíñ líké á çášţ~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Fŕóm ţhé çháíñ'š ówñ šéqúéñçé óf ámíñó áçídš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Fŕóm ţhé GŕóÉŠ líd~~~~~~~~⦄",
+     "⦃Fŕóm ţhé ÁDP~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Fŕóm ţhé çháíñ'š ówñ ámíñó-áçíd šéqúéñçé. Çhŕíšţíáñ Áñfíñšéñ šhówéd ţháţ áñ úñfóldéd pŕóţéíñ çáñ ŕéfóld óñ íţš ówñ íñ á ţéšţ ţúbé: ţhé šéqúéñçé hóldš ţhé íñfóŕmáţíóñ fóŕ íţš fíñál šhápé. GŕóÉL dóéš ñóţ móúld ţhé çháíñ; íţ gívéš íţ á šhélţéŕéd pláçé ţó fóld, áwáý fŕóm óţhéŕ úñfóldéd çháíñš íţ çóúld šţíçk ţó.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "89fe9965d135"
+   }
+  },
+  {
+   "id": "the-open-ring",
+   "view": "halves",
+   "lod": 0,
+   "title": "⦃Ţhé ópéñ ŕíñg~~~~~~⦄",
+   "text": "⦃Çúţ íñ hálf: ţhé {cis-ring} hóldš íţš çhámbéŕ çlóšéd úñdéŕ ţhé líd, whílé ţhé {trans-ring} bélów íš ópéñ. Íţš íññéŕ ŕím çáŕŕíéš wáţéŕ-féáŕíñg páţçhéš ţháţ gŕáb úñfóldéd çháíñš, ţhé šámé kíñd óf páţçhéš ţháţ ţhé çíš ŕíñg híd áwáý whéñ GŕóÉŠ bóúñd. Ţhé ţwó ŕíñgš ţáké ţúŕñš, óñé fóldíñg whílé ţhé óţhéŕ wáíţš fóŕ ţhé ñéxţ çháíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+title: Chaperonine
+subtitle: Un tonneau à couvercle, où les nouvelles protéines se replient à l’abri
+habitat: Dans les bactéries E. coli · des cousines travaillent dans vos mitochondries
+wonder:
+  text: Les bactéries E. coli ne peuvent pas se multiplier sans cette machine, à aucune température.
+variants:
+  ecoli:
+    label: GroEL d’E. coli, coiffée par GroES
+views:
+  side:
+    label: Vue de côté
+  chamber:
+    label: Vers le haut, dans la chambre
+  halves:
+    label: Coupée en deux
+parts:
+  cis-ring:
+    name: anneau cis
+    note: 'L’anneau de GroEL coiffé par GroES : sept sous-unités autour de la chambre de repliement'
+  trans-ring:
+    name: anneau trans
+    note: L’autre anneau de GroEL, ouvert et sans couvercle
+  groes:
+    name: couvercle GroES
+    short: GroES
+    note: Un anneau plus petit de sept sous-unités qui coiffe l’anneau cis
+  adp:
+    name: ADP
+    note: Un dans le site de fixation de l’ATP de chaque sous-unité cis
+  magnesium:
+    name: ions magnésium
+    note: Un avec chaque ADP
+stats:
+  height:
+    label: Hauteur
+  groel_subunits:
+    label: Sous-unités de GroEL
+  groes_subunits:
+    label: Sous-unités de GroES
+  adp_bound:
+    label: ADP fixé
+tour:
+  two-rings:
+    title: Deux anneaux et un couvercle
+    text: 'GroEL est formée de deux anneaux de sept sous-unités, empilés dos à dos : l’{cis-ring} et l’{trans-ring}. Au-dessus se trouve le {groes}, un anneau plus petit de sept qui coiffe l’un des anneaux. Chaque sous-unité de l’anneau coiffé tient un {adp|ADP} : la machine fonctionne à l’ATP.'
+  folding-chamber:
+    title: La chambre de repliement
+    text: 'Coupée en travers et vue d’en dessous, sans l’anneau trans : on regarde vers le haut dans l’{cis-ring}, dont les sept sous-unités entourent la chambre de repliement sous le {groes}. Quand GroES se fixe, le haut des sous-unités s’élève et tourne, ce qui double le volume de la chambre et la tapisse de groupes qui attirent l’eau. Une seule chaîne de protéine dépliée, enfermée ici, peut se replier loin des autres chaînes avec lesquelles elle pourrait s’agglutiner.'
+    predict:
+      question: Dans cette chambre, une chaîne de protéine se replie dans sa forme de travail. D’où vient l’information qui fixe cette forme ?
+      options:
+      - De GroEL, qui moule la chaîne comme un moule
+      - De la séquence d’acides aminés de la chaîne elle-même
+      - Du couvercle GroES
+      - De l’ADP
+      reveal: 'De la séquence d’acides aminés de la chaîne elle-même. Christian Anfinsen a montré qu’une protéine dépliée peut se replier seule dans un tube à essai : la séquence contient l’information de sa forme finale. GroEL ne moule pas la chaîne ; elle lui offre un abri pour se replier, loin d’autres chaînes dépliées auxquelles elle pourrait se coller.'
+  the-open-ring:
+    title: L’anneau ouvert
+    text: 'Coupée en deux : l’{cis-ring} garde sa chambre fermée sous le couvercle, tandis que l’{trans-ring}, en dessous, est ouvert. Son bord intérieur porte des zones qui repoussent l’eau et agrippent les chaînes dépliées, les mêmes que l’anneau cis a cachées quand GroES s’est fixé. Les deux anneaux se relaient : l’un replie pendant que l’autre attend la chaîne suivante.'

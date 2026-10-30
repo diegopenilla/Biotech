@@ -1,0 +1,203 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "chaperonin",
+ "number": 102,
+ "title": "Chaperonina",
+ "subtitle": "Un barril con tapa donde las proteínas nuevas se pliegan a salvo",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Máquina molecular"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Las bacterias E. coli no pueden crecer sin esta máquina, a ninguna temperatura.",
+  "fact": "groe_essential"
+ },
+ "habitat": "Dentro de las bacterias E. coli · otras parecidas trabajan en tus mitocondrias",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  },
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lisozima",
+   "status": "available"
+  },
+  {
+   "id": "amyloid-fibril",
+   "number": 103,
+   "title": "Fibrilla amiloide",
+   "status": "locked"
+  },
+  {
+   "id": "proteasome",
+   "number": 173,
+   "title": "Proteasoma",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "ecoli",
+ "variants": [
+  {
+   "id": "ecoli",
+   "label": "GroEL de E. coli, tapada por GroES",
+   "organism": "escherichia_coli",
+   "pdb": "1AON",
+   "pack": "packs/chaperonin/ecoli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cis-ring",
+   "name": "anillo cis",
+   "short": null,
+   "note": "El anillo de GroEL tapado por GroES: siete subunidades alrededor de la cámara de plegamiento",
+   "label": true,
+   "color": "#6aa84f"
+  },
+  {
+   "id": "trans-ring",
+   "name": "anillo trans",
+   "short": null,
+   "note": "El otro anillo de GroEL, abierto y sin tapa",
+   "label": true,
+   "color": "#b6d7a8"
+  },
+  {
+   "id": "groes",
+   "name": "tapa GroES",
+   "short": "GroES",
+   "note": "Un anillo más pequeño de siete subunidades que tapa el anillo cis",
+   "label": true,
+   "color": "#e69138"
+  },
+  {
+   "id": "adp",
+   "name": "ADP",
+   "short": null,
+   "note": "Uno en el sitio de unión del ATP de cada subunidad cis",
+   "label": true,
+   "color": "#d65a7a"
+  },
+  {
+   "id": "magnesium",
+   "name": "iones de magnesio",
+   "short": null,
+   "note": "Uno junto a cada ADP",
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "groel_subunits",
+   "label": "Subunidades de GroEL",
+   "measure": "groel_subunits",
+   "fact": "groel_two_rings"
+  },
+  {
+   "id": "groes_subunits",
+   "label": "Subunidades de GroES",
+   "measure": "groes_subunits"
+  },
+  {
+   "id": "adp_bound",
+   "label": "ADP unido",
+   "measure": "adp_bound"
+  }
+ ],
+ "facts": {
+  "groe_essential": {
+   "statement": "Los genes groES y groEL de Escherichia coli son esenciales para el crecimiento de la bacteria a todas las temperaturas, no solo durante el choque térmico.",
+   "source": {
+    "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
+    "doi": "10.1128/jb.171.3.1379-1385.1989",
+    "pmid": 2563997
+   }
+  },
+  "groel_two_rings": {
+   "value": 14,
+   "unit": "count",
+   "measure": "groel_subunits",
+   "statement": "GroEL consta de dos anillos de siete subunidades apilados espalda con espalda; en este complejo asimétrico, GroES y siete ADP se unen a un solo anillo, el anillo cis.",
+   "source": {
+    "citation": "Xu Z, Horwich AL, Sigler PB (1997) The crystal structure of the asymmetric GroEL–GroES–(ADP)7 chaperonin complex. Nature 388:741–750.",
+    "doi": "10.1038/41944",
+    "pmid": 9285585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "chamber",
+   "label": "Hacia arriba, dentro de la cámara"
+  },
+  {
+   "id": "halves",
+   "label": "Cortada por la mitad"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-rings",
+   "view": "side",
+   "lod": 0,
+   "title": "Dos anillos y una tapa",
+   "text": "GroEL consta de dos anillos de siete subunidades, apilados espalda con espalda: el {cis-ring} y el {trans-ring}. Encima está la {groes}, un anillo más pequeño de siete que tapa uno de los anillos. Cada subunidad del anillo tapado sujeta una molécula de {adp|ADP}: la máquina funciona con ATP."
+  },
+  {
+   "id": "folding-chamber",
+   "view": "chamber",
+   "lod": 0,
+   "title": "La cámara de plegamiento",
+   "text": "Cortada de través y vista desde abajo, sin el anillo trans: miramos hacia arriba dentro del {cis-ring}, cuyas siete subunidades rodean la cámara de plegamiento bajo la {groes}. Cuando GroES se une, la parte superior de las subunidades se eleva y gira, lo que duplica el volumen de la cámara y la recubre de grupos que atraen el agua. Una sola cadena de proteína sin plegar, encerrada aquí, puede plegarse lejos de otras cadenas con las que podría apelotonarse.",
+   "predict": {
+    "question": "Dentro de esta cámara, una cadena de proteína se pliega en su forma de trabajo. ¿De dónde sale la información para esa forma?",
+    "options": [
+     "De GroEL, que moldea la cadena como un molde",
+     "De la propia secuencia de aminoácidos de la cadena",
+     "De la tapa GroES",
+     "Del ADP"
+    ],
+    "answer": 1,
+    "reveal": "De la propia secuencia de aminoácidos de la cadena. Christian Anfinsen demostró que una proteína desplegada puede volver a plegarse sola en un tubo de ensayo: la secuencia contiene la información de su forma final. GroEL no moldea la cadena; le ofrece un lugar protegido donde plegarse, lejos de otras cadenas sin plegar a las que podría pegarse.",
+    "key": "89fe9965d135"
+   }
+  },
+  {
+   "id": "the-open-ring",
+   "view": "halves",
+   "lod": 0,
+   "title": "El anillo abierto",
+   "text": "Cortada por la mitad: el {cis-ring} mantiene su cámara cerrada bajo la tapa, mientras que el {trans-ring} de abajo está abierto. Su borde interior tiene zonas que repelen el agua y atrapan cadenas sin plegar, las mismas que el anillo cis escondió al unirse GroES. Los dos anillos se turnan: uno pliega mientras el otro espera la siguiente cadena."
+  }
+ ]
+}
