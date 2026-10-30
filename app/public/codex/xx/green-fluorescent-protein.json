@@ -1,0 +1,235 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.protein-structure.label",
+   "types.biotechnology.label",
+   "variants.aequorea.label",
+   "views.side.label",
+   "views.barrel-slice.label",
+   "views.cross-slice.label",
+   "parts.barrel.name",
+   "parts.barrel.note",
+   "parts.top-cap.name",
+   "parts.top-cap.note",
+   "parts.bottom-cap.name",
+   "parts.bottom-cap.note",
+   "parts.central-helix.name",
+   "parts.central-helix.note",
+   "parts.chromophore.name",
+   "parts.chromophore.note",
+   "stats.height.label",
+   "stats.gfp_chromophore_count.label",
+   "tour.a-can.title",
+   "tour.a-can.text",
+   "tour.inside-the-can.title",
+   "tour.inside-the-can.text",
+   "tour.light-needs-light.title",
+   "tour.light-needs-light.text",
+   "tour.light-needs-light.predict.question",
+   "tour.light-needs-light.predict.options.0",
+   "tour.light-needs-light.predict.options.1",
+   "tour.light-needs-light.predict.options.2",
+   "tour.light-needs-light.predict.options.3",
+   "tour.light-needs-light.predict.reveal",
+   "tour.a-glowing-tag.title",
+   "tour.a-glowing-tag.text",
+   "facts.gfp_chromophore.statement",
+   "facts.gfp_nobel.statement",
+   "related.aequorin.title",
+   "related.firefly-luciferase.title",
+   "related.bacteriorhodopsin.title"
+  ]
+ },
+ "id": "green-fluorescent-protein",
+ "number": 212,
+ "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé jéllýfíšh pŕóţéíñ ţháţ glówš gŕééñ, ñów á ţág fóŕ wáţçhíñg lífé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  },
+  {
+   "id": "biotechnology",
+   "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš glówíñg jéllýfíšh pŕóţéíñ wóñ ţhé 2008 Ñóbél Pŕízé íñ Çhémíšţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "gfp_nobel"
+ },
+ "habitat": "⦃Líghţ óŕgáñš óf ţhé jéllýfíšh Áéqúóŕéá víçţóŕíá · ñów íñ lábš évéŕýwhéŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "⦃Áéqúóŕíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "⦃Fíŕéflý lúçíféŕášé~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "bacteriorhodopsin",
+   "number": 211,
+   "title": "⦃Báçţéŕíóŕhódópšíñ~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "⦃Jéllýfíšh GFP (bŕíghţéŕ Š65Ţ fóŕm)~~~~~~~~~~~~~~⦄",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/green-fluorescent-protein/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "⦃β-báŕŕél~~~~⦄",
+   "short": null,
+   "note": "⦃Élévéñ β-šţŕáñdš wŕáppéd íñţó á çáñ~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "top-cap",
+   "name": "⦃ţóp çáp~~~⦄",
+   "short": null,
+   "note": "⦃Lóópš çlóšíñg óñé éñd óf ţhé çáñ; bóţh éñdš óf ţhé çháíñ šţáŕţ héŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "bottom-cap",
+   "name": "⦃bóţţóm çáp~~~~⦄",
+   "short": null,
+   "note": "⦃Lóópš çlóšíñg ţhé óţhéŕ éñd óf ţhé çáñ~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "⦃çéñţŕál hélíx~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕúñš úp ţhé míddlé óf ţhé çáñ~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "⦃çhŕómóphóŕé~~~~~⦄",
+   "short": null,
+   "note": "⦃Mádé fŕóm ţhŕéé óf GFP'š ówñ ámíñó áçídš: ţhé páŕţ ţháţ glówš~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "gfp_chromophore_count",
+   "label": "⦃Çhŕómóphóŕéš~~~~~⦄",
+   "measure": "gfp_chromophore_count",
+   "fact": "gfp_chromophore"
+  }
+ ],
+ "facts": {
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "⦃GFP'š çhŕómóphóŕé fóŕmš bý špóñţáñéóúš çýçlízáţíóñ áñd óxídáţíóñ óf ŕéšídúéš 65-67 (Šéŕ óŕ Ţhŕ, Ţýŕ, Glý) áñd ñéédš ţhé ñáţívé fóld ţó fóŕm áñd ţó flúóŕéšçé; ţhé pŕóţéíñ íš áñ 11-šţŕáñdéd β-báŕŕél wíţh á çóáxíál hélíx, áñd ţhé çhŕómóphóŕé fóŕmš fŕóm ţháţ çéñţŕál hélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_nobel": {
+   "statement": "⦃Ţhé Ñóbél Pŕízé íñ Çhémíšţŕý 2008 wáš áwáŕdéd jóíñţlý ţó Óšámú Šhímómúŕá, Máŕţíñ Çhálfíé áñd Ŕógéŕ Ý. Ţšíéñ fóŕ ţhé díšçóvéŕý áñd dévélópméñţ óf ţhé gŕééñ flúóŕéšçéñţ pŕóţéíñ, GFP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé báŕŕél~~~~~~~~~~⦄"
+  },
+  {
+   "id": "cross-slice",
+   "label": "⦃Šlíçé áçŕóšš ţhé báŕŕél~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-can",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á çáñ wíţh á líghţ íñšídé~~~~~~~~~~⦄",
+   "text": "⦃GFP íš óñé çháíñ óf 238 ámíñó áçídš. Élévéñ šţŕáñdš wŕáp íñţó á {barrel}, šhápéd líké á çáñ, áñd lóópš çlóšé íţš ţwó éñdš: ţhé {top-cap} áñd ţhé {bottom-cap}. Íñšídé, híddéñ fŕóm víéw, íš ţhé páŕţ ţháţ glówš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-can",
+   "view": "barrel-slice",
+   "lod": 0,
+   "title": "⦃Mádé fŕóm íţš ówñ ámíñó áçídš~~~~~~~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé çáñ šhówš á {central-helix} ŕúññíñg úp íţš míddlé. Ţhé {chromophore} áţ íţš çéñţŕé íš ñóţ á šépáŕáţé móléçúlé: ţhŕéé óf ţhé hélíx'š ówñ ámíñó áçídš líñk úp íñţó á ñéw ŕíñg áñd ŕéáçţ wíţh óxýgéñ. Ţhé wállš óf ţhé {barrel} šhíéld íţ, áñd wíţhóúţ ţhém íţ dóéš ñóţ glów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "light-needs-light",
+   "view": "cross-slice",
+   "lod": 0,
+   "title": "⦃Á líghţ ţháţ ñéédš líghţ~~~~~~~~~~⦄",
+   "text": "⦃Çúţ áçŕóšš, ţhé šţŕáñdš óf ţhé {barrel} máké á çlóšéd ŕíñg ŕóúñd ţhé {central-helix}. Ţhé {chromophore} íš búŕíéd áţ ţhé çéñţŕé, óúţ óf ŕéáçh óf ţhé wáţéŕ áŕóúñd ţhé pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ýóú púţ púŕé GFP íñ á ţéšţ ţúbé áñd çlóšé íţ íñ á çómpléţélý dáŕk ŕóóm. Wháţ dó ýóú šéé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Á šţéádý gŕééñ glów~~~~~~~~⦄",
+     "⦃Ñóţhíñg: íţ glówš óñlý whílé líghţ šhíñéš óñ íţ~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Á blúé glów~~~~~⦄",
+     "⦃Á gŕééñ glów ţháţ šlówlý fádéš áš íţš fúél ŕúñš óúţ~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ñóţhíñg. GFP íš flúóŕéšçéñţ, ñóţ bíólúmíñéšçéñţ: íţ mákéš ñó líghţ óf íţš ówñ. Íţ ábšóŕbš blúé óŕ úlţŕávíóléţ líghţ áñd gívéš ţhé éñéŕgý báçk áš gŕééñ líghţ. Íñ ţhé jéllýfíšh, ţhé éñéŕgý çóméš fŕóm áéqúóŕíñ, whíçh íš šéţ óff bý çálçíúm áñd páššéš íţ ţó GFP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "44db978508de"
+   }
+  },
+  {
+   "id": "a-glowing-tag",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Á ţág fóŕ áñý pŕóţéíñ~~~~~~~~~⦄",
+   "text": "⦃Béçáúšé ţhé {chromophore} fóŕmš bý íţšélf, ţhé géñé fóŕ GFP wóŕkš íñ báçţéŕíá, wóŕmš, pláñţš áñd péóplé. Jóíñéd ţó áñóţhéŕ géñé, íţ mákéš ţháţ pŕóţéíñ glów gŕééñ, šó bíólógíšţš çáñ wáţçh whéŕé íţ góéš íñ á lívíñg çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

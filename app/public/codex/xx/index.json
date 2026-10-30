@@ -258,6 +258,22 @@
    "palette.labels.trastuzumab_loops",
    "palette.labels.her2_receptor",
    "palette.labels.her2_domain_iv",
+   "palette.labels.gfp_barrel",
+   "palette.labels.gfp_central_helix",
+   "palette.labels.gfp_cap",
+   "palette.labels.gfp_chromophore",
+   "palette.labels.bacteriorhodopsin",
+   "palette.labels.bacteriorhodopsin_retinal",
+   "palette.labels.bacteriorhodopsin_lysine",
+   "palette.labels.bacteriorhodopsin_aspartate",
+   "palette.labels.bacteriorhodopsin_cytoplasmic_loops",
+   "palette.labels.bacteriorhodopsin_outer_loops",
+   "palette.labels.aequorin",
+   "palette.labels.aequorin_calcium_loop",
+   "palette.labels.coelenterazine",
+   "palette.labels.luciferase_n_domain",
+   "palette.labels.luciferase_c_domain",
+   "palette.labels.luciferyl_adenylate",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -457,7 +473,23 @@
    "trastuzumab_heavy": "#d99a4e",
    "trastuzumab_loops": "#1f7480",
    "her2_receptor": "#bfaedb",
-   "her2_domain_iv": "#7d63b8"
+   "her2_domain_iv": "#7d63b8",
+   "gfp_barrel": "#b7dcae",
+   "gfp_central_helix": "#4f7fbf",
+   "gfp_cap": "#d8b26e",
+   "gfp_chromophore": "#0e8a3e",
+   "bacteriorhodopsin": "#a184c4",
+   "bacteriorhodopsin_retinal": "#f29a1f",
+   "bacteriorhodopsin_lysine": "#1d5fa8",
+   "bacteriorhodopsin_aspartate": "#d23c55",
+   "bacteriorhodopsin_cytoplasmic_loops": "#6fb3a2",
+   "bacteriorhodopsin_outer_loops": "#d9c68f",
+   "aequorin": "#86bcd0",
+   "aequorin_calcium_loop": "#d9483b",
+   "coelenterazine": "#f2b632",
+   "luciferase_n_domain": "#dcc27a",
+   "luciferase_c_domain": "#6f9a54",
+   "luciferyl_adenylate": "#c2367a"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -567,7 +599,23 @@
    "trastuzumab_heavy": "⦃Áñţíbódý héávý çháíñ~~~~~~~~⦄",
    "trastuzumab_loops": "⦃Áñţíbódý bíñdíñg lóópš (ÇDŔš)~~~~~~~~~~~~⦄",
    "her2_receptor": "⦃HÉŔ2 ŕéçépţóŕ~~~~~~⦄",
-   "her2_domain_iv": "⦃HÉŔ2 dómáíñ ÍV (ñéxţ ţó ţhé mémbŕáñé)~~~~~~~~~~~~~~~⦄"
+   "her2_domain_iv": "⦃HÉŔ2 dómáíñ ÍV (ñéxţ ţó ţhé mémbŕáñé)~~~~~~~~~~~~~~~⦄",
+   "gfp_barrel": "⦃GFP β-báŕŕél~~~~~⦄",
+   "gfp_central_helix": "⦃GFP çéñţŕál hélíx~~~~~~~⦄",
+   "gfp_cap": "⦃GFP éñd çápš (lóópš)~~~~~~~~⦄",
+   "gfp_chromophore": "⦃GFP çhŕómóphóŕé~~~~~~⦄",
+   "bacteriorhodopsin": "⦃Báçţéŕíóŕhódópšíñ~~~~~~~⦄",
+   "bacteriorhodopsin_retinal": "⦃Ŕéţíñál (íñ báçţéŕíóŕhódópšíñ)~~~~~~~~~~~~⦄",
+   "bacteriorhodopsin_lysine": "⦃Ŕéţíñál-bíñdíñg lýšíñé~~~~~~~~~⦄",
+   "bacteriorhodopsin_aspartate": "⦃Pŕóţóñ-páţh ášpáŕţáţéš~~~~~~~~~⦄",
+   "bacteriorhodopsin_cytoplasmic_loops": "⦃Báçţéŕíóŕhódópšíñ lóópš (çýţóplášm šídé)~~~~~~~~~~~~~~~~⦄",
+   "bacteriorhodopsin_outer_loops": "⦃Báçţéŕíóŕhódópšíñ lóópš (óúţéŕ šídé)~~~~~~~~~~~~~~~⦄",
+   "aequorin": "⦃Áéqúóŕíñ~~~~⦄",
+   "aequorin_calcium_loop": "⦃Çálçíúm-bíñdíñg lóópš (ÉF háñdš)~~~~~~~~~~~~~⦄",
+   "coelenterazine": "⦃Çóéléñţéŕázíñé~~~~~~⦄",
+   "luciferase_n_domain": "⦃Lúçíféŕášé láŕgé (Ñ-ţéŕmíñál) dómáíñ~~~~~~~~~~~~~~~⦄",
+   "luciferase_c_domain": "⦃Lúçíféŕášé šmáll (Ç-ţéŕmíñál) dómáíñ~~~~~~~~~~~~~~~⦄",
+   "luciferyl_adenylate": "⦃Lúçíféŕýl-ádéñýláţé mímíç~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1858,43 +1906,61 @@
    "id": "bacteriorhodopsin",
    "number": 211,
    "title": "⦃Báçţéŕíóŕhódópšíñ~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "7",
      "27"
     ]
+   },
+   "thumbnail": "packs/bacteriorhodopsin/halobacterium/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "green-fluorescent-protein",
    "number": 212,
    "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "6",
      "7"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "20",
      "33"
     ]
+   },
+   "thumbnail": "packs/green-fluorescent-protein/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "aequorin",
    "number": 213,
    "title": "⦃Áéqúóŕíñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "4",
      "7"
     ],
     "ngss": [
@@ -1903,23 +1969,37 @@
     "campbell-12e": [
      "33"
     ]
+   },
+   "thumbnail": "packs/aequorin/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "firefly-luciferase",
    "number": 214,
    "title": "⦃Fíŕéflý lúçíféŕášé~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "8",
      "33"
     ]
+   },
+   "thumbnail": "packs/firefly-luciferase/japanese-firefly/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 4,
+    "checks": 1
    }
   },
   {

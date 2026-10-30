@@ -1,0 +1,57 @@
+title: Proteína verde fluorescente
+subtitle: La proteína de medusa que brilla en verde, hoy una etiqueta para observar la vida
+habitat: Órganos luminosos de la medusa Aequorea victoria · hoy en laboratorios de todo el mundo
+wonder:
+  text: Esta proteína luminosa de una medusa ganó el Premio Nobel de Química de 2008.
+variants:
+  aequorea:
+    label: GFP de medusa (forma S65T, más brillante)
+views:
+  side:
+    label: Lateral
+  barrel-slice:
+    label: Corte a lo largo del barril
+  cross-slice:
+    label: Corte transversal del barril
+parts:
+  barrel:
+    name: barril β
+    note: Once hebras β enrolladas en forma de lata
+  top-cap:
+    name: tapa superior
+    note: Bucles que cierran un extremo de la lata; ahí empiezan los dos extremos de la cadena
+  bottom-cap:
+    name: tapa inferior
+    note: Bucles que cierran el otro extremo de la lata
+  central-helix:
+    name: hélice central
+    note: Recorre el centro de la lata de abajo arriba
+  chromophore:
+    name: cromóforo
+    note: 'Formado por tres aminoácidos de la propia GFP: la parte que brilla'
+stats:
+  height:
+    label: Altura
+  gfp_chromophore_count:
+    label: Cromóforos
+tour:
+  a-can:
+    title: Una lata con una luz dentro
+    text: 'La GFP es una sola cadena de 238 aminoácidos. Once hebras se enrollan en un {barrel}, con forma de lata, y unos bucles cierran sus dos extremos: la {top-cap} y la {bottom-cap}. Dentro, oculta a la vista, está la parte que brilla.'
+  inside-the-can:
+    title: Hecho con sus propios aminoácidos
+    text: 'Abierta, la lata muestra una {central-helix} que recorre su centro. El {chromophore} que hay en medio no es una molécula aparte: tres aminoácidos de la propia hélice se unen en un anillo nuevo y reaccionan con el oxígeno. Las paredes del {barrel} lo protegen, y sin ellas no brilla.'
+  light-needs-light:
+    title: Una luz que necesita luz
+    text: En un corte transversal, las hebras del {barrel} forman un anillo cerrado alrededor de la {central-helix}. El {chromophore} queda enterrado en el centro, fuera del alcance del agua que rodea la proteína.
+    predict:
+      question: Pones GFP pura en un tubo de ensayo y lo encierras en una habitación totalmente oscura. ¿Qué ves?
+      options:
+      - Un brillo verde constante
+      - 'Nada: solo brilla mientras le llega luz'
+      - Un brillo azul
+      - Un brillo verde que se apaga poco a poco al agotarse su combustible
+      reveal: 'Nada. La GFP es fluorescente, no bioluminiscente: no produce luz propia. Absorbe luz azul o ultravioleta y devuelve la energía como luz verde. En la medusa, la energía viene de la ecuorina, que se activa con el calcio y se la pasa a la GFP.'
+  a-glowing-tag:
+    title: Una etiqueta para cualquier proteína
+    text: Como el {chromophore} se forma solo, el gen de la GFP funciona en bacterias, gusanos, plantas y personas. Unido a otro gen, hace que esa proteína brille en verde, y así los biólogos pueden ver adónde va dentro de una célula viva.

@@ -150,7 +150,23 @@
    "trastuzumab_heavy": "#d99a4e",
    "trastuzumab_loops": "#1f7480",
    "her2_receptor": "#bfaedb",
-   "her2_domain_iv": "#7d63b8"
+   "her2_domain_iv": "#7d63b8",
+   "gfp_barrel": "#b7dcae",
+   "gfp_central_helix": "#4f7fbf",
+   "gfp_cap": "#d8b26e",
+   "gfp_chromophore": "#0e8a3e",
+   "bacteriorhodopsin": "#a184c4",
+   "bacteriorhodopsin_retinal": "#f29a1f",
+   "bacteriorhodopsin_lysine": "#1d5fa8",
+   "bacteriorhodopsin_aspartate": "#d23c55",
+   "bacteriorhodopsin_cytoplasmic_loops": "#6fb3a2",
+   "bacteriorhodopsin_outer_loops": "#d9c68f",
+   "aequorin": "#86bcd0",
+   "aequorin_calcium_loop": "#d9483b",
+   "coelenterazine": "#f2b632",
+   "luciferase_n_domain": "#dcc27a",
+   "luciferase_c_domain": "#6f9a54",
+   "luciferyl_adenylate": "#c2367a"
   },
   "labels": {
    "f1_alpha": "F1 α subunits (non-catalytic)",
@@ -260,7 +276,23 @@
    "trastuzumab_heavy": "Antibody heavy chain",
    "trastuzumab_loops": "Antibody binding loops (CDRs)",
    "her2_receptor": "HER2 receptor",
-   "her2_domain_iv": "HER2 domain IV (next to the membrane)"
+   "her2_domain_iv": "HER2 domain IV (next to the membrane)",
+   "gfp_barrel": "GFP β-barrel",
+   "gfp_central_helix": "GFP central helix",
+   "gfp_cap": "GFP end caps (loops)",
+   "gfp_chromophore": "GFP chromophore",
+   "bacteriorhodopsin": "Bacteriorhodopsin",
+   "bacteriorhodopsin_retinal": "Retinal (in bacteriorhodopsin)",
+   "bacteriorhodopsin_lysine": "Retinal-binding lysine",
+   "bacteriorhodopsin_aspartate": "Proton-path aspartates",
+   "bacteriorhodopsin_cytoplasmic_loops": "Bacteriorhodopsin loops (cytoplasm side)",
+   "bacteriorhodopsin_outer_loops": "Bacteriorhodopsin loops (outer side)",
+   "aequorin": "Aequorin",
+   "aequorin_calcium_loop": "Calcium-binding loops (EF hands)",
+   "coelenterazine": "Coelenterazine",
+   "luciferase_n_domain": "Luciferase large (N-terminal) domain",
+   "luciferase_c_domain": "Luciferase small (C-terminal) domain",
+   "luciferyl_adenylate": "Luciferyl-adenylate mimic"
   }
  },
  "entries": [
@@ -1551,43 +1583,61 @@
    "id": "bacteriorhodopsin",
    "number": 211,
    "title": "Bacteriorhodopsin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "7",
      "27"
     ]
+   },
+   "thumbnail": "packs/bacteriorhodopsin/halobacterium/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "green-fluorescent-protein",
    "number": 212,
    "title": "Green fluorescent protein",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "6",
      "7"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "20",
      "33"
     ]
+   },
+   "thumbnail": "packs/green-fluorescent-protein/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "aequorin",
    "number": 213,
    "title": "Aequorin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "4",
      "7"
     ],
     "ngss": [
@@ -1596,23 +1646,37 @@
     "campbell-12e": [
      "33"
     ]
+   },
+   "thumbnail": "packs/aequorin/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "firefly-luciferase",
    "number": 214,
    "title": "Firefly luciferase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
+     "3",
      "7"
     ],
     "ngss": [
      "HS-LS4-1"
     ],
     "campbell-12e": [
+     "8",
      "33"
     ]
+   },
+   "thumbnail": "packs/firefly-luciferase/japanese-firefly/ink/side.svg",
+   "counts": {
+    "parts": 3,
+    "stops": 4,
+    "checks": 1
    }
   },
   {

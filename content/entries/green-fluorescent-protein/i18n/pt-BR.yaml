@@ -1,0 +1,57 @@
+title: Proteína verde fluorescente
+subtitle: A proteína de água-viva que brilha em verde, hoje uma etiqueta para observar a vida
+habitat: Órgãos luminosos da água-viva Aequorea victoria · hoje em laboratórios do mundo todo
+wonder:
+  text: Esta proteína luminosa de uma água-viva rendeu o Prêmio Nobel de Química de 2008.
+variants:
+  aequorea:
+    label: GFP de água-viva (forma S65T, mais brilhante)
+views:
+  side:
+    label: Lateral
+  barrel-slice:
+    label: Corte ao longo do barril
+  cross-slice:
+    label: Corte transversal do barril
+parts:
+  barrel:
+    name: barril β
+    note: Onze fitas β enroladas em forma de lata
+  top-cap:
+    name: tampa superior
+    note: Alças que fecham uma ponta da lata; as duas pontas da cadeia começam aqui
+  bottom-cap:
+    name: tampa inferior
+    note: Alças que fecham a outra ponta da lata
+  central-helix:
+    name: hélice central
+    note: Percorre o meio da lata de baixo para cima
+  chromophore:
+    name: cromóforo
+    note: 'Formado por três aminoácidos da própria GFP: a parte que brilha'
+stats:
+  height:
+    label: Altura
+  gfp_chromophore_count:
+    label: Cromóforos
+tour:
+  a-can:
+    title: Uma lata com uma luz dentro
+    text: 'A GFP é uma única cadeia de 238 aminoácidos. Onze fitas se enrolam em um {barrel}, com forma de lata, e alças fecham suas duas pontas: a {top-cap} e a {bottom-cap}. Lá dentro, escondida da vista, está a parte que brilha.'
+  inside-the-can:
+    title: Feito com seus próprios aminoácidos
+    text: 'Aberta, a lata mostra uma {central-helix} que percorre o seu meio. O {chromophore} no centro não é uma molécula à parte: três aminoácidos da própria hélice se unem em um anel novo e reagem com o oxigênio. As paredes do {barrel} o protegem, e sem elas ele não brilha.'
+  light-needs-light:
+    title: Uma luz que precisa de luz
+    text: Num corte transversal, as fitas do {barrel} formam um anel fechado em volta da {central-helix}. O {chromophore} fica enterrado no centro, longe da água que envolve a proteína.
+    predict:
+      question: Você coloca GFP pura num tubo de ensaio e o fecha numa sala completamente escura. O que você vê?
+      options:
+      - Um brilho verde constante
+      - 'Nada: ela só brilha enquanto recebe luz'
+      - Um brilho azul
+      - Um brilho verde que se apaga aos poucos quando o combustível acaba
+      reveal: 'Nada. A GFP é fluorescente, não bioluminescente: não produz luz própria. Ela absorve luz azul ou ultravioleta e devolve a energia como luz verde. Na água-viva, a energia vem da aequorina, que é ativada pelo cálcio e a passa para a GFP.'
+  a-glowing-tag:
+    title: Uma etiqueta para qualquer proteína
+    text: Como o {chromophore} se forma sozinho, o gene da GFP funciona em bactérias, vermes, plantas e pessoas. Unido a outro gene, ele faz essa proteína brilhar em verde, e assim os biólogos podem ver para onde ela vai numa célula viva.

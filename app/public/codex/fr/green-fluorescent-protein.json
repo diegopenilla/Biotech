@@ -1,0 +1,193 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "green-fluorescent-protein",
+ "number": 212,
+ "title": "Protéine fluorescente verte",
+ "subtitle": "La protéine de méduse qui brille en vert, devenue un marqueur pour observer le vivant",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  }
+ ],
+ "wonder": {
+  "text": "Cette protéine lumineuse de méduse a valu le prix Nobel de chimie 2008.",
+  "fact": "gfp_nobel"
+ },
+ "habitat": "Organes lumineux de la méduse Aequorea victoria · aujourd’hui dans les laboratoires du monde entier",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorine",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Luciférase de luciole",
+   "status": "available"
+  },
+  {
+   "id": "bacteriorhodopsin",
+   "number": 211,
+   "title": "Bactériorhodopsine",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "GFP de méduse (forme S65T, plus brillante)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/green-fluorescent-protein/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "tonneau β",
+   "short": null,
+   "note": "Onze brins β enroulés en forme de boîte",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "top-cap",
+   "name": "couvercle du haut",
+   "short": null,
+   "note": "Boucles qui ferment un bout de la boîte ; les deux extrémités de la chaîne partent d’ici",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "bottom-cap",
+   "name": "couvercle du bas",
+   "short": null,
+   "note": "Boucles qui ferment l’autre bout de la boîte",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice centrale",
+   "short": null,
+   "note": "Remonte le milieu de la boîte",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "chromophore",
+   "short": null,
+   "note": "Formé de trois acides aminés de la GFP elle-même : la partie qui brille",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "gfp_chromophore_count",
+   "label": "Chromophores",
+   "measure": "gfp_chromophore_count",
+   "fact": "gfp_chromophore"
+  }
+ ],
+ "facts": {
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "Le chromophore de la GFP se forme par cyclisation et oxydation spontanées des résidus 65-67 (Ser ou Thr, Tyr, Gly) et a besoin du repliement natif pour se former et pour émettre sa fluorescence ; la protéine est un tonneau β à 11 brins avec une hélice coaxiale, et le chromophore se forme à partir de cette hélice centrale.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_nobel": {
+   "statement": "Le prix Nobel de chimie 2008 a été décerné conjointement à Osamu Shimomura, Martin Chalfie et Roger Y. Tsien pour la découverte et le développement de la protéine fluorescente verte, la GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Profil"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Coupe le long du tonneau"
+  },
+  {
+   "id": "cross-slice",
+   "label": "Coupe en travers du tonneau"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-can",
+   "view": "side",
+   "lod": 0,
+   "title": "Une boîte avec une lumière dedans",
+   "text": "La GFP est une seule chaîne de 238 acides aminés. Onze brins s’enroulent en un {barrel}, en forme de boîte, et des boucles ferment ses deux bouts : le {top-cap} et le {bottom-cap}. À l’intérieur, cachée, se trouve la partie qui brille."
+  },
+  {
+   "id": "inside-the-can",
+   "view": "barrel-slice",
+   "lod": 0,
+   "title": "Fait de ses propres acides aminés",
+   "text": "Ouverte, la boîte montre une {central-helix} qui remonte en son milieu. Le {chromophore} en son centre n’est pas une molécule à part : trois acides aminés de l’hélice elle-même se lient en un nouveau cycle et réagissent avec l’oxygène. Les parois du {barrel} le protègent, et sans elles il ne brille pas."
+  },
+  {
+   "id": "light-needs-light",
+   "view": "cross-slice",
+   "lod": 0,
+   "title": "Une lumière qui a besoin de lumière",
+   "text": "En coupe transversale, les brins du {barrel} forment un anneau fermé autour de l’{central-helix}. Le {chromophore} est enfoui au centre, hors d’atteinte de l’eau qui entoure la protéine.",
+   "predict": {
+    "question": "Vous mettez de la GFP pure dans un tube à essai, enfermé dans une pièce totalement noire. Que voyez-vous ?",
+    "options": [
+     "Une lueur verte constante",
+     "Rien : elle ne brille que si on l’éclaire",
+     "Une lueur bleue",
+     "Une lueur verte qui s’éteint peu à peu quand son carburant s’épuise"
+    ],
+    "answer": 1,
+    "reveal": "Rien. La GFP est fluorescente, pas bioluminescente : elle ne produit pas de lumière par elle-même. Elle absorbe de la lumière bleue ou ultraviolette et rend l’énergie sous forme de lumière verte. Chez la méduse, l’énergie vient de l’aequorine, déclenchée par le calcium, qui la transmet à la GFP.",
+    "key": "44db978508de"
+   }
+  },
+  {
+   "id": "a-glowing-tag",
+   "view": "side",
+   "lod": 0,
+   "title": "Un marqueur pour n’importe quelle protéine",
+   "text": "Comme le {chromophore} se forme tout seul, le gène de la GFP fonctionne chez les bactéries, les vers, les plantes et les humains. Accolé à un autre gène, il fait briller en vert la protéine correspondante, et les biologistes peuvent suivre où elle va dans une cellule vivante."
+  }
+ ]
+}

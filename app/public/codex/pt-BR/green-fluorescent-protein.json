@@ -1,0 +1,193 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "green-fluorescent-protein",
+ "number": 212,
+ "title": "Proteína verde fluorescente",
+ "subtitle": "A proteína de água-viva que brilha em verde, hoje uma etiqueta para observar a vida",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  }
+ ],
+ "wonder": {
+  "text": "Esta proteína luminosa de uma água-viva rendeu o Prêmio Nobel de Química de 2008.",
+  "fact": "gfp_nobel"
+ },
+ "habitat": "Órgãos luminosos da água-viva Aequorea victoria · hoje em laboratórios do mundo todo",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorina",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Luciferase de vaga-lume",
+   "status": "available"
+  },
+  {
+   "id": "bacteriorhodopsin",
+   "number": 211,
+   "title": "Bacteriorrodopsina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "GFP de água-viva (forma S65T, mais brilhante)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/green-fluorescent-protein/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "barril β",
+   "short": null,
+   "note": "Onze fitas β enroladas em forma de lata",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "top-cap",
+   "name": "tampa superior",
+   "short": null,
+   "note": "Alças que fecham uma ponta da lata; as duas pontas da cadeia começam aqui",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "bottom-cap",
+   "name": "tampa inferior",
+   "short": null,
+   "note": "Alças que fecham a outra ponta da lata",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice central",
+   "short": null,
+   "note": "Percorre o meio da lata de baixo para cima",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "cromóforo",
+   "short": null,
+   "note": "Formado por três aminoácidos da própria GFP: a parte que brilha",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "gfp_chromophore_count",
+   "label": "Cromóforos",
+   "measure": "gfp_chromophore_count",
+   "fact": "gfp_chromophore"
+  }
+ ],
+ "facts": {
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "O cromóforo da GFP se forma por ciclização e oxidação espontâneas dos resíduos 65-67 (Ser ou Thr, Tyr, Gly) e precisa do enovelamento nativo para se formar e para fluorescer; a proteína é um barril β de 11 fitas com uma hélice coaxial, e o cromóforo se forma a partir dessa hélice central.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_nobel": {
+   "statement": "O Prêmio Nobel de Química de 2008 foi concedido conjuntamente a Osamu Shimomura, Martin Chalfie e Roger Y. Tsien pela descoberta e desenvolvimento da proteína verde fluorescente, GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Corte ao longo do barril"
+  },
+  {
+   "id": "cross-slice",
+   "label": "Corte transversal do barril"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-can",
+   "view": "side",
+   "lod": 0,
+   "title": "Uma lata com uma luz dentro",
+   "text": "A GFP é uma única cadeia de 238 aminoácidos. Onze fitas se enrolam em um {barrel}, com forma de lata, e alças fecham suas duas pontas: a {top-cap} e a {bottom-cap}. Lá dentro, escondida da vista, está a parte que brilha."
+  },
+  {
+   "id": "inside-the-can",
+   "view": "barrel-slice",
+   "lod": 0,
+   "title": "Feito com seus próprios aminoácidos",
+   "text": "Aberta, a lata mostra uma {central-helix} que percorre o seu meio. O {chromophore} no centro não é uma molécula à parte: três aminoácidos da própria hélice se unem em um anel novo e reagem com o oxigênio. As paredes do {barrel} o protegem, e sem elas ele não brilha."
+  },
+  {
+   "id": "light-needs-light",
+   "view": "cross-slice",
+   "lod": 0,
+   "title": "Uma luz que precisa de luz",
+   "text": "Num corte transversal, as fitas do {barrel} formam um anel fechado em volta da {central-helix}. O {chromophore} fica enterrado no centro, longe da água que envolve a proteína.",
+   "predict": {
+    "question": "Você coloca GFP pura num tubo de ensaio e o fecha numa sala completamente escura. O que você vê?",
+    "options": [
+     "Um brilho verde constante",
+     "Nada: ela só brilha enquanto recebe luz",
+     "Um brilho azul",
+     "Um brilho verde que se apaga aos poucos quando o combustível acaba"
+    ],
+    "answer": 1,
+    "reveal": "Nada. A GFP é fluorescente, não bioluminescente: não produz luz própria. Ela absorve luz azul ou ultravioleta e devolve a energia como luz verde. Na água-viva, a energia vem da aequorina, que é ativada pelo cálcio e a passa para a GFP.",
+    "key": "44db978508de"
+   }
+  },
+  {
+   "id": "a-glowing-tag",
+   "view": "side",
+   "lod": 0,
+   "title": "Uma etiqueta para qualquer proteína",
+   "text": "Como o {chromophore} se forma sozinho, o gene da GFP funciona em bactérias, vermes, plantas e pessoas. Unido a outro gene, ele faz essa proteína brilhar em verde, e assim os biólogos podem ver para onde ela vai numa célula viva."
+  }
+ ]
+}

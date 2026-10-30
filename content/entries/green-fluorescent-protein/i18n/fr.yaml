@@ -1,0 +1,57 @@
+title: Protéine fluorescente verte
+subtitle: La protéine de méduse qui brille en vert, devenue un marqueur pour observer le vivant
+habitat: Organes lumineux de la méduse Aequorea victoria · aujourd’hui dans les laboratoires du monde entier
+wonder:
+  text: Cette protéine lumineuse de méduse a valu le prix Nobel de chimie 2008.
+variants:
+  aequorea:
+    label: GFP de méduse (forme S65T, plus brillante)
+views:
+  side:
+    label: Profil
+  barrel-slice:
+    label: Coupe le long du tonneau
+  cross-slice:
+    label: Coupe en travers du tonneau
+parts:
+  barrel:
+    name: tonneau β
+    note: Onze brins β enroulés en forme de boîte
+  top-cap:
+    name: couvercle du haut
+    note: Boucles qui ferment un bout de la boîte ; les deux extrémités de la chaîne partent d’ici
+  bottom-cap:
+    name: couvercle du bas
+    note: Boucles qui ferment l’autre bout de la boîte
+  central-helix:
+    name: hélice centrale
+    note: Remonte le milieu de la boîte
+  chromophore:
+    name: chromophore
+    note: 'Formé de trois acides aminés de la GFP elle-même : la partie qui brille'
+stats:
+  height:
+    label: Hauteur
+  gfp_chromophore_count:
+    label: Chromophores
+tour:
+  a-can:
+    title: Une boîte avec une lumière dedans
+    text: 'La GFP est une seule chaîne de 238 acides aminés. Onze brins s’enroulent en un {barrel}, en forme de boîte, et des boucles ferment ses deux bouts : le {top-cap} et le {bottom-cap}. À l’intérieur, cachée, se trouve la partie qui brille.'
+  inside-the-can:
+    title: Fait de ses propres acides aminés
+    text: 'Ouverte, la boîte montre une {central-helix} qui remonte en son milieu. Le {chromophore} en son centre n’est pas une molécule à part : trois acides aminés de l’hélice elle-même se lient en un nouveau cycle et réagissent avec l’oxygène. Les parois du {barrel} le protègent, et sans elles il ne brille pas.'
+  light-needs-light:
+    title: Une lumière qui a besoin de lumière
+    text: En coupe transversale, les brins du {barrel} forment un anneau fermé autour de l’{central-helix}. Le {chromophore} est enfoui au centre, hors d’atteinte de l’eau qui entoure la protéine.
+    predict:
+      question: Vous mettez de la GFP pure dans un tube à essai, enfermé dans une pièce totalement noire. Que voyez-vous ?
+      options:
+      - Une lueur verte constante
+      - 'Rien : elle ne brille que si on l’éclaire'
+      - Une lueur bleue
+      - Une lueur verte qui s’éteint peu à peu quand son carburant s’épuise
+      reveal: 'Rien. La GFP est fluorescente, pas bioluminescente : elle ne produit pas de lumière par elle-même. Elle absorbe de la lumière bleue ou ultraviolette et rend l’énergie sous forme de lumière verte. Chez la méduse, l’énergie vient de l’aequorine, déclenchée par le calcium, qui la transmet à la GFP.'
+  a-glowing-tag:
+    title: Un marqueur pour n’importe quelle protéine
+    text: Comme le {chromophore} se forme tout seul, le gène de la GFP fonctionne chez les bactéries, les vers, les plantes et les humains. Accolé à un autre gène, il fait briller en vert la protéine correspondante, et les biologistes peuvent suivre où elle va dans une cellule vivante.

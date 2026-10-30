@@ -1,0 +1,193 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "green-fluorescent-protein",
+ "number": 212,
+ "title": "Green fluorescent protein",
+ "subtitle": "The jellyfish protein that glows green, now a tag for watching life",
+ "types": [
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  }
+ ],
+ "wonder": {
+  "text": "This glowing jellyfish protein won the 2008 Nobel Prize in Chemistry.",
+  "fact": "gfp_nobel"
+ },
+ "habitat": "Light organs of the jellyfish Aequorea victoria · now in labs everywhere",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorin",
+   "status": "available"
+  },
+  {
+   "id": "firefly-luciferase",
+   "number": 214,
+   "title": "Firefly luciferase",
+   "status": "available"
+  },
+  {
+   "id": "bacteriorhodopsin",
+   "number": 211,
+   "title": "Bacteriorhodopsin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Jellyfish GFP (brighter S65T form)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/green-fluorescent-protein/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "β-barrel",
+   "short": null,
+   "note": "Eleven β-strands wrapped into a can",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "top-cap",
+   "name": "top cap",
+   "short": null,
+   "note": "Loops closing one end of the can; both ends of the chain start here",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "bottom-cap",
+   "name": "bottom cap",
+   "short": null,
+   "note": "Loops closing the other end of the can",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "central helix",
+   "short": null,
+   "note": "Runs up the middle of the can",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "chromophore",
+   "short": null,
+   "note": "Made from three of GFP's own amino acids: the part that glows",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "gfp_chromophore_count",
+   "label": "Chromophores",
+   "measure": "gfp_chromophore_count",
+   "fact": "gfp_chromophore"
+  }
+ ],
+ "facts": {
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "GFP's chromophore forms by spontaneous cyclization and oxidation of residues 65-67 (Ser or Thr, Tyr, Gly) and needs the native fold to form and to fluoresce; the protein is an 11-stranded β-barrel with a coaxial helix, and the chromophore forms from that central helix.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_nobel": {
+   "statement": "The Nobel Prize in Chemistry 2008 was awarded jointly to Osamu Shimomura, Martin Chalfie and Roger Y. Tsien for the discovery and development of the green fluorescent protein, GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Slice through the barrel"
+  },
+  {
+   "id": "cross-slice",
+   "label": "Slice across the barrel"
+  }
+ ],
+ "tour": [
+  {
+   "id": "a-can",
+   "view": "side",
+   "lod": 0,
+   "title": "A can with a light inside",
+   "text": "GFP is one chain of 238 amino acids. Eleven strands wrap into a {barrel}, shaped like a can, and loops close its two ends: the {top-cap} and the {bottom-cap}. Inside, hidden from view, is the part that glows."
+  },
+  {
+   "id": "inside-the-can",
+   "view": "barrel-slice",
+   "lod": 0,
+   "title": "Made from its own amino acids",
+   "text": "Cut open, the can shows a {central-helix} running up its middle. The {chromophore} at its centre is not a separate molecule: three of the helix's own amino acids link up into a new ring and react with oxygen. The walls of the {barrel} shield it, and without them it does not glow."
+  },
+  {
+   "id": "light-needs-light",
+   "view": "cross-slice",
+   "lod": 0,
+   "title": "A light that needs light",
+   "text": "Cut across, the strands of the {barrel} make a closed ring round the {central-helix}. The {chromophore} is buried at the centre, out of reach of the water around the protein.",
+   "predict": {
+    "question": "You put pure GFP in a test tube and close it in a completely dark room. What do you see?",
+    "options": [
+     "A steady green glow",
+     "Nothing: it glows only while light shines on it",
+     "A blue glow",
+     "A green glow that slowly fades as its fuel runs out"
+    ],
+    "answer": 1,
+    "reveal": "Nothing. GFP is fluorescent, not bioluminescent: it makes no light of its own. It absorbs blue or ultraviolet light and gives the energy back as green light. In the jellyfish, the energy comes from aequorin, which is set off by calcium and passes it to GFP.",
+    "key": "44db978508de"
+   }
+  },
+  {
+   "id": "a-glowing-tag",
+   "view": "side",
+   "lod": 0,
+   "title": "A tag for any protein",
+   "text": "Because the {chromophore} forms by itself, the gene for GFP works in bacteria, worms, plants and people. Joined to another gene, it makes that protein glow green, so biologists can watch where it goes in a living cell."
+  }
+ ]
+}
