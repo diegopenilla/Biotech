@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "Glühwürmchen-Luciferase",
+ "subtitle": "Das Enzym, das den chemischen Brennstoff eines Glühwürmchens in Licht verwandelt",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Biolumineszenz"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  }
+ ],
+ "wonder": {
+  "text": "Im Reagenzglas gemessen geben etwa vier von zehn Luciferin-Molekülen, die es umsetzt, ein Lichtphoton ab.",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "Das Leuchtorgan (die Laterne) im Hinterleib eines Glühwürmchens",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorin",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Grün fluoreszierendes Protein",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP-Synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "Japanisches Glühwürmchen (Genji-botaru)",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "große Domäne",
+   "short": null,
+   "note": "Etwa 430 Aminosäuren: enthält das aktive Zentrum",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "kleine Domäne",
+   "short": null,
+   "note": "Etwa 110 Aminosäuren, über ein Gelenk mit der großen Domäne verbunden",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "Luciferyl-AMP-Imitat",
+   "short": "Luciferyl-AMP",
+   "note": "Eine stabile Kopie des Zwischenprodukts der Reaktion: Luciferin, an AMP gebunden",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "Chloridionen",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "Imitat des Zwischenprodukts",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "Die Luciferase des Japanischen Glühwürmchens Luciola cruciata wurde mit einem Molekül DLSA kristallisiert, einem Analogon des energiereichen Zwischenprodukts; die Reaktion nutzt Luciferin, Mg-ATP und O₂, um angeregtes Oxyluciferin zu bilden, das Licht abgibt, und der Austausch einer einzigen Aminosäure (S286N) ändert die Lichtfarbe von Gelbgrün zu Rot.",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "Gemessen mit einem Gesamtphotonenfluss-Spektrometer betrug die höchste Quantenausbeute der Luciferin-Luciferase-Biolumineszenz von Glühwürmchen 41 %: etwa vier Photonen auf zehn reagierende Luciferin-Moleküle.",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seite"
+  },
+  {
+   "id": "back",
+   "label": "Rückseite"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Schnitt durch das aktive Zentrum"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Zwei Domänen und ein Gelenk",
+   "text": "Luciferase ist eine Kette, gefaltet zu einer {n-domain|großen Domäne} und einer {c-domain|kleinen Domäne}, verbunden durch ein kurzes Gelenk. Zwischen ihnen, in einer Tasche der großen Domäne, sitzt der Brennstoff: hier ein {adenylate|Imitat von Luciferyl-AMP}."
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Brennstoff in zwei Schritten",
+   "text": "Aufgeschnitten zeigt die Tasche das {adenylate} an seinem Platz. Zuerst verknüpft das Enzym mithilfe von ATP AMP mit Luciferin zu Luciferyl-AMP. Dann reagiert Sauerstoff damit, setzt CO₂ und AMP frei und hinterlässt Oxyluciferin in einem angeregten Zustand, das das Licht abgibt."
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "Woher das Licht kommt",
+   "text": "Die Reaktion braucht drei Dinge: Luciferin, ATP und Sauerstoff. Das {adenylate} zeigt, wo die ersten beiden schon verbunden sind.",
+   "predict": {
+    "question": "Glühwürmchen-Luciferase braucht ATP, um Licht zu erzeugen. Woher stammt die Energie jedes Photons?",
+    "options": [
+     "Aus der Spaltung von ATP",
+     "Aus der Reaktion von Sauerstoff mit Luciferin",
+     "Aus der Körperwärme des Glühwürmchens",
+     "Aus tagsüber gespeichertem Sonnenlicht"
+    ],
+    "answer": 1,
+    "reveal": "Aus der Reaktion von Sauerstoff mit Luciferin. ATP bereitet das Luciferin nur vor, indem es AMP daran knüpft; die Energie des Lichts stammt aus der folgenden Oxidation. Ein Photon gelbgrünen Lichts trägt etwa viermal so viel Energie, wie die Spaltung eines ATP in der Zelle freisetzt – ATP allein könnte es also nicht bezahlen.",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "Die Farbe ändern",
+   "text": "Die Farbe hängt davon ab, wie fest die Tasche das leuchtende Oxyluciferin hält. In der Luciferase dieses Glühwürmchens färbt der Austausch einer einzigen Aminosäure in der {n-domain|großen Domäne} das Licht von Gelbgrün zu Rot um."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+title: Luciferase de vaga-lume
+subtitle: A enzima que transforma o combustível químico do vaga-lume em luz
+habitat: O órgão luminoso (lanterna) no abdome de um vaga-lume
+wonder:
+  text: Medido no tubo de ensaio, cerca de quatro em cada dez moléculas de luciferina que ela usa emitem um fóton de luz.
+variants:
+  japanese-firefly:
+    label: Vaga-lume japonês (Genji-botaru)
+views:
+  side:
+    label: Lateral
+  back:
+    label: Por trás
+  active-site-slice:
+    label: Corte pelo sítio ativo
+parts:
+  n-domain:
+    name: domínio grande
+    note: 'Cerca de 430 aminoácidos: contém o sítio ativo'
+  c-domain:
+    name: domínio pequeno
+    note: Cerca de 110 aminoácidos, ligado ao domínio grande por uma dobradiça
+  adenylate:
+    name: imitação de luciferil-AMP
+    short: luciferil-AMP
+    note: 'Uma cópia estável do intermediário da reação: luciferina ligada a AMP'
+  chloride:
+    name: íons cloreto
+stats:
+  height:
+    label: Altura
+  luciferase_ligand_count:
+    label: Imitação do intermediário
+tour:
+  two-domains:
+    title: Dois domínios e uma dobradiça
+    text: 'A luciferase é uma cadeia dobrada em um {n-domain} e um {c-domain}, unidos por uma dobradiça curta. Entre eles, numa cavidade do domínio grande, fica o combustível: aqui, uma {adenylate|imitação de luciferil-AMP}.'
+  two-steps:
+    title: Combustível em duas etapas
+    text: No corte, a cavidade mostra a {adenylate} no lugar. Primeiro a enzima usa ATP para ligar AMP à luciferina, formando luciferil-AMP. Depois o oxigênio reage com ele, liberando CO₂ e AMP e deixando oxiluciferina num estado excitado, que emite a luz.
+  where-the-energy-comes-from:
+    title: De onde vem a luz
+    text: 'A reação precisa de três coisas: luciferina, ATP e oxigênio. A {adenylate} mostra onde as duas primeiras já foram unidas.'
+    predict:
+      question: A luciferase de vaga-lume precisa de ATP para fazer luz. De onde vem a energia de cada fóton?
+      options:
+      - Da quebra do ATP
+      - Do oxigênio reagindo com a luciferina
+      - Do calor do corpo do vaga-lume
+      - Da luz do sol guardada durante o dia
+      reveal: Do oxigênio reagindo com a luciferina. O ATP só prepara a luciferina, ligando AMP a ela; a energia da luz vem da oxidação que vem em seguida. Um fóton de luz amarelo-esverdeada carrega cerca de quatro vezes mais energia do que a quebra de um ATP libera na célula, então o ATP sozinho não daria conta.
+  colour:
+    title: Mudando a cor
+    text: A cor depende de quão firme a cavidade segura a oxiluciferina que brilha. Na luciferase deste vaga-lume, trocar um único aminoácido no {n-domain} muda a luz de amarelo-esverdeada para vermelha.

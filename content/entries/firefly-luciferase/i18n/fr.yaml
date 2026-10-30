@@ -1,0 +1,54 @@
+title: Luciférase de luciole
+subtitle: L’enzyme qui transforme le carburant chimique de la luciole en lumière
+habitat: L’organe lumineux (lanterne) dans l’abdomen d’une luciole
+wonder:
+  text: Mesuré en tube à essai, environ quatre molécules de luciférine sur dix qu’elle utilise émettent un photon de lumière.
+variants:
+  japanese-firefly:
+    label: Luciole japonaise (Genji-botaru)
+views:
+  side:
+    label: Profil
+  back:
+    label: Arrière
+  active-site-slice:
+    label: Coupe à travers le site actif
+parts:
+  n-domain:
+    name: grand domaine
+    note: 'Environ 430 acides aminés : il porte le site actif'
+  c-domain:
+    name: petit domaine
+    note: Environ 110 acides aminés, relié au grand domaine par une charnière
+  adenylate:
+    name: imitation de luciféryl-AMP
+    short: luciféryl-AMP
+    note: 'Une copie stable de l’intermédiaire de la réaction : la luciférine liée à l’AMP'
+  chloride:
+    name: ions chlorure
+stats:
+  height:
+    label: Hauteur
+  luciferase_ligand_count:
+    label: Imitation de l’intermédiaire
+tour:
+  two-domains:
+    title: Deux domaines et une charnière
+    text: 'La luciférase est une chaîne repliée en un {n-domain} et un {c-domain}, reliés par une courte charnière. Entre eux, dans une poche du grand domaine, se trouve le carburant : ici, une {adenylate|imitation de luciféryl-AMP}.'
+  two-steps:
+    title: Le carburant en deux étapes
+    text: En coupe, la poche montre l’{adenylate} en place. D’abord l’enzyme utilise l’ATP pour lier l’AMP à la luciférine, ce qui donne du luciféryl-AMP. Puis l’oxygène réagit avec lui, libérant du CO₂ et de l’AMP et laissant de l’oxyluciférine dans un état excité, qui émet la lumière.
+  where-the-energy-comes-from:
+    title: D’où vient la lumière
+    text: 'La réaction a besoin de trois choses : luciférine, ATP et oxygène. L’{adenylate} montre où les deux premiers sont déjà réunis.'
+    predict:
+      question: La luciférase de luciole a besoin d’ATP pour produire de la lumière. D’où vient l’énergie de chaque photon ?
+      options:
+      - De la coupure de l’ATP
+      - De l’oxygène qui réagit avec la luciférine
+      - De la chaleur du corps de la luciole
+      - De la lumière du soleil stockée pendant la journée
+      reveal: 'De l’oxygène qui réagit avec la luciférine. L’ATP ne fait que préparer la luciférine en lui liant l’AMP ; l’énergie de la lumière vient de l’oxydation qui suit. Un photon de lumière jaune-vert porte environ quatre fois plus d’énergie que n’en libère l’hydrolyse d’un ATP dans la cellule : l’ATP seul ne pourrait pas la fournir.'
+  colour:
+    title: Changer la couleur
+    text: La couleur dépend de la fermeté avec laquelle la poche tient l’oxyluciférine qui brille. Dans la luciférase de cette luciole, changer un seul acide aminé du {n-domain} fait passer la lumière du jaune-vert au rouge.

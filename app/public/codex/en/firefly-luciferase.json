@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "Firefly luciferase",
+ "subtitle": "The enzyme that turns a firefly's chemical fuel into light",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescence"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzyme"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  }
+ ],
+ "wonder": {
+  "text": "Measured in the test tube, about four of every ten luciferin molecules it uses give off a photon of light.",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "The light organ (lantern) in a firefly's abdomen",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorin",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Green fluorescent protein",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "Japanese firefly (Genji-botaru)",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "large domain",
+   "short": null,
+   "note": "About 430 amino acids: holds the active site",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "small domain",
+   "short": null,
+   "note": "About 110 amino acids, joined to the large domain by a hinge",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "luciferyl-AMP mimic",
+   "short": "luciferyl-AMP",
+   "note": "A stable copy of the reaction's intermediate: luciferin joined to AMP",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "chloride ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "Intermediate mimic",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "Luciferase of the Japanese firefly Luciola cruciata was crystallised with one DLSA, an analogue of the high-energy intermediate; the reaction uses luciferin, Mg-ATP and O₂ to make excited oxyluciferin, which emits light, and a single amino-acid change (S286N) turns the light from yellow-green to red.",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "Measured with a total-photon-flux spectrometer, the highest quantum yield of firefly luciferin–luciferase bioluminescence was 41%: about four photons for every ten luciferin molecules that react.",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "back",
+   "label": "Back"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Slice through the active site"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Two domains and a hinge",
+   "text": "Luciferase is one chain folded into a {n-domain} and a {c-domain}, joined by a short hinge. Between them, in a pocket of the large domain, sits the fuel: here a {adenylate|mimic of luciferyl-AMP}."
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Fuel in two steps",
+   "text": "Cut open, the pocket shows the {adenylate} in place. First the enzyme uses ATP to join AMP to luciferin, making luciferyl-AMP. Then oxygen reacts with it, releasing CO₂ and AMP and leaving oxyluciferin in an excited state, which gives off the light."
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "Where the light comes from",
+   "text": "The reaction needs three things: luciferin, ATP and oxygen. The {adenylate} shows where the first two have already been joined.",
+   "predict": {
+    "question": "Firefly luciferase needs ATP to make light. Where does the energy of each photon come from?",
+    "options": [
+     "From splitting ATP",
+     "From oxygen reacting with luciferin",
+     "From the firefly's body heat",
+     "From sunlight stored during the day"
+    ],
+    "answer": 1,
+    "reveal": "From oxygen reacting with luciferin. ATP only prepares the luciferin by joining AMP to it; the energy of the light comes from the oxidation that follows. A photon of yellow-green light carries about four times as much energy as splitting one ATP releases in a cell, so ATP alone could not pay for it.",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "Changing the colour",
+   "text": "The colour depends on how tightly the pocket holds the glowing oxyluciferin. In this firefly's luciferase, changing a single amino acid in the {n-domain} turns the light from yellow-green to red."
+  }
+ ]
+}

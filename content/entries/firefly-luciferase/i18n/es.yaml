@@ -1,0 +1,54 @@
+title: Luciferasa de luciérnaga
+subtitle: La enzima que convierte el combustible químico de la luciérnaga en luz
+habitat: El órgano luminoso (farol) del abdomen de una luciérnaga
+wonder:
+  text: Medido en el tubo de ensayo, unas cuatro de cada diez moléculas de luciferina que usa emiten un fotón de luz.
+variants:
+  japanese-firefly:
+    label: Luciérnaga japonesa (Genji-botaru)
+views:
+  side:
+    label: Lateral
+  back:
+    label: Detrás
+  active-site-slice:
+    label: Corte por el sitio activo
+parts:
+  n-domain:
+    name: dominio grande
+    note: 'Unos 430 aminoácidos: contiene el sitio activo'
+  c-domain:
+    name: dominio pequeño
+    note: Unos 110 aminoácidos, unido al dominio grande por una bisagra
+  adenylate:
+    name: imitación de luciferil-AMP
+    short: luciferil-AMP
+    note: 'Una copia estable del intermediario de la reacción: luciferina unida a AMP'
+  chloride:
+    name: iones cloruro
+stats:
+  height:
+    label: Altura
+  luciferase_ligand_count:
+    label: Imitación del intermediario
+tour:
+  two-domains:
+    title: Dos dominios y una bisagra
+    text: 'La luciferasa es una cadena plegada en un {n-domain} y un {c-domain}, unidos por una bisagra corta. Entre ellos, en un hueco del dominio grande, está el combustible: aquí, una {adenylate|imitación de luciferil-AMP}.'
+  two-steps:
+    title: Combustible en dos pasos
+    text: En el corte, el hueco muestra la {adenylate} en su sitio. Primero la enzima usa ATP para unir AMP a la luciferina y forma luciferil-AMP. Después el oxígeno reacciona con él, libera CO₂ y AMP y deja oxiluciferina en un estado excitado, que emite la luz.
+  where-the-energy-comes-from:
+    title: De dónde viene la luz
+    text: 'La reacción necesita tres cosas: luciferina, ATP y oxígeno. La {adenylate} muestra dónde ya se han unido las dos primeras.'
+    predict:
+      question: La luciferasa de luciérnaga necesita ATP para producir luz. ¿De dónde sale la energía de cada fotón?
+      options:
+      - De romper el ATP
+      - Del oxígeno que reacciona con la luciferina
+      - Del calor del cuerpo de la luciérnaga
+      - De la luz del sol almacenada durante el día
+      reveal: Del oxígeno que reacciona con la luciferina. El ATP solo prepara la luciferina uniéndole AMP; la energía de la luz viene de la oxidación que sigue. Un fotón de luz amarillo-verdosa lleva unas cuatro veces más energía de la que libera la hidrólisis de un ATP en la célula, así que el ATP solo no podría pagarla.
+  colour:
+    title: Cambiar el color
+    text: El color depende de lo firmemente que el hueco sujeta la oxiluciferina que brilla. En la luciferasa de esta luciérnaga, cambiar un solo aminoácido del {n-domain} vuelve la luz de amarillo-verdosa a roja.

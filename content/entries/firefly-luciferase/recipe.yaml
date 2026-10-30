@@ -1,0 +1,36 @@
+entry: firefly-luciferase
+
+variants:
+  # Luciferase of the Japanese firefly Luciola cruciata (Nakatsu et al. 2006, 1.3 Å), deposited
+  # whole: one chain (residues 7-545 modelled), two chloride ions and DLSA (SLU), a stable
+  # mimic of the luciferyl-adenylate intermediate that the enzyme makes from luciferin and ATP.
+  - { id: japanese-firefly, pdb: 2D1S, organism: luciola_cruciata, lineage: eukaryotic }
+
+roles:
+  - { entity: 'luciferin', role: luciferase_n_domain }
+  - { ligand: [SLU], role: luciferyl_adenylate }
+  - { ligand: [CL], role: ion }
+
+# A large N-terminal domain and a small C-terminal domain, joined by a hinge near residue 440.
+parts:
+  - { id: n-domain, roles: [luciferase_n_domain], residues: [1, 439] }
+  - { id: c-domain, roles: [luciferase_n_domain], residues: [440, 548], role: luciferase_c_domain }
+  - { id: adenylate, roles: [luciferyl_adenylate] }
+  - { id: chloride, roles: [ion] }
+
+# Origin at the centroid; +Y from the large domain towards the small one.
+frame:
+  strategy: principal
+  up_from: [n-domain]
+  up_toward: [c-domain]
+
+measures:
+  luciferase_ligand_count: { count_instances: adenylate }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  # Cut just in front of the bound mimic (its atoms reach z = 7.2), opening the active site.
+  - { id: active-site-slice, label: "Slice through the active site", kind: slice, normal: [0, 0, 1], through: { y: 7.5 }, depth: 24 }
+
+orbit: { steps: 8 }

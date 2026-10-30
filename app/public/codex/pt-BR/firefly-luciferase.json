@@ -1,0 +1,191 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "firefly-luciferase",
+ "number": 214,
+ "title": "Luciferase de vaga-lume",
+ "subtitle": "A enzima que transforma o combustível químico do vaga-lume em luz",
+ "types": [
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescência"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  }
+ ],
+ "wonder": {
+  "text": "Medido no tubo de ensaio, cerca de quatro em cada dez moléculas de luciferina que ela usa emitem um fóton de luz.",
+  "fact": "luciferase_quantum_yield"
+ },
+ "habitat": "O órgão luminoso (lanterna) no abdome de um vaga-lume",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorina",
+   "status": "available"
+  },
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP sintase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "japanese-firefly",
+ "variants": [
+  {
+   "id": "japanese-firefly",
+   "label": "Vaga-lume japonês (Genji-botaru)",
+   "organism": "luciola_cruciata",
+   "pdb": "2D1S",
+   "pack": "packs/firefly-luciferase/japanese-firefly/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "n-domain",
+   "name": "domínio grande",
+   "short": null,
+   "note": "Cerca de 430 aminoácidos: contém o sítio ativo",
+   "label": true,
+   "color": "#dcc27a"
+  },
+  {
+   "id": "c-domain",
+   "name": "domínio pequeno",
+   "short": null,
+   "note": "Cerca de 110 aminoácidos, ligado ao domínio grande por uma dobradiça",
+   "label": true,
+   "color": "#6f9a54"
+  },
+  {
+   "id": "adenylate",
+   "name": "imitação de luciferil-AMP",
+   "short": "luciferil-AMP",
+   "note": "Uma cópia estável do intermediário da reação: luciferina ligada a AMP",
+   "label": true,
+   "color": "#c2367a"
+  },
+  {
+   "id": "chloride",
+   "name": "íons cloreto",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "luciferase_ligand_count",
+   "label": "Imitação do intermediário",
+   "measure": "luciferase_ligand_count",
+   "fact": "luciferase_intermediate"
+  }
+ ],
+ "facts": {
+  "luciferase_intermediate": {
+   "value": 1,
+   "unit": "count",
+   "measure": "luciferase_ligand_count",
+   "statement": "A luciferase do vaga-lume japonês Luciola cruciata foi cristalizada com uma molécula de DLSA, um análogo do intermediário de alta energia; a reação usa luciferina, Mg-ATP e O₂ para formar oxiluciferina excitada, que emite luz, e uma única troca de aminoácido (S286N) muda a luz de amarelo-esverdeada para vermelha.",
+   "source": {
+    "citation": "Nakatsu T, Ichiyama S, Hiratake J, Saldanha A, Kobashi N, Sakata K, Kato H (2006) Structural basis for the spectral difference in luciferase bioluminescence. Nature 440:372–376.",
+    "doi": "10.1038/nature04542",
+    "pmid": 16541080
+   }
+  },
+  "luciferase_quantum_yield": {
+   "value": 41,
+   "unit": "percent",
+   "statement": "Medido com um espectrômetro de fluxo total de fótons, o maior rendimento quântico da bioluminescência luciferina–luciferase de vaga-lume foi de 41%: cerca de quatro fótons para cada dez moléculas de luciferina que reagem.",
+   "source": {
+    "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
+    "doi": "10.1038/nphoton.2007.251"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "back",
+   "label": "Por trás"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Corte pelo sítio ativo"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Dois domínios e uma dobradiça",
+   "text": "A luciferase é uma cadeia dobrada em um {n-domain} e um {c-domain}, unidos por uma dobradiça curta. Entre eles, numa cavidade do domínio grande, fica o combustível: aqui, uma {adenylate|imitação de luciferil-AMP}."
+  },
+  {
+   "id": "two-steps",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Combustível em duas etapas",
+   "text": "No corte, a cavidade mostra a {adenylate} no lugar. Primeiro a enzima usa ATP para ligar AMP à luciferina, formando luciferil-AMP. Depois o oxigênio reage com ele, liberando CO₂ e AMP e deixando oxiluciferina num estado excitado, que emite a luz."
+  },
+  {
+   "id": "where-the-energy-comes-from",
+   "view": "side",
+   "lod": 0,
+   "title": "De onde vem a luz",
+   "text": "A reação precisa de três coisas: luciferina, ATP e oxigênio. A {adenylate} mostra onde as duas primeiras já foram unidas.",
+   "predict": {
+    "question": "A luciferase de vaga-lume precisa de ATP para fazer luz. De onde vem a energia de cada fóton?",
+    "options": [
+     "Da quebra do ATP",
+     "Do oxigênio reagindo com a luciferina",
+     "Do calor do corpo do vaga-lume",
+     "Da luz do sol guardada durante o dia"
+    ],
+    "answer": 1,
+    "reveal": "Do oxigênio reagindo com a luciferina. O ATP só prepara a luciferina, ligando AMP a ela; a energia da luz vem da oxidação que vem em seguida. Um fóton de luz amarelo-esverdeada carrega cerca de quatro vezes mais energia do que a quebra de um ATP libera na célula, então o ATP sozinho não daria conta.",
+    "key": "493964aedd27"
+   }
+  },
+  {
+   "id": "colour",
+   "view": "back",
+   "lod": 0,
+   "title": "Mudando a cor",
+   "text": "A cor depende de quão firme a cavidade segura a oxiluciferina que brilha. Na luciferase deste vaga-lume, trocar um único aminoácido no {n-domain} muda a luz de amarelo-esverdeada para vermelha."
+  }
+ ]
+}
