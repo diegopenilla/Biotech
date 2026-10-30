@@ -1,0 +1,234 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sickle-cell-hemoglobin",
+ "number": 24,
+ "title": "Sickle-cell hemoglobin",
+ "subtitle": "Hemoglobin with one amino acid changed, and why that matters",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "Sickle-cell disease was the first inherited disease traced to a single changed amino acid, in 1957.",
+  "fact": "sickle_cell_one_amino_acid"
+ },
+ "habitat": "Red blood cells · in people who inherit the sickle-cell allele",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "number": 25,
+   "title": "Carbonic anhydrase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "one-molecule",
+ "variants": [
+  {
+   "id": "one-molecule",
+   "label": "One molecule, without oxygen",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/"
+  },
+  {
+   "id": "two-molecules",
+   "label": "Two molecules in contact",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/two-molecules/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "α chains",
+   "short": null,
+   "note": "The same as in normal hemoglobin",
+   "label": true,
+   "color": "#efb36f"
+  },
+  {
+   "id": "beta",
+   "name": "β chains",
+   "short": null,
+   "note": "Each carries the one change, at position 6",
+   "label": true,
+   "color": "#c4505f"
+  },
+  {
+   "id": "valine-6",
+   "name": "valine 6",
+   "short": "Val6",
+   "note": "Glutamic acid in normal hemoglobin; an oily valine here",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "pocket",
+   "name": "β-chain pocket",
+   "short": "pocket",
+   "note": "An oily dent between two helices of the β chain, lined by Phe85 and Leu88",
+   "label": true,
+   "color": "#e0a526"
+  },
+  {
+   "id": "heme",
+   "name": "heme groups",
+   "short": null,
+   "note": "An iron atom in a flat ring: each binds one O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "neighbour",
+   "name": "neighbouring molecule",
+   "short": "neighbour",
+   "note": "A second hemoglobin S, packed against the first in the crystal",
+   "label": true,
+   "color": null
+  },
+  {
+   "id": "neighbour-valine",
+   "name": "its valine 6",
+   "short": "Val6",
+   "note": "The neighbour's valine, sitting in the first molecule's β-chain pocket",
+   "label": true,
+   "color": null
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Heme groups",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "changed_residues",
+   "label": "Amino acids changed",
+   "measure": "changed_residues",
+   "fact": "sickle_glu6val"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Human hemoglobin is a tetramer of two α and two β globin chains, each holding one heme group.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram found that sickle-cell hemoglobin differs from normal adult hemoglobin by a single amino acid, a valine in place of a glutamic acid: the first time an inherited disease was traced to one changed amino acid in a protein.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  },
+  "sickle_glu6val": {
+   "value": 2,
+   "unit": "count",
+   "measure": "changed_residues",
+   "statement": "Hemoglobin S differs from normal adult hemoglobin by one substitution in each of its two β chains, glutamic acid 6 → valine. In crystals of deoxyhemoglobin S, tetramers form the double strands that build the sickle-cell fibre, held together by lateral contacts in which the mutant valine fits a pocket between the E and F helices of another tetramer.",
+   "source": {
+    "citation": "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407.",
+    "doi": "10.1006/jmbi.1997.1253",
+    "pmid": 9325099
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "top",
+   "label": "From above"
+  },
+  {
+   "id": "slice",
+   "label": "Slice through the middle"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-change",
+   "view": "side",
+   "lod": 0,
+   "title": "One amino acid changed",
+   "text": "Sickle-cell hemoglobin has the same two {alpha} and two {beta} as normal adult hemoglobin, folded the same way around four {heme|hemes}. Only one thing differs: in each β chain, amino acid 6 is a {valine-6|valine} instead of a glutamic acid. A single changed letter in the β-globin gene, GAG to GTG, is the cause."
+  },
+  {
+   "id": "sticky-patch",
+   "view": "top",
+   "lod": 0,
+   "title": "A sticky patch",
+   "text": "Glutamic acid carries a charge and is at home in water; valine is oily. So each {valine-6|valine} makes a small, sticky patch on the surface. Each β chain also has a {pocket}: an oily dent between two of its helices, into which a valine can fit.",
+   "predict": {
+    "question": "Can sickle-cell hemoglobin still carry oxygen?",
+    "options": [
+     "No: the changed amino acid blocks the hemes",
+     "Yes: its hemes still pick up O₂ in the lungs",
+     "Only one O₂ instead of four",
+     "Only after it has formed fibres"
+    ],
+    "answer": 1,
+    "reveal": "Yes. The valine sits on the surface, about 2 nm from the nearest heme, and the hemes still pick up O₂ in the lungs. The trouble starts after the O₂ is released: only the deoxy form sticks together, so red blood cells sickle where oxygen is low, in small blood vessels and tissues.",
+    "key": "a0826bff88ee"
+   }
+  },
+  {
+   "id": "fibres",
+   "view": "slice",
+   "lod": 0,
+   "title": "From molecules to fibres",
+   "text": "Switch to “Two molecules in contact” above. Sliced through the middle, the {neighbour-valine|valine of the neighbouring molecule} sits in a {pocket} of the first. Without oxygen, molecules of hemoglobin S join this way into long, stiff fibres that bend the red blood cell into a sickle."
+  },
+  {
+   "id": "why-common",
+   "view": "top",
+   "lod": 0,
+   "title": "Why the allele is common",
+   "text": "People with one sickle-cell allele and one normal allele (sickle-cell trait) are usually healthy, and are partly protected from severe malaria. So where malaria is common, natural selection keeps the allele frequent, although two copies cause disease: a classic case of heterozygote advantage."
+  }
+ ]
+}

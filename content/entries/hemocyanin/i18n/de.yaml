@@ -1,0 +1,62 @@
+title: Hämocyanin
+subtitle: Ein Kupferprotein, das bei vielen Gliederfüßern und Weichtieren Sauerstoff transportiert
+habitat: Hämolymphe (Blut) des Atlantischen Pfeilschwanzkrebses
+wonder:
+  text: Im Pfeilschwanzkrebs bilden 48 Untereinheiten wie diese einen einzigen Riesen von 3,5 Millionen Dalton.
+variants:
+  horseshoe-crab:
+    label: Pfeilschwanzkrebs, mit Sauerstoff
+views:
+  side:
+    label: Seitenansicht
+  copper-slice:
+    label: Schnitt durch das Kupferzentrum
+parts:
+  domain-1:
+    name: erste Domäne
+    note: Vor allem Helices
+  domain-2:
+    name: zweite Domäne
+    note: Hält die beiden Kupfer-Ionen
+  domain-3:
+    name: dritte Domäne
+    note: Vor allem β-Stränge
+  copper-histidines:
+    name: Kupfer-Histidine
+    short: 6 His
+    note: Sechs Histidine, drei für jedes Kupfer-Ion
+  copper:
+    name: Kupfer-Ionen
+    note: Zwei Cu-Ionen, mit gebundenem O₂ 3,6 Å voneinander entfernt
+  oxygen:
+    name: O₂
+    note: Zwischen den beiden Kupfer-Ionen gehalten
+  calcium:
+    name: Calcium-Ion
+  nitrate:
+    name: Nitrat-Ion
+stats:
+  height:
+    label: Höhe
+  copper_ions:
+    label: Kupfer-Ionen
+  oxygen_bound:
+    label: Gebundenes O₂
+tour:
+  three-domains:
+    title: Eine Untereinheit, drei Domänen
+    text: 'Das ist eine Untereinheit des Sauerstofftransporters des Atlantischen Pfeilschwanzkrebses. Ihre einzige Kette faltet sich zu drei Domänen: die {domain-1}, die {domain-2}, die die Sauerstoff-Bindestelle trägt, und die {domain-3}. Nirgends darin gibt es eine Hämgruppe.'
+    predict:
+      question: Der Pfeilschwanzkrebs transportiert O₂ mit Hämocyanin, nicht mit Hämoglobin. Welche Farbe hat sein Blut, wenn es voller Sauerstoff ist?
+      options:
+      - Rot, wie unseres
+      - Blau
+      - Grün
+      - Farblos
+      reveal: Blau. Hämocyanin bindet O₂ zwischen zwei Kupfer-Ionen, nicht am Eisen einer Hämgruppe, und das Kupfer-Sauerstoff-Zentrum färbt sauerstoffreiches Blut blau. Ohne Sauerstoff ist es fast farblos. Unser Blut ist rot wegen der eisenhaltigen Hämgruppen im Hämoglobin.
+  copper-site:
+    title: Zwei Kupfer-Ionen, ein O₂
+    text: 'Aufgeschnitten durch die zweite Domäne: Zwei {copper|Kupfer-Ionen}, jedes von drei {copper-histidines|Histidinen} gehalten, fassen ein {oxygen|O₂-Molekül} zwischen sich. Wenn O₂ bindet, rücken die beiden Kupfer-Ionen etwa 1 Å näher zusammen, auf 3,6 Å.'
+  giant:
+    title: Zu einem Riesen gebaut
+    text: 'Im Blut des Krebses lagern sich 48 dieser Untereinheiten in Sechsergruppen zu einem einzigen Riesenmolekül zusammen. Wie die vier Ketten des Hämoglobins arbeiten sie im Team: Haben einige Untereinheiten O₂ aufgenommen, nehmen die anderen es leichter auf. So belädt sich der Riese an den Kiemen mit Sauerstoff und gibt ihn im Gewebe ab.'

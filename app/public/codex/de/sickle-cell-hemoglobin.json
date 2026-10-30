@@ -1,0 +1,234 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sickle-cell-hemoglobin",
+ "number": 24,
+ "title": "Sichelzellhämoglobin",
+ "subtitle": "Hämoglobin mit einer einzigen veränderten Aminosäure – und warum das zählt",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Die Sichelzellanämie war 1957 die erste Erbkrankheit, die auf eine einzige veränderte Aminosäure zurückgeführt wurde.",
+  "fact": "sickle_cell_one_amino_acid"
+ },
+ "habitat": "Rote Blutkörperchen · bei Menschen, die das Sichelzell-Allel erben",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "number": 25,
+   "title": "Carboanhydrase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "one-molecule",
+ "variants": [
+  {
+   "id": "one-molecule",
+   "label": "Ein Molekül, ohne Sauerstoff",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/"
+  },
+  {
+   "id": "two-molecules",
+   "label": "Zwei Moleküle in Kontakt",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/two-molecules/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "α-Ketten",
+   "short": null,
+   "note": "Dieselben wie im normalen Hämoglobin",
+   "label": true,
+   "color": "#efb36f"
+  },
+  {
+   "id": "beta",
+   "name": "β-Ketten",
+   "short": null,
+   "note": "Jede trägt die eine Veränderung, an Position 6",
+   "label": true,
+   "color": "#c4505f"
+  },
+  {
+   "id": "valine-6",
+   "name": "Valin 6",
+   "short": "Val6",
+   "note": "Glutaminsäure im normalen Hämoglobin; hier ein unpolares Valin",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "pocket",
+   "name": "Tasche der β-Kette",
+   "short": "Tasche",
+   "note": "Eine unpolare Mulde zwischen zwei Helices der β-Kette, ausgekleidet von Phe85 und Leu88",
+   "label": true,
+   "color": "#e0a526"
+  },
+  {
+   "id": "heme",
+   "name": "Hämgruppen",
+   "short": null,
+   "note": "Ein Eisenatom in einem flachen Ring: Jede bindet ein O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "neighbour",
+   "name": "Nachbarmolekül",
+   "short": "Nachbar",
+   "note": "Ein zweites Hämoglobin S, das im Kristall am ersten anliegt",
+   "label": true,
+   "color": null
+  },
+  {
+   "id": "neighbour-valine",
+   "name": "sein Valin 6",
+   "short": "Val6",
+   "note": "Das Valin des Nachbarn, in der Tasche der β-Kette des ersten Moleküls",
+   "label": true,
+   "color": null
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "Hämgruppen",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "changed_residues",
+   "label": "Veränderte Aminosäuren",
+   "measure": "changed_residues",
+   "fact": "sickle_glu6val"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Menschliches Hämoglobin ist ein Tetramer aus zwei α- und zwei β-Globinketten, jede mit einer Hämgruppe.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram fand heraus, dass sich Sichelzellhämoglobin von normalem Erwachsenen-Hämoglobin in einer einzigen Aminosäure unterscheidet – einem Valin anstelle einer Glutaminsäure. Damit wurde zum ersten Mal eine Erbkrankheit auf eine einzige veränderte Aminosäure in einem Protein zurückgeführt.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  },
+  "sickle_glu6val": {
+   "value": 2,
+   "unit": "count",
+   "measure": "changed_residues",
+   "statement": "Hämoglobin S unterscheidet sich vom normalen Erwachsenen-Hämoglobin durch einen Austausch in jeder seiner beiden β-Ketten: Glutaminsäure 6 → Valin. In Kristallen von Desoxyhämoglobin S bilden die Tetramere die Doppelstränge, aus denen die Sichelzellfaser besteht; seitliche Kontakte halten sie zusammen, bei denen das mutierte Valin in eine Tasche zwischen den Helices E und F eines anderen Tetramers passt.",
+   "source": {
+    "citation": "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407.",
+    "doi": "10.1006/jmbi.1997.1253",
+    "pmid": 9325099
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "top",
+   "label": "Von oben"
+  },
+  {
+   "id": "slice",
+   "label": "Schnitt durch die Mitte"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-change",
+   "view": "side",
+   "lod": 0,
+   "title": "Eine Aminosäure verändert",
+   "text": "Sichelzellhämoglobin hat dieselben zwei {alpha} und zwei {beta} wie normales Erwachsenen-Hämoglobin, genauso gefaltet um vier {heme|Hämgruppen}. Nur eines ist anders: In jeder β-Kette ist Aminosäure 6 ein {valine-6|Valin} statt einer Glutaminsäure. Die Ursache ist ein einziger veränderter Buchstabe im β-Globin-Gen, GAG zu GTG."
+  },
+  {
+   "id": "sticky-patch",
+   "view": "top",
+   "lod": 0,
+   "title": "Ein klebriger Fleck",
+   "text": "Glutaminsäure trägt eine Ladung und fühlt sich im Wasser wohl; Valin ist unpolar, wie Öl. Deshalb bildet jedes {valine-6|Valin} einen kleinen, klebrigen Fleck auf der Oberfläche. Jede β-Kette hat außerdem eine {pocket|Tasche}: eine unpolare Mulde zwischen zwei ihrer Helices, in die ein Valin passt.",
+   "predict": {
+    "question": "Kann Sichelzellhämoglobin noch Sauerstoff transportieren?",
+    "options": [
+     "Nein: Die veränderte Aminosäure blockiert die Hämgruppen",
+     "Ja: Seine Hämgruppen nehmen in der Lunge weiter O₂ auf",
+     "Nur ein O₂ statt vier",
+     "Erst nachdem es Fasern gebildet hat"
+    ],
+    "answer": 1,
+    "reveal": "Ja. Das Valin sitzt an der Oberfläche, etwa 2 nm von der nächsten Hämgruppe entfernt, und die Hämgruppen nehmen in der Lunge weiter O₂ auf. Das Problem beginnt, wenn das O₂ abgegeben ist: Nur die desoxygenierte Form verklumpt, deshalb werden rote Blutkörperchen dort sichelförmig, wo Sauerstoff knapp ist – in kleinen Blutgefäßen und im Gewebe.",
+    "key": "a0826bff88ee"
+   }
+  },
+  {
+   "id": "fibres",
+   "view": "slice",
+   "lod": 0,
+   "title": "Von Molekülen zu Fasern",
+   "text": "Wechsle oben zu „Zwei Moleküle in Kontakt“. Im Schnitt durch die Mitte sitzt das {neighbour-valine|Valin des Nachbarmoleküls} in einer {pocket|Tasche} des ersten. Ohne Sauerstoff lagern sich Moleküle von Hämoglobin S so zu langen, steifen Fasern zusammen, die das rote Blutkörperchen zur Sichel verformen."
+  },
+  {
+   "id": "why-common",
+   "view": "top",
+   "lod": 0,
+   "title": "Warum das Allel häufig ist",
+   "text": "Menschen mit einem Sichelzell-Allel und einem normalen Allel (Sichelzellanlage) sind meist gesund und teilweise vor schwerer Malaria geschützt. Wo Malaria verbreitet ist, hält die natürliche Selektion das Allel deshalb häufig, obwohl zwei Kopien Krankheit verursachen: ein klassisches Beispiel für den Heterozygotenvorteil."
+  }
+ ]
+}

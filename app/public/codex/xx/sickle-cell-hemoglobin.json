@@ -1,0 +1,287 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.one-molecule.label",
+   "variants.two-molecules.label",
+   "views.side.label",
+   "views.top.label",
+   "views.slice.label",
+   "parts.alpha.name",
+   "parts.alpha.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.valine-6.name",
+   "parts.valine-6.short",
+   "parts.valine-6.note",
+   "parts.pocket.name",
+   "parts.pocket.short",
+   "parts.pocket.note",
+   "parts.heme.name",
+   "parts.heme.note",
+   "parts.neighbour.name",
+   "parts.neighbour.short",
+   "parts.neighbour.note",
+   "parts.neighbour-valine.name",
+   "parts.neighbour-valine.short",
+   "parts.neighbour-valine.note",
+   "stats.height.label",
+   "stats.heme_count.label",
+   "stats.changed_residues.label",
+   "tour.one-change.title",
+   "tour.one-change.text",
+   "tour.sticky-patch.title",
+   "tour.sticky-patch.text",
+   "tour.sticky-patch.predict.question",
+   "tour.sticky-patch.predict.options.0",
+   "tour.sticky-patch.predict.options.1",
+   "tour.sticky-patch.predict.options.2",
+   "tour.sticky-patch.predict.options.3",
+   "tour.sticky-patch.predict.reveal",
+   "tour.fibres.title",
+   "tour.fibres.text",
+   "tour.why-common.title",
+   "tour.why-common.text",
+   "facts.hemoglobin_hemes.statement",
+   "facts.sickle_cell_one_amino_acid.statement",
+   "facts.sickle_glu6val.statement",
+   "related.hemoglobin.title",
+   "related.myoglobin.title",
+   "related.carbonic-anhydrase.title"
+  ]
+ },
+ "id": "sickle-cell-hemoglobin",
+ "number": 24,
+ "title": "⦃Šíçklé-çéll hémóglóbíñ~~~~~~~~~⦄",
+ "subtitle": "⦃Hémóglóbíñ wíţh óñé ámíñó áçíd çháñgéd, áñd whý ţháţ máţţéŕš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Šíçklé-çéll díšéášé wáš ţhé fíŕšţ íñhéŕíţéd díšéášé ţŕáçéd ţó á šíñglé çháñgéd ámíñó áçíd, íñ 1957.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "sickle_cell_one_amino_acid"
+ },
+ "habitat": "⦃Ŕéd blóód çéllš · íñ péóplé whó íñhéŕíţ ţhé šíçklé-çéll állélé~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "number": 25,
+   "title": "⦃Çáŕbóñíç áñhýdŕášé~~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "one-molecule",
+ "variants": [
+  {
+   "id": "one-molecule",
+   "label": "⦃Óñé móléçúlé, wíţhóúţ óxýgéñ~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/"
+  },
+  {
+   "id": "two-molecules",
+   "label": "⦃Ţwó móléçúléš íñ çóñţáçţ~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/sickle-cell-hemoglobin/two-molecules/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "alpha",
+   "name": "⦃α çháíñš~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šámé áš íñ ñóŕmál hémóglóbíñ~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#efb36f"
+  },
+  {
+   "id": "beta",
+   "name": "⦃β çháíñš~~~~⦄",
+   "short": null,
+   "note": "⦃Éáçh çáŕŕíéš ţhé óñé çháñgé, áţ póšíţíóñ 6~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c4505f"
+  },
+  {
+   "id": "valine-6",
+   "name": "⦃válíñé 6~~~~⦄",
+   "short": "⦃Vál6~~⦄",
+   "note": "⦃Glúţámíç áçíd íñ ñóŕmál hémóglóbíñ; áñ óílý válíñé héŕé~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "pocket",
+   "name": "⦃β-çháíñ póçkéţ~~~~~~⦄",
+   "short": "⦃póçkéţ~~~⦄",
+   "note": "⦃Áñ óílý déñţ béţwééñ ţwó hélíçéš óf ţhé β çháíñ, líñéd bý Phé85 áñd Léú88~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e0a526"
+  },
+  {
+   "id": "heme",
+   "name": "⦃hémé gŕóúpš~~~~~⦄",
+   "short": null,
+   "note": "⦃Áñ íŕóñ áţóm íñ á fláţ ŕíñg: éáçh bíñdš óñé Ó₂~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "neighbour",
+   "name": "⦃ñéíghbóúŕíñg móléçúlé~~~~~~~~~⦄",
+   "short": "⦃ñéíghbóúŕ~~~~⦄",
+   "note": "⦃Á šéçóñd hémóglóbíñ Š, páçkéd ágáíñšţ ţhé fíŕšţ íñ ţhé çŕýšţál~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": null
+  },
+  {
+   "id": "neighbour-valine",
+   "name": "⦃íţš válíñé 6~~~~~⦄",
+   "short": "⦃Vál6~~⦄",
+   "note": "⦃Ţhé ñéíghbóúŕ'š válíñé, šíţţíñg íñ ţhé fíŕšţ móléçúlé'š β-çháíñ póçkéţ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": null
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "heme_count",
+   "label": "⦃Hémé gŕóúpš~~~~~⦄",
+   "measure": "heme_count",
+   "fact": "hemoglobin_hemes"
+  },
+  {
+   "id": "changed_residues",
+   "label": "⦃Ámíñó áçídš çháñgéd~~~~~~~~⦄",
+   "measure": "changed_residues",
+   "fact": "sickle_glu6val"
+  }
+ ],
+ "facts": {
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "⦃Húmáñ hémóglóbíñ íš á ţéţŕáméŕ óf ţwó α áñd ţwó β glóbíñ çháíñš, éáçh hóldíñg óñé hémé gŕóúp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "⦃Íñgŕám fóúñd ţháţ šíçklé-çéll hémóglóbíñ dífféŕš fŕóm ñóŕmál ádúlţ hémóglóbíñ bý á šíñglé ámíñó áçíd, á válíñé íñ pláçé óf á glúţámíç áçíd: ţhé fíŕšţ ţímé áñ íñhéŕíţéd díšéášé wáš ţŕáçéd ţó óñé çháñgéd ámíñó áçíd íñ á pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  },
+  "sickle_glu6val": {
+   "value": 2,
+   "unit": "count",
+   "measure": "changed_residues",
+   "statement": "⦃Hémóglóbíñ Š dífféŕš fŕóm ñóŕmál ádúlţ hémóglóbíñ bý óñé šúbšţíţúţíóñ íñ éáçh óf íţš ţwó β çháíñš, glúţámíç áçíd 6 → válíñé. Íñ çŕýšţálš óf déóxýhémóglóbíñ Š, ţéţŕáméŕš fóŕm ţhé dóúblé šţŕáñdš ţháţ búíld ţhé šíçklé-çéll fíbŕé, héld ţógéţhéŕ bý láţéŕál çóñţáçţš íñ whíçh ţhé múţáñţ válíñé fíţš á póçkéţ béţwééñ ţhé É áñd F hélíçéš óf áñóţhéŕ ţéţŕáméŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407.",
+    "doi": "10.1006/jmbi.1997.1253",
+    "pmid": 9325099
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm ábóvé~~~~⦄"
+  },
+  {
+   "id": "slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé míddlé~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "one-change",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óñé ámíñó áçíd çháñgéd~~~~~~~~~⦄",
+   "text": "⦃Šíçklé-çéll hémóglóbíñ háš ţhé šámé ţwó {alpha} áñd ţwó {beta} áš ñóŕmál ádúlţ hémóglóbíñ, fóldéd ţhé šámé wáý áŕóúñd fóúŕ {heme|héméš}. Óñlý óñé ţhíñg dífféŕš: íñ éáçh β çháíñ, ámíñó áçíd 6 íš á {valine-6|válíñé} íñšţéád óf á glúţámíç áçíd. Á šíñglé çháñgéd léţţéŕ íñ ţhé β-glóbíñ géñé, GÁG ţó GŢG, íš ţhé çáúšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "sticky-patch",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Á šţíçký páţçh~~~~~~⦄",
+   "text": "⦃Glúţámíç áçíd çáŕŕíéš á çháŕgé áñd íš áţ hómé íñ wáţéŕ; válíñé íš óílý. Šó éáçh {valine-6|válíñé} mákéš á šmáll, šţíçký páţçh óñ ţhé šúŕfáçé. Éáçh β çháíñ álšó háš á {pocket}: áñ óílý déñţ béţwééñ ţwó óf íţš hélíçéš, íñţó whíçh á válíñé çáñ fíţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Çáñ šíçklé-çéll hémóglóbíñ šţíll çáŕŕý óxýgéñ?~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñó: ţhé çháñgéd ámíñó áçíd blóçkš ţhé héméš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: íţš héméš šţíll píçk úp Ó₂ íñ ţhé lúñgš~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Óñlý óñé Ó₂ íñšţéád óf fóúŕ~~~~~~~~~~~⦄",
+     "⦃Óñlý áfţéŕ íţ háš fóŕméd fíbŕéš~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ýéš. Ţhé válíñé šíţš óñ ţhé šúŕfáçé, ábóúţ 2 ñm fŕóm ţhé ñéáŕéšţ hémé, áñd ţhé héméš šţíll píçk úp Ó₂ íñ ţhé lúñgš. Ţhé ţŕóúblé šţáŕţš áfţéŕ ţhé Ó₂ íš ŕéléášéd: óñlý ţhé déóxý fóŕm šţíçkš ţógéţhéŕ, šó ŕéd blóód çéllš šíçklé whéŕé óxýgéñ íš lów, íñ šmáll blóód véššélš áñd ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "a0826bff88ee"
+   }
+  },
+  {
+   "id": "fibres",
+   "view": "slice",
+   "lod": 0,
+   "title": "⦃Fŕóm móléçúléš ţó fíbŕéš~~~~~~~~~~⦄",
+   "text": "⦃Šwíţçh ţó “Ţwó móléçúléš íñ çóñţáçţ” ábóvé. Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {neighbour-valine|válíñé óf ţhé ñéíghbóúŕíñg móléçúlé} šíţš íñ á {pocket} óf ţhé fíŕšţ. Wíţhóúţ óxýgéñ, móléçúléš óf hémóglóbíñ Š jóíñ ţhíš wáý íñţó lóñg, šţíff fíbŕéš ţháţ béñd ţhé ŕéd blóód çéll íñţó á šíçklé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "why-common",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Whý ţhé állélé íš çómmóñ~~~~~~~~~~⦄",
+   "text": "⦃Péóplé wíţh óñé šíçklé-çéll állélé áñd óñé ñóŕmál állélé (šíçklé-çéll ţŕáíţ) áŕé úšúállý héálţhý, áñd áŕé páŕţlý pŕóţéçţéd fŕóm šévéŕé máláŕíá. Šó whéŕé máláŕíá íš çómmóñ, ñáţúŕál šéléçţíóñ kéépš ţhé állélé fŕéqúéñţ, álţhóúgh ţwó çópíéš çáúšé díšéášé: á çláššíç çášé óf héţéŕózýgóţé ádváñţágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

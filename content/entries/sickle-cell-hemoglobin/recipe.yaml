@@ -1,0 +1,53 @@
+entry: sickle-cell-hemoglobin
+
+variants:
+  # Deoxyhemoglobin S (β Glu6→Val) at 2.05 Å (Harrington, Adachi & Royer 1997). The crystal
+  # deposits two tetramers: assembly 1 is chains A–D with their hemes, assembly 2 is E–H.
+  # The page opens on one tetramer, framed like hemoglobin's 4HHB so the two can be compared.
+  - { id: one-molecule, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic, chains: [A, B, C, D] }
+  # Both deposited tetramers: Val6 of chain H (the second tetramer) sits 3.9 Å from Phe85 and
+  # Leu88 of chain B (the first), the lateral contact of the fibre's double strand.
+  - { id: two-molecules, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic }
+
+roles:
+  - { entity: 'alpha chain', role: globin_alpha }
+  - { entity: 'beta chain', role: globin_beta }
+  - { ligand: [HEM], role: heme }
+
+# The first tetramer (A–D) carries the named parts: β Val6 (the mutation) and the β pocket
+# between the E and F helices (Phe85, Leu88) that a Val6 of another tetramer fits into.
+# The second tetramer (E–H, only in two-molecules) is one grey part, except the Val6 of
+# chain H that makes the contact.
+parts:
+  - { id: alpha, roles: [globin_alpha], chains: [A, C] }
+  - { id: beta, any: [{ roles: [globin_beta], chains: [B, D], residues: [1, 5] },
+                      { roles: [globin_beta], chains: [B, D], residues: [7, 84] },
+                      { roles: [globin_beta], chains: [B, D], residues: [86, 87] },
+                      { roles: [globin_beta], chains: [B, D], residues: [89, 146] }] }
+  - { id: valine-6, roles: [globin_beta], chains: [B, D], residues: [6, 6], role: sickle_valine }
+  - { id: pocket, any: [{ roles: [globin_beta], chains: [B, D], residues: [85, 85] },
+                        { roles: [globin_beta], chains: [B, D], residues: [88, 88] }], role: sickle_pocket }
+  - { id: heme, roles: [heme], chains: [A, B, C, D] }
+  - { id: neighbour, any: [{ chains: [E, F, G] }, { chains: [H], residues: [1, 5] }, { chains: [H], residues: [7, 999] }],
+      role: globin_neighbour }
+  - { id: neighbour-valine, chains: [H], residues: [6, 6], role: sickle_valine }
+
+# As for hemoglobin: origin at the centroid, +Y from the α chains towards the β chains.
+frame:
+  strategy: principal
+  up_from: [alpha]
+  up_toward: [beta, valine-6, pocket]
+
+measures:
+  heme_count: { count_instances: heme }
+  changed_residues: { count_instances: valine-6 }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: top, label: "From above", kind: elevation, direction: [0, 1, 0], up: [0, 0, -1] }
+  # One plane for both variants (offsets are in each variant's own frame). In two-molecules it
+  # passes 1 Å in front of the contact valine (chain H), opening the interface with chain B's
+  # pocket edge-on; in one-molecule the same plane cuts through hemes, valines and pockets.
+  - { id: slice, label: "Slice through the middle", kind: slice, normal: [0.84, 0.51, -0.19], through: { y: -2.0 }, depth: 100 }
+
+orbit: { steps: 8 }

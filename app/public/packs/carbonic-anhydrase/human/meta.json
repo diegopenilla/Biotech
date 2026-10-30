@@ -1,0 +1,879 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "carbonic-anhydrase/human",
+ "entry": "carbonic-anhydrase",
+ "variant": "human",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   -9.746,
+   -1.704,
+   16.025
+  ],
+  "source_rotation": [
+   [
+    -0.407692,
+    -0.078909,
+    0.909704
+   ],
+   [
+    0.214648,
+    0.96006,
+    0.179473
+   ],
+   [
+    -0.887532,
+    0.268435,
+    -0.374471
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1CA2",
+  "title": "REFINED STRUCTURE OF HUMAN CARBONIC ANHYDRASE II AT 2.0 ANGSTROMS RESOLUTION",
+  "organism": "homo_sapiens",
+  "method": "x-ray diffraction",
+  "resolution": 2.0,
+  "doi": "10.1002/prot.340040406",
+  "citation_title": "Refined structure of human carbonic anhydrase II at 2.0 A resolution.",
+  "journal": "Proteins",
+  "year": 1988,
+  "revision_date": "2024-02-07",
+  "sha256": "928b865b26f2751de5bc1623aaf4aa08c806c1e9efa7ab1dd5874433f345ba55",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1CA2",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "carbonic_anhydrase",
+  "active_site_lining",
+  "metal_histidine",
+  "proton_shuttle",
+  "zinc"
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "roles": [
+    "carbonic_anhydrase"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1856,
+   "residues": 235,
+   "centroid": [
+    0.23,
+    -0.47,
+    0.22
+   ],
+   "radius": 31.14,
+   "aabb": [
+    [
+     -29.82,
+     -23.75,
+     -25.46
+    ],
+    [
+     29.36,
+     26.39,
+     25.07
+    ]
+   ],
+   "anchors": [
+    [
+     -28.33,
+     -3.98,
+     -7.2,
+     -0.95,
+     0.1,
+     -0.31
+    ],
+    [
+     27.48,
+     3.17,
+     2.51,
+     0.95,
+     0.21,
+     0.23
+    ],
+    [
+     -4.25,
+     15.33,
+     19.13,
+     -0.36,
+     0.62,
+     0.69
+    ],
+    [
+     0.85,
+     -19.32,
+     9.41,
+     0.39,
+     -0.78,
+     0.49
+    ],
+    [
+     1.59,
+     5.78,
+     -21.97,
+     0.48,
+     -0.06,
+     -0.87
+    ],
+    [
+     5.71,
+     20.91,
+     -3.02,
+     0.43,
+     0.73,
+     -0.52
+    ],
+    [
+     12.41,
+     -12.58,
+     -9.68,
+     0.23,
+     -0.84,
+     -0.49
+    ],
+    [
+     -15.55,
+     -4.43,
+     10.79,
+     -0.72,
+     -0.31,
+     0.62
+    ],
+    [
+     6.13,
+     1.4,
+     7.59,
+     0.66,
+     -0.31,
+     0.68
+    ],
+    [
+     -8.29,
+     -14.19,
+     -8.29,
+     -0.39,
+     -0.61,
+     -0.69
+    ],
+    [
+     19.74,
+     5.35,
+     -15.45,
+     0.79,
+     0.2,
+     -0.57
+    ],
+    [
+     -16.09,
+     8.87,
+     -13.78,
+     -0.8,
+     0.6,
+     -0.04
+    ]
+   ]
+  },
+  {
+   "id": "active-site",
+   "roles": [
+    "active_site_lining"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 143,
+   "residues": 17,
+   "centroid": [
+    -1.8,
+    6.29,
+    -2.36
+   ],
+   "radius": 19.41,
+   "aabb": [
+    [
+     -15.91,
+     -7.08,
+     -15.16
+    ],
+    [
+     12.25,
+     17.97,
+     9.37
+    ]
+   ],
+   "anchors": [
+    [
+     -9.17,
+     -5.66,
+     -13.62,
+     -0.43,
+     -0.8,
+     -0.42
+    ],
+    [
+     -3.05,
+     16.33,
+     3.72,
+     -0.95,
+     0.3,
+     -0.06
+    ],
+    [
+     3.26,
+     1.8,
+     -2.68,
+     -0.87,
+     0.49,
+     -0.11
+    ],
+    [
+     -12.84,
+     3.31,
+     -1.17,
+     -0.04,
+     0.89,
+     -0.46
+    ],
+    [
+     -4.82,
+     11.29,
+     -9.31,
+     -0.66,
+     0.71,
+     0.24
+    ],
+    [
+     -5.11,
+     5.83,
+     3.83,
+     -0.55,
+     0.49,
+     -0.67
+    ],
+    [
+     -5.12,
+     2.21,
+     -6.69,
+     -0.33,
+     0.79,
+     0.51
+    ],
+    [
+     0.95,
+     15.05,
+     -5.14,
+     -0.55,
+     0.58,
+     -0.6
+    ],
+    [
+     -0.56,
+     8.09,
+     -3.83,
+     -0.98,
+     0.21,
+     -0.03
+    ],
+    [
+     -4.24,
+     11.9,
+     -0.02,
+     -0.97,
+     -0.03,
+     -0.26
+    ],
+    [
+     -4.99,
+     11.27,
+     5.24,
+     -0.89,
+     0.27,
+     -0.37
+    ],
+    [
+     -8.06,
+     2.12,
+     1.35,
+     -0.16,
+     0.82,
+     -0.54
+    ]
+   ]
+  },
+  {
+   "id": "zinc-histidines",
+   "roles": [
+    "metal_histidine"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 30,
+   "residues": 3,
+   "centroid": [
+    -2.22,
+    -1.36,
+    -0.52
+   ],
+   "radius": 7.71,
+   "aabb": [
+    [
+     -7.52,
+     -8.71,
+     -6.22
+    ],
+    [
+     3.45,
+     3.88,
+     5.18
+    ]
+   ],
+   "anchors": [
+    [
+     -3.36,
+     -1.2,
+     -4.27,
+     -0.16,
+     0.98,
+     0.12
+    ],
+    [
+     -4.04,
+     1.87,
+     0.88,
+     -0.23,
+     0.92,
+     -0.31
+    ],
+    [
+     -3.03,
+     1.03,
+     -0.86,
+     -0.3,
+     0.92,
+     -0.24
+    ],
+    [
+     -3.09,
+     2.12,
+     -0.05,
+     -0.4,
+     0.86,
+     -0.31
+    ],
+    [
+     -3.94,
+     0.17,
+     -0.39,
+     -0.28,
+     0.92,
+     -0.26
+    ]
+   ]
+  },
+  {
+   "id": "proton-shuttle",
+   "roles": [
+    "proton_shuttle"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 10,
+   "residues": 1,
+   "centroid": [
+    -10.24,
+    0.85,
+    -4.71
+   ],
+   "radius": 4.51,
+   "aabb": [
+    [
+     -13.92,
+     -3.44,
+     -7.8
+    ],
+    [
+     -7.24,
+     5.35,
+     -2.32
+    ]
+   ],
+   "anchors": [
+    [
+     -9.22,
+     -2.02,
+     -4.38,
+     -0.22,
+     0.93,
+     -0.3
+    ],
+    [
+     -10.2,
+     3.59,
+     -4.56,
+     -0.25,
+     0.96,
+     0.13
+    ],
+    [
+     -10.38,
+     0.2,
+     -5.92,
+     -0.49,
+     0.87,
+     -0.04
+    ],
+    [
+     -9.0,
+     1.78,
+     -4.32,
+     -0.2,
+     0.97,
+     0.09
+    ],
+    [
+     -10.76,
+     2.66,
+     -5.31,
+     -0.3,
+     0.95,
+     -0.01
+    ],
+    [
+     -9.15,
+     3.08,
+     -3.96,
+     -0.26,
+     0.96,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "zinc",
+   "roles": [
+    "zinc"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 1,
+   "residues": 1,
+   "centroid": [
+    -1.8,
+    0.6,
+    -2.36
+   ],
+   "radius": 2.1,
+   "aabb": [
+    [
+     -3.9,
+     -1.5,
+     -4.46
+    ],
+    [
+     0.3,
+     2.7,
+     -0.26
+    ]
+   ],
+   "anchors": [
+    [
+     -1.8,
+     0.6,
+     -2.36,
+     -0.3,
+     0.94,
+     0.13
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "CARBONIC ANHYDRASE II",
+   "polymer": true,
+   "role": "carbonic_anhydrase"
+  },
+  {
+   "id": "A",
+   "label_id": "B",
+   "entity": "2",
+   "description": "ZINC ION",
+   "polymer": false,
+   "role": "zinc"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 2040,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 257,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 2040,
+  "exposed_atoms": 903,
+  "residues": 257,
+  "chains": 2
+ },
+ "measures": {
+  "height": {
+   "value": 50.1,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 59.2,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -23.8,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 26.4,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 31.6,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "zinc_ions": {
+   "value": 1,
+   "unit": "count",
+   "method": "chains in zinc"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    0.388,
+    0.627,
+    -0.172
+   ],
+   "direction": [
+    -0.745,
+    0.298,
+    -0.596
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    51.673,
+    55.434
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "into-the-pit",
+   "kind": "elevation",
+   "target": [
+    -0.325,
+    -0.216,
+    -0.097
+   ],
+   "direction": [
+    -0.545,
+    0.838,
+    -0.04
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    54.823,
+    58.767
+   ],
+   "clip": null,
+   "ink": "ink/into-the-pit.svg"
+  },
+  {
+   "id": "pit-slice",
+   "kind": "slice",
+   "target": [
+    -0.414,
+    2.626,
+    -0.4
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    51.341,
+    63.519
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    -0.4
+   ],
+   "ink": "ink/pit-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    -0.229,
+    1.322,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    63.919
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    0.319,
+    1.322,
+    -0.319
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    56.325
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.0,
+    1.322,
+    -0.193
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    54.567
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    -1.566,
+    1.322,
+    -1.566
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    55.924
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    -0.229,
+    1.322,
+    -0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    63.919
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    0.319,
+    1.322,
+    -0.319
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    56.325
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.0,
+    1.322,
+    -0.193
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    54.567
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    -1.566,
+    1.322,
+    -1.566
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    54.157,
+    55.924
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/front.svg": "56ae752af45a73e5fa3927b0facfff53dfcf7a48ea3fe1f55a60b5eae6e684bc",
+  "ink/into-the-pit.svg": "6c10ea986bfbe5bea3f831f0f95d29e10cb16e5112f7dceefe864f427eab9e63",
+  "ink/orbit-0.svg": "6865bb3d125867e96b74bf062119f641a652ab262bb1eb08dc9ad05274714d84",
+  "ink/orbit-1.svg": "e0ffe04abccc9cad257d66f12799088f003ae842fb834750979dce30f7d838f2",
+  "ink/orbit-2.svg": "2c2440918ffeda32ed160d1d8302b3bd42d48feea1585232d92bd4fa1c0112ea",
+  "ink/orbit-3.svg": "e22544f69698a71754cae9c6382acca5e71a6a1387e072d9f0ccf82c693d06b8",
+  "ink/orbit-4.svg": "18475c9124be84fba61dcff2462b7f24ff56b839094c94035e902246b7aaf2ae",
+  "ink/orbit-5.svg": "1cbdd50cfff80b44261c84b808e881c923fe235df54b3fbf74871879efecda24",
+  "ink/orbit-6.svg": "494dff5a3fd7d4c9b4e27c21df4fd4d665d5d9c940d43499bf4155197b4e7744",
+  "ink/orbit-7.svg": "73f35f1e1aeb88382db3b9ca994ef60d98c509c0004a3e82cb3785acddf398d8",
+  "ink/pit-slice.svg": "2260f95f25448265a611324e68fa41b86773896f36e04be39bdce1d53d57a954",
+  "l0.spk": "b0ce7bbcdcf965443657e9c33cf2a3faff3fe41cafccd5a43a0554e075f590c5",
+  "l1.spk": "efa0ae7822598afb71b80dff8ab61a27ffa4d067c7568f932aa6da06d99b960a"
+ }
+}

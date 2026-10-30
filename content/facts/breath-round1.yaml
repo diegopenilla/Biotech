@@ -1,0 +1,87 @@
+# Fact sheet: the Breath chapter (sickle-cell hemoglobin, carbonic anhydrase, hemocyanin) and
+# the aminoacyl-tRNA synthetase of the Central Dogma chapter. Each structure's own primary
+# citation (mmCIF _citation) is used where it supports the statement; every other DOI was
+# checked on CrossRef and its abstract read on PubMed.
+
+facts:
+  # --- Sickle-cell hemoglobin (2HBS) ----------------------------------------------------
+  sickle_glu6val:
+    value: 2
+    unit: count
+    measure: changed_residues
+    statement: >-
+      Hemoglobin S differs from normal adult hemoglobin by one substitution in each of its two
+      β chains, glutamic acid 6 → valine. In crystals of deoxyhemoglobin S, tetramers form the
+      double strands that build the sickle-cell fibre, held together by lateral contacts in
+      which the mutant valine fits a pocket between the E and F helices of another tetramer.
+    source:
+      citation: "Harrington DJ, Adachi K, Royer WE Jr (1997) The high resolution crystal structure of deoxyhemoglobin S. J Mol Biol 272:398–407."
+      doi: "10.1006/jmbi.1997.1253"
+      pmid: 9325099
+
+  sickle_cell_one_amino_acid:
+    statement: >-
+      Ingram found that sickle-cell hemoglobin differs from normal adult hemoglobin by a single
+      amino acid, a valine in place of a glutamic acid: the first time an inherited disease was
+      traced to one changed amino acid in a protein.
+    source:
+      citation: "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328."
+      doi: "10.1038/180326a0"
+      pmid: 13464827
+
+  # --- Carbonic anhydrase II (1CA2) -------------------------------------------------------
+  carbonic_anhydrase_zinc:
+    value: 1
+    unit: count
+    measure: zinc_ions
+    statement: "Human carbonic anhydrase II holds one zinc ion, bound to three histidines and one water molecule in a nearly tetrahedral arrangement."
+    source:
+      citation: "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282."
+      doi: "10.1002/prot.340040406"
+      pmid: 3151019
+
+  carbonic_anhydrase_speed:
+    statement: >-
+      Carbonic anhydrase II is one of the fastest enzymes: to sustain its catalysis, protons
+      leave the active site through His64 and a chain of water molecules at rates as high as
+      a million per second (10⁶ s⁻¹).
+    source:
+      citation: "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675."
+      doi: "10.1021/ar7000588"
+      pmid: 17550224
+
+  # --- Hemocyanin (1NOL) -------------------------------------------------------------------
+  hemocyanin_copper_site:
+    value: 2
+    unit: count
+    measure: copper_ions
+    statement: "The oxygen-binding site of horseshoe crab (Limulus) subunit II hemocyanin holds two copper ions, each bound by three histidines; without oxygen they are 4.6 Å apart."
+    source:
+      citation: "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619."
+      doi: "10.1002/pro.5560020411"
+      pmid: 8518732
+
+  hemocyanin_oxygen:
+    value: 1
+    unit: count
+    measure: oxygen_bound
+    statement: "In oxygenated Limulus subunit II hemocyanin, one O₂ molecule binds symmetrically between the two copper ions of the second domain, which are then 3.6 ± 0.2 Å apart: about 1 Å closer than without oxygen."
+    source:
+      citation: "Magnus KA, Hazes B, Ton-That H, Bonaventura C, Bonaventura J, Hol WG (1994) Crystallographic analysis of oxygenated and deoxygenated states of arthropod hemocyanin shows unusual differences. Proteins 19:302–309."
+      doi: "10.1002/prot.340190405"
+      pmid: 7984626
+
+  limulus_hemocyanin_giant:
+    statement: "Horseshoe crab (Limulus polyphemus) hemocyanin is among the largest respiratory proteins found in nature, 3.5 MDa: 48 subunits arranged as eight hexamers, with highly cooperative oxygen binding."
+    source:
+      citation: "Martin AG, Depoix F, Stohr M, Meissner U, Hagner-Holler S, Hammouti K, Burmester T, Heyd J, Wriggers W, Markl J (2007) Limulus polyphemus hemocyanin: 10 Å cryo-EM structure, sequence analysis, molecular modelling and rigid-body fitting reveal the interfaces between the eight hexamers. J Mol Biol 366:1332–1350."
+      doi: "10.1016/j.jmb.2006.11.075"
+      pmid: 17207812
+
+  # --- Glutaminyl-tRNA synthetase (1GTS) ---------------------------------------------------
+  glnrs_crystals_work:
+    statement: "Crystals of E. coli glutaminyl-tRNA synthetase bound to tRNA(Gln) and ATP are catalytically active: soaked in a solution containing glutamine, they split ATP and release pyrophosphate."
+    source:
+      citation: "Perona JJ, Rould MA, Steitz TA (1993) Structural basis for transfer RNA aminoacylation by Escherichia coli glutaminyl-tRNA synthetase. Biochemistry 32:8758–8771."
+      doi: "10.1021/bi00085a006"
+      pmid: 8364025

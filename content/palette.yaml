@@ -481,3 +481,68 @@ keys:
     family: protein
     color: "#7d63b8"
     label: "HER2 domain IV (next to the membrane)"
+  # --- breath + central-dogma roles (catalog round 1) ---
+  # Sickle-cell hemoglobin: the mutation and the pocket it sticks into stand out from the
+  # α/β pinks; a neighbouring molecule is a neutral warm grey.
+  - id: sickle_valine
+    family: protein_transport
+    color: "#1d8a8f"
+    label: "Valine 6 of the β chain (the sickle-cell change)"
+  - id: sickle_pocket
+    family: protein_transport
+    color: "#e0a526"
+    label: "Pocket of the β chain (Phe85, Leu88)"
+  - id: globin_neighbour
+    family: protein_transport
+    color: "#cfc6bf"
+    label: "Neighbouring hemoglobin"
+  # Carbonic anhydrase and hemocyanin: metal sites.
+  - id: carbonic_anhydrase
+    family: protein_transport
+    color: "#e6cfa8"
+    label: "Carbonic anhydrase chain"
+  - id: active_site_lining
+    family: protein_transport
+    color: "#9fc6dc"
+    label: "Amino acids lining the active site"
+  - id: metal_histidine
+    family: protein_transport
+    color: "#2f7d6b"
+    label: "Histidines holding a metal ion"
+  - id: proton_shuttle
+    family: protein_transport
+    color: "#d0603a"
+    label: "Proton shuttle (histidine 64)"
+  - id: zinc
+    family: ion
+    color: "#6b4fb3"
+    label: "Zinc ion"
+  - id: copper
+    family: ion
+    color: "#c0622b"
+    label: "Copper ions"
+  - id: hemocyanin_domain_1
+    family: protein_transport
+    color: "#c8b6e2"
+    label: "Hemocyanin, first domain"
+  - id: hemocyanin_domain_2
+    family: protein_transport
+    color: "#f0d58c"
+    label: "Hemocyanin, second domain (copper site)"
+  - id: hemocyanin_domain_3
+    family: protein_transport
+    color: "#a9cdb0"
+    label: "Hemocyanin, third domain"
+  # Aminoacyl-tRNA synthetase: the enzyme's two ends; the tRNA keeps the tRNA entry's keys.
+  - id: synthetase_catalytic
+    family: protein_translation
+    color: "#7fa7d6"
+    label: "Synthetase catalytic domain"
+  - id: synthetase_anticodon_binding
+    family: protein_translation
+    color: "#b9a6e0"
+    label: "Synthetase anticodon-binding domain"
+  - id: amp
+    family: small_molecule
+    color: "#f0b429"
+    label: "AMP (in the ATP site)"

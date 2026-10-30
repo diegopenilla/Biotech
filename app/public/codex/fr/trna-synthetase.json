@@ -1,0 +1,185 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "trna-synthetase",
+ "number": 59,
+ "title": "Aminoacyl-ARNt synthétase",
+ "subtitle": "L’enzyme qui charge chaque ARNt avec son acide aminé",
+ "types": [
+  {
+   "id": "translation",
+   "label": "Traduction"
+  },
+  {
+   "id": "nucleic-acid",
+   "label": "Acide nucléique"
+  }
+ ],
+ "wonder": {
+  "text": "Les cristaux de cette enzyme et de son ARNt fonctionnent encore : plongés dans de la glutamine, ils coupent de l’ATP.",
+  "fact": "glnrs_crystals_work"
+ },
+ "habitat": "Cytoplasme · celle-ci, de la bactérie E. coli",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transfert",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "e-coli",
+ "variants": [
+  {
+   "id": "e-coli",
+   "label": "E. coli, l’enzyme de la glutamine",
+   "organism": "escherichia_coli",
+   "pdb": "1GTS",
+   "pack": "packs/trna-synthetase/e-coli/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "catalytic-domain",
+   "name": "domaine catalytique",
+   "short": null,
+   "note": "Tient l’ATP, la glutamine et l’extrémité acceptrice de l’ARNt",
+   "label": true,
+   "color": "#7fa7d6"
+  },
+  {
+   "id": "anticodon-binding-domain",
+   "name": "domaine de liaison à l’anticodon",
+   "short": "liaison à l’anticodon",
+   "note": "L’autre bout de l’enzyme : il tient l’anticodon",
+   "label": true,
+   "color": "#b9a6e0"
+  },
+  {
+   "id": "trna",
+   "name": "ARNt de la glutamine",
+   "short": "ARNt",
+   "note": "L’adaptateur que cette enzyme charge",
+   "label": true,
+   "color": "#c2456f"
+  },
+  {
+   "id": "anticodon",
+   "name": "anticodon",
+   "short": null,
+   "note": "CUG : il s’apparie au codon CAG, de la glutamine",
+   "label": true,
+   "color": "#3b2a8a"
+  },
+  {
+   "id": "cca-end",
+   "name": "extrémité CCA",
+   "short": null,
+   "note": "La glutamine est fixée à son dernier A",
+   "label": true,
+   "color": "#2f7f6f"
+  },
+  {
+   "id": "amp",
+   "name": "AMP",
+   "short": null,
+   "note": "Adénosine monophosphate, dans le site où se fixe l’ATP",
+   "label": true,
+   "color": "#f0b429"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "glnrs_crystals_work": {
+   "statement": "Les cristaux de la glutaminyl-ARNt synthétase d’E. coli liée à l’ARNt(Gln) et à l’ATP sont catalytiquement actifs : plongés dans une solution contenant de la glutamine, ils hydrolysent l’ATP et libèrent du pyrophosphate.",
+   "source": {
+    "citation": "Perona JJ, Rould MA, Steitz TA (1993) Structural basis for transfer RNA aminoacylation by Escherichia coli glutaminyl-tRNA synthetase. Biochemistry 32:8758–8771.",
+    "doi": "10.1021/bi00085a006",
+    "pmid": 8364025
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vue de face"
+  },
+  {
+   "id": "back",
+   "label": "Vue de dos"
+  },
+  {
+   "id": "active-site-slice",
+   "label": "Coupe à travers le site actif"
+  }
+ ],
+ "tour": [
+  {
+   "id": "along-the-l",
+   "view": "front",
+   "lod": 0,
+   "title": "Une enzyme le long du L",
+   "text": "Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm."
+  },
+  {
+   "id": "reading-the-anticodon",
+   "view": "back",
+   "lod": 0,
+   "title": "Lire l’anticodon",
+   "text": "L’enzyme ne s’apparie pas à l’anticodon comme le ferait un codon. Elle écarte les trois bases de l’{anticodon}, C, U et G, et loge chacune dans sa propre poche du {anticodon-binding-domain}. Avec d’autres contacts sur la tige acceptrice, elle distingue ainsi les ARNt de la glutamine de tous les autres ARNt de la cellule."
+  },
+  {
+   "id": "loading",
+   "view": "active-site-slice",
+   "lod": 0,
+   "title": "Charger l’acide aminé",
+   "text": "Coupe à travers le site actif : l’{cca-end} se replie dans une poche du {catalytic-domain}, à côté d’un {amp|AMP}. Ici, l’enzyme coupe l’ATP en AMP et pyrophosphate, et utilise cette énergie pour fixer la glutamine au dernier A de l’ARNt. L’ARNt chargé apporte ensuite sa glutamine au ribosome."
+  },
+  {
+   "id": "trust",
+   "view": "front",
+   "lod": 0,
+   "title": "Le ribosome fait confiance à l’ARNt",
+   "text": "Les cellules possèdent un jeu de ces enzymes, en général une pour chacun des 20 acides aminés, et chacune doit choisir à la fois le bon acide aminé et les bons {trna|ARNt}.",
+   "predict": {
+    "question": "Imaginez qu’un ARNt de la glutamine soit chargé avec le mauvais acide aminé. Que ferait le ribosome ?",
+    "options": [
+     "Repérer le mauvais acide aminé et rejeter l’ARNt",
+     "Incorporer le mauvais acide aminé dans la protéine",
+     "Le remplacer lui-même par de la glutamine",
+     "Arrêter de fabriquer la protéine"
+    ],
+    "answer": 1,
+    "reveal": "L’incorporer. Le ribosome vérifie que l’anticodon s’apparie au codon, pas quel acide aminé l’ARNt transporte. Une expérience classique de 1962 l’a montré : un ARNt de la cystéine dont l’acide aminé avait été changé chimiquement en alanine a placé de l’alanine là où devait se trouver une cystéine. Le code génétique s’applique vraiment ici, par les synthétases.",
+    "key": "e13e02edf897"
+   }
+  }
+ ]
+}

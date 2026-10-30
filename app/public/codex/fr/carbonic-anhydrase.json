@@ -1,0 +1,187 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "carbonic-anhydrase",
+ "number": 25,
+ "title": "Anhydrase carbonique",
+ "subtitle": "L’enzyme qui transforme le dioxyde de carbone en bicarbonate, et inversement",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Structure des protéines"
+  }
+ ],
+ "wonder": {
+  "text": "Une seule anhydrase carbonique peut transformer environ un million de molécules de CO₂ en bicarbonate chaque seconde.",
+  "fact": "carbonic_anhydrase_speed"
+ },
+ "habitat": "Globules rouges · et bien d’autres tissus",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hémoglobine",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobine",
+   "status": "available"
+  },
+  {
+   "id": "sickle-cell-hemoglobin",
+   "number": 24,
+   "title": "Hémoglobine drépanocytaire",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humaine, anhydrase carbonique II",
+   "organism": "homo_sapiens",
+   "pdb": "1CA2",
+   "pack": "packs/carbonic-anhydrase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "name": "chaîne protéique",
+   "short": null,
+   "note": "Une chaîne d’environ 260 acides aminés",
+   "label": true,
+   "color": "#e6cfa8"
+  },
+  {
+   "id": "active-site",
+   "name": "site actif",
+   "short": null,
+   "note": "Les acides aminés qui tapissent la cavité ; le CO₂ attend du côté apolaire",
+   "label": true,
+   "color": "#9fc6dc"
+  },
+  {
+   "id": "zinc-histidines",
+   "name": "histidines du zinc",
+   "short": "3 His",
+   "note": "Histidines 94, 96 et 119 : elles tiennent le zinc",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "proton-shuttle",
+   "name": "navette à protons",
+   "short": "His64",
+   "note": "Histidine 64 : elle fait sortir les protons de la cavité",
+   "label": true,
+   "color": "#d0603a"
+  },
+  {
+   "id": "zinc",
+   "name": "ion zinc",
+   "short": null,
+   "note": "Zn²⁺, au fond de la cavité",
+   "label": true,
+   "color": "#6b4fb3"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "zinc_ions",
+   "label": "Ions zinc",
+   "measure": "zinc_ions",
+   "fact": "carbonic_anhydrase_zinc"
+  }
+ ],
+ "facts": {
+  "carbonic_anhydrase_speed": {
+   "statement": "L’anhydrase carbonique II est l’une des enzymes les plus rapides : pour soutenir sa catalyse, les protons quittent le site actif par l’histidine 64 et une chaîne de molécules d’eau, à des vitesses allant jusqu’à un million par seconde (10⁶ s⁻¹).",
+   "source": {
+    "citation": "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675.",
+    "doi": "10.1021/ar7000588",
+    "pmid": 17550224
+   }
+  },
+  "carbonic_anhydrase_zinc": {
+   "value": 1,
+   "unit": "count",
+   "measure": "zinc_ions",
+   "statement": "L’anhydrase carbonique II humaine contient un ion zinc, lié à trois histidines et à une molécule d’eau selon une géométrie presque tétraédrique.",
+   "source": {
+    "citation": "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282.",
+    "doi": "10.1002/prot.340040406",
+    "pmid": 3151019
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vue de face"
+  },
+  {
+   "id": "into-the-pit",
+   "label": "Dans la cavité"
+  },
+  {
+   "id": "pit-slice",
+   "label": "Coupe à travers la cavité"
+  }
+ ],
+ "tour": [
+  {
+   "id": "zinc-in-a-pit",
+   "view": "into-the-pit",
+   "lod": 0,
+   "title": "Un zinc au fond d’une cavité",
+   "text": "Regardez droit dans le {active-site} : une cavité en forme de cône qui atteint le milieu de l’enzyme. Au fond se trouve un {zinc|ion zinc}, tenu par trois {zinc-histidines|histidines}. Près du bord se dresse une histidine de plus, la {proton-shuttle}."
+  },
+  {
+   "id": "co2-to-bicarbonate",
+   "view": "pit-slice",
+   "lod": 0,
+   "title": "Du CO₂ au bicarbonate",
+   "text": "Coupée, la cavité révèle sa profondeur. Le {zinc|zinc} retient une molécule d’eau (non dessinée) sous forme d’ion hydroxyde, OH⁻, qui attaque un CO₂ en attente du côté apolaire du {active-site} : il en résulte du bicarbonate, HCO₃⁻. Pour préparer le zinc au CO₂ suivant, une nouvelle molécule d’eau cède un proton, par une chaîne de molécules d’eau, à la {proton-shuttle}."
+  },
+  {
+   "id": "co2-in-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "Le CO₂ vers la sortie",
+   "text": "Chaque cellule de votre corps produit du CO₂, et votre sang doit l’emporter jusqu’aux poumons. Les globules rouges sont remplis d’hémoglobine, et ils contiennent aussi de l’anhydrase carbonique.",
+   "predict": {
+    "question": "Sous quelle forme la plus grande partie du CO₂ de vos tissus voyage-t-elle jusqu’aux poumons ?",
+    "options": [
+     "Fixée au fer des groupes hème de l’hémoglobine, comme l’O₂",
+     "Sous forme d’ions bicarbonate dissous dans le sang",
+     "Sous forme de petites bulles de CO₂ gazeux",
+     "Collée à l’anhydrase carbonique"
+    ],
+    "answer": 1,
+    "reveal": "Sous forme de bicarbonate. Dans les globules rouges, l’anhydrase carbonique transforme la plus grande partie du CO₂ en HCO₃⁻, qui voyage dissous dans le sang ; dans les poumons, l’enzyme fait la réaction en sens inverse, et le CO₂ est expiré. Une partie du CO₂ voyage bien sur l’hémoglobine, mais fixée aux extrémités de ses chaînes protéiques, pas au fer de l’hème où se fixe l’O₂.",
+    "key": "6212203179f9"
+   }
+  }
+ ]
+}

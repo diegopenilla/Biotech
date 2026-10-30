@@ -258,6 +258,21 @@
    "palette.labels.trastuzumab_loops",
    "palette.labels.her2_receptor",
    "palette.labels.her2_domain_iv",
+   "palette.labels.sickle_valine",
+   "palette.labels.sickle_pocket",
+   "palette.labels.globin_neighbour",
+   "palette.labels.carbonic_anhydrase",
+   "palette.labels.active_site_lining",
+   "palette.labels.metal_histidine",
+   "palette.labels.proton_shuttle",
+   "palette.labels.zinc",
+   "palette.labels.copper",
+   "palette.labels.hemocyanin_domain_1",
+   "palette.labels.hemocyanin_domain_2",
+   "palette.labels.hemocyanin_domain_3",
+   "palette.labels.synthetase_catalytic",
+   "palette.labels.synthetase_anticodon_binding",
+   "palette.labels.amp",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -457,7 +472,22 @@
    "trastuzumab_heavy": "#d99a4e",
    "trastuzumab_loops": "#1f7480",
    "her2_receptor": "#bfaedb",
-   "her2_domain_iv": "#7d63b8"
+   "her2_domain_iv": "#7d63b8",
+   "sickle_valine": "#1d8a8f",
+   "sickle_pocket": "#e0a526",
+   "globin_neighbour": "#cfc6bf",
+   "carbonic_anhydrase": "#e6cfa8",
+   "active_site_lining": "#9fc6dc",
+   "metal_histidine": "#2f7d6b",
+   "proton_shuttle": "#d0603a",
+   "zinc": "#6b4fb3",
+   "copper": "#c0622b",
+   "hemocyanin_domain_1": "#c8b6e2",
+   "hemocyanin_domain_2": "#f0d58c",
+   "hemocyanin_domain_3": "#a9cdb0",
+   "synthetase_catalytic": "#7fa7d6",
+   "synthetase_anticodon_binding": "#b9a6e0",
+   "amp": "#f0b429"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -567,7 +597,22 @@
    "trastuzumab_heavy": "⦃Áñţíbódý héávý çháíñ~~~~~~~~⦄",
    "trastuzumab_loops": "⦃Áñţíbódý bíñdíñg lóópš (ÇDŔš)~~~~~~~~~~~~⦄",
    "her2_receptor": "⦃HÉŔ2 ŕéçépţóŕ~~~~~~⦄",
-   "her2_domain_iv": "⦃HÉŔ2 dómáíñ ÍV (ñéxţ ţó ţhé mémbŕáñé)~~~~~~~~~~~~~~~⦄"
+   "her2_domain_iv": "⦃HÉŔ2 dómáíñ ÍV (ñéxţ ţó ţhé mémbŕáñé)~~~~~~~~~~~~~~~⦄",
+   "sickle_valine": "⦃Válíñé 6 óf ţhé β çháíñ (ţhé šíçklé-çéll çháñgé)~~~~~~~~~~~~~~~~~~~~⦄",
+   "sickle_pocket": "⦃Póçkéţ óf ţhé β çháíñ (Phé85, Léú88)~~~~~~~~~~~~~~~⦄",
+   "globin_neighbour": "⦃Ñéíghbóúŕíñg hémóglóbíñ~~~~~~~~~~⦄",
+   "carbonic_anhydrase": "⦃Çáŕbóñíç áñhýdŕášé çháíñ~~~~~~~~~~⦄",
+   "active_site_lining": "⦃Ámíñó áçídš líñíñg ţhé áçţívé šíţé~~~~~~~~~~~~~~⦄",
+   "metal_histidine": "⦃Híšţídíñéš hóldíñg á méţál íóñ~~~~~~~~~~~~⦄",
+   "proton_shuttle": "⦃Pŕóţóñ šhúţţlé (híšţídíñé 64)~~~~~~~~~~~~⦄",
+   "zinc": "⦃Zíñç íóñ~~~~⦄",
+   "copper": "⦃Çóppéŕ íóñš~~~~~⦄",
+   "hemocyanin_domain_1": "⦃Hémóçýáñíñ, fíŕšţ dómáíñ~~~~~~~~~~⦄",
+   "hemocyanin_domain_2": "⦃Hémóçýáñíñ, šéçóñd dómáíñ (çóppéŕ šíţé)~~~~~~~~~~~~~~~~⦄",
+   "hemocyanin_domain_3": "⦃Hémóçýáñíñ, ţhíŕd dómáíñ~~~~~~~~~~⦄",
+   "synthetase_catalytic": "⦃Šýñţhéţášé çáţálýţíç dómáíñ~~~~~~~~~~~⦄",
+   "synthetase_anticodon_binding": "⦃Šýñţhéţášé áñţíçódóñ-bíñdíñg dómáíñ~~~~~~~~~~~~~~⦄",
+   "amp": "⦃ÁMP (íñ ţhé ÁŢP šíţé)~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1440,7 +1485,7 @@
    "id": "trna-synthetase",
    "number": 59,
    "title": "⦃Ámíñóáçýl-ţŔÑÁ šýñţhéţášé~~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1451,6 +1496,12 @@
     "campbell-12e": [
      "17"
     ]
+   },
+   "thumbnail": "packs/trna-synthetase/e-coli/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
@@ -1994,52 +2045,80 @@
    "id": "sickle-cell-hemoglobin",
    "number": 24,
    "title": "⦃Šíçklé-çéll hémóglóbíñ~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "6",
+     "7"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS3-1"
     ],
     "campbell-12e": [
      "5",
+     "17",
      "23"
     ]
+   },
+   "thumbnail": "packs/sickle-cell-hemoglobin/one-molecule/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "carbonic-anhydrase",
    "number": 25,
    "title": "⦃Çáŕbóñíç áñhýdŕášé~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "3"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-2"
     ],
     "campbell-12e": [
+     "8",
      "42"
     ]
+   },
+   "thumbnail": "packs/carbonic-anhydrase/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "hemocyanin",
    "number": 26,
    "title": "⦃Hémóçýáñíñ~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-2"
     ],
     "campbell-12e": [
+     "5",
+     "33",
      "42"
     ]
+   },
+   "thumbnail": "packs/hemocyanin/horseshoe-crab/ink/side.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

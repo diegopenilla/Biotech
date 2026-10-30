@@ -1,0 +1,62 @@
+title: Aminoacyl-ARNt synthétase
+subtitle: L’enzyme qui charge chaque ARNt avec son acide aminé
+habitat: Cytoplasme · celle-ci, de la bactérie E. coli
+wonder:
+  text: 'Les cristaux de cette enzyme et de son ARNt fonctionnent encore : plongés dans de la glutamine, ils coupent de l’ATP.'
+variants:
+  e-coli:
+    label: E. coli, l’enzyme de la glutamine
+views:
+  front:
+    label: Vue de face
+  back:
+    label: Vue de dos
+  active-site-slice:
+    label: Coupe à travers le site actif
+parts:
+  catalytic-domain:
+    name: domaine catalytique
+    note: Tient l’ATP, la glutamine et l’extrémité acceptrice de l’ARNt
+  anticodon-binding-domain:
+    name: domaine de liaison à l’anticodon
+    short: liaison à l’anticodon
+    note: 'L’autre bout de l’enzyme : il tient l’anticodon'
+  trna:
+    name: ARNt de la glutamine
+    short: ARNt
+    note: L’adaptateur que cette enzyme charge
+  anticodon:
+    name: anticodon
+    note: 'CUG : il s’apparie au codon CAG, de la glutamine'
+  cca-end:
+    name: extrémité CCA
+    note: La glutamine est fixée à son dernier A
+  amp:
+    name: AMP
+    note: Adénosine monophosphate, dans le site où se fixe l’ATP
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+tour:
+  along-the-l:
+    title: Une enzyme le long du L
+    text: 'Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm.'
+  reading-the-anticodon:
+    title: Lire l’anticodon
+    text: L’enzyme ne s’apparie pas à l’anticodon comme le ferait un codon. Elle écarte les trois bases de l’{anticodon}, C, U et G, et loge chacune dans sa propre poche du {anticodon-binding-domain}. Avec d’autres contacts sur la tige acceptrice, elle distingue ainsi les ARNt de la glutamine de tous les autres ARNt de la cellule.
+  loading:
+    title: Charger l’acide aminé
+    text: 'Coupe à travers le site actif : l’{cca-end} se replie dans une poche du {catalytic-domain}, à côté d’un {amp|AMP}. Ici, l’enzyme coupe l’ATP en AMP et pyrophosphate, et utilise cette énergie pour fixer la glutamine au dernier A de l’ARNt. L’ARNt chargé apporte ensuite sa glutamine au ribosome.'
+  trust:
+    title: Le ribosome fait confiance à l’ARNt
+    text: Les cellules possèdent un jeu de ces enzymes, en général une pour chacun des 20 acides aminés, et chacune doit choisir à la fois le bon acide aminé et les bons {trna|ARNt}.
+    predict:
+      question: Imaginez qu’un ARNt de la glutamine soit chargé avec le mauvais acide aminé. Que ferait le ribosome ?
+      options:
+      - Repérer le mauvais acide aminé et rejeter l’ARNt
+      - Incorporer le mauvais acide aminé dans la protéine
+      - Le remplacer lui-même par de la glutamine
+      - Arrêter de fabriquer la protéine
+      reveal: 'L’incorporer. Le ribosome vérifie que l’anticodon s’apparie au codon, pas quel acide aminé l’ARNt transporte. Une expérience classique de 1962 l’a montré : un ARNt de la cystéine dont l’acide aminé avait été changé chimiquement en alanine a placé de l’alanine là où devait se trouver une cystéine. Le code génétique s’applique vraiment ici, par les synthétases.'

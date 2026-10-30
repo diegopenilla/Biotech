@@ -150,7 +150,22 @@
    "trastuzumab_heavy": "#d99a4e",
    "trastuzumab_loops": "#1f7480",
    "her2_receptor": "#bfaedb",
-   "her2_domain_iv": "#7d63b8"
+   "her2_domain_iv": "#7d63b8",
+   "sickle_valine": "#1d8a8f",
+   "sickle_pocket": "#e0a526",
+   "globin_neighbour": "#cfc6bf",
+   "carbonic_anhydrase": "#e6cfa8",
+   "active_site_lining": "#9fc6dc",
+   "metal_histidine": "#2f7d6b",
+   "proton_shuttle": "#d0603a",
+   "zinc": "#6b4fb3",
+   "copper": "#c0622b",
+   "hemocyanin_domain_1": "#c8b6e2",
+   "hemocyanin_domain_2": "#f0d58c",
+   "hemocyanin_domain_3": "#a9cdb0",
+   "synthetase_catalytic": "#7fa7d6",
+   "synthetase_anticodon_binding": "#b9a6e0",
+   "amp": "#f0b429"
   },
   "labels": {
    "f1_alpha": "F1-α-Untereinheiten (nicht katalytisch)",
@@ -260,7 +275,22 @@
    "trastuzumab_heavy": "Schwere Kette des Antikörpers",
    "trastuzumab_loops": "Bindungsschleifen des Antikörpers (CDRs)",
    "her2_receptor": "HER2-Rezeptor",
-   "her2_domain_iv": "HER2-Domäne IV (neben der Membran)"
+   "her2_domain_iv": "HER2-Domäne IV (neben der Membran)",
+   "sickle_valine": "Valin 6 der β-Kette (die Sichelzell-Veränderung)",
+   "sickle_pocket": "Tasche der β-Kette (Phe85, Leu88)",
+   "globin_neighbour": "Benachbartes Hämoglobin",
+   "carbonic_anhydrase": "Kette der Carboanhydrase",
+   "active_site_lining": "Aminosäuren, die das aktive Zentrum auskleiden",
+   "metal_histidine": "Histidine, die ein Metall-Ion halten",
+   "proton_shuttle": "Protonen-Shuttle (Histidin 64)",
+   "zinc": "Zink-Ion",
+   "copper": "Kupfer-Ionen",
+   "hemocyanin_domain_1": "Hämocyanin, erste Domäne",
+   "hemocyanin_domain_2": "Hämocyanin, zweite Domäne (Kupferzentrum)",
+   "hemocyanin_domain_3": "Hämocyanin, dritte Domäne",
+   "synthetase_catalytic": "Katalytische Domäne der Synthetase",
+   "synthetase_anticodon_binding": "Anticodon-bindende Domäne der Synthetase",
+   "amp": "AMP (in der ATP-Bindestelle)"
   }
  },
  "entries": [
@@ -1133,7 +1163,7 @@
    "id": "trna-synthetase",
    "number": 59,
    "title": "Aminoacyl-tRNA-Synthetase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "6"
@@ -1144,6 +1174,12 @@
     "campbell-12e": [
      "17"
     ]
+   },
+   "thumbnail": "packs/trna-synthetase/e-coli/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
@@ -1687,52 +1723,80 @@
    "id": "sickle-cell-hemoglobin",
    "number": 24,
    "title": "Sichelzellhämoglobin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "6",
+     "7"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS3-1"
     ],
     "campbell-12e": [
      "5",
+     "17",
      "23"
     ]
+   },
+   "thumbnail": "packs/sickle-cell-hemoglobin/one-molecule/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 4,
+    "checks": 1
    }
   },
   {
    "id": "carbonic-anhydrase",
    "number": 25,
    "title": "Carboanhydrase",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "1"
+     "1",
+     "3"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-2"
     ],
     "campbell-12e": [
+     "8",
      "42"
     ]
+   },
+   "thumbnail": "packs/carbonic-anhydrase/human/ink/front.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 1
    }
   },
   {
    "id": "hemocyanin",
    "number": 26,
    "title": "Hämocyanin",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "1"
     ],
     "ngss": [
-     "HS-LS1-1"
+     "HS-LS1-1",
+     "HS-LS1-2"
     ],
     "campbell-12e": [
+     "5",
+     "33",
      "42"
     ]
+   },
+   "thumbnail": "packs/hemocyanin/horseshoe-crab/ink/side.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 3,
+    "checks": 1
    }
   },
   {

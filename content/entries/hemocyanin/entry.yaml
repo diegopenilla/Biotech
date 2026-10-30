@@ -1,0 +1,74 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: hemocyanin
+title: "Hemocyanin"
+subtitle: "A copper protein that carries oxygen for many arthropods and molluscs"
+types: [transport, protein-structure]
+wonder:
+  text: "In the horseshoe crab, 48 subunits like this one build a single giant of 3.5 million daltons."
+  fact: limulus_hemocyanin_giant
+habitat: "Hemolymph (blood) of the Atlantic horseshoe crab"
+related: [hemoglobin, myoglobin]
+
+default_variant: horseshoe-crab
+variants:
+  horseshoe-crab: { label: "Horseshoe crab, with oxygen" }
+
+parts:
+  domain-1: { name: "first domain", note: "Mostly helices" }
+  domain-2: { name: "second domain", note: "Holds the two copper ions" }
+  domain-3: { name: "third domain", note: "Mostly β strands" }
+  copper-histidines: { name: "copper histidines", short: "6 His", note: "Six histidines, three for each copper ion" }
+  copper: { name: "copper ions", note: "Two Cu ions, 3.6 Å apart with O₂ bound" }
+  oxygen: { name: "O₂", note: "Held between the two copper ions" }
+  calcium: { name: "calcium ion", label: false }
+  nitrate: { name: "nitrate ion", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Copper ions", measure: copper_ions, fact: hemocyanin_copper_site }
+  - { label: "O₂ bound", measure: oxygen_bound, fact: hemocyanin_oxygen }
+
+default_view: side
+tour:
+  - id: three-domains
+    view: side
+    lod: 0
+    title: "One subunit, three domains"
+    text: >-
+      This is one subunit of the oxygen carrier of the Atlantic horseshoe crab.
+      Its single chain folds into three domains: the {domain-1}, the
+      {domain-2}, which holds the oxygen-binding site, and the {domain-3}.
+      There is no heme anywhere in it.
+    predict:
+      question: "The horseshoe crab carries O₂ with hemocyanin, not hemoglobin. What colour is its blood when it is full of oxygen?"
+      options:
+        - "Red, like ours"
+        - "Blue"
+        - "Green"
+        - "Colourless"
+      answer: 1
+      reveal: >-
+        Blue. Hemocyanin binds O₂ between two copper ions, not on a heme iron,
+        and the copper–oxygen site gives oxygen-rich blood a blue colour.
+        Without oxygen it is almost colourless. Our blood is red because of the
+        iron-holding heme groups in hemoglobin.
+  - id: copper-site
+    view: copper-slice
+    lod: 0
+    title: "Two coppers, one O₂"
+    text: >-
+      Sliced open through the second domain: two {copper|copper ions}, each
+      held by three {copper-histidines|histidines}, grip one {oxygen|O₂
+      molecule} between them. When O₂ binds, the two coppers move about 1 Å
+      closer together, to 3.6 Å apart.
+  - id: giant
+    view: side
+    lod: 0
+    title: "Built into a giant"
+    text: >-
+      In the crab's blood, 48 of these subunits join, in groups of six, into
+      one giant molecule. Like hemoglobin's four chains they work as a team:
+      once some subunits take up O₂, the others take it up more readily, so the
+      giant loads oxygen at the gills and unloads it in the tissues.

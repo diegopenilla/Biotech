@@ -1,0 +1,42 @@
+entry: trna-synthetase
+
+variants:
+  # E. coli glutaminyl-tRNA synthetase (GlnRS) with tRNA-Gln and AMP at 2.8 Å (Perona, Rould
+  # & Steitz 1993), deposited whole: one enzyme (residues 8–547 modelled) and one tRNA (2–76).
+  - { id: e-coli, pdb: 1GTS, organism: escherichia_coli, lineage: bacterial }
+
+roles:
+  - { entity: 'synthetase', role: synthetase_catalytic }
+  - { entity: '^trnagln$', role: trna }
+  - { ligand: [AMP], role: amp }
+
+# The enzyme is split where its contacts change: residues up to 338 touch the tRNA's
+# acceptor end (G73–A76), residues from 341 on touch the anticodon (C34–U35–G36, which
+# reads the glutamine codon CAG). The tRNA keeps the tRNA entry's colours for its anticodon
+# and CCA end (74–76).
+parts:
+  - { id: catalytic-domain, roles: [synthetase_catalytic], residues: [1, 338] }
+  - { id: anticodon-binding-domain, roles: [synthetase_catalytic], residues: [339, 553], role: synthetase_anticodon_binding }
+  - { id: trna, any: [{ roles: [trna], residues: [1, 33] }, { roles: [trna], residues: [37, 73] }] }
+  - { id: anticodon, roles: [trna], residues: [34, 36], role: anticodon }
+  - { id: cca-end, roles: [trna], residues: [74, 76], role: trna_cca_end }
+  - { id: amp, roles: [amp] }
+
+# Origin at the centroid; +Y from the anticodon to the CCA end: the enzyme reads at the
+# bottom and charges the tRNA at the top.
+frame:
+  strategy: principal
+  up_from: [anticodon]
+  up_toward: [cca-end]
+
+measures: {}
+
+views:
+  # The front shows both ends at once: the CCA end and AMP at the top of the catalytic domain,
+  # the anticodon at the bottom of the anticodon-binding domain.
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, -1], up: [0, 1, 0] }
+  - { id: back, label: "Back", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # From the side where the CCA end enters the catalytic domain (its most open direction).
+  - { id: active-site-slice, label: "Slice through the active site", kind: slice, normal: [-0.74, -0.31, -0.57], through: { y: 0 }, depth: 20 }
+
+orbit: { steps: 8 }

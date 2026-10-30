@@ -1,0 +1,187 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "carbonic-anhydrase",
+ "number": 25,
+ "title": "Anidrase carbônica",
+ "subtitle": "A enzima que transforma dióxido de carbono em bicarbonato, e vice-versa",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estrutura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Uma única anidrase carbônica pode transformar cerca de um milhão de moléculas de CO₂ em bicarbonato a cada segundo.",
+  "fact": "carbonic_anhydrase_speed"
+ },
+ "habitat": "Hemácias · e muitos outros tecidos",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Mioglobina",
+   "status": "available"
+  },
+  {
+   "id": "sickle-cell-hemoglobin",
+   "number": 24,
+   "title": "Hemoglobina falciforme",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humana, anidrase carbônica II",
+   "organism": "homo_sapiens",
+   "pdb": "1CA2",
+   "pack": "packs/carbonic-anhydrase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "name": "cadeia proteica",
+   "short": null,
+   "note": "Uma cadeia de cerca de 260 aminoácidos",
+   "label": true,
+   "color": "#e6cfa8"
+  },
+  {
+   "id": "active-site",
+   "name": "sítio ativo",
+   "short": null,
+   "note": "Os aminoácidos que revestem a cavidade; o CO₂ espera no seu lado apolar",
+   "label": true,
+   "color": "#9fc6dc"
+  },
+  {
+   "id": "zinc-histidines",
+   "name": "histidinas do zinco",
+   "short": "3 His",
+   "note": "Histidinas 94, 96 e 119: elas prendem o zinco",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "proton-shuttle",
+   "name": "lançadeira de prótons",
+   "short": "His64",
+   "note": "Histidina 64: leva os prótons para fora da cavidade",
+   "label": true,
+   "color": "#d0603a"
+  },
+  {
+   "id": "zinc",
+   "name": "íon zinco",
+   "short": null,
+   "note": "Zn²⁺, no fundo da cavidade",
+   "label": true,
+   "color": "#6b4fb3"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "zinc_ions",
+   "label": "Íons de zinco",
+   "measure": "zinc_ions",
+   "fact": "carbonic_anhydrase_zinc"
+  }
+ ],
+ "facts": {
+  "carbonic_anhydrase_speed": {
+   "statement": "A anidrase carbônica II é uma das enzimas mais rápidas: para sustentar sua catálise, os prótons saem do sítio ativo pela histidina 64 e por uma cadeia de moléculas de água a taxas de até um milhão por segundo (10⁶ s⁻¹).",
+   "source": {
+    "citation": "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675.",
+    "doi": "10.1021/ar7000588",
+    "pmid": 17550224
+   }
+  },
+  "carbonic_anhydrase_zinc": {
+   "value": 1,
+   "unit": "count",
+   "measure": "zinc_ions",
+   "statement": "A anidrase carbônica II humana tem um íon zinco, ligado a três histidinas e a uma molécula de água num arranjo quase tetraédrico.",
+   "source": {
+    "citation": "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282.",
+    "doi": "10.1002/prot.340040406",
+    "pmid": 3151019
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Frente"
+  },
+  {
+   "id": "into-the-pit",
+   "label": "Dentro da cavidade"
+  },
+  {
+   "id": "pit-slice",
+   "label": "Corte pela cavidade"
+  }
+ ],
+ "tour": [
+  {
+   "id": "zinc-in-a-pit",
+   "view": "into-the-pit",
+   "lod": 0,
+   "title": "Um zinco no fundo de uma cavidade",
+   "text": "Olhe direto para o {active-site}: uma cavidade em forma de cone que chega ao meio da enzima. No fundo dela fica um {zinc|íon zinco}, preso por três {zinc-histidines|histidinas}. Perto da borda há mais uma histidina, a {proton-shuttle}."
+  },
+  {
+   "id": "co2-to-bicarbonate",
+   "view": "pit-slice",
+   "lod": 0,
+   "title": "Do CO₂ ao bicarbonato",
+   "text": "Cortada, a cavidade mostra sua profundidade. O {zinc} prende uma molécula de água (não desenhada) na forma de íon hidróxido, OH⁻, que ataca um CO₂ que espera no lado apolar do {active-site}: o resultado é bicarbonato, HCO₃⁻. Para preparar o zinco para o próximo CO₂, uma nova molécula de água passa um próton, por uma cadeia de moléculas de água, para a {proton-shuttle}."
+  },
+  {
+   "id": "co2-in-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "O CO₂ a caminho da saída",
+   "text": "Cada célula do seu corpo produz CO₂, e o seu sangue precisa levá-lo até os pulmões. As hemácias estão cheias de hemoglobina e também têm anidrase carbônica.",
+   "predict": {
+    "question": "Como a maior parte do CO₂ dos seus tecidos viaja até os pulmões?",
+    "options": [
+     "Ligada ao ferro dos grupos heme da hemoglobina, como o O₂",
+     "Como íons bicarbonato dissolvidos no sangue",
+     "Como bolhinhas de gás CO₂",
+     "Grudada na anidrase carbônica"
+    ],
+    "answer": 1,
+    "reveal": "Como bicarbonato. Nas hemácias, a anidrase carbônica transforma a maior parte do CO₂ em HCO₃⁻, que viaja dissolvido no sangue; nos pulmões, a enzima faz a reação ao contrário e o CO₂ sai na respiração. Uma parte do CO₂ viaja, sim, na hemoglobina, mas presa às pontas das suas cadeias proteicas, não ao ferro do heme, onde se liga o O₂.",
+    "key": "6212203179f9"
+   }
+  }
+ ]
+}

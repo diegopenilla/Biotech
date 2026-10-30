@@ -1,0 +1,57 @@
+entry: hemocyanin
+
+variants:
+  # Oxygenated subunit II of Atlantic horseshoe crab hemocyanin at 2.4 Å (Magnus et al. 1994),
+  # deposited as one subunit (the crystal's hexamer is built by symmetry): 607 of 628 residues,
+  # two copper ions with O₂ bound between them as peroxide (PER), one calcium, one nitrate.
+  - { id: horseshoe-crab, pdb: 1NOL, organism: limulus_polyphemus, lineage: eukaryotic }
+
+roles:
+  - { entity: 'hemocyanin', role: hemocyanin_domain_2 }
+  - { ligand: [CU], role: copper }
+  - { ligand: [PER], role: oxygen }
+  - { ligand: [CA], role: ion }
+  - { ligand: [NO3], role: small_molecule }
+
+# Domains as cut by inter-domain contacts in this model (domain 1 helical, 2 holds the
+# copper site, 3 mostly β strands). CuA is held by His173, His177 and His204; CuB by
+# His324, His328 and His364.
+parts:
+  - { id: domain-1, roles: [hemocyanin_domain_2], residues: [1, 152], role: hemocyanin_domain_1 }
+  - { id: domain-2, any: [{ roles: [hemocyanin_domain_2], residues: [153, 172] },
+                          { roles: [hemocyanin_domain_2], residues: [174, 176] },
+                          { roles: [hemocyanin_domain_2], residues: [178, 203] },
+                          { roles: [hemocyanin_domain_2], residues: [205, 323] },
+                          { roles: [hemocyanin_domain_2], residues: [325, 327] },
+                          { roles: [hemocyanin_domain_2], residues: [329, 363] },
+                          { roles: [hemocyanin_domain_2], residues: [365, 378] }] }
+  - { id: domain-3, roles: [hemocyanin_domain_2], residues: [379, 628], role: hemocyanin_domain_3 }
+  - { id: copper-histidines, any: [{ roles: [hemocyanin_domain_2], residues: [173, 173] },
+                                   { roles: [hemocyanin_domain_2], residues: [177, 177] },
+                                   { roles: [hemocyanin_domain_2], residues: [204, 204] },
+                                   { roles: [hemocyanin_domain_2], residues: [324, 324] },
+                                   { roles: [hemocyanin_domain_2], residues: [328, 328] },
+                                   { roles: [hemocyanin_domain_2], residues: [364, 364] }], role: metal_histidine }
+  - { id: copper, roles: [copper] }
+  - { id: oxygen, roles: [oxygen] }
+  - { id: calcium, roles: [ion] }
+  - { id: nitrate, roles: [small_molecule] }
+
+frame:
+  strategy: principal
+  up_from: [domain-3]
+  up_toward: [domain-1]
+
+measures:
+  copper_ions: { count_instances: copper }
+  oxygen_bound: { count_instances: oxygen }
+
+views:
+  # From +X the three domains stack: the first on top, the second in the middle, the third below.
+  - { id: side, label: "Side", kind: elevation, direction: [1, 0, 0], up: [0, 1, 0] }
+  # Face-on to the flat Cu₂O₂ core (its normal is ±[0.52, -0.68, 0.52]; centre at h = 1.6), cut
+  # 2.2 Å in front of it so both coppers (r 2.0 Å) and the O₂ between them stay whole, ringed
+  # by the six histidines.
+  - { id: copper-slice, label: "Slice through the copper site", kind: slice, normal: [-0.52, 0.68, -0.52], through: { y: 3.8 }, depth: 20 }
+
+orbit: { steps: 8 }

@@ -1,0 +1,71 @@
+title: Hémoglobine drépanocytaire
+subtitle: Une hémoglobine dont un seul acide aminé a changé, et pourquoi c’est important
+habitat: Globules rouges · chez les personnes qui héritent de l’allèle drépanocytaire
+wonder:
+  text: La drépanocytose a été la première maladie héréditaire attribuée à un seul acide aminé modifié, en 1957.
+variants:
+  one-molecule:
+    label: Une molécule, sans oxygène
+  two-molecules:
+    label: Deux molécules en contact
+views:
+  side:
+    label: Vue de côté
+  top:
+    label: Vue de dessus
+  slice:
+    label: Coupe par le milieu
+parts:
+  alpha:
+    name: chaînes α
+    note: Les mêmes que dans l’hémoglobine normale
+  beta:
+    name: chaînes β
+    note: Chacune porte l’unique changement, en position 6
+  valine-6:
+    name: valine 6
+    short: Val6
+    note: Acide glutamique dans l’hémoglobine normale ; ici, une valine apolaire
+  pocket:
+    name: poche de la chaîne β
+    short: poche
+    note: Un creux apolaire entre deux hélices de la chaîne β, bordé par Phe85 et Leu88
+  heme:
+    name: groupes hème
+    note: 'Un atome de fer dans un cycle plat : chacun fixe un O₂'
+  neighbour:
+    name: molécule voisine
+    short: voisine
+    note: Une seconde hémoglobine S, accolée à la première dans le cristal
+  neighbour-valine:
+    name: sa valine 6
+    short: Val6
+    note: La valine de la voisine, logée dans la poche de la chaîne β de la première molécule
+stats:
+  height:
+    label: Hauteur
+  heme_count:
+    label: Groupes hème
+  changed_residues:
+    label: Acides aminés modifiés
+tour:
+  one-change:
+    title: Un acide aminé modifié
+    text: 'L’hémoglobine drépanocytaire a, comme l’hémoglobine adulte normale, deux {alpha} et deux {beta}, repliées de la même façon autour de quatre {heme|groupes hème}. Une seule chose diffère : dans chaque chaîne β, l’acide aminé 6 est une {valine-6|valine} au lieu d’un acide glutamique. La cause : une seule lettre changée dans le gène de la β-globine, GAG devenu GTG.'
+  sticky-patch:
+    title: Une tache collante
+    text: 'L’acide glutamique porte une charge et se plaît dans l’eau ; la valine est apolaire, comme l’huile. Chaque {valine-6|valine} forme donc une petite tache collante à la surface. Chaque chaîne β possède aussi une {pocket|poche} : un creux apolaire entre deux de ses hélices, où une valine peut se loger.'
+    predict:
+      question: L’hémoglobine drépanocytaire peut-elle encore transporter l’oxygène ?
+      options:
+      - 'Non : l’acide aminé modifié bloque les groupes hème'
+      - 'Oui : ses groupes hème captent toujours l’O₂ dans les poumons'
+      - Un seul O₂ au lieu de quatre
+      - Seulement après avoir formé des fibres
+      reveal: 'Oui. La valine se trouve à la surface, à environ 2 nm du groupe hème le plus proche, et les groupes hème captent toujours l’O₂ dans les poumons. Le problème commence une fois l’O₂ libéré : seule la forme désoxygénée s’agrège, si bien que les globules rouges prennent une forme de faucille là où l’oxygène manque, dans les petits vaisseaux sanguins et les tissus.'
+  fibres:
+    title: Des molécules aux fibres
+    text: Passez à « Deux molécules en contact » en haut. Dans la coupe par le milieu, la {neighbour-valine|valine de la molécule voisine} se loge dans une {pocket|poche} de la première. Sans oxygène, les molécules d’hémoglobine S s’assemblent ainsi en longues fibres rigides qui déforment le globule rouge en faucille.
+  why-common:
+    title: Pourquoi l’allèle est fréquent
+    text: 'Les personnes porteuses d’un allèle drépanocytaire et d’un allèle normal (trait drépanocytaire) sont en général en bonne santé et en partie protégées contre le paludisme grave. Là où le paludisme est fréquent, la sélection naturelle maintient donc l’allèle à une fréquence élevée, bien que deux copies causent la maladie : un exemple classique d’avantage de l’hétérozygote.'

@@ -1,0 +1,56 @@
+title: Anidrase carbônica
+subtitle: A enzima que transforma dióxido de carbono em bicarbonato, e vice-versa
+habitat: Hemácias · e muitos outros tecidos
+wonder:
+  text: Uma única anidrase carbônica pode transformar cerca de um milhão de moléculas de CO₂ em bicarbonato a cada segundo.
+variants:
+  human:
+    label: Humana, anidrase carbônica II
+views:
+  front:
+    label: Frente
+  into-the-pit:
+    label: Dentro da cavidade
+  pit-slice:
+    label: Corte pela cavidade
+parts:
+  enzyme:
+    name: cadeia proteica
+    note: Uma cadeia de cerca de 260 aminoácidos
+  active-site:
+    name: sítio ativo
+    note: Os aminoácidos que revestem a cavidade; o CO₂ espera no seu lado apolar
+  zinc-histidines:
+    name: histidinas do zinco
+    short: 3 His
+    note: 'Histidinas 94, 96 e 119: elas prendem o zinco'
+  proton-shuttle:
+    name: lançadeira de prótons
+    short: His64
+    note: 'Histidina 64: leva os prótons para fora da cavidade'
+  zinc:
+    name: íon zinco
+    note: Zn²⁺, no fundo da cavidade
+stats:
+  height:
+    label: Altura
+  zinc_ions:
+    label: Íons de zinco
+tour:
+  zinc-in-a-pit:
+    title: Um zinco no fundo de uma cavidade
+    text: 'Olhe direto para o {active-site}: uma cavidade em forma de cone que chega ao meio da enzima. No fundo dela fica um {zinc|íon zinco}, preso por três {zinc-histidines|histidinas}. Perto da borda há mais uma histidina, a {proton-shuttle}.'
+  co2-to-bicarbonate:
+    title: Do CO₂ ao bicarbonato
+    text: 'Cortada, a cavidade mostra sua profundidade. O {zinc} prende uma molécula de água (não desenhada) na forma de íon hidróxido, OH⁻, que ataca um CO₂ que espera no lado apolar do {active-site}: o resultado é bicarbonato, HCO₃⁻. Para preparar o zinco para o próximo CO₂, uma nova molécula de água passa um próton, por uma cadeia de moléculas de água, para a {proton-shuttle}.'
+  co2-in-blood:
+    title: O CO₂ a caminho da saída
+    text: Cada célula do seu corpo produz CO₂, e o seu sangue precisa levá-lo até os pulmões. As hemácias estão cheias de hemoglobina e também têm anidrase carbônica.
+    predict:
+      question: Como a maior parte do CO₂ dos seus tecidos viaja até os pulmões?
+      options:
+      - Ligada ao ferro dos grupos heme da hemoglobina, como o O₂
+      - Como íons bicarbonato dissolvidos no sangue
+      - Como bolhinhas de gás CO₂
+      - Grudada na anidrase carbônica
+      reveal: Como bicarbonato. Nas hemácias, a anidrase carbônica transforma a maior parte do CO₂ em HCO₃⁻, que viaja dissolvido no sangue; nos pulmões, a enzima faz a reação ao contrário e o CO₂ sai na respiração. Uma parte do CO₂ viaja, sim, na hemoglobina, mas presa às pontas das suas cadeias proteicas, não ao ferro do heme, onde se liga o O₂.

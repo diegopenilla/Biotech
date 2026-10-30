@@ -1,0 +1,218 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "hemocyanin",
+ "number": 26,
+ "title": "Hemocianina",
+ "subtitle": "Una proteína con cobre que transporta oxígeno en muchos artrópodos y moluscos",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transporte"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "En el cangrejo herradura, 48 subunidades como esta forman un único gigante de 3,5 millones de daltons.",
+  "fact": "limulus_hemocyanin_giant"
+ },
+ "habitat": "Hemolinfa (sangre) del cangrejo herradura del Atlántico",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Mioglobina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horseshoe-crab",
+ "variants": [
+  {
+   "id": "horseshoe-crab",
+   "label": "Cangrejo herradura, con oxígeno",
+   "organism": "limulus_polyphemus",
+   "pdb": "1NOL",
+   "pack": "packs/hemocyanin/horseshoe-crab/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "domain-1",
+   "name": "primer dominio",
+   "short": null,
+   "note": "Sobre todo hélices",
+   "label": true,
+   "color": "#c8b6e2"
+  },
+  {
+   "id": "domain-2",
+   "name": "segundo dominio",
+   "short": null,
+   "note": "Sujeta los dos iones de cobre",
+   "label": true,
+   "color": "#f0d58c"
+  },
+  {
+   "id": "domain-3",
+   "name": "tercer dominio",
+   "short": null,
+   "note": "Sobre todo hebras β",
+   "label": true,
+   "color": "#a9cdb0"
+  },
+  {
+   "id": "copper-histidines",
+   "name": "histidinas del cobre",
+   "short": "6 His",
+   "note": "Seis histidinas, tres por cada ion de cobre",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "copper",
+   "name": "iones de cobre",
+   "short": null,
+   "note": "Dos iones Cu, a 3,6 Å entre sí con el O₂ unido",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "oxygen",
+   "name": "O₂",
+   "short": null,
+   "note": "Sujeto entre los dos iones de cobre",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "calcium",
+   "name": "ion calcio",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "nitrate",
+   "name": "ion nitrato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "copper_ions",
+   "label": "Iones de cobre",
+   "measure": "copper_ions",
+   "fact": "hemocyanin_copper_site"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "O₂ unido",
+   "measure": "oxygen_bound",
+   "fact": "hemocyanin_oxygen"
+  }
+ ],
+ "facts": {
+  "hemocyanin_copper_site": {
+   "value": 2,
+   "unit": "count",
+   "measure": "copper_ions",
+   "statement": "El sitio de unión del oxígeno de la subunidad II de la hemocianina del cangrejo herradura (Limulus) contiene dos iones de cobre, cada uno unido a tres histidinas; sin oxígeno están a 4,6 Å entre sí.",
+   "source": {
+    "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
+    "doi": "10.1002/pro.5560020411",
+    "pmid": 8518732
+   }
+  },
+  "hemocyanin_oxygen": {
+   "value": 1,
+   "unit": "count",
+   "measure": "oxygen_bound",
+   "statement": "En la subunidad II oxigenada de la hemocianina de Limulus, una molécula de O₂ se une simétricamente entre los dos iones de cobre del segundo dominio, que quedan entonces a 3,6 ± 0,2 Å: cerca de 1 Å más juntos que sin oxígeno.",
+   "source": {
+    "citation": "Magnus KA, Hazes B, Ton-That H, Bonaventura C, Bonaventura J, Hol WG (1994) Crystallographic analysis of oxygenated and deoxygenated states of arthropod hemocyanin shows unusual differences. Proteins 19:302–309.",
+    "doi": "10.1002/prot.340190405",
+    "pmid": 7984626
+   }
+  },
+  "limulus_hemocyanin_giant": {
+   "statement": "La hemocianina del cangrejo herradura (Limulus polyphemus) está entre las proteínas respiratorias más grandes de la naturaleza, con 3,5 MDa: 48 subunidades organizadas en ocho hexámeros, con una unión del oxígeno muy cooperativa.",
+   "source": {
+    "citation": "Martin AG, Depoix F, Stohr M, Meissner U, Hagner-Holler S, Hammouti K, Burmester T, Heyd J, Wriggers W, Markl J (2007) Limulus polyphemus hemocyanin: 10 Å cryo-EM structure, sequence analysis, molecular modelling and rigid-body fitting reveal the interfaces between the eight hexamers. J Mol Biol 366:1332–1350.",
+    "doi": "10.1016/j.jmb.2006.11.075",
+    "pmid": 17207812
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "copper-slice",
+   "label": "Corte por el sitio del cobre"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "Una subunidad, tres dominios",
+   "text": "Esta es una subunidad del transportador de oxígeno del cangrejo herradura del Atlántico. Su única cadena se pliega en tres dominios: el {domain-1}, el {domain-2}, que contiene el sitio de unión del oxígeno, y el {domain-3}. No tiene ningún grupo hemo.",
+   "predict": {
+    "question": "El cangrejo herradura transporta el O₂ con hemocianina, no con hemoglobina. ¿De qué color es su sangre cuando está llena de oxígeno?",
+    "options": [
+     "Roja, como la nuestra",
+     "Azul",
+     "Verde",
+     "Incolora"
+    ],
+    "answer": 1,
+    "reveal": "Azul. La hemocianina une el O₂ entre dos iones de cobre, no en el hierro de un hemo, y el sitio de cobre y oxígeno da a la sangre oxigenada un color azul. Sin oxígeno es casi incolora. Nuestra sangre es roja por los grupos hemo, con hierro, de la hemoglobina.",
+    "key": "979f6f3f6109"
+   }
+  },
+  {
+   "id": "copper-site",
+   "view": "copper-slice",
+   "lod": 0,
+   "title": "Dos cobres, un O₂",
+   "text": "Corte por el segundo dominio: dos {copper|iones de cobre}, cada uno sujeto por tres {copper-histidines|histidinas}, atrapan una {oxygen|molécula de O₂} entre ellos. Cuando se une el O₂, los dos cobres se acercan cerca de 1 Å, hasta quedar a 3,6 Å."
+  },
+  {
+   "id": "giant",
+   "view": "side",
+   "lod": 0,
+   "title": "Unidas en un gigante",
+   "text": "En la sangre del cangrejo, 48 de estas subunidades se unen, en grupos de seis, en una sola molécula gigante. Como las cuatro cadenas de la hemoglobina, trabajan en equipo: cuando algunas subunidades toman O₂, las demás lo toman con más facilidad, así que el gigante carga oxígeno en las branquias y lo descarga en los tejidos."
+  }
+ ]
+}

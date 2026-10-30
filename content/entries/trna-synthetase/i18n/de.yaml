@@ -1,0 +1,62 @@
+title: Aminoacyl-tRNA-Synthetase
+subtitle: Das Enzym, das jede tRNA mit ihrer Aminosäure belädt
+habitat: Cytoplasma · diese aus dem Bakterium E. coli
+wonder:
+  text: 'Kristalle dieses Enzyms mit seiner tRNA arbeiten weiter: In Glutamin getaucht, spalten sie ATP.'
+variants:
+  e-coli:
+    label: E. coli, das Enzym für Glutamin
+views:
+  front:
+    label: Vorderansicht
+  back:
+    label: Rückansicht
+  active-site-slice:
+    label: Schnitt durch das aktive Zentrum
+parts:
+  catalytic-domain:
+    name: katalytische Domäne
+    note: Hält ATP, Glutamin und das Akzeptorende der tRNA
+  anticodon-binding-domain:
+    name: Anticodon-bindende Domäne
+    short: Anticodon-Bindung
+    note: 'Das ferne Ende des Enzyms: Es hält das Anticodon fest'
+  trna:
+    name: tRNA für Glutamin
+    short: tRNA
+    note: Der Adapter, den dieses Enzym belädt
+  anticodon:
+    name: Anticodon
+    note: 'CUG: Es paart sich mit dem Codon CAG für Glutamin'
+  cca-end:
+    name: CCA-Ende
+    note: An sein letztes A wird Glutamin gehängt
+  amp:
+    name: AMP
+    note: Adenosinmonophosphat, in der Bindestelle für ATP
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+tour:
+  along-the-l:
+    title: Ein Enzym entlang des L
+    text: 'Diese Synthetase belädt tRNAs mit der Aminosäure Glutamin. Sie liegt an der Innenseite der L-förmigen {trna|tRNA}: Ihre {anticodon-binding-domain} hält unten das {anticodon}, ihre {catalytic-domain} oben das {cca-end}, mehr als 5 nm entfernt.'
+  reading-the-anticodon:
+    title: Das Anticodon lesen
+    text: Das Enzym paart sich nicht mit dem Anticodon, wie es ein Codon täte. Es spreizt die drei Basen des {anticodon|Anticodons}, C, U und G, auseinander und steckt jede in eine eigene Tasche der {anticodon-binding-domain|Anticodon-bindenden Domäne}. Zusammen mit weiteren Kontakten am Akzeptorstamm erkennt es so die tRNAs für Glutamin unter allen anderen in der Zelle.
+  loading:
+    title: Die Aminosäure laden
+    text: 'Schnitt durch das aktive Zentrum: Das {cca-end} biegt sich zurück in eine Tasche der {catalytic-domain|katalytischen Domäne}, neben einem {amp|AMP}. Hier spaltet das Enzym ATP in AMP und Pyrophosphat und nutzt die Energie, um Glutamin an das letzte A der tRNA zu hängen. Die beladene tRNA bringt ihr Glutamin dann zum Ribosom.'
+  trust:
+    title: Das Ribosom vertraut der tRNA
+    text: Zellen besitzen einen Satz dieser Enzyme, meist eines für jede der 20 Aminosäuren, und jedes muss sowohl die richtige Aminosäure als auch die richtigen {trna|tRNAs} wählen.
+    predict:
+      question: Angenommen, eine tRNA für Glutamin würde mit der falschen Aminosäure beladen. Was würde das Ribosom tun?
+      options:
+      - Die falsche Aminosäure bemerken und die tRNA abweisen
+      - Die falsche Aminosäure ins Protein einbauen
+      - Sie selbst gegen Glutamin austauschen
+      - Die Herstellung des Proteins abbrechen
+      reveal: 'Sie einbauen. Das Ribosom prüft, ob sich das Anticodon mit dem Codon paart, nicht, welche Aminosäure die tRNA trägt. Ein klassisches Experiment von 1962 zeigte das: Eine tRNA für Cystein, deren Aminosäure chemisch in Alanin umgewandelt worden war, setzte Alanin dort ein, wo Cystein hingehörte. Der genetische Code wird also hier angewendet, von den Synthetasen.'

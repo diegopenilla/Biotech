@@ -1,0 +1,56 @@
+title: Carboanhydrase
+subtitle: Das Enzym, das Kohlendioxid in Hydrogencarbonat umwandelt – und zurück
+habitat: Rote Blutkörperchen · und viele andere Gewebe
+wonder:
+  text: Eine einzige Carboanhydrase kann jede Sekunde etwa eine Million CO₂-Moleküle in Hydrogencarbonat umwandeln.
+variants:
+  human:
+    label: Mensch, Carboanhydrase II
+views:
+  front:
+    label: Vorderansicht
+  into-the-pit:
+    label: Blick in die Vertiefung
+  pit-slice:
+    label: Schnitt durch die Vertiefung
+parts:
+  enzyme:
+    name: Proteinkette
+    note: Eine Kette aus etwa 260 Aminosäuren
+  active-site:
+    name: aktives Zentrum
+    note: Die Aminosäuren, die die Vertiefung auskleiden; CO₂ wartet an ihrer unpolaren Seite
+  zinc-histidines:
+    name: Zink-Histidine
+    short: 3 His
+    note: 'Histidine 94, 96 und 119: Sie halten das Zink'
+  proton-shuttle:
+    name: Protonen-Shuttle
+    short: His64
+    note: 'Histidin 64: Es bringt Protonen aus der Vertiefung hinaus'
+  zinc:
+    name: Zink-Ion
+    note: Zn²⁺, am Grund der Vertiefung
+stats:
+  height:
+    label: Höhe
+  zinc_ions:
+    label: Zink-Ionen
+tour:
+  zinc-in-a-pit:
+    title: Ein Zink am Grund einer Vertiefung
+    text: 'Schau direkt in das {active-site|aktive Zentrum}: eine kegelförmige Vertiefung, die bis in die Mitte des Enzyms reicht. An ihrem Grund sitzt ein {zinc|Zink-Ion}, gehalten von drei {zinc-histidines|Histidinen}. Nahe am Rand steht ein weiteres Histidin, das als {proton-shuttle} dient.'
+  co2-to-bicarbonate:
+    title: Vom CO₂ zum Hydrogencarbonat
+    text: 'Aufgeschnitten zeigt die Vertiefung ihre Tiefe. Das {zinc} hält ein Wassermolekül (nicht gezeichnet) als Hydroxid-Ion, OH⁻, das ein CO₂ angreift, das an der unpolaren Seite des {active-site|aktiven Zentrums} wartet: Es entsteht Hydrogencarbonat, HCO₃⁻. Damit das Zink für das nächste CO₂ bereit ist, gibt ein neues Wassermolekül über eine Kette von Wassermolekülen ein Proton an {proton-shuttle|Histidin 64} ab.'
+  co2-in-blood:
+    title: CO₂ auf dem Weg nach draußen
+    text: Jede Zelle deines Körpers erzeugt CO₂, und dein Blut muss es zur Lunge bringen. Rote Blutkörperchen sind voller Hämoglobin, und sie enthalten auch Carboanhydrase.
+    predict:
+      question: Wie gelangt der größte Teil des CO₂ aus deinen Geweben zur Lunge?
+      options:
+      - Gebunden an das Eisen der Hämgruppen des Hämoglobins, wie O₂
+      - Als Hydrogencarbonat-Ionen, gelöst im Blut
+      - Als winzige Bläschen aus CO₂-Gas
+      - Angeheftet an die Carboanhydrase
+      reveal: Als Hydrogencarbonat. In den roten Blutkörperchen wandelt die Carboanhydrase den größten Teil des CO₂ in HCO₃⁻ um, das gelöst im Blut transportiert wird; in der Lunge lässt das Enzym die Reaktion rückwärts laufen, und das CO₂ wird ausgeatmet. Ein Teil des CO₂ reist zwar auf dem Hämoglobin, aber gebunden an die Enden seiner Proteinketten, nicht an das Häm-Eisen, an das O₂ bindet.

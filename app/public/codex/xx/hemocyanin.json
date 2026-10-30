@@ -1,0 +1,263 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.horseshoe-crab.label",
+   "views.side.label",
+   "views.copper-slice.label",
+   "parts.domain-1.name",
+   "parts.domain-1.note",
+   "parts.domain-2.name",
+   "parts.domain-2.note",
+   "parts.domain-3.name",
+   "parts.domain-3.note",
+   "parts.copper-histidines.name",
+   "parts.copper-histidines.short",
+   "parts.copper-histidines.note",
+   "parts.copper.name",
+   "parts.copper.note",
+   "parts.oxygen.name",
+   "parts.oxygen.note",
+   "parts.calcium.name",
+   "parts.nitrate.name",
+   "stats.height.label",
+   "stats.copper_ions.label",
+   "stats.oxygen_bound.label",
+   "tour.three-domains.title",
+   "tour.three-domains.text",
+   "tour.three-domains.predict.question",
+   "tour.three-domains.predict.options.0",
+   "tour.three-domains.predict.options.1",
+   "tour.three-domains.predict.options.2",
+   "tour.three-domains.predict.options.3",
+   "tour.three-domains.predict.reveal",
+   "tour.copper-site.title",
+   "tour.copper-site.text",
+   "tour.giant.title",
+   "tour.giant.text",
+   "facts.hemocyanin_copper_site.statement",
+   "facts.hemocyanin_oxygen.statement",
+   "facts.limulus_hemocyanin_giant.statement",
+   "related.hemoglobin.title",
+   "related.myoglobin.title"
+  ]
+ },
+ "id": "hemocyanin",
+ "number": 26,
+ "title": "⦃Hémóçýáñíñ~~~~⦄",
+ "subtitle": "⦃Á çóppéŕ pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ fóŕ máñý áŕţhŕópódš áñd móllúšçš~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íñ ţhé hóŕšéšhóé çŕáb, 48 šúbúñíţš líké ţhíš óñé búíld á šíñglé gíáñţ óf 3.5 míllíóñ dálţóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "limulus_hemocyanin_giant"
+ },
+ "habitat": "⦃Hémólýmph (blóód) óf ţhé Áţláñţíç hóŕšéšhóé çŕáb~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "horseshoe-crab",
+ "variants": [
+  {
+   "id": "horseshoe-crab",
+   "label": "⦃Hóŕšéšhóé çŕáb, wíţh óxýgéñ~~~~~~~~~~~⦄",
+   "organism": "limulus_polyphemus",
+   "pdb": "1NOL",
+   "pack": "packs/hemocyanin/horseshoe-crab/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "domain-1",
+   "name": "⦃fíŕšţ dómáíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Móšţlý hélíçéš~~~~~~⦄",
+   "label": true,
+   "color": "#c8b6e2"
+  },
+  {
+   "id": "domain-2",
+   "name": "⦃šéçóñd dómáíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Hóldš ţhé ţwó çóppéŕ íóñš~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f0d58c"
+  },
+  {
+   "id": "domain-3",
+   "name": "⦃ţhíŕd dómáíñ~~~~~⦄",
+   "short": null,
+   "note": "⦃Móšţlý β šţŕáñdš~~~~~~~⦄",
+   "label": true,
+   "color": "#a9cdb0"
+  },
+  {
+   "id": "copper-histidines",
+   "name": "⦃çóppéŕ híšţídíñéš~~~~~~~⦄",
+   "short": "⦃6 Híš~~⦄",
+   "note": "⦃Šíx híšţídíñéš, ţhŕéé fóŕ éáçh çóppéŕ íóñ~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "copper",
+   "name": "⦃çóppéŕ íóñš~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó Çú íóñš, 3.6 Å ápáŕţ wíţh Ó₂ bóúñd~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#c0622b"
+  },
+  {
+   "id": "oxygen",
+   "name": "⦃Ó₂~⦄",
+   "short": null,
+   "note": "⦃Héld béţwééñ ţhé ţwó çóppéŕ íóñš~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f9fd1"
+  },
+  {
+   "id": "calcium",
+   "name": "⦃çálçíúm íóñ~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "nitrate",
+   "name": "⦃ñíţŕáţé íóñ~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "copper_ions",
+   "label": "⦃Çóppéŕ íóñš~~~~~⦄",
+   "measure": "copper_ions",
+   "fact": "hemocyanin_copper_site"
+  },
+  {
+   "id": "oxygen_bound",
+   "label": "⦃Ó₂ bóúñd~~~~⦄",
+   "measure": "oxygen_bound",
+   "fact": "hemocyanin_oxygen"
+  }
+ ],
+ "facts": {
+  "hemocyanin_copper_site": {
+   "value": 2,
+   "unit": "count",
+   "measure": "copper_ions",
+   "statement": "⦃Ţhé óxýgéñ-bíñdíñg šíţé óf hóŕšéšhóé çŕáb (Límúlúš) šúbúñíţ ÍÍ hémóçýáñíñ hóldš ţwó çóppéŕ íóñš, éáçh bóúñd bý ţhŕéé híšţídíñéš; wíţhóúţ óxýgéñ ţhéý áŕé 4.6 Å ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
+    "doi": "10.1002/pro.5560020411",
+    "pmid": 8518732
+   }
+  },
+  "hemocyanin_oxygen": {
+   "value": 1,
+   "unit": "count",
+   "measure": "oxygen_bound",
+   "statement": "⦃Íñ óxýgéñáţéd Límúlúš šúbúñíţ ÍÍ hémóçýáñíñ, óñé Ó₂ móléçúlé bíñdš šýmméţŕíçállý béţwééñ ţhé ţwó çóppéŕ íóñš óf ţhé šéçóñd dómáíñ, whíçh áŕé ţhéñ 3.6 ± 0.2 Å ápáŕţ: ábóúţ 1 Å çlóšéŕ ţháñ wíţhóúţ óxýgéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Magnus KA, Hazes B, Ton-That H, Bonaventura C, Bonaventura J, Hol WG (1994) Crystallographic analysis of oxygenated and deoxygenated states of arthropod hemocyanin shows unusual differences. Proteins 19:302–309.",
+    "doi": "10.1002/prot.340190405",
+    "pmid": 7984626
+   }
+  },
+  "limulus_hemocyanin_giant": {
+   "statement": "⦃Hóŕšéšhóé çŕáb (Límúlúš pólýphémúš) hémóçýáñíñ íš ámóñg ţhé láŕgéšţ ŕéšpíŕáţóŕý pŕóţéíñš fóúñd íñ ñáţúŕé, 3.5 MDá: 48 šúbúñíţš áŕŕáñgéd áš éíghţ héxáméŕš, wíţh híghlý çóópéŕáţívé óxýgéñ bíñdíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Martin AG, Depoix F, Stohr M, Meissner U, Hagner-Holler S, Hammouti K, Burmester T, Heyd J, Wriggers W, Markl J (2007) Limulus polyphemus hemocyanin: 10 Å cryo-EM structure, sequence analysis, molecular modelling and rigid-body fitting reveal the interfaces between the eight hexamers. J Mol Biol 366:1332–1350.",
+    "doi": "10.1016/j.jmb.2006.11.075",
+    "pmid": 17207812
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "copper-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé çóppéŕ šíţé~~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-domains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óñé šúbúñíţ, ţhŕéé dómáíñš~~~~~~~~~~~⦄",
+   "text": "⦃Ţhíš íš óñé šúbúñíţ óf ţhé óxýgéñ çáŕŕíéŕ óf ţhé Áţláñţíç hóŕšéšhóé çŕáb. Íţš šíñglé çháíñ fóldš íñţó ţhŕéé dómáíñš: ţhé {domain-1}, ţhé {domain-2}, whíçh hóldš ţhé óxýgéñ-bíñdíñg šíţé, áñd ţhé {domain-3}. Ţhéŕé íš ñó hémé áñýwhéŕé íñ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Ţhé hóŕšéšhóé çŕáb çáŕŕíéš Ó₂ wíţh hémóçýáñíñ, ñóţ hémóglóbíñ. Wháţ çólóúŕ íš íţš blóód whéñ íţ íš fúll óf óxýgéñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ŕéd, líké óúŕš~~~~~~⦄",
+     "⦃Blúé~~⦄",
+     "⦃Gŕééñ~~⦄",
+     "⦃Çólóúŕléšš~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Blúé. Hémóçýáñíñ bíñdš Ó₂ béţwééñ ţwó çóppéŕ íóñš, ñóţ óñ á hémé íŕóñ, áñd ţhé çóppéŕ–óxýgéñ šíţé gívéš óxýgéñ-ŕíçh blóód á blúé çólóúŕ. Wíţhóúţ óxýgéñ íţ íš álmóšţ çólóúŕléšš. Óúŕ blóód íš ŕéd béçáúšé óf ţhé íŕóñ-hóldíñg hémé gŕóúpš íñ hémóglóbíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "979f6f3f6109"
+   }
+  },
+  {
+   "id": "copper-site",
+   "view": "copper-slice",
+   "lod": 0,
+   "title": "⦃Ţwó çóppéŕš, óñé Ó₂~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ ţhŕóúgh ţhé šéçóñd dómáíñ: ţwó {copper|çóppéŕ íóñš}, éáçh héld bý ţhŕéé {copper-histidines|híšţídíñéš}, gŕíp óñé {oxygen|Ó₂ móléçúlé} béţwééñ ţhém. Whéñ Ó₂ bíñdš, ţhé ţwó çóppéŕš móvé ábóúţ 1 Å çlóšéŕ ţógéţhéŕ, ţó 3.6 Å ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "giant",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Búílţ íñţó á gíáñţ~~~~~~~~⦄",
+   "text": "⦃Íñ ţhé çŕáb'š blóód, 48 óf ţhéšé šúbúñíţš jóíñ, íñ gŕóúpš óf šíx, íñţó óñé gíáñţ móléçúlé. Líké hémóglóbíñ'š fóúŕ çháíñš ţhéý wóŕk áš á ţéám: óñçé šómé šúbúñíţš ţáké úp Ó₂, ţhé óţhéŕš ţáké íţ úp móŕé ŕéádílý, šó ţhé gíáñţ lóádš óxýgéñ áţ ţhé gíllš áñd úñlóádš íţ íñ ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}
