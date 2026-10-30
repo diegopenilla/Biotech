@@ -1,0 +1,260 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "sodium-potassium-pump",
+ "number": 112,
+ "title": "Pompe sodium-potassium",
+ "subtitle": "La pompe alimentée par l’ATP qui fait sortir le sodium des cellules et entrer le potassium",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  }
+ ],
+ "wonder": {
+  "text": "Au repos, votre corps consacre à cette pompe environ un tiers de tout l’ATP qu’il fabrique.",
+  "fact": "nak_pump_atp_share"
+ },
+ "habitat": "Membrane externe (plasmique) des cellules animales",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Cellule animale",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal potassique",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Canal sodique",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "pig",
+ "variants": [
+  {
+   "id": "pig",
+   "label": "Rein de porc",
+   "organism": "sus_scrofa",
+   "pdb": "3B8E",
+   "pack": "packs/sodium-potassium-pump/pig/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "membrane-domain",
+   "name": "domaine membranaire",
+   "short": null,
+   "note": "Les dix hélices membranaires de la sous-unité α ; les sites des ions se trouvent entre elles",
+   "label": true,
+   "color": "#5fa8a0"
+  },
+  {
+   "id": "nucleotide-domain",
+   "name": "domaine de liaison aux nucléotides",
+   "short": "domaine N",
+   "note": "Fixe l’ATP",
+   "label": true,
+   "color": "#d9644f"
+  },
+  {
+   "id": "phosphorylation-domain",
+   "name": "domaine de phosphorylation",
+   "short": "domaine P",
+   "note": "Reçoit le dernier phosphate de l’ATP sur l’aspartate 369",
+   "label": true,
+   "color": "#6c8fd1"
+  },
+  {
+   "id": "actuator-domain",
+   "name": "domaine actionneur",
+   "short": "domaine A",
+   "note": "Retire ensuite ce phosphate, ce qui remet la pompe à zéro",
+   "label": true,
+   "color": "#e2a650"
+  },
+  {
+   "id": "beta",
+   "name": "sous-unité β",
+   "short": null,
+   "note": "La pompe en a besoin pour fonctionner ; seule son hélice membranaire est modélisée ici",
+   "label": true,
+   "color": "#9cc069"
+  },
+  {
+   "id": "gamma",
+   "name": "sous-unité γ",
+   "short": null,
+   "note": "Une petite protéine auxiliaire (FXYD2) à côté des hélices membranaires de la sous-unité α",
+   "label": true,
+   "color": "#d79ac8"
+  },
+  {
+   "id": "potassium-sites",
+   "name": "sites du K⁺",
+   "short": null,
+   "note": "Deux ions Rb⁺ à la place du K⁺, enfermés dans le domaine membranaire",
+   "label": true,
+   "color": "#7b4fb5"
+  },
+  {
+   "id": "phosphate-site",
+   "name": "substitut du phosphate",
+   "short": null,
+   "note": "MgF₄²⁻ sur l’aspartate 369, à la place du phosphate pris à l’ATP",
+   "label": true,
+   "color": "#f3d13c"
+  },
+  {
+   "id": "other-ions",
+   "name": "autres ions",
+   "short": null,
+   "note": "Un ion Mg²⁺ et un troisième Rb⁺, hors des sites des ions",
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "lipid",
+   "name": "lipide",
+   "short": null,
+   "note": "Une molécule de phosphatidylcholine de la membrane",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "alpha",
+   "parts": [
+    "membrane-domain",
+    "nucleotide-domain",
+    "phosphorylation-domain",
+    "actuator-domain"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Sous-unités",
+   "measure": "pump_subunits",
+   "fact": "nak_subunits"
+  },
+  {
+   "id": "potassium_sites",
+   "label": "Sites du K⁺ occupés",
+   "measure": "potassium_sites",
+   "fact": "nak_occluded_ions"
+  }
+ ],
+ "facts": {
+  "nak_occluded_ions": {
+   "value": 2,
+   "unit": "count",
+   "measure": "potassium_sites",
+   "statement": "Deux ions rubidium, à la place du potassium, sont liés à l’état occlus dans la partie membranaire de la sous-unité α ; chaque cycle d’hydrolyse de l’ATP échange trois Na⁺ contre deux K⁺ à travers la membrane plasmique.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  },
+  "nak_pump_atp_share": {
+   "statement": "Au repos, la Na⁺,K⁺-ATPase consomme environ un tiers de tout l’ATP fabriqué par l’organisme.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+   }
+  },
+  "nak_subunits": {
+   "value": 3,
+   "unit": "count",
+   "measure": "pump_subunits",
+   "statement": "La Na⁺,K⁺-ATPase de rein de porc a cristallisé sous la forme d’une sous-unité α accompagnée d’une sous-unité β et d’une sous-unité γ, appuyées contre ses hélices membranaires αM7/αM10 et αM9.",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "ion-slice",
+   "label": "Coupe au niveau des sites des ions"
+  }
+ ],
+ "tour": [
+  {
+   "id": "many-parts",
+   "view": "side",
+   "lod": 0,
+   "title": "Une machine, de nombreuses pièces",
+   "text": "La pompe sodium-potassium se trouve dans la membrane externe des cellules animales, l’extérieur de la cellule en haut. Sa grande sous-unité α traverse la membrane avec son {membrane-domain} et laisse pendre trois domaines dans la cellule : le {nucleotide-domain}, le {phosphorylation-domain} et le {actuator-domain}. La petite {beta} et la {gamma} se placent à côté de ses hélices membranaires.",
+   "predict": {
+    "question": "Un canal ouvert relie les deux côtés de la membrane en même temps. Et une pompe ?",
+    "options": [
+     "Elle aussi est ouverte des deux côtés, avec un moteur pour pousser les ions",
+     "Elle n’est jamais ouverte des deux côtés à la fois",
+     "Elle est ouverte des deux côtés seulement quand l’ATP est fixé",
+     "Elle n’a aucune porte"
+    ],
+    "answer": 1,
+    "reveal": "Jamais des deux côtés à la fois. Une pompe a deux portes, et l’une se ferme toujours avant que l’autre ne s’ouvre. Si les deux s’ouvraient ensemble, les ions reflueraient dans le sens de leurs gradients et le travail de la pompe serait perdu. Dans cette structure, les deux portes sont fermées, avec deux remplaçants du K⁺ enfermés à l’intérieur.",
+    "key": "53a509eea5e8"
+   }
+  },
+  {
+   "id": "locked-in",
+   "view": "ion-slice",
+   "lod": 0,
+   "title": "Deux ions, enfermés",
+   "text": "Coupe au niveau des sites des ions, au milieu de la membrane. Deux {potassium-sites|ions Rb⁺}, à la place du K⁺, sont tenus entre les hélices membranaires, les deux portes fermées : aucun passage n’est ouvert, ni d’un côté ni de l’autre. Cet état piégé se situe entre la prise du K⁺ à l’extérieur de la cellule et sa libération à l’intérieur."
+  },
+  {
+   "id": "three-out-two-in",
+   "view": "side",
+   "lod": 0,
+   "title": "Trois dehors, deux dedans",
+   "text": "Chaque cycle consomme un ATP. Le {nucleotide-domain} le fixe, et son dernier phosphate passe sur un aspartate du {phosphorylation-domain}, où se trouve, dans cette structure, un {phosphate-site}. La pompe change de forme, fait sortir 3 Na⁺ et entrer 2 K⁺, tous deux contre leur gradient, puis le {actuator-domain} retire le phosphate pour recommencer."
+  }
+ ]
+}

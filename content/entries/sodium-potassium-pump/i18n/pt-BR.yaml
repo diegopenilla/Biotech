@@ -1,0 +1,72 @@
+title: Bomba de sódio e potássio
+subtitle: A bomba movida a ATP que tira sódio das células e põe potássio para dentro
+habitat: Membrana externa (plasmática) das células animais
+wonder:
+  text: Em repouso, seu corpo gasta com esta bomba cerca de um terço de todo o ATP que produz.
+variants:
+  pig:
+    label: Rim de porco
+views:
+  side:
+    label: Lateral
+  ion-slice:
+    label: Corte pelos sítios dos íons
+parts:
+  membrane-domain:
+    name: domínio de membrana
+    note: As dez hélices de membrana da subunidade α; os sítios dos íons ficam entre elas
+  nucleotide-domain:
+    name: domínio de ligação a nucleotídeos
+    short: domínio N
+    note: Liga o ATP
+  phosphorylation-domain:
+    name: domínio de fosforilação
+    short: domínio P
+    note: Recebe o último fosfato do ATP no aspartato 369
+  actuator-domain:
+    name: domínio atuador
+    short: domínio A
+    note: Retira de novo esse fosfato, reiniciando a bomba
+  beta:
+    name: subunidade β
+    note: A bomba precisa dela para funcionar; aqui só a sua hélice de membrana está modelada
+  gamma:
+    name: subunidade γ
+    note: Uma pequena proteína auxiliar (FXYD2) ao lado das hélices de membrana da subunidade α
+  potassium-sites:
+    name: sítios de K⁺
+    note: Dois íons Rb⁺ no lugar do K⁺, presos dentro do domínio de membrana
+  phosphate-site:
+    name: substituto do fosfato
+    note: MgF₄²⁻ no aspartato 369, no lugar do fosfato tirado do ATP
+  other-ions:
+    name: outros íons
+    note: Um íon Mg²⁺ e um terceiro Rb⁺, fora dos sítios dos íons
+  lipid:
+    name: lipídio
+    note: Uma molécula de fosfatidilcolina da membrana
+stats:
+  height:
+    label: Altura
+  subunits:
+    label: Subunidades
+  potassium_sites:
+    label: Sítios de K⁺ ocupados
+tour:
+  many-parts:
+    title: Uma máquina, muitas peças
+    text: 'A bomba de sódio e potássio fica na membrana externa das células animais, com o lado de fora da célula no alto. Sua grande subunidade α atravessa a membrana com seu {membrane-domain} e pendura três domínios para dentro da célula: o {nucleotide-domain}, o {phosphorylation-domain} e o {actuator-domain}. A pequena {beta} e a {gamma} ficam ao lado das suas hélices de membrana.'
+    predict:
+      question: Um canal aberto liga os dois lados da membrana ao mesmo tempo. E uma bomba?
+      options:
+      - Também fica aberta para os dois lados, com um motor para empurrar os íons
+      - Nunca fica aberta para os dois lados ao mesmo tempo
+      - Fica aberta para os dois lados só enquanto tem ATP ligado
+      - Não tem comporta nenhuma
+      reveal: Nunca para os dois ao mesmo tempo. Uma bomba tem duas comportas, e uma sempre se fecha antes de a outra abrir. Se as duas se abrissem juntas, os íons voltariam a favor de seus gradientes e o trabalho da bomba se perderia. Nesta estrutura as duas comportas estão fechadas, com dois substitutos do K⁺ presos lá dentro.
+  locked-in:
+    title: Dois íons, presos
+    text: 'Corte pelos sítios dos íons, no meio da membrana. Dois {potassium-sites|íons Rb⁺}, no lugar do K⁺, ficam presos entre as hélices de membrana com as duas comportas fechadas: não há caminho aberto para nenhum dos lados. Esse estado aprisionado fica entre pegar o K⁺ do lado de fora da célula e soltá-lo do lado de dentro.'
+  three-out-two-in:
+    title: Três para fora, dois para dentro
+    text: Cada ciclo gasta um ATP. O {nucleotide-domain} se liga a ele, e seu último fosfato passa para um aspartato no {phosphorylation-domain}, onde, nesta estrutura, há um {phosphate-site}. A bomba muda de forma, leva 3 Na⁺ para fora e 2 K⁺ para dentro, ambos contra seus gradientes, e o {actuator-domain} retira o fosfato para recomeçar.

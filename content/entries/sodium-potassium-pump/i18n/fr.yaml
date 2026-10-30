@@ -1,0 +1,72 @@
+title: Pompe sodium-potassium
+subtitle: La pompe alimentée par l’ATP qui fait sortir le sodium des cellules et entrer le potassium
+habitat: Membrane externe (plasmique) des cellules animales
+wonder:
+  text: Au repos, votre corps consacre à cette pompe environ un tiers de tout l’ATP qu’il fabrique.
+variants:
+  pig:
+    label: Rein de porc
+views:
+  side:
+    label: Vue de côté
+  ion-slice:
+    label: Coupe au niveau des sites des ions
+parts:
+  membrane-domain:
+    name: domaine membranaire
+    note: Les dix hélices membranaires de la sous-unité α ; les sites des ions se trouvent entre elles
+  nucleotide-domain:
+    name: domaine de liaison aux nucléotides
+    short: domaine N
+    note: Fixe l’ATP
+  phosphorylation-domain:
+    name: domaine de phosphorylation
+    short: domaine P
+    note: Reçoit le dernier phosphate de l’ATP sur l’aspartate 369
+  actuator-domain:
+    name: domaine actionneur
+    short: domaine A
+    note: Retire ensuite ce phosphate, ce qui remet la pompe à zéro
+  beta:
+    name: sous-unité β
+    note: La pompe en a besoin pour fonctionner ; seule son hélice membranaire est modélisée ici
+  gamma:
+    name: sous-unité γ
+    note: Une petite protéine auxiliaire (FXYD2) à côté des hélices membranaires de la sous-unité α
+  potassium-sites:
+    name: sites du K⁺
+    note: Deux ions Rb⁺ à la place du K⁺, enfermés dans le domaine membranaire
+  phosphate-site:
+    name: substitut du phosphate
+    note: MgF₄²⁻ sur l’aspartate 369, à la place du phosphate pris à l’ATP
+  other-ions:
+    name: autres ions
+    note: Un ion Mg²⁺ et un troisième Rb⁺, hors des sites des ions
+  lipid:
+    name: lipide
+    note: Une molécule de phosphatidylcholine de la membrane
+stats:
+  height:
+    label: Hauteur
+  subunits:
+    label: Sous-unités
+  potassium_sites:
+    label: Sites du K⁺ occupés
+tour:
+  many-parts:
+    title: Une machine, de nombreuses pièces
+    text: 'La pompe sodium-potassium se trouve dans la membrane externe des cellules animales, l’extérieur de la cellule en haut. Sa grande sous-unité α traverse la membrane avec son {membrane-domain} et laisse pendre trois domaines dans la cellule : le {nucleotide-domain}, le {phosphorylation-domain} et le {actuator-domain}. La petite {beta} et la {gamma} se placent à côté de ses hélices membranaires.'
+    predict:
+      question: Un canal ouvert relie les deux côtés de la membrane en même temps. Et une pompe ?
+      options:
+      - Elle aussi est ouverte des deux côtés, avec un moteur pour pousser les ions
+      - Elle n’est jamais ouverte des deux côtés à la fois
+      - Elle est ouverte des deux côtés seulement quand l’ATP est fixé
+      - Elle n’a aucune porte
+      reveal: Jamais des deux côtés à la fois. Une pompe a deux portes, et l’une se ferme toujours avant que l’autre ne s’ouvre. Si les deux s’ouvraient ensemble, les ions reflueraient dans le sens de leurs gradients et le travail de la pompe serait perdu. Dans cette structure, les deux portes sont fermées, avec deux remplaçants du K⁺ enfermés à l’intérieur.
+  locked-in:
+    title: Deux ions, enfermés
+    text: 'Coupe au niveau des sites des ions, au milieu de la membrane. Deux {potassium-sites|ions Rb⁺}, à la place du K⁺, sont tenus entre les hélices membranaires, les deux portes fermées : aucun passage n’est ouvert, ni d’un côté ni de l’autre. Cet état piégé se situe entre la prise du K⁺ à l’extérieur de la cellule et sa libération à l’intérieur.'
+  three-out-two-in:
+    title: Trois dehors, deux dedans
+    text: Chaque cycle consomme un ATP. Le {nucleotide-domain} le fixe, et son dernier phosphate passe sur un aspartate du {phosphorylation-domain}, où se trouve, dans cette structure, un {phosphate-site}. La pompe change de forme, fait sortir 3 Na⁺ et entrer 2 K⁺, tous deux contre leur gradient, puis le {actuator-domain} retire le phosphate pour recommencer.

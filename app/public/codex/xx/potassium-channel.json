@@ -1,0 +1,252 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.membrane.label",
+   "types.transport.label",
+   "variants.streptomyces.label",
+   "views.side.label",
+   "views.top.label",
+   "views.pore-slice.label",
+   "parts.subunit.name",
+   "parts.subunit.note",
+   "parts.other-subunits.name",
+   "parts.other-subunits.note",
+   "parts.selectivity-filter.name",
+   "parts.selectivity-filter.short",
+   "parts.selectivity-filter.note",
+   "parts.gate.name",
+   "parts.gate.note",
+   "parts.potassium.name",
+   "parts.potassium.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.subunits.label",
+   "tour.four-subunits.title",
+   "tour.four-subunits.text",
+   "tour.four-subunits.predict.question",
+   "tour.four-subunits.predict.options.0",
+   "tour.four-subunits.predict.options.1",
+   "tour.four-subunits.predict.options.2",
+   "tour.four-subunits.predict.options.3",
+   "tour.four-subunits.predict.reveal",
+   "tour.down-the-pore.title",
+   "tour.down-the-pore.text",
+   "tour.inside-the-filter.title",
+   "tour.inside-the-filter.text",
+   "tour.the-gate.title",
+   "tour.the-gate.text",
+   "facts.kcsa_conduction_time.statement",
+   "facts.kcsa_four_subunits.statement",
+   "related.sodium-potassium-pump.title",
+   "related.aquaporin.title",
+   "related.sodium-channel.title"
+  ]
+ },
+ "id": "potassium-channel",
+ "number": 111,
+ "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
+ "subtitle": "⦃Á póŕé ţháţ léţš póţáššíúm íóñš ţhŕóúgh, búţ ñóţ šódíúm~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íţš fílţéŕ ţákéš á K⁺ íóñ óúţ óf wáţéŕ, páššéš íţ ţhŕóúgh áñd háñdš íţ báçk ţó wáţéŕ íñ ábóúţ ţéñ ñáñóšéçóñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "kcsa_conduction_time"
+ },
+ "habitat": "⦃Çéll mémbŕáñé óf Šţŕépţómýçéš lívídáñš, á šóíl báçţéŕíúm~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "⦃Šódíúm–póţáššíúm púmp~~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "⦃Áqúápóŕíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "⦃Šódíúm çháññél~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "streptomyces",
+ "variants": [
+  {
+   "id": "streptomyces",
+   "label": "⦃Šţŕépţómýçéš lívídáñš (KçšÁ)~~~~~~~~~~~~⦄",
+   "organism": "streptomyces_lividans",
+   "pdb": "1BL8",
+   "pack": "packs/potassium-channel/streptomyces/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "⦃óñé šúbúñíţ~~~~~⦄",
+   "short": null,
+   "note": "⦃Dŕáwñ dáŕkéŕ: óñé óf fóúŕ ídéñţíçál çháíñš~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "⦃óţhéŕ šúbúñíţš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhŕéé móŕé çháíñš, ţhé šámé áš ţhé dáŕkéŕ óñé~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "⦃šéléçţívíţý fílţéŕ~~~~~~~~⦄",
+   "short": "⦃fílţéŕ~~~⦄",
+   "note": "⦃Ţhŕ-Vál-Glý-Ţýŕ-Glý fŕóm éáçh çháíñ: ţhéíŕ báçkbóñé óxýgéñš líñé ţhé ñáŕŕówéšţ páŕţ óf ţhé póŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "gate",
+   "name": "⦃gáţé~~⦄",
+   "short": null,
+   "note": "⦃Whéŕé ţhé fóúŕ íññéŕ hélíçéš çŕóšš, ñéáŕ ţhé íñšídé óf ţhé çéll: šhúţ íñ ţhíš šţŕúçţúŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5aa36b"
+  },
+  {
+   "id": "potassium",
+   "name": "⦃K⁺ íóñš~~~⦄",
+   "short": null,
+   "note": "⦃Ţhŕéé šíţéš íñ ţhé fílţéŕ; úšúállý ţwó áŕé fílléd áţ óñçé, wíţh wáţéŕ béţwééñ ţhém~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#7b4fb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "kcsa_subunits",
+   "fact": "kcsa_four_subunits"
+  }
+ ],
+ "facts": {
+  "kcsa_conduction_time": {
+   "statement": "⦃Ţhé K⁺ šéléçţívíţý fílţéŕ ŕémóvéš ţhé wáţéŕ fŕóm á K⁺ íóñ, móvéš íţ ţhŕóúgh áñd gívéš íţ báçk íţš wáţéŕ íñ ábóúţ ţéñ ñáñóšéçóñdš, á ñéáŕlý díffúšíóñ-límíţéd ŕáţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42.",
+    "doi": "10.1038/35102000",
+    "pmid": 11689935
+   }
+  },
+  "kcsa_four_subunits": {
+   "value": 4,
+   "unit": "count",
+   "measure": "kcsa_subunits",
+   "statement": "⦃Íñ ţhé KçšÁ póţáššíúm çháññél, fóúŕ ídéñţíçál šúbúñíţš fóŕm áñ íñvéŕţéd ţéépéé, óŕ çóñé, ţháţ hóldš ţhé šéléçţívíţý fílţéŕ áţ ţhé óúţéŕ éñd óf ţhé póŕé; ţhé fílţéŕ íš óñlý 12 Å lóñg áñd íš líñéd bý máíñ-çháíñ çáŕbóñýl óxýgéñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "top",
+   "label": "⦃Fŕóm óúţšídé ţhé çéll~~~~~~~~~⦄"
+  },
+  {
+   "id": "pore-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé póŕé~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Fóúŕ šúbúñíţš, óñé póŕé~~~~~~~~~~⦄",
+   "text": "⦃Ţhíš póţáššíúm çháññél çóméš fŕóm á šóíl báçţéŕíúm, áñd íţš póŕé íš múçh líké ţhóšé íñ ýóúŕ ñéŕvé çéllš. Fóúŕ ídéñţíçál çháíñš, {subunit} dŕáwñ dáŕkéŕ ţháñ ţhé {other-subunits}, léáñ ţógéţhéŕ líké áñ úpšídé-dówñ çóñé áŕóúñd á šíñglé póŕé, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Šóméwhéŕé íñšídé, ţhé póŕé múšţ ţéll póţáššíúm fŕóm šódíúm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Á šódíúm íóñ (Ñá⁺) íš šmálléŕ ţháñ á póţáššíúm íóñ (K⁺). Whíçh óñé géţš ţhŕóúgh ţhíš çháññél móŕé éášílý?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñá⁺, béçáúšé íţ íš šmálléŕ~~~~~~~~~~~⦄",
+     "⦃K⁺~⦄",
+     "⦃Bóţh éqúállý: ţhé póŕé íš júšţ á hólé~~~~~~~~~~~~~~~⦄",
+     "⦃Ñéíţhéŕ: íóñš ñééd á púmp ţó çŕóšš~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃K⁺. Ţhé fílţéŕ íš héld ópéñ áţ júšţ ţhé ŕíghţ wídţh: íţš óxýgéñ áţómš šţáñd íñ fóŕ ţhé wáţéŕ áŕóúñd á K⁺ íóñ, šó K⁺ çáñ léávé íţš wáţéŕ béhíñd áñd šlíp ţhŕóúgh. Ţhé šmálléŕ Ñá⁺ dóéš ñóţ fíţ šñúglý béţwééñ ţhóšé óxýgéñš, šó íţ šţáýš íñ ţhé wáţéŕ óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "c300969fda12"
+   }
+  },
+  {
+   "id": "down-the-pore",
+   "view": "top",
+   "lod": 0,
+   "title": "⦃Lóókíñg dówñ ţhé póŕé~~~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm óúţšídé ţhé çéll, éáçh çháíñ gívéš óñé šţŕéţçh óf ţhé {selectivity-filter}, áñd ţhé fóúŕ šţŕéţçhéš mééţ áţ ţhé çéñţŕé ţó fóŕm ţhé ñáŕŕówéšţ páŕţ óf ţhé póŕé. Déép íñ ţhé míddlé šíţš á {potassium|K⁺ íóñ}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "inside-the-filter",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "⦃Íñšídé ţhé fílţéŕ~~~~~~~⦄",
+   "text": "⦃Çúţ ţhŕóúgh ţhé póŕé, wíţh ţhé fŕóñţ çháíñ ŕémóvéd. Ţhé {selectivity-filter} íš óñlý 12 Å lóñg, líñéd bý ţhé báçkbóñé óxýgéñš óf éáçh çháíñ. {potassium|K⁺ íóñš} fílé ţhŕóúgh íţ ţwó áţ á ţímé, wíţh á wáţéŕ móléçúlé béţwééñ ţhém, éáçh púšhíñg ţhé óñé áhéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "the-gate",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "⦃Á çávíţý áñd á gáţé~~~~~~~~⦄",
+   "text": "⦃Bélów ţhé fílţéŕ, ţhé póŕé wídéñš íñţó á wáţéŕ-fílléd çávíţý íñ ţhé míddlé óf ţhé mémbŕáñé. Áţ íţš íññéŕ éñd ţhé fóúŕ íññéŕ hélíçéš çŕóšš: ţhé {gate}. Íñ ţhíš šţŕúçţúŕé íţ íš šhúţ, ţóó ñáŕŕów fóŕ áñ íóñ íñ íţš çóáţ óf wáţéŕ. Šígñálš ópéñ gáţéš líké ţhíš óñé, léţţíñg K⁺ flów óúţ óf ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

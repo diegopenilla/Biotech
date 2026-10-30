@@ -1,0 +1,60 @@
+title: Canal de potasio
+subtitle: Un poro que deja pasar los iones de potasio, pero no los de sodio
+habitat: Membrana celular de Streptomyces lividans, una bacteria del suelo
+wonder:
+  text: Su filtro saca un ion K⁺ del agua, lo hace pasar y lo devuelve al agua en unos diez nanosegundos.
+variants:
+  streptomyces:
+    label: Streptomyces lividans (KcsA)
+views:
+  side:
+    label: Lateral
+  top:
+    label: Desde fuera de la célula
+  pore-slice:
+    label: Corte a través del poro
+parts:
+  subunit:
+    name: una subunidad
+    note: 'Más oscura: una de cuatro cadenas idénticas'
+  other-subunits:
+    name: otras subunidades
+    note: Tres cadenas más, iguales a la más oscura
+  selectivity-filter:
+    name: filtro de selectividad
+    short: filtro
+    note: 'Thr-Val-Gly-Tyr-Gly de cada cadena: sus oxígenos del esqueleto revisten la parte más estrecha del poro'
+  gate:
+    name: compuerta
+    note: 'Donde se cruzan las cuatro hélices internas, cerca del interior de la célula: cerrada en esta estructura'
+  potassium:
+    name: iones K⁺
+    note: Tres sitios en el filtro; normalmente hay dos ocupados a la vez, con agua entre ellos
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+  subunits:
+    label: Subunidades
+tour:
+  four-subunits:
+    title: Cuatro subunidades, un poro
+    text: Este canal de potasio viene de una bacteria del suelo, y su poro se parece mucho a los de tus neuronas. Cuatro cadenas idénticas, {subunit} más oscura que las {other-subunits}, se inclinan juntas como un cono invertido alrededor de un único poro, con el exterior de la célula arriba. En algún lugar de su interior, el poro tiene que distinguir el potasio del sodio.
+    predict:
+      question: Un ion de sodio (Na⁺) es más pequeño que un ion de potasio (K⁺). ¿Cuál de los dos atraviesa este canal con más facilidad?
+      options:
+      - Na⁺, porque es más pequeño
+      - K⁺
+      - 'Los dos igual: el poro es solo un agujero'
+      - 'Ninguno: los iones necesitan una bomba para cruzar'
+      reveal: 'K⁺. El filtro se mantiene abierto con la anchura justa: sus átomos de oxígeno ocupan el lugar del agua que rodea a un ion K⁺, así que el K⁺ puede dejar atrás su agua y colarse. El Na⁺, más pequeño, no encaja bien entre esos oxígenos y se queda en el agua de fuera.'
+  down-the-pore:
+    title: Mirando por el poro
+    text: Visto desde fuera de la célula, cada cadena aporta un tramo del {selectivity-filter}, y los cuatro tramos se juntan en el centro para formar la parte más estrecha del poro. En lo más hondo del centro hay un {potassium|ion K⁺}.
+  inside-the-filter:
+    title: Dentro del filtro
+    text: Corte a través del poro, sin la cadena de delante. El {selectivity-filter} mide solo 12 Å de largo y lo revisten los oxígenos del esqueleto de cada cadena. Los {potassium|iones K⁺} lo atraviesan de dos en dos, con una molécula de agua entre ellos, y cada uno empuja al de delante.
+  the-gate:
+    title: Una cavidad y una compuerta
+    text: 'Bajo el filtro, el poro se ensancha en una cavidad llena de agua en el centro de la membrana. En su extremo interior se cruzan las cuatro hélices internas: la {gate}. En esta estructura está cerrada, demasiado estrecha para un ion con su envoltura de agua. Distintas señales abren compuertas como esta y dejan salir el K⁺ de la célula.'

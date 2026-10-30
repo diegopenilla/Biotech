@@ -1,0 +1,256 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.membrane.label",
+   "types.transport.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.four-pores.label",
+   "views.pore-slice.label",
+   "parts.subunit.name",
+   "parts.subunit.note",
+   "parts.other-subunits.name",
+   "parts.other-subunits.note",
+   "parts.npa-motifs.name",
+   "parts.npa-motifs.short",
+   "parts.npa-motifs.note",
+   "parts.selectivity-filter.name",
+   "parts.selectivity-filter.short",
+   "parts.selectivity-filter.note",
+   "parts.tails.name",
+   "parts.tails.note",
+   "parts.cholesterol.name",
+   "parts.cholesterol.note",
+   "stats.height.label",
+   "stats.subunits.label",
+   "stats.water_pores.label",
+   "tour.four-chains.title",
+   "tour.four-chains.text",
+   "tour.four-pores.title",
+   "tour.four-pores.text",
+   "tour.single-file.title",
+   "tour.single-file.text",
+   "tour.why-a-channel.title",
+   "tour.why-a-channel.text",
+   "tour.why-a-channel.predict.question",
+   "tour.why-a-channel.predict.options.0",
+   "tour.why-a-channel.predict.options.1",
+   "tour.why-a-channel.predict.options.2",
+   "tour.why-a-channel.predict.options.3",
+   "tour.why-a-channel.predict.reveal",
+   "facts.aquaporin_kidney_water.statement",
+   "zoom_trail.cell.title",
+   "related.plant-aquaporin.title",
+   "related.potassium-channel.title",
+   "related.hemoglobin.title"
+  ]
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "⦃Áqúápóŕíñ~~~~⦄",
+ "subtitle": "⦃Ţhé wáţéŕ çháññél óf ŕéd blóód çéllš áñd kídñéýš~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ýóúŕ kídñéýš fílţéŕ ábóúţ 170 líţŕéš óf flúíd fŕóm ýóúŕ blóód évéŕý dáý. Áqúápóŕíñ-1 hélpš bŕíñg ábóúţ 70% óf ţháţ wáţéŕ báçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "⦃Mémbŕáñéš óf ŕéd blóód çéllš · kídñéý ţúbúléš~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "⦃Pláñţ áqúápóŕíñ~~~~~~⦄",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ ŕéd blóód çéllš~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "⦃óñé šúbúñíţ~~~~~⦄",
+   "short": null,
+   "note": "⦃Dŕáwñ dáŕkéŕ: óñé óf fóúŕ ídéñţíçál çháíñš, éáçh á çómpléţé wáţéŕ çháññél~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "⦃óţhéŕ šúbúñíţš~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhŕéé móŕé çháíñš, ţhé šámé áš ţhé dáŕkéŕ óñé~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "⦃ÑPÁ móţífš~~~~⦄",
+   "short": "⦃ÑPÁ~~⦄",
+   "note": "⦃Ášpáŕágíñé–pŕólíñé–áláñíñé, ţwíçé íñ éáçh çháíñ: ţhé ţwó lóópš mééţ íñ ţhé míddlé óf ţhé póŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "⦃šéléçţívíţý fílţéŕ~~~~~~~~⦄",
+   "short": "⦃fílţéŕ~~~⦄",
+   "note": "⦃Phé56, Híš180, Çýš189 áñd Áŕg195: ţhé ñáŕŕówéšţ póíñţ óf ţhé póŕé, ábóúţ 3 Å áçŕóšš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "⦃ţáílš~~⦄",
+   "short": null,
+   "note": "⦃Bóţh éñdš óf éáçh çháíñ šţáý íñšídé ţhé çéll~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "⦃çhóléšţéŕól~~~~~⦄",
+   "short": null,
+   "note": "⦃Á mémbŕáñé lípíd ŕéšţíñg ágáíñšţ éáçh šúbúñíţ~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "⦃Wáţéŕ póŕéš~~~~~⦄",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "⦃Ţhé kídñéýš fílţéŕ ábóúţ 170 líţŕéš óf pŕímáŕý úŕíñé fŕóm ţhé blóód évéŕý 24 hóúŕš; íñ ţhé fíŕšţ šţŕéţçh óf ţhé kídñéý ţúbúléš, ábóúţ 70% óf íţš wáţéŕ íš ţákéñ báçk íñţó ţhé blóód ţhŕóúgh áqúápóŕíñ-1.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "four-pores",
+   "label": "⦃Míd-mémbŕáñé šlíçé~~~~~~~~⦄"
+  },
+  {
+   "id": "pore-slice",
+   "label": "⦃Šlíçé dówñ ţwó póŕéš~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Fóúŕ çháíñš íñ ţhé mémbŕáñé~~~~~~~~~~~⦄",
+   "text": "⦃Áqúápóŕíñ-1 çŕóššéš ţhé mémbŕáñé óf ŕéd blóód çéllš áñd kídñéý çéllš, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Fóúŕ ídéñţíçál çháíñš šţáñd šídé bý šídé: {subunit} íš dŕáwñ dáŕkéŕ ţháñ ţhé {other-subunits}. Bóţh éñdš óf éáçh çháíñ, ţhé {tails}, šţáý íñšídé ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "⦃Fóúŕ póŕéš, ñóţ óñé~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé míddlé óf ţhé mémbŕáñé áñd šééñ fŕóm óúţšídé ţhé çéll: éáçh çháíñ háš íţš ówñ ñáŕŕów póŕé, líñéd whéŕé íţš ţwó {npa-motifs} mééţ. Évéŕý çháíñ íš á çómpléţé wáţéŕ çháññél, šó óñé áqúápóŕíñ íš fóúŕ çháññélš šídé bý šídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "⦃Šíñglé fílé~~~~~⦄",
+   "text": "⦃Çúţ dówñ ţhŕóúgh ţwó óf ţhé póŕéš. Éáçh ñáŕŕówš áţ ţhé {selectivity-filter} ţó ábóúţ 3 Å, báŕélý wídéŕ ţháñ á wáţéŕ móléçúlé, šó wáţéŕ çŕóššéš íñ šíñglé fílé. Déépéŕ íñ, ţhé {npa-motifs} mééţ íñ ţhé míddlé óf ţhé mémbŕáñé. Ţhíš ñáŕŕów, çáŕéfúllý líñéd páţh léţš wáţéŕ ţhŕóúgh, búţ ñóţ íóñš, ñóţ évéñ pŕóţóñš (H⁺).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Whý á wáţéŕ çháññél?~~~~~~~~⦄",
+   "text": "⦃Wáţéŕ móléçúléš çáñ šlíp ţhŕóúgh á báŕé lípíd bíláýéŕ óñ ţhéíŕ ówñ. Šó whý dó ŕéd blóód çéllš áñd kídñéý çéllš fíll ţhéíŕ mémbŕáñéš wíţh áqúápóŕíñ-1, á póŕé íñ évéŕý {subunit|šúbúñíţ}?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Wáţéŕ çáñ šlówlý çŕóšš á báŕé lípíd bíláýéŕ bý íţšélf. Wháţ dóéš áqúápóŕíñ çháñgé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ñóţhíñg: íţ óñlý hóldš ţhé mémbŕáñé ţógéţhéŕ~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Wáţéŕ çŕóššéš máñý ţíméš fášţéŕ, šţíll flówíñg dówñ íţš gŕádíéñţ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ púmpš wáţéŕ íñţó ţhé çéll, úšíñg ÁŢP~~~~~~~~~~~~~~~~⦄",
+     "⦃Wáţéŕ áñd íóñš çŕóšš ţógéţhéŕ~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Máñý ţíméš fášţéŕ. Lípíd véšíçléš wíţh púŕífíéd áqúápóŕíñ-1 léţ wáţéŕ ţhŕóúgh úp ţó 50 ţíméš fášţéŕ ţháñ báŕé lípíd, wíţh ñó ÁŢP: wáţéŕ šţíll flówš bý óšmóšíš, ţówáŕdš ţhé šídé wíţh móŕé díššólvéd páŕţíçléš. Pŕóţóñš díd ñóţ géţ ţhŕóúgh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

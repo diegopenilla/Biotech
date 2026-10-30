@@ -1,0 +1,64 @@
+title: Acuaporina
+subtitle: El canal de agua de los glóbulos rojos y los riñones
+habitat: Membranas de los glóbulos rojos · túbulos renales
+wonder:
+  text: Tus riñones filtran unos 170 litros de líquido de tu sangre cada día. La acuaporina-1 ayuda a devolver cerca del 70 % de esa agua.
+variants:
+  human:
+    label: Glóbulos rojos humanos
+views:
+  side:
+    label: Lateral
+  four-pores:
+    label: Corte a media membrana
+  pore-slice:
+    label: Corte a lo largo de dos poros
+parts:
+  subunit:
+    name: una subunidad
+    note: 'Más oscura: una de cuatro cadenas idénticas, cada una un canal de agua completo'
+  other-subunits:
+    name: otras subunidades
+    note: Tres cadenas más, iguales a la más oscura
+  npa-motifs:
+    name: motivos NPA
+    short: NPA
+    note: 'Asparagina–prolina–alanina, dos veces en cada cadena: los dos bucles se encuentran en el centro del poro'
+  selectivity-filter:
+    name: filtro de selectividad
+    short: filtro
+    note: 'Phe56, His180, Cys189 y Arg195: el punto más estrecho del poro, de unos 3 Å'
+  tails:
+    name: colas
+    note: Los dos extremos de cada cadena quedan dentro de la célula
+  cholesterol:
+    name: colesterol
+    note: Un lípido de membrana apoyado en cada subunidad
+stats:
+  height:
+    label: Altura
+  subunits:
+    label: Subunidades
+  water_pores:
+    label: Poros de agua
+tour:
+  four-chains:
+    title: Cuatro cadenas en la membrana
+    text: 'La acuaporina-1 atraviesa la membrana de los glóbulos rojos y de las células del riñón, con el exterior de la célula arriba. Cuatro cadenas idénticas se alinean lado a lado: {subunit} se dibuja más oscura que las {other-subunits}. Los dos extremos de cada cadena, las {tails}, quedan dentro de la célula.'
+  four-pores:
+    title: Cuatro poros, no uno
+    text: 'Cortada por la mitad de la membrana y vista desde fuera de la célula: cada cadena tiene su propio poro estrecho, revestido donde se encuentran sus dos {npa-motifs}. Cada cadena es un canal de agua completo, así que una acuaporina son cuatro canales lado a lado.'
+  single-file:
+    title: En fila india
+    text: Corte a lo largo de dos de los poros. Cada uno se estrecha en el {selectivity-filter} hasta unos 3 Å, apenas más ancho que una molécula de agua, así que el agua pasa en fila india. Más adentro, los {npa-motifs} se encuentran en el centro de la membrana. Este camino estrecho y bien revestido deja pasar el agua, pero no los iones, ni siquiera los protones (H⁺).
+  why-a-channel:
+    title: ¿Por qué un canal de agua?
+    text: Las moléculas de agua pueden atravesar por sí solas una bicapa lipídica desnuda. Entonces, ¿por qué los glóbulos rojos y las células del riñón llenan sus membranas de acuaporina-1, con un poro en cada {subunit|subunidad}?
+    predict:
+      question: El agua puede atravesar lentamente por sí sola una bicapa lipídica desnuda. ¿Qué cambia la acuaporina?
+      options:
+      - 'Nada: solo mantiene unida la membrana'
+      - El agua pasa muchas veces más rápido, siempre a favor de su gradiente
+      - Bombea agua hacia la célula, gastando ATP
+      - El agua y los iones pasan juntos
+      reveal: 'Muchas veces más rápido. Vesículas lipídicas con acuaporina-1 purificada dejaron pasar el agua hasta 50 veces más rápido que el lípido desnudo, sin ATP: el agua sigue fluyendo por ósmosis, hacia el lado con más partículas disueltas. Los protones no pasaron.'

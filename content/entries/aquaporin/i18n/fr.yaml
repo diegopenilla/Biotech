@@ -1,0 +1,64 @@
+title: Aquaporine
+subtitle: Le canal à eau des globules rouges et des reins
+habitat: Membranes des globules rouges · tubules rénaux
+wonder:
+  text: Vos reins filtrent chaque jour environ 170 litres de liquide à partir de votre sang. L’aquaporine-1 aide à récupérer environ 70 % de cette eau.
+variants:
+  human:
+    label: Globules rouges humains
+views:
+  side:
+    label: Vue de côté
+  four-pores:
+    label: Coupe à mi-membrane
+  pore-slice:
+    label: Coupe le long de deux pores
+parts:
+  subunit:
+    name: une sous-unité
+    note: 'Plus foncée : l’une des quatre chaînes identiques, chacune un canal à eau complet'
+  other-subunits:
+    name: autres sous-unités
+    note: Trois autres chaînes, identiques à la plus foncée
+  npa-motifs:
+    name: motifs NPA
+    short: NPA
+    note: 'Asparagine–proline–alanine, deux fois par chaîne : les deux boucles se rejoignent au milieu du pore'
+  selectivity-filter:
+    name: filtre de sélectivité
+    short: filtre
+    note: 'Phe56, His180, Cys189 et Arg195 : le point le plus étroit du pore, environ 3 Å de large'
+  tails:
+    name: queues
+    note: Les deux extrémités de chaque chaîne restent dans la cellule
+  cholesterol:
+    name: cholestérol
+    note: Un lipide membranaire appuyé contre chaque sous-unité
+stats:
+  height:
+    label: Hauteur
+  subunits:
+    label: Sous-unités
+  water_pores:
+    label: Pores à eau
+tour:
+  four-chains:
+    title: Quatre chaînes dans la membrane
+    text: 'L’aquaporine-1 traverse la membrane des globules rouges et des cellules du rein, l’extérieur de la cellule en haut. Quatre chaînes identiques se tiennent côte à côte : {subunit} est dessinée plus foncée que les {other-subunits}. Les deux extrémités de chaque chaîne, les {tails}, restent dans la cellule.'
+  four-pores:
+    title: Quatre pores, pas un seul
+    text: 'Coupée au milieu de la membrane et vue de l’extérieur de la cellule : chaque chaîne a son propre pore étroit, bordé là où se rejoignent ses deux {npa-motifs}. Chaque chaîne est un canal à eau complet : une aquaporine, ce sont quatre canaux côte à côte.'
+  single-file:
+    title: En file indienne
+    text: 'Coupe le long de deux des pores. Chacun se resserre au {selectivity-filter} jusqu’à environ 3 Å, à peine plus qu’une molécule d’eau : l’eau passe donc en file indienne. Plus loin, les {npa-motifs} se rejoignent au milieu de la membrane. Ce passage étroit, soigneusement bordé, laisse passer l’eau, mais pas les ions, pas même les protons (H⁺).'
+  why-a-channel:
+    title: Pourquoi un canal à eau ?
+    text: Les molécules d’eau peuvent traverser seules une bicouche lipidique nue. Alors pourquoi les globules rouges et les cellules du rein garnissent-ils leurs membranes d’aquaporine-1, avec un pore dans chaque {subunit|sous-unité} ?
+    predict:
+      question: L’eau peut traverser lentement, seule, une bicouche lipidique nue. Que change l’aquaporine ?
+      options:
+      - 'Rien : elle sert seulement à tenir la membrane'
+      - L’eau passe bien plus vite, toujours dans le sens de son gradient
+      - Elle pompe l’eau dans la cellule en consommant de l’ATP
+      - L’eau et les ions passent ensemble
+      reveal: 'Bien plus vite. Des vésicules lipidiques contenant de l’aquaporine-1 purifiée laissaient passer l’eau jusqu’à 50 fois plus vite que le lipide nu, sans ATP : l’eau s’écoule toujours par osmose, vers le côté le plus riche en particules dissoutes. Les protons, eux, ne passaient pas.'

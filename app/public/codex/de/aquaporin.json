@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "Aquaporin",
+ "subtitle": "Der Wasserkanal der roten Blutkörperchen und der Nieren",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Deine Nieren filtern jeden Tag etwa 170 Liter Flüssigkeit aus deinem Blut. Aquaporin-1 hilft, etwa 70 % dieses Wassers zurückzuholen.",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "Membranen roter Blutkörperchen · Nierentubuli",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Tierische Zelle",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "Pflanzliches Aquaporin",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Kaliumkanal",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Menschliche rote Blutkörperchen",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "eine Untereinheit",
+   "short": null,
+   "note": "Dunkler gezeichnet: eine von vier gleichen Ketten, jede ein vollständiger Wasserkanal",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "andere Untereinheiten",
+   "short": null,
+   "note": "Drei weitere Ketten, genau wie die dunklere",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "NPA-Motive",
+   "short": "NPA",
+   "note": "Asparagin–Prolin–Alanin, zweimal in jeder Kette: Die beiden Schleifen treffen sich in der Mitte der Pore",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "Selektivitätsfilter",
+   "short": "Filter",
+   "note": "Phe56, His180, Cys189 und Arg195: die engste Stelle der Pore, etwa 3 Å weit",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "Kettenenden",
+   "short": null,
+   "note": "Beide Enden jeder Kette bleiben in der Zelle",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "Cholesterin",
+   "short": null,
+   "note": "Ein Membranlipid, das an jeder Untereinheit anliegt",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Untereinheiten",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "Wasserporen",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "Die Nieren filtern alle 24 Stunden etwa 170 Liter Primärharn aus dem Blut; im ersten Abschnitt der Nierentubuli gelangen etwa 70 % seines Wassers über Aquaporin-1 zurück ins Blut.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "four-pores",
+   "label": "Schnitt durch die Membranmitte"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Schnitt längs durch zwei Poren"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Vier Ketten in der Membran",
+   "text": "Aquaporin-1 durchquert die Membran roter Blutkörperchen und der Nierenzellen, die Außenseite der Zelle oben. Vier gleiche Ketten stehen Seite an Seite: {subunit|Eine Untereinheit} ist dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}. Beide Enden jeder Kette, die {tails}, bleiben in der Zelle."
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "Vier Poren, nicht eine",
+   "text": "Durch die Membranmitte geschnitten und von außerhalb der Zelle gesehen: Jede Kette hat ihre eigene enge Pore, ausgekleidet dort, wo sich ihre beiden {npa-motifs} treffen. Jede Kette ist ein vollständiger Wasserkanal; ein Aquaporin besteht also aus vier Kanälen nebeneinander."
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Im Gänsemarsch",
+   "text": "Längs durch zwei der Poren geschnitten. Jede verengt sich am {selectivity-filter} auf etwa 3 Å, kaum weiter als ein Wassermolekül, und so zieht das Wasser im Gänsemarsch hindurch. Weiter innen treffen sich die {npa-motifs} in der Mitte der Membran. Dieser enge, sorgfältig ausgekleidete Weg lässt Wasser durch, aber keine Ionen, nicht einmal Protonen (H⁺)."
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "Wozu ein Wasserkanal?",
+   "text": "Wassermoleküle können von selbst durch eine reine Lipiddoppelschicht schlüpfen. Warum füllen rote Blutkörperchen und Nierenzellen ihre Membranen dann mit Aquaporin-1, mit einer Pore in jeder {subunit|Untereinheit}?",
+   "predict": {
+    "question": "Wasser kann von selbst langsam durch eine reine Lipiddoppelschicht gelangen. Was ändert Aquaporin daran?",
+    "options": [
+     "Nichts: Es hält nur die Membran zusammen",
+     "Wasser gelangt um ein Vielfaches schneller hindurch, weiterhin seinem Gefälle folgend",
+     "Es pumpt Wasser in die Zelle und verbraucht dabei ATP",
+     "Wasser und Ionen gelangen gemeinsam hindurch"
+    ],
+    "answer": 1,
+    "reveal": "Um ein Vielfaches schneller. Lipidvesikel mit gereinigtem Aquaporin-1 ließen Wasser bis zu 50-mal schneller durch als reines Lipid, ohne ATP: Das Wasser fließt weiterhin durch Osmose, zu der Seite mit mehr gelösten Teilchen. Protonen kamen nicht hindurch.",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

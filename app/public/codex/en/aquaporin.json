@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "Aquaporin",
+ "subtitle": "The water channel of red blood cells and kidneys",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Your kidneys filter about 170 litres of fluid from your blood every day. Aquaporin-1 helps bring about 70% of that water back.",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "Membranes of red blood cells · kidney tubules",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "Plant aquaporin",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Potassium channel",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human red blood cells",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "one subunit",
+   "short": null,
+   "note": "Drawn darker: one of four identical chains, each a complete water channel",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "other subunits",
+   "short": null,
+   "note": "Three more chains, the same as the darker one",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "NPA motifs",
+   "short": "NPA",
+   "note": "Asparagine–proline–alanine, twice in each chain: the two loops meet in the middle of the pore",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "selectivity filter",
+   "short": "filter",
+   "note": "Phe56, His180, Cys189 and Arg195: the narrowest point of the pore, about 3 Å across",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "tails",
+   "short": null,
+   "note": "Both ends of each chain stay inside the cell",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "cholesterol",
+   "short": null,
+   "note": "A membrane lipid resting against each subunit",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunits",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "Water pores",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "The kidneys filter about 170 litres of primary urine from the blood every 24 hours; in the first stretch of the kidney tubules, about 70% of its water is taken back into the blood through aquaporin-1.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "four-pores",
+   "label": "Mid-membrane slice"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Slice down two pores"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Four chains in the membrane",
+   "text": "Aquaporin-1 crosses the membrane of red blood cells and kidney cells, with the outside of the cell at the top. Four identical chains stand side by side: {subunit} is drawn darker than the {other-subunits}. Both ends of each chain, the {tails}, stay inside the cell."
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "Four pores, not one",
+   "text": "Sliced through the middle of the membrane and seen from outside the cell: each chain has its own narrow pore, lined where its two {npa-motifs} meet. Every chain is a complete water channel, so one aquaporin is four channels side by side."
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Single file",
+   "text": "Cut down through two of the pores. Each narrows at the {selectivity-filter} to about 3 Å, barely wider than a water molecule, so water crosses in single file. Deeper in, the {npa-motifs} meet in the middle of the membrane. This narrow, carefully lined path lets water through, but not ions, not even protons (H⁺)."
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "Why a water channel?",
+   "text": "Water molecules can slip through a bare lipid bilayer on their own. So why do red blood cells and kidney cells fill their membranes with aquaporin-1, a pore in every {subunit|subunit}?",
+   "predict": {
+    "question": "Water can slowly cross a bare lipid bilayer by itself. What does aquaporin change?",
+    "options": [
+     "Nothing: it only holds the membrane together",
+     "Water crosses many times faster, still flowing down its gradient",
+     "It pumps water into the cell, using ATP",
+     "Water and ions cross together"
+    ],
+    "answer": 1,
+    "reveal": "Many times faster. Lipid vesicles with purified aquaporin-1 let water through up to 50 times faster than bare lipid, with no ATP: water still flows by osmosis, towards the side with more dissolved particles. Protons did not get through.",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

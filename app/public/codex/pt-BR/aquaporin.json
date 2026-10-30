@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "Aquaporina",
+ "subtitle": "O canal de água das hemácias e dos rins",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "transport",
+   "label": "Transporte"
+  }
+ ],
+ "wonder": {
+  "text": "Seus rins filtram cerca de 170 litros de líquido do seu sangue todos os dias. A aquaporina-1 ajuda a devolver cerca de 70% dessa água.",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "Membranas das hemácias · túbulos renais",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "Aquaporina vegetal",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal de potássio",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Hemácias humanas",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "uma subunidade",
+   "short": null,
+   "note": "Mais escura: uma de quatro cadeias idênticas, cada uma um canal de água completo",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "outras subunidades",
+   "short": null,
+   "note": "Mais três cadeias, iguais à mais escura",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "motivos NPA",
+   "short": "NPA",
+   "note": "Asparagina–prolina–alanina, duas vezes em cada cadeia: as duas alças se encontram no meio do poro",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "filtro de seletividade",
+   "short": "filtro",
+   "note": "Phe56, His180, Cys189 e Arg195: o ponto mais estreito do poro, com cerca de 3 Å",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "caudas",
+   "short": null,
+   "note": "As duas extremidades de cada cadeia ficam dentro da célula",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "colesterol",
+   "short": null,
+   "note": "Um lipídio de membrana encostado em cada subunidade",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunidades",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "Poros de água",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "Os rins filtram cerca de 170 litros de urina primária do sangue a cada 24 horas; no primeiro trecho dos túbulos renais, cerca de 70% da sua água volta ao sangue pela aquaporina-1.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "four-pores",
+   "label": "Corte no meio da membrana"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Corte ao longo de dois poros"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Quatro cadeias na membrana",
+   "text": "A aquaporina-1 atravessa a membrana das hemácias e das células do rim, com o lado de fora da célula no alto. Quatro cadeias idênticas ficam lado a lado: {subunit} aparece mais escura que as {other-subunits}. As duas extremidades de cada cadeia, as {tails}, ficam dentro da célula."
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "Quatro poros, não um",
+   "text": "Cortada no meio da membrana e vista de fora da célula: cada cadeia tem seu próprio poro estreito, revestido onde seus dois {npa-motifs} se encontram. Cada cadeia é um canal de água completo; assim, uma aquaporina são quatro canais lado a lado."
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Em fila indiana",
+   "text": "Corte ao longo de dois dos poros. Cada um se estreita no {selectivity-filter} até cerca de 3 Å, pouco mais largo que uma molécula de água, e por isso a água passa em fila indiana. Mais para dentro, os {npa-motifs} se encontram no meio da membrana. Esse caminho estreito e bem revestido deixa a água passar, mas não os íons, nem mesmo os prótons (H⁺)."
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "Por que um canal de água?",
+   "text": "Moléculas de água conseguem atravessar sozinhas uma bicamada lipídica pura. Então por que as hemácias e as células do rim enchem suas membranas de aquaporina-1, com um poro em cada {subunit|subunidade}?",
+   "predict": {
+    "question": "A água consegue atravessar devagar, sozinha, uma bicamada lipídica pura. O que a aquaporina muda?",
+    "options": [
+     "Nada: ela só mantém a membrana unida",
+     "A água passa muitas vezes mais rápido, ainda a favor do seu gradiente",
+     "Ela bombeia água para dentro da célula, gastando ATP",
+     "Água e íons passam juntos"
+    ],
+    "answer": 1,
+    "reveal": "Muitas vezes mais rápido. Vesículas lipídicas com aquaporina-1 purificada deixaram a água passar até 50 vezes mais rápido que o lipídio puro, sem ATP: a água continua fluindo por osmose, em direção ao lado com mais partículas dissolvidas. Os prótons não passaram.",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

@@ -546,3 +546,89 @@ keys:
     family: small_molecule
     color: "#f0b429"
     label: "AMP (in the ATP site)"
+  # --- gates-and-pumps roles (catalog round 1) ---
+  # Channels share these (aquaporin, potassium channel): blue subunits with one highlighted,
+  # and a gold selectivity filter wherever a channel picks what may pass.
+  - id: channel_subunit
+    family: protein_transport
+    color: "#9fc4e2"
+    label: "Channel subunits"
+  - id: channel_subunit_highlight
+    family: protein_transport
+    color: "#3b74ad"
+    label: "One channel subunit (highlighted)"
+  - id: channel_tail
+    family: protein_transport
+    color: "#bccfa6"
+    label: "Channel tails inside the cell"
+  - id: selectivity_filter
+    family: protein_transport
+    color: "#f2b134"
+    label: "Selectivity filter"
+  - id: npa_motif
+    family: protein_transport
+    color: "#e0663a"
+    label: "NPA motifs (aquaporin)"
+  - id: channel_gate
+    family: protein_transport
+    color: "#5aa36b"
+    label: "Channel gate (inner helix crossing)"
+  - id: potassium_ion
+    family: ion
+    color: "#7b4fb5"
+    label: "Potassium ions (K⁺), or Rb⁺ in their place"
+  # Sodium–potassium pump (a P-type ATPase): the α subunit's four domains, then β and γ.
+  - id: pump_membrane_domain
+    family: protein_transport
+    color: "#5fa8a0"
+    label: "Pump membrane domain (α subunit)"
+  - id: pump_nucleotide_domain
+    family: protein_transport
+    color: "#d9644f"
+    label: "Nucleotide-binding (N) domain"
+  - id: pump_phosphorylation_domain
+    family: protein_transport
+    color: "#6c8fd1"
+    label: "Phosphorylation (P) domain"
+  - id: pump_actuator_domain
+    family: protein_transport
+    color: "#e2a650"
+    label: "Actuator (A) domain"
+  - id: pump_beta
+    family: protein_transport
+    color: "#9cc069"
+    label: "Pump β subunit"
+  - id: pump_gamma
+    family: protein_transport
+    color: "#d79ac8"
+    label: "Pump γ subunit (FXYD)"
+  - id: phosphate_mimic
+    family: small_molecule
+    color: "#f3d13c"
+    label: "Phosphate stand-in (MgF₄²⁻)"
+  # CFTR (an ABC protein that works as a channel): two membrane domains in blues, two
+  # nucleotide-binding domains in oranges, the regulatory domain in green.
+  - id: cftr_tmd1
+    family: protein_transport
+    color: "#4f86c2"
+    label: "CFTR membrane domain 1"
+  - id: cftr_tmd2
+    family: protein_transport
+    color: "#a8cbea"
+    label: "CFTR membrane domain 2"
+  - id: cftr_nbd1
+    family: protein_transport
+    color: "#e08a3c"
+    label: "CFTR nucleotide-binding domain 1"
+  - id: cftr_nbd2
+    family: protein_transport
+    color: "#f4c98d"
+    label: "CFTR nucleotide-binding domain 2"
+  - id: cftr_r_domain
+    family: protein_transport
+    color: "#5fa34f"
+    label: "CFTR regulatory (R) domain"
+  - id: disease_site
+    family: protein_transport
+    color: "#b5172b"
+    label: "Amino acid changed in a disease"

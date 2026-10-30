@@ -1,0 +1,316 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.membrane.label",
+   "types.transport.label",
+   "types.molecular-machine.label",
+   "variants.pig.label",
+   "views.side.label",
+   "views.ion-slice.label",
+   "parts.membrane-domain.name",
+   "parts.membrane-domain.note",
+   "parts.nucleotide-domain.name",
+   "parts.nucleotide-domain.short",
+   "parts.nucleotide-domain.note",
+   "parts.phosphorylation-domain.name",
+   "parts.phosphorylation-domain.short",
+   "parts.phosphorylation-domain.note",
+   "parts.actuator-domain.name",
+   "parts.actuator-domain.short",
+   "parts.actuator-domain.note",
+   "parts.beta.name",
+   "parts.beta.note",
+   "parts.gamma.name",
+   "parts.gamma.note",
+   "parts.potassium-sites.name",
+   "parts.potassium-sites.note",
+   "parts.phosphate-site.name",
+   "parts.phosphate-site.note",
+   "parts.other-ions.name",
+   "parts.other-ions.note",
+   "parts.lipid.name",
+   "parts.lipid.note",
+   "stats.height.label",
+   "stats.subunits.label",
+   "stats.potassium_sites.label",
+   "tour.many-parts.title",
+   "tour.many-parts.text",
+   "tour.many-parts.predict.question",
+   "tour.many-parts.predict.options.0",
+   "tour.many-parts.predict.options.1",
+   "tour.many-parts.predict.options.2",
+   "tour.many-parts.predict.options.3",
+   "tour.many-parts.predict.reveal",
+   "tour.locked-in.title",
+   "tour.locked-in.text",
+   "tour.three-out-two-in.title",
+   "tour.three-out-two-in.text",
+   "facts.nak_occluded_ions.statement",
+   "facts.nak_pump_atp_share.statement",
+   "facts.nak_subunits.statement",
+   "zoom_trail.cell.title",
+   "related.potassium-channel.title",
+   "related.atp-synthase.title",
+   "related.sodium-channel.title"
+  ]
+ },
+ "id": "sodium-potassium-pump",
+ "number": 112,
+ "title": "⦃Šódíúm–póţáššíúm púmp~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé ÁŢP-pówéŕéd púmp ţháţ púšhéš šódíúm óúţ óf çéllš áñd póţáššíúm íñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "molecular-machine",
+   "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Áţ ŕéšţ, ýóúŕ bódý špéñdš ábóúţ á ţhíŕd óf áll ţhé ÁŢP íţ mákéš óñ ţhíš púmp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "nak_pump_atp_share"
+ },
+ "habitat": "⦃Óúţéŕ (plášmá) mémbŕáñé óf áñímál çéllš~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "⦃ÁŢP šýñţhášé~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "⦃Šódíúm çháññél~~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "pig",
+ "variants": [
+  {
+   "id": "pig",
+   "label": "⦃Píg kídñéý~~~~⦄",
+   "organism": "sus_scrofa",
+   "pdb": "3B8E",
+   "pack": "packs/sodium-potassium-pump/pig/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "membrane-domain",
+   "name": "⦃mémbŕáñé dómáíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé α šúbúñíţ'š ţéñ mémbŕáñé hélíçéš; ţhé íóñ šíţéš líé ámóñg ţhém~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5fa8a0"
+  },
+  {
+   "id": "nucleotide-domain",
+   "name": "⦃ñúçléóţídé-bíñdíñg dómáíñ~~~~~~~~~~⦄",
+   "short": "⦃Ñ dómáíñ~~~~⦄",
+   "note": "⦃Bíñdš ÁŢP~~~~⦄",
+   "label": true,
+   "color": "#d9644f"
+  },
+  {
+   "id": "phosphorylation-domain",
+   "name": "⦃phóšphóŕýláţíóñ dómáíñ~~~~~~~~~⦄",
+   "short": "⦃P dómáíñ~~~~⦄",
+   "note": "⦃Ţákéš ÁŢP'š lášţ phóšpháţé óñţó ášpáŕţáţé 369~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6c8fd1"
+  },
+  {
+   "id": "actuator-domain",
+   "name": "⦃áçţúáţóŕ dómáíñ~~~~~~⦄",
+   "short": "⦃Á dómáíñ~~~~⦄",
+   "note": "⦃Ŕémóvéš ţháţ phóšpháţé ágáíñ, ŕéšéţţíñg ţhé púmp~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e2a650"
+  },
+  {
+   "id": "beta",
+   "name": "⦃β šúbúñíţ~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé púmp ñéédš íţ ţó wóŕk; óñlý íţš mémbŕáñé hélíx íš módélléd héŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9cc069"
+  },
+  {
+   "id": "gamma",
+   "name": "⦃γ šúbúñíţ~~~~⦄",
+   "short": null,
+   "note": "⦃Á šmáll hélpéŕ pŕóţéíñ (FXÝD2) béšídé ţhé α šúbúñíţ'š mémbŕáñé hélíçéš~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d79ac8"
+  },
+  {
+   "id": "potassium-sites",
+   "name": "⦃K⁺ šíţéš~~~~⦄",
+   "short": null,
+   "note": "⦃Ţwó Ŕb⁺ íóñš šţáñdíñg íñ fóŕ K⁺, lóçkéd íñšídé ţhé mémbŕáñé dómáíñ~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#7b4fb5"
+  },
+  {
+   "id": "phosphate-site",
+   "name": "⦃phóšpháţé šţáñd-íñ~~~~~~~~⦄",
+   "short": null,
+   "note": "⦃MgF₄²⁻ óñ ášpáŕţáţé 369, íñ pláçé óf ţhé phóšpháţé ţákéñ fŕóm ÁŢP~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#f3d13c"
+  },
+  {
+   "id": "other-ions",
+   "name": "⦃óţhéŕ íóñš~~~~⦄",
+   "short": null,
+   "note": "⦃Á Mg²⁺ íóñ áñd á ţhíŕd Ŕb⁺, óúţšídé ţhé íóñ šíţéš~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#9aa5b1"
+  },
+  {
+   "id": "lipid",
+   "name": "⦃lípíd~~⦄",
+   "short": null,
+   "note": "⦃Á phóšpháţídýlçhólíñé móléçúlé fŕóm ţhé mémbŕáñé~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "alpha",
+   "parts": [
+    "membrane-domain",
+    "nucleotide-domain",
+    "phosphorylation-domain",
+    "actuator-domain"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "⦃Šúbúñíţš~~~~⦄",
+   "measure": "pump_subunits",
+   "fact": "nak_subunits"
+  },
+  {
+   "id": "potassium_sites",
+   "label": "⦃K⁺ šíţéš fílléd~~~~~~⦄",
+   "measure": "potassium_sites",
+   "fact": "nak_occluded_ions"
+  }
+ ],
+ "facts": {
+  "nak_occluded_ions": {
+   "value": 2,
+   "unit": "count",
+   "measure": "potassium_sites",
+   "statement": "⦃Ţwó ŕúbídíúm íóñš, šţáñdíñg íñ fóŕ póţáššíúm, áŕé bóúñd íñ áñ óççlúdéd šţáţé íñ ţhé mémbŕáñé páŕţ óf ţhé α šúbúñíţ; éáçh çýçlé óf ÁŢP hýdŕólýšíš éxçháñgéš ţhŕéé Ñá⁺ fóŕ ţwó K⁺ áçŕóšš ţhé plášmá mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  },
+  "nak_pump_atp_share": {
+   "statement": "⦃Áţ ŕéšţ, ţhé Ñá⁺,K⁺-ÁŢPášé úšéš úp ábóúţ á ţhíŕd óf áll ţhé ÁŢP ţhé bódý mákéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+   }
+  },
+  "nak_subunits": {
+   "value": 3,
+   "unit": "count",
+   "measure": "pump_subunits",
+   "statement": "⦃Ţhé píg kídñéý Ñá⁺,K⁺-ÁŢPášé çŕýšţállízéd áš áñ α šúbúñíţ wíţh á β áñd á γ šúbúñíţ, whíçh šíţ ágáíñšţ íţš mémbŕáñé hélíçéš αM7/αM10 áñd αM9.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Morth JP, Pedersen BP, Toustrup-Jensen MS, Sørensen TL, Petersen J, Andersen JP, Vilsen B, Nissen P (2007) Crystal structure of the sodium-potassium pump. Nature 450:1043–1049.",
+    "doi": "10.1038/nature06419",
+    "pmid": 18075585
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "ion-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé íóñ šíţéš~~~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "many-parts",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óñé máçhíñé, máñý páŕţš~~~~~~~~~~⦄",
+   "text": "⦃Ţhé šódíúm–póţáššíúm púmp šíţš íñ ţhé óúţéŕ mémbŕáñé óf áñímál çéllš, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Íţš bíg α šúbúñíţ çŕóššéš ţhé mémbŕáñé wíţh íţš {membrane-domain} áñd háñgš ţhŕéé dómáíñš íñţó ţhé çéll: ţhé {nucleotide-domain}, ţhé {phosphorylation-domain} áñd ţhé {actuator-domain}. Ţhé šmáll {beta} áñd {gamma} šíţ béšídé íţš mémbŕáñé hélíçéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Áñ ópéñ çháññél çóññéçţš bóţh šídéš óf ţhé mémbŕáñé áţ óñçé. Wháţ ábóúţ á púmp?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Íţ íš ópéñ ţó bóţh šídéš ţóó, wíţh á móţóŕ ţó púšh ţhé íóñš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ íš ñévéŕ ópéñ ţó bóţh šídéš áţ óñçé~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ íš ópéñ ţó bóţh šídéš óñlý whílé ÁŢP íš bóúñd~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ háš ñó gáţéš áţ áll~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ñévéŕ bóţh áţ óñçé. Á púmp háš ţwó gáţéš, áñd óñé álwáýš šhúţš béfóŕé ţhé óţhéŕ ópéñš. Íf bóţh wéŕé ópéñ ţógéţhéŕ, íóñš wóúld ŕúšh báçk dówñ ţhéíŕ gŕádíéñţš áñd ţhé púmp'š wóŕk wóúld bé lóšţ. Íñ ţhíš šţŕúçţúŕé bóţh gáţéš áŕé šhúţ, wíţh ţwó K⁺ šţáñd-íñš lóçkéd íñšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "53a509eea5e8"
+   }
+  },
+  {
+   "id": "locked-in",
+   "view": "ion-slice",
+   "lod": 0,
+   "title": "⦃Ţwó íóñš, lóçkéd íñ~~~~~~~~⦄",
+   "text": "⦃Çúţ ţhŕóúgh ţhé íóñ šíţéš íñ ţhé míddlé óf ţhé mémbŕáñé. Ţwó {potassium-sites|Ŕb⁺ íóñš}, šţáñdíñg íñ fóŕ K⁺, áŕé héld ámóñg ţhé mémbŕáñé hélíçéš wíţh bóţh gáţéš šhúţ: ţhéŕé íš ñó ópéñ páţh ţó éíţhéŕ šídé. Ţhíš ţŕáppéd šţáţé çóméš béţwééñ píçkíñg K⁺ úp óúţšídé ţhé çéll áñd léţţíñg íţ gó íñšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "three-out-two-in",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Ţhŕéé óúţ, ţwó íñ~~~~~~~⦄",
+   "text": "⦃Éáçh çýçlé úšéš óñé ÁŢP. Ţhé {nucleotide-domain} bíñdš íţ, áñd íţš lášţ phóšpháţé íš páššéd ţó áñ ášpáŕţáţé íñ ţhé {phosphorylation-domain}, whéŕé á {phosphate-site} šíţš íñ ţhíš šţŕúçţúŕé. Ţhé púmp çháñgéš šhápé, çáŕŕíéš 3 Ñá⁺ óúţ áñd 2 K⁺ íñ, bóţh ágáíñšţ ţhéíŕ gŕádíéñţš, áñd ţhé {actuator-domain} ŕémóvéš ţhé phóšpháţé ţó šţáŕţ ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

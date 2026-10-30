@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "Acuaporina",
+ "subtitle": "El canal de agua de los glóbulos rojos y los riñones",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "transport",
+   "label": "Transporte"
+  }
+ ],
+ "wonder": {
+  "text": "Tus riñones filtran unos 170 litros de líquido de tu sangre cada día. La acuaporina-1 ayuda a devolver cerca del 70 % de esa agua.",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "Membranas de los glóbulos rojos · túbulos renales",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "Acuaporina vegetal",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal de potasio",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Glóbulos rojos humanos",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "una subunidad",
+   "short": null,
+   "note": "Más oscura: una de cuatro cadenas idénticas, cada una un canal de agua completo",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "otras subunidades",
+   "short": null,
+   "note": "Tres cadenas más, iguales a la más oscura",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "motivos NPA",
+   "short": "NPA",
+   "note": "Asparagina–prolina–alanina, dos veces en cada cadena: los dos bucles se encuentran en el centro del poro",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "filtro de selectividad",
+   "short": "filtro",
+   "note": "Phe56, His180, Cys189 y Arg195: el punto más estrecho del poro, de unos 3 Å",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "colas",
+   "short": null,
+   "note": "Los dos extremos de cada cadena quedan dentro de la célula",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "colesterol",
+   "short": null,
+   "note": "Un lípido de membrana apoyado en cada subunidad",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Subunidades",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "Poros de agua",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "Los riñones filtran unos 170 litros de orina primaria de la sangre cada 24 horas; en el primer tramo de los túbulos renales, cerca del 70 % de su agua vuelve a la sangre a través de la acuaporina-1.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "four-pores",
+   "label": "Corte a media membrana"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Corte a lo largo de dos poros"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Cuatro cadenas en la membrana",
+   "text": "La acuaporina-1 atraviesa la membrana de los glóbulos rojos y de las células del riñón, con el exterior de la célula arriba. Cuatro cadenas idénticas se alinean lado a lado: {subunit} se dibuja más oscura que las {other-subunits}. Los dos extremos de cada cadena, las {tails}, quedan dentro de la célula."
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "Cuatro poros, no uno",
+   "text": "Cortada por la mitad de la membrana y vista desde fuera de la célula: cada cadena tiene su propio poro estrecho, revestido donde se encuentran sus dos {npa-motifs}. Cada cadena es un canal de agua completo, así que una acuaporina son cuatro canales lado a lado."
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "En fila india",
+   "text": "Corte a lo largo de dos de los poros. Cada uno se estrecha en el {selectivity-filter} hasta unos 3 Å, apenas más ancho que una molécula de agua, así que el agua pasa en fila india. Más adentro, los {npa-motifs} se encuentran en el centro de la membrana. Este camino estrecho y bien revestido deja pasar el agua, pero no los iones, ni siquiera los protones (H⁺)."
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "¿Por qué un canal de agua?",
+   "text": "Las moléculas de agua pueden atravesar por sí solas una bicapa lipídica desnuda. Entonces, ¿por qué los glóbulos rojos y las células del riñón llenan sus membranas de acuaporina-1, con un poro en cada {subunit|subunidad}?",
+   "predict": {
+    "question": "El agua puede atravesar lentamente por sí sola una bicapa lipídica desnuda. ¿Qué cambia la acuaporina?",
+    "options": [
+     "Nada: solo mantiene unida la membrana",
+     "El agua pasa muchas veces más rápido, siempre a favor de su gradiente",
+     "Bombea agua hacia la célula, gastando ATP",
+     "El agua y los iones pasan juntos"
+    ],
+    "answer": 1,
+    "reveal": "Muchas veces más rápido. Vesículas lipídicas con acuaporina-1 purificada dejaron pasar el agua hasta 50 veces más rápido que el lípido desnudo, sin ATP: el agua sigue fluyendo por ósmosis, hacia el lado con más partículas disueltas. Los protones no pasaron.",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

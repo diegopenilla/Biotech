@@ -1,0 +1,209 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "aquaporin",
+ "number": 110,
+ "title": "Aquaporine",
+ "subtitle": "Le canal à eau des globules rouges et des reins",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Vos reins filtrent chaque jour environ 170 litres de liquide à partir de votre sang. L’aquaporine-1 aide à récupérer environ 70 % de cette eau.",
+  "fact": "aquaporin_kidney_water"
+ },
+ "habitat": "Membranes des globules rouges · tubules rénaux",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Cellule animale",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "plant-aquaporin",
+   "number": 220,
+   "title": "Aquaporine végétale",
+   "status": "locked"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal potassique",
+   "status": "available"
+  },
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hémoglobine",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Globules rouges humains",
+   "organism": "homo_sapiens",
+   "pdb": "7UZE",
+   "pack": "packs/aquaporin/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "une sous-unité",
+   "short": null,
+   "note": "Plus foncée : l’une des quatre chaînes identiques, chacune un canal à eau complet",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "autres sous-unités",
+   "short": null,
+   "note": "Trois autres chaînes, identiques à la plus foncée",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "npa-motifs",
+   "name": "motifs NPA",
+   "short": "NPA",
+   "note": "Asparagine–proline–alanine, deux fois par chaîne : les deux boucles se rejoignent au milieu du pore",
+   "label": true,
+   "color": "#e0663a"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "filtre de sélectivité",
+   "short": "filtre",
+   "note": "Phe56, His180, Cys189 et Arg195 : le point le plus étroit du pore, environ 3 Å de large",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "tails",
+   "name": "queues",
+   "short": null,
+   "note": "Les deux extrémités de chaque chaîne restent dans la cellule",
+   "label": true,
+   "color": "#bccfa6"
+  },
+  {
+   "id": "cholesterol",
+   "name": "cholestérol",
+   "short": null,
+   "note": "Un lipide membranaire appuyé contre chaque sous-unité",
+   "label": false,
+   "color": "#e6d79c"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Sous-unités",
+   "measure": "subunits"
+  },
+  {
+   "id": "water_pores",
+   "label": "Pores à eau",
+   "measure": "water_pores"
+  }
+ ],
+ "facts": {
+  "aquaporin_kidney_water": {
+   "statement": "Les reins filtrent environ 170 litres d’urine primitive à partir du sang toutes les 24 heures ; dans la première partie des tubules rénaux, environ 70 % de son eau retourne dans le sang par l’aquaporine-1.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "four-pores",
+   "label": "Coupe à mi-membrane"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Coupe le long de deux pores"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-chains",
+   "view": "side",
+   "lod": 0,
+   "title": "Quatre chaînes dans la membrane",
+   "text": "L’aquaporine-1 traverse la membrane des globules rouges et des cellules du rein, l’extérieur de la cellule en haut. Quatre chaînes identiques se tiennent côte à côte : {subunit} est dessinée plus foncée que les {other-subunits}. Les deux extrémités de chaque chaîne, les {tails}, restent dans la cellule."
+  },
+  {
+   "id": "four-pores",
+   "view": "four-pores",
+   "lod": 0,
+   "title": "Quatre pores, pas un seul",
+   "text": "Coupée au milieu de la membrane et vue de l’extérieur de la cellule : chaque chaîne a son propre pore étroit, bordé là où se rejoignent ses deux {npa-motifs}. Chaque chaîne est un canal à eau complet : une aquaporine, ce sont quatre canaux côte à côte."
+  },
+  {
+   "id": "single-file",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "En file indienne",
+   "text": "Coupe le long de deux des pores. Chacun se resserre au {selectivity-filter} jusqu’à environ 3 Å, à peine plus qu’une molécule d’eau : l’eau passe donc en file indienne. Plus loin, les {npa-motifs} se rejoignent au milieu de la membrane. Ce passage étroit, soigneusement bordé, laisse passer l’eau, mais pas les ions, pas même les protons (H⁺)."
+  },
+  {
+   "id": "why-a-channel",
+   "view": "side",
+   "lod": 0,
+   "title": "Pourquoi un canal à eau ?",
+   "text": "Les molécules d’eau peuvent traverser seules une bicouche lipidique nue. Alors pourquoi les globules rouges et les cellules du rein garnissent-ils leurs membranes d’aquaporine-1, avec un pore dans chaque {subunit|sous-unité} ?",
+   "predict": {
+    "question": "L’eau peut traverser lentement, seule, une bicouche lipidique nue. Que change l’aquaporine ?",
+    "options": [
+     "Rien : elle sert seulement à tenir la membrane",
+     "L’eau passe bien plus vite, toujours dans le sens de son gradient",
+     "Elle pompe l’eau dans la cellule en consommant de l’ATP",
+     "L’eau et les ions passent ensemble"
+    ],
+    "answer": 1,
+    "reveal": "Bien plus vite. Des vésicules lipidiques contenant de l’aquaporine-1 purifiée laissaient passer l’eau jusqu’à 50 fois plus vite que le lipide nu, sans ATP : l’eau s’écoule toujours par osmose, vers le côté le plus riche en particules dissoutes. Les protons, eux, ne passaient pas.",
+    "key": "403b7d69f806"
+   }
+  }
+ ]
+}

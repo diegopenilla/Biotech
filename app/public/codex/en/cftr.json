@@ -1,0 +1,219 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cftr",
+ "number": 113,
+ "title": "CFTR chloride channel",
+ "subtitle": "The chloride channel whose failure causes cystic fibrosis",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "In the 1989 study that found its gene, about 70% of cystic fibrosis mutations removed the same single amino acid.",
+  "fact": "cftr_delta_f508"
+ },
+ "habitat": "Outer membrane of cells lining the airways, gut and glands",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Sodium–potassium pump",
+   "status": "available"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Potassium channel",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human",
+   "organism": "homo_sapiens",
+   "pdb": "5UAK",
+   "pack": "packs/cftr/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tmd1",
+   "name": "membrane domain 1",
+   "short": "TMD1",
+   "note": "Six helices that cross the membrane (TM1–6), with the N-terminal lasso",
+   "label": true,
+   "color": "#4f86c2"
+  },
+  {
+   "id": "tmd2",
+   "name": "membrane domain 2",
+   "short": "TMD2",
+   "note": "Six more membrane helices (TM7–12); with domain 1 it lines the chloride pore",
+   "label": true,
+   "color": "#a8cbea"
+  },
+  {
+   "id": "nbd1",
+   "name": "nucleotide-binding domain 1",
+   "short": "NBD1",
+   "note": "Binds ATP; carries Phe508",
+   "label": true,
+   "color": "#e08a3c"
+  },
+  {
+   "id": "nbd2",
+   "name": "nucleotide-binding domain 2",
+   "short": "NBD2",
+   "note": "Binds ATP",
+   "label": true,
+   "color": "#f4c98d"
+  },
+  {
+   "id": "phe508",
+   "name": "Phe508",
+   "short": null,
+   "note": "Phenylalanine 508: deleting it (ΔF508) is the most common cause of cystic fibrosis",
+   "label": true,
+   "color": "#b5172b"
+  },
+  {
+   "id": "r-domain",
+   "name": "R domain",
+   "short": null,
+   "note": "Regulatory domain: only one helix of it is seen here, inside the pore's inner entrance",
+   "label": true,
+   "color": "#5fa34f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "r_helix",
+   "label": "R-domain helix in the pore",
+   "measure": "r_helix",
+   "fact": "cftr_r_helix"
+  }
+ ],
+ "facts": {
+  "cftr_delta_f508": {
+   "statement": "About 70% of the mutations in the cystic fibrosis patients studied were one and the same deletion of three base pairs, which removes the phenylalanine at position 508 of the CFTR protein.",
+   "source": {
+    "citation": "Kerem B, Rommens JM, Buchanan JA, Markiewicz D, Cox TK, Chakravarti A, Buchwald M, Tsui LC (1989) Identification of the cystic fibrosis gene: genetic analysis. Science 245:1073–1080.",
+    "doi": "10.1126/science.2570460",
+    "pmid": 2570460
+   }
+  },
+  "cftr_r_helix": {
+   "value": 1,
+   "unit": "count",
+   "measure": "r_helix",
+   "statement": "In dephosphorylated human CFTR without ATP, a helix of the R domain, unresolved before, is docked inside the intracellular vestibule, which keeps the channel from opening. CFTR is an ABC transporter that, uniquely, works as an ion channel.",
+   "source": {
+    "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
+    "doi": "10.1016/j.cell.2017.02.024",
+    "pmid": 28340353
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "from-inside",
+   "label": "From inside the cell"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Slice through the pore"
+  },
+  {
+   "id": "phe508-slice",
+   "label": "Slice through Phe508"
+  }
+ ],
+ "tour": [
+  {
+   "id": "channel-or-pump",
+   "view": "side",
+   "lod": 0,
+   "title": "Built like a pump",
+   "text": "CFTR sits in the outer membrane of cells lining the airways and gut, with the outside of the cell at the top. Two membrane domains, {tmd1} and {tmd2}, form a pore for chloride ions. Below them hang {nbd1} and {nbd2}, which bind ATP, as in its relatives, the ABC transporters: pumps that use ATP to move things uphill.",
+   "predict": {
+    "question": "CFTR binds and splits ATP, like a pump. What does it do with chloride ions?",
+    "options": [
+     "Pumps them against their gradient",
+     "Lets them flow down their gradient: ATP opens and closes a gate",
+     "Uses ATP to break them apart",
+     "Swaps each one for a sodium ion"
+    ],
+    "answer": 1,
+    "reveal": "It is a channel. In its relatives, ATP-driven shape changes pump substances uphill; in CFTR the same changes open and close a gate, and chloride flows down its electrochemical gradient. An open channel lets ions through far faster than a pump can move them.",
+    "key": "49ba1f1fe8be"
+   }
+  },
+  {
+   "id": "domains-apart",
+   "view": "from-inside",
+   "lod": 0,
+   "title": "Two ATP sites, apart",
+   "text": "Seen from inside the cell. This structure has no ATP, and {nbd1} and {nbd2} sit apart. When ATP binds, the two domains clamp together around it, and that motion is passed up to open the gate in the membrane."
+  },
+  {
+   "id": "plugged",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "A plug in the pore",
+   "text": "Cut down through the pore. With no phosphate groups added, a helix of the {r-domain} sits in the pore's inner entrance, between {tmd1|domain 1} and {tmd2|domain 2}, and the channel stays shut. A kinase (PKA) adds phosphates to the R domain, which frees the way for ATP to open the channel."
+  },
+  {
+   "id": "one-amino-acid",
+   "view": "phe508-slice",
+   "lod": 0,
+   "title": "One missing amino acid",
+   "text": "{phe508} sits on the surface of {nbd1}, where it touches a loop of {tmd2}. Deleting just this one amino acid (ΔF508) is the most common cause of cystic fibrosis: the protein folds badly, and the cell destroys most of it before it reaches the membrane, so too little chloride gets out."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "potassium-channel",
+ "number": 111,
+ "title": "Kaliumkanal",
+ "subtitle": "Eine Pore, die Kaliumionen durchlässt, aber kein Natrium",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membran"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Sein Filter holt ein K⁺-Ion aus dem Wasser, schleust es hindurch und gibt es in etwa zehn Nanosekunden wieder ans Wasser ab.",
+  "fact": "kcsa_conduction_time"
+ },
+ "habitat": "Zellmembran von Streptomyces lividans, einem Bodenbakterium",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Natrium-Kalium-Pumpe",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporin",
+   "status": "available"
+  },
+  {
+   "id": "sodium-channel",
+   "number": 250,
+   "title": "Natriumkanal",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "streptomyces",
+ "variants": [
+  {
+   "id": "streptomyces",
+   "label": "Streptomyces lividans (KcsA)",
+   "organism": "streptomyces_lividans",
+   "pdb": "1BL8",
+   "pack": "packs/potassium-channel/streptomyces/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit",
+   "name": "eine Untereinheit",
+   "short": null,
+   "note": "Dunkler gezeichnet: eine von vier gleichen Ketten",
+   "label": true,
+   "color": "#3b74ad"
+  },
+  {
+   "id": "other-subunits",
+   "name": "andere Untereinheiten",
+   "short": null,
+   "note": "Drei weitere Ketten, genau wie die dunklere",
+   "label": true,
+   "color": "#9fc4e2"
+  },
+  {
+   "id": "selectivity-filter",
+   "name": "Selektivitätsfilter",
+   "short": "Filter",
+   "note": "Thr-Val-Gly-Tyr-Gly aus jeder Kette: Die Sauerstoffatome ihres Rückgrats kleiden die engste Stelle der Pore aus",
+   "label": true,
+   "color": "#f2b134"
+  },
+  {
+   "id": "gate",
+   "name": "Tor",
+   "short": null,
+   "note": "Wo sich die vier inneren Helices kreuzen, nahe der Zellinnenseite: in dieser Struktur geschlossen",
+   "label": true,
+   "color": "#5aa36b"
+  },
+  {
+   "id": "potassium",
+   "name": "K⁺-Ionen",
+   "short": null,
+   "note": "Drei Plätze im Filter; meist sind zwei gleichzeitig besetzt, mit Wasser dazwischen",
+   "label": true,
+   "color": "#7b4fb5"
+  }
+ ],
+ "groups": [
+  {
+   "id": "subunits",
+   "parts": [
+    "subunit",
+    "other-subunits"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Breite",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "subunits",
+   "label": "Untereinheiten",
+   "measure": "kcsa_subunits",
+   "fact": "kcsa_four_subunits"
+  }
+ ],
+ "facts": {
+  "kcsa_conduction_time": {
+   "statement": "Der K⁺-Selektivitätsfilter nimmt einem K⁺-Ion sein Wasser, schleust es hindurch und gibt ihm sein Wasser in etwa zehn Nanosekunden zurück, nahezu so schnell, wie Diffusion es erlaubt.",
+   "source": {
+    "citation": "Morais-Cabral JH, Zhou Y, MacKinnon R (2001) Energetic optimization of ion conduction rate by the K+ selectivity filter. Nature 414:37–42.",
+    "doi": "10.1038/35102000",
+    "pmid": 11689935
+   }
+  },
+  "kcsa_four_subunits": {
+   "value": 4,
+   "unit": "count",
+   "measure": "kcsa_subunits",
+   "statement": "Im Kaliumkanal KcsA bilden vier gleiche Untereinheiten ein umgedrehtes Tipi, einen Kegel, der den Selektivitätsfilter am äußeren Ende der Pore hält; der Filter ist nur 12 Å lang und mit Carbonyl-Sauerstoffatomen der Hauptkette ausgekleidet.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "top",
+   "label": "Von außerhalb der Zelle"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Schnitt durch die Pore"
+  }
+ ],
+ "tour": [
+  {
+   "id": "four-subunits",
+   "view": "side",
+   "lod": 0,
+   "title": "Vier Untereinheiten, eine Pore",
+   "text": "Dieser Kaliumkanal stammt aus einem Bodenbakterium, und seine Pore ähnelt sehr denen in deinen Nervenzellen. Vier gleiche Ketten, {subunit} dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}, neigen sich wie ein umgedrehter Kegel um eine einzige Pore zusammen, die Außenseite der Zelle oben. Irgendwo im Inneren muss die Pore Kalium von Natrium unterscheiden.",
+   "predict": {
+    "question": "Ein Natriumion (Na⁺) ist kleiner als ein Kaliumion (K⁺). Welches kommt leichter durch diesen Kanal?",
+    "options": [
+     "Na⁺, weil es kleiner ist",
+     "K⁺",
+     "Beide gleich: Die Pore ist nur ein Loch",
+     "Keines: Ionen brauchen eine Pumpe, um hindurchzukommen"
+    ],
+    "answer": 1,
+    "reveal": "K⁺. Der Filter wird genau in der richtigen Weite offen gehalten: Seine Sauerstoffatome ersetzen das Wasser, das ein K⁺-Ion umgibt, sodass das K⁺ sein Wasser zurücklassen und hindurchschlüpfen kann. Das kleinere Na⁺ passt nicht gut zwischen diese Sauerstoffatome und bleibt draußen im Wasser.",
+    "key": "c300969fda12"
+   }
+  },
+  {
+   "id": "down-the-pore",
+   "view": "top",
+   "lod": 0,
+   "title": "Blick in die Pore",
+   "text": "Von außerhalb der Zelle gesehen trägt jede Kette ein Stück zum {selectivity-filter} bei, und die vier Stücke treffen sich in der Mitte und bilden die engste Stelle der Pore. Tief in der Mitte sitzt ein {potassium|K⁺-Ion}."
+  },
+  {
+   "id": "inside-the-filter",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Im Filter",
+   "text": "Durch die Pore geschnitten, ohne die vordere Kette. Der {selectivity-filter} ist nur 12 Å lang und mit den Sauerstoffatomen des Rückgrats jeder Kette ausgekleidet. Die {potassium|K⁺-Ionen} ziehen zu zweit hindurch, mit einem Wassermolekül dazwischen, und jedes schiebt das vordere an."
+  },
+  {
+   "id": "the-gate",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Ein Hohlraum und ein Tor",
+   "text": "Unter dem Filter weitet sich die Pore zu einem wassergefüllten Hohlraum in der Mitte der Membran. An seinem inneren Ende kreuzen sich die vier inneren Helices: das {gate}. In dieser Struktur ist es geschlossen, zu eng für ein Ion mit seiner Hülle aus Wasser. Signale öffnen solche Tore und lassen K⁺ aus der Zelle strömen."
+  }
+ ]
+}

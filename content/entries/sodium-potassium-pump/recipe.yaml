@@ -1,0 +1,62 @@
+# Pipeline recipe: how source structures become packs for this entry.
+
+entry: sodium-potassium-pump
+
+variants:
+  # Pig kidney Na⁺,K⁺-ATPase (Morth et al. 2007, 3.5 Å), E2 state with MgF₄²⁻ standing in for
+  # the phosphate and Rb⁺ for K⁺. Two pumps are deposited (A/B/G and C/D/H); keep the first.
+  # Only the β subunit's membrane helix (28–73) is modelled; its outer domain is not.
+  - { id: pig, pdb: 3B8E, organism: sus_scrofa, lineage: eukaryotic, chains: [A, B, G] }
+
+roles:
+  - { entity: 'subunit alpha', role: pump_membrane_domain }
+  - { entity: 'subunit beta', role: pump_beta }
+  - { entity: 'gamma subunit', role: pump_gamma }
+  - { ligand: [RB], role: potassium_ion }
+  - { ligand: [MF4], role: phosphate_mimic }
+  - { ligand: [MG], role: ion }
+  - { ligand: [PC1], role: lipid }
+
+# α-subunit domains from CATH (3b8eA01–A04): actuator 19–70 + 150–269, membrane 87–140 +
+# 270–363 + 749–1016, phosphorylation 364–376 + 588–748 (Asp369 carries the MgF₄²⁻),
+# nucleotide-binding 377–587. The linkers CATH leaves out go by height in the membrane
+# (OPM): 71–78 and 146–149 lie in the cytoplasm, 79–86 and 141–145 at the membrane surface.
+# Rb⁺ 2003 and 2004 sit in the two K⁺ sites among M4, M5 and M6; Rb⁺ 2005 sits by Asp740.
+parts:
+  - { id: membrane-domain,
+      any: [{ roles: [pump_membrane_domain], residues: [79, 145] }, { roles: [pump_membrane_domain], residues: [270, 363] },
+            { roles: [pump_membrane_domain], residues: [749, 1016] }] }
+  - { id: nucleotide-domain, role: pump_nucleotide_domain, roles: [pump_membrane_domain], residues: [377, 587] }
+  - { id: phosphorylation-domain, role: pump_phosphorylation_domain,
+      any: [{ roles: [pump_membrane_domain], residues: [364, 376] }, { roles: [pump_membrane_domain], residues: [588, 748] }] }
+  - { id: actuator-domain, role: pump_actuator_domain,
+      any: [{ roles: [pump_membrane_domain], residues: [1, 78] }, { roles: [pump_membrane_domain], residues: [146, 269] }] }
+  - { id: beta, roles: [pump_beta] }
+  - { id: gamma, roles: [pump_gamma] }
+  - { id: potassium-sites, roles: [potassium_ion], residues: [2003, 2004] }
+  - { id: phosphate-site, roles: [phosphate_mimic] }
+  - { id: other-ions, role: ion, any: [{ roles: [potassium_ion], residues: [2005, 2005] }, { roles: [ion] }] }
+  - { id: lipid, roles: [lipid] }
+groups:
+  - { id: alpha, parts: [membrane-domain, nucleotide-domain, phosphorylation-domain, actuator-domain] }
+
+# Origin at the centroid; +Y is the membrane normal, towards the outside of the cell. The
+# centroids below give it within 3° of the OPM orientation of 3B8E (P domain → the rest).
+frame:
+  strategy: principal
+  up_from: [phosphorylation-domain]
+  up_toward: [actuator-domain, membrane-domain, beta, gamma]
+
+measures:
+  pump_subunits: { count_instances: [membrane-domain, beta, gamma] }
+  potassium_sites: { count_instances: potassium-sites }
+  ion_sites_y: { centroid_y: [potassium-sites] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # A vertical cut along both Rb⁺ (at x, z = −11.5, −3.0 and −9.7, −6.3): the normal is level
+  # and at right angles to the line between them, which puts both at 11.54 Å along it; the
+  # plane sits just beyond, at 11.9, so neither ion is cut away.
+  - { id: ion-slice, label: "Slice through the ion sites", kind: slice, normal: [-0.880, 0, -0.475], through: { y: 11.9 }, depth: 16 }
+
+orbit: { steps: 8 }

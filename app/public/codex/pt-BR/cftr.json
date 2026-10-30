@@ -1,0 +1,219 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cftr",
+ "number": 113,
+ "title": "Canal de cloreto CFTR",
+ "subtitle": "O canal de cloreto cuja falha causa a fibrose cística",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrana"
+  },
+  {
+   "id": "transport",
+   "label": "Transporte"
+  }
+ ],
+ "wonder": {
+  "text": "No estudo de 1989 que encontrou o seu gene, cerca de 70% das mutações da fibrose cística removiam um mesmo aminoácido.",
+  "fact": "cftr_delta_f508"
+ },
+ "habitat": "Membrana externa das células que revestem as vias aéreas, o intestino e as glândulas",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Célula animal",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Bomba de sódio e potássio",
+   "status": "available"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal de potássio",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humano",
+   "organism": "homo_sapiens",
+   "pdb": "5UAK",
+   "pack": "packs/cftr/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tmd1",
+   "name": "domínio de membrana 1",
+   "short": "TMD1",
+   "note": "Seis hélices que atravessam a membrana (TM1–6), com o laço N-terminal",
+   "label": true,
+   "color": "#4f86c2"
+  },
+  {
+   "id": "tmd2",
+   "name": "domínio de membrana 2",
+   "short": "TMD2",
+   "note": "Mais seis hélices de membrana (TM7–12); com o domínio 1, reveste o poro do cloreto",
+   "label": true,
+   "color": "#a8cbea"
+  },
+  {
+   "id": "nbd1",
+   "name": "domínio de ligação a nucleotídeos 1",
+   "short": "NBD1",
+   "note": "Liga ATP; contém a Phe508",
+   "label": true,
+   "color": "#e08a3c"
+  },
+  {
+   "id": "nbd2",
+   "name": "domínio de ligação a nucleotídeos 2",
+   "short": "NBD2",
+   "note": "Liga ATP",
+   "label": true,
+   "color": "#f4c98d"
+  },
+  {
+   "id": "phe508",
+   "name": "Phe508",
+   "short": null,
+   "note": "Fenilalanina 508: sua deleção (ΔF508) é a causa mais comum da fibrose cística",
+   "label": true,
+   "color": "#b5172b"
+  },
+  {
+   "id": "r-domain",
+   "name": "domínio R",
+   "short": null,
+   "note": "Domínio regulador: aqui só se vê uma de suas hélices, dentro da entrada interna do poro",
+   "label": true,
+   "color": "#5fa34f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "r_helix",
+   "label": "Hélice do domínio R no poro",
+   "measure": "r_helix",
+   "fact": "cftr_r_helix"
+  }
+ ],
+ "facts": {
+  "cftr_delta_f508": {
+   "statement": "Cerca de 70% das mutações nos pacientes com fibrose cística estudados eram uma mesma deleção de três pares de bases, que remove a fenilalanina da posição 508 da proteína CFTR.",
+   "source": {
+    "citation": "Kerem B, Rommens JM, Buchanan JA, Markiewicz D, Cox TK, Chakravarti A, Buchwald M, Tsui LC (1989) Identification of the cystic fibrosis gene: genetic analysis. Science 245:1073–1080.",
+    "doi": "10.1126/science.2570460",
+    "pmid": 2570460
+   }
+  },
+  "cftr_r_helix": {
+   "value": 1,
+   "unit": "count",
+   "measure": "r_helix",
+   "statement": "No CFTR humano desfosforilado e sem ATP, uma hélice do domínio R, até então não resolvida, está encaixada dentro do vestíbulo intracelular, o que impede o canal de se abrir. O CFTR é um transportador ABC que, de forma única, funciona como canal iônico.",
+   "source": {
+    "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
+    "doi": "10.1016/j.cell.2017.02.024",
+    "pmid": 28340353
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "from-inside",
+   "label": "De dentro da célula"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Corte através do poro"
+  },
+  {
+   "id": "phe508-slice",
+   "label": "Corte pela Phe508"
+  }
+ ],
+ "tour": [
+  {
+   "id": "channel-or-pump",
+   "view": "side",
+   "lod": 0,
+   "title": "Construído como uma bomba",
+   "text": "O CFTR fica na membrana externa das células que revestem as vias aéreas e o intestino, com o lado de fora da célula no alto. Dois domínios de membrana, o {tmd1} e o {tmd2}, formam um poro para íons cloreto. Abaixo deles ficam pendurados o {nbd1} e o {nbd2}, que ligam ATP, como nos seus parentes, os transportadores ABC: bombas que usam ATP para mover substâncias contra o gradiente.",
+   "predict": {
+    "question": "O CFTR liga e quebra ATP, como uma bomba. O que ele faz com os íons cloreto?",
+    "options": [
+     "Bombeia-os contra o seu gradiente",
+     "Deixa-os fluir a favor do seu gradiente: o ATP abre e fecha uma comporta",
+     "Usa o ATP para quebrá-los",
+     "Troca cada um por um íon sódio"
+    ],
+    "answer": 1,
+    "reveal": "É um canal. Nos seus parentes, as mudanças de forma movidas pelo ATP bombeiam substâncias contra o gradiente; no CFTR, essas mesmas mudanças abrem e fecham uma comporta, e o cloreto flui a favor do seu gradiente eletroquímico. Um canal aberto deixa os íons passarem muito mais depressa do que uma bomba consegue movê-los.",
+    "key": "49ba1f1fe8be"
+   }
+  },
+  {
+   "id": "domains-apart",
+   "view": "from-inside",
+   "lod": 0,
+   "title": "Dois sítios de ATP, separados",
+   "text": "Visto de dentro da célula. Esta estrutura não tem ATP, e o {nbd1} e o {nbd2} estão separados. Quando o ATP se liga, os dois domínios se fecham em volta dele como uma pinça, e esse movimento é transmitido para cima e abre a comporta na membrana."
+  },
+  {
+   "id": "plugged",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Uma rolha no poro",
+   "text": "Corte ao longo do poro. Sem grupos fosfato adicionados, uma hélice do {r-domain} fica na entrada interna do poro, entre o {tmd1|domínio 1} e o {tmd2|domínio 2}, e o canal continua fechado. Uma quinase (a PKA) adiciona fosfatos ao domínio R, o que libera o caminho para o ATP abrir o canal."
+  },
+  {
+   "id": "one-amino-acid",
+   "view": "phe508-slice",
+   "lod": 0,
+   "title": "Um aminoácido a menos",
+   "text": "A {phe508} fica na superfície do {nbd1}, onde toca uma alça do {tmd2}. Remover só este aminoácido (ΔF508) é a causa mais comum da fibrose cística: a proteína se dobra mal, e a célula destrói a maior parte dela antes que chegue à membrana, então sai pouco cloreto."
+  }
+ ]
+}

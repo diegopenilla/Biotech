@@ -1,0 +1,68 @@
+title: CFTR-Chloridkanal
+subtitle: Der Chloridkanal, dessen Ausfall Mukoviszidose verursacht
+habitat: Äußere Membran der Zellen, die Atemwege, Darm und Drüsen auskleiden
+wonder:
+  text: In der Studie von 1989, die sein Gen fand, fehlte bei etwa 70 % der Mukoviszidose-Mutationen dieselbe einzelne Aminosäure.
+variants:
+  human:
+    label: Mensch
+views:
+  side:
+    label: Seitenansicht
+  from-inside:
+    label: Von innerhalb der Zelle
+  pore-slice:
+    label: Schnitt durch die Pore
+  phe508-slice:
+    label: Schnitt durch Phe508
+parts:
+  tmd1:
+    name: Membrandomäne 1
+    short: TMD1
+    note: Sechs Helices, die die Membran durchqueren (TM1–6), dazu das N-terminale Lasso
+  tmd2:
+    name: Membrandomäne 2
+    short: TMD2
+    note: Sechs weitere Membranhelices (TM7–12); zusammen mit Domäne 1 kleidet sie die Chloridpore aus
+  nbd1:
+    name: Nukleotidbindungsdomäne 1
+    short: NBD1
+    note: Bindet ATP; trägt Phe508
+  nbd2:
+    name: Nukleotidbindungsdomäne 2
+    short: NBD2
+    note: Bindet ATP
+  r-domain:
+    name: R-Domäne
+    note: 'Regulatorische Domäne: Hier ist nur eine ihrer Helices zu sehen, im inneren Eingang der Pore'
+  phe508:
+    name: Phe508
+    note: 'Phenylalanin 508: Sein Fehlen (ΔF508) ist die häufigste Ursache der Mukoviszidose'
+stats:
+  height:
+    label: Höhe
+  width:
+    label: Breite
+  r_helix:
+    label: Helix der R-Domäne in der Pore
+tour:
+  channel-or-pump:
+    title: Gebaut wie eine Pumpe
+    text: 'CFTR sitzt in der äußeren Membran der Zellen, die Atemwege und Darm auskleiden, die Außenseite der Zelle oben. Zwei Membrandomänen, {tmd1} und {tmd2}, bilden eine Pore für Chloridionen. Darunter hängen {nbd1} und {nbd2}, die ATP binden, wie bei seinen Verwandten, den ABC-Transportern: Pumpen, die mit ATP Stoffe gegen ihr Gefälle befördern.'
+    predict:
+      question: CFTR bindet und spaltet ATP, wie eine Pumpe. Was macht es mit Chloridionen?
+      options:
+      - Es pumpt sie gegen ihr Gefälle
+      - 'Es lässt sie ihrem Gefälle folgend fließen: ATP öffnet und schließt ein Tor'
+      - Es spaltet sie mithilfe von ATP
+      - Es tauscht jedes gegen ein Natriumion
+      reveal: Es ist ein Kanal. Bei seinen Verwandten pumpen die von ATP angetriebenen Formänderungen Stoffe gegen ihr Gefälle; bei CFTR öffnen und schließen dieselben Änderungen ein Tor, und Chlorid fließt seinem elektrochemischen Gefälle folgend. Ein offener Kanal lässt Ionen viel schneller durch, als eine Pumpe sie bewegen kann.
+  domains-apart:
+    title: Zwei ATP-Stellen, getrennt
+    text: Von innerhalb der Zelle gesehen. Diese Struktur hat kein ATP, und {nbd1} und {nbd2} liegen getrennt. Bindet ATP, schließen sich die beiden Domänen wie eine Zange darum, und diese Bewegung wird nach oben weitergegeben und öffnet das Tor in der Membran.
+  plugged:
+    title: Ein Pfropfen in der Pore
+    text: Längs durch die Pore geschnitten. Ohne angehängte Phosphatgruppen sitzt eine Helix der {r-domain} im inneren Eingang der Pore, zwischen {tmd1|Domäne 1} und {tmd2|Domäne 2}, und der Kanal bleibt geschlossen. Eine Kinase (PKA) hängt Phosphate an die R-Domäne und macht so den Weg frei, damit ATP den Kanal öffnen kann.
+  one-amino-acid:
+    title: Eine fehlende Aminosäure
+    text: '{phe508} liegt an der Oberfläche der {nbd1}, wo es eine Schleife der {tmd2} berührt. Fehlt nur diese eine Aminosäure (ΔF508), ist das die häufigste Ursache der Mukoviszidose: Das Protein faltet sich schlecht, und die Zelle baut das meiste davon ab, bevor es die Membran erreicht, sodass zu wenig Chlorid hinausgelangt.'
