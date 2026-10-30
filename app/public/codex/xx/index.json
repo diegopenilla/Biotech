@@ -207,6 +207,11 @@
    "palette.labels.peptide_antigen",
    "palette.labels.tcr_alpha",
    "palette.labels.tcr_beta",
+   "palette.labels.c3_beta",
+   "palette.labels.c3_alpha",
+   "palette.labels.c3a",
+   "palette.labels.c3_ted",
+   "palette.labels.c3_thioester",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -355,7 +360,12 @@
    "b2_microglobulin": "#b79fd6",
    "peptide_antigen": "#f07f2a",
    "tcr_alpha": "#e3c27a",
-   "tcr_beta": "#5f7fc4"
+   "tcr_beta": "#5f7fc4",
+   "c3_beta": "#8fb3d9",
+   "c3_alpha": "#dcb9a4",
+   "c3a": "#b5446e",
+   "c3_ted": "#3d9970",
+   "c3_thioester": "#ffd23f"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -414,7 +424,12 @@
    "b2_microglobulin": "⦃β2-míçŕóglóbúlíñ~~~~~~~⦄",
    "peptide_antigen": "⦃Pŕéšéñţéd pépţídé~~~~~~~⦄",
    "tcr_alpha": "⦃Ţ-çéll ŕéçépţóŕ α çháíñ~~~~~~~~~~⦄",
-   "tcr_beta": "⦃Ţ-çéll ŕéçépţóŕ β çháíñ~~~~~~~~~~⦄"
+   "tcr_beta": "⦃Ţ-çéll ŕéçépţóŕ β çháíñ~~~~~~~~~~⦄",
+   "c3_beta": "⦃Çómpléméñţ Ç3 β çháíñ~~~~~~~~~⦄",
+   "c3_alpha": "⦃Çómpléméñţ Ç3 α çháíñ~~~~~~~~~⦄",
+   "c3a": "⦃Ç3á (áñáphýláţóxíñ dómáíñ)~~~~~~~~~~~⦄",
+   "c3_ted": "⦃Ţhíóéšţéŕ-çóñţáíñíñg dómáíñ (ŢÉD)~~~~~~~~~~~~~~⦄",
+   "c3_thioester": "⦃Ţhíóéšţéŕ bóñd (Çýš988–Glñ991)~~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1825,7 +1840,7 @@
    "id": "complement-c3",
    "number": 233,
    "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1836,7 +1851,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/complement-c3/human/ink/front.svg"
   },
   {
    "id": "insulin",

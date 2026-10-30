@@ -1,0 +1,77 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: complement-c3
+title: "Complement C3"
+subtitle: "A blood protein that, once cut, sticks to germs and marks them"
+types: [immunity, protein-structure]
+wonder:
+  text: "This one protein folds into thirteen domains and keeps a reactive chemical bond hidden inside, guarded twice over against water."
+  fact: c3_thirteen_domains
+habitat: "Blood plasma · made mostly by the liver"
+related: [antibody, mhc-class-i, t-cell-receptor]
+
+default_variant: human
+variants:
+  human: { label: "Human C3, from blood plasma" }
+
+parts:
+  beta-chain: { name: "β chain", note: "The smaller of C3's two chains, folded into a ring of domains" }
+  alpha-chain: { name: "α chain", note: "The larger chain; it changes shape when C3 is switched on" }
+  c3a: { name: "C3a", note: "The small piece cut off when C3 is switched on; it helps trigger inflammation" }
+  ted: { name: "thioester domain", short: "TED", term: thioester-domain,
+         note: "Carries the thioester; in switched-on C3 it swings out to meet a surface" }
+  thioester: { name: "thioester bond", short: "thioester", note: "A reactive link between a cysteine and a glutamine (Cys988–Gln991)" }
+  sugars: { name: "sugar chains", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Width", measure: width, unit: nm }
+  - { label: "Chains", measure: chains }
+
+default_view: front
+tour:
+  - id: waiting-in-the-blood
+    view: front
+    lod: 0
+    title: "Waiting in the blood"
+    text: >-
+      C3 is a large protein that drifts through your blood, switched off. Its
+      two chains, the {beta-chain} and the {alpha-chain}, fold into thirteen
+      domains. On one side sits the {ted|thioester domain}, which hides a
+      reactive bond inside. C3 is the protein at which all the routes of the
+      complement system meet.
+  - id: cut-to-switch-on
+    view: back
+    lod: 0
+    title: "Cut to switch on"
+    text: >-
+      When complement is triggered, an enzyme cuts the small {c3a} piece off
+      the α chain. C3a drifts away and helps stir up inflammation, the
+      swelling and redness around an infection. The rest, now called C3b,
+      changes shape: its α chain rearranges and the {ted|thioester domain}
+      swings out.
+  - id: a-hidden-bond
+    view: thioester-cut
+    lod: 0
+    title: "A hidden bond"
+    text: >-
+      Cut open at the {thioester}: this reactive link between a cysteine and
+      a glutamine of the {ted|thioester domain} is tucked against the rest of
+      the protein, where water cannot easily reach it. Once C3b has swung it
+      out, the bond reacts with the nearest surface and fixes C3b to it.
+      White blood cells then recognize the tagged surface and swallow it.
+    predict:
+      question: "Activated C3b sticks to whatever surface is nearest. How do your own cells avoid being marked and destroyed?"
+      options:
+        - "C3b recognizes bacteria and never touches human cells"
+        - "C3b does land on your cells too, but proteins on your cells quickly switch it off"
+        - "Your cells are coated in antibodies that block it"
+        - "Human cells have no surface groups it can bond to"
+      answer: 1
+      reveal: >-
+        C3b is not choosy: its thioester reacts with whatever lies nearest,
+        including your own cells. What protects you is a set of regulator
+        proteins on your cells and in your blood that break down or switch
+        off C3b on human surfaces. Most germs lack these protectors, so C3b
+        builds up on them instead.

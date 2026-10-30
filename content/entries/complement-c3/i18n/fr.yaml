@@ -1,0 +1,60 @@
+title: Protéine C3 du complément
+subtitle: Une protéine du sang qui, une fois coupée, se colle aux microbes et les marque
+habitat: Plasma sanguin · fabriquée surtout par le foie
+wonder:
+  text: Cette seule protéine se replie en treize domaines et garde à l’intérieur une liaison chimique réactive, doublement protégée de l’eau.
+variants:
+  human:
+    label: C3 humaine, issue du plasma sanguin
+views:
+  front:
+    label: De face
+  back:
+    label: De dos
+  thioester-cut:
+    label: Coupe au thioester
+parts:
+  beta-chain:
+    name: chaîne β
+    note: La plus petite des deux chaînes de C3, repliée en un anneau de domaines
+  alpha-chain:
+    name: chaîne α
+    note: La plus grande chaîne ; elle change de forme quand C3 est activée
+  c3a:
+    name: C3a
+    note: Le petit fragment coupé quand C3 est activée ; il aide à déclencher l’inflammation
+  ted:
+    name: domaine thioester
+    short: TED
+    note: Porte le thioester ; dans C3 activée, il pivote vers l’extérieur pour rencontrer une surface
+  thioester:
+    name: liaison thioester
+    short: thioester
+    note: Une liaison réactive entre une cystéine et une glutamine (Cys988–Gln991)
+  sugars:
+    name: chaînes de sucres
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+  chains:
+    label: Chaînes
+tour:
+  waiting-in-the-blood:
+    title: En attente dans le sang
+    text: C3 est une grosse protéine qui circule dans ton sang, au repos. Ses deux chaînes, la {beta-chain} et la {alpha-chain}, se replient en treize domaines. D’un côté se trouve le {ted|domaine thioester}, qui cache une liaison réactive. C3 est la protéine où se rejoignent toutes les voies du système du complément.
+  cut-to-switch-on:
+    title: Coupée pour s’activer
+    text: 'Quand le complément est déclenché, une enzyme coupe le petit fragment {c3a} de la chaîne α. C3a s’éloigne et aide à provoquer l’inflammation, le gonflement et la rougeur autour d’une infection. Le reste, appelé désormais C3b, change de forme : sa chaîne α se réarrange et le {ted|domaine thioester} pivote vers l’extérieur.'
+  a-hidden-bond:
+    title: Une liaison cachée
+    text: 'Coupée au niveau de la {thioester} : cette liaison réactive entre une cystéine et une glutamine du {ted|domaine thioester} est blottie contre le reste de la protéine, là où l’eau a du mal à l’atteindre. Une fois que C3b l’a fait pivoter vers l’extérieur, la liaison réagit avec la surface la plus proche et y fixe C3b. Les globules blancs reconnaissent alors la surface marquée et l’avalent.'
+    predict:
+      question: C3b activée se colle à la surface la plus proche. Comment tes propres cellules évitent-elles d’être marquées et détruites ?
+      options:
+      - C3b reconnaît les bactéries et ne touche jamais les cellules humaines
+      - C3b se pose aussi sur tes cellules, mais des protéines de tes cellules la désactivent vite
+      - Tes cellules sont couvertes d’anticorps qui la bloquent
+      - Les cellules humaines n’ont pas de groupes en surface auxquels elle peut se lier
+      reveal: 'C3b ne choisit pas : son thioester réagit avec ce qui est le plus proche, y compris tes propres cellules. Ce qui te protège, c’est un ensemble de protéines régulatrices, sur tes cellules et dans ton sang, qui dégradent ou désactivent C3b sur les surfaces humaines. La plupart des microbes n’ont pas ces protecteurs : C3b s’accumule donc sur eux.'

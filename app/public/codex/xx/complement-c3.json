@@ -1,0 +1,232 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.immunity.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.front.label",
+   "views.back.label",
+   "views.thioester-cut.label",
+   "parts.beta-chain.name",
+   "parts.beta-chain.note",
+   "parts.alpha-chain.name",
+   "parts.alpha-chain.note",
+   "parts.c3a.name",
+   "parts.c3a.note",
+   "parts.ted.name",
+   "parts.ted.short",
+   "parts.ted.note",
+   "parts.thioester.name",
+   "parts.thioester.short",
+   "parts.thioester.note",
+   "parts.sugars.name",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.chains.label",
+   "tour.waiting-in-the-blood.title",
+   "tour.waiting-in-the-blood.text",
+   "tour.cut-to-switch-on.title",
+   "tour.cut-to-switch-on.text",
+   "tour.a-hidden-bond.title",
+   "tour.a-hidden-bond.text",
+   "tour.a-hidden-bond.predict.question",
+   "tour.a-hidden-bond.predict.options.0",
+   "tour.a-hidden-bond.predict.options.1",
+   "tour.a-hidden-bond.predict.options.2",
+   "tour.a-hidden-bond.predict.options.3",
+   "tour.a-hidden-bond.predict.reveal",
+   "facts.c3_thirteen_domains.statement",
+   "related.antibody.title",
+   "related.mhc-class-i.title",
+   "related.t-cell-receptor.title"
+  ]
+ },
+ "id": "complement-c3",
+ "number": 233,
+ "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
+ "subtitle": "⦃Á blóód pŕóţéíñ ţháţ, óñçé çúţ, šţíçkš ţó géŕmš áñd máŕkš ţhém~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "⦃Ímmúñé šýšţém~~~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Ţhíš óñé pŕóţéíñ fóldš íñţó ţhíŕţééñ dómáíñš áñd kéépš á ŕéáçţívé çhémíçál bóñd híddéñ íñšídé, gúáŕdéd ţwíçé óvéŕ ágáíñšţ wáţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "c3_thirteen_domains"
+ },
+ "habitat": "⦃Blóód plášmá · mádé móšţlý bý ţhé lívéŕ~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "⦃Áñţíbódý~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "⦃MHÇ çlášš Í~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ Ç3, fŕóm blóód plášmá~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "2A73",
+   "pack": "packs/complement-c3/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "beta-chain",
+   "name": "⦃β çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šmálléŕ óf Ç3'š ţwó çháíñš, fóldéd íñţó á ŕíñg óf dómáíñš~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#8fb3d9"
+  },
+  {
+   "id": "alpha-chain",
+   "name": "⦃α çháíñ~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé láŕgéŕ çháíñ; íţ çháñgéš šhápé whéñ Ç3 íš šwíţçhéd óñ~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#dcb9a4"
+  },
+  {
+   "id": "c3a",
+   "name": "⦃Ç3á~~⦄",
+   "short": null,
+   "note": "⦃Ţhé šmáll píéçé çúţ óff whéñ Ç3 íš šwíţçhéd óñ; íţ hélpš ţŕíggéŕ íñflámmáţíóñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b5446e"
+  },
+  {
+   "id": "ted",
+   "name": "⦃ţhíóéšţéŕ dómáíñ~~~~~~~⦄",
+   "short": "⦃ŢÉD~~⦄",
+   "note": "⦃Çáŕŕíéš ţhé ţhíóéšţéŕ; íñ šwíţçhéd-óñ Ç3 íţ šwíñgš óúţ ţó mééţ á šúŕfáçé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#3d9970"
+  },
+  {
+   "id": "thioester",
+   "name": "⦃ţhíóéšţéŕ bóñd~~~~~~⦄",
+   "short": "⦃ţhíóéšţéŕ~~~~⦄",
+   "note": "⦃Á ŕéáçţívé líñk béţwééñ á çýšţéíñé áñd á glúţámíñé (Çýš988–Glñ991)~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#ffd23f"
+  },
+  {
+   "id": "sugars",
+   "name": "⦃šúgáŕ çháíñš~~~~~⦄",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "⦃Çháíñš~~~⦄",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "c3_thirteen_domains": {
+   "statement": "⦃Ñáţívé húmáñ çómpléméñţ Ç3 (1,641 ŕéšídúéš) fóldš íñţó ţhíŕţééñ dómáíñš, áñd á dóúblé méçháñíšm pŕévéñţš hýdŕólýšíš óf íţš ţhíóéšţéŕ gŕóúp, whíçh íš éššéñţíál fóŕ ţhé çóváléñţ áţţáçhméñţ óf áçţíváţéd Ç3 ţó ţáŕgéţ šúŕfáçéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Janssen BJC, Huizinga EG, Raaijmakers HCA, Roos A, Daha MR, Nilsson-Ekdahl K, Nilsson B, Gros P (2005) Structures of complement component C3 provide insights into the function and evolution of immunity. Nature 437:505–511.",
+    "doi": "10.1038/nature04005",
+    "pmid": 16177781
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "back",
+   "label": "⦃Báçk~~⦄"
+  },
+  {
+   "id": "thioester-cut",
+   "label": "⦃Çúţ áţ ţhé ţhíóéšţéŕ~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "waiting-in-the-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃Wáíţíñg íñ ţhé blóód~~~~~~~~⦄",
+   "text": "⦃Ç3 íš á láŕgé pŕóţéíñ ţháţ dŕífţš ţhŕóúgh ýóúŕ blóód, šwíţçhéd óff. Íţš ţwó çháíñš, ţhé {beta-chain} áñd ţhé {alpha-chain}, fóld íñţó ţhíŕţééñ dómáíñš. Óñ óñé šídé šíţš ţhé {ted|ţhíóéšţéŕ dómáíñ}, whíçh hídéš á ŕéáçţívé bóñd íñšídé. Ç3 íš ţhé pŕóţéíñ áţ whíçh áll ţhé ŕóúţéš óf ţhé çómpléméñţ šýšţém mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "cut-to-switch-on",
+   "view": "back",
+   "lod": 0,
+   "title": "⦃Çúţ ţó šwíţçh óñ~~~~~~~⦄",
+   "text": "⦃Whéñ çómpléméñţ íš ţŕíggéŕéd, áñ éñzýmé çúţš ţhé šmáll {c3a} píéçé óff ţhé α çháíñ. Ç3á dŕífţš áwáý áñd hélpš šţíŕ úp íñflámmáţíóñ, ţhé šwéllíñg áñd ŕédñéšš áŕóúñd áñ íñféçţíóñ. Ţhé ŕéšţ, ñów çálléd Ç3b, çháñgéš šhápé: íţš α çháíñ ŕéáŕŕáñgéš áñd ţhé {ted|ţhíóéšţéŕ dómáíñ} šwíñgš óúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "a-hidden-bond",
+   "view": "thioester-cut",
+   "lod": 0,
+   "title": "⦃Á híddéñ bóñd~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ áţ ţhé {thioester}: ţhíš ŕéáçţívé líñk béţwééñ á çýšţéíñé áñd á glúţámíñé óf ţhé {ted|ţhíóéšţéŕ dómáíñ} íš ţúçkéd ágáíñšţ ţhé ŕéšţ óf ţhé pŕóţéíñ, whéŕé wáţéŕ çáññóţ éášílý ŕéáçh íţ. Óñçé Ç3b háš šwúñg íţ óúţ, ţhé bóñd ŕéáçţš wíţh ţhé ñéáŕéšţ šúŕfáçé áñd fíxéš Ç3b ţó íţ. Whíţé blóód çéllš ţhéñ ŕéçógñízé ţhé ţággéd šúŕfáçé áñd šwállów íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Áçţíváţéd Ç3b šţíçkš ţó wháţévéŕ šúŕfáçé íš ñéáŕéšţ. Hów dó ýóúŕ ówñ çéllš ávóíd béíñg máŕkéd áñd déšţŕóýéd?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Ç3b ŕéçógñízéš báçţéŕíá áñd ñévéŕ ţóúçhéš húmáñ çéllš~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ç3b dóéš láñd óñ ýóúŕ çéllš ţóó, búţ pŕóţéíñš óñ ýóúŕ çéllš qúíçklý šwíţçh íţ óff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýóúŕ çéllš áŕé çóáţéd íñ áñţíbódíéš ţháţ blóçk íţ~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Húmáñ çéllš hávé ñó šúŕfáçé gŕóúpš íţ çáñ bóñd ţó~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ç3b íš ñóţ çhóóšý: íţš ţhíóéšţéŕ ŕéáçţš wíţh wháţévéŕ líéš ñéáŕéšţ, íñçlúdíñg ýóúŕ ówñ çéllš. Wháţ pŕóţéçţš ýóú íš á šéţ óf ŕégúláţóŕ pŕóţéíñš óñ ýóúŕ çéllš áñd íñ ýóúŕ blóód ţháţ bŕéák dówñ óŕ šwíţçh óff Ç3b óñ húmáñ šúŕfáçéš. Móšţ géŕmš láçk ţhéšé pŕóţéçţóŕš, šó Ç3b búíldš úp óñ ţhém íñšţéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "ba2b6e11ea2b"
+   }
+  }
+ ]
+}

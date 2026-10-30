@@ -1,0 +1,189 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complement-c3",
+ "number": 233,
+ "title": "C3 del complemento",
+ "subtitle": "Una proteína de la sangre que, una vez cortada, se pega a los microbios y los marca",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Sistema inmunitario"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "wonder": {
+  "text": "Esta sola proteína se pliega en trece dominios y guarda dentro un enlace químico reactivo, protegido del agua por partida doble.",
+  "fact": "c3_thirteen_domains"
+ },
+ "habitat": "Plasma sanguíneo · la fabrica sobre todo el hígado",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "antibody",
+   "number": 230,
+   "title": "Anticuerpo",
+   "status": "available"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "CMH de clase I",
+   "status": "available"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "Receptor de linfocitos T",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "C3 humano, del plasma sanguíneo",
+   "organism": "homo_sapiens",
+   "pdb": "2A73",
+   "pack": "packs/complement-c3/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "beta-chain",
+   "name": "cadena β",
+   "short": null,
+   "note": "La más pequeña de las dos cadenas de C3, plegada en un anillo de dominios",
+   "label": true,
+   "color": "#8fb3d9"
+  },
+  {
+   "id": "alpha-chain",
+   "name": "cadena α",
+   "short": null,
+   "note": "La cadena más grande; cambia de forma cuando C3 se activa",
+   "label": true,
+   "color": "#dcb9a4"
+  },
+  {
+   "id": "c3a",
+   "name": "C3a",
+   "short": null,
+   "note": "El trozo pequeño que se corta cuando C3 se activa; ayuda a desencadenar la inflamación",
+   "label": true,
+   "color": "#b5446e"
+  },
+  {
+   "id": "ted",
+   "name": "dominio tioéster",
+   "short": "TED",
+   "note": "Lleva el tioéster; en el C3 activado se despliega hacia fuera para encontrar una superficie",
+   "label": true,
+   "color": "#3d9970"
+  },
+  {
+   "id": "thioester",
+   "name": "enlace tioéster",
+   "short": "tioéster",
+   "note": "Una unión reactiva entre una cisteína y una glutamina (Cys988–Gln991)",
+   "label": true,
+   "color": "#ffd23f"
+  },
+  {
+   "id": "sugars",
+   "name": "cadenas de azúcar",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Anchura",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chains",
+   "label": "Cadenas",
+   "measure": "chains"
+  }
+ ],
+ "facts": {
+  "c3_thirteen_domains": {
+   "statement": "El C3 del complemento humano nativo (1641 residuos) se pliega en trece dominios, y un mecanismo doble impide la hidrólisis de su grupo tioéster, esencial para que el C3 activado se una covalentemente a las superficies diana.",
+   "source": {
+    "citation": "Janssen BJC, Huizinga EG, Raaijmakers HCA, Roos A, Daha MR, Nilsson-Ekdahl K, Nilsson B, Gros P (2005) Structures of complement component C3 provide insights into the function and evolution of immunity. Nature 437:505–511.",
+    "doi": "10.1038/nature04005",
+    "pmid": 16177781
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "De frente"
+  },
+  {
+   "id": "back",
+   "label": "Por detrás"
+  },
+  {
+   "id": "thioester-cut",
+   "label": "Corte en el tioéster"
+  }
+ ],
+ "tour": [
+  {
+   "id": "waiting-in-the-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "Esperando en la sangre",
+   "text": "C3 es una proteína grande que circula por tu sangre, apagada. Sus dos cadenas, la {beta-chain} y la {alpha-chain}, se pliegan en trece dominios. A un lado está el {ted|dominio tioéster}, que esconde dentro un enlace reactivo. C3 es la proteína en la que se juntan todas las vías del sistema del complemento."
+  },
+  {
+   "id": "cut-to-switch-on",
+   "view": "back",
+   "lod": 0,
+   "title": "Un corte para activarse",
+   "text": "Cuando se dispara el complemento, una enzima corta el pequeño trozo {c3a} de la cadena α. C3a se aleja y ayuda a provocar la inflamación, la hinchazón y el enrojecimiento alrededor de una infección. El resto, que ahora se llama C3b, cambia de forma: su cadena α se reordena y el {ted|dominio tioéster} se despliega hacia fuera."
+  },
+  {
+   "id": "a-hidden-bond",
+   "view": "thioester-cut",
+   "lod": 0,
+   "title": "Un enlace escondido",
+   "text": "Abierto a la altura del {thioester}: esta unión reactiva entre una cisteína y una glutamina del {ted|dominio tioéster} está pegada al resto de la proteína, donde el agua no llega con facilidad. Cuando C3b la despliega, el enlace reacciona con la superficie más cercana y deja C3b fijado a ella. Después, los glóbulos blancos reconocen la superficie marcada y se la tragan.",
+   "predict": {
+    "question": "El C3b activado se pega a la superficie que tenga más cerca. ¿Cómo evitan tus propias células ser marcadas y destruidas?",
+    "options": [
+     "C3b reconoce a las bacterias y nunca toca las células humanas",
+     "C3b también cae sobre tus células, pero unas proteínas de tus células lo desactivan enseguida",
+     "Tus células están cubiertas de anticuerpos que lo bloquean",
+     "Las células humanas no tienen grupos en su superficie a los que pueda unirse"
+    ],
+    "answer": 1,
+    "reveal": "C3b no elige: su tioéster reacciona con lo que tenga más cerca, incluidas tus propias células. Lo que te protege es un conjunto de proteínas reguladoras, en tus células y en tu sangre, que degradan o desactivan el C3b sobre las superficies humanas. La mayoría de los microbios no tienen esos protectores, así que el C3b se acumula sobre ellos.",
+    "key": "ba2b6e11ea2b"
+   }
+  }
+ ]
+}
