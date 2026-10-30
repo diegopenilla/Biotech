@@ -1,0 +1,68 @@
+title: Canal de cloreto CFTR
+subtitle: O canal de cloreto cuja falha causa a fibrose cística
+habitat: Membrana externa das células que revestem as vias aéreas, o intestino e as glândulas
+wonder:
+  text: No estudo de 1989 que encontrou o seu gene, cerca de 70% das mutações da fibrose cística removiam um mesmo aminoácido.
+variants:
+  human:
+    label: Humano
+views:
+  side:
+    label: Lateral
+  from-inside:
+    label: De dentro da célula
+  pore-slice:
+    label: Corte através do poro
+  phe508-slice:
+    label: Corte pela Phe508
+parts:
+  tmd1:
+    name: domínio de membrana 1
+    short: TMD1
+    note: Seis hélices que atravessam a membrana (TM1–6), com o laço N-terminal
+  tmd2:
+    name: domínio de membrana 2
+    short: TMD2
+    note: Mais seis hélices de membrana (TM7–12); com o domínio 1, reveste o poro do cloreto
+  nbd1:
+    name: domínio de ligação a nucleotídeos 1
+    short: NBD1
+    note: Liga ATP; contém a Phe508
+  nbd2:
+    name: domínio de ligação a nucleotídeos 2
+    short: NBD2
+    note: Liga ATP
+  r-domain:
+    name: domínio R
+    note: 'Domínio regulador: aqui só se vê uma de suas hélices, dentro da entrada interna do poro'
+  phe508:
+    name: Phe508
+    note: 'Fenilalanina 508: sua deleção (ΔF508) é a causa mais comum da fibrose cística'
+stats:
+  height:
+    label: Altura
+  width:
+    label: Largura
+  r_helix:
+    label: Hélice do domínio R no poro
+tour:
+  channel-or-pump:
+    title: Construído como uma bomba
+    text: 'O CFTR fica na membrana externa das células que revestem as vias aéreas e o intestino, com o lado de fora da célula no alto. Dois domínios de membrana, o {tmd1} e o {tmd2}, formam um poro para íons cloreto. Abaixo deles ficam pendurados o {nbd1} e o {nbd2}, que ligam ATP, como nos seus parentes, os transportadores ABC: bombas que usam ATP para mover substâncias contra o gradiente.'
+    predict:
+      question: O CFTR liga e quebra ATP, como uma bomba. O que ele faz com os íons cloreto?
+      options:
+      - Bombeia-os contra o seu gradiente
+      - 'Deixa-os fluir a favor do seu gradiente: o ATP abre e fecha uma comporta'
+      - Usa o ATP para quebrá-los
+      - Troca cada um por um íon sódio
+      reveal: É um canal. Nos seus parentes, as mudanças de forma movidas pelo ATP bombeiam substâncias contra o gradiente; no CFTR, essas mesmas mudanças abrem e fecham uma comporta, e o cloreto flui a favor do seu gradiente eletroquímico. Um canal aberto deixa os íons passarem muito mais depressa do que uma bomba consegue movê-los.
+  domains-apart:
+    title: Dois sítios de ATP, separados
+    text: Visto de dentro da célula. Esta estrutura não tem ATP, e o {nbd1} e o {nbd2} estão separados. Quando o ATP se liga, os dois domínios se fecham em volta dele como uma pinça, e esse movimento é transmitido para cima e abre a comporta na membrana.
+  plugged:
+    title: Uma rolha no poro
+    text: Corte ao longo do poro. Sem grupos fosfato adicionados, uma hélice do {r-domain} fica na entrada interna do poro, entre o {tmd1|domínio 1} e o {tmd2|domínio 2}, e o canal continua fechado. Uma quinase (a PKA) adiciona fosfatos ao domínio R, o que libera o caminho para o ATP abrir o canal.
+  one-amino-acid:
+    title: Um aminoácido a menos
+    text: 'A {phe508} fica na superfície do {nbd1}, onde toca uma alça do {tmd2}. Remover só este aminoácido (ΔF508) é a causa mais comum da fibrose cística: a proteína se dobra mal, e a célula destrói a maior parte dela antes que chegue à membrana, então sai pouco cloreto.'

@@ -1,0 +1,219 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "cftr",
+ "number": 113,
+ "title": "Canal chlorure CFTR",
+ "subtitle": "Le canal chlorure dont la défaillance cause la mucoviscidose",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "transport",
+   "label": "Transport"
+  }
+ ],
+ "wonder": {
+  "text": "Dans l’étude de 1989 qui a découvert son gène, environ 70 % des mutations de la mucoviscidose retiraient un seul et même acide aminé.",
+  "fact": "cftr_delta_f508"
+ },
+ "habitat": "Membrane externe des cellules qui tapissent les voies respiratoires, l’intestin et les glandes",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Cellule animale",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "Pompe sodium-potassium",
+   "status": "available"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "Canal potassique",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "Aquaporine",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Humain",
+   "organism": "homo_sapiens",
+   "pdb": "5UAK",
+   "pack": "packs/cftr/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tmd1",
+   "name": "domaine membranaire 1",
+   "short": "TMD1",
+   "note": "Six hélices qui traversent la membrane (TM1–6), avec le lasso N-terminal",
+   "label": true,
+   "color": "#4f86c2"
+  },
+  {
+   "id": "tmd2",
+   "name": "domaine membranaire 2",
+   "short": "TMD2",
+   "note": "Six autres hélices membranaires (TM7–12) ; avec le domaine 1, il borde le pore du chlorure",
+   "label": true,
+   "color": "#a8cbea"
+  },
+  {
+   "id": "nbd1",
+   "name": "domaine de liaison aux nucléotides 1",
+   "short": "NBD1",
+   "note": "Fixe l’ATP ; porte Phe508",
+   "label": true,
+   "color": "#e08a3c"
+  },
+  {
+   "id": "nbd2",
+   "name": "domaine de liaison aux nucléotides 2",
+   "short": "NBD2",
+   "note": "Fixe l’ATP",
+   "label": true,
+   "color": "#f4c98d"
+  },
+  {
+   "id": "phe508",
+   "name": "Phe508",
+   "short": null,
+   "note": "Phénylalanine 508 : sa délétion (ΔF508) est la cause la plus fréquente de la mucoviscidose",
+   "label": true,
+   "color": "#b5172b"
+  },
+  {
+   "id": "r-domain",
+   "name": "domaine R",
+   "short": null,
+   "note": "Domaine régulateur : on n’en voit ici qu’une hélice, dans l’entrée intérieure du pore",
+   "label": true,
+   "color": "#5fa34f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Largeur",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "r_helix",
+   "label": "Hélice du domaine R dans le pore",
+   "measure": "r_helix",
+   "fact": "cftr_r_helix"
+  }
+ ],
+ "facts": {
+  "cftr_delta_f508": {
+   "statement": "Environ 70 % des mutations chez les patients atteints de mucoviscidose étudiés étaient une seule et même délétion de trois paires de bases, qui retire la phénylalanine en position 508 de la protéine CFTR.",
+   "source": {
+    "citation": "Kerem B, Rommens JM, Buchanan JA, Markiewicz D, Cox TK, Chakravarti A, Buchwald M, Tsui LC (1989) Identification of the cystic fibrosis gene: genetic analysis. Science 245:1073–1080.",
+    "doi": "10.1126/science.2570460",
+    "pmid": 2570460
+   }
+  },
+  "cftr_r_helix": {
+   "value": 1,
+   "unit": "count",
+   "measure": "r_helix",
+   "statement": "Dans le CFTR humain déphosphorylé et sans ATP, une hélice du domaine R, jusque-là non résolue, est logée dans le vestibule intracellulaire, ce qui empêche le canal de s’ouvrir. Le CFTR est un transporteur ABC qui, fait unique, fonctionne comme un canal ionique.",
+   "source": {
+    "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
+    "doi": "10.1016/j.cell.2017.02.024",
+    "pmid": 28340353
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "from-inside",
+   "label": "Vu de l’intérieur de la cellule"
+  },
+  {
+   "id": "pore-slice",
+   "label": "Coupe à travers le pore"
+  },
+  {
+   "id": "phe508-slice",
+   "label": "Coupe passant par Phe508"
+  }
+ ],
+ "tour": [
+  {
+   "id": "channel-or-pump",
+   "view": "side",
+   "lod": 0,
+   "title": "Construit comme une pompe",
+   "text": "Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.",
+   "predict": {
+    "question": "Le CFTR fixe et coupe l’ATP, comme une pompe. Que fait-il des ions chlorure ?",
+    "options": [
+     "Il les pompe contre leur gradient",
+     "Il les laisse s’écouler dans le sens de leur gradient : l’ATP ouvre et ferme une porte",
+     "Il utilise l’ATP pour les briser",
+     "Il échange chacun contre un ion sodium"
+    ],
+    "answer": 1,
+    "reveal": "C’est un canal. Chez ses cousins, les changements de forme entraînés par l’ATP pompent des substances contre leur gradient ; dans le CFTR, ces mêmes changements ouvrent et ferment une porte, et le chlorure s’écoule dans le sens de son gradient électrochimique. Un canal ouvert laisse passer les ions bien plus vite qu’une pompe ne peut les déplacer.",
+    "key": "49ba1f1fe8be"
+   }
+  },
+  {
+   "id": "domains-apart",
+   "view": "from-inside",
+   "lod": 0,
+   "title": "Deux sites de l’ATP, écartés",
+   "text": "Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane."
+  },
+  {
+   "id": "plugged",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "Un bouchon dans le pore",
+   "text": "Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal."
+  },
+  {
+   "id": "one-amino-acid",
+   "view": "phe508-slice",
+   "lod": 0,
+   "title": "Un acide aminé en moins",
+   "text": "{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort."
+  }
+ ]
+}

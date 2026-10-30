@@ -210,6 +210,12 @@
    "palette.labels.pump_beta",
    "palette.labels.pump_gamma",
    "palette.labels.phosphate_mimic",
+   "palette.labels.cftr_tmd1",
+   "palette.labels.cftr_tmd2",
+   "palette.labels.cftr_nbd1",
+   "palette.labels.cftr_nbd2",
+   "palette.labels.cftr_r_domain",
+   "palette.labels.disease_site",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -361,7 +367,13 @@
    "pump_actuator_domain": "#e2a650",
    "pump_beta": "#9cc069",
    "pump_gamma": "#d79ac8",
-   "phosphate_mimic": "#f3d13c"
+   "phosphate_mimic": "#f3d13c",
+   "cftr_tmd1": "#4f86c2",
+   "cftr_tmd2": "#a8cbea",
+   "cftr_nbd1": "#e08a3c",
+   "cftr_nbd2": "#f4c98d",
+   "cftr_r_domain": "#5fa34f",
+   "disease_site": "#b5172b"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -423,7 +435,13 @@
    "pump_actuator_domain": "⦃Áçţúáţóŕ (Á) dómáíñ~~~~~~~~⦄",
    "pump_beta": "⦃Púmp β šúbúñíţ~~~~~~⦄",
    "pump_gamma": "⦃Púmp γ šúbúñíţ (FXÝD)~~~~~~~~~⦄",
-   "phosphate_mimic": "⦃Phóšpháţé šţáñd-íñ (MgF₄²⁻)~~~~~~~~~~~⦄"
+   "phosphate_mimic": "⦃Phóšpháţé šţáñd-íñ (MgF₄²⁻)~~~~~~~~~~~⦄",
+   "cftr_tmd1": "⦃ÇFŢŔ mémbŕáñé dómáíñ 1~~~~~~~~~⦄",
+   "cftr_tmd2": "⦃ÇFŢŔ mémbŕáñé dómáíñ 2~~~~~~~~~⦄",
+   "cftr_nbd1": "⦃ÇFŢŔ ñúçléóţídé-bíñdíñg dómáíñ 1~~~~~~~~~~~~~⦄",
+   "cftr_nbd2": "⦃ÇFŢŔ ñúçléóţídé-bíñdíñg dómáíñ 2~~~~~~~~~~~~~⦄",
+   "cftr_r_domain": "⦃ÇFŢŔ ŕégúláţóŕý (Ŕ) dómáíñ~~~~~~~~~~~⦄",
+   "disease_site": "⦃Ámíñó áçíd çháñgéd íñ á díšéášé~~~~~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -863,18 +881,21 @@
    "id": "cftr",
    "number": 113,
    "title": "⦃ÇFŢŔ çhlóŕídé çháññél~~~~~~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "2"
+     "2",
+     "6"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS1-2"
     ],
     "campbell-12e": [
      "7"
     ]
-   }
+   },
+   "thumbnail": "packs/cftr/human/ink/side.svg"
   },
   {
    "id": "hexokinase",

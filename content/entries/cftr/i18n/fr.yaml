@@ -1,0 +1,68 @@
+title: Canal chlorure CFTR
+subtitle: Le canal chlorure dont la défaillance cause la mucoviscidose
+habitat: Membrane externe des cellules qui tapissent les voies respiratoires, l’intestin et les glandes
+wonder:
+  text: Dans l’étude de 1989 qui a découvert son gène, environ 70 % des mutations de la mucoviscidose retiraient un seul et même acide aminé.
+variants:
+  human:
+    label: Humain
+views:
+  side:
+    label: Vue de côté
+  from-inside:
+    label: Vu de l’intérieur de la cellule
+  pore-slice:
+    label: Coupe à travers le pore
+  phe508-slice:
+    label: Coupe passant par Phe508
+parts:
+  tmd1:
+    name: domaine membranaire 1
+    short: TMD1
+    note: Six hélices qui traversent la membrane (TM1–6), avec le lasso N-terminal
+  tmd2:
+    name: domaine membranaire 2
+    short: TMD2
+    note: Six autres hélices membranaires (TM7–12) ; avec le domaine 1, il borde le pore du chlorure
+  nbd1:
+    name: domaine de liaison aux nucléotides 1
+    short: NBD1
+    note: Fixe l’ATP ; porte Phe508
+  nbd2:
+    name: domaine de liaison aux nucléotides 2
+    short: NBD2
+    note: Fixe l’ATP
+  r-domain:
+    name: domaine R
+    note: 'Domaine régulateur : on n’en voit ici qu’une hélice, dans l’entrée intérieure du pore'
+  phe508:
+    name: Phe508
+    note: 'Phénylalanine 508 : sa délétion (ΔF508) est la cause la plus fréquente de la mucoviscidose'
+stats:
+  height:
+    label: Hauteur
+  width:
+    label: Largeur
+  r_helix:
+    label: Hélice du domaine R dans le pore
+tour:
+  channel-or-pump:
+    title: Construit comme une pompe
+    text: 'Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.'
+    predict:
+      question: Le CFTR fixe et coupe l’ATP, comme une pompe. Que fait-il des ions chlorure ?
+      options:
+      - Il les pompe contre leur gradient
+      - 'Il les laisse s’écouler dans le sens de leur gradient : l’ATP ouvre et ferme une porte'
+      - Il utilise l’ATP pour les briser
+      - Il échange chacun contre un ion sodium
+      reveal: C’est un canal. Chez ses cousins, les changements de forme entraînés par l’ATP pompent des substances contre leur gradient ; dans le CFTR, ces mêmes changements ouvrent et ferment une porte, et le chlorure s’écoule dans le sens de son gradient électrochimique. Un canal ouvert laisse passer les ions bien plus vite qu’une pompe ne peut les déplacer.
+  domains-apart:
+    title: Deux sites de l’ATP, écartés
+    text: Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane.
+  plugged:
+    title: Un bouchon dans le pore
+    text: Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal.
+  one-amino-acid:
+    title: Un acide aminé en moins
+    text: '{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort.'

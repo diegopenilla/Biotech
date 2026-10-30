@@ -1,0 +1,270 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.membrane.label",
+   "types.transport.label",
+   "variants.human.label",
+   "views.side.label",
+   "views.from-inside.label",
+   "views.pore-slice.label",
+   "views.phe508-slice.label",
+   "parts.tmd1.name",
+   "parts.tmd1.short",
+   "parts.tmd1.note",
+   "parts.tmd2.name",
+   "parts.tmd2.short",
+   "parts.tmd2.note",
+   "parts.nbd1.name",
+   "parts.nbd1.short",
+   "parts.nbd1.note",
+   "parts.nbd2.name",
+   "parts.nbd2.short",
+   "parts.nbd2.note",
+   "parts.phe508.name",
+   "parts.phe508.note",
+   "parts.r-domain.name",
+   "parts.r-domain.note",
+   "stats.height.label",
+   "stats.width.label",
+   "stats.r_helix.label",
+   "tour.channel-or-pump.title",
+   "tour.channel-or-pump.text",
+   "tour.channel-or-pump.predict.question",
+   "tour.channel-or-pump.predict.options.0",
+   "tour.channel-or-pump.predict.options.1",
+   "tour.channel-or-pump.predict.options.2",
+   "tour.channel-or-pump.predict.options.3",
+   "tour.channel-or-pump.predict.reveal",
+   "tour.domains-apart.title",
+   "tour.domains-apart.text",
+   "tour.plugged.title",
+   "tour.plugged.text",
+   "tour.one-amino-acid.title",
+   "tour.one-amino-acid.text",
+   "facts.cftr_delta_f508.statement",
+   "facts.cftr_r_helix.statement",
+   "zoom_trail.cell.title",
+   "related.sodium-potassium-pump.title",
+   "related.potassium-channel.title",
+   "related.aquaporin.title"
+  ]
+ },
+ "id": "cftr",
+ "number": 113,
+ "title": "⦃ÇFŢŔ çhlóŕídé çháññél~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé çhlóŕídé çháññél whóšé fáílúŕé çáúšéš çýšţíç fíbŕóšíš~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "membrane",
+   "label": "⦃Mémbŕáñé~~~~⦄"
+  },
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Íñ ţhé 1989 šţúdý ţháţ fóúñd íţš géñé, ábóúţ 70% óf çýšţíç fíbŕóšíš múţáţíóñš ŕémóvéd ţhé šámé šíñglé ámíñó áçíd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "cftr_delta_f508"
+ },
+ "habitat": "⦃Óúţéŕ mémbŕáñé óf çéllš líñíñg ţhé áíŕwáýš, gúţ áñd gláñdš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "⦃Áñímál çéll~~~~~⦄",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "sodium-potassium-pump",
+   "number": 112,
+   "title": "⦃Šódíúm–póţáššíúm púmp~~~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "potassium-channel",
+   "number": 111,
+   "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "aquaporin",
+   "number": 110,
+   "title": "⦃Áqúápóŕíñ~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "5UAK",
+   "pack": "packs/cftr/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tmd1",
+   "name": "⦃mémbŕáñé dómáíñ 1~~~~~~~⦄",
+   "short": "⦃ŢMD1~~⦄",
+   "note": "⦃Šíx hélíçéš ţháţ çŕóšš ţhé mémbŕáñé (ŢM1–6), wíţh ţhé Ñ-ţéŕmíñál láššó~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#4f86c2"
+  },
+  {
+   "id": "tmd2",
+   "name": "⦃mémbŕáñé dómáíñ 2~~~~~~~⦄",
+   "short": "⦃ŢMD2~~⦄",
+   "note": "⦃Šíx móŕé mémbŕáñé hélíçéš (ŢM7–12); wíţh dómáíñ 1 íţ líñéš ţhé çhlóŕídé póŕé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#a8cbea"
+  },
+  {
+   "id": "nbd1",
+   "name": "⦃ñúçléóţídé-bíñdíñg dómáíñ 1~~~~~~~~~~~⦄",
+   "short": "⦃ÑBD1~~⦄",
+   "note": "⦃Bíñdš ÁŢP; çáŕŕíéš Phé508~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e08a3c"
+  },
+  {
+   "id": "nbd2",
+   "name": "⦃ñúçléóţídé-bíñdíñg dómáíñ 2~~~~~~~~~~~⦄",
+   "short": "⦃ÑBD2~~⦄",
+   "note": "⦃Bíñdš ÁŢP~~~~⦄",
+   "label": true,
+   "color": "#f4c98d"
+  },
+  {
+   "id": "phe508",
+   "name": "⦃Phé508~~~⦄",
+   "short": null,
+   "note": "⦃Phéñýláláñíñé 508: déléţíñg íţ (ΔF508) íš ţhé móšţ çómmóñ çáúšé óf çýšţíç fíbŕóšíš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#b5172b"
+  },
+  {
+   "id": "r-domain",
+   "name": "⦃Ŕ dómáíñ~~~~⦄",
+   "short": null,
+   "note": "⦃Ŕégúláţóŕý dómáíñ: óñlý óñé hélíx óf íţ íš šééñ héŕé, íñšídé ţhé póŕé'š íññéŕ éñţŕáñçé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#5fa34f"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "⦃Wídţh~~⦄",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "r_helix",
+   "label": "⦃Ŕ-dómáíñ hélíx íñ ţhé póŕé~~~~~~~~~~~⦄",
+   "measure": "r_helix",
+   "fact": "cftr_r_helix"
+  }
+ ],
+ "facts": {
+  "cftr_delta_f508": {
+   "statement": "⦃Ábóúţ 70% óf ţhé múţáţíóñš íñ ţhé çýšţíç fíbŕóšíš páţíéñţš šţúdíéd wéŕé óñé áñd ţhé šámé déléţíóñ óf ţhŕéé bášé páíŕš, whíçh ŕémóvéš ţhé phéñýláláñíñé áţ póšíţíóñ 508 óf ţhé ÇFŢŔ pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kerem B, Rommens JM, Buchanan JA, Markiewicz D, Cox TK, Chakravarti A, Buchwald M, Tsui LC (1989) Identification of the cystic fibrosis gene: genetic analysis. Science 245:1073–1080.",
+    "doi": "10.1126/science.2570460",
+    "pmid": 2570460
+   }
+  },
+  "cftr_r_helix": {
+   "value": 1,
+   "unit": "count",
+   "measure": "r_helix",
+   "statement": "⦃Íñ déphóšphóŕýláţéd húmáñ ÇFŢŔ wíţhóúţ ÁŢP, á hélíx óf ţhé Ŕ dómáíñ, úñŕéšólvéd béfóŕé, íš dóçkéd íñšídé ţhé íñţŕáçéllúláŕ véšţíbúlé, whíçh kéépš ţhé çháññél fŕóm ópéñíñg. ÇFŢŔ íš áñ ÁBÇ ţŕáñšpóŕţéŕ ţháţ, úñíqúélý, wóŕkš áš áñ íóñ çháññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
+    "doi": "10.1016/j.cell.2017.02.024",
+    "pmid": 28340353
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "⦃Šídé~~⦄"
+  },
+  {
+   "id": "from-inside",
+   "label": "⦃Fŕóm íñšídé ţhé çéll~~~~~~~~⦄"
+  },
+  {
+   "id": "pore-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé póŕé~~~~~~~~~⦄"
+  },
+  {
+   "id": "phe508-slice",
+   "label": "⦃Šlíçé ţhŕóúgh Phé508~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "channel-or-pump",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Búílţ líké á púmp~~~~~~~⦄",
+   "text": "⦃ÇFŢŔ šíţš íñ ţhé óúţéŕ mémbŕáñé óf çéllš líñíñg ţhé áíŕwáýš áñd gúţ, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Ţwó mémbŕáñé dómáíñš, {tmd1} áñd {tmd2}, fóŕm á póŕé fóŕ çhlóŕídé íóñš. Bélów ţhém háñg {nbd1} áñd {nbd2}, whíçh bíñd ÁŢP, áš íñ íţš ŕéláţívéš, ţhé ÁBÇ ţŕáñšpóŕţéŕš: púmpš ţháţ úšé ÁŢP ţó móvé ţhíñgš úphíll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃ÇFŢŔ bíñdš áñd šplíţš ÁŢP, líké á púmp. Wháţ dóéš íţ dó wíţh çhlóŕídé íóñš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Púmpš ţhém ágáíñšţ ţhéíŕ gŕádíéñţ~~~~~~~~~~~~~~⦄",
+     "⦃Léţš ţhém flów dówñ ţhéíŕ gŕádíéñţ: ÁŢP ópéñš áñd çlóšéš á gáţé~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Úšéš ÁŢP ţó bŕéák ţhém ápáŕţ~~~~~~~~~~~~⦄",
+     "⦃Šwápš éáçh óñé fóŕ á šódíúm íóñ~~~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Íţ íš á çháññél. Íñ íţš ŕéláţívéš, ÁŢP-dŕívéñ šhápé çháñgéš púmp šúbšţáñçéš úphíll; íñ ÇFŢŔ ţhé šámé çháñgéš ópéñ áñd çlóšé á gáţé, áñd çhlóŕídé flówš dówñ íţš éléçţŕóçhémíçál gŕádíéñţ. Áñ ópéñ çháññél léţš íóñš ţhŕóúgh fáŕ fášţéŕ ţháñ á púmp çáñ móvé ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "49ba1f1fe8be"
+   }
+  },
+  {
+   "id": "domains-apart",
+   "view": "from-inside",
+   "lod": 0,
+   "title": "⦃Ţwó ÁŢP šíţéš, ápáŕţ~~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm íñšídé ţhé çéll. Ţhíš šţŕúçţúŕé háš ñó ÁŢP, áñd {nbd1} áñd {nbd2} šíţ ápáŕţ. Whéñ ÁŢP bíñdš, ţhé ţwó dómáíñš çlámp ţógéţhéŕ áŕóúñd íţ, áñd ţháţ móţíóñ íš páššéd úp ţó ópéñ ţhé gáţé íñ ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "plugged",
+   "view": "pore-slice",
+   "lod": 0,
+   "title": "⦃Á plúg íñ ţhé póŕé~~~~~~~~⦄",
+   "text": "⦃Çúţ dówñ ţhŕóúgh ţhé póŕé. Wíţh ñó phóšpháţé gŕóúpš áddéd, á hélíx óf ţhé {r-domain} šíţš íñ ţhé póŕé'š íññéŕ éñţŕáñçé, béţwééñ {tmd1|dómáíñ 1} áñd {tmd2|dómáíñ 2}, áñd ţhé çháññél šţáýš šhúţ. Á kíñášé (PKÁ) áddš phóšpháţéš ţó ţhé Ŕ dómáíñ, whíçh fŕééš ţhé wáý fóŕ ÁŢP ţó ópéñ ţhé çháññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "one-amino-acid",
+   "view": "phe508-slice",
+   "lod": 0,
+   "title": "⦃Óñé míššíñg ámíñó áçíd~~~~~~~~~⦄",
+   "text": "⦃{phe508} šíţš óñ ţhé šúŕfáçé óf {nbd1}, whéŕé íţ ţóúçhéš á lóóp óf {tmd2}. Déléţíñg júšţ ţhíš óñé ámíñó áçíd (ΔF508) íš ţhé móšţ çómmóñ çáúšé óf çýšţíç fíbŕóšíš: ţhé pŕóţéíñ fóldš bádlý, áñd ţhé çéll déšţŕóýš móšţ óf íţ béfóŕé íţ ŕéáçhéš ţhé mémbŕáñé, šó ţóó líţţlé çhlóŕídé géţš óúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  }
+ ]
+}

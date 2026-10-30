@@ -1,0 +1,68 @@
+title: Canal de cloruro CFTR
+subtitle: El canal de cloruro cuyo fallo causa la fibrosis quística
+habitat: Membrana externa de las células que revisten las vías respiratorias, el intestino y las glándulas
+wonder:
+  text: En el estudio de 1989 que encontró su gen, cerca del 70 % de las mutaciones de la fibrosis quística eliminaban un mismo aminoácido.
+variants:
+  human:
+    label: Humano
+views:
+  side:
+    label: Lateral
+  from-inside:
+    label: Desde dentro de la célula
+  pore-slice:
+    label: Corte a través del poro
+  phe508-slice:
+    label: Corte por la Phe508
+parts:
+  tmd1:
+    name: dominio de membrana 1
+    short: TMD1
+    note: Seis hélices que cruzan la membrana (TM1–6), con el lazo N-terminal
+  tmd2:
+    name: dominio de membrana 2
+    short: TMD2
+    note: Otras seis hélices de membrana (TM7–12); junto con el dominio 1 reviste el poro del cloruro
+  nbd1:
+    name: dominio de unión a nucleótidos 1
+    short: NBD1
+    note: Une ATP; lleva la Phe508
+  nbd2:
+    name: dominio de unión a nucleótidos 2
+    short: NBD2
+    note: Une ATP
+  r-domain:
+    name: dominio R
+    note: 'Dominio regulador: aquí solo se ve una de sus hélices, dentro de la entrada interior del poro'
+  phe508:
+    name: Phe508
+    note: 'Fenilalanina 508: su deleción (ΔF508) es la causa más frecuente de la fibrosis quística'
+stats:
+  height:
+    label: Altura
+  width:
+    label: Anchura
+  r_helix:
+    label: Hélice del dominio R en el poro
+tour:
+  channel-or-pump:
+    title: Construido como una bomba
+    text: 'El CFTR está en la membrana externa de las células que revisten las vías respiratorias y el intestino, con el exterior de la célula arriba. Dos dominios de membrana, el {tmd1} y el {tmd2}, forman un poro para los iones cloruro. Debajo cuelgan el {nbd1} y el {nbd2}, que unen ATP, como en sus parientes, los transportadores ABC: bombas que usan ATP para mover sustancias cuesta arriba.'
+    predict:
+      question: El CFTR une y rompe ATP, como una bomba. ¿Qué hace con los iones cloruro?
+      options:
+      - Los bombea en contra de su gradiente
+      - 'Los deja fluir a favor de su gradiente: el ATP abre y cierra una compuerta'
+      - Usa el ATP para romperlos
+      - Cambia cada uno por un ion sodio
+      reveal: Es un canal. En sus parientes, los cambios de forma impulsados por el ATP bombean sustancias cuesta arriba; en el CFTR, esos mismos cambios abren y cierran una compuerta, y el cloruro fluye a favor de su gradiente electroquímico. Un canal abierto deja pasar los iones mucho más rápido de lo que una bomba puede moverlos.
+  domains-apart:
+    title: Dos sitios de ATP, separados
+    text: Visto desde dentro de la célula. Esta estructura no tiene ATP, y el {nbd1} y el {nbd2} están separados. Cuando se une el ATP, los dos dominios se cierran a su alrededor como una pinza, y ese movimiento se transmite hacia arriba y abre la compuerta de la membrana.
+  plugged:
+    title: Un tapón en el poro
+    text: Corte a lo largo del poro. Sin grupos fosfato añadidos, una hélice del {r-domain} se aloja en la entrada interior del poro, entre el {tmd1|dominio 1} y el {tmd2|dominio 2}, y el canal sigue cerrado. Una cinasa (la PKA) añade fosfatos al dominio R, lo que deja el camino libre para que el ATP abra el canal.
+  one-amino-acid:
+    title: Un aminoácido que falta
+    text: 'La {phe508} está en la superficie del {nbd1}, donde toca un bucle del {tmd2}. Eliminar solo este aminoácido (ΔF508) es la causa más frecuente de la fibrosis quística: la proteína se pliega mal y la célula destruye la mayor parte antes de que llegue a la membrana, así que sale muy poco cloruro.'

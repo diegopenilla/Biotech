@@ -102,7 +102,13 @@
    "pump_actuator_domain": "#e2a650",
    "pump_beta": "#9cc069",
    "pump_gamma": "#d79ac8",
-   "phosphate_mimic": "#f3d13c"
+   "phosphate_mimic": "#f3d13c",
+   "cftr_tmd1": "#4f86c2",
+   "cftr_tmd2": "#a8cbea",
+   "cftr_nbd1": "#e08a3c",
+   "cftr_nbd2": "#f4c98d",
+   "cftr_r_domain": "#5fa34f",
+   "disease_site": "#b5172b"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -164,7 +170,13 @@
    "pump_actuator_domain": "Dominio actuador (A)",
    "pump_beta": "Subunidad β de la bomba",
    "pump_gamma": "Subunidad γ de la bomba (FXYD)",
-   "phosphate_mimic": "Sustituto del fosfato (MgF₄²⁻)"
+   "phosphate_mimic": "Sustituto del fosfato (MgF₄²⁻)",
+   "cftr_tmd1": "Dominio de membrana 1 del CFTR",
+   "cftr_tmd2": "Dominio de membrana 2 del CFTR",
+   "cftr_nbd1": "Dominio de unión a nucleótidos 1 del CFTR",
+   "cftr_nbd2": "Dominio de unión a nucleótidos 2 del CFTR",
+   "cftr_r_domain": "Dominio regulador (R) del CFTR",
+   "disease_site": "Aminoácido alterado en una enfermedad"
   }
  },
  "entries": [
@@ -604,18 +616,21 @@
    "id": "cftr",
    "number": 113,
    "title": "Canal de cloruro CFTR",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
-     "2"
+     "2",
+     "6"
     ],
     "ngss": [
+     "HS-LS1-1",
      "HS-LS1-2"
     ],
     "campbell-12e": [
      "7"
     ]
-   }
+   },
+   "thumbnail": "packs/cftr/human/ink/side.svg"
   },
   {
    "id": "hexokinase",

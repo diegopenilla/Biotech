@@ -1,0 +1,48 @@
+# Pipeline recipe: how source structures become packs for this entry.
+
+entry: cftr
+
+variants:
+  # Human CFTR, dephosphorylated and without ATP (Liu et al. 2017, cryo-EM, 3.9 Å). Chain A
+  # is the protein (residues 5–1436; not modelled: 403–438, the R domain 646–843, 884–908,
+  # 1173–1206); chain R is a 19-residue helix of the R domain, built as unknown residues.
+  - { id: human, pdb: 5UAK, organism: homo_sapiens, lineage: eukaryotic }
+
+# Both entities are named after the whole protein, so roles go by chain, then by part.
+roles:
+  - { entity: 'cystic fibrosis', role: cftr_tmd1 }
+
+# Domains (UniProt P13569, cut where the model has gaps): membrane domain 1 with the
+# N-terminal lasso 1–388 (TM1–6), NBD1 389–645, membrane domain 2 844–1171 (TM7–12), NBD2
+# 1172–1436. Phe508 lies in NBD1 against intracellular loop 4 of membrane domain 2
+# (residues 1068–1074 within 4.5 Å).
+parts:
+  - { id: tmd1, chains: [A], residues: [1, 388] }
+  - { id: tmd2, role: cftr_tmd2, chains: [A], residues: [844, 1171] }
+  - { id: nbd1, role: cftr_nbd1, any: [{ chains: [A], residues: [389, 507] }, { chains: [A], residues: [509, 645] }] }
+  - { id: nbd2, role: cftr_nbd2, chains: [A], residues: [1172, 1480] }
+  - { id: phe508, role: disease_site, chains: [A], residues: [508, 508] }
+  - { id: r-domain, role: cftr_r_domain, chains: [R] }
+
+# Origin at the centroid; +Y is the membrane normal, towards the outside of the cell. From
+# the R-domain helix (in the inner vestibule) and Phe508 to the two membrane domains is
+# within 8° of the OPM orientation of 5UAK; NBDs → membrane domains would tilt it 15°.
+frame:
+  strategy: principal
+  up_from: [r-domain, phe508]
+  up_toward: [tmd1, tmd2]
+
+measures:
+  r_helix: { count_instances: r-domain }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: from-inside, label: "From inside the cell", kind: elevation, direction: [0, -1, 0], up: [0, 0, 1] }
+  # Down the pore, through the R-domain helix lengthwise: its axis is (−0.43, 0.37, −0.83),
+  # so a level normal at right angles to it keeps it whole in the cut, with NBD1 behind.
+  - { id: pore-slice, label: "Slice through the pore", kind: slice, normal: [-0.888, 0, 0.460], through: { centroid: [r-domain] }, depth: 16 }
+  # Through Phe508 (x = 22.6–26.8), on the NBD1 side: it shows in section where NBD1
+  # meets intracellular loop 4 of membrane domain 2 (x = 19.6–30.2, just above it).
+  - { id: phe508-slice, label: "Slice through Phe508", kind: slice, normal: [1, 0, 0], through: { y: 25 }, depth: 30 }
+
+orbit: { steps: 8 }
