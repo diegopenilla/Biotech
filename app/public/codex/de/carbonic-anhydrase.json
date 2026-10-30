@@ -1,0 +1,187 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "carbonic-anhydrase",
+ "number": 25,
+ "title": "Carboanhydrase",
+ "subtitle": "Das Enzym, das Kohlendioxid in Hydrogencarbonat umwandelt – und zurück",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "wonder": {
+  "text": "Eine einzige Carboanhydrase kann jede Sekunde etwa eine Million CO₂-Moleküle in Hydrogencarbonat umwandeln.",
+  "fact": "carbonic_anhydrase_speed"
+ },
+ "habitat": "Rote Blutkörperchen · und viele andere Gewebe",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hämoglobin",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "sickle-cell-hemoglobin",
+   "number": 24,
+   "title": "Sichelzellhämoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Mensch, Carboanhydrase II",
+   "organism": "homo_sapiens",
+   "pdb": "1CA2",
+   "pack": "packs/carbonic-anhydrase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "name": "Proteinkette",
+   "short": null,
+   "note": "Eine Kette aus etwa 260 Aminosäuren",
+   "label": true,
+   "color": "#e6cfa8"
+  },
+  {
+   "id": "active-site",
+   "name": "aktives Zentrum",
+   "short": null,
+   "note": "Die Aminosäuren, die die Vertiefung auskleiden; CO₂ wartet an ihrer unpolaren Seite",
+   "label": true,
+   "color": "#9fc6dc"
+  },
+  {
+   "id": "zinc-histidines",
+   "name": "Zink-Histidine",
+   "short": "3 His",
+   "note": "Histidine 94, 96 und 119: Sie halten das Zink",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "proton-shuttle",
+   "name": "Protonen-Shuttle",
+   "short": "His64",
+   "note": "Histidin 64: Es bringt Protonen aus der Vertiefung hinaus",
+   "label": true,
+   "color": "#d0603a"
+  },
+  {
+   "id": "zinc",
+   "name": "Zink-Ion",
+   "short": null,
+   "note": "Zn²⁺, am Grund der Vertiefung",
+   "label": true,
+   "color": "#6b4fb3"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "zinc_ions",
+   "label": "Zink-Ionen",
+   "measure": "zinc_ions",
+   "fact": "carbonic_anhydrase_zinc"
+  }
+ ],
+ "facts": {
+  "carbonic_anhydrase_speed": {
+   "statement": "Carboanhydrase II ist eines der schnellsten Enzyme: Damit ihre Katalyse nicht stockt, verlassen Protonen das aktive Zentrum über Histidin 64 und eine Kette von Wassermolekülen mit Raten von bis zu einer Million pro Sekunde (10⁶ s⁻¹).",
+   "source": {
+    "citation": "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675.",
+    "doi": "10.1021/ar7000588",
+    "pmid": 17550224
+   }
+  },
+  "carbonic_anhydrase_zinc": {
+   "value": 1,
+   "unit": "count",
+   "measure": "zinc_ions",
+   "statement": "Die menschliche Carboanhydrase II enthält ein Zink-Ion, gebunden an drei Histidine und ein Wassermolekül in nahezu tetraedrischer Anordnung.",
+   "source": {
+    "citation": "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282.",
+    "doi": "10.1002/prot.340040406",
+    "pmid": 3151019
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Vorderansicht"
+  },
+  {
+   "id": "into-the-pit",
+   "label": "Blick in die Vertiefung"
+  },
+  {
+   "id": "pit-slice",
+   "label": "Schnitt durch die Vertiefung"
+  }
+ ],
+ "tour": [
+  {
+   "id": "zinc-in-a-pit",
+   "view": "into-the-pit",
+   "lod": 0,
+   "title": "Ein Zink am Grund einer Vertiefung",
+   "text": "Schau direkt in das {active-site|aktive Zentrum}: eine kegelförmige Vertiefung, die bis in die Mitte des Enzyms reicht. An ihrem Grund sitzt ein {zinc|Zink-Ion}, gehalten von drei {zinc-histidines|Histidinen}. Nahe am Rand steht ein weiteres Histidin, das als {proton-shuttle} dient."
+  },
+  {
+   "id": "co2-to-bicarbonate",
+   "view": "pit-slice",
+   "lod": 0,
+   "title": "Vom CO₂ zum Hydrogencarbonat",
+   "text": "Aufgeschnitten zeigt die Vertiefung ihre Tiefe. Das {zinc} hält ein Wassermolekül (nicht gezeichnet) als Hydroxid-Ion, OH⁻, das ein CO₂ angreift, das an der unpolaren Seite des {active-site|aktiven Zentrums} wartet: Es entsteht Hydrogencarbonat, HCO₃⁻. Damit das Zink für das nächste CO₂ bereit ist, gibt ein neues Wassermolekül über eine Kette von Wassermolekülen ein Proton an {proton-shuttle|Histidin 64} ab."
+  },
+  {
+   "id": "co2-in-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "CO₂ auf dem Weg nach draußen",
+   "text": "Jede Zelle deines Körpers erzeugt CO₂, und dein Blut muss es zur Lunge bringen. Rote Blutkörperchen sind voller Hämoglobin, und sie enthalten auch Carboanhydrase.",
+   "predict": {
+    "question": "Wie gelangt der größte Teil des CO₂ aus deinen Geweben zur Lunge?",
+    "options": [
+     "Gebunden an das Eisen der Hämgruppen des Hämoglobins, wie O₂",
+     "Als Hydrogencarbonat-Ionen, gelöst im Blut",
+     "Als winzige Bläschen aus CO₂-Gas",
+     "Angeheftet an die Carboanhydrase"
+    ],
+    "answer": 1,
+    "reveal": "Als Hydrogencarbonat. In den roten Blutkörperchen wandelt die Carboanhydrase den größten Teil des CO₂ in HCO₃⁻ um, das gelöst im Blut transportiert wird; in der Lunge lässt das Enzym die Reaktion rückwärts laufen, und das CO₂ wird ausgeatmet. Ein Teil des CO₂ reist zwar auf dem Hämoglobin, aber gebunden an die Enden seiner Proteinketten, nicht an das Häm-Eisen, an das O₂ bindet.",
+    "key": "6212203179f9"
+   }
+  }
+ ]
+}

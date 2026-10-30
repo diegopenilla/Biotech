@@ -1,0 +1,56 @@
+title: Anhydrase carbonique
+subtitle: L’enzyme qui transforme le dioxyde de carbone en bicarbonate, et inversement
+habitat: Globules rouges · et bien d’autres tissus
+wonder:
+  text: Une seule anhydrase carbonique peut transformer environ un million de molécules de CO₂ en bicarbonate chaque seconde.
+variants:
+  human:
+    label: Humaine, anhydrase carbonique II
+views:
+  front:
+    label: Vue de face
+  into-the-pit:
+    label: Dans la cavité
+  pit-slice:
+    label: Coupe à travers la cavité
+parts:
+  enzyme:
+    name: chaîne protéique
+    note: Une chaîne d’environ 260 acides aminés
+  active-site:
+    name: site actif
+    note: Les acides aminés qui tapissent la cavité ; le CO₂ attend du côté apolaire
+  zinc-histidines:
+    name: histidines du zinc
+    short: 3 His
+    note: 'Histidines 94, 96 et 119 : elles tiennent le zinc'
+  proton-shuttle:
+    name: navette à protons
+    short: His64
+    note: 'Histidine 64 : elle fait sortir les protons de la cavité'
+  zinc:
+    name: ion zinc
+    note: Zn²⁺, au fond de la cavité
+stats:
+  height:
+    label: Hauteur
+  zinc_ions:
+    label: Ions zinc
+tour:
+  zinc-in-a-pit:
+    title: Un zinc au fond d’une cavité
+    text: 'Regardez droit dans le {active-site} : une cavité en forme de cône qui atteint le milieu de l’enzyme. Au fond se trouve un {zinc|ion zinc}, tenu par trois {zinc-histidines|histidines}. Près du bord se dresse une histidine de plus, la {proton-shuttle}.'
+  co2-to-bicarbonate:
+    title: Du CO₂ au bicarbonate
+    text: 'Coupée, la cavité révèle sa profondeur. Le {zinc|zinc} retient une molécule d’eau (non dessinée) sous forme d’ion hydroxyde, OH⁻, qui attaque un CO₂ en attente du côté apolaire du {active-site} : il en résulte du bicarbonate, HCO₃⁻. Pour préparer le zinc au CO₂ suivant, une nouvelle molécule d’eau cède un proton, par une chaîne de molécules d’eau, à la {proton-shuttle}.'
+  co2-in-blood:
+    title: Le CO₂ vers la sortie
+    text: Chaque cellule de votre corps produit du CO₂, et votre sang doit l’emporter jusqu’aux poumons. Les globules rouges sont remplis d’hémoglobine, et ils contiennent aussi de l’anhydrase carbonique.
+    predict:
+      question: Sous quelle forme la plus grande partie du CO₂ de vos tissus voyage-t-elle jusqu’aux poumons ?
+      options:
+      - Fixée au fer des groupes hème de l’hémoglobine, comme l’O₂
+      - Sous forme d’ions bicarbonate dissous dans le sang
+      - Sous forme de petites bulles de CO₂ gazeux
+      - Collée à l’anhydrase carbonique
+      reveal: Sous forme de bicarbonate. Dans les globules rouges, l’anhydrase carbonique transforme la plus grande partie du CO₂ en HCO₃⁻, qui voyage dissous dans le sang ; dans les poumons, l’enzyme fait la réaction en sens inverse, et le CO₂ est expiré. Une partie du CO₂ voyage bien sur l’hémoglobine, mais fixée aux extrémités de ses chaînes protéiques, pas au fer de l’hème où se fixe l’O₂.

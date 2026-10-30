@@ -1,0 +1,187 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "carbonic-anhydrase",
+ "number": 25,
+ "title": "Carbonic anhydrase",
+ "subtitle": "The enzyme that turns carbon dioxide into bicarbonate, and back",
+ "types": [
+  {
+   "id": "transport",
+   "label": "Transport"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "One carbonic anhydrase can turn about a million CO₂ molecules into bicarbonate every second.",
+  "fact": "carbonic_anhydrase_speed"
+ },
+ "habitat": "Red blood cells · and many other tissues",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "Hemoglobin",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "Myoglobin",
+   "status": "available"
+  },
+  {
+   "id": "sickle-cell-hemoglobin",
+   "number": 24,
+   "title": "Sickle-cell hemoglobin",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "Human, carbonic anhydrase II",
+   "organism": "homo_sapiens",
+   "pdb": "1CA2",
+   "pack": "packs/carbonic-anhydrase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "name": "protein chain",
+   "short": null,
+   "note": "One chain of about 260 amino acids",
+   "label": true,
+   "color": "#e6cfa8"
+  },
+  {
+   "id": "active-site",
+   "name": "active site",
+   "short": null,
+   "note": "The amino acids lining the pit; CO₂ waits on its oily side",
+   "label": true,
+   "color": "#9fc6dc"
+  },
+  {
+   "id": "zinc-histidines",
+   "name": "zinc histidines",
+   "short": "3 His",
+   "note": "Histidines 94, 96 and 119: they hold the zinc",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "proton-shuttle",
+   "name": "proton shuttle",
+   "short": "His64",
+   "note": "Histidine 64: it passes protons out of the pit",
+   "label": true,
+   "color": "#d0603a"
+  },
+  {
+   "id": "zinc",
+   "name": "zinc ion",
+   "short": null,
+   "note": "Zn²⁺, at the bottom of the pit",
+   "label": true,
+   "color": "#6b4fb3"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "zinc_ions",
+   "label": "Zinc ions",
+   "measure": "zinc_ions",
+   "fact": "carbonic_anhydrase_zinc"
+  }
+ ],
+ "facts": {
+  "carbonic_anhydrase_speed": {
+   "statement": "Carbonic anhydrase II is one of the fastest enzymes: to sustain its catalysis, protons leave the active site through His64 and a chain of water molecules at rates as high as a million per second (10⁶ s⁻¹).",
+   "source": {
+    "citation": "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675.",
+    "doi": "10.1021/ar7000588",
+    "pmid": 17550224
+   }
+  },
+  "carbonic_anhydrase_zinc": {
+   "value": 1,
+   "unit": "count",
+   "measure": "zinc_ions",
+   "statement": "Human carbonic anhydrase II holds one zinc ion, bound to three histidines and one water molecule in a nearly tetrahedral arrangement.",
+   "source": {
+    "citation": "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282.",
+    "doi": "10.1002/prot.340040406",
+    "pmid": 3151019
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "into-the-pit",
+   "label": "Into the pit"
+  },
+  {
+   "id": "pit-slice",
+   "label": "Slice through the pit"
+  }
+ ],
+ "tour": [
+  {
+   "id": "zinc-in-a-pit",
+   "view": "into-the-pit",
+   "lod": 0,
+   "title": "A zinc at the bottom of a pit",
+   "text": "Look straight into the {active-site}: a cone-shaped pit that reaches the middle of the enzyme. At its bottom sits a {zinc|zinc ion}, held by three {zinc-histidines|histidines}. Near the rim stands one more histidine, the {proton-shuttle}."
+  },
+  {
+   "id": "co2-to-bicarbonate",
+   "view": "pit-slice",
+   "lod": 0,
+   "title": "From CO₂ to bicarbonate",
+   "text": "Cut open, the pit shows its depth. The {zinc} holds a water molecule (not drawn) as a hydroxide ion, OH⁻, which attacks a CO₂ waiting on the oily side of the {active-site}: the result is bicarbonate, HCO₃⁻. To ready the zinc for the next CO₂, a new water hands a proton, through a chain of water molecules, to the {proton-shuttle}."
+  },
+  {
+   "id": "co2-in-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "CO₂ on its way out",
+   "text": "Every cell in your body makes CO₂, and your blood has to carry it to your lungs. Red blood cells are packed with hemoglobin, and they hold carbonic anhydrase too.",
+   "predict": {
+    "question": "How does most of the CO₂ from your tissues travel to your lungs?",
+    "options": [
+     "Bound to the iron of hemoglobin's hemes, like O₂",
+     "As bicarbonate ions dissolved in the blood",
+     "As tiny bubbles of CO₂ gas",
+     "Stuck to carbonic anhydrase"
+    ],
+    "answer": 1,
+    "reveal": "As bicarbonate. In red blood cells, carbonic anhydrase turns most of the CO₂ into HCO₃⁻, which travels dissolved in the blood; in the lungs the enzyme runs the reaction backwards, and the CO₂ is breathed out. Some CO₂ does ride on hemoglobin, but on the ends of its protein chains, not on the heme iron where O₂ binds.",
+    "key": "6212203179f9"
+   }
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "xx",
+ "i18n": {
+  "status": "draft",
+  "fallback": [],
+  "draft": [
+   "title",
+   "subtitle",
+   "habitat",
+   "wonder.text",
+   "types.transport.label",
+   "types.protein-structure.label",
+   "variants.human.label",
+   "views.front.label",
+   "views.into-the-pit.label",
+   "views.pit-slice.label",
+   "parts.enzyme.name",
+   "parts.enzyme.note",
+   "parts.active-site.name",
+   "parts.active-site.note",
+   "parts.zinc-histidines.name",
+   "parts.zinc-histidines.short",
+   "parts.zinc-histidines.note",
+   "parts.proton-shuttle.name",
+   "parts.proton-shuttle.short",
+   "parts.proton-shuttle.note",
+   "parts.zinc.name",
+   "parts.zinc.note",
+   "stats.height.label",
+   "stats.zinc_ions.label",
+   "tour.zinc-in-a-pit.title",
+   "tour.zinc-in-a-pit.text",
+   "tour.co2-to-bicarbonate.title",
+   "tour.co2-to-bicarbonate.text",
+   "tour.co2-in-blood.title",
+   "tour.co2-in-blood.text",
+   "tour.co2-in-blood.predict.question",
+   "tour.co2-in-blood.predict.options.0",
+   "tour.co2-in-blood.predict.options.1",
+   "tour.co2-in-blood.predict.options.2",
+   "tour.co2-in-blood.predict.options.3",
+   "tour.co2-in-blood.predict.reveal",
+   "facts.carbonic_anhydrase_speed.statement",
+   "facts.carbonic_anhydrase_zinc.statement",
+   "related.hemoglobin.title",
+   "related.myoglobin.title",
+   "related.sickle-cell-hemoglobin.title"
+  ]
+ },
+ "id": "carbonic-anhydrase",
+ "number": 25,
+ "title": "⦃Çáŕbóñíç áñhýdŕášé~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ ţúŕñš çáŕbóñ díóxídé íñţó bíçáŕbóñáţé, áñd báçk~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "types": [
+  {
+   "id": "transport",
+   "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
+  },
+  {
+   "id": "protein-structure",
+   "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
+  }
+ ],
+ "wonder": {
+  "text": "⦃Óñé çáŕbóñíç áñhýdŕášé çáñ ţúŕñ ábóúţ á míllíóñ ÇÓ₂ móléçúléš íñţó bíçáŕbóñáţé évéŕý šéçóñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "carbonic_anhydrase_speed"
+ },
+ "habitat": "⦃Ŕéd blóód çéllš · áñd máñý óţhéŕ ţíššúéš~~~~~~~~~~~~~~~~⦄",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "hemoglobin",
+   "number": 23,
+   "title": "⦃Hémóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "myoglobin",
+   "number": 22,
+   "title": "⦃Mýóglóbíñ~~~~⦄",
+   "status": "available"
+  },
+  {
+   "id": "sickle-cell-hemoglobin",
+   "number": 24,
+   "title": "⦃Šíçklé-çéll hémóglóbíñ~~~~~~~~~⦄",
+   "status": "available"
+  }
+ ],
+ "default_variant": "human",
+ "variants": [
+  {
+   "id": "human",
+   "label": "⦃Húmáñ, çáŕbóñíç áñhýdŕášé ÍÍ~~~~~~~~~~~~⦄",
+   "organism": "homo_sapiens",
+   "pdb": "1CA2",
+   "pack": "packs/carbonic-anhydrase/human/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "enzyme",
+   "name": "⦃pŕóţéíñ çháíñ~~~~~~⦄",
+   "short": null,
+   "note": "⦃Óñé çháíñ óf ábóúţ 260 ámíñó áçídš~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#e6cfa8"
+  },
+  {
+   "id": "active-site",
+   "name": "⦃áçţívé šíţé~~~~~⦄",
+   "short": null,
+   "note": "⦃Ţhé ámíñó áçídš líñíñg ţhé píţ; ÇÓ₂ wáíţš óñ íţš óílý šídé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#9fc6dc"
+  },
+  {
+   "id": "zinc-histidines",
+   "name": "⦃zíñç híšţídíñéš~~~~~~⦄",
+   "short": "⦃3 Híš~~⦄",
+   "note": "⦃Híšţídíñéš 94, 96 áñd 119: ţhéý hóld ţhé zíñç~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#2f7d6b"
+  },
+  {
+   "id": "proton-shuttle",
+   "name": "⦃pŕóţóñ šhúţţlé~~~~~~⦄",
+   "short": "⦃Híš64~~⦄",
+   "note": "⦃Híšţídíñé 64: íţ páššéš pŕóţóñš óúţ óf ţhé píţ~~~~~~~~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#d0603a"
+  },
+  {
+   "id": "zinc",
+   "name": "⦃zíñç íóñ~~~~⦄",
+   "short": null,
+   "note": "⦃Zñ²⁺, áţ ţhé bóţţóm óf ţhé píţ~~~~~~~~~~~~⦄",
+   "label": true,
+   "color": "#6b4fb3"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "⦃Héíghţ~~~⦄",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "zinc_ions",
+   "label": "⦃Zíñç íóñš~~~~⦄",
+   "measure": "zinc_ions",
+   "fact": "carbonic_anhydrase_zinc"
+  }
+ ],
+ "facts": {
+  "carbonic_anhydrase_speed": {
+   "statement": "⦃Çáŕbóñíç áñhýdŕášé ÍÍ íš óñé óf ţhé fášţéšţ éñzýméš: ţó šúšţáíñ íţš çáţálýšíš, pŕóţóñš léávé ţhé áçţívé šíţé ţhŕóúgh Híš64 áñd á çháíñ óf wáţéŕ móléçúléš áţ ŕáţéš áš hígh áš á míllíóñ péŕ šéçóñd (10⁶ š⁻¹).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Silverman DN, McKenna R (2007) Solvent-mediated proton transfer in catalysis by carbonic anhydrase. Acc Chem Res 40:669–675.",
+    "doi": "10.1021/ar7000588",
+    "pmid": 17550224
+   }
+  },
+  "carbonic_anhydrase_zinc": {
+   "value": 1,
+   "unit": "count",
+   "measure": "zinc_ions",
+   "statement": "⦃Húmáñ çáŕbóñíç áñhýdŕášé ÍÍ hóldš óñé zíñç íóñ, bóúñd ţó ţhŕéé híšţídíñéš áñd óñé wáţéŕ móléçúlé íñ á ñéáŕlý ţéţŕáhédŕál áŕŕáñgéméñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Eriksson AE, Jones TA, Liljas A (1988) Refined structure of human carbonic anhydrase II at 2.0 Å resolution. Proteins 4:274–282.",
+    "doi": "10.1002/prot.340040406",
+    "pmid": 3151019
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "⦃Fŕóñţ~~⦄"
+  },
+  {
+   "id": "into-the-pit",
+   "label": "⦃Íñţó ţhé píţ~~~~~⦄"
+  },
+  {
+   "id": "pit-slice",
+   "label": "⦃Šlíçé ţhŕóúgh ţhé píţ~~~~~~~~~⦄"
+  }
+ ],
+ "tour": [
+  {
+   "id": "zinc-in-a-pit",
+   "view": "into-the-pit",
+   "lod": 0,
+   "title": "⦃Á zíñç áţ ţhé bóţţóm óf á píţ~~~~~~~~~~~~⦄",
+   "text": "⦃Lóók šţŕáíghţ íñţó ţhé {active-site}: á çóñé-šhápéd píţ ţháţ ŕéáçhéš ţhé míddlé óf ţhé éñzýmé. Áţ íţš bóţţóm šíţš á {zinc|zíñç íóñ}, héld bý ţhŕéé {zinc-histidines|híšţídíñéš}. Ñéáŕ ţhé ŕím šţáñdš óñé móŕé híšţídíñé, ţhé {proton-shuttle}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "co2-to-bicarbonate",
+   "view": "pit-slice",
+   "lod": 0,
+   "title": "⦃Fŕóm ÇÓ₂ ţó bíçáŕbóñáţé~~~~~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé píţ šhówš íţš dépţh. Ţhé {zinc} hóldš á wáţéŕ móléçúlé (ñóţ dŕáwñ) áš á hýdŕóxídé íóñ, ÓH⁻, whíçh áţţáçkš á ÇÓ₂ wáíţíñg óñ ţhé óílý šídé óf ţhé {active-site}: ţhé ŕéšúlţ íš bíçáŕbóñáţé, HÇÓ₃⁻. Ţó ŕéádý ţhé zíñç fóŕ ţhé ñéxţ ÇÓ₂, á ñéw wáţéŕ háñdš á pŕóţóñ, ţhŕóúgh á çháíñ óf wáţéŕ móléçúléš, ţó ţhé {proton-shuttle}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "co2-in-blood",
+   "view": "front",
+   "lod": 0,
+   "title": "⦃ÇÓ₂ óñ íţš wáý óúţ~~~~~~~~⦄",
+   "text": "⦃Évéŕý çéll íñ ýóúŕ bódý mákéš ÇÓ₂, áñd ýóúŕ blóód háš ţó çáŕŕý íţ ţó ýóúŕ lúñgš. Ŕéd blóód çéllš áŕé páçkéd wíţh hémóglóbíñ, áñd ţhéý hóld çáŕbóñíç áñhýdŕášé ţóó.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Hów dóéš móšţ óf ţhé ÇÓ₂ fŕóm ýóúŕ ţíššúéš ţŕávél ţó ýóúŕ lúñgš?~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Bóúñd ţó ţhé íŕóñ óf hémóglóbíñ'š héméš, líké Ó₂~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Áš bíçáŕbóñáţé íóñš díššólvéd íñ ţhé blóód~~~~~~~~~~~~~~~~~⦄",
+     "⦃Áš ţíñý búbbléš óf ÇÓ₂ gáš~~~~~~~~~~~⦄",
+     "⦃Šţúçk ţó çáŕbóñíç áñhýdŕášé~~~~~~~~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Áš bíçáŕbóñáţé. Íñ ŕéd blóód çéllš, çáŕbóñíç áñhýdŕášé ţúŕñš móšţ óf ţhé ÇÓ₂ íñţó HÇÓ₃⁻, whíçh ţŕávélš díššólvéd íñ ţhé blóód; íñ ţhé lúñgš ţhé éñzýmé ŕúñš ţhé ŕéáçţíóñ báçkwáŕdš, áñd ţhé ÇÓ₂ íš bŕéáţhéd óúţ. Šómé ÇÓ₂ dóéš ŕídé óñ hémóglóbíñ, búţ óñ ţhé éñdš óf íţš pŕóţéíñ çháíñš, ñóţ óñ ţhé hémé íŕóñ whéŕé Ó₂ bíñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "6212203179f9"
+   }
+  }
+ ]
+}
