@@ -1,0 +1,62 @@
+title: Anticorpo
+subtitle: Uma proteína em forma de Y que agarra um micróbio e o marca para ser destruído
+habitat: Sangue e fluidos corporais · produzido pelos linfócitos B
+wonder:
+  text: 'Este anticorpo é assimétrico: sua haste fica inclinada em relação aos braços, e os dois braços se dobram em ângulos de cotovelo que diferem em 16°.'
+variants:
+  mouse:
+    label: Anticorpo de camundongo (IgG2a)
+views:
+  front:
+    label: De frente
+  inside:
+    label: Aberto
+parts:
+  heavy-chains:
+    name: cadeias pesadas
+    short: pesadas
+    note: Cada uma percorre um braço e segue até a haste, onde aparece mais escura
+  fc:
+    name: haste Fc
+    short: Fc
+    note: As metades inferiores das duas cadeias pesadas
+  light-chains:
+    name: cadeias leves
+    short: leves
+    note: Uma em cada braço
+  antigen-loops:
+    name: alças de ligação ao antígeno
+    short: alças de ligação
+    note: Seis alças em cada ponta; é onde os anticorpos mais diferem
+  sugars:
+    name: cadeias de açúcar
+    short: açúcares
+    note: Uma em cada cadeia pesada, escondida dentro da haste
+stats:
+  height:
+    label: Altura
+  width:
+    label: Largura
+  chain_count:
+    label: Cadeias
+tour:
+  two-arms-and-a-stem:
+    title: Dois braços e uma haste
+    text: Um anticorpo tem forma de Y. Cada braço, chamado Fab, é uma {light-chains|cadeia leve} pareada com a metade de cima de uma {heavy-chains|cadeia pesada}. As metades de baixo das duas cadeias pesadas se juntam e formam a haste, a {fc|Fc}. São quatro cadeias ao todo, duas pesadas e duas leves, unidas por pontes dissulfeto.
+  tips-that-fit:
+    title: Pontas que se encaixam em um alvo
+    text: Na ponta de cada braço, seis {antigen-loops|alças}, três de cada cadeia, formam um sítio de ligação. Essas alças mudam de um anticorpo para outro, então cada anticorpo se encaixa em uma forma específica, o seu antígeno. As duas pontas de um mesmo anticorpo são idênticas, por isso ele pode segurar duas cópias do seu antígeno ao mesmo tempo.
+    predict:
+      question: Um anticorpo se prendeu a uma bactéria. O que acontece em seguida?
+      options:
+      - O anticorpo faz um furo na bactéria e a mata
+      - O anticorpo digere a bactéria com enzimas
+      - Outras partes do sistema imunológico reconhecem a haste do anticorpo e destroem a bactéria
+      - 'Mais nada: ligar-se é todo o trabalho'
+      reveal: 'Um anticorpo não tem arma própria. Ele bloqueia e sinaliza: quando muitos anticorpos cobrem um micróbio, suas hastes Fc ficam voltadas para fora, e os glóbulos brancos com receptores de Fc engolem o micróbio, enquanto as proteínas do complemento o atacam. Anticorpos também podem bloquear um vírus ou uma toxina só de cobri-los.'
+  inside-the-stem:
+    title: Dentro da haste
+    text: 'Cortada ao meio, a {fc|haste Fc} não é maciça: suas duas metades ficam afastadas na parte de cima, e entre elas estão duas {sugars|cadeias de açúcar}, uma em cada cadeia pesada. A haste é a alça que o resto do sistema imunológico agarra, quase igual em todos os anticorpos desta classe, seja qual for o alvo das pontas.'
+  a-flexible-hinge:
+    title: Uma dobradiça flexível
+    text: Onde os braços encontram a haste, cada {heavy-chains|cadeia pesada} passa por uma dobradiça esticada. Neste cristal a dobradiça é móvel e os braços se dobram em ângulos diferentes, por isso o Y não é simétrico. Essa folga permite que as duas pontas alcancem antígenos a distâncias diferentes, como duas cópias de uma proteína na superfície de uma bactéria.

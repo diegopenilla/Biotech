@@ -88,7 +88,12 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "antibody_heavy": "#5b8fd6",
+   "antibody_fc": "#24467e",
+   "antibody_light": "#f0c35a",
+   "cdr_loops": "#d1495b",
+   "glycan": "#a8d08d"
   },
   "labels": {
    "f1_alpha": "Subunidades α de F1 (no catalíticas)",
@@ -136,7 +141,12 @@
    "small_molecule": "Moléculas pequeñas",
    "lipid": "Lípidos",
    "ion": "Iones",
-   "nucleic_acid": "ADN / ARN"
+   "nucleic_acid": "ADN / ARN",
+   "antibody_heavy": "Cadenas pesadas del anticuerpo (en los brazos)",
+   "antibody_fc": "Tallo Fc del anticuerpo",
+   "antibody_light": "Cadenas ligeras del anticuerpo",
+   "cdr_loops": "Bucles de unión al antígeno (CDR)",
+   "glycan": "Cadenas de azúcar (glicanos)"
   }
  },
  "entries": [
@@ -1493,7 +1503,7 @@
    "id": "antibody",
    "number": 230,
    "title": "Anticuerpo",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1504,7 +1514,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/antibody/mouse/ink/front.svg"
   },
   {
    "id": "mhc-class-i",

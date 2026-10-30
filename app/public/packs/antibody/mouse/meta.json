@@ -1,0 +1,1084 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "antibody/mouse",
+ "entry": "antibody",
+ "variant": "mouse",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   -0.213,
+   -17.403,
+   8.573
+  ],
+  "source_rotation": [
+   [
+    0.366323,
+    -0.87743,
+    0.309716
+   ],
+   [
+    -0.514434,
+    0.086379,
+    0.853168
+   ],
+   [
+    -0.775349,
+    -0.471863,
+    -0.419737
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1IGT",
+  "title": "STRUCTURE OF IMMUNOGLOBULIN",
+  "organism": "mus_musculus",
+  "method": "x-ray diffraction",
+  "resolution": 2.8,
+  "doi": "10.1021/bi962514+",
+  "citation_title": "Refined structure of an intact IgG2a monoclonal antibody.",
+  "journal": "Biochemistry",
+  "year": 1997,
+  "revision_date": "2024-11-20",
+  "sha256": "a583bc3d1a0524956ba38248b2516798be27ac3999c2ca6057ec622adf17288a",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1IGT",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "antibody_heavy",
+  "antibody_fc",
+  "antibody_light",
+  "cdr_loops",
+  "glycan"
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "roles": [
+    "antibody_heavy"
+   ],
+   "chains": [
+    "B",
+    "D"
+   ],
+   "instances": 2,
+   "atoms": 2890,
+   "residues": 384,
+   "centroid": [
+    0.97,
+    14.33,
+    -5.0
+   ],
+   "radius": 81.9,
+   "aabb": [
+    [
+     -75.03,
+     -14.33,
+     -28.13
+    ],
+    [
+     81.26,
+     41.2,
+     17.3
+    ]
+   ],
+   "anchors": [
+    [
+     79.84,
+     27.53,
+     -12.67,
+     0.87,
+     0.21,
+     -0.45
+    ],
+    [
+     -73.61,
+     -2.87,
+     5.25,
+     -0.75,
+     -0.5,
+     0.42
+    ],
+    [
+     4.37,
+     7.11,
+     -7.32,
+     0.93,
+     -0.29,
+     0.22
+    ],
+    [
+     -38.93,
+     20.51,
+     -20.49,
+     0.06,
+     0.56,
+     -0.82
+    ],
+    [
+     45.85,
+     7.81,
+     4.3,
+     0.31,
+     -0.42,
+     0.85
+    ],
+    [
+     -25.64,
+     14.73,
+     15.42,
+     -0.32,
+     -0.09,
+     0.94
+    ],
+    [
+     22.3,
+     39.32,
+     -9.79,
+     0.19,
+     0.97,
+     -0.12
+    ],
+    [
+     -66.19,
+     7.83,
+     -21.79,
+     -0.52,
+     -0.03,
+     -0.85
+    ],
+    [
+     37.95,
+     15.73,
+     -21.04,
+     0.33,
+     0.04,
+     -0.94
+    ],
+    [
+     -35.02,
+     -1.35,
+     -4.75,
+     0.1,
+     -0.99,
+     0.13
+    ],
+    [
+     -55.34,
+     17.49,
+     -0.09,
+     0.81,
+     0.48,
+     -0.34
+    ],
+    [
+     60.99,
+     27.69,
+     9.63,
+     -0.22,
+     -0.71,
+     0.67
+    ]
+   ]
+  },
+  {
+   "id": "fc",
+   "roles": [
+    "antibody_fc"
+   ],
+   "chains": [
+    "B",
+    "D"
+   ],
+   "instances": 2,
+   "atoms": 3526,
+   "residues": 442,
+   "centroid": [
+    0.12,
+    -38.83,
+    -0.24
+   ],
+   "radius": 50.82,
+   "aabb": [
+    [
+     -31.77,
+     -77.73,
+     -38.52
+    ],
+    [
+     34.47,
+     10.66,
+     34.17
+    ]
+   ],
+   "anchors": [
+    [
+     4.85,
+     8.78,
+     -10.47,
+     0.63,
+     0.25,
+     -0.73
+    ],
+    [
+     2.07,
+     -76.27,
+     -3.03,
+     -0.31,
+     -0.94,
+     -0.13
+    ],
+    [
+     -20.81,
+     -27.14,
+     29.17,
+     -0.61,
+     -0.09,
+     0.79
+    ],
+    [
+     -8.54,
+     -37.53,
+     -36.76,
+     -0.11,
+     -0.52,
+     -0.85
+    ],
+    [
+     21.68,
+     -41.65,
+     19.33,
+     0.64,
+     0.74,
+     0.21
+    ],
+    [
+     16.8,
+     -45.46,
+     -14.64,
+     0.9,
+     0.06,
+     -0.44
+    ],
+    [
+     -28.78,
+     -29.82,
+     -11.18,
+     -0.84,
+     0.17,
+     0.51
+    ],
+    [
+     -7.44,
+     -47.74,
+     7.47,
+     -0.68,
+     0.66,
+     -0.32
+    ],
+    [
+     2.66,
+     -13.57,
+     12.54,
+     0.92,
+     0.23,
+     0.33
+    ],
+    [
+     -14.38,
+     -7.29,
+     -19.56,
+     -0.58,
+     0.71,
+     -0.39
+    ],
+    [
+     -21.55,
+     -12.82,
+     6.74,
+     -0.72,
+     0.08,
+     -0.69
+    ],
+    [
+     -1.13,
+     -43.24,
+     31.06,
+     0.09,
+     -0.38,
+     0.92
+    ]
+   ]
+  },
+  {
+   "id": "light-chains",
+   "roles": [
+    "antibody_light"
+   ],
+   "chains": [
+    "A",
+    "C"
+   ],
+   "instances": 2,
+   "atoms": 2868,
+   "residues": 374,
+   "centroid": [
+    -0.74,
+    28.52,
+    4.57
+   ],
+   "radius": 78.28,
+   "aabb": [
+    [
+     -78.89,
+     0.87,
+     -25.48
+    ],
+    [
+     74.98,
+     56.52,
+     27.0
+    ]
+   ],
+   "anchors": [
+    [
+     -77.01,
+     27.98,
+     9.06,
+     -0.67,
+     0.61,
+     0.43
+    ],
+    [
+     72.67,
+     44.56,
+     13.72,
+     0.43,
+     0.78,
+     0.45
+    ],
+    [
+     6.34,
+     18.66,
+     -0.57,
+     -0.97,
+     0.24,
+     0.09
+    ],
+    [
+     -32.32,
+     39.85,
+     8.65,
+     -0.07,
+     0.92,
+     0.39
+    ],
+    [
+     32.58,
+     44.61,
+     15.58,
+     0.03,
+     0.63,
+     0.78
+    ],
+    [
+     -24.06,
+     10.99,
+     -19.33,
+     -0.34,
+     -0.55,
+     -0.77
+    ],
+    [
+     51.7,
+     30.03,
+     -5.16,
+     -0.88,
+     -0.26,
+     -0.39
+    ],
+    [
+     -47.75,
+     12.71,
+     4.83,
+     0.92,
+     -0.39,
+     0.03
+    ],
+    [
+     32.02,
+     14.21,
+     18.72,
+     0.61,
+     -0.61,
+     0.5
+    ],
+    [
+     -16.52,
+     34.43,
+     -11.16,
+     0.59,
+     0.81,
+     -0.07
+    ],
+    [
+     -52.85,
+     30.98,
+     22.17,
+     0.1,
+     0.59,
+     0.8
+    ],
+    [
+     51.78,
+     55.06,
+     2.88,
+     -0.0,
+     0.99,
+     -0.13
+    ]
+   ]
+  },
+  {
+   "id": "antigen-loops",
+   "roles": [
+    "cdr_loops"
+   ],
+   "chains": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "instances": 4,
+   "atoms": 930,
+   "residues": 116,
+   "centroid": [
+    0.48,
+    21.87,
+    2.74
+   ],
+   "radius": 84.29,
+   "aabb": [
+    [
+     -83.55,
+     -5.21,
+     -18.7
+    ],
+    [
+     84.65,
+     50.73,
+     22.47
+    ]
+   ],
+   "anchors": [
+    [
+     81.31,
+     30.53,
+     -13.34,
+     0.84,
+     0.42,
+     -0.35
+    ],
+    [
+     -81.91,
+     25.45,
+     5.01,
+     -0.97,
+     0.23,
+     -0.03
+    ],
+    [
+     63.43,
+     40.28,
+     19.06,
+     -0.15,
+     0.34,
+     0.93
+    ],
+    [
+     -68.82,
+     6.09,
+     -17.18,
+     -0.68,
+     -0.31,
+     -0.66
+    ],
+    [
+     -61.09,
+     5.69,
+     14.31,
+     0.16,
+     -0.37,
+     0.92
+    ],
+    [
+     67.25,
+     13.4,
+     7.33,
+     0.28,
+     -0.2,
+     0.94
+    ],
+    [
+     64.89,
+     45.43,
+     -4.39,
+     0.22,
+     0.38,
+     -0.9
+    ],
+    [
+     -73.6,
+     -2.93,
+     0.69,
+     -0.69,
+     -0.73,
+     -0.07
+    ],
+    [
+     76.97,
+     31.62,
+     8.69,
+     0.98,
+     -0.22,
+     0.01
+    ],
+    [
+     -68.08,
+     17.09,
+     -2.23,
+     0.23,
+     0.8,
+     -0.56
+    ],
+    [
+     -69.97,
+     22.09,
+     17.32,
+     -0.45,
+     0.16,
+     0.88
+    ],
+    [
+     81.53,
+     17.88,
+     -2.49,
+     0.85,
+     -0.51,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "sugars",
+   "roles": [
+    "glycan"
+   ],
+   "chains": [
+    "E",
+    "F"
+   ],
+   "instances": 2,
+   "atoms": 220,
+   "residues": 18,
+   "centroid": [
+    -7.06,
+    -30.03,
+    -1.56
+   ],
+   "radius": 24.49,
+   "aabb": [
+    [
+     -23.95,
+     -44.33,
+     -22.02
+    ],
+    [
+     7.01,
+     -12.81,
+     21.43
+    ]
+   ],
+   "anchors": [
+    [
+     0.84,
+     -32.08,
+     19.97,
+     0.95,
+     0.32,
+     -0.0
+    ],
+    [
+     -6.87,
+     -40.05,
+     -20.14,
+     -0.47,
+     -0.87,
+     0.15
+    ],
+    [
+     -4.18,
+     -14.69,
+     1.22,
+     0.04,
+     0.24,
+     -0.97
+    ],
+    [
+     -22.03,
+     -27.5,
+     -7.52,
+     -0.3,
+     0.63,
+     0.71
+    ],
+    [
+     -10.4,
+     -34.22,
+     5.44,
+     -0.34,
+     -0.88,
+     -0.33
+    ],
+    [
+     -1.07,
+     -28.12,
+     -9.02,
+     0.84,
+     0.26,
+     0.47
+    ],
+    [
+     1.3,
+     -25.65,
+     6.88,
+     0.86,
+     -0.5,
+     -0.09
+    ],
+    [
+     -11.13,
+     -36.8,
+     -7.37,
+     0.34,
+     -0.7,
+     0.63
+    ],
+    [
+     -20.28,
+     -37.21,
+     -3.57,
+     -0.12,
+     -0.5,
+     0.86
+    ],
+    [
+     -9.02,
+     -26.42,
+     0.13,
+     -0.49,
+     0.27,
+     -0.83
+    ],
+    [
+     3.43,
+     -21.13,
+     -0.69,
+     0.52,
+     -0.31,
+     -0.8
+    ],
+    [
+     -14.21,
+     -29.15,
+     -7.39,
+     -0.25,
+     0.56,
+     0.79
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "IGG2A INTACT ANTIBODY - MAB231",
+   "polymer": true,
+   "role": "antibody_heavy"
+  },
+  {
+   "id": "B",
+   "label_id": "B",
+   "entity": "2",
+   "description": "IGG2A INTACT ANTIBODY - MAB231",
+   "polymer": true,
+   "role": "antibody_heavy"
+  },
+  {
+   "id": "C",
+   "label_id": "C",
+   "entity": "1",
+   "description": "IGG2A INTACT ANTIBODY - MAB231",
+   "polymer": true,
+   "role": "antibody_heavy"
+  },
+  {
+   "id": "D",
+   "label_id": "D",
+   "entity": "2",
+   "description": "IGG2A INTACT ANTIBODY - MAB231",
+   "polymer": true,
+   "role": "antibody_heavy"
+  },
+  {
+   "id": "E",
+   "label_id": "E",
+   "entity": "3",
+   "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[beta-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
+   "polymer": false,
+   "role": "glycan"
+  },
+  {
+   "id": "F",
+   "label_id": "F",
+   "entity": "4",
+   "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[alpha-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
+   "polymer": false,
+   "role": "glycan"
+  }
+ ],
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 10434,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 1334,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 10434,
+  "exposed_atoms": 5228,
+  "residues": 1334,
+  "chains": 6
+ },
+ "measures": {
+  "height": {
+   "value": 134.3,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 168.2,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -77.7,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 56.5,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 90.4,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "chain_count": {
+   "value": 4,
+   "unit": "count",
+   "method": "chains in ['heavy-chains', 'fc', 'light-chains']"
+  }
+ },
+ "views": [
+  {
+   "id": "front",
+   "kind": "elevation",
+   "target": [
+    0.548,
+    -10.608,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    181.659
+   ],
+   "clip": null,
+   "ink": "ink/front.svg"
+  },
+  {
+   "id": "inside",
+   "kind": "slice",
+   "target": [
+    1.528,
+    -12.322,
+    -1.562
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    141.291,
+    179.541
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    -1.562
+   ],
+   "ink": "ink/inside.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    0.548,
+    -10.608,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    181.659
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    1.3,
+    -10.608,
+    -1.3
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    146.804
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    -0.0,
+    -10.608,
+    -2.174
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    78.508
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.911,
+    -10.608,
+    0.911
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    143.943
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    0.548,
+    -10.608,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    181.659
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    1.3,
+    -10.608,
+    -1.3
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    146.804
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    -0.0,
+    -10.608,
+    -2.174
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    78.508
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.911,
+    -10.608,
+    0.911
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    144.993,
+    143.943
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "output_sha256": {
+  "ink/front.svg": "3ed40ed30f734eecbc05ce3b2ecae56c7a892d398d51dc7404a03d95eefb56f4",
+  "ink/inside.svg": "afdcdc78ab4c28133e179ea65898e892db6f4c8c9dd5e1110b9d39477bf475c7",
+  "ink/orbit-0.svg": "032d7ce752f47aec2621aa37f4f2e1e65b5e89fab70d24601f872fd2104bccca",
+  "ink/orbit-1.svg": "4d8effe046ee1a1ad57edcf3f3395829940485dd40841fa31530854c93d65374",
+  "ink/orbit-2.svg": "a571d1b4db5507ae3d87762da5483693922cea4e92d11ed13fe51a1845102237",
+  "ink/orbit-3.svg": "727f1f8fda48705bfbc2a3c83a83c63823d41f35ae8bc6ca4f61e45a7fea9b8c",
+  "ink/orbit-4.svg": "bea6920bbb87d709af631fbb14c4db786b5514959fb91c453f05f0e84b1ce947",
+  "ink/orbit-5.svg": "91c20f1b93e4de8a1b51c6fff0e4985ed55b757f62e28dbb2fa9e2cc3a7ce0ce",
+  "ink/orbit-6.svg": "cfb19cd74ee503c29b7bcaadb958521441eeadf3cd297801d3946bd8aace9312",
+  "ink/orbit-7.svg": "1a37de14cdf99c7bb376e4982c4503a08bc6e8b13cfbda717cd79a999ebb8507",
+  "l0.spk": "6ac50080768aab5685abcc176fb79073423de63bd37bd086b305671510a98332",
+  "l1.spk": "5c918c15841b432b5973a59900abe93c220858e67106ed3b401ba7296fdccc51"
+ }
+}

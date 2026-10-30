@@ -1,0 +1,66 @@
+entry: antibody
+
+variants:
+  # Intact mouse IgG2a (Mab231, against canine lymphoma), 2.8 Å; Harris et al. 1997.
+  # Deposited whole (= assembly 1): two light chains (A, C), two heavy chains (B, D)
+  # and the two N-linked sugar chains on the Fc. Hinge and sugars are both resolved.
+  - { id: mouse, pdb: 1IGT, organism: mus_musculus, lineage: eukaryotic }
+
+roles:
+  # Heavy and light chains share one description, so the parts set the colours by chain.
+  - { entity: 'igg2a intact antibody', role: antibody_heavy }
+  - { ligand: [NAG, BMA, MAN, GAL, FUC, FUL], role: glycan }
+
+# Author numbering: light chains (A, C) run 1–214; heavy chains (B, D) use Kabat-style
+# numbers in the variable domain and run to 474. Heavy residues 1–235 (VH, CH1, upper
+# hinge) belong to the arms; from Pro236 on (the hinge disulfides, CH2, CH3) is the Fc,
+# the part papain leaves joined. CDRs by Kabat: L1 24–34, L2 50–56, L3 89–97;
+# H1 31–35, H2 50–65, H3 95–102. Every selector names a role, because the sugar chains
+# carry the heavy chains' author ids.
+parts:
+  - id: heavy-chains
+    role: antibody_heavy
+    any:
+      - { roles: [antibody_heavy], chains: [B, D], residues: [1, 30] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [36, 49] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [66, 94] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [103, 235] }
+  - id: fc
+    role: antibody_fc
+    roles: [antibody_heavy]
+    chains: [B, D]
+    residues: [236, 474]
+  - id: light-chains
+    role: antibody_light
+    any:
+      - { roles: [antibody_heavy], chains: [A, C], residues: [1, 23] }
+      - { roles: [antibody_heavy], chains: [A, C], residues: [35, 49] }
+      - { roles: [antibody_heavy], chains: [A, C], residues: [57, 88] }
+      - { roles: [antibody_heavy], chains: [A, C], residues: [98, 214] }
+  - id: antigen-loops
+    role: cdr_loops
+    any:
+      - { roles: [antibody_heavy], chains: [A, C], residues: [24, 34] }
+      - { roles: [antibody_heavy], chains: [A, C], residues: [50, 56] }
+      - { roles: [antibody_heavy], chains: [A, C], residues: [89, 97] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [31, 35] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [50, 65] }
+      - { roles: [antibody_heavy], chains: [B, D], residues: [95, 102] }
+  - { id: sugars, roles: [glycan] }
+
+# Origin at the centroid; +Y from the Fc stem towards the arms, so the Y stands upright.
+# The two longest axes lie in the plane of the Y, so the front view looks at its face.
+frame:
+  strategy: principal
+  up_from: [fc]
+  up_toward: [heavy-chains, light-chains]
+
+measures:
+  chain_count: { count_instances: [heavy-chains, fc, light-chains] }
+
+views:
+  - { id: front, label: "Front", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Cut through the plane of the Y at the sugars: inside the Fc and inside each arm.
+  - { id: inside, label: "Cut open", kind: slice, normal: [0, 0, 1], through: { centroid: [sugars] }, depth: 30 }
+
+orbit: { steps: 8 }

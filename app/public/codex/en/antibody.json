@@ -1,0 +1,202 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "antibody",
+ "number": 230,
+ "title": "Antibody",
+ "subtitle": "A Y-shaped protein that grabs a germ and flags it for destruction",
+ "types": [
+  {
+   "id": "immunity",
+   "label": "Immune system"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "wonder": {
+  "text": "This antibody is lopsided: its stem sits at a slant to its arms, and the two arms bend at elbow angles 16° apart.",
+  "fact": "antibody_asymmetry"
+ },
+ "habitat": "Blood and body fluids · made by B cells",
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "complement-c3",
+   "number": 233,
+   "title": "Complement C3",
+   "status": "locked"
+  },
+  {
+   "id": "t-cell-receptor",
+   "number": 232,
+   "title": "T-cell receptor",
+   "status": "locked"
+  },
+  {
+   "id": "mhc-class-i",
+   "number": 231,
+   "title": "MHC class I",
+   "status": "locked"
+  },
+  {
+   "id": "antibody-drug",
+   "number": 193,
+   "title": "Antibody drug",
+   "status": "locked"
+  }
+ ],
+ "default_variant": "mouse",
+ "variants": [
+  {
+   "id": "mouse",
+   "label": "Mouse antibody (IgG2a)",
+   "organism": "mus_musculus",
+   "pdb": "1IGT",
+   "pack": "packs/antibody/mouse/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "heavy-chains",
+   "name": "heavy chains",
+   "short": "heavy",
+   "note": "Each runs down one arm, then into the stem, where it is shown darker",
+   "label": true,
+   "color": "#5b8fd6"
+  },
+  {
+   "id": "fc",
+   "name": "Fc stem",
+   "short": "Fc",
+   "note": "The lower halves of both heavy chains",
+   "label": true,
+   "color": "#24467e"
+  },
+  {
+   "id": "light-chains",
+   "name": "light chains",
+   "short": "light",
+   "note": "One in each arm",
+   "label": true,
+   "color": "#f0c35a"
+  },
+  {
+   "id": "antigen-loops",
+   "name": "antigen-binding loops",
+   "short": "binding loops",
+   "note": "Six loops at each tip; this is where antibodies differ most",
+   "label": true,
+   "color": "#d1495b"
+  },
+  {
+   "id": "sugars",
+   "name": "sugar chains",
+   "short": "sugars",
+   "note": "One on each heavy chain, tucked inside the stem",
+   "label": true,
+   "color": "#a8d08d"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "measure": "width",
+   "unit": "nm"
+  },
+  {
+   "id": "chain_count",
+   "label": "Chains",
+   "measure": "chain_count",
+   "fact": "antibody_chains"
+  }
+ ],
+ "facts": {
+  "antibody_asymmetry": {
+   "statement": "The intact mouse IgG2a Mab231 has no overall symmetry: its Fc is set obliquely to the two Fabs, whose elbow angles differ by 16°, and its extended hinge is highly mobile.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  },
+  "antibody_chains": {
+   "value": 4,
+   "unit": "count",
+   "measure": "chain_count",
+   "statement": "An IgG antibody is built from two heavy and two light chains; in this structure of intact IgG2a all four, with the hinge and the sugar chains, are visible.",
+   "source": {
+    "citation": "Harris LJ, Larson SB, Hasel KW, McPherson A (1997) Refined structure of an intact IgG2a monoclonal antibody. Biochemistry 36:1581–1597.",
+    "doi": "10.1021/bi962514+",
+    "pmid": 9048542
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Front"
+  },
+  {
+   "id": "inside",
+   "label": "Cut open"
+  }
+ ],
+ "tour": [
+  {
+   "id": "two-arms-and-a-stem",
+   "view": "front",
+   "lod": 0,
+   "title": "Two arms and a stem",
+   "text": "An antibody is shaped like a Y. Each arm, called a Fab, is one {light-chains|light chain} paired with the top half of a {heavy-chains|heavy chain}. The lower halves of both heavy chains pair up to form the stem, the {fc|Fc}. Four chains in all, two heavy and two light, held together by disulfide bonds."
+  },
+  {
+   "id": "tips-that-fit",
+   "view": "front",
+   "lod": 0,
+   "title": "Tips that fit one target",
+   "text": "At the end of each arm, six {antigen-loops|loops}, three from each chain, form a binding site. These loops differ from one antibody to the next, so each antibody fits its own target shape, its antigen. The two tips of one antibody are identical, so it can hold two copies of its antigen at once.",
+   "predict": {
+    "question": "An antibody has latched onto a bacterium. What happens next?",
+    "options": [
+     "The antibody punches a hole in the bacterium and kills it",
+     "The antibody digests the bacterium with enzymes",
+     "Other parts of the immune system recognize the antibody's stem and destroy the bacterium",
+     "Nothing more: binding is the whole job"
+    ],
+    "answer": 2,
+    "reveal": "An antibody has no weapon of its own. It blocks and it flags: once many antibodies coat a germ, their Fc stems point outwards, and white blood cells with Fc receptors swallow the germ, while complement proteins attack it. Antibodies can also block a virus or a toxin just by covering it.",
+    "key": "7ef4135ae56d"
+   }
+  },
+  {
+   "id": "inside-the-stem",
+   "view": "inside",
+   "lod": 0,
+   "title": "Inside the stem",
+   "text": "Cut open, the {fc|Fc stem} is not packed solid: its two halves are held apart at the top, and between them sit two {sugars|sugar chains}, one on each heavy chain. The stem is the handle the rest of the immune system grabs, much the same for every antibody of this class, whatever its tips bind."
+  },
+  {
+   "id": "a-flexible-hinge",
+   "view": "front",
+   "lod": 0,
+   "title": "A flexible hinge",
+   "text": "Where the arms meet the stem, each {heavy-chains|heavy chain} runs through a stretched-out hinge. In this crystal the hinge is mobile and the arms bend at different angles, so the Y is not symmetrical. That give lets the two tips reach antigens that sit different distances apart, such as two copies of a protein on a bacterium's surface."
+  }
+ ]
+}

@@ -196,6 +196,11 @@
    "palette.labels.lipid",
    "palette.labels.ion",
    "palette.labels.nucleic_acid",
+   "palette.labels.antibody_heavy",
+   "palette.labels.antibody_fc",
+   "palette.labels.antibody_light",
+   "palette.labels.cdr_loops",
+   "palette.labels.glycan",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -333,7 +338,12 @@
    "small_molecule": "#c9a27e",
    "lipid": "#e6d79c",
    "ion": "#9aa5b1",
-   "nucleic_acid": "#e48aa8"
+   "nucleic_acid": "#e48aa8",
+   "antibody_heavy": "#5b8fd6",
+   "antibody_fc": "#24467e",
+   "antibody_light": "#f0c35a",
+   "cdr_loops": "#d1495b",
+   "glycan": "#a8d08d"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -381,7 +391,12 @@
    "small_molecule": "⦃Šmáll móléçúléš~~~~~~⦄",
    "lipid": "⦃Lípídš~~~⦄",
    "ion": "⦃Íóñš~~⦄",
-   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄"
+   "nucleic_acid": "⦃DÑÁ / ŔÑÁ~~~~⦄",
+   "antibody_heavy": "⦃Áñţíbódý héávý çháíñš (íñ ţhé áŕmš)~~~~~~~~~~~~~~⦄",
+   "antibody_fc": "⦃Áñţíbódý Fç šţém~~~~~~~⦄",
+   "antibody_light": "⦃Áñţíbódý líghţ çháíñš~~~~~~~~~⦄",
+   "cdr_loops": "⦃Áñţígéñ-bíñdíñg lóópš (ÇDŔš)~~~~~~~~~~~~⦄",
+   "glycan": "⦃Šúgáŕ çháíñš (glýçáñš)~~~~~~~~~⦄"
   }
  },
  "entries": [
@@ -1738,7 +1753,7 @@
    "id": "antibody",
    "number": 230,
    "title": "⦃Áñţíbódý~~~~⦄",
-   "status": "locked",
+   "status": "available",
    "curriculum": {
     "ap-bio": [
      "4"
@@ -1749,7 +1764,8 @@
     "campbell-12e": [
      "43"
     ]
-   }
+   },
+   "thumbnail": "packs/antibody/mouse/ink/front.svg"
   },
   {
    "id": "mhc-class-i",
