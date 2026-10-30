@@ -1,0 +1,52 @@
+# Pipeline recipe: how source structures become packs for this entry.
+# Bovine heart cytochrome c oxidase, oxidized (1OCC). The crystal (and assembly 1)
+# holds a dimer of two 13-subunit copies; we keep one copy, chains A–M, because each
+# copy carries a complete set of metal centres and works on its own (in the
+# respiratory supercomplex, 5XTD's parent structure, complex IV sits as a monomer).
+# HEA 515 is heme a and HEA 516 heme a3: checked by distance, Fe(516)–CuB is 4.7 Å
+# and Fe(515)–CuB 16.0 Å. CU 517 (chain A) is CuB; CU 228/229 (chain B) are CuA.
+
+entry: complex-iv
+
+variants:
+  - { id: bovine, pdb: 1OCC, organism: bos_taurus, lineage: mitochondrial, chains: [A, B, C, D, E, F, G, H, I, J, K, L, M] }
+
+roles:
+  - { entity: 'cytochrome c oxidase', role: etc_accessory }
+  - { ligand: [HEA], role: heme }
+  - { ligand: [CU], role: copper }
+  - { ligand: [MG, ZN], role: ion }
+
+parts:
+  - { id: subunit-i, role: cox_subunit_1, roles: [etc_accessory], chains: [A] }
+  - { id: subunit-ii, role: cox_subunit_2, roles: [etc_accessory], chains: [B] }
+  - { id: subunit-iii, role: cox_subunit_3, roles: [etc_accessory], chains: [C] }
+  # Va and Vb lie wholly on the matrix side: a part of their own so the frame can
+  # point +Y from subunit II (outer side) to them (membrane normal, matrix up).
+  - { id: matrix-subunits, roles: [etc_accessory], chains: [E, F] }
+  - { id: small-subunits, roles: [etc_accessory], chains: [D, G, H, I, J, K, L, M] }
+  - { id: heme-a, roles: [heme], residues: [515, 515] }
+  - { id: heme-a3, role: heme_a3, roles: [heme], residues: [516, 516] }
+  - { id: cu-a, roles: [copper], chains: [B] }
+  - { id: cu-b, roles: [copper], chains: [A] }
+  - { id: ions, roles: [ion] }
+
+frame:
+  strategy: principal
+  up_from: [subunit-ii]
+  up_toward: [matrix-subunits]
+
+measures:
+  complex_iv_chains: { count_instances: [subunit-i, subunit-ii, subunit-iii, matrix-subunits, small-subunits] }
+  complex_iv_hemes: { count_instances: [heme-a, heme-a3] }
+  complex_iv_coppers: { count_instances: [cu-a, cu-b] }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # The plane through CuA, heme a, heme a3 and CuB (fitted to their centres), cut just
+  # in front of them (offset 8 Å along the normal), so the whole relay shows at once.
+  - { id: site-slice, label: "Slice through the metal centres", kind: slice, normal: [-0.931, -0.265, 0.25], through: { y: 8 }, depth: 30 }
+  # Across the membrane at the oxygen site, seen from the matrix.
+  - { id: membrane-slice, label: "Slice across the membrane", kind: slice, normal: [0, 1, 0], through: { centroid: [heme-a3] }, depth: 30 }
+
+orbit: { steps: 8 }

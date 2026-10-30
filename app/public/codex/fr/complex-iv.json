@@ -1,0 +1,269 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "fr",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iv",
+ "number": 45,
+ "title": "Complexe IV",
+ "subtitle": "La fin de la chaîne, où sert l'oxygène que tu respires",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Machine moléculaire"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Énergie"
+  }
+ ],
+ "wonder": {
+  "text": "Chaque O₂ est cassé entre un atome de fer et un atome de cuivre distants de moins d'un demi-nanomètre.",
+  "fact": "complex_iv_fe_cub_distance"
+ },
+ "habitat": "Membrane mitochondriale interne",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Cellule animale",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrie",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crête",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrome c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complexe III",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complexe I",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Cœur de vache",
+   "organism": "bos_taurus",
+   "pdb": "1OCC",
+   "pack": "packs/complex-iv/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-i",
+   "name": "sous-unité I",
+   "short": null,
+   "note": "Le cœur : elle tient les deux hèmes et le cuivre CuB",
+   "label": true,
+   "color": "#6a9fd4"
+  },
+  {
+   "id": "subunit-ii",
+   "name": "sous-unité II",
+   "short": null,
+   "note": "Là où s'arrime le cytochrome c ; elle tient la paire de cuivres CuA",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "subunit-iii",
+   "name": "sous-unité III",
+   "short": null,
+   "note": "Une sous-unité membranaire à côté de la sous-unité I, sans centre métallique",
+   "label": true,
+   "color": "#8cbf8a"
+  },
+  {
+   "id": "matrix-subunits",
+   "name": "sous-unités côté matrice",
+   "short": null,
+   "note": "Deux petites sous-unités côté matrice, hors de la membrane",
+   "label": false,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "small-subunits",
+   "name": "petites sous-unités",
+   "short": null,
+   "note": "Huit petites chaînes de plus, presque toutes une seule hélice dans la membrane",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-a",
+   "name": "hème a",
+   "short": null,
+   "note": "Fait passer les électrons du CuA au site de l'oxygène",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-a3",
+   "name": "hème a3",
+   "short": null,
+   "note": "Avec CuB, le site où l'O₂ se fixe",
+   "label": true,
+   "color": "#d8402f"
+  },
+  {
+   "id": "cu-a",
+   "name": "CuA",
+   "short": null,
+   "note": "Une paire d'ions cuivre : le premier arrêt des électrons venus du cytochrome c",
+   "label": true,
+   "color": "#1f9e94"
+  },
+  {
+   "id": "cu-b",
+   "name": "CuB",
+   "short": null,
+   "note": "Un ion cuivre à côté du fer de l'hème a3",
+   "label": true,
+   "color": "#1f9e94"
+  },
+  {
+   "id": "ions",
+   "name": "ions magnésium et zinc",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Hauteur",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iv_chains",
+   "label": "Sous-unités",
+   "measure": "complex_iv_chains",
+   "fact": "complex_iv_subunits"
+  },
+  {
+   "id": "complex_iv_hemes",
+   "label": "Hèmes",
+   "measure": "complex_iv_hemes"
+  },
+  {
+   "id": "complex_iv_coppers",
+   "label": "Ions cuivre",
+   "measure": "complex_iv_coppers"
+  }
+ ],
+ "facts": {
+  "complex_iv_fe_cub_distance": {
+   "value": 4.5,
+   "unit": "angstrom",
+   "statement": "Le site de fixation de l'O₂ de la cytochrome c oxydase contient le fer de l'hème a3 et un atome de cuivre (CuB) distants de 4,5 Å.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074.",
+    "doi": "10.1126/science.7652554",
+    "pmid": 7652554
+   }
+  },
+  "complex_iv_subunits": {
+   "value": 13,
+   "unit": "count",
+   "measure": "complex_iv_chains",
+   "tolerance": 0,
+   "statement": "La cytochrome c oxydase de cœur bovin compte 13 sous-unités, toutes différentes les unes des autres.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
+    "doi": "10.1126/science.272.5265.1136",
+    "pmid": 8638158
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Vue de côté"
+  },
+  {
+   "id": "site-slice",
+   "label": "Coupe à travers les centres métalliques"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Coupe transversale de la membrane"
+  }
+ ],
+ "tour": [
+  {
+   "id": "the-last-stop",
+   "view": "side",
+   "lod": 0,
+   "title": "Le dernier arrêt",
+   "text": "Le complexe IV termine la chaîne. Le cytochrome c s'arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}."
+  },
+  {
+   "id": "metal-relay",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "Un relais de métaux",
+   "text": "Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l'{heme-a}, puis au duo formé par l'{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l'endroit où l'O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un."
+  },
+  {
+   "id": "what-oxygen-becomes",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "Que devient l'oxygène ?",
+   "text": "Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l'autre côté.",
+   "predict": {
+    "question": "Au site hème a3–CuB, une molécule d'O₂ reçoit quatre électrons. Que devient-elle ?",
+    "options": [
+     "Du dioxyde de carbone (CO₂)",
+     "De l'eau (H₂O)",
+     "De l'ATP",
+     "Elle brûle et devient chaleur"
+    ],
+    "answer": 1,
+    "reveal": "Deux molécules d'eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L'oxygène ne brûle pas, et ce n'est pas de lui que vient le CO₂ que tu expires : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s'arrête.",
+    "key": "8839dbc764de"
+   }
+  }
+ ]
+}

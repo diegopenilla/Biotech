@@ -1,0 +1,73 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+
+id: complex-iv
+title: "Complex IV"
+subtitle: "The end of the chain, where the oxygen you breathe is used"
+types: [molecular-machine, membrane, energy]
+wonder:
+  text: "Each O₂ is pulled apart between an iron atom and a copper atom less than half a nanometre apart."
+  fact: complex_iv_fe_cub_distance
+habitat: "Inner mitochondrial membrane"
+zoom_trail: [cell, mitochondrion, crista]
+related: [cytochrome-c, complex-iii, complex-i, atp-synthase]
+
+default_variant: bovine
+variants:
+  bovine: { label: "Cow heart" }
+
+parts:
+  subunit-i: { name: "subunit I", note: "The core: it holds both hemes and the copper CuB" }
+  subunit-ii: { name: "subunit II", note: "Where cytochrome c docks; it holds the CuA copper pair" }
+  subunit-iii: { name: "subunit III", note: "A membrane subunit beside subunit I, with no metal centres" }
+  matrix-subunits: { name: "matrix-side subunits", note: "Two small subunits on the matrix side, outside the membrane", label: false }
+  small-subunits: { name: "small subunits", note: "Eight more small chains, most of them single helices in the membrane" }
+  heme-a: { name: "heme a", note: "Passes electrons from CuA to the oxygen site" }
+  heme-a3: { name: "heme a3", note: "With CuB, the site where O₂ binds" }
+  cu-a: { name: "CuA", note: "A pair of copper ions: the first stop for electrons from cytochrome c" }
+  cu-b: { name: "CuB", note: "A copper ion beside the heme a3 iron" }
+  ions: { name: "magnesium and zinc ions", label: false }
+
+stats:
+  - { label: "Height", measure: height, unit: nm }
+  - { label: "Subunits", measure: complex_iv_chains, fact: complex_iv_subunits }
+  - { label: "Hemes", measure: complex_iv_hemes }
+  - { label: "Copper ions", measure: complex_iv_coppers }
+
+default_view: side
+tour:
+  - id: the-last-stop
+    view: side
+    lod: 0
+    title: "The last stop"
+    text: >-
+      Complex IV ends the chain. Cytochrome c docks on {subunit-ii}, on the
+      outer side of the membrane, and hands one electron to the {cu-a|CuA
+      copper pair}. {subunit-i}, the core, spans the membrane, with
+      {subunit-iii} and {small-subunits} around it.
+  - id: metal-relay
+    view: site-slice
+    lod: 0
+    title: "A relay of metals"
+    text: >-
+      Sliced through subunit I: from {cu-a|CuA} each electron goes to
+      {heme-a}, then to the pair formed by {heme-a3} and {cu-b}. This pair,
+      deep inside the membrane, is where O₂ binds. Each O₂ needs four
+      electrons in all, delivered one at a time.
+  - id: what-oxygen-becomes
+    view: membrane-slice
+    lod: 0
+    title: "What becomes of the oxygen?"
+    text: >-
+      Sliced across the membrane and seen from the matrix: {subunit-i} sits
+      in the middle, with {subunit-iii} beside it. From this side, complex IV
+      takes up protons (H⁺), some for its chemistry and some to pump across.
+    predict:
+      question: "At the heme a3–CuB site, an O₂ molecule receives four electrons. What does it become?"
+      options: ["Carbon dioxide (CO₂)", "Water (H₂O)", "ATP", "It is burned to heat"]
+      answer: 1
+      reveal: >-
+        Two water molecules: O₂ + 4 electrons + 4 H⁺ → 2 H₂O. Oxygen is not
+        burned, and it is not where the CO₂ you breathe out comes from; that
+        CO₂ is made earlier, from food, mostly in the Krebs cycle. Without O₂ at the
+        end, the whole chain backs up and stops.

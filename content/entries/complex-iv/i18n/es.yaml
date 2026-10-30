@@ -1,0 +1,72 @@
+title: Complejo IV
+subtitle: El final de la cadena, donde se usa el oxígeno que respiras
+habitat: Membrana mitocondrial interna
+wonder:
+  text: Cada O₂ se rompe entre un átomo de hierro y uno de cobre separados por menos de medio nanómetro.
+variants:
+  bovine:
+    label: Corazón de vaca
+views:
+  side:
+    label: Lateral
+  site-slice:
+    label: Corte por los centros metálicos
+  membrane-slice:
+    label: Corte a lo ancho de la membrana
+parts:
+  subunit-i:
+    name: subunidad I
+    note: 'El núcleo: sujeta los dos grupos hemo y el cobre CuB'
+  subunit-ii:
+    name: subunidad II
+    note: Donde se acopla el citocromo c; sujeta el par de cobres CuA
+  subunit-iii:
+    name: subunidad III
+    note: Una subunidad de membrana junto a la subunidad I, sin centros metálicos
+  matrix-subunits:
+    name: subunidades del lado de la matriz
+    note: Dos subunidades pequeñas del lado de la matriz, fuera de la membrana
+  small-subunits:
+    name: subunidades pequeñas
+    note: Ocho cadenas pequeñas más, casi todas una sola hélice en la membrana
+  heme-a:
+    name: hemo a
+    note: Pasa los electrones del CuA al sitio del oxígeno
+  heme-a3:
+    name: hemo a3
+    note: Con el CuB, el sitio donde se une el O₂
+  cu-a:
+    name: CuA
+    note: 'Un par de iones de cobre: la primera parada de los electrones del citocromo c'
+  cu-b:
+    name: CuB
+    note: Un ion de cobre junto al hierro del hemo a3
+  ions:
+    name: iones de magnesio y zinc
+stats:
+  height:
+    label: Altura
+  complex_iv_chains:
+    label: Subunidades
+  complex_iv_hemes:
+    label: Grupos hemo
+  complex_iv_coppers:
+    label: Iones de cobre
+tour:
+  the-last-stop:
+    title: La última parada
+    text: El complejo IV cierra la cadena. El citocromo c se acopla a la {subunit-ii}, en el lado externo de la membrana, y cede un electrón al {cu-a|par de cobres CuA}. La {subunit-i}, el núcleo, atraviesa la membrana, con la {subunit-iii} y las {small-subunits} alrededor.
+  metal-relay:
+    title: Un relevo de metales
+    text: 'Cortado a través de la subunidad I: desde el {cu-a|CuA}, cada electrón pasa al {heme-a} y luego a la pareja que forman el {heme-a3} y el {cu-b}. Esta pareja, en lo hondo de la membrana, es donde se une el O₂. Cada O₂ necesita cuatro electrones en total, que llegan de uno en uno.'
+  what-oxygen-becomes:
+    title: ¿En qué se convierte el oxígeno?
+    text: 'Cortado a lo ancho de la membrana y visto desde la matriz: la {subunit-i} está en el centro, con la {subunit-iii} al lado. Por este lado, el complejo IV capta protones (H⁺), unos para su química y otros para bombearlos al otro lado.'
+    predict:
+      question: En el sitio hemo a3–CuB, una molécula de O₂ recibe cuatro electrones. ¿En qué se convierte?
+      options:
+      - Dióxido de carbono (CO₂)
+      - Agua (H₂O)
+      - ATP
+      - Se quema y da calor
+      reveal: 'En dos moléculas de agua: O₂ + 4 electrones + 4 H⁺ → 2 H₂O. El oxígeno no se quema, y no es de ahí de donde sale el CO₂ que exhalas: ese CO₂ se produce antes, a partir de los alimentos, sobre todo en el ciclo de Krebs. Sin O₂ al final, toda la cadena se atasca y se detiene.'

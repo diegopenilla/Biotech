@@ -1,0 +1,269 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "complex-iv",
+ "number": 45,
+ "title": "Complex IV",
+ "subtitle": "The end of the chain, where the oxygen you breathe is used",
+ "types": [
+  {
+   "id": "molecular-machine",
+   "label": "Molecular machine"
+  },
+  {
+   "id": "membrane",
+   "label": "Membrane"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  }
+ ],
+ "wonder": {
+  "text": "Each O₂ is pulled apart between an iron atom and a copper atom less than half a nanometre apart.",
+  "fact": "complex_iv_fe_cub_distance"
+ },
+ "habitat": "Inner mitochondrial membrane",
+ "zoom_trail": [
+  {
+   "id": "cell",
+   "number": 1,
+   "title": "Animal cell",
+   "status": "locked"
+  },
+  {
+   "id": "mitochondrion",
+   "number": 12,
+   "title": "Mitochondrion",
+   "status": "locked"
+  },
+  {
+   "id": "crista",
+   "number": 13,
+   "title": "Crista",
+   "status": "locked"
+  }
+ ],
+ "related": [
+  {
+   "id": "cytochrome-c",
+   "number": 44,
+   "title": "Cytochrome c",
+   "status": "available"
+  },
+  {
+   "id": "complex-iii",
+   "number": 43,
+   "title": "Complex III",
+   "status": "available"
+  },
+  {
+   "id": "complex-i",
+   "number": 42,
+   "title": "Complex I",
+   "status": "available"
+  },
+  {
+   "id": "atp-synthase",
+   "number": 47,
+   "title": "ATP synthase",
+   "status": "available"
+  }
+ ],
+ "default_variant": "bovine",
+ "variants": [
+  {
+   "id": "bovine",
+   "label": "Cow heart",
+   "organism": "bos_taurus",
+   "pdb": "1OCC",
+   "pack": "packs/complex-iv/bovine/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "subunit-i",
+   "name": "subunit I",
+   "short": null,
+   "note": "The core: it holds both hemes and the copper CuB",
+   "label": true,
+   "color": "#6a9fd4"
+  },
+  {
+   "id": "subunit-ii",
+   "name": "subunit II",
+   "short": null,
+   "note": "Where cytochrome c docks; it holds the CuA copper pair",
+   "label": true,
+   "color": "#e0a04a"
+  },
+  {
+   "id": "subunit-iii",
+   "name": "subunit III",
+   "short": null,
+   "note": "A membrane subunit beside subunit I, with no metal centres",
+   "label": true,
+   "color": "#8cbf8a"
+  },
+  {
+   "id": "matrix-subunits",
+   "name": "matrix-side subunits",
+   "short": null,
+   "note": "Two small subunits on the matrix side, outside the membrane",
+   "label": false,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "small-subunits",
+   "name": "small subunits",
+   "short": null,
+   "note": "Eight more small chains, most of them single helices in the membrane",
+   "label": true,
+   "color": "#c4cbd2"
+  },
+  {
+   "id": "heme-a",
+   "name": "heme a",
+   "short": null,
+   "note": "Passes electrons from CuA to the oxygen site",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "heme-a3",
+   "name": "heme a3",
+   "short": null,
+   "note": "With CuB, the site where O₂ binds",
+   "label": true,
+   "color": "#d8402f"
+  },
+  {
+   "id": "cu-a",
+   "name": "CuA",
+   "short": null,
+   "note": "A pair of copper ions: the first stop for electrons from cytochrome c",
+   "label": true,
+   "color": "#1f9e94"
+  },
+  {
+   "id": "cu-b",
+   "name": "CuB",
+   "short": null,
+   "note": "A copper ion beside the heme a3 iron",
+   "label": true,
+   "color": "#1f9e94"
+  },
+  {
+   "id": "ions",
+   "name": "magnesium and zinc ions",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#9aa5b1"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  },
+  {
+   "id": "complex_iv_chains",
+   "label": "Subunits",
+   "measure": "complex_iv_chains",
+   "fact": "complex_iv_subunits"
+  },
+  {
+   "id": "complex_iv_hemes",
+   "label": "Hemes",
+   "measure": "complex_iv_hemes"
+  },
+  {
+   "id": "complex_iv_coppers",
+   "label": "Copper ions",
+   "measure": "complex_iv_coppers"
+  }
+ ],
+ "facts": {
+  "complex_iv_fe_cub_distance": {
+   "value": 4.5,
+   "unit": "angstrom",
+   "statement": "The O₂ binding site of cytochrome c oxidase contains the heme a3 iron and a copper atom (CuB) 4.5 Å apart.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1995) Structures of metal sites of oxidized bovine heart cytochrome c oxidase at 2.8 Å. Science 269:1069–1074.",
+    "doi": "10.1126/science.7652554",
+    "pmid": 7652554
+   }
+  },
+  "complex_iv_subunits": {
+   "value": 13,
+   "unit": "count",
+   "measure": "complex_iv_chains",
+   "tolerance": 0,
+   "statement": "Bovine heart cytochrome c oxidase has 13 subunits, each different from the other.",
+   "source": {
+    "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
+    "doi": "10.1126/science.272.5265.1136",
+    "pmid": 8638158
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "site-slice",
+   "label": "Slice through the metal centres"
+  },
+  {
+   "id": "membrane-slice",
+   "label": "Slice across the membrane"
+  }
+ ],
+ "tour": [
+  {
+   "id": "the-last-stop",
+   "view": "side",
+   "lod": 0,
+   "title": "The last stop",
+   "text": "Complex IV ends the chain. Cytochrome c docks on {subunit-ii}, on the outer side of the membrane, and hands one electron to the {cu-a|CuA copper pair}. {subunit-i}, the core, spans the membrane, with {subunit-iii} and {small-subunits} around it."
+  },
+  {
+   "id": "metal-relay",
+   "view": "site-slice",
+   "lod": 0,
+   "title": "A relay of metals",
+   "text": "Sliced through subunit I: from {cu-a|CuA} each electron goes to {heme-a}, then to the pair formed by {heme-a3} and {cu-b}. This pair, deep inside the membrane, is where O₂ binds. Each O₂ needs four electrons in all, delivered one at a time."
+  },
+  {
+   "id": "what-oxygen-becomes",
+   "view": "membrane-slice",
+   "lod": 0,
+   "title": "What becomes of the oxygen?",
+   "text": "Sliced across the membrane and seen from the matrix: {subunit-i} sits in the middle, with {subunit-iii} beside it. From this side, complex IV takes up protons (H⁺), some for its chemistry and some to pump across.",
+   "predict": {
+    "question": "At the heme a3–CuB site, an O₂ molecule receives four electrons. What does it become?",
+    "options": [
+     "Carbon dioxide (CO₂)",
+     "Water (H₂O)",
+     "ATP",
+     "It is burned to heat"
+    ],
+    "answer": 1,
+    "reveal": "Two water molecules: O₂ + 4 electrons + 4 H⁺ → 2 H₂O. Oxygen is not burned, and it is not where the CO₂ you breathe out comes from; that CO₂ is made earlier, from food, mostly in the Krebs cycle. Without O₂ at the end, the whole chain backs up and stops.",
+    "key": "8839dbc764de"
+   }
+  }
+ ]
+}
