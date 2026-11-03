@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { LOOKS, type Cam, type CodexStore, type Look, type ViewState } from "./codex";
+import { LOOKS, type Cam, type CodexStore, type Look, type Phase, type ViewState } from "./codex";
 
 /**
  * Shareable view in the URL hash:
- *   #e=<entry>&v=<variant>&view=<id>&lod=<n>&stop=<n>&sel=<part>&cam=az,el,dist,x,y,z&cut=nx,ny,nz,w&look=illustration
- * Values are rounded so links stay short; anything invalid is ignored. `cut` and `look` are
- * written only when they differ from the default (no cut, shaded).
+ *   #e=<entry>&v=<variant>&view=<id>&lod=<n>&stop=<n>&at=begin|recap&sel=<part>&cam=az,el,dist,x,y,z&cut=nx,ny,nz,w&look=illustration
+ * Values are rounded so links stay short; anything invalid is ignored. `at`, `cut` and `look` are
+ * written only when they differ from the default (a tour stop, no cut, shaded).
  */
 const numbers = (n: number) =>
   z
@@ -19,6 +19,7 @@ const HashSchema = z.object({
   view: z.string().optional(),
   lod: z.coerce.number().int().min(0).max(4).optional(),
   stop: z.coerce.number().int().min(0).optional(),
+  at: z.enum(["begin", "recap"]).optional(),
   sel: z.string().optional(),
   cam: numbers(6).optional(),
   cut: numbers(4)
@@ -30,6 +31,7 @@ const HashSchema = z.object({
 export interface HashState extends Partial<ViewState> {
   entry?: string;
   stop?: number;
+  phase?: Phase;
   selected?: string;
   look?: Look;
 }
@@ -46,6 +48,7 @@ export function parseHash(hash = window.location.hash): HashState {
     if (d.view) out.view = d.view;
     if (d.lod !== undefined) out.lod = d.lod;
     if (d.stop !== undefined) out.stop = d.stop;
+    if (d.at) out.phase = d.at;
     if (d.sel) out.selected = d.sel;
     if (d.cam) out.cam = { az: d.cam[0], el: d.cam[1], dist: d.cam[2], target: [d.cam[3], d.cam[4], d.cam[5]] };
     if (d.cut) {
@@ -61,7 +64,7 @@ const r1 = (x: number) => Math.round(x * 10) / 10;
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
 export function formatHash(
-  s: { entry: string } & ViewState & { stop: number; selected: string | null; look: Look },
+  s: { entry: string } & ViewState & { stop: number; phase?: Phase; selected: string | null; look: Look },
 ): string {
   const q = new URLSearchParams();
   q.set("e", s.entry);
@@ -69,6 +72,7 @@ export function formatHash(
   q.set("view", s.view);
   q.set("lod", String(s.lod));
   q.set("stop", String(s.stop));
+  if (s.phase && s.phase !== "tour") q.set("at", s.phase);
   if (s.selected) q.set("sel", s.selected);
   if (s.cam) q.set("cam", [s.cam.az, s.cam.el, s.cam.dist, ...s.cam.target].map(r1).join(","));
   if (s.cut) q.set("cut", [...s.cut.slice(0, 3).map(r3), r1(s.cut[3])].join(","));
@@ -87,7 +91,7 @@ export function syncHash(store: CodexStore): () => void {
   write();
   const unsub = store.subscribe((s, prev) => {
     if (s.variant === prev.variant && s.view === prev.view && s.lod === prev.lod && s.cam === prev.cam &&
-        s.cut === prev.cut && s.look === prev.look && s.stop === prev.stop && s.selected === prev.selected) return;
+        s.cut === prev.cut && s.look === prev.look && s.stop === prev.stop && s.phase === prev.phase && s.selected === prev.selected) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(write, 150);
   });

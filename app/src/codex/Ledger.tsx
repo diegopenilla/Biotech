@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { Entry, Fact, TourStop } from "../content/schema";
+import { useState } from "react";
+import type { Entry, Fact } from "../content/schema";
 import { t } from "../i18n";
 import { formatRange, quantity, formatNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
@@ -7,9 +7,9 @@ import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewSession } from "./Journal";
-import { LiveText } from "./LiveText";
+import { Lesson } from "./Lesson";
 
-/** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
+/** Left page of the spread: identity, the lesson (its steps, text with live words and checks), stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const reviewing = store((s) => s.reviewing);
@@ -25,8 +25,7 @@ export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molec
   return (
     <div className="ledger">
       <EntryHeader entry={entry} />
-      <TourRibbon store={store} />
-      <Narrative store={store} />
+      <Lesson store={store} />
       <StatsLedger entry={entry} molecule={molecule} />
       <PartsList store={store} molecule={molecule} />
       <FieldJournal store={store} molecule={molecule} />
@@ -77,78 +76,6 @@ function EntryHeader({ entry }: { entry: Entry }) {
         </p>
       )}
     </header>
-  );
-}
-
-function TourRibbon({ store }: { store: CodexStore }) {
-  const entry = store((s) => s.entry);
-  const stop = store((s) => s.stop);
-  const goToStop = store((s) => s.goToStop);
-  if (entry.tour.length < 2) return null;
-  return (
-    <nav className="tour-ribbon" aria-label={t("tour.nav")}>
-      <ol>
-        {entry.tour.map((s, i) => (
-          <li key={s.id} className={i === stop ? "current" : i < stop ? "done" : ""}>
-            <button onClick={() => goToStop(i)} aria-current={i === stop ? "step" : undefined} title={s.title}>
-              <span className="dot" />
-              <span className="sr">{t("tour.stop", { n: i + 1, title: s.title })}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <span className="tour-count">{t("tour.count", { n: stop + 1, total: entry.tour.length })}</span>
-    </nav>
-  );
-}
-
-function Narrative({ store }: { store: CodexStore }) {
-  const entry = store((s) => s.entry);
-  const stop = store((s) => s.stop);
-  const here = entry.tour[stop];
-  if (!here) return null;
-  return (
-    <section className="narrative" aria-live="polite">
-      <h2>{here.title}</h2>
-      <p>
-        <LiveText store={store} text={here.text} />
-      </p>
-      {here.predict && <MarginQuestion key={here.id} store={store} stop={here.id} predict={here.predict} />}
-    </section>
-  );
-}
-
-function MarginQuestion({ store, stop, predict }: { store: CodexStore; stop: string; predict: NonNullable<TourStop["predict"]> }) {
-  // A question already answered on this device opens with that first answer shown.
-  const first = store((s) => s.progress.answers[s.entry.id]?.[stop]);
-  const answer = store((s) => s.answer);
-  const [choice, setChoice] = useState<number | null>(first?.key === predict.key ? first.choice : null);
-  useEffect(() => setChoice(first?.key === predict.key ? first.choice : null), [predict]); // eslint-disable-line react-hooks/exhaustive-deps
-  return (
-    <aside className="margin-question">
-      <p className="q">
-        <span className="qmark" aria-hidden>
-          ?
-        </span>
-        {predict.question}
-      </p>
-      <div className="options" role="group" aria-label={t("tour.prediction")}>
-        {predict.options.map((o, i) => (
-          <button
-            key={i}
-            onClick={() => {
-              setChoice(i);
-              answer(stop, predict.key, i, i === predict.answer);
-            }}
-            aria-pressed={choice === i}
-            className={choice === null ? "" : i === predict.answer ? "right" : i === choice ? "wrong" : ""}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
-      {choice !== null && <p className="reveal">{predict.reveal}</p>}
-    </aside>
   );
 }
 

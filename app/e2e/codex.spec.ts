@@ -47,7 +47,7 @@ test("labels name visible parts, don't overlap or cross, and stay on screen", as
 });
 
 test("live words, labels, parts list and model are linked", async ({ page }) => {
-  await openView(page, "entry=atp-synthase");
+  await openView(page, "entry=atp-synthase&stop=0"); // the first stop's text, with its live words
   await waitForLabels(page);
   const { items, canvas } = await labelGeometry(page);
   const other = items.find((l) => l.part !== "c-ring")!;
