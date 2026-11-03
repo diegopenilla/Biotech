@@ -152,7 +152,7 @@
     [
      -9.04,
      12.59,
-     -9.53,
+     -9.52,
      0.05,
      0.6,
      -0.8
@@ -287,7 +287,7 @@
     ],
     [
      -5.64,
-     -8.86,
+     -8.85,
      2.29,
      0.13,
      0.14,
@@ -376,7 +376,7 @@
     [
      0.18,
      -1.49,
-     0.96,
+     0.97,
      0.84,
      -0.53,
      0.08
@@ -592,7 +592,8 @@
    "entity": "1",
    "description": "MYOGLOBIN",
    "polymer": true,
-   "role": "myoglobin"
+   "role": "myoglobin",
+   "unit": 0
   },
   {
    "id": "A",
@@ -600,7 +601,8 @@
    "entity": "2",
    "description": "SULFATE ION",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 0
   },
   {
    "id": "A",
@@ -608,7 +610,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 0
   },
   {
    "id": "A",
@@ -616,9 +619,35 @@
    "entity": "4",
    "description": "OXYGEN MOLECULE",
    "polymer": false,
-   "role": "oxygen"
+   "role": "oxygen",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 153,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1267,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -639,7 +668,8 @@
   "heavy_atoms": 1267,
   "exposed_atoms": 627,
   "residues": 156,
-  "chains": 4
+  "chains": 4,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -684,7 +714,7 @@
    "kind": "elevation",
    "target": [
     -0.556,
-    -2.613,
+    -2.612,
     0.0
    ],
    "direction": [
@@ -699,7 +729,7 @@
    ],
    "extent": [
     47.83,
-    55.237
+    55.238
    ],
    "clip": null,
    "ink": "ink/side.svg"
@@ -710,7 +740,7 @@
    "target": [
     -5.0,
     -1.814,
-    0.838
+    0.839
    ],
    "direction": [
     1.0,
@@ -741,7 +771,7 @@
    "angle": 0.0,
    "target": [
     -0.556,
-    -2.613,
+    -2.612,
     0.0
    ],
    "direction": [
@@ -756,7 +786,7 @@
    ],
    "extent": [
     47.83,
-    55.237
+    55.238
    ],
    "clip": null,
    "ink": "ink/orbit-0.svg"
@@ -766,7 +796,7 @@
    "angle": 45.0,
    "target": [
     0.824,
-    -2.613,
+    -2.612,
     -0.824
    ],
    "direction": [
@@ -790,8 +820,8 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    -0.0,
-    -2.613,
+    0.0,
+    -2.612,
     0.166
    ],
    "direction": [
@@ -816,7 +846,7 @@
    "angle": 135.0,
    "target": [
     -0.64,
-    -2.613,
+    -2.612,
     -0.64
    ],
    "direction": [
@@ -841,7 +871,7 @@
    "angle": 180.0,
    "target": [
     -0.556,
-    -2.613,
+    -2.612,
     0.0
    ],
    "direction": [
@@ -856,7 +886,7 @@
    ],
    "extent": [
     47.83,
-    55.237
+    55.238
    ],
    "clip": null,
    "ink": "ink/orbit-4.svg"
@@ -866,7 +896,7 @@
    "angle": 225.0,
    "target": [
     0.824,
-    -2.613,
+    -2.612,
     -0.824
    ],
    "direction": [
@@ -890,8 +920,8 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    -0.0,
-    -2.613,
+    0.0,
+    -2.612,
     0.166
    ],
    "direction": [
@@ -916,7 +946,7 @@
    "angle": 315.0,
    "target": [
     -0.64,
-    -2.613,
+    -2.612,
     -0.64
    ],
    "direction": [
@@ -938,17 +968,19 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "229f8b48f0b241975556463797516309ce994b1ccb687901c3f94ce5fdc1bfe2",
   "ink/heme-slice.svg": "ee57fb8c7f81df6ac7699fd8c98227f3b8c098c3b10bbf7fd51f23a1e8f3de31",
   "ink/orbit-0.svg": "ba74730bfb10a0ff6271fab6996fb754d18945a96f56c113f4b0b3d484a8b425",
-  "ink/orbit-1.svg": "b200dfc1d4af4e84b936e4b2df2593a2608258f219bb1356dfdd725db7f76fe6",
+  "ink/orbit-1.svg": "be677c226e6f32a740a2b30e6594a40a64e05c39a55556d13a07fae67d99ad63",
   "ink/orbit-2.svg": "69cd204d65685b27aaf09fe174f85753bfe23fb6a087b214ad14cd4682919e66",
   "ink/orbit-3.svg": "dc27a838eb464ec5cc85ecefc7cdba7bb1809a0a53074112e5311b1544f1fd32",
-  "ink/orbit-4.svg": "415c00e75baa9207cffa5122ee33170e85a2dfa095b4ee77a7be6ac967df6a88",
+  "ink/orbit-4.svg": "ac774235d3e9d7da05f84937c57ff60a2c28a5d1784bf18caa811b26f8190543",
   "ink/orbit-5.svg": "2bf404dbe108977688c385a815d90859b8365eed3d67f00acddf1a140f190dab",
   "ink/orbit-6.svg": "c6dbbbb9434c9bccb66972c869bcb448bafc7c4c3d2cb8ca5e9cbe3739718b82",
   "ink/orbit-7.svg": "4a04c7d54072790b7acc82b02e85f5203ade9a21bf4e09bc5076d1a08414b5a4",
   "ink/side.svg": "7a96b5f6103a536b94f3abe2320cbcdaed0cc44bdf24d8e59e4c1f91ed4a94a0",
-  "l0.spk": "3ba746d4f7258105303e88ee5fff34bf177c2e5e376b55aab27bfde8e08af582",
-  "l1.spk": "a9d789f761717421312d491bb61627725c3c815387d1093d534acc6265446906"
+  "l0.spk": "41f304ea9fc060c79080f65f03da2512079948423d47ae4880cb06654c918cc0",
+  "l1.spk": "1f25e3e0f4b30cb6dfb0c575ff1faf868ad5012067873a075ad1c4f3eff939b5",
+  "trace.bin": "26093c4d353c3f78d8803d470d5bf1cd8704c71e42d2eb05ba8a099fa5172aad"
  }
 }

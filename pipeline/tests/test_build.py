@@ -16,15 +16,15 @@ import pytest
 from scipy.spatial import cKDTree
 from skimage.draw import polygon as fill_polygon
 
-from atlas_pipeline import ink
+from atlas_pipeline import annotate, ink
 from atlas_pipeline.build_molecule import build_variant
 from atlas_pipeline.compile import compile_entry, compile_index, expected_outputs
 from atlas_pipeline.content import (
     APP_PUBLIC, ContentError, _check_sourced, available_entries, compiled_locales, entry_text, facts,
     palette_colors, recipe,
 )
-from atlas_pipeline.spk import FLAG_BURIED, SpherePack
-from independent import independent_heavy_atoms
+from atlas_pipeline.spk import FLAG_BURIED, FLAG_BURIED_UNIT, SpherePack
+from independent import independent_heavy_atoms, independent_trace_kinds
 
 VARIANTS = [(e, v.id) for e in available_entries() for v in recipe(e).variants]
 IDS = [f"{e}/{v}" for e, v in VARIANTS]
@@ -153,6 +153,119 @@ def test_label_anchors_sit_on_their_part(built, key):
             d, i = tree.query(a[:3])
             assert d < 0.01 and pack.part[i] == k, p["id"]
             assert abs(np.linalg.norm(a[3:]) - 1.0) < 0.02
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_buried_in_piece_implies_buried(built, key):
+    """Bit 3 (buried within its part ∩ chain instance) implies bit 0 (buried in the whole):
+    a piece on its own can only expose more."""
+    meta, out = built[key]
+    for lod in ("l0.spk", "l1.spk"):
+        flags = load_pack(out / lod).flags
+        unit_buried, buried = (flags & FLAG_BURIED_UNIT) != 0, (flags & FLAG_BURIED) != 0
+        assert not (unit_buried & ~buried).any(), lod
+        assert unit_buried.sum() <= buried.sum()
+    if meta["counts"]["chains"] > 1 and meta["counts"]["heavy_atoms"] > 1000:
+        flags = load_pack(out / "l0.spk").flags
+        assert ((flags & FLAG_BURIED_UNIT) == 0).sum() > ((flags & FLAG_BURIED) == 0).sum(), \
+            "separate pieces should show atoms the assembly hides"
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_units_follow_chains_and_contacts(built, key):
+    meta, out = built[key]
+    chains = meta["chains"]
+    poly = [c for c in chains if c["polymer"]]
+    assert [c["unit"] for c in poly] == list(range(len(poly))), "each polymer instance is its own unit"
+    assert meta["counts"]["units"] == len(poly)
+    pack = load_pack(out / "l0.spk")
+    xyz = pack.xyzr[:, :3].astype(np.float64)
+    unit_of = np.array([c["unit"] for c in chains])
+    poly_idx = [i for i, c in enumerate(chains) if c["polymer"]]
+    is_poly = np.isin(pack.chain, poly_idx)
+    tree = cKDTree(xyz[is_poly])
+    poly_unit = unit_of[pack.chain[is_poly]]
+    for i, c in enumerate(chains):
+        if c["polymer"]:
+            continue
+        near = np.unique(np.concatenate([np.asarray(h, dtype=int) for h in
+                                         tree.query_ball_point(xyz[pack.chain == i], 4.6)] + [np.empty(0, int)]))
+        if len(near):  # a ligand touching polymer joins one of the polymers it touches
+            assert c["unit"] in set(poly_unit[near].tolist()), (c["id"], c["label_id"])
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_trace_spans_equal_gemmi(built, key):
+    """Helix and strand spans in trace.bin are the mmCIF's deposited ones, as gemmi reads them."""
+    meta, out = built[key]
+    trace = annotate.TracePack.from_bytes((out / "trace.bin").read_bytes())
+    assert annotate.TracePack(trace.guide, trace.kind, trace.flags, trace.part, trace.role).to_bytes() \
+        == (out / "trace.bin").read_bytes()
+    pack = load_pack(out / "l0.spk")
+    assert len(trace) == meta["trace"]["count"]
+    assert (trace.guide < len(pack)).all() and (trace.guide >= -1).all()
+    anchor = np.where(trace.guide[:, 0] >= 0, trace.guide[:, 0], trace.guide[:, 1])
+    assert (anchor >= 0).all()
+    assert (trace.part == pack.part[anchor]).all() and (trace.role == pack.role[anchor]).all()
+    for g in range(4):  # every guide atom sits in the residue's own chain instance
+        ok = trace.guide[:, g] >= 0
+        assert (pack.chain[trace.guide[ok, g]] == pack.chain[anchor[ok]]).all()
+    inst = pack.chain[anchor]
+    starts = np.flatnonzero(np.diff(np.append(-1, inst)) != 0)
+    assert (trace.flags[starts] & annotate.TRACE_BREAK).all(), "every chain starts a segment"
+    pdb = meta["source"]["pdb_id"]
+    cache: dict[str, list[int]] = {}
+    for i, c in enumerate(meta["chains"]):
+        if not c["polymer"]:
+            continue
+        if c["label_id"] not in cache:
+            cache[c["label_id"]] = independent_trace_kinds(pdb, c["label_id"])
+        got = trace.kind[inst == i].tolist()
+        assert got == cache[c["label_id"]], (c["id"], c["label_id"])
+    if np.isin(trace.kind, [annotate.KIND_HELIX, annotate.KIND_STRAND]).any():
+        assert meta["trace"]["method"] == "deposited"
+    if not (trace.kind != annotate.KIND_NUCLEOTIDE).any():
+        assert meta["trace"]["method"] == "none"
+
+
+@pytest.mark.parametrize("key", VARIANTS, ids=IDS)
+def test_chan_classes(built, key):
+    meta, out = built[key]
+    data = (out / "chan.bin").read_bytes()
+    assert len(data) % 4 == 0
+    chan = annotate.ChanPack.from_bytes(data)
+    assert chan.to_bytes() == data
+    pack = load_pack(out / "l0.spk")
+    assert len(chan) == len(pack) == meta["chan"]["count"]
+    assert meta["chan"]["classes"] == list(annotate.CLASSES)
+    assert set(meta["chan"]["classes"]) <= set(palette_colors())
+    assert (chan.element > 0).all(), "every atom has a known element"
+    assert sorted({annotate.ELEMENTS[z - 1] for z in chan.element.tolist()}) == sorted(meta["chan"]["elements"])
+    hetero = (pack.flags & 4) != 0
+    assert ((chan.cls == annotate.CLASS_LIGAND) == hetero).all()
+    trace = annotate.TracePack.from_bytes((out / "trace.bin").read_bytes())
+    nuc = trace.kind == annotate.KIND_NUCLEOTIDE
+    if len(trace):
+        anchor = np.where(trace.guide[:, 0] >= 0, trace.guide[:, 0], trace.guide[:, 1])
+        assert (chan.cls[anchor[nuc]] == annotate.CLASS_NUCLEOTIDE).all()
+        assert (chan.cls[anchor[~nuc]] <= annotate.CLASS_CHARGED).all()
+
+
+def test_residue_classes_follow_kyte_doolittle():
+    assert [annotate.amino_acid_class(a) for a in "ILVFCMA"] == [annotate.CLASS_HYDROPHOBIC] * 7
+    assert [annotate.amino_acid_class(a) for a in "DEKR"] == [annotate.CLASS_CHARGED] * 4
+    assert [annotate.amino_acid_class(a) for a in "GTSWYPHNQ"] == [annotate.CLASS_POLAR] * 9
+
+
+@pytest.mark.parametrize("lang", compiled_locales())
+def test_index_carries_pack_scale(packs_root, lang):
+    for e in compile_index(packs_root, lang)["entries"]:
+        if e["status"] != "available":
+            assert "pack" not in e
+            continue
+        meta = json.loads((packs_root / e["pack"].removeprefix("packs/") / "meta.json").read_text())
+        assert e["radius"] == meta["measures"]["bounding_radius"]["value"] > 0
+        assert e["parts"] == len(meta["parts"]) >= e["counts"]["parts"]
 
 
 def _rasterize_svg_path(d: str, size_a, shape, px_per_a=ink.PX_PER_A) -> np.ndarray:

@@ -97,7 +97,7 @@
     [
      -11.07,
      69.68,
-     -7.36,
+     -7.37,
      0.14,
      0.99,
      -0.06
@@ -346,7 +346,7 @@
     [
      20.98,
      1.92,
-     17.47
+     17.46
     ]
    ],
    "anchors": [
@@ -385,7 +385,7 @@
     [
      -2.41,
      -29.26,
-     3.72,
+     3.71,
      -0.58,
      -0.8,
      0.16
@@ -425,7 +425,7 @@
     [
      0.86,
      -16.61,
-     -6.21,
+     -6.22,
      -0.96,
      -0.27,
      0.06
@@ -496,7 +496,7 @@
     ],
     [
      14.3,
-     -25.83,
+     -25.84,
      1.89,
      0.28,
      -0.3,
@@ -597,7 +597,7 @@
     [
      -43.09,
      6.71,
-     -22.81
+     -22.82
     ],
     [
      -3.8,
@@ -730,7 +730,7 @@
     [
      6.48,
      58.96,
-     32.46
+     32.45
     ]
    ],
    "anchors": [
@@ -761,7 +761,7 @@
     [
      -12.2,
      41.44,
-     22.42,
+     22.41,
      -0.66,
      -0.09,
      0.75
@@ -921,7 +921,7 @@
     [
      6.86,
      -20.68,
-     -3.08,
+     -3.09,
      0.29,
      -0.89,
      0.36
@@ -973,7 +973,7 @@
     [
      1.18,
      -19.27,
-     -10.76
+     -10.77
     ],
     [
      10.48,
@@ -993,7 +993,7 @@
     [
      4.21,
      -0.85,
-     -7.73,
+     -7.74,
      0.38,
      0.76,
      -0.53
@@ -1021,7 +1021,7 @@
     [
      -28.08,
      16.21,
-     -15.89
+     -15.9
     ],
     [
      -22.11,
@@ -1065,7 +1065,7 @@
     [
      -23.53,
      24.07,
-     -12.8,
+     -12.81,
      -0.18,
      0.13,
      -0.97
@@ -1087,9 +1087,9 @@
      -1.0
     ],
     [
-     -24.48,
+     -24.49,
      19.06,
-     -14.01,
+     -14.02,
      0.21,
      0.11,
      -0.97
@@ -1131,7 +1131,8 @@
    "entity": "1",
    "description": "Sodium/potassium-transporting ATPase subunit alpha-1",
    "polymer": true,
-   "role": "pump_membrane_domain"
+   "role": "pump_membrane_domain",
+   "unit": 0
   },
   {
    "id": "B",
@@ -1139,7 +1140,8 @@
    "entity": "2",
    "description": "Sodium/potassium-transporting ATPase subunit beta-1",
    "polymer": true,
-   "role": "pump_beta"
+   "role": "pump_beta",
+   "unit": 1
   },
   {
    "id": "G",
@@ -1147,7 +1149,8 @@
    "entity": "3",
    "description": "Na+/K+ ATPase gamma subunit transcript variant a",
    "polymer": true,
-   "role": "pump_gamma"
+   "role": "pump_gamma",
+   "unit": 2
   },
   {
    "id": "A",
@@ -1155,7 +1158,8 @@
    "entity": "4",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1163,7 +1167,8 @@
    "entity": "5",
    "description": "RUBIDIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1171,7 +1176,8 @@
    "entity": "5",
    "description": "RUBIDIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1179,7 +1185,8 @@
    "entity": "5",
    "description": "RUBIDIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1187,7 +1194,8 @@
    "entity": "6",
    "description": "TETRAFLUOROMAGNESATE(2-)",
    "polymer": false,
-   "role": "phosphate_mimic"
+   "role": "phosphate_mimic",
+   "unit": 0
   },
   {
    "id": "B",
@@ -1195,9 +1203,38 @@
    "entity": "7",
    "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE",
    "polymer": false,
-   "role": "lipid"
+   "role": "lipid",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1073,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 8359,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "F",
+   "Mg",
+   "P",
+   "S",
+   "Rb"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1218,7 +1255,8 @@
   "heavy_atoms": 8359,
   "exposed_atoms": 4229,
   "residues": 1079,
-  "chains": 9
+  "chains": 9,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -1351,7 +1389,7 @@
    "target": [
     5.177,
     4.062,
-    -5.177
+    -5.178
    ],
    "direction": [
     0.707,
@@ -1374,9 +1412,9 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    0.0,
+    -0.0,
     4.062,
-    3.685
+    3.684
    ],
    "direction": [
     1.0,
@@ -1451,7 +1489,7 @@
    "target": [
     5.177,
     4.062,
-    -5.177
+    -5.178
    ],
    "direction": [
     -0.707,
@@ -1474,9 +1512,9 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    0.0,
+    -0.0,
     4.062,
-    3.685
+    3.684
    ],
    "direction": [
     -1.0,
@@ -1522,17 +1560,19 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "0e5894ea769b049a19841625461472986cfaaee0b9fc1cde02fae517d80b1064",
   "ink/ion-slice.svg": "974da2dc54f1758759f5f3dd783608700f14dce2cf4d9022e2fbe4f208835993",
   "ink/orbit-0.svg": "dfd2fc9ce7e98c0d12e3e31f8c513256afaab2cb20f6c5049ebfd01d66a1ca98",
   "ink/orbit-1.svg": "67c34414011840b3a58901aa1372dd1ad560acb5f85579c9052a006632ded786",
   "ink/orbit-2.svg": "e20011f44616882d547bb767f1fadbc4d480fe3d9e007496b77317a1ba89c199",
-  "ink/orbit-3.svg": "d567514282ef1315931e18ff170ed7c8f2e59ffa8f38c0fd8b5ea21e5a9daf10",
+  "ink/orbit-3.svg": "dd7f8fa3013b35904d56491c8d48d5c694f27a16663cf791e55fb9aa85348468",
   "ink/orbit-4.svg": "0a8f0b2b5562c8c04827c270523cac5775b6ac5ea7577a35ced1fc8727aadb11",
   "ink/orbit-5.svg": "4294d772e25c35db16e16283abb27f6c7ac079b0b4d117d7b384d92c5c8e7ad0",
   "ink/orbit-6.svg": "f8523d541de8fde42ccd0ab1e3bba9c2abbaf7b131091676be8c2e7e784879e1",
   "ink/orbit-7.svg": "13fd229685ef4a9257aa80b603a4770dffae9baaaf36a4d3a24f130057aadf74",
   "ink/side.svg": "f0f217794f64a1adf70c9f6adcb4ea27b80a18de0babb3b0b9648d820f344cce",
-  "l0.spk": "b40fd9216007d1c541ccfd9632153ae9f5096bb1a2520beb6d26c9243b49e45a",
-  "l1.spk": "9921c050cb9772e766d0076c630ee9a7695749d14c9edb0a37a40bfcb3309702"
+  "l0.spk": "778b248ee16edbb2b209e91380a40f6cb8e2de9b37dbd70fb766fba2b89dd736",
+  "l1.spk": "1378971679159bae048cad60aa7c1473a66bbaf7e49deb8d0c825d5653901b9a",
+  "trace.bin": "a8fde5c54395f4153d356075b26abef4442e6ff49e81fd6646f6a4be9bf06980"
  }
 }

@@ -363,7 +363,8 @@
    "description": "AEQUORIN",
    "polymer": true,
    "role": "aequorin",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -372,9 +373,34 @@
    "description": "C2-HYDROPEROXY-COELENTERAZINE",
    "polymer": false,
    "role": "coelenterazine",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 187,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1530,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -395,7 +421,8 @@
   "heavy_atoms": 1530,
   "exposed_atoms": 722,
   "residues": 188,
-  "chains": 2
+  "chains": 2,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -436,7 +463,7 @@
    "target": [
     0.446,
     1.662,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -461,7 +488,7 @@
    "target": [
     0.446,
     1.662,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -485,7 +512,7 @@
    "kind": "slice",
    "target": [
     -0.282,
-    1.039,
+    1.04,
     1.0
    ],
    "direction": [
@@ -518,7 +545,7 @@
    "target": [
     0.446,
     1.662,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -541,7 +568,7 @@
    "id": "orbit-1",
    "angle": 45.0,
    "target": [
-    0.064,
+    0.065,
     1.662,
     -0.064
    ],
@@ -566,7 +593,7 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    -0.0,
+    0.0,
     1.662,
     1.303
    ],
@@ -618,7 +645,7 @@
    "target": [
     0.446,
     1.662,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -641,7 +668,7 @@
    "id": "orbit-5",
    "angle": 225.0,
    "target": [
-    0.064,
+    0.065,
     1.662,
     -0.064
    ],
@@ -666,7 +693,7 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    -0.0,
+    0.0,
     1.662,
     1.303
    ],
@@ -714,18 +741,20 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "242206c7de88637f1b89ffa9aea37f4d02db6a9bd35bb7c7fe91f90bf2a597ec",
   "ink/back.svg": "610486f2782e8b2af28d038c212b93914c5c6629450a53a963090be680b99ddb",
   "ink/orbit-0.svg": "d3d297bcfb73fff6f3388ac6e2b33aaae96675da9bc94d23061eb0fd788c3796",
   "ink/orbit-1.svg": "f59cf8530fa8336e53d67d5a6fd475e841a18834d786224047927c719c9fc061",
-  "ink/orbit-2.svg": "6da04054e3ce2e60cf2a3aaf81b49ae68645f416b462d46fd68af363eee53c5e",
-  "ink/orbit-3.svg": "a8a12bb8de5583e50bc64fcd554f6526de167051e96735901b458c329e1e6767",
+  "ink/orbit-2.svg": "03cab5637537447351421d8ea81d9e38fc7dd8d7d74eee010875be6635724452",
+  "ink/orbit-3.svg": "8aa36e3a585b07225a15cbdafbaa53b618446b0575539334c7a8c6f5b437a4d7",
   "ink/orbit-4.svg": "488bb4f393707d436d0f51c37c6f83f5e5c9c9ca08af27466edb9bf894780c99",
   "ink/orbit-5.svg": "3162da261fed20394fe571d9deb1b452187fa1cda28d7362ac99ceb8e8baa912",
   "ink/orbit-6.svg": "252d9f54e5dc582c7a4961ace3e80805f9bfed50281dc01e4588fd4e6f3e763f",
   "ink/orbit-7.svg": "d8a907b5cf61067999ac10a7980977dcce7ee03530989a08ab0f919fc3fed6c5",
   "ink/pocket-slice.svg": "954592380d4f861e6421a2f0731ad817efcd08fd79ccee1cbdc0425abc807dab",
   "ink/side.svg": "a876e5a2c315e818c14621c33ed6fb1e7a8b68f86e56f75758dd193f18b8f994",
-  "l0.spk": "c10b5f776c9951d3d602463d74dd6de7d9a0ce1ed89ad2cfc4da2a089deda28d",
-  "l1.spk": "6d79f37394e45044dc70406235aadc044e314e65d2a306b54da1b78f4b0c177b"
+  "l0.spk": "acd0957e71b688b2ce8fdf8683d1a138db4df8c4ef006b1fba14fa530c9db1c6",
+  "l1.spk": "b53ef20a29f687c838490a5022217c3b595e6b24210cfd60f7c46c7aa19d77cb",
+  "trace.bin": "7db94c2a16b2d6dd3a10b8f6dfe77d0757abc35c964bcf77f05ea9eeab6c345e"
  }
 }

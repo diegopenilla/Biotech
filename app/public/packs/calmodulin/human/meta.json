@@ -280,7 +280,7 @@
     [
      0.44,
      7.06,
-     1.63,
+     1.62,
      -0.89,
      -0.1,
      -0.44
@@ -390,7 +390,7 @@
      0.75
     ],
     [
-     -12.94,
+     -12.93,
      -21.65,
      -1.79,
      -0.83,
@@ -544,7 +544,8 @@
    "entity": "1",
    "description": "CALMODULIN",
    "polymer": true,
-   "role": "calmodulin_n_lobe"
+   "role": "calmodulin_n_lobe",
+   "unit": 0
   },
   {
    "id": "A",
@@ -552,7 +553,8 @@
    "entity": "2",
    "description": "CALCIUM ION",
    "polymer": false,
-   "role": "calcium_ion"
+   "role": "calcium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -560,7 +562,8 @@
    "entity": "2",
    "description": "CALCIUM ION",
    "polymer": false,
-   "role": "calcium_ion"
+   "role": "calcium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -568,7 +571,8 @@
    "entity": "2",
    "description": "CALCIUM ION",
    "polymer": false,
-   "role": "calcium_ion"
+   "role": "calcium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -576,7 +580,8 @@
    "entity": "2",
    "description": "CALCIUM ION",
    "polymer": false,
-   "role": "calcium_ion"
+   "role": "calcium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -584,9 +589,35 @@
    "entity": "3",
    "description": "ETHANOL",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 144,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1136,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Ca"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -607,7 +638,8 @@
   "heavy_atoms": 1136,
   "exposed_atoms": 661,
   "residues": 149,
-  "chains": 6
+  "chains": 6,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -753,9 +785,9 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    -0.0,
+    0.0,
     -2.409,
-    0.612
+    0.611
    ],
    "direction": [
     1.0,
@@ -853,9 +885,9 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    -0.0,
+    0.0,
     -2.409,
-    0.612
+    0.611
    ],
    "direction": [
     -1.0,
@@ -901,9 +933,10 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "b36f2015cab0f6a4227e43308abbd92eb5cc438aefaad49d75f10608ba6c090a",
   "ink/calcium-slice.svg": "bbe3207c9051bd501fc7adfa0eeed68596699e5f0fca23ff6f7b73a53d9da661",
   "ink/orbit-0.svg": "6ac7114f46a32bcb6c5be738d4d2a022bd0f1c1643e67495fa2c05fbdf604068",
-  "ink/orbit-1.svg": "1110b39895b887a25f44efc1319b8daa8ef784dc552707ebc3a5f5c6b830e78e",
+  "ink/orbit-1.svg": "c81d2026b30279afac81ff644b380193cae2a68c00dd054581ceac487553d11f",
   "ink/orbit-2.svg": "ca9568bc13c12f1fc977e09d588c08e879af02f86aae3b43644d68aa8492ef66",
   "ink/orbit-3.svg": "b3092da646ac339e6240fb317907ba6fd67bae9257518d5a2dc76b13a565efd8",
   "ink/orbit-4.svg": "354967a77d5ba96ed94d20cb025bbb306dceae52cf9ceed60ee2753474ee6918",
@@ -911,7 +944,8 @@
   "ink/orbit-6.svg": "9d62caf135fb1e31b5835f2a6e67230680ea45d59e5e26feac5f79d534b52c66",
   "ink/orbit-7.svg": "0169e784e6765a53222f8ddcc1d6ca17007d620c12719b1af3bb53495f67f378",
   "ink/side.svg": "f69d2cfb3e20e79ed5dace8784aeaa5b30649547e9db6e5e1b2d3cf5a141dc7d",
-  "l0.spk": "bfdcdef907c116dcd4216000a3e79f29a4f074bce3f189d757c6a825fb13332d",
-  "l1.spk": "aa6688c14ea1f73a3afc55ff124fb8972b680571ddcb1e11b2f5464ac6824b7f"
+  "l0.spk": "fa83eed1596cf46fafa063c9694780920ed250f3a9ea4550440272b0f4f3dc77",
+  "l1.spk": "aadca48d187b37c026699f79bfffc010c04fc95b547ca7eb7f6bd84b42ca5b65",
+  "trace.bin": "39a3c68c13cd07e66e5de28ff9db826c092015bc45b98a342eb72b1278e50c79"
  }
 }

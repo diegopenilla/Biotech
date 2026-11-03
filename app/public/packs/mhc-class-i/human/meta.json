@@ -98,7 +98,7 @@
     ],
     [
      22.43,
-     19.25,
+     19.24,
      18.59,
      0.56,
      0.19,
@@ -212,7 +212,7 @@
     [
      4.6,
      1.73,
-     23.67
+     23.66
     ]
    ],
    "anchors": [
@@ -242,7 +242,7 @@
     ],
     [
      -0.27,
-     -15.4,
+     -15.41,
      4.81,
      0.57,
      -0.03,
@@ -282,7 +282,7 @@
     ],
     [
      -12.06,
-     -17.64,
+     -17.65,
      -5.5,
      -0.43,
      -0.51,
@@ -340,7 +340,7 @@
     [
      26.17,
      12.32,
-     18.0
+     17.99
     ]
    ],
    "anchors": [
@@ -353,7 +353,7 @@
      0.7
     ],
     [
-     7.67,
+     7.68,
      -34.21,
      -12.49,
      -0.07,
@@ -579,7 +579,8 @@
    "entity": "1",
    "description": "CLASS I HISTOCOMPATIBILITY ANTIGEN (HLA-A*0201) (ALPHA CHAIN)",
    "polymer": true,
-   "role": "mhc_groove"
+   "role": "mhc_groove",
+   "unit": 0
   },
   {
    "id": "B",
@@ -587,7 +588,8 @@
    "entity": "2",
    "description": "BETA 2-MICROGLOBULIN",
    "polymer": true,
-   "role": "b2_microglobulin"
+   "role": "b2_microglobulin",
+   "unit": 1
   },
   {
    "id": "C",
@@ -595,9 +597,34 @@
    "entity": "3",
    "description": "NONAMERIC PEPTIDE FROM HTLV-1 TAX PROTEIN (RESIDUES 11-19)",
    "polymer": true,
-   "role": "peptide_antigen"
+   "role": "peptide_antigen",
+   "unit": 2
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 384,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 3161,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -618,7 +645,8 @@
   "heavy_atoms": 3161,
   "exposed_atoms": 1639,
   "residues": 384,
-  "chains": 3
+  "chains": 3,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -683,7 +711,7 @@
    "kind": "elevation",
    "target": [
     0.248,
-    0.0,
+    -0.0,
     1.601
    ],
    "direction": [
@@ -729,7 +757,7 @@
     0.622,
     0.0,
     0.783,
-    0.36
+    0.359
    ],
    "ink": "ink/groove-cut.svg"
   }
@@ -789,7 +817,7 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    -0.0,
+    0.0,
     -3.449,
     0.616
    ],
@@ -816,7 +844,7 @@
    "target": [
     0.896,
     -3.449,
-    0.896
+    0.895
    ],
    "direction": [
     0.707,
@@ -889,7 +917,7 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    -0.0,
+    0.0,
     -3.449,
     0.616
    ],
@@ -916,7 +944,7 @@
    "target": [
     0.896,
     -3.449,
-    0.896
+    0.895
    ],
    "direction": [
     -0.707,
@@ -937,6 +965,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "9b8fce43bf79516cc8bb3d2da0b9a8f6199e1576f346f9c8f226d759f77f383c",
   "ink/groove-cut.svg": "4e8c4d715fe01f2f9e9c937e42aa5ec7464a190471778141fc73ffa4e68c7900",
   "ink/orbit-0.svg": "893ba97a7937a6d6c0ec7f5bd2bc4cf4731acb2f7a54651f7cc14b84f75fd77b",
   "ink/orbit-1.svg": "d1312b917e0a575005c3d086f9a2b3ea482c4d44ee455b5fd48b392496062e39",
@@ -948,7 +977,8 @@
   "ink/orbit-7.svg": "2fa433bfaeb07044c94b60e6b7d6e32e00e854deb62dffca1fc0e3e04ab1a24a",
   "ink/side.svg": "6a896cba4cdb8e835f1a2f1a1999c97fb2a06980d2cd1419cb2ffbeec4654faa",
   "ink/top.svg": "8da2061cb9dcc9c21b64b3fabe12b4774b527e0f1c4418ba79cf5a7957bfb19c",
-  "l0.spk": "e53ffa70abd1c1e45741e29e7e9a0038fa90d6abfa43edde9428856c02c86d1f",
-  "l1.spk": "10e7127371b7e2e68844c38ece3ea9aa25aa0bff6cfd0a580afad9549da5d6f7"
+  "l0.spk": "973b0c5d1dc3f2e429488a06855d2a7d5d92d0f674969e7300115bf08215f884",
+  "l1.spk": "60bfc1cef1780e181363e4ebc0949ec7f0ade8fcfc4bd40227e0f92092b8f766",
+  "trace.bin": "63860ce49937df09dc869fa51ef939df11bb138b39a8bb1eb28e38d4d85f109d"
  }
 }

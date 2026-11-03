@@ -209,7 +209,7 @@
     [
      31.81,
      16.67,
-     17.5
+     17.49
     ]
    ],
    "anchors": [
@@ -481,7 +481,7 @@
     ],
     [
      4.17,
-     -3.42,
+     -3.41,
      1.44,
      0.03,
      -0.91,
@@ -514,7 +514,7 @@
     [
      3.56,
      -2.63,
-     -1.57,
+     -1.58,
      -0.35,
      -0.74,
      0.58
@@ -641,7 +641,7 @@
     ],
     [
      -0.66,
-     4.82,
+     4.83,
      -5.94,
      -0.05,
      0.27,
@@ -682,7 +682,8 @@
    "entity": "1",
    "description": "HIV-1 PROTEASE",
    "polymer": true,
-   "role": "protease_monomer"
+   "role": "protease_monomer",
+   "unit": 0
   },
   {
    "id": "B",
@@ -690,7 +691,8 @@
    "entity": "1",
    "description": "HIV-1 PROTEASE",
    "polymer": true,
-   "role": "protease_monomer"
+   "role": "protease_monomer",
+   "unit": 1
   },
   {
    "id": "A",
@@ -698,9 +700,34 @@
    "entity": "2",
    "description": "[4R-(4ALPHA,5ALPHA,6BETA,7BETA)]-HEXAHYDRO-5,6-DIHYDROXY-1,3-BIS[2-NAPHTHYL-METHYL]-4,7-BIS(PHENYLMETHYL)-2H-1,3-DIAZEPIN-2-ONE",
    "polymer": false,
-   "role": "enzyme_inhibitor"
+   "role": "enzyme_inhibitor",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 198,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1560,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -721,7 +748,8 @@
   "heavy_atoms": 1560,
   "exposed_atoms": 732,
   "residues": 199,
-  "chains": 3
+  "chains": 3,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -766,7 +794,7 @@
    "kind": "elevation",
    "target": [
     1.8,
-    0.751,
+    0.752,
     -0.36
    ],
    "direction": [
@@ -791,7 +819,7 @@
    "kind": "elevation",
    "target": [
     1.375,
-    -0.0,
+    0.001,
     0.713
    ],
    "direction": [
@@ -816,7 +844,7 @@
    "kind": "slice",
    "target": [
     1.375,
-    0.751,
+    0.752,
     1.8
    ],
    "direction": [
@@ -848,8 +876,8 @@
    "angle": 0.0,
    "target": [
     1.375,
-    0.751,
-    0.0
+    0.752,
+    -0.0
    ],
    "direction": [
     0.0,
@@ -873,7 +901,7 @@
    "angle": 45.0,
    "target": [
     0.149,
-    0.751,
+    0.752,
     -0.149
    ],
    "direction": [
@@ -898,7 +926,7 @@
    "angle": 90.0,
    "target": [
     0.0,
-    0.751,
+    0.752,
     0.713
    ],
    "direction": [
@@ -923,8 +951,8 @@
    "angle": 135.0,
    "target": [
     -0.143,
-    0.751,
-    -0.143
+    0.752,
+    -0.144
    ],
    "direction": [
     0.707,
@@ -948,8 +976,8 @@
    "angle": 180.0,
    "target": [
     1.375,
-    0.751,
-    0.0
+    0.752,
+    -0.0
    ],
    "direction": [
     0.0,
@@ -973,7 +1001,7 @@
    "angle": 225.0,
    "target": [
     0.149,
-    0.751,
+    0.752,
     -0.149
    ],
    "direction": [
@@ -998,7 +1026,7 @@
    "angle": 270.0,
    "target": [
     0.0,
-    0.751,
+    0.752,
     0.713
    ],
    "direction": [
@@ -1023,8 +1051,8 @@
    "angle": 315.0,
    "target": [
     -0.143,
-    0.751,
-    -0.143
+    0.752,
+    -0.144
    ],
    "direction": [
     -0.707,
@@ -1045,6 +1073,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "c3feff11f70431809e0abbc8e2d1a94325fdedb057a6fd1ffa80a076113041af",
   "ink/front.svg": "d15df2e1414899279db8ec82de8188ae2fd5087f86018f431fc3683ae2f219bd",
   "ink/orbit-0.svg": "7e5eb01cdf021463d33fb28cc3077ad835b8167f4503957052805896625d11f7",
   "ink/orbit-1.svg": "fe019c9be4dd8f4fd748597348439abcb54c34b7ebf356dac0a3d57ad248e2d1",
@@ -1056,7 +1085,8 @@
   "ink/orbit-7.svg": "1a36e02d8d309fa99285c7517a6ecfe67c8d044094d7f156e619acda5caee419",
   "ink/top.svg": "50b73b2bff6cc1519b10cb30ed0c6b3d38156cb64eb21d12353da955f8322790",
   "ink/tunnel-slice.svg": "54fa02e65f4b8268598515f405defeed1fa0a3ebb2bb9022f0e3a90f8d8c6cff",
-  "l0.spk": "e39d5e1ea6a4fd59a2dca2a378162927068e58f204d6cba4d282d8f0ea264663",
-  "l1.spk": "e2b1458a3cb2a920c17444b2401a71c669d8c81d2c718240ec2c0bfe5934a9e8"
+  "l0.spk": "4209c86d40afac0f8ad33b12239f8dfc0c42abb9b682ace4594c9186b6eedb13",
+  "l1.spk": "07dbb43a794a2e53ebae581603add4cb6bab49ea3dfabb674f97f30ce799ce10",
+  "trace.bin": "76a7d84072a4813cb984ab619a55a45b9a857d56599e5379476841ff16fed831"
  }
 }

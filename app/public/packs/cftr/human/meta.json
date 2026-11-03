@@ -80,7 +80,7 @@
      -39.69
     ],
     [
-     50.46,
+     50.45,
      68.31,
      26.68
     ]
@@ -137,7 +137,7 @@
     [
      35.3,
      18.57,
-     10.52,
+     10.51,
      0.57,
      0.81,
      0.09
@@ -231,7 +231,7 @@
      0.28
     ],
     [
-     -26.52,
+     -26.53,
      3.83,
      -17.11,
      -0.65,
@@ -265,7 +265,7 @@
     [
      -13.58,
      -20.07,
-     -2.95,
+     -2.96,
      0.84,
      -0.49,
      0.25
@@ -599,7 +599,7 @@
    ],
    "anchors": [
     [
-     24.59,
+     24.58,
      -21.69,
      -7.46,
      0.24,
@@ -801,7 +801,8 @@
    "entity": "1",
    "description": "Cystic fibrosis transmembrane conductance regulator",
    "polymer": true,
-   "role": "cftr_tmd1"
+   "role": "cftr_tmd1",
+   "unit": 0
   },
   {
    "id": "R",
@@ -809,9 +810,34 @@
    "entity": "2",
    "description": "Cystic fibrosis transmembrane conductance regulator",
    "polymer": true,
-   "role": "cftr_tmd1"
+   "role": "cftr_tmd1",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1158,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 9232,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -832,7 +858,8 @@
   "heavy_atoms": 9232,
   "exposed_atoms": 5364,
   "residues": 1158,
-  "chains": 2
+  "chains": 2,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -872,7 +899,7 @@
    "kind": "elevation",
    "target": [
     3.102,
-    3.266,
+    3.265,
     -0.0
    ],
    "direction": [
@@ -921,7 +948,7 @@
    "id": "pore-slice",
    "kind": "slice",
    "target": [
-    2.495,
+    2.494,
     7.339,
     2.001
    ],
@@ -943,7 +970,7 @@
     -0.888,
     0.0,
     0.46,
-    -1.295
+    -1.294
    ],
    "ink": "ink/pore-slice.svg"
   },
@@ -984,7 +1011,7 @@
    "angle": 0.0,
    "target": [
     3.102,
-    3.266,
+    3.265,
     -0.0
    ],
    "direction": [
@@ -1009,8 +1036,8 @@
    "angle": 45.0,
    "target": [
     -3.934,
-    3.266,
-    3.934
+    3.265,
+    3.933
    ],
    "direction": [
     0.707,
@@ -1034,7 +1061,7 @@
    "angle": 90.0,
    "target": [
     -0.0,
-    3.266,
+    3.265,
     0.197
    ],
    "direction": [
@@ -1058,9 +1085,9 @@
    "id": "orbit-3",
    "angle": 135.0,
    "target": [
-    5.192,
-    3.266,
-    5.192
+    5.191,
+    3.265,
+    5.191
    ],
    "direction": [
     0.707,
@@ -1084,7 +1111,7 @@
    "angle": 180.0,
    "target": [
     3.102,
-    3.266,
+    3.265,
     -0.0
    ],
    "direction": [
@@ -1109,8 +1136,8 @@
    "angle": 225.0,
    "target": [
     -3.934,
-    3.266,
-    3.934
+    3.265,
+    3.933
    ],
    "direction": [
     -0.707,
@@ -1134,7 +1161,7 @@
    "angle": 270.0,
    "target": [
     -0.0,
-    3.266,
+    3.265,
     0.197
    ],
    "direction": [
@@ -1158,9 +1185,9 @@
    "id": "orbit-7",
    "angle": 315.0,
    "target": [
-    5.192,
-    3.266,
-    5.192
+    5.191,
+    3.265,
+    5.191
    ],
    "direction": [
     -0.707,
@@ -1181,19 +1208,21 @@
   }
  ],
  "output_sha256": {
-  "ink/from-inside.svg": "2f3c6b6c2567759388b07bfc1a486f44effa5b52f02108b9365ab550534565cf",
-  "ink/orbit-0.svg": "efde8825b6bfa1551a403f7a58e63acff3486a968d3ea95f65192b758e1d3e17",
+  "chan.bin": "c757f67010869763ddbabcc5078ffce492ffd03e9fb0da33b81ab799b4d6067a",
+  "ink/from-inside.svg": "a6420504d7c1d78b375f1617bf17234160d470b7883106594384c0e3930af36c",
+  "ink/orbit-0.svg": "34804aa9f36487f894dd7837774ec677059746e4f47d45a853bdf14585a9c268",
   "ink/orbit-1.svg": "495226b1d187061252be8e243db40a7fb5757e6ce840c99abdfb049ed046fd8c",
-  "ink/orbit-2.svg": "742b97fad375bfd0b4d2fc38fafd1b9a62e1b3edec4cde458cb8302f23b1320c",
+  "ink/orbit-2.svg": "eb2b697e40c83f1d7db93e0c17031d133d3b64ddfb58b1a5c9a8717730c6b57a",
   "ink/orbit-3.svg": "7aed428136e28b4e6938067a72ce0fffaee91c6955a6c15612b003db81d7efee",
   "ink/orbit-4.svg": "e13be747cf8ed60963f90e6d9492efbfda3404a3ddf1bed5b1f91e4625682f79",
   "ink/orbit-5.svg": "7cefc6f352302add4d4ebfb980c4dcfa09b0382c03d46b37a24896502c9b3d5a",
   "ink/orbit-6.svg": "78aa19fcd4ddba47e2edec51583a6f459a5a2483ccffdc49938ebac947411ffc",
-  "ink/orbit-7.svg": "f26495782249d07ac4bc5e22d49d90c192040540e4cfa7df3728c39fe1442d14",
+  "ink/orbit-7.svg": "68d7097c61327ce26dd49c21f376112f627b683847519588187bc30bb70ef926",
   "ink/phe508-slice.svg": "9ed235c666d3c69bb256edda6cd5d1318329eca961228b87beeb8534e2c67b07",
   "ink/pore-slice.svg": "bd818fb02589e0df01c163d4d602686520cbc3e1ed90d70531962a46d14c9ff6",
-  "ink/side.svg": "eef6df52b4bfabebdc73998b7facd0a88c48661f2a90fd4b2230f8ad09b86f3a",
-  "l0.spk": "e244e892728f39323e1e44d802bae4bf4c1890b3f3f0a051784efac30cec0afb",
-  "l1.spk": "d2bbd2d53259601ec1409db9974852fc3e25c1285c6e0ccfc7914e8729feb406"
+  "ink/side.svg": "a79c85b5f712f638c3135e9f28a0bc57ce6b19668fb575b1824a7701e7ae2d5a",
+  "l0.spk": "e0a20b39296de31dda710f9fb882388fc0fd5ea022f9ba46027eb548230324c5",
+  "l1.spk": "a96dc6c6106568bd4ace70d0d9bb181c141e06cd673f55ec26ac59643864534d",
+  "trace.bin": "7eb5283c58ee1933d9aee4c08e3546d8a8cadb04a61648a0a170fc9bcc6de81a"
  }
 }

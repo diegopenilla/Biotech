@@ -19,6 +19,7 @@ families:
   protein: "#a9b7c6"              # not yet given a functional role (scaffolded drafts)
   small_molecule: "#d65a7a"
   ion: "#9aa5b1"
+  chemistry: "#a9a296"            # "colour by" lenses (residue classes); not roles of any part
 
 keys:
   # --- ATP synthase roles -------------------------------------------------
@@ -892,3 +893,35 @@ keys:
     family: small_molecule
     color: "#d8402f"
     label: "Heme a3 (oxygen site)"
+  # --- Residue classes (chan.bin, the "colour by" lens; not part roles) -------
+  # Amino acids split by the sign of the Kyte & Doolittle hydropathy index; the four whose
+  # side chains are ionised at pH 7 (D, E, K, R) are "charged". Order is fixed by annotate.CLASSES.
+  - id: chem_hydrophobic
+    family: chemistry
+    color: "#c8913f"
+    label: "Water-fearing (hydrophobic) amino acids"
+    source:
+      citation: "Kyte J, Doolittle RF (1982). A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105–132"
+      doi: "10.1016/0022-2836(82)90515-0"
+  - id: chem_polar
+    family: chemistry
+    color: "#7cbcc4"
+    label: "Water-loving (polar) amino acids"
+    source:
+      citation: "Kyte J, Doolittle RF (1982). A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105–132"
+      doi: "10.1016/0022-2836(82)90515-0"
+  - id: chem_charged
+    family: chemistry
+    color: "#9a5fb5"
+    label: "Charged amino acids"
+    source:
+      citation: "Kyte J, Doolittle RF (1982). A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105–132"
+      doi: "10.1016/0022-2836(82)90515-0"
+  - id: chem_nucleotide
+    family: chemistry
+    color: "#e48aa8"
+    label: "Nucleotides in DNA and RNA"
+  - id: chem_ligand
+    family: chemistry
+    color: "#5d6b78"
+    label: "Ligands and ions"

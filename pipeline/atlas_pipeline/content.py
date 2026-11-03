@@ -54,9 +54,14 @@ def _load(path: Path) -> dict:
 @cache
 def palette() -> dict:
     p = _load(CONTENT / "palette.yaml")
+    ids = [k["id"] for k in p["keys"]]
+    if len(ids) != len(set(ids)):
+        raise ContentError(f"palette.yaml: duplicate key ids {sorted({i for i in ids if ids.count(i) > 1})}")
     for k in p["keys"]:
         if k["family"] not in p["families"]:
             raise ContentError(f"palette key {k['id']}: unknown family {k['family']}")
+        if "source" in k:  # a key whose grouping comes from the literature cites it
+            _check_sourced(f"palette key {k['id']}", k, CONTENT / "palette.yaml")
     return p
 
 

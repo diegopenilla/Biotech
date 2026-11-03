@@ -43,6 +43,7 @@ It checks the registry before writing anything. It refuses an id that is already
 - **Roles:** regex on the lower-cased entity description, or ligand comp ids, mapped to palette keys.
   - Add specific roles to `content/palette.yaml` under a sensible `family`.
   - Never recolour existing keys; colours are semantic across the codex. The one sanctioned exception (hemoglobin's `globin_alpha` and `globin_beta`, 2026-10) is noted in `palette.yaml`; any other recolour needs the owner's say-so, and the packs that use the key must be rebuilt (`compile --build --entry <id>`), because the ink studies bake colours.
+  - Key ids must be unique (the loader refuses duplicates). A key whose grouping comes from the literature carries `source: {citation, doi}`, checked like a fact. The `chem_*` keys are the residue classes of `chan.bin` (see [pack-format.md](pack-format.md)), not part roles.
 - **Parts:** what a student should name. Combine selectors (`roles`, `chains`, `entity`, `ligand`, `residues`) with AND, or OR them with `any:`. Every atom must belong to exactly one part.
   - Colours follow roles, and roles follow entities. When one entity holds parts that need different colours (the two strands of a self-complementary DNA, the arms of a tRNA), give the part its own palette key with `role:`.
 - **Frame:** `principal` with `up_from`/`up_toward` parts, or `ring_axis`. Make different states or organisms face the same way.

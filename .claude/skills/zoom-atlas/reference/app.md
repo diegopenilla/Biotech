@@ -11,6 +11,7 @@
 6. `?teacher=1` renders `codex/TeacherSlips.tsx` instead.
 
 **Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting). Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`).
+The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.bin` (element + residue class per atom), units per chain and flag bit 3 (buried within its piece); the app does not read them yet. Formats: [pack-format.md](pack-format.md).
 
 **URL state:**
 - The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`, plus `cut=nx,ny,nz,w` (only while a cut is on) and `look=illustration` (only when not shaded). A `?view=` query drops the hash's `cam` and `cut`.

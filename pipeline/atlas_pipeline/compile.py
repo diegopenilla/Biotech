@@ -76,7 +76,7 @@ def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None
 
 
 def compile_index(packs_root: Path = OUT, lang: str | None = None) -> dict:
-    return _localize(_source_index(), lang or locales()["source"], "index", index_units)
+    return _localize(_source_index(packs_root), lang or locales()["source"], "index", index_units)
 
 
 def _source_entry(entry_id: str, packs_root: Path) -> dict:
@@ -151,7 +151,7 @@ def _counts(entry_id: str) -> dict:
     }
 
 
-def _source_index() -> dict:
+def _source_index(packs_root: Path = OUT) -> dict:
     lang = locales()["source"]
     p = palette()
     entries = []
@@ -164,6 +164,13 @@ def _source_index() -> dict:
             # The ink study of the view the page opens on (every recipe view is drawn as ink/<view>.svg).
             item["thumbnail"] = f"packs/{e['id']}/{text['default_variant']}/ink/{text['default_view']}.svg"
             item["counts"] = _counts(e["id"])
+            # For a line-up at true scale: the default variant's pack, its bounding radius (Å, from
+            # the canonical origin) and how many parts its pack colours.
+            default = text["default_variant"]
+            meta = json.loads((packs_root / e["id"] / default / "meta.json").read_text())
+            item["pack"] = f"packs/{e['id']}/{default}/"
+            item["radius"] = meta["measures"]["bounding_radius"]["value"]
+            item["parts"] = len(meta["parts"])
         entries.append(item)
     reg = codex()
     chapters = {c["id"]: c for c in reg["chapters"]}

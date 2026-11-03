@@ -356,6 +356,11 @@
    "palette.labels.cox_subunit_2",
    "palette.labels.cox_subunit_3",
    "palette.labels.heme_a3",
+   "palette.labels.chem_hydrophobic",
+   "palette.labels.chem_polar",
+   "palette.labels.chem_charged",
+   "palette.labels.chem_nucleotide",
+   "palette.labels.chem_ligand",
    "scale.human_hair_diameter.statement",
    "scale.human_hair_diameter.label",
    "scale.hela_cell_diameter.statement",
@@ -653,7 +658,12 @@
    "cox_subunit_1": "#6a9fd4",
    "cox_subunit_2": "#e0a04a",
    "cox_subunit_3": "#8cbf8a",
-   "heme_a3": "#d8402f"
+   "heme_a3": "#d8402f",
+   "chem_hydrophobic": "#c8913f",
+   "chem_polar": "#7cbcc4",
+   "chem_charged": "#9a5fb5",
+   "chem_nucleotide": "#e48aa8",
+   "chem_ligand": "#5d6b78"
   },
   "labels": {
    "f1_alpha": "⦃F1 α šúbúñíţš (ñóñ-çáţálýţíç)~~~~~~~~~~~~⦄",
@@ -861,7 +871,12 @@
    "cox_subunit_1": "⦃Šúbúñíţ Í (çómpléx ÍV)~~~~~~~~~⦄",
    "cox_subunit_2": "⦃Šúbúñíţ ÍÍ (çómpléx ÍV)~~~~~~~~~~⦄",
    "cox_subunit_3": "⦃Šúbúñíţ ÍÍÍ (çómpléx ÍV)~~~~~~~~~~⦄",
-   "heme_a3": "⦃Hémé á3 (óxýgéñ šíţé)~~~~~~~~~⦄"
+   "heme_a3": "⦃Hémé á3 (óxýgéñ šíţé)~~~~~~~~~⦄",
+   "chem_hydrophobic": "⦃Wáţéŕ-féáŕíñg (hýdŕóphóbíç) ámíñó áçídš~~~~~~~~~~~~~~~~⦄",
+   "chem_polar": "⦃Wáţéŕ-lóvíñg (póláŕ) ámíñó áçídš~~~~~~~~~~~~~⦄",
+   "chem_charged": "⦃Çháŕgéd ámíñó áçídš~~~~~~~~⦄",
+   "chem_nucleotide": "⦃Ñúçléóţídéš íñ DÑÁ áñd ŔÑÁ~~~~~~~~~~~⦄",
+   "chem_ligand": "⦃Lígáñdš áñd íóñš~~~~~~~⦄"
   }
  },
  "entries": [
@@ -887,7 +902,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/hemoglobin/deoxy/",
+   "radius": 37.8,
+   "parts": 5
   },
   {
    "id": "myoglobin",
@@ -911,7 +929,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/myoglobin/oxy/",
+   "radius": 28.9,
+   "parts": 6
   },
   {
    "id": "cell",
@@ -1004,7 +1025,10 @@
     "parts": 8,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/atp-synthase/bovine/",
+   "radius": 190.7,
+   "parts": 11
   },
   {
    "id": "dna",
@@ -1030,7 +1054,10 @@
     "parts": 2,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/dna/b-dna/",
+   "radius": 24.7,
+   "parts": 2
   },
   {
    "id": "nucleosome",
@@ -1055,7 +1082,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/nucleosome/xenopus/",
+   "radius": 109.2,
+   "parts": 6
   },
   {
    "id": "rna-polymerase-ii",
@@ -1078,7 +1108,10 @@
     "parts": 8,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/rna-polymerase-ii/bovine/",
+   "radius": 104.1,
+   "parts": 9
   },
   {
    "id": "trna",
@@ -1101,7 +1134,10 @@
     "parts": 7,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/trna/yeast-phe/",
+   "radius": 53.2,
+   "parts": 8
   },
   {
    "id": "ribosome",
@@ -1124,7 +1160,10 @@
     "parts": 6,
     "stops": 1,
     "checks": 0
-   }
+   },
+   "pack": "packs/ribosome/ecoli/",
+   "radius": 152.8,
+   "parts": 9
   },
   {
    "id": "chloroplast",
@@ -1169,7 +1208,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/lysozyme/hen/",
+   "radius": 28.0,
+   "parts": 4
   },
   {
    "id": "collagen",
@@ -1192,7 +1234,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/collagen/peptide/",
+   "radius": 46.7,
+   "parts": 6
   },
   {
    "id": "chaperonin",
@@ -1217,7 +1262,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/chaperonin/ecoli/",
+   "radius": 117.2,
+   "parts": 5
   },
   {
    "id": "amyloid-fibril",
@@ -1240,7 +1288,10 @@
     "parts": 3,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/amyloid-fibril/human/",
+   "radius": 28.4,
+   "parts": 3
   },
   {
    "id": "complex-i",
@@ -1263,7 +1314,10 @@
     "parts": 5,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/complex-i/human/",
+   "radius": 153.1,
+   "parts": 8
   },
   {
    "id": "complex-iii",
@@ -1286,7 +1340,10 @@
     "parts": 9,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/complex-iii/bovine/",
+   "radius": 95.1,
+   "parts": 9
   },
   {
    "id": "cytochrome-c",
@@ -1309,7 +1366,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/cytochrome-c/horse/",
+   "radius": 23.4,
+   "parts": 4
   },
   {
    "id": "complex-iv",
@@ -1332,7 +1392,10 @@
     "parts": 8,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/complex-iv/bovine/",
+   "radius": 74.0,
+   "parts": 10
   },
   {
    "id": "potassium-channel",
@@ -1356,7 +1419,10 @@
     "parts": 5,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/potassium-channel/streptomyces/",
+   "radius": 51.8,
+   "parts": 5
   },
   {
    "id": "sodium-potassium-pump",
@@ -1380,7 +1446,10 @@
     "parts": 8,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/sodium-potassium-pump/pig/",
+   "radius": 75.5,
+   "parts": 10
   },
   {
    "id": "cftr",
@@ -1405,7 +1474,10 @@
     "parts": 6,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/cftr/human/",
+   "radius": 75.5,
+   "parts": 6
   },
   {
    "id": "hexokinase",
@@ -1430,7 +1502,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/hexokinase/human/",
+   "radius": 74.9,
+   "parts": 6
   },
   {
    "id": "chymotrypsin",
@@ -1453,7 +1528,10 @@
     "parts": 6,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/chymotrypsin/cattle/",
+   "radius": 30.4,
+   "parts": 6
   },
   {
    "id": "aspartate-transcarbamoylase",
@@ -1476,7 +1554,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/aspartate-transcarbamoylase/escherichia/",
+   "radius": 80.0,
+   "parts": 5
   },
   {
    "id": "hiv-protease",
@@ -1500,7 +1581,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/hiv-protease/hiv1/",
+   "radius": 33.2,
+   "parts": 5
   },
   {
    "id": "aquaporin",
@@ -1523,7 +1607,10 @@
     "parts": 5,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/aquaporin/human/",
+   "radius": 56.1,
+   "parts": 6
   },
   {
    "id": "light-harvesting-complex",
@@ -1615,7 +1702,10 @@
     "parts": 8,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/adrenaline-receptor/human/",
+   "radius": 98.8,
+   "parts": 8
   },
   {
    "id": "ras",
@@ -1640,7 +1730,10 @@
     "parts": 6,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/ras/human/",
+   "radius": 26.0,
+   "parts": 6
   },
   {
    "id": "protein-kinase-a",
@@ -1664,7 +1757,10 @@
     "parts": 8,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/protein-kinase-a/mouse/",
+   "radius": 39.2,
+   "parts": 8
   },
   {
    "id": "calmodulin",
@@ -1687,7 +1783,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/calmodulin/human/",
+   "radius": 39.0,
+   "parts": 5
   },
   {
    "id": "tubulin",
@@ -1832,7 +1931,10 @@
     "parts": 6,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/trna-synthetase/e-coli/",
+   "radius": 58.3,
+   "parts": 6
   },
   {
    "id": "dna-polymerase",
@@ -2076,7 +2178,10 @@
     "parts": 7,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/restriction-enzyme/ecorv/",
+   "radius": 47.6,
+   "parts": 7
   },
   {
    "id": "taq-polymerase",
@@ -2100,7 +2205,10 @@
     "parts": 6,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/taq-polymerase/thermus/",
+   "radius": 81.4,
+   "parts": 8
   },
   {
    "id": "cas9",
@@ -2123,7 +2231,10 @@
     "parts": 7,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/cas9/spcas9/",
+   "radius": 70.4,
+   "parts": 7
   },
   {
    "id": "antibody-drug",
@@ -2148,7 +2259,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/antibody-drug/herceptin/",
+   "radius": 73.3,
+   "parts": 7
   },
   {
    "id": "beta-lactamase",
@@ -2258,7 +2372,10 @@
     "parts": 7,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/bacteriorhodopsin/halobacterium/",
+   "radius": 39.5,
+   "parts": 7
   },
   {
    "id": "green-fluorescent-protein",
@@ -2284,7 +2401,10 @@
     "parts": 5,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/green-fluorescent-protein/aequorea/",
+   "radius": 30.1,
+   "parts": 5
   },
   {
    "id": "aequorin",
@@ -2308,7 +2428,10 @@
     "parts": 3,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/aequorin/aequorea/",
+   "radius": 27.6,
+   "parts": 3
   },
   {
    "id": "firefly-luciferase",
@@ -2333,7 +2456,10 @@
     "parts": 3,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/firefly-luciferase/japanese-firefly/",
+   "radius": 43.0,
+   "parts": 4
   },
   {
    "id": "plant-aquaporin",
@@ -2429,7 +2555,10 @@
     "parts": 7,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/sickle-cell-hemoglobin/one-molecule/",
+   "radius": 37.1,
+   "parts": 7
   },
   {
    "id": "carbonic-anhydrase",
@@ -2455,7 +2584,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/carbonic-anhydrase/human/",
+   "radius": 31.6,
+   "parts": 5
   },
   {
    "id": "hemocyanin",
@@ -2481,7 +2613,10 @@
     "parts": 6,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/hemocyanin/horseshoe-crab/",
+   "radius": 46.0,
+   "parts": 8
   },
   {
    "id": "antibody",
@@ -2504,7 +2639,10 @@
     "parts": 5,
     "stops": 4,
     "checks": 1
-   }
+   },
+   "pack": "packs/antibody/mouse/",
+   "radius": 90.4,
+   "parts": 5
   },
   {
    "id": "mhc-class-i",
@@ -2527,7 +2665,10 @@
     "parts": 4,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/mhc-class-i/human/",
+   "radius": 44.5,
+   "parts": 4
   },
   {
    "id": "t-cell-receptor",
@@ -2550,7 +2691,10 @@
     "parts": 7,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/t-cell-receptor/human/",
+   "radius": 74.7,
+   "parts": 7
   },
   {
    "id": "complement-c3",
@@ -2573,7 +2717,10 @@
     "parts": 5,
     "stops": 3,
     "checks": 1
-   }
+   },
+   "pack": "packs/complement-c3/human/",
+   "radius": 82.8,
+   "parts": 6
   },
   {
    "id": "insulin",
