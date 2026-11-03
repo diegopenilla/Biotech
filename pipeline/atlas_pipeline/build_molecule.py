@@ -519,8 +519,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "organism": var.organism,
             "method": _clean(block["exptl"]["method"].as_array()[0]).lower(),
             "resolution": resolution,
-            # With the next pack rebuild: **primary_citation_ids(cit) (adds pmid; doi None for "?").
-            "doi": _clean(cit["pdbx_database_id_DOI"].as_array()[0]),
+            **primary_citation_ids(cit),
             "citation_title": _clean(cit["title"].as_array()[0]),
             "journal": _clean(cit["journal_abbrev"].as_array()[0]),
             "year": int(cit["year"].as_array()[0]),
