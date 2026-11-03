@@ -409,6 +409,12 @@ def entry_text(entry_id: str) -> dict:
     for fid in refs:
         if fid not in known_facts:
             raise ContentError(f"{entry_id}/entry.yaml: unknown fact {fid}")
+    for s in e.get("stats", []):
+        # Without a measure, the stat shows its fact: that needs a number to show.
+        f = known_facts[s["fact"]] if "fact" in s else {}
+        if "measure" not in s and not ("value" in f or "range" in f or "by_organism" in f):
+            raise ContentError(f"{entry_id}/entry.yaml: stat {stat_id(s)} has no measure, and its fact "
+                               f"{s['fact']} has no value or range to show")
     measures = set(rec.measures) | GENERIC_MEASURES
     for s in e.get("stats", []):
         if "measure" in s and s["measure"] not in measures:

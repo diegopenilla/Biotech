@@ -158,6 +158,12 @@ function formatValue(v: number, unit?: string): string {
   return formatNumber(v, Number.isInteger(v) ? 0 : 1);
 }
 
+/** A single cited value with no measure beside it: as published, then its display unit. */
+function citedValue(v: number, unit?: string, unitLabel?: string): string {
+  if (unit === "nm") return formatValue(v, unit);
+  return unitLabel ? quantity(v, unitLabel) : formatNumber(v);
+}
+
 function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
   if (!entry.stats.length) return null;
   const organism = molecule?.meta.source.organism;
@@ -177,7 +183,13 @@ function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | n
               <tr key={s.id}>
                 <th>{s.label}</th>
                 <td className="value">
-                  {m ? formatValue(m.value, s.unit) : f?.range ? formatRange(f.range[0], f.range[1], s.unit_label) : "—"}
+                  {m
+                    ? formatValue(m.value, s.unit)
+                    : f?.range
+                      ? formatRange(f.range[0], f.range[1], s.unit_label)
+                      : lit !== undefined
+                        ? citedValue(lit, s.unit, s.unit_label)
+                        : "—"}
                 </td>
                 <td className="lit">
                   {f && (
