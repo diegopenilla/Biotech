@@ -136,6 +136,20 @@ def test_index_counts_known_values():
 # --- the lesson: feedback, observe, explain, hook, recap -------------------------------------------
 
 
+@pytest.mark.parametrize("eid", available_entries())
+def test_observed_parts_are_in_the_observed_model(eid):
+    """The part a question lights after the answer has atoms in the variant it flies to."""
+    page = compiled(eid)
+    for stop, pr in questions(page).items():
+        o = pr.get("observe")
+        if not o or "part" not in o:
+            continue
+        variant = o.get("variant", page["default_variant"])
+        meta = json.loads((APP_PUBLIC / "packs" / eid / variant / "meta.json").read_text())
+        atoms = {p["id"]: p["atoms"] for p in meta["parts"]}
+        assert atoms.get(o["part"], 0) > 0, f"{eid} {stop}: {o['part']} is not in {variant}"
+
+
 def edit_entry(root, eid, change):
     path = root / "entries" / eid / "entry.yaml"
     data = yaml.safe_load(path.read_text())
