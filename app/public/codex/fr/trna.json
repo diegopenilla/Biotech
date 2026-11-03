@@ -25,6 +25,16 @@
   "fact": "trna_first_rna_structure"
  },
  "habitat": "Cytoplasme · toutes les cellules vivantes",
+ "hook": {
+  "question": "Comment une cellule sait-elle quel acide aminé correspond à chaque codon ?",
+  "text": "Un petit ARN aux deux extrémités éloignées fait la correspondance."
+ },
+ "minutes": 5,
+ "recap": [
+  "Un ARNt est une seule chaîne de 76 nucléotides repliée en quatre branches.",
+  "En 3D, les branches s’empilent deux à deux en un L, pas en un trèfle à plat.",
+  "L’{anticodon} lit le codon à un bout ; l’{cca-end} porte l’acide aminé à l’autre."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -160,10 +170,10 @@
  "tour": [
   {
    "id": "not-a-cloverleaf",
-   "view": "side",
+   "view": "down-the-top-arm",
    "lod": 0,
-   "title": "Trèfle ou L ?",
-   "text": "Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat.",
+   "title": "Quelle forme ?",
+   "text": "Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat. Ici, vous voyez la vraie molécule par un bout.",
    "predict": {
     "question": "Quelle forme a un vrai ARNt en trois dimensions ?",
     "options": [
@@ -173,6 +183,15 @@
      "Un anneau fermé"
     ],
     "answer": 1,
+    "feedback": [
+     "Le trèfle est une carte à plat des bases qui s’apparient. En 3D, les quatre branches s’empilent deux à deux.",
+     "Oui : deux branches empilées bout à bout forment chaque barre du L.",
+     "Vue par un bout, elle peut ressembler à un bâtonnet. De côté, les deux barres du L apparaissent.",
+     "Les deux bouts de la chaîne se rejoignent bien, appariés dans la tige acceptrice, mais la molécule se replie en L, pas en anneau."
+    ],
+    "observe": {
+     "view": "side"
+    },
     "reveal": "Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin.",
     "key": "c0856ae224d1"
    }
@@ -189,7 +208,17 @@
    "view": "down-the-top-arm",
    "lod": 0,
    "title": "Une longue hélice",
-   "text": "Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous."
+   "text": "Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous.",
+   "explain": {
+    "key": "c5ae8f359586",
+    "prompt": "Pourquoi un ARNt doit-il avoir la forme d’un L, avec ses deux extrémités éloignées ?",
+    "model": "Une extrémité, l’{anticodon}, doit s’apparier à un codon de l’ARNm dans la petite sous-unité du ribosome. L’autre, l’{cca-end}, apporte l’acide aminé à la grande sous-unité, où se forment les liaisons peptidiques. Le L tient les deux extrémités à environ 7 nm l’une de l’autre : un seul ARNt atteint ainsi les deux endroits à la fois.",
+    "points": [
+     "L’anticodon s’apparie à un codon de l’ARNm.",
+     "L’extrémité CCA porte l’acide aminé.",
+     "Le L couvre la distance entre les sites des deux sous-unités."
+    ]
+   }
   }
  ]
 }

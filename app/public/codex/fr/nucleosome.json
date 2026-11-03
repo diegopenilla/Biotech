@@ -18,6 +18,16 @@
  ],
  "wonder": null,
  "habitat": "Noyau cellulaire · plantes, animaux et champignons",
+ "hook": {
+  "question": "Comment une cellule range-t-elle son très long ADN dans un noyau minuscule, tout en pouvant encore le lire ?",
+  "text": "La première étape, c’est une bobine."
+ },
+ "minutes": 5,
+ "recap": [
+  "Un nucléosome, c’est de l’{dna|ADN} enroulé environ 1,7 fois autour d’une bobine de huit histones.",
+  "La bobine en contient deux de chaque : {h3|H3}, {h4|H4}, {h2a|H2A} et {h2b|H2B}.",
+  "Les histones, positives, retiennent l’ADN, négatif, par de nombreux contacts faibles : il peut donc se dérouler quand un gène est lu."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -176,8 +186,28 @@
      "Un nœud fait dans l’ADN"
     ],
     "answer": 1,
+    "feedback": [
+     "Des liaisons covalentes bloqueraient l’ADN sur place, mais la cellule doit le dérouler pour lire ses gènes.",
+     "Oui : histones positives, ADN négatif. De nombreux contacts faibles s’additionnent en une prise ferme, qui peut pourtant se défaire.",
+     "Les paires de bases ne se forment qu’entre les bases des acides nucléiques, et les histones sont des protéines. Elles touchent surtout le squelette de l’ADN.",
+     "Il n’y a pas de nœud : l’ADN s’enroule à l’extérieur de la bobine, retenu par de nombreux contacts faibles."
+    ],
     "reveal": "Des charges opposées. Les histones sont riches en lysine et en arginine, chargées positivement, et le squelette phosphate de l’ADN est négatif. De nombreux contacts faibles, et non des liaisons covalentes, maintiennent la bobine : la cellule peut donc desserrer l’ADN quand un gène doit être lu.",
+    "observe": {
+     "view": "face",
+     "part": "dna"
+    },
     "key": "4577dac9c90f"
+   },
+   "explain": {
+    "key": "38882533a5df",
+    "prompt": "Pourquoi est-il utile que des contacts faibles, et non des liaisons fortes, retiennent l’ADN sur la bobine ?",
+    "model": "Un ADN serré autour des histones est difficile à lire pour la cellule. Comme la prise repose sur de nombreux contacts faibles, l’ADN peut se dérouler et s’enrouler à nouveau. Les cellules ajustent cette prise, par exemple en ajoutant des marques chimiques aux queues des histones, ce qui aide à allumer et éteindre les gènes.",
+    "points": [
+     "De nombreux contacts faibles forment une prise qui peut se desserrer.",
+     "L’ADN déroulé peut être lu ; l’ADN serré est difficile d’accès.",
+     "Les marques sur les queues des histones aident à allumer et éteindre les gènes."
+    ]
    }
   }
  ]

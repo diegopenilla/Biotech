@@ -42,8 +42,8 @@ stats:
     label: Breite
 tour:
   not-a-cloverleaf:
-    title: Kleeblatt oder L?
-    text: 'Eine einzige Kette aus 76 Nukleotiden faltet sich zu vier Armen zurück: dem {acceptor-stem}, dem {d-arm}, dem {anticodon-arm} und dem {t-arm}. Lehrbücher zeichnen sie oft als flaches Kleeblatt.'
+    title: Welche Form?
+    text: 'Eine einzige Kette aus 76 Nukleotiden faltet sich zu vier Armen zurück: dem {acceptor-stem}, dem {d-arm}, dem {anticodon-arm} und dem {t-arm}. Lehrbücher zeichnen sie oft als flaches Kleeblatt. Hier siehst du das echte Molekül von der Stirnseite.'
     predict:
       question: Welche Form hat eine echte tRNA in drei Dimensionen?
       options:
@@ -52,9 +52,28 @@ tour:
       - Ein gerader Stab
       - Ein geschlossener Ring
       reveal: Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander.
+      feedback:
+      - Das Kleeblatt ist eine flache Karte, welche Basen sich paaren. In 3D stapeln sich die vier Arme paarweise.
+      - 'Ja: Je zwei Arme, Ende an Ende gestapelt, bilden einen Balken des L.'
+      - Von der Stirnseite kann sie wie ein Stab aussehen. Von der Seite erscheinen die beiden Balken des L.
+      - Die beiden Enden der Kette treffen sich zwar, gepaart im Akzeptorstamm, doch das Molekül faltet sich zu einem L, nicht zu einem Ring.
   two-ends:
     title: Zwei wichtige Enden
     text: Unten paart sich das {anticodon} mit einem Codon der mRNA. Am Ende des oberen Balkens trägt das {cca-end} die Aminosäure. Das L hält beide etwa 7 nm auseinander, so reicht eine einzige tRNA von der kleinen Untereinheit des Ribosoms, wo Codons gelesen werden, bis zur großen Untereinheit, wo Peptidbindungen entstehen.
   one-long-helix:
     title: Eine lange Helix
     text: 'Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}.'
+    explain:
+      prompt: Warum muss eine tRNA ein L sein, mit weit auseinanderliegenden Enden?
+      model: Ein Ende, das {anticodon}, muss sich in der kleinen Untereinheit des Ribosoms mit einem Codon der mRNA paaren. Das andere, das {cca-end}, bringt die Aminosäure zur großen Untereinheit, wo Peptidbindungen entstehen. Das L hält die beiden Enden etwa 7 nm auseinander, sodass eine tRNA beide Orte zugleich erreicht.
+      points:
+      - Das Anticodon paart sich mit einem Codon der mRNA.
+      - Das CCA-Ende trägt die Aminosäure.
+      - Das L überbrückt den Abstand zwischen den Stellen der beiden Untereinheiten.
+hook:
+  question: Woher weiß eine Zelle, für welche Aminosäure jedes Codon steht?
+  text: Eine kleine RNA mit zwei weit auseinanderliegenden Enden übernimmt die Zuordnung.
+recap:
+- Eine tRNA ist eine einzige Kette aus 76 Nukleotiden, gefaltet zu vier Armen.
+- In 3D stapeln sich die Arme paarweise zu einem L, nicht zu einem flachen Kleeblatt.
+- Das {anticodon} liest an einem Ende das Codon; das {cca-end} trägt am anderen die Aminosäure.

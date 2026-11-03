@@ -25,6 +25,15 @@
   "fact": "myoglobin_first_structure"
  },
  "habitat": "Muscle cells · heart and skeletal muscle",
+ "hook": {
+  "question": "Blood already brings oxygen to your muscles. Why do they keep a store of their own?"
+ },
+ "minutes": 5,
+ "recap": [
+  "Myoglobin is a single {globin|globin chain} folded around one {heme|heme group}.",
+  "In its pocket, the {proximal-histidine} holds the iron from below and the {distal-histidine} steadies the bound O₂.",
+  "It holds on to oxygen more tightly than hemoglobin, so it stores oxygen in the muscle instead of carrying it."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -176,8 +185,28 @@
      "Neither binds any O₂ at low levels"
     ],
     "answer": 1,
+    "feedback": [
+     "Four hemes give hemoglobin more room for oxygen, not a tighter grip: where oxygen is scarce, it lets its O₂ go.",
+     "Yes. Where oxygen is scarce, myoglobin keeps its O₂ while hemoglobin releases its own, so oxygen moves from the blood into the muscle.",
+     "If both held it equally tightly, nothing would draw oxygen from the blood's hemoglobin over to the muscle's myoglobin.",
+     "Myoglobin still binds oxygen when little is around: that is what lets it act as a store."
+    ],
     "reveal": "Myoglobin. Where oxygen is scarce, myoglobin keeps far more of its O₂ than hemoglobin does, so oxygen passes from the blood into the muscle. Four hemes give hemoglobin more capacity, not a tighter grip: its hemes cooperate so that it can release oxygen in the tissues.",
+    "observe": {
+     "view": "heme-slice",
+     "part": "oxygen"
+    },
     "key": "08d690a9834a"
+   },
+   "explain": {
+    "key": "4c510d07a667",
+    "prompt": "Explain why having only one heme makes myoglobin a good store but would make it a poor carrier.",
+    "model": "With one heme and no partner chains, myoglobin has no cooperativity: it binds O₂ tightly and lets it go only when oxygen is very scarce. That keeps a reserve inside the muscle cell for when it is needed most. A carrier has to load oxygen in the lungs and unload it in the tissues; hemoglobin's four cooperating hemes let it release oxygen where it runs low, which myoglobin's tight grip would not allow.",
+    "points": [
+     "One heme, no partner chains: no cooperativity.",
+     "A tight grip keeps a reserve of oxygen inside the muscle cell.",
+     "A carrier must also let go in the tissues, which hemoglobin's teamwork allows."
+    ]
    }
   }
  ]

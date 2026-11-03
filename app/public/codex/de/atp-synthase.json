@@ -29,6 +29,16 @@
   "fact": "atp_turnover_per_day"
  },
  "habitat": "Innere Mitochondrienmembran · Thylakoide der Chloroplasten · Plasmamembran der Bakterien",
+ "hook": {
+  "question": "Wie stellen deine Zellen ihr ATP her, den Treibstoff für fast alles, was sie tun?",
+  "text": "Ein Großteil davon stammt aus einem Motor, der sich dreht."
+ },
+ "minutes": 6,
+ "recap": [
+  "Die ATP-Synthase ist ein Rotationsmotor: Protonen, die hindurchströmen, drehen ihren {c-ring} und ihren {central-stalk|zentralen Stiel}.",
+  "Der sich drehende Stiel treibt die drei {beta|β-Untereinheiten} nacheinander an und liefert 3 ATP pro voller Umdrehung.",
+  "In Mitochondrien vom Rind kostet jedes ATP 8/3 ≈ 2,7 Protonen; Motoren mit größeren Ringen zahlen mehr."
+ ],
  "zoom_trail": [
   {
    "id": "cell",
@@ -344,8 +354,28 @@
      "8"
     ],
     "answer": 1,
+    "feedback": [
+     "Ein Proton dreht den Ring nur um eine c-Untereinheit weiter, ein Achtel einer Umdrehung, und eine ganze Umdrehung liefert 3 ATP.",
+     "Ja: Eine volle Umdrehung braucht 8 Protonen, eines pro c-Untereinheit, und liefert 3 ATP.",
+     "3 ist die Zahl der ATP pro Umdrehung, nicht die Zahl der Protonen, die jedes ATP kostet.",
+     "8 Protonen ergeben eine volle Umdrehung, doch die liefert 3 ATP, nicht 1."
+    ],
     "reveal": "8 Protonen ÷ 3 ATP ≈ 2,7 pro ATP, die niedrigsten bekannten Kosten für den Motor selbst (ADP und Phosphat hineinzubringen kostet etwa ein weiteres). E. coli (10) und Chloroplasten (14) zahlen mehr. Wechsle den Organismus, um zu vergleichen.",
+    "observe": {
+     "view": "membrane-slice",
+     "part": "c-ring"
+    },
     "key": "55708b915c6c"
+   },
+   "explain": {
+    "key": "fee89c12cfa0",
+    "prompt": "Erkläre, wie aus einem Protonenstrom ATP wird.",
+    "model": "Protonen strömen durch die {subunit-a} und drehen den {c-ring}, eine c-Untereinheit pro Proton. Der {central-stalk|zentrale Stiel} dreht sich mit dem Ring im Inneren des Kopfes, den der {peripheral-stalk|periphere Stiel} festhält. Beim Drehen verändert der Stiel nacheinander die Form jeder {beta|β-Untereinheit}, sodass jede ADP und Phosphat bindet, ATP herstellt und es dann freisetzt.",
+    "points": [
+     "Durchströmende Protonen drehen den c-Ring und den zentralen Stiel.",
+     "Der Kopf wird festgehalten, während sich der Stiel darin dreht.",
+     "Der sich drehende Stiel formt jede β-Untereinheit nacheinander um: binden, herstellen, freisetzen."
+    ]
    }
   }
  ]

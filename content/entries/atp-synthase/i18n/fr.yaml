@@ -77,3 +77,22 @@ tour:
       - '3'
       - '8'
       reveal: 8 protons ÷ 3 ATP ≈ 2,7 par ATP, le coût le plus bas connu pour le moteur lui-même (faire entrer l’ADP et le phosphate coûte environ un proton de plus). E. coli (10) et les chloroplastes (14) paient davantage. Changez d’organisme pour comparer.
+      feedback:
+      - Un proton ne fait tourner l’anneau que d’une sous-unité c, un huitième de tour, et un tour entier produit 3 ATP.
+      - 'Oui : un tour complet demande 8 protons, un par sous-unité c, et produit 3 ATP.'
+      - 3, c’est le nombre d’ATP produits par tour, pas le nombre de protons que coûte chaque ATP.
+      - 8 protons font un tour complet, mais ce tour produit 3 ATP, pas 1.
+    explain:
+      prompt: Expliquez comment un flux de protons finit en ATP.
+      model: 'Les protons traversent la {subunit-a} et font tourner l’{c-ring}, d’une sous-unité c par proton. La {central-stalk} tourne avec l’anneau, à l’intérieur de la tête, que la {peripheral-stalk} maintient immobile. En tournant, la tige change tour à tour la forme de chaque {beta|sous-unité β} : chacune fixe de l’ADP et du phosphate, fabrique de l’ATP, puis le libère.'
+      points:
+      - En passant, les protons font tourner l’anneau c et la tige centrale.
+      - La tête reste immobile pendant que la tige tourne à l’intérieur.
+      - 'La tige, en tournant, déforme tour à tour chaque sous-unité β : fixer, fabriquer, libérer.'
+hook:
+  question: Comment vos cellules fabriquent-elles leur ATP, le carburant de presque tout ce qu’elles font ?
+  text: Une grande partie vient d’un moteur qui tourne.
+recap:
+- 'L’ATP synthase est un moteur rotatif : les protons qui la traversent font tourner son {c-ring} et sa {central-stalk}.'
+- En tournant, la tige actionne tour à tour les trois {beta|sous-unités β} et produit 3 ATP par tour complet.
+- Dans les mitochondries de vache, chaque ATP coûte 8/3 ≈ 2,7 protons ; les moteurs à plus grand anneau paient davantage.

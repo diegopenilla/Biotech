@@ -22,6 +22,16 @@
  ],
  "wonder": null,
  "habitat": "Citoplasma · todas as células vivas",
+ "hook": {
+  "question": "Como uma célula transforma uma mensagem escrita em RNA numa proteína?",
+  "text": "Conheça a máquina que lê a mensagem e une os aminoácidos."
+ },
+ "minutes": 4,
+ "recap": [
+  "O ribossomo tem duas subunidades: a menor lê o {mrna|RNAm}, a maior une os aminoácidos.",
+  "Os {trnas|RNAt} trazem os aminoácidos e pareiam seus anticódons com os códons.",
+  "Seu RNAr, e não suas proteínas, forma cada ligação peptídica: o ribossomo é uma ribozima."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -175,6 +185,45 @@
    "lod": 0,
    "title": "Duas subunidades, principalmente RNA",
    "text": "A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora."
+  },
+  {
+   "id": "who-joins-them",
+   "view": "side",
+   "lod": 0,
+   "title": "Quem une os aminoácidos?",
+   "text": "Cada um dos {trnas} traz um aminoácido, e a subunidade maior o liga à cadeia de proteína que cresce. O ribossomo é feito de RNA e de proteínas, como as {proteins-30s}. Qual dos dois faz a ligação?",
+   "predict": {
+    "question": "Que parte do ribossomo liga um aminoácido ao seguinte?",
+    "options": [
+     "Suas proteínas",
+     "Seu RNA",
+     "Os próprios RNAt",
+     "O RNAm"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Um palpite razoável: a maioria das enzimas é proteína. Mas aqui o sítio onde a ligação se forma é feito de RNA.",
+     "Sim: a ligação se forma num bolso do {rrna-23s-5s|RNAr} da subunidade maior.",
+     "Os RNAt trazem os aminoácidos e os mantêm no lugar, mas a ligação se forma num sítio feito pelo RNA do ribossomo.",
+     "O RNAm é a mensagem que está sendo lida, na subunidade menor; as ligações se formam na subunidade maior."
+    ],
+    "reveal": "Seu RNA. O sítio onde se formam as ligações peptídicas é revestido pelo RNAr da subunidade maior; assim, o ribossomo é uma ribozima: uma enzima feita de RNA. Suas proteínas ficam principalmente do lado de fora, onde ajudam a manter a forma do RNA.",
+    "observe": {
+     "view": "trna-slice",
+     "part": "rrna-23s-5s"
+    },
+    "key": "6825322a3dd8"
+   },
+   "explain": {
+    "key": "5e4f944a9bff",
+    "prompt": "Explique por que o ribossomo é chamado de ribozima e por que isso interessa tanto aos biólogos.",
+    "model": "Uma ribozima é uma enzima feita de RNA. No ribossomo, o sítio que une os aminoácidos é feito de {rrna-23s-5s|RNAr}, não de proteína. Todas as proteínas de uma célula são feitas por ribossomos; então, a própria máquina que faz proteínas funciona graças ao RNA. Isso apoia a ideia de que o RNA fazia química antes de as proteínas existirem: o mundo de RNA.",
+    "points": [
+     "Uma ribozima é uma enzima feita de RNA.",
+     "O RNAr do ribossomo, e não suas proteínas, forma cada ligação peptídica.",
+     "Isso apoia a ideia de um antigo mundo de RNA, anterior às proteínas."
+    ]
+   }
   }
  ]
 }

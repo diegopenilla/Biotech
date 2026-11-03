@@ -11,6 +11,16 @@ wonder:
 habitat: "Every living cell · in the nucleus of plant and animal cells"
 related: [nucleosome, rna-polymerase-ii]
 
+# The lesson: its opening question, about how long it takes, and what the learner takes away.
+hook:
+  question: "How can a molecule hold the instructions for a living thing, and be copied?"
+  text: "It comes down to two strands and how their bases pair."
+minutes: 5
+recap:
+  - "DNA is two strands wound into a right-handed double helix, running in opposite directions."
+  - "The backbones are on the outside; the bases pair on the inside, A with T and G with C."
+  - "Each pair is turned about 36° from the next, so about ten pairs make one full turn."
+
 default_variant: b-dna
 variants:
   b-dna: { label: "Synthetic DNA, 12 base pairs" }
@@ -34,13 +44,16 @@ tour:
       double helix, running in opposite directions. Their sugar–phosphate
       backbones form the outside; the gaps between them are the major and
       minor grooves, where proteins can read the sequence.
+  # Asked from the side, where the colours show only which strand is which; the slice
+  # across the helix (observe) shows the answer.
   - id: inside-the-helix
-    view: base-pair-slice
+    view: side
     lod: 0
     title: "Inside the helix"
     text: >-
-      A slice straight across the helix, two base pairs deep. Find where
-      {strand-1} and {strand-2} meet.
+      {strand-1} and {strand-2} each have one colour, so the colours alone
+      don't show where the bases are: the letters A, T, G and C that spell out
+      the genetic code. Predict first; then the helix is sliced open to check.
     predict:
       question: "Looking down the helix, where are the bases A, T, G and C?"
       options:
@@ -49,11 +62,17 @@ tour:
         - "All on one strand"
         - "Sticking out of the grooves"
       answer: 1
+      feedback:
+        - "The outside is where the sugar–phosphate backbones are, with their charged phosphates facing the water."
+        - "Yes: each base reaches inward and pairs with a base on the other strand."
+        - "Both strands carry bases, one on every nucleotide; each pair joins a base of one strand to a base of the other."
+        - "The grooves show the edges of the base pairs, where proteins can read them, but the bases themselves lie inside the helix."
       reveal: >-
         In the middle. Each base reaches inward and pairs with a base on the
         other strand, A with T and G with C, held by hydrogen bonds. The
         backbones stay outside, and the stacked pairs fill the core: DNA is a
         solid rod, not a hollow tube.
+      observe: { view: base-pair-slice, part: strand-1 }
   - id: one-turn
     view: down-the-axis
     lod: 0
@@ -62,3 +81,16 @@ tour:
       Seen end-on, all twelve base pairs stack into a rosette. Each pair is
       turned about 36° from the one below, so about ten pairs make one full
       turn; these twelve make just over one.
+    explain:
+      prompt: "Why does it matter that the bases pair inside the helix, A only with T and G only with C?"
+      model: >-
+        Because each base has only one partner, either strand spells out the
+        other. To copy DNA, a cell separates the two strands and builds a new
+        partner strand for each, base by base, giving two identical helices.
+        Tucked inside, the bases are shielded by the backbones, yet the edges of
+        the pairs still show in the grooves, where proteins can read the
+        sequence without opening the helix.
+      points:
+        - "Each base has one partner, so one strand spells out the other."
+        - "To copy DNA, the strands separate and each gets a new partner."
+        - "The edges of the pairs show in the grooves, where proteins read them."

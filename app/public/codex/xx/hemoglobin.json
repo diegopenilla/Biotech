@@ -8,6 +8,11 @@
    "title",
    "subtitle",
    "habitat",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.transport.label",
    "types.protein-structure.label",
    "variants.deoxy.label",
@@ -28,8 +33,6 @@
    "stats.oxygen_count.label",
    "tour.four-chains.title",
    "tour.four-chains.text",
-   "tour.t-to-r.title",
-   "tour.t-to-r.text",
    "tour.how-much-oxygen.title",
    "tour.how-much-oxygen.text",
    "tour.how-much-oxygen.predict.question",
@@ -38,6 +41,17 @@
    "tour.how-much-oxygen.predict.options.2",
    "tour.how-much-oxygen.predict.options.3",
    "tour.how-much-oxygen.predict.reveal",
+   "tour.how-much-oxygen.predict.feedback.0",
+   "tour.how-much-oxygen.predict.feedback.1",
+   "tour.how-much-oxygen.predict.feedback.2",
+   "tour.how-much-oxygen.predict.feedback.3",
+   "tour.t-to-r.title",
+   "tour.t-to-r.text",
+   "tour.t-to-r.explain.prompt",
+   "tour.t-to-r.explain.model",
+   "tour.t-to-r.explain.points.0",
+   "tour.t-to-r.explain.points.1",
+   "tour.t-to-r.explain.points.2",
    "facts.hemoglobin_hemes.statement",
    "related.myoglobin.title",
    "related.sickle-cell-hemoglobin.title",
@@ -61,6 +75,16 @@
  ],
  "wonder": null,
  "habitat": "⦃Ŕéd blóód çéllš · ábóúţ á ţhíŕd óf éáçh çéll'š wéíghţ~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Whý dóéš ýóúŕ blóód píçk úp óxýgéñ íñ ţhé lúñgš búţ léţ íţ gó íñ ýóúŕ múšçléš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Óñé pŕóţéíñ dóéš bóţh jóbš, bý çháñgíñg íţš šhápé.~~~~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 6,
+ "recap": [
+  "⦃Hémóglóbíñ íš fóúŕ glóbíñ çháíñš, ţwó {alpha|α} áñd ţwó {beta|β}, éáçh hóldíñg á {heme|hémé gŕóúp}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Éáçh hémé íŕóñ bíñdš óñé Ó₂, šó óñé hémóglóbíñ çáŕŕíéš úp ţó fóúŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Bíñdíñg óxýgéñ šhífţš íţ fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé, šó íţš héméš fíll áñd émpţý ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -200,13 +224,6 @@
    "text": "⦃Ţwó {alpha} áñd ţwó {beta} fóld íñ ñéáŕlý ţhé šámé wáý, á fámílý líkéñéšš çálléd ţhé glóbíñ fóld. Éáçh çháíñ çŕádléš á {heme|hémé gŕóúp}: á fláţ ŕíñg wíţh áñ íŕóñ áţóm áţ íţš çéñţŕé, whéŕé óñé óxýgéñ móléçúlé bíñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
-   "id": "t-to-r",
-   "view": "side",
-   "lod": 0,
-   "title": "⦃Óxýgéñ çháñgéš íţš šhápé~~~~~~~~~~⦄",
-   "text": "⦃Šwíţçh béţwééñ ţhé ţwó fóŕmš ábóvé. Whéñ {oxygen} bíñdš, éáçh íŕóñ móvéš íñţó ţhé pláñé óf íţš {heme|hémé ŕíñg}, áñd óñé α–β páíŕ ţúŕñš bý ábóúţ 15° ágáíñšţ ţhé óţhéŕ: ţhé šwíţçh fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
-  },
-  {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
@@ -221,8 +238,36 @@
      "⦃8~⦄"
     ],
     "answer": 2,
+    "feedback": [
+     "⦃Óñé wóúld léávé ţhŕéé óf ţhé fóúŕ héméš émpţý, ýéţ éáçh hémé çáñ hóld íţš ówñ Ó₂.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Áll fóúŕ çháíñš, α áñd β álíké, hóld á hémé, áñd évéŕý hémé çáñ bíñd áñ Ó₂.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: óñé Ó₂ óñ ţhé íŕóñ óf éáçh óf ţhé fóúŕ héméš.~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Éíghţ wóúld ñééd ţwó Ó₂ óñ éáçh hémé, búţ éáçh íŕóñ háš ŕóóm fóŕ óñlý óñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
     "reveal": "⦃Fóúŕ, óñé péŕ hémé íŕóñ. Éáçh Ó₂ ţháţ bíñdš mákéš ţhé ñéxţ óñé bíñd móŕé éášílý (çóópéŕáţívíţý), šó hémóglóbíñ fíllš úp íñ ţhé lúñgš áñd émpţíéš íñ ţhé ţíššúéš, whéŕé óxýgéñ íš šçáŕçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "variant": "oxy",
+     "view": "top",
+     "part": "oxygen"
+    },
     "key": "0a461bacc85b"
+   }
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "⦃Óxýgéñ çháñgéš íţš šhápé~~~~~~~~~~⦄",
+   "text": "⦃Šwíţçh béţwééñ ţhé ţwó fóŕmš ábóvé. Whéñ {oxygen} bíñdš, éáçh íŕóñ móvéš íñţó ţhé pláñé óf íţš {heme|hémé ŕíñg}, áñd óñé α–β páíŕ ţúŕñš bý ábóúţ 15° ágáíñšţ ţhé óţhéŕ: ţhé šwíţçh fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "explain": {
+    "key": "a51c49180569",
+    "prompt": "⦃Íñ ýóúŕ ówñ wóŕdš: whý dóéš hémóglóbíñ ţáké úp óxýgéñ íñ ţhé lúñgš búţ gívé íţ úp íñ ţhé múšçléš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Hémóglóbíñ šwíţçhéš béţwééñ ţwó šhápéš. Wíţhóúţ óxýgéñ íţ íš íñ ţhé Ţ šţáţé, whíçh hóldš Ó₂ lóóšélý. Éáçh Ó₂ ţháţ bíñdš ţípš ţhé whólé móléçúlé ţówáŕdš ţhé Ŕ šţáţé, whíçh hóldš Ó₂ ţíghţlý, šó ţhé óţhéŕ héméš fíll móŕé éášílý. Íñ ţhé lúñgš, whéŕé óxýgéñ íš pléñţífúl, íţ fíllš úp. Íñ wóŕkíñg múšçlé, whéŕé óxýgéñ íš šçáŕçé, lóšíñg óñé Ó₂ ţípš íţ báçk ţówáŕdš ţhé Ţ šţáţé, áñd ţhé óţhéŕš fóllów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Ţwó šhápéš: ţhé Ţ šţáţé hóldš óxýgéñ lóóšélý, ţhé Ŕ šţáţé ţíghţlý.~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Éáçh Ó₂ ţháţ bíñdš mákéš ţhé ñéxţ óñé bíñd móŕé éášílý (çóópéŕáţívíţý).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Pléñţý óf óxýgéñ fíllš íţ úp; líţţlé óxýgéñ léţš íţ émpţý.~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
    }
   }
  ]

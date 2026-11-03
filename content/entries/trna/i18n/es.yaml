@@ -42,8 +42,8 @@ stats:
     label: Anchura
 tour:
   not-a-cloverleaf:
-    title: ¿Trébol o L?
-    text: 'Una sola cadena de 76 nucleótidos se pliega sobre sí misma en cuatro brazos: el {acceptor-stem}, el {d-arm}, el {anticodon-arm} y el {t-arm}. Los libros de texto suelen dibujarlos como un trébol plano.'
+    title: ¿Qué forma tiene?
+    text: 'Una sola cadena de 76 nucleótidos se pliega sobre sí misma en cuatro brazos: el {acceptor-stem}, el {d-arm}, el {anticodon-arm} y el {t-arm}. Los libros de texto suelen dibujarlos como un trébol plano. Aquí ves la molécula real desde uno de sus extremos.'
     predict:
       question: ¿Qué forma tiene un ARNt real en tres dimensiones?
       options:
@@ -52,9 +52,28 @@ tour:
       - Una varilla recta
       - Un anillo cerrado
       reveal: Una L. El trébol es un mapa de qué bases se emparejan. En 3D, el brazo aceptor se apila sobre el brazo T y forma una barra de la L; el brazo D se apila sobre el del anticodón y forma la otra, y los bucles D y T se traban en la esquina.
+      feedback:
+      - El trébol es un mapa plano de qué bases se emparejan. En 3D, los cuatro brazos se apilan de dos en dos.
+      - 'Sí: dos brazos apilados uno tras otro forman cada barra de la L.'
+      - De punta puede parecer una varilla. Vista de lado, aparecen las dos barras de la L.
+      - Los dos extremos de la cadena sí se encuentran, emparejados en el brazo aceptor, pero la molécula se pliega en una L, no en un anillo.
   two-ends:
     title: Dos extremos clave
     text: Abajo, el {anticodon} se empareja con un codón del ARNm. Al final de la barra superior, el {cca-end} lleva el aminoácido. La L los mantiene a unos 7 nm de distancia, así que un solo ARNt llega desde la subunidad pequeña del ribosoma, donde se leen los codones, hasta la subunidad grande, donde se forman los enlaces peptídicos.
   one-long-helix:
     title: Una hélice larga
     text: 'Mirando a lo largo de la barra superior desde el {cca-end}: el {acceptor-stem} y el {t-arm} se apilan uno tras otro en una sola doble hélice continua, con el {anticodon-arm} colgando debajo.'
+    explain:
+      prompt: ¿Por qué un ARNt necesita tener forma de L, con sus dos extremos muy separados?
+      model: Un extremo, el {anticodon}, debe emparejarse con un codón del ARNm en la subunidad pequeña del ribosoma. El otro, el {cca-end}, lleva el aminoácido a la subunidad grande, donde se forman los enlaces peptídicos. La L mantiene los dos extremos a unos 7 nm de distancia, así que un solo ARNt llega a los dos sitios a la vez.
+      points:
+      - El anticodón se empareja con un codón del ARNm.
+      - El extremo CCA lleva el aminoácido.
+      - La L abarca la distancia entre los sitios de las dos subunidades.
+hook:
+  question: ¿Cómo sabe una célula qué aminoácido corresponde a cada codón?
+  text: Un ARN pequeño con dos extremos muy separados hace la correspondencia.
+recap:
+- Un ARNt es una sola cadena de 76 nucleótidos plegada en cuatro brazos.
+- En 3D, los brazos se apilan de dos en dos y forman una L, no un trébol plano.
+- El {anticodon} lee el codón en un extremo; el {cca-end} lleva el aminoácido en el otro.

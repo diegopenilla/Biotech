@@ -40,6 +40,13 @@ tour:
   t-to-r:
     title: L’oxygène change sa forme
     text: 'Passez d’une forme à l’autre ci-dessus. Quand l’{oxygen} se fixe, chaque fer rejoint le plan de son {heme|cycle hème} et une paire α–β tourne d’environ 15° par rapport à l’autre : c’est le passage de l’état T à l’état R.'
+    explain:
+      prompt: 'Avec vos mots : pourquoi l’hémoglobine prend-elle l’oxygène dans les poumons, mais le cède-t-elle dans les muscles ?'
+      model: 'L’hémoglobine passe d’une forme à l’autre. Sans oxygène, elle est dans l’état T, qui retient mal l’O₂. Chaque O₂ fixé fait basculer toute la molécule vers l’état R, qui le retient fermement : les autres hèmes se chargent alors plus facilement. Dans les poumons, où l’oxygène abonde, elle se remplit. Dans un muscle qui travaille, où il manque, la perte d’un O₂ la fait rebasculer vers l’état T, et les autres suivent.'
+      points:
+      - 'Deux formes : l’état T retient mal l’oxygène, l’état R le retient fermement.'
+      - Chaque O₂ fixé facilite la fixation du suivant (coopérativité).
+      - Beaucoup d’oxygène la remplit ; peu d’oxygène la laisse se vider.
   how-much-oxygen:
     title: Combien d’oxygène ?
     text: Vus du dessus, les quatre {heme|hèmes} logent dans des poches proches de la surface, loin les uns des autres.
@@ -51,3 +58,15 @@ tour:
       - '4'
       - '8'
       reveal: 'Quatre, une par fer d’hème. Chaque O₂ fixé facilite la fixation du suivant (coopérativité) : l’hémoglobine se charge dans les poumons et se décharge dans les tissus, où l’oxygène manque.'
+      feedback:
+      - Avec une seule, trois des quatre hèmes resteraient vides, alors que chaque hème peut porter son propre O₂.
+      - Les quatre chaînes, α comme β, portent un hème, et chaque hème peut fixer un O₂.
+      - 'Oui : un O₂ sur le fer de chacun des quatre hèmes.'
+      - Huit demanderaient deux O₂ par hème, mais chaque fer n’a de place que pour un seul.
+hook:
+  question: Pourquoi votre sang se charge-t-il en oxygène dans les poumons, mais le libère-t-il dans les muscles ?
+  text: Une seule protéine fait les deux, en changeant de forme.
+recap:
+- L’hémoglobine compte quatre chaînes de globine, deux {alpha|α} et deux {beta|β}, qui portent chacune un {heme|groupe hème}.
+- 'Chaque fer d’hème fixe un O₂ : une hémoglobine en transporte donc jusqu’à quatre.'
+- 'La fixation de l’oxygène la fait passer de l’état T à l’état R : ses hèmes se chargent et se déchargent donc ensemble.'

@@ -9,6 +9,10 @@
    "subtitle",
    "habitat",
    "wonder.text",
+   "hook.question",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.transport.label",
    "types.protein-structure.label",
    "variants.oxy.label",
@@ -42,6 +46,15 @@
    "tour.store-not-carrier.predict.options.2",
    "tour.store-not-carrier.predict.options.3",
    "tour.store-not-carrier.predict.reveal",
+   "tour.store-not-carrier.predict.feedback.0",
+   "tour.store-not-carrier.predict.feedback.1",
+   "tour.store-not-carrier.predict.feedback.2",
+   "tour.store-not-carrier.predict.feedback.3",
+   "tour.store-not-carrier.explain.prompt",
+   "tour.store-not-carrier.explain.model",
+   "tour.store-not-carrier.explain.points.0",
+   "tour.store-not-carrier.explain.points.1",
+   "tour.store-not-carrier.explain.points.2",
    "facts.myoglobin_first_structure.statement",
    "facts.myoglobin_heme.statement",
    "related.hemoglobin.title"
@@ -66,6 +79,15 @@
   "fact": "myoglobin_first_structure"
  },
  "habitat": "⦃Múšçlé çéllš · héáŕţ áñd škéléţál múšçlé~~~~~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Blóód álŕéádý bŕíñgš óxýgéñ ţó ýóúŕ múšçléš. Whý dó ţhéý kéép á šţóŕé óf ţhéíŕ ówñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 5,
+ "recap": [
+  "⦃Mýóglóbíñ íš á šíñglé {globin|glóbíñ çháíñ} fóldéd áŕóúñd óñé {heme|hémé gŕóúp}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Íñ íţš póçkéţ, ţhé {proximal-histidine} hóldš ţhé íŕóñ fŕóm bélów áñd ţhé {distal-histidine} šţéádíéš ţhé bóúñd Ó₂.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Íţ hóldš óñ ţó óxýgéñ móŕé ţíghţlý ţháñ hémóglóbíñ, šó íţ šţóŕéš óxýgéñ íñ ţhé múšçlé íñšţéád óf çáŕŕýíñg íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -217,8 +239,28 @@
      "⦃Ñéíţhéŕ bíñdš áñý Ó₂ áţ lów lévélš~~~~~~~~~~~~~~⦄"
     ],
     "answer": 1,
+    "feedback": [
+     "⦃Fóúŕ héméš gívé hémóglóbíñ móŕé ŕóóm fóŕ óxýgéñ, ñóţ á ţíghţéŕ gŕíp: whéŕé óxýgéñ íš šçáŕçé, íţ léţš íţš Ó₂ gó.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš. Whéŕé óxýgéñ íš šçáŕçé, mýóglóbíñ kéépš íţš Ó₂ whílé hémóglóbíñ ŕéléášéš íţš ówñ, šó óxýgéñ móvéš fŕóm ţhé blóód íñţó ţhé múšçlé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íf bóţh héld íţ éqúállý ţíghţlý, ñóţhíñg wóúld dŕáw óxýgéñ fŕóm ţhé blóód'š hémóglóbíñ óvéŕ ţó ţhé múšçlé'š mýóglóbíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Mýóglóbíñ šţíll bíñdš óxýgéñ whéñ líţţlé íš áŕóúñd: ţháţ íš wháţ léţš íţ áçţ áš á šţóŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
     "reveal": "⦃Mýóglóbíñ. Whéŕé óxýgéñ íš šçáŕçé, mýóglóbíñ kéépš fáŕ móŕé óf íţš Ó₂ ţháñ hémóglóbíñ dóéš, šó óxýgéñ páššéš fŕóm ţhé blóód íñţó ţhé múšçlé. Fóúŕ héméš gívé hémóglóbíñ móŕé çápáçíţý, ñóţ á ţíghţéŕ gŕíp: íţš héméš çóópéŕáţé šó ţháţ íţ çáñ ŕéléášé óxýgéñ íñ ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "heme-slice",
+     "part": "oxygen"
+    },
     "key": "08d690a9834a"
+   },
+   "explain": {
+    "key": "4c510d07a667",
+    "prompt": "⦃Éxpláíñ whý hávíñg óñlý óñé hémé mákéš mýóglóbíñ á góód šţóŕé búţ wóúld máké íţ á póóŕ çáŕŕíéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Wíţh óñé hémé áñd ñó páŕţñéŕ çháíñš, mýóglóbíñ háš ñó çóópéŕáţívíţý: íţ bíñdš Ó₂ ţíghţlý áñd léţš íţ gó óñlý whéñ óxýgéñ íš véŕý šçáŕçé. Ţháţ kéépš á ŕéšéŕvé íñšídé ţhé múšçlé çéll fóŕ whéñ íţ íš ñéédéd móšţ. Á çáŕŕíéŕ háš ţó lóád óxýgéñ íñ ţhé lúñgš áñd úñlóád íţ íñ ţhé ţíššúéš; hémóglóbíñ'š fóúŕ çóópéŕáţíñg héméš léţ íţ ŕéléášé óxýgéñ whéŕé íţ ŕúñš lów, whíçh mýóglóbíñ'š ţíghţ gŕíp wóúld ñóţ állów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Óñé hémé, ñó páŕţñéŕ çháíñš: ñó çóópéŕáţívíţý.~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Á ţíghţ gŕíp kéépš á ŕéšéŕvé óf óxýgéñ íñšídé ţhé múšçlé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Á çáŕŕíéŕ múšţ álšó léţ gó íñ ţhé ţíššúéš, whíçh hémóglóbíñ'š ţéámwóŕk állówš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
    }
   }
  ]
