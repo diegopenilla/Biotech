@@ -72,6 +72,17 @@ def _clean(s) -> str:
     return str(s).strip().strip("'\"").strip()
 
 
+def primary_citation_ids(cit) -> dict:
+    """The structure paper's DOI and PubMed id (None when the mmCIF has "?"), never invented."""
+    def first(col: str):
+        if col not in cit:
+            return None
+        v = cit[col].as_array()[0]  # the primary citation is the first row, as for its title
+        return None if v is None or v is False or _clean(v) in ("", "?", ".") else _clean(v)
+    pmid = first("pdbx_database_id_PubMed")
+    return {"doi": first("pdbx_database_id_DOI"), "pmid": int(pmid) if pmid else None}
+
+
 def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     ent = block["entity"]
     ent_desc = dict(zip(ent["id"].as_array(), ent["pdbx_description"].as_array()))
@@ -426,6 +437,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "organism": var.organism,
             "method": _clean(block["exptl"]["method"].as_array()[0]).lower(),
             "resolution": resolution,
+            # With the next pack rebuild: **primary_citation_ids(cit) (adds pmid; doi None for "?").
             "doi": _clean(cit["pdbx_database_id_DOI"].as_array()[0]),
             "citation_title": _clean(cit["title"].as_array()[0]),
             "journal": _clean(cit["journal_abbrev"].as_array()[0]),
