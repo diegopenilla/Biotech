@@ -29,3 +29,28 @@ test("every stat of every page shows a number", async ({ page }) => {
     await expect(page.locator(".stats td.value", { hasText: /^—$/ })).toHaveCount(0);
   }
 });
+
+/** The structure paper link under the page: a DOI, else PubMed, else none (the PDB link is the source). */
+test("the structure paper links to its DOI or PubMed id, never to doi.org/?", async ({ page }) => {
+  const hrefs = () =>
+    page.locator("footer.sources > a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+
+  await openView(page, "entry=hemoglobin");
+  expect(await hrefs()).toEqual(["https://www.rcsb.org/structure/4HHB", "https://doi.org/10.1016/0022-2836(84)90472-8"]);
+
+  // 1HVR's mmCIF has no DOI: packs built before the fix say "?".
+  await openView(page, "entry=hiv-protease");
+  expect(await hrefs()).toEqual(["https://www.rcsb.org/structure/1HVR"]);
+
+  // A pack built with the primary citation's PubMed id links to PubMed.
+  await page.route(/\/packs\/hiv-protease\/[^/]+\/meta\.json/, async (route) => {
+    const res = await route.fetch();
+    const meta = await res.json();
+    meta.source.doi = null;
+    meta.source.pmid = 8278812;
+    await route.fulfill({ response: res, json: meta });
+  });
+  await openView(page, "entry=hiv-protease");
+  expect(await hrefs()).toEqual(["https://www.rcsb.org/structure/1HVR", "https://pubmed.ncbi.nlm.nih.gov/8278812/"]);
+  await expect(page.locator("footer.sources > a").nth(1)).toHaveText("PubMed");
+});

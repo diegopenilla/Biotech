@@ -187,7 +187,10 @@ export const MoleculeMetaSchema = z.object({
     organism: z.string(),
     method: z.string(),
     resolution: z.number().nullable(),
-    doi: z.string(),
+    /** The primary citation's DOI; null (or "?" in older packs) when the mmCIF has none. */
+    doi: z.string().nullable(),
+    /** The primary citation's PubMed id, when the mmCIF has one. */
+    pmid: z.number().int().nullable().optional(),
     citation_title: z.string(),
     journal: z.string(),
     year: z.number(),

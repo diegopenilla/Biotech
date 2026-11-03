@@ -282,9 +282,20 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   );
 }
 
+/**
+ * The structure paper: its DOI, else its PubMed id. Some mmCIFs have no DOI ("?"); then the
+ * PDB link beside it (the RCSB entry page) is the source, and no paper link is drawn.
+ */
+function paperLink(s: Molecule["meta"]["source"]): { href: string; pubmed: boolean } | null {
+  if (s.doi && /^10\.\S+\/\S+$/.test(s.doi)) return { href: `https://doi.org/${s.doi}`, pubmed: false };
+  if (s.pmid) return { href: `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`, pubmed: true };
+  return null;
+}
+
 function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
   if (!molecule) return null;
   const s = molecule.meta.source;
+  const paper = paperLink(s);
   return (
     <footer className="sources">
       <a href={s.url} target="_blank" rel="noreferrer">
@@ -295,10 +306,14 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
         · {s.method}
         {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""} · {s.citation_title} ({s.journal}, {s.year})
       </span>{" "}
-      ·{" "}
-      <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
-        {t("sources.doi")}
-      </a>{" "}
+      {paper && (
+        <>
+          ·{" "}
+          <a href={paper.href} target="_blank" rel="noreferrer">
+            {paper.pubmed ? t("sources.pubmed") : t("sources.doi")}
+          </a>{" "}
+        </>
+      )}
       · <span lang="en" translate="no">{s.license}</span>
       <Provenance entry={entry} molecule={molecule} />
       {entry.related.length > 0 && (
