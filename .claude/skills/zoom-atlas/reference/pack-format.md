@@ -3,7 +3,8 @@
 Written by `pipeline/atlas_pipeline/build_molecule.py` (with `annotate.py` for units, trace and chan), one directory per variant. Every file is committed and hash-checked (`meta.json` `output_sha256`, `test_committed_packs_are_current`), so every byte must come out the same on macOS arm64 and Linux x86-64:
 - New per-atom data is **integer** wherever possible. Contacts and distances use coordinates rounded to milli-Ångström (exact for deposited mmCIF, which has three decimals) and exact `int64` squared distances; a k-d tree may propose candidates, but integers decide.
 - No BLAS (`@`, `np.dot`, `np.linalg.norm`), no libm transcendentals, no float reductions in anything that decides a byte. Use integers or `math.fsum`.
-- **Check across platforms** after a format change: build in Docker (`--platform linux/amd64 python:3.13-slim`, `pip install -c pipeline/requirements-lock.txt -e pipeline`) into a scratch dir and compare `meta.json` `output_sha256` with the macOS build (see the P1 commit for the script used).
+- Coordinates: assembly operators are applied with plain multiplies and adds (`_exact_multi_matmul` stands in for biotite's matmul), and the canonical frame (from SVDs and means) is rounded as meta.json records it (origin 0.001 Å, rotation 1e-6) before `to_frame` applies it elementwise. Before P1, assembly entries (ATCase, bacteriorhodopsin) and a few others differed in the last bits between macOS and Linux.
+- **Check across platforms** after a format change: copy `pipeline/`, `content/`, `assets-src/` into a `--platform linux/amd64 python:3.13-slim` container, `pip install -c pipeline/requirements-lock.txt biotite gemmi numpy scipy pyyaml scikit-image`, run `build_variant` for every variant into a scratch dir with `PYTHONPATH=pipeline`, and compare each file's SHA-256 (and meta.json's) with the committed packs. P1: 758 files of 48 variants identical.
 
 | File | What | Indexed by |
 |---|---|---|

@@ -22,6 +22,7 @@ from pathlib import Path
 import biotite.structure as struc
 import biotite.structure.info as info
 import biotite.structure.io.pdbx as pdbx
+import biotite.structure.transform as struc_transform
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -132,8 +133,34 @@ def read_atoms(cif: pdbx.CIFFile, var, where: str) -> tuple[struc.AtomArray, np.
     known = pdbx.list_assemblies(cif)
     if var.assembly not in known:
         raise ContentError(f"{where}: assembly {var.assembly!r} is not in {var.pdb} (has {sorted(map(str, known))})")
-    atoms = pdbx.get_assembly(cif, assembly_id=var.assembly, **fields)
+    # biotite applies the symmetry operators with a BLAS matmul, whose last bits differ between
+    # platforms; swap in plain IEEE multiplies and adds while it builds the assembly.
+    saved = struc_transform._multi_matmul
+    struc_transform._multi_matmul = _exact_multi_matmul
+    try:
+        atoms = pdbx.get_assembly(cif, assembly_id=var.assembly, **fields)
+    finally:
+        struc_transform._multi_matmul = saved
     return atoms, atoms.sym_id.astype(np.int64)
+
+
+def _exact_multi_matmul(matrices: np.ndarray, vectors: np.ndarray) -> np.ndarray:
+    """(matrices @ vectors.mT).mT for (M, 3, 3) and (M, N, 3), one elementwise product at a time."""
+    m = np.asarray(matrices, dtype=np.float64)
+    v = np.asarray(vectors, dtype=np.float64)
+    out = np.empty(np.broadcast_shapes(v.shape, (m.shape[0], 1, 3)), dtype=np.float64)
+    for i in range(3):
+        out[..., i] = (v[..., 0] * m[:, i, 0, None] + v[..., 1] * m[:, i, 1, None]) + v[..., 2] * m[:, i, 2, None]
+    return out
+
+
+def to_frame(src: np.ndarray, origin: np.ndarray, rot: np.ndarray) -> np.ndarray:
+    """(src - origin) @ rot.T, one elementwise product at a time (the same bits on every platform)."""
+    d = np.asarray(src, dtype=np.float64) - origin
+    out = np.empty_like(d)
+    for i in range(3):
+        out[:, i] = (d[:, 0] * rot[i, 0] + d[:, 1] * rot[i, 1]) + d[:, 2] * rot[i, 2]
+    return out
 
 
 def assembly_info(block, assembly_id: str | None) -> dict | None:
@@ -351,7 +378,10 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     src = atoms.coord.astype(np.float64)
     src_masks = {pid: part == k for k, pid in enumerate(part_ids)}
     origin, rot = canonical_frame(src, src_masks, chain_idx, rec.frame)
-    xyz = ((src - origin) @ rot.T).astype(np.float32)
+    # The frame comes from SVDs and float means, whose last bits differ between platforms; rounded
+    # as meta.json records it (origin to 0.001 Å, rotation to 1e-6), it is the same everywhere.
+    origin, rot = np.round(origin, 3), np.round(rot, 6)
+    xyz = to_frame(src, origin, rot).astype(np.float32)
     masks = src_masks
 
     # --- per-atom shading ---------------------------------------------------
