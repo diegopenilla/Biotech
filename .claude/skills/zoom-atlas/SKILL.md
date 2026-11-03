@@ -14,6 +14,7 @@ A free, multilingual, web-first (WebXR-ready) atlas of biology structures for st
 Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
 - [reference/app.md](reference/app.md): the React app (state, i18n, layout, tests).
+- [reference/pack-format.md](reference/pack-format.md): the binary packs (spk flags, units, trace.bin, chan.bin) and the determinism rules.
 - [docs/TRANSLATING.md](../../../docs/TRANSLATING.md): the translation tooling in depth.
 - `README.md` and `docs/DECISION.md`: the original design record.
 
@@ -49,7 +50,7 @@ assets-src/pdb/          cached mmCIF files (CC0); CI has no network, so commit 
 pipeline/atlas_pipeline/ Python: fetch, new (scaffolder), build_molecule, compile, i18n, ink, views, measures
 app/                     Vite + React 19 + three.js/R3F + @react-three/xr + zustand + zod
   public/codex/<lang>/   compiled pages (committed; tests fail if stale)
-  public/packs/<e>/<v>/  sphere packs l0/l1 .spk, ink/*.svg, meta.json (committed, hash-checked)
+  public/packs/<e>/<v>/  l0/l1 .spk, trace.bin, chan.bin, ink/*.svg, meta.json (committed, hash-checked)
   src/                   no molecule-specific code allowed (a test greps for it)
 .claude/skills/zoom-atlas/ this skill
 ```
@@ -88,7 +89,7 @@ The app's URL flags:
   - After content changes, run `compile`. After recipe or pipeline changes, run `compile --build`.
   - `test_committed_packs_are_current` compares SHA-256 hashes.
   - `test_app_serves_exactly_the_compiled_outputs` forbids leftover files.
-- **The pipeline is bit-identical across platforms.** Don't put BLAS (`@`, `np.dot`, `np.linalg.norm`), libm transcendental functions or SIMD-sensitive maths into `ink.py` or the view basis. A pack built on macOS must match the Linux CI.
+- **The pipeline is bit-identical across platforms.** Don't put BLAS (`@`, `np.dot`, `np.linalg.norm`), libm transcendental functions or SIMD-sensitive maths into `ink.py`, the view basis or any new pack data (`annotate.py` works in integer milli-Å). A pack built on macOS must match the Linux CI.
 - **No molecule-specific code in `app/src/`.**
   - `e2e/codex.spec.ts` fails if any `src` file matches `/c[-_]ring|f1[-_ ]|\batp\b|synthase|ribosom|bovine|6zqm|7k00/i`.
   - That includes comments and the i18n catalogs.

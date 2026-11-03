@@ -82,6 +82,12 @@ export const CodexIndexSchema = z.strictObject({
       counts: z
         .strictObject({ parts: z.number().int().min(0), stops: z.number().int().min(0), checks: z.number().int().min(0) })
         .optional(),
+      /** The default variant's pack directory, for drawing the entry outside its page (the line-up). */
+      pack: z.string().optional(),
+      /** Bounding radius of that pack in Å, from its canonical origin (true scale). */
+      radius: z.number().positive().optional(),
+      /** How many parts that pack colours (its meta.json `parts`). */
+      parts: z.number().int().min(0).optional(),
     }),
   ),
   /** Units shaped like a biology course, in its order; each lists its chapters in reading order. */
@@ -214,6 +220,36 @@ export const MoleculeMetaSchema = z.object({
       anchors: z.array(z.array(z.number()).length(6)).optional(),
     }),
   ),
+  /** Chain instances, indexed by the spk `chain` column. */
+  chains: z.array(
+    z.object({
+      id: z.string(),
+      label_id: z.string(),
+      entity: z.string(),
+      description: z.string(),
+      polymer: z.boolean(),
+      role: z.string(),
+      /** Symmetry copy, in a biological assembly. */
+      copy: z.number().int().optional(),
+      /** The piece it moves with when taken apart: each polymer instance is a unit; ligands join their host. */
+      unit: z.number().int().min(0),
+    }),
+  ),
+  /** trace.bin (SPT1): per polymer residue, guide atoms into l0 and secondary structure. */
+  trace: z.object({
+    file: z.string(),
+    count: z.number().int().min(0),
+    method: z.enum(["deposited", "none"]),
+    detail: z.string(),
+  }),
+  /** chan.bin (SPC1): per l0 atom, atomic number and residue class (an index into `classes`, palette keys). */
+  chan: z.object({
+    file: z.string(),
+    count: z.number().int().min(0),
+    elements: z.array(z.string()),
+    classes: z.array(z.string()),
+    detail: z.string(),
+  }),
   lods: z.array(
     z.object({
       level: z.number().int(),
