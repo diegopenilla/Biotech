@@ -809,7 +809,8 @@
    "entity": "1",
    "description": "TRNAGLN",
    "polymer": true,
-   "role": "trna"
+   "role": "trna",
+   "unit": 0
   },
   {
    "id": "A",
@@ -817,7 +818,8 @@
    "entity": "2",
    "description": "PROTEIN (GLUTAMINYL-TRNA SYNTHETASE (E.C.6.1.1.18))",
    "polymer": true,
-   "role": "synthetase_catalytic"
+   "role": "synthetase_catalytic",
+   "unit": 1
   },
   {
    "id": "A",
@@ -825,9 +827,35 @@
    "entity": "3",
    "description": "ADENOSINE MONOPHOSPHATE",
    "polymer": false,
-   "role": "amp"
+   "role": "amp",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 603,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 5875,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -848,7 +876,8 @@
   "heavy_atoms": 5875,
   "exposed_atoms": 2891,
   "residues": 604,
-  "chains": 3
+  "chains": 3,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -1162,6 +1191,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "5695d8ea273dad1360069c464d4bbd36dcfe01a6efea2f2b7adfa32b0b558e84",
   "ink/active-site-slice.svg": "ab8105fcee38a7e5b56798d45f90480941dd509eb0f78abbcdd6320691fffd88",
   "ink/back.svg": "093155c7d72a5659c870161f1614d813c2c41016d6cf1a4cc3cba9e43a0d8596",
   "ink/front.svg": "de383338592eb02bf44d3a482beff8e8e92012736207129765349e36807f0c13",
@@ -1173,7 +1203,8 @@
   "ink/orbit-5.svg": "8246818dbcf04cf16bd43bd4c0fcc09bb38a494b1140b766fea3adc0ec3f9ab6",
   "ink/orbit-6.svg": "05630bc99c1ef301d7f2cac81f6d21459fa5671e26375c17cd19751e9aa94ffd",
   "ink/orbit-7.svg": "5f873cf6c67b3c5208fb9c04336d2719514e2e811d6d4ac75161fd84915c4f71",
-  "l0.spk": "5ee18001da5a4e0128d42749c43bee6036c8c07cd7b3f49e14caa30deb6a0bc4",
-  "l1.spk": "21b5f738cbfd09178a8980a4523cf86ee580c19dd6ab886b5d5f22d7d410e5f5"
+  "l0.spk": "7c2a1cb8b96b4521e181a361d16d403adb2fafc21f1a6f365f04eff1a3b00845",
+  "l1.spk": "cc39ab078a64ed6fd88059902e77171d4257fbd50b4bf09114ec115cc9788bb6",
+  "trace.bin": "80ddcf6b203acb8a219806dee6262fb66d196e1932744c9c513c798b7b0dbe93"
  }
 }

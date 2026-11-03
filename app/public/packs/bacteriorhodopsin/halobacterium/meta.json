@@ -822,7 +822,8 @@
    "description": "Bacteriorhodopsin",
    "polymer": true,
    "role": "bacteriorhodopsin",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -831,7 +832,8 @@
    "description": "RETINAL",
    "polymer": false,
    "role": "bacteriorhodopsin_retinal",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -840,7 +842,8 @@
    "description": "Bacteriorhodopsin",
    "polymer": true,
    "role": "bacteriorhodopsin",
-   "copy": 1
+   "copy": 1,
+   "unit": 1
   },
   {
    "id": "A",
@@ -849,7 +852,8 @@
    "description": "RETINAL",
    "polymer": false,
    "role": "bacteriorhodopsin_retinal",
-   "copy": 1
+   "copy": 1,
+   "unit": 1
   },
   {
    "id": "A",
@@ -858,7 +862,8 @@
    "description": "Bacteriorhodopsin",
    "polymer": true,
    "role": "bacteriorhodopsin",
-   "copy": 2
+   "copy": 2,
+   "unit": 2
   },
   {
    "id": "A",
@@ -867,9 +872,34 @@
    "description": "RETINAL",
    "polymer": false,
    "role": "bacteriorhodopsin_retinal",
-   "copy": 2
+   "copy": 2,
+   "unit": 2
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 666,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 5220,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -890,7 +920,8 @@
   "heavy_atoms": 5220,
   "exposed_atoms": 2160,
   "residues": 669,
-  "chains": 6
+  "chains": 6,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -1244,6 +1275,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "857624f86f236eb0c35b5aaafe4969e73cb123f0eee4b8f8408babb68f91563e",
   "ink/orbit-0.svg": "57330812ab2c605e6b09daac8da9e337837a38271e58e57fdc425df4193a8037",
   "ink/orbit-1.svg": "783a97d7e67740149c6175a564fa983f1e358874895e0fb89cb85770c3304ea4",
   "ink/orbit-2.svg": "bd33f22fe4660d6014f6b21a6c714f03aabfaf6b4fd6c22c60e230eef0e795b2",
@@ -1256,7 +1288,8 @@
   "ink/retinal-slice.svg": "ae5146ba7d3ec699f49a584b3fafdc235e7607d127da0b611265a4e9cf3602d0",
   "ink/side.svg": "910ecfa88b7f6e3812ce0b30d37eb6c78965cdac0b98a32dc02fd406c52feafe",
   "ink/top.svg": "cbc01bb80852d4da60c4532f3ed092d657ec8093ebc53d5234b83bc5560a89ac",
-  "l0.spk": "ac2df875fb89150afb78889f66e8f877f3200d8c80f657eab8b446c043302873",
-  "l1.spk": "2cfd05bcb2e34aa61eded51bb9a28a68187a5202324642fdce95a10fb5c9db24"
+  "l0.spk": "c2ef0e052878585d7f7bd89ff20cb79e0d85065e69c0b7a87423827e42699925",
+  "l1.spk": "79eb3867900125016efe1dd626ee13be8c7e3dd63189ebc8bc22555b1c62fffa",
+  "trace.bin": "6446fd5d769dff6037c8f287f76f9bc855cb30af0c18906a3c938991ef70f79b"
  }
 }

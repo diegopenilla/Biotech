@@ -801,7 +801,8 @@
    "entity": "1",
    "description": "Cystic fibrosis transmembrane conductance regulator",
    "polymer": true,
-   "role": "cftr_tmd1"
+   "role": "cftr_tmd1",
+   "unit": 0
   },
   {
    "id": "R",
@@ -809,9 +810,34 @@
    "entity": "2",
    "description": "Cystic fibrosis transmembrane conductance regulator",
    "polymer": true,
-   "role": "cftr_tmd1"
+   "role": "cftr_tmd1",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1158,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 9232,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -832,7 +858,8 @@
   "heavy_atoms": 9232,
   "exposed_atoms": 5364,
   "residues": 1158,
-  "chains": 2
+  "chains": 2,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -1181,6 +1208,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "c757f67010869763ddbabcc5078ffce492ffd03e9fb0da33b81ab799b4d6067a",
   "ink/from-inside.svg": "2f3c6b6c2567759388b07bfc1a486f44effa5b52f02108b9365ab550534565cf",
   "ink/orbit-0.svg": "efde8825b6bfa1551a403f7a58e63acff3486a968d3ea95f65192b758e1d3e17",
   "ink/orbit-1.svg": "495226b1d187061252be8e243db40a7fb5757e6ce840c99abdfb049ed046fd8c",
@@ -1193,7 +1221,8 @@
   "ink/phe508-slice.svg": "9ed235c666d3c69bb256edda6cd5d1318329eca961228b87beeb8534e2c67b07",
   "ink/pore-slice.svg": "bd818fb02589e0df01c163d4d602686520cbc3e1ed90d70531962a46d14c9ff6",
   "ink/side.svg": "eef6df52b4bfabebdc73998b7facd0a88c48661f2a90fd4b2230f8ad09b86f3a",
-  "l0.spk": "e244e892728f39323e1e44d802bae4bf4c1890b3f3f0a051784efac30cec0afb",
-  "l1.spk": "d2bbd2d53259601ec1409db9974852fc3e25c1285c6e0ccfc7914e8729feb406"
+  "l0.spk": "151c505a301487d30da02785f80319e73a2157df035eba53bcf65fe919e480ec",
+  "l1.spk": "4dcad69a8e0afe89d883b0c6ad72633ebd2e27686b8bebe581eeff8a6a72c90d",
+  "trace.bin": "7eb5283c58ee1933d9aee4c08e3546d8a8cadb04a61648a0a170fc9bcc6de81a"
  }
 }

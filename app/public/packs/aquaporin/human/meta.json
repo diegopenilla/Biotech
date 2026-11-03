@@ -855,7 +855,8 @@
    "entity": "1",
    "description": "Aquaporin-1",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 0
   },
   {
    "id": "B",
@@ -863,7 +864,8 @@
    "entity": "1",
    "description": "Aquaporin-1",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 1
   },
   {
    "id": "C",
@@ -871,7 +873,8 @@
    "entity": "1",
    "description": "Aquaporin-1",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 2
   },
   {
    "id": "A",
@@ -879,7 +882,8 @@
    "entity": "1",
    "description": "Aquaporin-1",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 3
   },
   {
    "id": "D",
@@ -887,7 +891,8 @@
    "entity": "2",
    "description": "CHOLESTEROL",
    "polymer": false,
-   "role": "lipid"
+   "role": "lipid",
+   "unit": 0
   },
   {
    "id": "B",
@@ -895,7 +900,8 @@
    "entity": "2",
    "description": "CHOLESTEROL",
    "polymer": false,
-   "role": "lipid"
+   "role": "lipid",
+   "unit": 1
   },
   {
    "id": "C",
@@ -903,7 +909,8 @@
    "entity": "2",
    "description": "CHOLESTEROL",
    "polymer": false,
-   "role": "lipid"
+   "role": "lipid",
+   "unit": 2
   },
   {
    "id": "A",
@@ -911,9 +918,34 @@
    "entity": "2",
    "description": "CHOLESTEROL",
    "polymer": false,
-   "role": "lipid"
+   "role": "lipid",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 988,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 7420,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -934,7 +966,8 @@
   "heavy_atoms": 7420,
   "exposed_atoms": 3025,
   "residues": 992,
-  "chains": 8
+  "chains": 8,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1268,6 +1301,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "df1328299f89cd800cb36c2481b6923c6ad1b7b5e4987a2b7773558104de7340",
   "ink/four-pores.svg": "d641e7a561f95155abb20d722c43685c44a188e2f3a0b1eacb8ec39c1d3fdf50",
   "ink/orbit-0.svg": "d8ec0009a02e934d769100bf632a5a92a1d3afca471b17e91a51a9a45ecd7676",
   "ink/orbit-1.svg": "a8d635e73273b484edde5f3251b9102ce85e99855e5eea3e08677640653bb644",
@@ -1279,7 +1313,8 @@
   "ink/orbit-7.svg": "2d35c714ba823fe34f29dde255abff852ee1767cd6b7f4d9b992d428ee8f1080",
   "ink/pore-slice.svg": "0d66fa030ec10bc929ea148ac384b8b05f41ee1f82d945b0ead5d54e743532d9",
   "ink/side.svg": "4baad31a371eecc6869f6fe51c74768d513da964b41c9f0c98830c7a76fb2fd0",
-  "l0.spk": "b2c3f7c1690440b6b997eab4413e24076deb93194ef0276394da8f0c6014b193",
-  "l1.spk": "fdb15fb6845acceb429b0ede42e7fba6e0d8d41f4da2edadfd46860c95db6816"
+  "l0.spk": "b2ddefc7cb172f065ef651e2fba80ce1bf18f03a71ed9bc690267abf66f73a64",
+  "l1.spk": "bb1fb68871300130e9aca88394730f69f758697c099bd9fe9308d7f092aff0ed",
+  "trace.bin": "e8af4a19b94b1d046bf24a966f99cc75939a38fcc581cdb8cd66699ab7513127"
  }
 }

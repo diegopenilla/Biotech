@@ -621,7 +621,8 @@
    "entity": "1",
    "description": "ALPHA-CHYMOTRYPSIN A",
    "polymer": true,
-   "role": "chymotrypsin_b_chain"
+   "role": "chymotrypsin_b_chain",
+   "unit": 0
   },
   {
    "id": "B",
@@ -629,7 +630,8 @@
    "entity": "2",
    "description": "ALPHA-CHYMOTRYPSIN A",
    "polymer": true,
-   "role": "chymotrypsin_b_chain"
+   "role": "chymotrypsin_b_chain",
+   "unit": 1
   },
   {
    "id": "C",
@@ -637,9 +639,34 @@
    "entity": "3",
    "description": "ALPHA-CHYMOTRYPSIN A",
    "polymer": true,
-   "role": "chymotrypsin_b_chain"
+   "role": "chymotrypsin_b_chain",
+   "unit": 2
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 239,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1756,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -660,7 +687,8 @@
   "heavy_atoms": 1756,
   "exposed_atoms": 836,
   "residues": 239,
-  "chains": 3
+  "chains": 3,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -979,6 +1007,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "de80b0bbd02e110c403cc481daafe01e4ef152e0d927b24e0d96c34b315ca27b",
   "ink/back.svg": "2cce01f1d8da5f1376d93d2132d72e73fcbebbec58d07c5c3e7fc4f8fc6c4b05",
   "ink/front.svg": "8883731393d527c6030e10756394a0f9e9dabf1f0ca12a97df1d74a1bb1e1446",
   "ink/orbit-0.svg": "a472b304def50db7b33af1931164f84cea7b0991950845d41453e40fbe3a316a",
@@ -990,7 +1019,8 @@
   "ink/orbit-6.svg": "e561671bf6652a548c59db01cf0ed7efaee6133f10de56fde6548482e73b40a2",
   "ink/orbit-7.svg": "b8022d1ef88e8433e1f62adcb0de710d6d68ff3d2927362a3df12d46b8829dca",
   "ink/triad-slice.svg": "e74eee17ff9273f8f855beb5835782923476f9e89eea37f62c3da6069e4b0fc5",
-  "l0.spk": "5378361e43605313fc274d8e8e39bd7c341d74a8d0a54d35c6fd30c820f2b48c",
-  "l1.spk": "f1b5200f53d776520e091e14695b62e73c1f3899d229c85dab990b57c278e2ce"
+  "l0.spk": "ee0df2cd3bb575f618450321cc5d541866e0826c580d54104d4c03983ddbfb83",
+  "l1.spk": "d2da46bef516a820ed25099a037eea78e2835b73e7e9dcd1a3691532ab498f5f",
+  "trace.bin": "ff8436cf23e60059a20a944132d5b46f78f3d2163268643f4f73968d6bce6ee5"
  }
 }

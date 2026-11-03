@@ -487,7 +487,8 @@
    "entity": "1",
    "description": "Luciferin 4-monooxygenase",
    "polymer": true,
-   "role": "luciferase_n_domain"
+   "role": "luciferase_n_domain",
+   "unit": 0
   },
   {
    "id": "A",
@@ -495,7 +496,8 @@
    "entity": "2",
    "description": "CHLORIDE ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -503,7 +505,8 @@
    "entity": "2",
    "description": "CHLORIDE ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -511,9 +514,35 @@
    "entity": "3",
    "description": "5'-O-[N-(DEHYDROLUCIFERYL)-SULFAMOYL] ADENOSINE",
    "polymer": false,
-   "role": "luciferyl_adenylate"
+   "role": "luciferyl_adenylate",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 539,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4142,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Cl"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -534,7 +563,8 @@
   "heavy_atoms": 4142,
   "exposed_atoms": 1840,
   "residues": 542,
-  "chains": 4
+  "chains": 4,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -853,6 +883,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "12dc6512fc78ac19f1cb233192613a127a5a649090dd768d29802398328b43cc",
   "ink/active-site-slice.svg": "6f86a00f1f24264f141beccea84096646af295732ae712abcc96195a3d837786",
   "ink/back.svg": "34f919ed65014324072fb2d476de9b1c180819ba1c70b7122ab2d95a6ad20e50",
   "ink/orbit-0.svg": "f5db0d582ac7711ff7713ed57688a55f2753036075216d98ec182c6cd0ed256b",
@@ -864,7 +895,8 @@
   "ink/orbit-6.svg": "99ca7a6f78c565402cd80c3f98be0cd3d0d0b2cfd7c288dc2698b46e95c063be",
   "ink/orbit-7.svg": "2a3a60843fa7eaf4706f64e4d29d6ef17f81b9276c8c09d317a1ff3dbe8ef9a0",
   "ink/side.svg": "ef179d41c9fb81bb99775ee45abb69f5acfbfb96d52cc9dca4840b106cd68572",
-  "l0.spk": "1a216fac4858aafef1d881d6bf64b8020b262368d66c7c2d84f10f1d9b58eee3",
-  "l1.spk": "721736dfc4484baf8ca9711f7f5d4c887ac1ab296797f5bd8596fa15863ec5f9"
+  "l0.spk": "1dc4078d9e250acecace05a8eb3bf5999ef44cea90db10c12d09e908651cc1f4",
+  "l1.spk": "329eb25ed6daf4864a7b1cb968a811603747392237eceba272e932fc4bb863b9",
+  "trace.bin": "e776661eb582ecc551688ea5c54de9cdb5d1158c605720e6f98fd2fa66a9e3f2"
  }
 }

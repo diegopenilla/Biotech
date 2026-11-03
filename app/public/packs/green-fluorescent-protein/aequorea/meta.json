@@ -639,9 +639,35 @@
    "entity": "1",
    "description": "GREEN FLUORESCENT PROTEIN",
    "polymer": true,
-   "role": "gfp_barrel"
+   "role": "gfp_barrel",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 225,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1771,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Se"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -662,7 +688,8 @@
   "heavy_atoms": 1771,
   "exposed_atoms": 874,
   "residues": 226,
-  "chains": 1
+  "chains": 1,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -986,6 +1013,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "20dce5eec350b82eeebd6118aca153c8e609bf335f8c05d02985387c9dea340f",
   "ink/barrel-slice.svg": "c9e0b40aff2b0ccce7ce9231564a77a68f55a06efded3bd5125c2c8292ea4c79",
   "ink/cross-slice.svg": "12e630ba8fc8dfc04094fb82c0924089b1d03b5c988a7b5514e27a6fee777246",
   "ink/orbit-0.svg": "baff260bf77e6d4ceceace9616704607f19de5a075fab18271037a00e63ba225",
@@ -997,7 +1025,8 @@
   "ink/orbit-6.svg": "fd376a0d2b27763b7841633d65b41c9ad658e44deef1303a16169fc47cffcf76",
   "ink/orbit-7.svg": "8e31c2013178fc4eed5101343deab71a1e26de977ec774016e4beff4e6d66e4c",
   "ink/side.svg": "0cfdea66b00463d7e073b1ef6f124965d28e675457dc522e7104778d890b4227",
-  "l0.spk": "d8a1174de9b2f2e4a8abcb99004a2cf23f4c00f3298981e4445f323ff44a678d",
-  "l1.spk": "e29c1c05f70d1160ce7d8312369485938f8597cb1755c788c4266907c6009263"
+  "l0.spk": "968be55cde1a13afc797aecdda989e059329c5aac37d1d02b669842b5e2be665",
+  "l1.spk": "75813da2014f3f6215a218ea50d808e565f66b10137d0473a8fa0707413ab596",
+  "trace.bin": "519c2628198e3899193ea3c7e7917772ead96478e6d33d4411fa4708af6bd74e"
  }
 }

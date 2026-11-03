@@ -399,7 +399,8 @@
    "entity": "1",
    "description": "CYTOCHROME C",
    "polymer": true,
-   "role": "cytochrome_c"
+   "role": "cytochrome_c",
+   "unit": 0
   },
   {
    "id": "A",
@@ -407,9 +408,35 @@
    "entity": "2",
    "description": "HEME C",
    "polymer": false,
-   "role": "heme_c"
+   "role": "heme_c",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 104,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 869,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -430,7 +457,8 @@
   "heavy_atoms": 869,
   "exposed_atoms": 419,
   "residues": 106,
-  "chains": 2
+  "chains": 2,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -749,6 +777,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "09a9f8fe6d3d76fc615949139473d8f8a6954f6d486a5c381b4baaf17b5dd17b",
   "ink/front.svg": "4e9775f7e06c41eb39251d8336a87f0e9d150b53cf9968b54b3e870d81e2b9dc",
   "ink/heme-slice.svg": "6294e27e2e0082531f6df9f724133c028b8f7bc38b4e68e6808f34181f768e8a",
   "ink/orbit-0.svg": "9836393e482da8b01373b6c9eb178961a0d631cb02011c29132ca4e1c5aab1df",
@@ -760,7 +789,8 @@
   "ink/orbit-6.svg": "8f1178bd976bc7b224538921894490c4cb14dc22f6be9b941456e71b5a432907",
   "ink/orbit-7.svg": "f819dabd1b63f3fc0c360c257a33cba0503897969315cf85987df8e57b81eca7",
   "ink/top.svg": "64ba52168516748c6cbd6618d14a195f983f0fc4a0dc2dbc07235776fc1a4d39",
-  "l0.spk": "2ff06ba7e3a4657fd694332a5c3d7c5fe771151ea983faa78664cef88f0f840e",
-  "l1.spk": "db6069c20171706ac4b114737f55ab942c4435f9a0621fa6cc70ceb3a15ceec9"
+  "l0.spk": "2939ae1241356f672b552520d4f08018786ba3ac04e5b4534aa82600445ca912",
+  "l1.spk": "697789eaf7adfd849a87fd3422aff1ccd17d58c76aed636c4fc0481f097991d4",
+  "trace.bin": "6603fd49a3cd77c3fce1821046ba5aa34cb16c4af5fd074c4e8585907a98a4c2"
  }
 }

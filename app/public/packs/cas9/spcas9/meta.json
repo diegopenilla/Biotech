@@ -982,7 +982,8 @@
    "entity": "1",
    "description": "CRISPR-associated endonuclease Cas9/Csn1",
    "polymer": true,
-   "role": "cas9_rec_lobe"
+   "role": "cas9_rec_lobe",
+   "unit": 0
   },
   {
    "id": "B",
@@ -990,7 +991,8 @@
    "entity": "2",
    "description": "RNA (97-MER)",
    "polymer": true,
-   "role": "guide_rna_scaffold"
+   "role": "guide_rna_scaffold",
+   "unit": 1
   },
   {
    "id": "C",
@@ -998,9 +1000,35 @@
    "entity": "3",
    "description": "DNA (5'-D(*CP*CP*AP*GP*CP*CP*AP*AP*GP*CP*GP*CP*AP*CP*CP*TP*AP*AP*TP*TP*TP*CP*C)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 2
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1418,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 12485,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1021,7 +1049,8 @@
   "heavy_atoms": 12485,
   "exposed_atoms": 6433,
   "residues": 1419,
-  "chains": 3
+  "chains": 3,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -1340,6 +1369,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "7d553ecd789cc33afb416957b921b77c3aaf8639fed05bb91a2a6ec2a0d07d78",
   "ink/back.svg": "0f42c926beae6e37370f915c46042ba03c33f73ecbf5e8cb62fb2e4a8e29b852",
   "ink/duplex-slice.svg": "d510942050a0b40723b407da9d4946eddb3121524f0e20f2ea275a2ac0de9d6e",
   "ink/front.svg": "b72cf5d2ceaa618dbf1a058e8c9f2279459a2a3d913da6df63caf7359e66a5f3",
@@ -1351,7 +1381,8 @@
   "ink/orbit-5.svg": "30354bdf9367985a312f6985c2f07fc60dd9e1838b270deff3b022c7d50a6f57",
   "ink/orbit-6.svg": "7914c1c6b8b85062f1e2a18b548dd40c06c00dac724a153d7ffa6cbaedb79b8f",
   "ink/orbit-7.svg": "84e6a34b20a375e5d57eeb65c3e48ce6e184ef9785c2b8b08f17f8a7074942fe",
-  "l0.spk": "186bb9b368baa1efc06c2e6d6f1d5ae473423fa09330d0b93917fcffa980567a",
-  "l1.spk": "86fad49157ac89b8b277cf9cde1f6169cc447b3b03ef38b25910d75b79a046b2"
+  "l0.spk": "6a027d9d5bff22465184017e2dca4ba3e645533beebe011de695ba59717f8727",
+  "l1.spk": "975bb7befe0cc11a9d4d3904da40e956551034abbc15eff9becc0078549b6528",
+  "trace.bin": "adfe5840dcde526440fb5c218dd64681376207052596fda4cf1c89ae8d84d811"
  }
 }

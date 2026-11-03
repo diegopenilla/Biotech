@@ -640,7 +640,8 @@
    "entity": "1",
    "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 0
   },
   {
    "id": "B",
@@ -648,7 +649,8 @@
    "entity": "1",
    "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 1
   },
   {
    "id": "C",
@@ -656,7 +658,8 @@
    "entity": "1",
    "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 2
   },
   {
    "id": "D",
@@ -664,7 +667,8 @@
    "entity": "1",
    "description": "PROTEIN (POTASSIUM CHANNEL PROTEIN)",
    "polymer": true,
-   "role": "channel_subunit"
+   "role": "channel_subunit",
+   "unit": 3
   },
   {
    "id": "A",
@@ -672,7 +676,8 @@
    "entity": "2",
    "description": "POTASSIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -680,7 +685,8 @@
    "entity": "2",
    "description": "POTASSIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -688,9 +694,35 @@
    "entity": "2",
    "description": "POTASSIUM ION",
    "polymer": false,
-   "role": "potassium_ion"
+   "role": "potassium_ion",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 388,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 2823,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "K"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -711,7 +743,8 @@
   "heavy_atoms": 2823,
   "exposed_atoms": 1330,
   "residues": 391,
-  "chains": 7
+  "chains": 7,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1030,6 +1063,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "5178f44c16f16b4f38bb5591c213ce32789d47596ddecd52b93ee95336319e93",
   "ink/orbit-0.svg": "bfe5e7d795f5e0c119ea92fcc837547d4e6ac43c81a61d1b310de170d72bf42a",
   "ink/orbit-1.svg": "e14c46972a64ea9daecacd3b73e8f5e300f092e628280b490e6e7f6ea38269bf",
   "ink/orbit-2.svg": "ebcda4ebe64780223f77cfb9f5840fe8695d6b0f94cf92ebd8bd07892bf1af06",
@@ -1041,7 +1075,8 @@
   "ink/pore-slice.svg": "054522794d1b59adb6ea4ab42dae969ec6e037a99bc01f84dcc2deac9d84e44f",
   "ink/side.svg": "9c2179d83ce73faa3bba13272babcf9dbd661a5ea195eae50fe698f60da11ff0",
   "ink/top.svg": "f79984b08a5f6c544afbdb3ed8fcde920d046ced5758cf8194a9a8e83c740d91",
-  "l0.spk": "eee2c347621f4f7e9b821d9ba36e10d62ec0a7ffdae5366a54b5a977fa735f77",
-  "l1.spk": "a3116188bb314cf9994d6411220b84be72f4d295d8558f8821747e992da1ff95"
+  "l0.spk": "ac02be8281c97ca96684c873a677d5e02926e0f6f0d0c908f80d30144c7c9cee",
+  "l1.spk": "0d48dcaa570969170d535f2c6c4044040731af8ab93552f8c573f6c64f2995cc",
+  "trace.bin": "b0a96039326ee20930e3f771f64610838f56f4085f0d209f6cce9154afdb3f08"
  }
 }

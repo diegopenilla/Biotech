@@ -317,7 +317,8 @@
    "entity": "1",
    "description": "DNA (5'-D(*CP*GP*CP*GP*AP*AP*TP*TP*CP*GP*CP*G)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 0
   },
   {
    "id": "B",
@@ -325,9 +326,34 @@
    "entity": "1",
    "description": "DNA (5'-D(*CP*GP*CP*GP*AP*AP*TP*TP*CP*GP*CP*G)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 1
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 24,
+  "method": "none",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 486,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -348,7 +374,8 @@
   "heavy_atoms": 486,
   "exposed_atoms": 372,
   "residues": 24,
-  "chains": 2
+  "chains": 2,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -667,6 +694,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "d1c591fb20d3d992d5de3f97e54f8eb25ec36d20adc962de2a44c16b82574fd9",
   "ink/base-pair-slice.svg": "f0bdedd08cc75e4fd97449814fdcaf12ca2301deca05a5e4fd6e59c7747d0ac6",
   "ink/down-the-axis.svg": "06259fe81a45c7bdfbb4d21211c6f263c95ae78893d4cca4cfcf28ea69609312",
   "ink/orbit-0.svg": "7d5bba6789de2a9803cee7077c7d35f949e2fbec8bbd3eed3b7a396957d2b0dd",
@@ -678,7 +706,8 @@
   "ink/orbit-6.svg": "276049b41bb28c715ed91aeede0145b50f740c277cdfe79971c76f35b65e141f",
   "ink/orbit-7.svg": "927d08d602429606541cbf642100b6ff0b2b5a75b2f03747039b8f680c1fe781",
   "ink/side.svg": "5b5417d70370f3b8cf43081a21aec1d6951e67091f1613e35075112fb4a84988",
-  "l0.spk": "b04d4fc51f02032c33e5f2b6629ae7e2a14bcb9e29d0a13b09970ae71d24b066",
-  "l1.spk": "a112df526963b782c4c9750aa21b74f072cd3701de5966be65ff7c0ece9b6ece"
+  "l0.spk": "86318468621be55d85cbcdcb5c951d2b5a433a94926e9e448c48f2b888dcedce",
+  "l1.spk": "a112df526963b782c4c9750aa21b74f072cd3701de5966be65ff7c0ece9b6ece",
+  "trace.bin": "2c3215f8f128f1d6b4566ecaecf047474edf4bffe7eb8fbde26548a2f07814b4"
  }
 }

@@ -682,7 +682,8 @@
    "entity": "1",
    "description": "HIV-1 PROTEASE",
    "polymer": true,
-   "role": "protease_monomer"
+   "role": "protease_monomer",
+   "unit": 0
   },
   {
    "id": "B",
@@ -690,7 +691,8 @@
    "entity": "1",
    "description": "HIV-1 PROTEASE",
    "polymer": true,
-   "role": "protease_monomer"
+   "role": "protease_monomer",
+   "unit": 1
   },
   {
    "id": "A",
@@ -698,9 +700,34 @@
    "entity": "2",
    "description": "[4R-(4ALPHA,5ALPHA,6BETA,7BETA)]-HEXAHYDRO-5,6-DIHYDROXY-1,3-BIS[2-NAPHTHYL-METHYL]-4,7-BIS(PHENYLMETHYL)-2H-1,3-DIAZEPIN-2-ONE",
    "polymer": false,
-   "role": "enzyme_inhibitor"
+   "role": "enzyme_inhibitor",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 198,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1560,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -721,7 +748,8 @@
   "heavy_atoms": 1560,
   "exposed_atoms": 732,
   "residues": 199,
-  "chains": 3
+  "chains": 3,
+  "units": 2
  },
  "measures": {
   "height": {
@@ -1045,6 +1073,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "c3feff11f70431809e0abbc8e2d1a94325fdedb057a6fd1ffa80a076113041af",
   "ink/front.svg": "d15df2e1414899279db8ec82de8188ae2fd5087f86018f431fc3683ae2f219bd",
   "ink/orbit-0.svg": "7e5eb01cdf021463d33fb28cc3077ad835b8167f4503957052805896625d11f7",
   "ink/orbit-1.svg": "fe019c9be4dd8f4fd748597348439abcb54c34b7ebf356dac0a3d57ad248e2d1",
@@ -1056,7 +1085,8 @@
   "ink/orbit-7.svg": "1a36e02d8d309fa99285c7517a6ecfe67c8d044094d7f156e619acda5caee419",
   "ink/top.svg": "50b73b2bff6cc1519b10cb30ed0c6b3d38156cb64eb21d12353da955f8322790",
   "ink/tunnel-slice.svg": "54fa02e65f4b8268598515f405defeed1fa0a3ebb2bb9022f0e3a90f8d8c6cff",
-  "l0.spk": "e39d5e1ea6a4fd59a2dca2a378162927068e58f204d6cba4d282d8f0ea264663",
-  "l1.spk": "e2b1458a3cb2a920c17444b2401a71c669d8c81d2c718240ec2c0bfe5934a9e8"
+  "l0.spk": "a3f31e1d81e331b84fc342a61c8ca9038450eeb6e4c1afaa8efd732241d1c55d",
+  "l1.spk": "0a64389cc8a89f44d7d6fbd843d24395c714c89c554f61bf5d679f89d599c96f",
+  "trace.bin": "76a7d84072a4813cb984ab619a55a45b9a857d56599e5379476841ff16fed831"
  }
 }

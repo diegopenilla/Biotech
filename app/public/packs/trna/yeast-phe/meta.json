@@ -1067,7 +1067,8 @@
    "entity": "1",
    "description": "TRANSFER RNA (PHE)",
    "polymer": true,
-   "role": "trna"
+   "role": "trna",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1075,7 +1076,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1083,7 +1085,8 @@
    "entity": "3",
    "description": "MANGANESE (II) ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1091,7 +1094,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1099,7 +1103,8 @@
    "entity": "3",
    "description": "MANGANESE (II) ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1107,7 +1112,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1115,7 +1121,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1123,7 +1130,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1131,7 +1139,8 @@
    "entity": "2",
    "description": "MAGNESIUM ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   },
   {
    "id": "A",
@@ -1139,9 +1148,36 @@
    "entity": "3",
    "description": "MANGANESE (II) ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 76,
+  "method": "none",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1661,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "Mg",
+   "P",
+   "Mn"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1162,7 +1198,8 @@
   "heavy_atoms": 1661,
   "exposed_atoms": 1047,
   "residues": 85,
-  "chains": 10
+  "chains": 10,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -1446,6 +1483,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "9bc998b2aa204e73a29b199c3928b5afcf365833e6691e4c951eeb131a51751a",
   "ink/down-the-top-arm.svg": "d5410cf4dd3487d328a6a233d08a30f6d9a09137b510abfee0327c8591cb2435",
   "ink/orbit-0.svg": "61046409446f6838b7431bd340d1fd461af57212739561cdd08f63b02a91581f",
   "ink/orbit-1.svg": "88367b934874311580fe5d086ddfaee0211ff81defd59fe7413d4fd027db9a20",
@@ -1456,7 +1494,8 @@
   "ink/orbit-6.svg": "eed447dc9ceab530b78dca45bccb8b3fd363b04f02891ec77b559a0a7a7f3bca",
   "ink/orbit-7.svg": "490c9c95b2e26fbf26616100bf4a99d51940199b8c645d4b81e15c8edc7a3215",
   "ink/side.svg": "df7bdec8dc7e7b70d3318f630d6974d8b41b05dca67b5ea1162f1eeace659f3e",
-  "l0.spk": "d6d3cdea86a584663b7ed26d0e0ec3b89b80c4484da8e19af5890784b431e8dc",
-  "l1.spk": "cd28f9ec74224976f7a1f87c24ec3335cf4ab1a2cc763d0989093652df885bfe"
+  "l0.spk": "bb77353c5f204b20dd8fd24e60b1013b7371625271f8f3e3591e46ba0735fff9",
+  "l1.spk": "cd28f9ec74224976f7a1f87c24ec3335cf4ab1a2cc763d0989093652df885bfe",
+  "trace.bin": "6d87d8c84857f26630ec7b1e7f96228a5f3d97cfbf27e66d7e154f3f59ca3414"
  }
 }

@@ -711,7 +711,8 @@
    "entity": "1",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 0
   },
   {
    "id": "B",
@@ -719,7 +720,8 @@
    "entity": "2",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 1
   },
   {
    "id": "C",
@@ -727,7 +729,8 @@
    "entity": "1",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 2
   },
   {
    "id": "D",
@@ -735,7 +738,8 @@
    "entity": "2",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 3
   },
   {
    "id": "E",
@@ -743,7 +747,8 @@
    "entity": "3",
    "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[beta-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "glycan"
+   "role": "glycan",
+   "unit": 1
   },
   {
    "id": "F",
@@ -751,9 +756,34 @@
    "entity": "4",
    "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[alpha-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "glycan"
+   "role": "glycan",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1316,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 10434,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -774,7 +804,8 @@
   "heavy_atoms": 10434,
   "exposed_atoms": 5228,
   "residues": 1334,
-  "chains": 6
+  "chains": 6,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1068,6 +1099,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "a91d5125336e5d92f1a042bfbde94df46b4f18d9f645aa5cc3b36f455c915fa7",
   "ink/front.svg": "3ed40ed30f734eecbc05ce3b2ecae56c7a892d398d51dc7404a03d95eefb56f4",
   "ink/inside.svg": "afdcdc78ab4c28133e179ea65898e892db6f4c8c9dd5e1110b9d39477bf475c7",
   "ink/orbit-0.svg": "032d7ce752f47aec2621aa37f4f2e1e65b5e89fab70d24601f872fd2104bccca",
@@ -1078,7 +1110,8 @@
   "ink/orbit-5.svg": "91c20f1b93e4de8a1b51c6fff0e4985ed55b757f62e28dbb2fa9e2cc3a7ce0ce",
   "ink/orbit-6.svg": "cfb19cd74ee503c29b7bcaadb958521441eeadf3cd297801d3946bd8aace9312",
   "ink/orbit-7.svg": "1a37de14cdf99c7bb376e4982c4503a08bc6e8b13cfbda717cd79a999ebb8507",
-  "l0.spk": "6ac50080768aab5685abcc176fb79073423de63bd37bd086b305671510a98332",
-  "l1.spk": "5c918c15841b432b5973a59900abe93c220858e67106ed3b401ba7296fdccc51"
+  "l0.spk": "dad00a50d1dde21bb60ecaa837b99f4cf780165ad0c6033bdde3dcd3c9bb2d8f",
+  "l1.spk": "d7587096a10b89ed5f7409db215e4df05afa374ab3793fe6ad4e66f59a19ef17",
+  "trace.bin": "54f00595f8f5d9b85e827f9457d4c19cc3e398323b05cefc93470ffaef1d889f"
  }
 }

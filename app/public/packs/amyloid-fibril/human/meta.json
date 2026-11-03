@@ -458,7 +458,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 0
   },
   {
    "id": "B",
@@ -466,7 +467,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 1
   },
   {
    "id": "C",
@@ -474,7 +476,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 2
   },
   {
    "id": "D",
@@ -482,7 +485,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 3
   },
   {
    "id": "E",
@@ -490,9 +494,34 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 4
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 130,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 900,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -513,7 +542,8 @@
   "heavy_atoms": 900,
   "exposed_atoms": 490,
   "residues": 130,
-  "chains": 5
+  "chains": 5,
+  "units": 5
  },
  "measures": {
   "height": {
@@ -832,6 +862,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "7916e0c6f1c7892011c3c0bfa725a4fdc2690c043da1245e3262aa7136b91c40",
   "ink/down-the-fibril.svg": "5db1f0e26868c5cce9017329622ed7e96198db7ab66a3ba9e04034da11c6c145",
   "ink/ladder.svg": "bae7fbc40d936f3890e35a5209dc9687d2a5e569de0d36f220a91834bb69c6a1",
   "ink/oblique.svg": "a97b9673e6e8ba6c5cc2d2e3501c4b7844b12e71df1bac1015c77fd45f62436a",
@@ -843,7 +874,8 @@
   "ink/orbit-5.svg": "3ce695dff0140fcd8091a4a8b2bbe50efd3d36e77b6988e23a8de399618e2cbf",
   "ink/orbit-6.svg": "6e3eef23413969d9d29402b121543ebf9a6a660fcb770fac9d40756e32b0a4cb",
   "ink/orbit-7.svg": "f8ba98a303992e154bd726e87f46ec5592fabeeb7820c7fd14f39e3f439afba3",
-  "l0.spk": "2939f2d7b41e42d3915d3b4e84da56928b50ae365d2469dfdb80e34ccec856f0",
-  "l1.spk": "a865072e32edcccd8eac860911ade60c1fee55ae0e6cf29ffb3c7048e544d70e"
+  "l0.spk": "8d1a773284e7a3f2a86a003c609f88b27f9e503aa8cd19746577a9e453e8426a",
+  "l1.spk": "a865072e32edcccd8eac860911ade60c1fee55ae0e6cf29ffb3c7048e544d70e",
+  "trace.bin": "cdae5513fc80bfc517d78a5fe6e3f46f67b7d99bea20f7d5fe558f7ae622d96c"
  }
 }

@@ -1074,7 +1074,8 @@
    "entity": "1",
    "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short",
    "polymer": true,
-   "role": "gtpase_domain"
+   "role": "gtpase_domain",
+   "unit": 0
   },
   {
    "id": "B",
@@ -1082,7 +1083,8 @@
    "entity": "2",
    "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1",
    "polymer": true,
-   "role": "g_beta"
+   "role": "g_beta",
+   "unit": 1
   },
   {
    "id": "G",
@@ -1090,7 +1092,8 @@
    "entity": "3",
    "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2",
    "polymer": true,
-   "role": "g_gamma"
+   "role": "g_gamma",
+   "unit": 2
   },
   {
    "id": "R",
@@ -1098,7 +1101,8 @@
    "entity": "4",
    "description": "Endolysin,Beta-2 adrenergic receptor",
    "polymer": true,
-   "role": "gpcr"
+   "role": "gpcr",
+   "unit": 3
   },
   {
    "id": "N",
@@ -1106,7 +1110,8 @@
    "entity": "5",
    "description": "Camelid antibody VHH fragment",
    "polymer": true,
-   "role": "lab_addon"
+   "role": "lab_addon",
+   "unit": 4
   },
   {
    "id": "R",
@@ -1114,9 +1119,34 @@
    "entity": "6",
    "description": "8-[(1R)-2-{[1,1-dimethyl-2-(2-methylphenyl)ethyl]amino}-1-hydroxyethyl]-5-hydroxy-2H-1,4-benzoxazin-3(4H)-one",
    "polymer": false,
-   "role": "receptor_agonist"
+   "role": "receptor_agonist",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1318,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 10274,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1137,7 +1167,8 @@
   "heavy_atoms": 10274,
   "exposed_atoms": 4946,
   "residues": 1319,
-  "chains": 6
+  "chains": 6,
+  "units": 5
  },
  "measures": {
   "height": {
@@ -1431,6 +1462,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "4f102ce5db297f7ad596af77e8f830b1b94c763ab42c6bded42245565cc627f6",
   "ink/orbit-0.svg": "28a0dc946134aa9e445fb6f697ba0035b75563477e721f56c14e105709b74662",
   "ink/orbit-1.svg": "4a18555a19047a831070addcca6937f7b97af19224110a266232732562a609af",
   "ink/orbit-2.svg": "a506667599a2a49ed9101bfe0d3caf77c4bf9e47cd9cd2117b3122ba9eebd4f8",
@@ -1441,7 +1473,8 @@
   "ink/orbit-7.svg": "63fae98c2145866a89f71cf1224396267fcc06ed393159874ff96bfc5887c078",
   "ink/receptor-slice.svg": "f33b02e3f62930db4f8b9cf0c618ce6a70f241ddf9eef17072d6634eac758b0c",
   "ink/side.svg": "647e4f790e8b07e3ea8084694c3ad2e81b82f848aa20ea7013d480eb3c4d7520",
-  "l0.spk": "7033d9ec6d8e1c8dedc5d4f3641058aa59165073502e65e88c5e07182b4a189b",
-  "l1.spk": "51b4378b80018a570c48ff7fdcde279d21745aa9867e2469f0a0a9d6585f04ae"
+  "l0.spk": "20fa93024a1304c3a45855c3b37936ed0c6ad20f0d3504560a609a2941511e4b",
+  "l1.spk": "aaa83b78861427c8dd0e9df3920b9be48bbd8990330b56b9680bd1f32d047092",
+  "trace.bin": "5176c735cb72daa84d70e6b0bed4f292ac51c4ff81a4cb7d5ad40d49af51ecbc"
  }
 }

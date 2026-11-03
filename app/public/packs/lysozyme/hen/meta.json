@@ -438,9 +438,34 @@
    "entity": "1",
    "description": "HEN EGG WHITE LYSOZYME",
    "polymer": true,
-   "role": "lysozyme"
+   "role": "lysozyme",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 129,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1001,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -461,7 +486,8 @@
   "heavy_atoms": 1001,
   "exposed_atoms": 508,
   "residues": 129,
-  "chains": 1
+  "chains": 1,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -780,6 +806,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "8156172eb51f6aa7da564afcf2719af643f82caf91abe1acf4e74815c7ea346b",
   "ink/bridges.svg": "379bec6b78368ed170a7b8832a27ee255d95075d8c13884f8f68e14dd564d86d",
   "ink/cleft-slice.svg": "930ada9b2c07d69122fd0718860ddd1dd034a789c5d218f7849ecdd309a7c181",
   "ink/front.svg": "a8fe9aef8e74ca5b0efb86cc3a0ba4be31e5a87507682266eee773b3987ccfbd",
@@ -791,7 +818,8 @@
   "ink/orbit-5.svg": "52b66ca2d693dc7704acb9c08bc96a666d9fc734f181fa1be7b4b1c1970ecc14",
   "ink/orbit-6.svg": "837f664e32e4a87582dfb91e71d0c7fc3f2f266ee11b9ed7249500615220f6d3",
   "ink/orbit-7.svg": "e08f2ac03e044b99207a129c54794bd5b2e7667357ae1273c384ba4e7ae03072",
-  "l0.spk": "b9b389ec38f5fba4a68579d22c76d4a357910b39185d8043bbc42f7752bb8778",
-  "l1.spk": "5ba2f0d5963d94eb818365252a403e51c1f7084b1b5e41263b4bc0473eb47624"
+  "l0.spk": "c010c8ba3bb885ef83f67c394c895943114aeb981258c0ddd399c58cec7e480e",
+  "l1.spk": "2ebade1aac65f47992db9f5ff1398d2cc656a4e7aabc69d6dfb86a709af1ce70",
+  "trace.bin": "65995d7b14f68551268bf03db01ae6ca1c25d4de56deecfea6e96db852cb116b"
  }
 }

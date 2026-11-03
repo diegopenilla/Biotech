@@ -965,7 +965,8 @@
    "entity": "1",
    "description": "TAQ DNA POLYMERASE",
    "polymer": true,
-   "role": "taq_palm"
+   "role": "taq_palm",
+   "unit": 0
   },
   {
    "id": "A",
@@ -973,7 +974,8 @@
    "entity": "2",
    "description": "2-O-octyl-beta-D-glucopyranose",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 0
   },
   {
    "id": "A",
@@ -981,9 +983,35 @@
    "entity": "3",
    "description": "ZINC ION",
    "polymer": false,
-   "role": "ion"
+   "role": "ion",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 807,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 6453,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Zn"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1004,7 +1032,8 @@
   "heavy_atoms": 6453,
   "exposed_atoms": 3259,
   "residues": 809,
-  "chains": 3
+  "chains": 3,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -1323,6 +1352,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "c22865833bc267090f054b8005a536bffc45a6dd6ad1047f26367b863a5d29d2",
   "ink/active-site-slice.svg": "5a44067393096f067ffac377e717a6595ce74555ac9a4aae0887109ecad35f01",
   "ink/hand.svg": "4505180fc7072d6dc366af6c73f87d3c31168defe5c796065b7f6467f20fdb20",
   "ink/orbit-0.svg": "dc9bfe0c33c21148a502cc407d498bde36fff061af3a3f8406215d3ea0adef6b",
@@ -1334,7 +1364,8 @@
   "ink/orbit-6.svg": "09c844cb5c6a78e090329a600cb75f87e7a03923b5d1964d31175a92e0e8ac49",
   "ink/orbit-7.svg": "8871a9706c7a7510da052cbba625169e43094d41234969139850faed7b442c67",
   "ink/side.svg": "2564ba8782b83be54030a6b966403254e89d70d255fa43cc92375fca32ab1480",
-  "l0.spk": "1d6fca0ff7e14d43e55c20bcc1486aa98b209a036f286d6d3f8967ae7b34b1fe",
-  "l1.spk": "22cc88b06506418e383e96dbf3ef7193b3f50ec5ef0845f2f1db292928f0d7f9"
+  "l0.spk": "cb0a7f55808f1f5dbd572873ce3bb7ef3f8a2847238aba059f89ec64470c6edb",
+  "l1.spk": "bb146406bc941c3cc9252304e9ceeaf5e112797b974caef414b3a1a02080266f",
+  "trace.bin": "372f742389f64294fc26a495cb695f1e13650401ef972bbdb07e0f05c5d8f5e0"
  }
 }

@@ -700,7 +700,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 0
   },
   {
    "id": "B",
@@ -708,7 +709,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 1
   },
   {
    "id": "C",
@@ -716,7 +718,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 2
   },
   {
    "id": "D",
@@ -724,7 +727,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 3
   },
   {
    "id": "A",
@@ -732,7 +736,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 0
   },
   {
    "id": "B",
@@ -740,7 +745,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 1
   },
   {
    "id": "C",
@@ -748,7 +754,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 2
   },
   {
    "id": "D",
@@ -756,9 +763,35 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 574,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4552,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -779,7 +812,8 @@
   "heavy_atoms": 4552,
   "exposed_atoms": 2050,
   "residues": 578,
-  "chains": 8
+  "chains": 8,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1103,6 +1137,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "a6f2b864f02a93a1394e9b7d2f9f3aed951e610a39feebf382afc4fc967fb94f",
   "ink/orbit-0.svg": "3d3b76441a235224e0b6002266897cd11d488e1039ad37ec2fedbf78111bbddb",
   "ink/orbit-1.svg": "efd5384ccf9adf7a26d116a914d56dc7bfb7a59c81c3f06a3264d1f3973c8919",
   "ink/orbit-2.svg": "12d644d91ade0e14b6db797929145a74eab86752c787fa93b899fde78978049b",
@@ -1114,7 +1149,8 @@
   "ink/side.svg": "4b2104e3dcb31cd314ad348c062050219292b438bf6686b87cf02dc026bc5d56",
   "ink/slice.svg": "bf0009830953e9060c7303fb263da4461d0d96e3ee7707f3b5ecd03fdb676298",
   "ink/top.svg": "43e989d28856ddec8fd64eca938f451c560acb92ab3e2dc5245fc475f3da25e4",
-  "l0.spk": "3c0e18d267f9d1a8cc46762f1617f991cabf3bf57c074b15adce58c3f0afa7fb",
-  "l1.spk": "fc1d20c070a8383dbddd67c4b07c8b858e470cfd9b61e6ac8fe9dcf662a4a2c1"
+  "l0.spk": "cd4814ffd814436ee180184fa57eb7e18d1a53983c5406e47271c75215093d52",
+  "l1.spk": "980180638a033dd7df6ea1cdb9961551e668e49350904452d058535f4c576e6a",
+  "trace.bin": "5f2c6e2227e360029d5509f135ff3a298a7ce5033dd425891ce57806548dea7f"
  }
 }

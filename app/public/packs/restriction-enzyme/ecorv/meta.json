@@ -983,7 +983,8 @@
    "entity": "1",
    "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 0
   },
   {
    "id": "D",
@@ -991,7 +992,8 @@
    "entity": "1",
    "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 1
   },
   {
    "id": "A",
@@ -999,7 +1001,8 @@
    "entity": "2",
    "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
    "polymer": true,
-   "role": "restriction_enzyme_subunit"
+   "role": "restriction_enzyme_subunit",
+   "unit": 2
   },
   {
    "id": "B",
@@ -1007,9 +1010,35 @@
    "entity": "2",
    "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
    "polymer": true,
-   "role": "restriction_enzyme_subunit"
+   "role": "restriction_enzyme_subunit",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 510,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4492,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1030,7 +1059,8 @@
   "heavy_atoms": 4492,
   "exposed_atoms": 2111,
   "residues": 510,
-  "chains": 4
+  "chains": 4,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1354,6 +1384,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "1e15e5962d1768b54ca773cffba1ff703cae70313140c07125a98e4a55ef32b5",
   "ink/dna-slice.svg": "61c0c94d8a1898121334440ccc964b830b46199846f5e7ed3a33c2bada9899fe",
   "ink/end-on.svg": "f6999f4ef8606e3234c98bc0c06f1b292173956f113eba033eedc59f30a83883",
   "ink/orbit-0.svg": "14bc7ae34ad770911ce46906918069f6861ada33711d165fe3260f59472c62fe",
@@ -1365,7 +1396,8 @@
   "ink/orbit-6.svg": "c3b6a31ceb766ca414de8c7ecbe4344261bc0cc770d6098b0f0cb3b1cd5414d8",
   "ink/orbit-7.svg": "c52792bb2cf10e7258ca501d96fac53de8e0322bffbcc2efc87536b94142ed9e",
   "ink/site-slice.svg": "3d474231f89918f5056f43228b3ddcc6996524fed5f467668640d607781ad5fb",
-  "l0.spk": "d683faf60efc50441c90c3d9a3e9340d69a7a9bee65b778b2cc1dc7abf2945c1",
-  "l1.spk": "ab70e1c7812ad091c8aaf7a0de4d273fbd34916913c1cb58f7df3bc78f4321e3"
+  "l0.spk": "5f10f5f1c261fcb239a96c8ac30f3eb08fae85729dacbc6484ee2c1848063287",
+  "l1.spk": "f84875e29a3528752cb922726d449deb21ac58ec2a8f6ae66e1133313cb75b17",
+  "trace.bin": "0c835f9ff64dfa0c7de46a59184f0af6886871c629a74f9da1b1d909e743cdd0"
  }
 }

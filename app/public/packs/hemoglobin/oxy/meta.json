@@ -663,7 +663,8 @@
    "description": "HEMOGLOBIN A (OXY) (ALPHA CHAIN)",
    "polymer": true,
    "role": "globin_alpha",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "B",
@@ -672,7 +673,8 @@
    "description": "HEMOGLOBIN A (OXY) (BETA CHAIN)",
    "polymer": true,
    "role": "globin_beta",
-   "copy": 0
+   "copy": 0,
+   "unit": 1
   },
   {
    "id": "A",
@@ -681,7 +683,8 @@
    "description": "PHOSPHATE ION",
    "polymer": false,
    "role": "small_molecule",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -690,7 +693,8 @@
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
    "role": "heme",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -699,7 +703,8 @@
    "description": "OXYGEN MOLECULE",
    "polymer": false,
    "role": "oxygen",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "B",
@@ -708,7 +713,8 @@
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
    "role": "heme",
-   "copy": 0
+   "copy": 0,
+   "unit": 1
   },
   {
    "id": "B",
@@ -717,7 +723,8 @@
    "description": "OXYGEN MOLECULE",
    "polymer": false,
    "role": "oxygen",
-   "copy": 0
+   "copy": 0,
+   "unit": 1
   },
   {
    "id": "A",
@@ -726,7 +733,8 @@
    "description": "HEMOGLOBIN A (OXY) (ALPHA CHAIN)",
    "polymer": true,
    "role": "globin_alpha",
-   "copy": 1
+   "copy": 1,
+   "unit": 2
   },
   {
    "id": "B",
@@ -735,7 +743,8 @@
    "description": "HEMOGLOBIN A (OXY) (BETA CHAIN)",
    "polymer": true,
    "role": "globin_beta",
-   "copy": 1
+   "copy": 1,
+   "unit": 3
   },
   {
    "id": "A",
@@ -744,7 +753,8 @@
    "description": "PHOSPHATE ION",
    "polymer": false,
    "role": "small_molecule",
-   "copy": 1
+   "copy": 1,
+   "unit": 0
   },
   {
    "id": "A",
@@ -753,7 +763,8 @@
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
    "role": "heme",
-   "copy": 1
+   "copy": 1,
+   "unit": 2
   },
   {
    "id": "A",
@@ -762,7 +773,8 @@
    "description": "OXYGEN MOLECULE",
    "polymer": false,
    "role": "oxygen",
-   "copy": 1
+   "copy": 1,
+   "unit": 2
   },
   {
    "id": "B",
@@ -771,7 +783,8 @@
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
    "role": "heme",
-   "copy": 1
+   "copy": 1,
+   "unit": 3
   },
   {
    "id": "B",
@@ -780,9 +793,36 @@
    "description": "OXYGEN MOLECULE",
    "polymer": false,
    "role": "oxygen",
-   "copy": 1
+   "copy": 1,
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 574,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4574,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -803,7 +843,8 @@
   "heavy_atoms": 4574,
   "exposed_atoms": 2115,
   "residues": 584,
-  "chains": 14
+  "chains": 14,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1097,6 +1138,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "aeed2bdb21d1002acb9746a59691107cddbfd289f7242ad81569d63d2a1cf94e",
   "ink/orbit-0.svg": "471fdd6738f1a747cccbaa02c06984ab40082268ee17e1f3ff325e04fdc217ea",
   "ink/orbit-1.svg": "743a322f5e8a4fc8c612b0b4a5e0a596c076d54de08dc43c39588f9712dc1310",
   "ink/orbit-2.svg": "17be0a2ddd607b701e75df660ee761a64ab9921d183144905a19c51ab45d1894",
@@ -1107,7 +1149,8 @@
   "ink/orbit-7.svg": "0fc36159f5e3870dfba5f78c5e1fb3a88b0e6ca1037b104b356d8a17fe7986fe",
   "ink/side.svg": "355a67e4a589ef61c8d9177d0ff9788f007742420ece79519542429450ce5257",
   "ink/top.svg": "0cc23a8840a3b5298c0c8cc5452f6cb097b87fbb4aedabe32aaee409fdd23ec2",
-  "l0.spk": "1811fc0ece63b1c181ac0712e62ac110fbce1921f9eeaeb8b59cda572f8c94d5",
-  "l1.spk": "6c51fb959262aafbd661c83a83b52441ec95b49f1f6fe4532eca94a9ba94c5a7"
+  "l0.spk": "57e59202227d009a0b86892b4e96bf1bf10d88897f05ebdfad9e02f317c25da9",
+  "l1.spk": "68e4de1e5c7b20cfd6fdd9f64e0f3d2e73cedefe236df8e03bfd946ef624d82f",
+  "trace.bin": "9e82b128ca12e0ccfb2ace2f9d43bb138031379b1686dcd7cfefd5a74aa9c797"
  }
 }

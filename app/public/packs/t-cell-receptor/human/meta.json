@@ -963,7 +963,8 @@
    "entity": "1",
    "description": "HLA-A 0201",
    "polymer": true,
-   "role": "mhc_groove"
+   "role": "mhc_groove",
+   "unit": 0
   },
   {
    "id": "B",
@@ -971,7 +972,8 @@
    "entity": "2",
    "description": "BETA-2 MICROGLOBULIN",
    "polymer": true,
-   "role": "b2_microglobulin"
+   "role": "b2_microglobulin",
+   "unit": 1
   },
   {
    "id": "C",
@@ -979,7 +981,8 @@
    "entity": "3",
    "description": "TAX PEPTIDE",
    "polymer": true,
-   "role": "peptide_antigen"
+   "role": "peptide_antigen",
+   "unit": 2
   },
   {
    "id": "D",
@@ -987,7 +990,8 @@
    "entity": "4",
    "description": "T CELL RECEPTOR ALPHA",
    "polymer": true,
-   "role": "tcr_alpha"
+   "role": "tcr_alpha",
+   "unit": 3
   },
   {
    "id": "E",
@@ -995,9 +999,34 @@
    "entity": "5",
    "description": "T CELL RECEPTOR BETA",
    "polymer": true,
-   "role": "tcr_beta"
+   "role": "tcr_beta",
+   "unit": 4
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 815,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 6339,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1018,7 +1047,8 @@
   "heavy_atoms": 6339,
   "exposed_atoms": 3002,
   "residues": 815,
-  "chains": 5
+  "chains": 5,
+  "units": 5
  },
  "measures": {
   "height": {
@@ -1337,6 +1367,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "6caae10f496b915cba49c3fa6edfd4355b74fd0e43fa328dcf874980e3f0cb96",
   "ink/cut.svg": "3f9423d736ce77502959fb4a7d2da1394ef5dd804e85cb003a854bd6612cdd05",
   "ink/end.svg": "3b9e52e679bf8be8daa8d7427b7829dac9d084215239077872d713793fdcdca2",
   "ink/orbit-0.svg": "e9d25cba0aba41dff980f167eb9900428698a48ecf14dd87bc9f08a403ea87ff",
@@ -1348,7 +1379,8 @@
   "ink/orbit-6.svg": "45730c0437fd56a98d04a99be45508cb2fc1bc9224237e67fac0112074dcf13f",
   "ink/orbit-7.svg": "c85bfdee4282349d13b37fad97554fbfd7206ce8688d55ced65c3fad37c93f8c",
   "ink/side.svg": "dc2bc28ac57884ee46fe88674ccda24e9280cfe36d7aec41ade30500c7bd9bd7",
-  "l0.spk": "dfa5e33c5fb1e7e81e9124a6e5b2c50a26140649704606aa485955fbd9cb7e19",
-  "l1.spk": "d88a964450d0b8d67c11773bdb849c58d52da8aedd00e48e85f2d5580b70529a"
+  "l0.spk": "fe41bb28c0a78a467eb90c1178400bbb82a0e6f17f549cef7f90e64586c3e659",
+  "l1.spk": "a02d99511e8371c2d824d4af17ab2f4949ac14d67a10dd1424b80f8b13d8b469",
+  "trace.bin": "4658aa2300b7590b2d7635770c8245fe484b2926d69c714bef5c50a5355712e3"
  }
 }

@@ -915,7 +915,8 @@
    "entity": "1",
    "description": "Herceptin Fab (antibody) - light chain",
    "polymer": true,
-   "role": "trastuzumab_light"
+   "role": "trastuzumab_light",
+   "unit": 0
   },
   {
    "id": "B",
@@ -923,7 +924,8 @@
    "entity": "2",
    "description": "Herceptin Fab (antibody) - heavy chain",
    "polymer": true,
-   "role": "trastuzumab_heavy"
+   "role": "trastuzumab_heavy",
+   "unit": 1
   },
   {
    "id": "C",
@@ -931,7 +933,8 @@
    "entity": "3",
    "description": "Receptor protein-tyrosine kinase erbB-2",
    "polymer": true,
-   "role": "her2_receptor"
+   "role": "her2_receptor",
+   "unit": 2
   },
   {
    "id": "C",
@@ -939,7 +942,8 @@
    "entity": "4",
    "description": "2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 2
   },
   {
    "id": "C",
@@ -947,7 +951,8 @@
    "entity": "4",
    "description": "2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 2
   },
   {
    "id": "C",
@@ -955,9 +960,34 @@
    "entity": "5",
    "description": "SULFATE ION",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 2
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1015,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 7811,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -978,7 +1008,8 @@
   "heavy_atoms": 7811,
   "exposed_atoms": 3745,
   "residues": 1018,
-  "chains": 6
+  "chains": 6,
+  "units": 3
  },
  "measures": {
   "height": {
@@ -1297,6 +1328,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "516b7672f3d0c553875881d589ecae9f3de34e38c10bd70b94f5d3ab06d2abdd",
   "ink/contact-slice.svg": "bd1a8bde15ee82b7fb01a3e164e4368daeab07d6ad92220aa556d52e19c5caac",
   "ink/end-of-arm.svg": "f7951a6c7a77a980c0c834c57b43181e014e7f94953c5a2389ba3682475bb2f7",
   "ink/front.svg": "27c42305c62f7b487a34dd318f44634b8ef73109092a1b4cac8ca393500af5b0",
@@ -1308,7 +1340,8 @@
   "ink/orbit-5.svg": "b217dd7d6be1ff3bf84ad0a6250c649838f76c398c0ce95f5a5677dbdd110d99",
   "ink/orbit-6.svg": "8e4b3705333fbbce392879b4e2fb4f1bb3806d112b2b350a649b67bbf3d9f6b5",
   "ink/orbit-7.svg": "8235a1cb6719bbce9bf4a2e4a3b640424be8e9d4a9fe1bf503480f52cbfb9c69",
-  "l0.spk": "007d35d0795e57e83afa4965dc91bf9fad6e8c3c1b9784208c96fe3a629ffbca",
-  "l1.spk": "7d42a05bfe057c912638411a3a634f0fcdbccd2937a83f2670e0da043b6ea84b"
+  "l0.spk": "14c2b81cff5d408b106b0ccba73b7d927319d765c4c1034f79e6df8c7961d82e",
+  "l1.spk": "f2e2077175c5fef290f074c4cd21e0a389c7add53a4233295008b051178e647f",
+  "trace.bin": "fb4b8b4feef93372fda836a685200646fdd350dad89d54b89a015cd07dfdc90e"
  }
 }
