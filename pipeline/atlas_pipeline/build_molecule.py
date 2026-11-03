@@ -75,6 +75,17 @@ def _clean(s) -> str:
     return str(s).strip().strip("'\"").strip()
 
 
+def primary_citation_ids(cit) -> dict:
+    """The structure paper's DOI and PubMed id (None when the mmCIF has "?"), never invented."""
+    def first(col: str):
+        if col not in cit:
+            return None
+        v = cit[col].as_array()[0]  # the primary citation is the first row, as for its title
+        return None if v is None or v is False or _clean(v) in ("", "?", ".") else _clean(v)
+    pmid = first("pdbx_database_id_PubMed")
+    return {"doi": first("pdbx_database_id_DOI"), "pmid": int(pmid) if pmid else None}
+
+
 def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     ent = block["entity"]
     ent_desc = dict(zip(ent["id"].as_array(), ent["pdbx_description"].as_array()))
@@ -107,6 +118,11 @@ def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     return chains
 
 
+# For elements biotite's single-atom table lacks (Hg, Cd, Ag, V, Cr, lanthanides, ...): the value
+# it gives the neighbouring transition metals (Cu, Co, Ni). A drawing radius, not a measurement.
+FALLBACK_VDW_RADIUS = 2.0
+
+
 def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
     radii = np.empty(atoms.array_length(), dtype=np.float32)
     for i, (res, name, element) in enumerate(zip(atoms.res_name, atoms.atom_name, atoms.element)):
@@ -114,7 +130,11 @@ def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
             r = info.vdw_radius_protor(res, name)
         except KeyError:  # nucleotides, ions and atoms ProtOr has no class for
             r = None
-        radii[i] = r if r is not None else info.vdw_radius_single(element)
+        except ValueError:  # a heavy atom whose name reads as a hydrogen's (mercury "HG")
+            r = None
+        if r is None:
+            r = info.vdw_radius_single(element)
+        radii[i] = r if r is not None else FALLBACK_VDW_RADIUS
     return radii
 
 
@@ -499,6 +519,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "organism": var.organism,
             "method": _clean(block["exptl"]["method"].as_array()[0]).lower(),
             "resolution": resolution,
+            # With the next pack rebuild: **primary_citation_ids(cit) (adds pmid; doi None for "?").
             "doi": _clean(cit["pdbx_database_id_DOI"].as_array()[0]),
             "citation_title": _clean(cit["title"].as_array()[0]),
             "journal": _clean(cit["journal_abbrev"].as_array()[0]),

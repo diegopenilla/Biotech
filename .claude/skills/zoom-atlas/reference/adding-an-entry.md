@@ -60,7 +60,7 @@ It checks the registry before writing anything. It refuses an id that is already
   - a `name` (what a student would say);
   - an optional `note`, `short` (for tight labels), `term` (a glossary concept), `label: false` for ions and small stuff.
 - **Stats:**
-  - `measure` (from the model) and/or `fact` (cited).
+  - `measure` (from the model) and/or `fact` (cited). Without a measure, the row shows the fact's range or single value (and `unit_label`); a fact with neither is refused.
   - `unit: nm` formats Å measures. Display units like "turns/s" go in `unit_label`.
 - **Tour:**
   - Two to four stops, each with view, lod, title, text.

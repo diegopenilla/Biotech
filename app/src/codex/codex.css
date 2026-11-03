@@ -1665,12 +1665,15 @@ a.entry-card:hover {
   scrollbar-width: thin;
 }
 
+/* A study is as wide as its name needs, within bounds; a long name wraps (two lines in real languages; at most four). */
 .study {
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 78px;
+  width: max-content;
+  min-width: 78px;
+  max-width: 132px;
   padding: 4px;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -1685,10 +1688,17 @@ a.entry-card:hover {
 }
 
 .study span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
   max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .study:hover {
@@ -1869,7 +1879,8 @@ a.entry-card:hover {
   }
 
   .study {
-    width: 62px;
+    min-width: 62px;
+    max-width: 112px;
   }
 
   .study img {
