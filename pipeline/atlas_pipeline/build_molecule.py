@@ -115,6 +115,11 @@ def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     return chains
 
 
+# For elements biotite's single-atom table lacks (Hg, Cd, Ag, V, Cr, lanthanides, ...): the value
+# it gives the neighbouring transition metals (Cu, Co, Ni). A drawing radius, not a measurement.
+FALLBACK_VDW_RADIUS = 2.0
+
+
 def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
     radii = np.empty(atoms.array_length(), dtype=np.float32)
     for i, (res, name, element) in enumerate(zip(atoms.res_name, atoms.atom_name, atoms.element)):
@@ -122,7 +127,11 @@ def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
             r = info.vdw_radius_protor(res, name)
         except KeyError:  # nucleotides, ions and atoms ProtOr has no class for
             r = None
-        radii[i] = r if r is not None else info.vdw_radius_single(element)
+        except ValueError:  # a heavy atom whose name reads as a hydrogen's (mercury "HG")
+            r = None
+        if r is None:
+            r = info.vdw_radius_single(element)
+        radii[i] = r if r is not None else FALLBACK_VDW_RADIUS
     return radii
 
 
