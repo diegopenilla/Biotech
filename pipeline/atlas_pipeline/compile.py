@@ -61,13 +61,31 @@ def _localize(doc: dict, lang: str, kind: str, units) -> dict:
     return i18n.localize(doc, lang, kind, units)
 
 
+def predict_key(pr: dict) -> str:
+    """The key of a check, per kind. One choice hashes question + options + answer and nothing else
+    (pinned in tests/test_content.py): feedback, reveal and observe can change without orphaning
+    the answers saved under it. A future kind hashes its own fields, starting with its kind."""
+    kind = pr.get("kind", "choice")
+    if kind == "choice":
+        return i18n.h("\x1f".join([pr["question"], *pr["options"], str(pr["answer"])]))
+    raise ValueError(f"no key formula for predict kind {kind!r}")
+
+
+def explain_key(ex: dict) -> str:
+    """The key a self-grade is stored under: the English prompt (the model answer may be improved)."""
+    return i18n.h("\x1f".join(["explain", ex["prompt"]]))
+
+
 def _stop(stop: dict) -> dict:
     """A tour stop; a question gets a key that identifies it in every language (the hash of its
     English), so a learner's answer stays attached to the same question across languages."""
     stop = dict(stop)
     if stop.get("predict"):
         pr = stop["predict"]
-        stop["predict"] = {**pr, "key": i18n.h("\x1f".join([pr["question"], *pr["options"], str(pr["answer"])]))}
+        stop["predict"] = {**pr, "key": predict_key(pr)}
+    if stop.get("explain"):
+        ex = stop["explain"]
+        stop["explain"] = {"key": explain_key(ex), **ex}
     return stop
 
 
@@ -120,6 +138,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "types": [{"id": t, "label": vocab[t]} for t in text.get("types", [])],
         "wonder": text.get("wonder"),
         "habitat": text.get("habitat"),
+        **{k: text[k] for k in ("hook", "minutes", "recap") if text.get(k) is not None},
         "zoom_trail": [_registry_ref(e) for e in text.get("zoom_trail", [])],
         "related": [_registry_ref(e) for e in text.get("related", [])],
         "default_variant": default,
@@ -140,14 +159,14 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
 
 def _counts(entry_id: str) -> dict:
     """What a ready entry holds, for the contents ("3 of 9 parts found"): its labelled parts
-    (as the page marks them), tour stops and checks (predict questions)."""
+    (as the page marks them), tour stops and checks (predict questions and explain prompts)."""
     text = entry_text(entry_id)
     labels = text.get("parts", {})
     tour = text.get("tour", [])
     return {
         "parts": sum(1 for pid in recipe(entry_id).part_ids() if labels.get(pid, {}).get("label", True)),
         "stops": len(tour),
-        "checks": sum(1 for stop in tour if stop.get("predict")),
+        "checks": sum(bool(stop.get("predict")) + bool(stop.get("explain")) for stop in tour),
     }
 
 
@@ -164,6 +183,8 @@ def _source_index() -> dict:
             # The ink study of the view the page opens on (every recipe view is drawn as ink/<view>.svg).
             item["thumbnail"] = f"packs/{e['id']}/{text['default_variant']}/ink/{text['default_view']}.svg"
             item["counts"] = _counts(e["id"])
+            if text.get("hook"):
+                item["hook"] = text["hook"]["question"]
         entries.append(item)
     reg = codex()
     chapters = {c["id"]: c for c in reg["chapters"]}

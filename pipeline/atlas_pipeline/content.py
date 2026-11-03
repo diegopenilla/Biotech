@@ -377,12 +377,14 @@ def entry_text(entry_id: str) -> dict:
         raise ContentError(f"{entry_id}/entry.yaml: default_view {e.get('default_view')!r} is not a view in recipe.yaml")
     live = re.compile(r"\{([a-z0-9-]+)(?:\|[^}]*)?\}")
     for stop in e.get("tour", []):
-        _check_stop(entry_id, stop)
+        _check_stop(entry_id, stop, rec)
         if stop["view"] not in view_ids:
             raise ContentError(f"{entry_id}/entry.yaml: tour stop {stop['id']} uses unknown view {stop['view']}")
-        for pid in live.findall(stop["text"]):
-            if pid not in parts:
-                raise ContentError(f"{entry_id}/entry.yaml: tour stop {stop['id']} links unknown part {{{pid}}}")
+        for where, text in _stop_texts(stop):
+            for pid in live.findall(text):
+                if pid not in parts:
+                    raise ContentError(f"{entry_id}/entry.yaml: tour stop {stop['id']} {where} links unknown part {{{pid}}}")
+    _check_lesson(entry_id, e, parts, live)
     vocab = types_vocab()
     for t in e.get("types", []):
         if t not in vocab:
@@ -420,15 +422,102 @@ GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}
 PART_KEYS = {"name", "note", "label", "short", "term"}
 # What a tour stop and its question may hold. A key outside these (a typo, or a field the app
 # doesn't know yet) stops the build instead of reaching the app's strict schema.
-STOP_KEYS = {"id", "view", "lod", "title", "text", "predict"}
-PREDICT_KEYS = {"question", "options", "answer", "reveal"}
+STOP_KEYS = {"id", "view", "lod", "title", "text", "predict", "explain"}
+PREDICT_KEYS = {"kind", "question", "options", "answer", "reveal", "feedback", "observe"}
+# The kinds of check a predict may be (only one choice so far; compile.py hashes each kind's key).
+PREDICT_KINDS = {"choice"}
+OBSERVE_KEYS = {"view", "lod", "variant", "part"}
+EXPLAIN_KEYS = {"prompt", "model", "points"}
+HOOK_KEYS = {"question", "text"}
+EXPLAIN_POINTS = (2, 3)
+RECAP_LINES = (2, 4)
 
 
-def _check_stop(entry_id: str, stop: dict) -> None:
+def _stop_texts(stop: dict):
+    """(where, text) for every piece of a stop's text that may hold live words."""
+    yield "text", stop["text"]
+    pr = stop.get("predict") or {}
+    if isinstance(pr.get("reveal"), str):
+        yield "predict reveal", pr["reveal"]
+    for i, f in enumerate(pr.get("feedback") or []):
+        if isinstance(f, str):
+            yield f"predict feedback {i}", f
+    ex = stop.get("explain") or {}
+    if isinstance(ex.get("model"), str):
+        yield "explain model", ex["model"]
+    for i, p in enumerate(ex.get("points") or []):
+        if isinstance(p, str):
+            yield f"explain point {i}", p
+
+
+def _is_text(x) -> bool:
+    return isinstance(x, str) and x.strip() != ""
+
+
+def _check_lesson(entry_id: str, e: dict, parts: set[str], live: re.Pattern) -> None:
+    """The lesson around the tour: a hook to open it, its minutes, and recap lines to close it."""
+    where = f"{entry_id}/entry.yaml"
+    hook = e.get("hook")
+    if hook is not None:
+        if not isinstance(hook, dict) or set(hook) - HOOK_KEYS or not _is_text(hook.get("question")):
+            raise ContentError(f"{where}: hook needs a question (and may have a text line)")
+        if "text" in hook and not _is_text(hook["text"]):
+            raise ContentError(f"{where}: hook text must be a line of text")
+        if live.search(hook["question"]):
+            raise ContentError(f"{where}: the hook question is also shown on other pages, so it may not link parts")
+        for pid in live.findall(hook.get("text", "")):
+            if pid not in parts:
+                raise ContentError(f"{where}: hook text links unknown part {{{pid}}}")
+    minutes = e.get("minutes")
+    if minutes is not None and (not isinstance(minutes, int) or isinstance(minutes, bool) or not 1 <= minutes <= 30):
+        raise ContentError(f"{where}: minutes is a whole number of minutes, 1 to 30 (got {minutes!r})")
+    recap = e.get("recap")
+    if recap is not None:
+        lo, hi = RECAP_LINES
+        if not isinstance(recap, list) or not lo <= len(recap) <= hi or not all(_is_text(x) for x in recap):
+            n = len(recap) if isinstance(recap, list) else recap
+            raise ContentError(f"{where}: recap is a list of {lo} to {hi} lines of text (got {n!r})")
+        for line in recap:
+            for pid in live.findall(line):
+                if pid not in parts:
+                    raise ContentError(f"{where}: recap links unknown part {{{pid}}}")
+
+
+def _check_observe(where: str, observe, rec: Recipe) -> None:
+    """Where the model goes after the answer: a real view, and a real variant and part if named."""
+    if not isinstance(observe, dict) or "view" not in observe or set(observe) - OBSERVE_KEYS:
+        raise ContentError(f"{where}: predict observe needs a view, and may have {sorted(OBSERVE_KEYS - {'view'})}")
+    if observe["view"] not in {v["id"] for v in rec.views}:
+        raise ContentError(f"{where}: predict observe uses unknown view {observe['view']!r}")
+    if "variant" in observe and observe["variant"] not in {v.id for v in rec.variants}:
+        raise ContentError(f"{where}: predict observe uses unknown variant {observe['variant']!r}")
+    if "part" in observe and observe["part"] not in rec.part_ids():
+        raise ContentError(f"{where}: predict observe lights unknown part {observe['part']!r}")
+    lod = observe.get("lod")
+    if lod is not None and (not isinstance(lod, int) or isinstance(lod, bool) or lod not in (0, 1)):
+        raise ContentError(f"{where}: predict observe lod is 0 (atoms) or 1 (residues), not {lod!r}")
+
+
+def _check_explain(where: str, ex) -> None:
+    lo, hi = EXPLAIN_POINTS
+    if not isinstance(ex, dict) or set(ex) != EXPLAIN_KEYS:
+        got = sorted(ex) if isinstance(ex, dict) else ex
+        raise ContentError(f"{where}: explain needs exactly {sorted(EXPLAIN_KEYS)} (got {got!r})")
+    if not _is_text(ex["prompt"]) or not _is_text(ex["model"]):
+        raise ContentError(f"{where}: explain prompt and model are lines of text")
+    points = ex["points"]
+    if not isinstance(points, list) or not lo <= len(points) <= hi or not all(_is_text(p) for p in points):
+        n = len(points) if isinstance(points, list) else points
+        raise ContentError(f"{where}: explain points are a list of {lo} to {hi} lines of text (got {n!r})")
+
+
+def _check_stop(entry_id: str, stop: dict, rec: Recipe | None = None) -> None:
     where = f"{entry_id}/entry.yaml: tour stop {stop.get('id', '?')}"
     extra = set(stop) - STOP_KEYS
     if extra:
         raise ContentError(f"{where} has unknown keys {sorted(extra)} (a stop may have {sorted(STOP_KEYS)})")
+    if stop.get("explain") is not None:
+        _check_explain(where, stop["explain"])
     pr = stop.get("predict")
     if pr is None:
         return
@@ -443,6 +532,15 @@ def _check_stop(entry_id: str, stop: dict) -> None:
     if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer < len(options):
         raise ContentError(f"{where}: predict answer must be the index of an option, 0 to {len(options) - 1} "
                            f"(got {answer!r})")
+    if pr.get("kind", "choice") not in PREDICT_KINDS:
+        raise ContentError(f"{where}: predict kind {pr['kind']!r} is not one of {sorted(PREDICT_KINDS)}")
+    feedback = pr.get("feedback")
+    if feedback is not None and (not isinstance(feedback, list) or len(feedback) != len(options)
+                                 or not all(_is_text(f) for f in feedback)):
+        n = len(feedback) if isinstance(feedback, list) else feedback
+        raise ContentError(f"{where}: predict feedback needs one line per option, {len(options)} (got {n!r})")
+    if pr.get("observe") is not None and rec is not None:
+        _check_observe(where, pr["observe"], rec)
 # Formatting codes the app understands for a stat's value (measures are in Å; "nm" divides by 10).
 UNIT_CODES = {"nm"}
 
