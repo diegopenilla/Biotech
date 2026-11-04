@@ -9,7 +9,7 @@
  "id": "aspartate-transcarbamoylase",
  "number": 122,
  "title": "Aspartato transcarbamoilase",
- "subtitle": "Uma enzima que se freia sozinha quando a célula já tem o bastante daquilo que ela ajuda a produzir",
+ "subtitle": "A enzima da E. coli que começa a fabricar letras do DNA e do RNA, e desacelera quando já há o bastante",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,33 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Uma bactéria E. coli em crescimento fabrica ela mesma os blocos de construção do seu DNA e do seu RNA, as letras em que seus genes estão escritos. Esta enzima dá o primeiro passo rumo a três delas: C, T e U. Quando as letras prontas se acumulam, elas a freiam; assim, a bactéria fabrica mais ou menos o tanto que usa.",
+   "facts": [
+    "atcase_feedback",
+    "atcase_cooperativity"
+   ]
+  },
+  "points": [
+   {
+    "id": "balance",
+    "text": "Isso foi descoberto em 1956, um dos primeiros casos de retroalimentação: os produtos finais, CTP e UTP, freiam a enzima. O ATP, uma letra do outro tipo, a acelera, mantendo os dois tipos em equilíbrio.",
+    "facts": [
+     "atcase_feedback",
+     "atcase_balance"
+    ]
+   },
+   {
+    "id": "still-learning",
+    "text": "Ela se tornou o exemplo clássico, nos livros, de uma enzima controlada a distância, vista como algo que alterna entre uma forma lenta e uma rápida. Um estudo de 2026 sugere que ela respira, passando por muitas formas intermediárias.",
+    "facts": [
+     "atcase_balance",
+     "atcase_breathing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Um pequeno aumento de aspartato deixa esta enzima muito mais rápida: seus seis sítios ativos trabalham em equipe.",
   "fact": "atcase_cooperativity"
@@ -119,12 +145,36 @@
   }
  ],
  "facts": {
+  "atcase_balance": {
+   "statement": "A aspartato transcarbamoilase da E. coli controla a velocidade de síntese dos nucleotídeos de pirimidina por inibição por retroalimentação e, como o ATP a ativa, ajuda a equilibrar os estoques de nucleotídeos de pirimidina e de purina; ela se tornou o exemplo clássico, nos livros, de controle alostérico.",
+   "source": {
+    "citation": "Kantrowitz ER (2012) Allostery and cooperativity in Escherichia coli aspartate transcarbamoylase. Arch Biochem Biophys 519:81–90.",
+    "doi": "10.1016/j.abb.2011.10.024",
+    "pmid": 22198283
+   }
+  },
+  "atcase_breathing": {
+   "statement": "A criomicroscopia eletrônica, o espalhamento de raios X e a cristalografia indicam que a aspartato transcarbamoilase não alterna simplesmente entre duas formas, mas percorre um contínuo delas: o CTP e o UTP comprimem a enzima e a inibem, enquanto o ATP e o GTP a expandem e a ativam.",
+   "source": {
+    "citation": "Miller RC, Patterson MG, Bhatt N, Pei X, Ando N (2026) Cooperativity in E. coli aspartate transcarbamoylase is tuned by allosteric breathing. Nat Commun 17:4285.",
+    "doi": "10.1038/s41467-026-70909-y",
+    "pmid": 41862478
+   }
+  },
   "atcase_cooperativity": {
    "statement": "A aspartato transcarbamoilase de E. coli liga seu substrato, o aspartato, de forma cooperativa, de modo que uma pequena mudança na concentração de aspartato produz uma grande mudança de atividade; é o exemplo clássico de enzima que controla uma via metabólica (a síntese de nucleotídeos de pirimidina) por retroalimentação.",
    "source": {
     "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
     "doi": "10.1021/ar200166p",
     "pmid": 22011033
+   }
+  },
+  "atcase_feedback": {
+   "statement": "A aspartato transcarbamoilase da E. coli, primeira enzima da via que produz os nucleotídeos de pirimidina, é inibida pelo CTP e pelo UTP, os produtos finais da via. Yates e Pardee descobriram isso em 1956; é a inibição por retroalimentação, que ajusta o quanto a via produz ao quanto é usado para construir DNA e RNA. Junto com a treonina desaminase, foi uma das duas primeiras enzimas a ter suas propriedades alostéricas descritas.",
+   "source": {
+    "citation": "Gerhart J (2014) From feedback inhibition to allostery: the enduring example of aspartate transcarbamoylase. FEBS J 281:612–620.",
+    "doi": "10.1111/febs.12483",
+    "pmid": 23953008
    }
   }
  },
@@ -149,7 +199,7 @@
    "view": "side",
    "lod": 0,
    "title": "Doze cadeias",
-   "text": "Doze cadeias formam esta enzima. Dois trímeros catalíticos, o {upper-trimer} e o {lower-trimer}, ficam frente a frente, separados por um oco central. Três pares de {regulatory-chains} em volta do meio os mantêm unidos. Toda a química acontece nas cadeias catalíticas."
+   "text": "Doze cadeias formam esta enzima. Dois trímeros catalíticos, o {upper-trimer} e o {lower-trimer}, ficam frente a frente, separados por um oco central. Três pares de {regulatory-chains} em volta do meio os mantêm unidos. Toda a química acontece nas cadeias catalíticas; é nas cadeias reguladoras que chegam os sinais da célula."
   },
   {
    "id": "active-sites",
@@ -163,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Um freio à distância",
-   "text": "Vistos de cima, os três pares de {regulatory-chains} se projetam para fora do {upper-trimer}. Com PALA em todos os sítios, este cristal mostra o estado R, o mais ativo. Quando uma célula já fabricou muitos nucleotídeos de pirimidina, um deles, o CTP, leva a enzima ao seu estado T, lento: é a inibição por retroalimentação.",
+   "text": "Vistos de cima, os três pares de {regulatory-chains} se projetam para fora do {upper-trimer}. Com PALA em todos os sítios, este cristal mostra o estado R, o mais ativo. Quando uma célula já fabricou muitos nucleotídeos de pirimidina, um deles, o CTP, leva a enzima ao seu estado T, lento: é a inibição por retroalimentação. Assim, a célula não gasta energia com letras que já tem.",
    "predict": {
     "question": "O CTP, um produto final desta via, deixa a enzima mais lenta. Onde você prevê que o CTP se liga?",
     "options": [

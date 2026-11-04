@@ -9,7 +9,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "Protéase du VIH",
- "subtitle": "L’enzyme dont le VIH a besoin pour découper ses protéines en pièces utiles",
+ "subtitle": "L’enzyme dont le VIH a besoin pour fabriquer de nouveaux virus fonctionnels, et une cible des médicaments contre le VIH",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,31 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Le VIH, le virus responsable du sida, fabrique ses protéines attachées bout à bout en longues chaînes. Dans chaque nouvelle particule virale, cette protéase découpe ces chaînes en pièces utiles. Sans ces coupures, la particule ne peut pas infecter de nouvelles cellules : les médicaments qui bloquent la protéase sont donc devenus un moyen de traiter le VIH.",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Au milieu des années 1990, les médecins ont commencé à traiter le VIH par des associations de médicaments. Dans neuf cliniques américaines, les décès parmi les personnes atteintes d’un VIH avancé ont baissé d’environ 70 % en deux ans, et l’ajout d’un inhibiteur de protéase a encore amélioré les résultats.",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "Ces médicaments sont une grande réussite de la conception de médicaments à partir de la structure 3D d’une protéine : quatre étaient autorisés dès 1998. La protéase du VIH mute jusqu’à ce que les médicaments s’y emboîtent moins bien, si bien que les chimistes continuent d’en concevoir de nouveaux.",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cet inhibiteur a été conçu pour chasser de l’enzyme une molécule d’eau bien précise et prendre sa place.",
   "fact": "hiv_protease_cyclic_urea"
@@ -120,6 +144,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "Parmi 1 255 patients atteints d’une infection avancée par le VIH, suivis dans neuf cliniques américaines, les décès sont passés de 29,4 à 8,8 pour 100 personnes-années entre début 1995 et mi-1997, à mesure que le traitement antirétroviral devenait plus intensif ; l’association de médicaments a apporté le plus grand bénéfice, et l’ajout d’un inhibiteur de protéase un bénéfice supplémentaire. La baisse des décès dus au sida a été attribuée à ces traitements.",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "Ces inhibiteurs non peptidiques de la protéase du VIH, de type urée cyclique, ont été conçus pour que l’oxygène du carbonyle de l’urée déplace une molécule d’eau structurale clé et imite ses liaisons hydrogène ; des structures aux rayons X ont confirmé cette conception.",
    "source": {
@@ -137,6 +169,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "Remplacer l’aspartate 25 de la protéase du VIH par une asparagine a aboli son activité ; les particules virales produites avec la protéase mutante gardaient leur précurseur Gag non coupé et ne pouvaient pas infecter de cellules.",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "Les inhibiteurs de la protéase du VIH-1 sont une grande réussite de la conception de médicaments guidée par la structure, grâce à la cristallographie, à la RMN, au calcul et à la synthèse chimique : quatre médicaments étaient autorisés dès 1998. Les mutations de la protéase sélectionnées par les médicaments réduisent vite leur efficacité, si bien que l’on continue de mettre au point de nouveaux inhibiteurs.",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -161,21 +209,21 @@
    "view": "front",
    "lod": 0,
    "title": "Deux chaînes, un site actif",
-   "text": "La protéase du VIH, ce sont deux chaînes identiques, la {chain-a} et la {chain-b}, de 99 acides aminés chacune. Ensemble, elles forment un seul site actif, un tunnel qui la traverse en son milieu, et chaque chaîne y apporte un aspartate : les deux {catalytic-aspartates}. Dans ce cristal, un {inhibitor} remplit le tunnel."
+   "text": "La protéase du VIH, ce sont deux chaînes identiques, la {chain-a} et la {chain-b}, de 99 acides aminés chacune. Ensemble, elles forment un seul site actif, un tunnel qui la traverse en son milieu, et chaque chaîne y apporte un aspartate : les deux {catalytic-aspartates}. L’enzyme ne fonctionne qu’en paire. Dans ce cristal, un {inhibitor} remplit le tunnel."
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "Bloquée",
-   "text": "Ouverte par une coupe à travers le tunnel : les deux {flaps} se rabattent sur l’{inhibitor} et le tiennent par le haut, tandis que les {catalytic-aspartates} se trouvent juste en dessous. Des chimistes ont conçu cette molécule à partir de la structure 3D de l’enzyme. Elle s’y emboîte parfaitement, mais elle n’a aucune liaison peptidique que la protéase puisse couper : l’enzyme reste bloquée."
+   "text": "Ouverte par une coupe à travers le tunnel : les deux {flaps} se rabattent sur l’{inhibitor} et le tiennent par le haut, tandis que les {catalytic-aspartates} se trouvent juste en dessous. Des chimistes ont conçu cette molécule à partir de la structure 3D de l’enzyme. Elle s’y emboîte parfaitement, mais elle n’a aucune liaison peptidique que la protéase puisse couper : l’enzyme reste bloquée, et les chaînes protéiques du virus ne sont pas coupées."
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "Pourquoi la bloquer ?",
-   "text": "Vus de dessus, les {flaps} ferment le tunnel comme un couvercle. Le VIH fabrique ses protéines attachées bout à bout en longues chaînes, et cette protéase les sépare en les coupant. C’est une enzyme du virus lui-même, fabriquée à partir de ses propres gènes.",
+   "text": "Vus de dessus, les {flaps} ferment le tunnel comme un couvercle. Le VIH fabrique ses protéines attachées bout à bout en longues chaînes, et cette protéase les sépare en les coupant, ce dont le virus a besoin avant de pouvoir infecter une autre cellule. C’est une enzyme du virus lui-même, fabriquée à partir de ses propres gènes.",
    "predict": {
     "question": "Un médicament bloque la protéase du VIH. Que devient le virus ?",
     "options": [
@@ -185,7 +233,7 @@
      "Rien : un médicament ne peut pas freiner un virus"
     ],
     "answer": 1,
-    "reveal": "Elles restent immatures. Si ses longues chaînes protéiques ne sont pas coupées, une nouvelle particule virale ne peut pas infecter d’autres cellules. Des chercheurs l’ont montré en remplaçant un seul acide aminé de la protéase, l’aspartate 25, par une asparagine : l’enzyme ne fonctionnait plus, et les particules produites n’étaient pas infectieuses. Les inhibiteurs de protéase font aujourd’hui partie du traitement du VIH.",
+    "reveal": "Elles restent immatures. Si ses longues chaînes protéiques ne sont pas coupées, une nouvelle particule virale ne peut pas infecter d’autres cellules. Des chercheurs l’ont montré en remplaçant un seul acide aminé de la protéase, l’aspartate 25, par une asparagine : l’enzyme ne fonctionnait plus, et les particules produites n’étaient pas infectieuses. Les inhibiteurs de protéase sont entrés dans les associations de médicaments qui, à partir du milieu des années 1990, ont fortement réduit les décès dus au sida.",
     "key": "4d3a4a4788e5"
    }
   }

@@ -9,7 +9,7 @@
  "id": "hexokinase",
  "number": 120,
  "title": "Hexocinasa",
- "subtitle": "La primera enzima de la glucólisis: pone un fosfato en la glucosa",
+ "subtitle": "La enzima que atrapa el azúcar dentro de tus células para que puedan usarlo",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,41 @@
    "label": "Energía"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La glucosa, el azúcar que lleva tu sangre, es combustible para tus células. Lo primero que suele hacer una célula con ella es pasársela a una hexocinasa, que le añade un fosfato. Eso deja el azúcar atrapado dentro de la célula y atrae más glucosa hacia ella.",
+   "facts": [
+    "hexokinase_first_step",
+    "hexokinase_glucose_trap"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Tu cerebro es más o menos el 2 % de tu peso, pero usa alrededor del 20 % de la energía que tu cuerpo obtiene de la glucosa. En las células del cerebro, la hexocinasa I, la forma que se ve aquí, da el primer paso.",
+    "facts": [
+     "hexokinase_brain_glucose",
+     "hexokinase_glucose_trap"
+    ]
+   },
+   {
+    "id": "red-blood-cells",
+    "text": "Los glóbulos rojos obtienen toda su energía descomponiendo glucosa. Un raro defecto hereditario en su hexocinasa, que se fabrica a partir del mismo gen que esta enzima del cerebro, acorta su vida y puede causar una anemia grave.",
+    "facts": [
+     "hexokinase_red_cell_glycolysis",
+     "hexokinase_red_cell_gene",
+     "hexokinase_deficiency"
+    ]
+   },
+   {
+    "id": "pet-scans",
+    "text": "Las exploraciones PET usan FDG, una imitación radiactiva de la glucosa que las células atrapan del mismo modo. Muchos tumores, que consumen glucosa deprisa, se iluminan, pero todas las células captan algo, así que una mancha brillante no siempre es cáncer.",
+    "facts": [
+     "hexokinase_fdg_pet"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "En tu cerebro, esta enzima marca el ritmo al que se degrada la glucosa para obtener energía.",
   "fact": "hexokinase_brain_pacemaker"
@@ -128,12 +162,44 @@
   }
  ],
  "facts": {
+  "hexokinase_brain_glucose": {
+   "statement": "El cerebro humano supone alrededor del 2 % del peso corporal, pero consume alrededor del 20 % de la energía obtenida de la glucosa, lo que lo convierte en el principal consumidor de glucosa del cuerpo.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
   "hexokinase_brain_pacemaker": {
    "statement": "La hexocinasa I marca el ritmo de la glucólisis en el tejido cerebral, y su producto, la glucosa-6-fosfato, la inhibe con fuerza.",
    "source": {
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_deficiency": {
+   "statement": "La deficiencia de hexocinasa es una enfermedad hereditaria rara (autosómica recesiva) cuyo signo principal es una destrucción intensa de glóbulos rojos (hemólisis).",
+   "source": {
+    "citation": "van Wijk R, Rijksen G, Huizinga EG, Nieuwenhuis HK, van Solinge WW (2003) HK Utrecht: missense mutation in the active site of human hexokinase associated with hexokinase deficiency and severe nonspherocytic hemolytic anemia. Blood 101:345–347.",
+    "doi": "10.1182/blood-2002-06-1851",
+    "pmid": 12393545
+   }
+  },
+  "hexokinase_fdg_pet": {
+   "statement": "Los tumores captan FDG (fluorodesoxiglucosa con flúor 18), el trazador de las exploraciones PET, por su alta glucólisis: el FDG se fosforila y queda atrapado dentro de las células, con ayuda de una hexocinasa muy activa unida a las mitocondrias del tumor. Como todas las células vivas necesitan glucosa, la captación de FDG no es exclusiva de los tumores.",
+   "source": {
+    "citation": "Pauwels EK, Ribeiro MJ, Stoot JH, McCready VR, Bourguignon M, Mazière B (1998) FDG accumulation and tumor biology. Nucl Med Biol 25:317–322.",
+    "doi": "10.1016/s0969-8051(97)00226-6",
+    "pmid": 9639291
+   }
+  },
+  "hexokinase_first_step": {
+   "statement": "En los mamíferos, el primer paso para usar la glucosa suele ser su fosforilación por la hexocinasa; la glucosa-6-fosfato formada puede entrar después en una de varias rutas, como la glucólisis para obtener energía, la síntesis de glucógeno o la vía de las pentosas fosfato.",
+   "source": {
+    "citation": "Wilson JE (2003) Isozymes of mammalian hexokinase: structure, subcellular localization and metabolic function. J Exp Biol 206:2049–2057.",
+    "doi": "10.1242/jeb.00241",
+    "pmid": 12756287
    }
   },
   "hexokinase_glucose_sites": {
@@ -145,6 +211,30 @@
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_trap": {
+   "statement": "En las células del cerebro, la hexocinasa I fosforila la glucosa a glucosa-6-fosfato, que queda atrapada en la célula; eso crea un sumidero que atrae más glucosa.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
+  "hexokinase_red_cell_gene": {
+   "statement": "La hexocinasa de los glóbulos rojos se fabrica a partir de HK1, el gen de la hexocinasa 1, mediante un promotor que solo funciona en los precursores de los glóbulos rojos; una mutación en la parte común del gen afecta tanto a la hexocinasa 1 como a la forma de los glóbulos rojos.",
+   "source": {
+    "citation": "de Vooght KM, van Solinge WW, van Wesel AC, Kersting S, van Wijk R (2009) First mutation in the red blood cell-specific promoter of hexokinase combined with a novel missense mutation causes hexokinase deficiency and mild chronic hemolysis. Haematologica 94:1203–1210.",
+    "doi": "10.3324/haematol.2008.002881",
+    "pmid": 19608687
+   }
+  },
+  "hexokinase_red_cell_glycolysis": {
+   "statement": "Los glóbulos rojos dependen solo de la degradación de la glucosa por glucólisis, sin oxígeno, para fabricar sus fosfatos de alta energía; los defectos hereditarios de las enzimas glucolíticas acortan su supervivencia y causan anemia hemolítica.",
+   "source": {
+    "citation": "van Wijk R, van Solinge WW (2005) The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis. Blood 106:4034–4042.",
+    "doi": "10.1182/blood-2005-04-1622",
+    "pmid": 16051738
    }
   }
  },
@@ -165,14 +255,14 @@
    "view": "front",
    "lod": 0,
    "title": "Una cadena, dos mitades",
-   "text": "La hexocinasa I es una sola cadena larga plegada en dos mitades parecidas, unidas por una única hélice. La mitad de arriba hace la química: un {small-lobe} y un {large-lobe} con una hendidura profunda entre ellos. La {regulatory-half} de abajo tiene el mismo plegamiento, pero en esta enzima se encarga de controlar la actividad."
+   "text": "La hexocinasa I es una sola cadena larga plegada en dos mitades parecidas, unidas por una única hélice. La mitad de arriba hace la química: un {small-lobe} y un {large-lobe} con una hendidura profunda entre ellos. La {regulatory-half} de abajo tiene el mismo plegamiento, pero en esta enzima se encarga de controlar la actividad, así que una sola cadena lleva a la vez la herramienta que atrapa la glucosa y una forma de frenarla."
   },
   {
    "id": "glucose-in-the-cleft",
    "view": "cleft-slice",
    "lod": 0,
    "title": "Glucosa en la hendidura",
-   "text": "Abierta por un corte: una molécula de {glucose} está en el fondo de la hendidura, sujeta por puentes de hidrógeno de ambos lóbulos. El ATP se une a su lado, y la enzima pasa el fosfato terminal del ATP al azúcar. La glucosa-6-fosfato no puede salir de la célula, así que el azúcar queda atrapado allí para la glucólisis.",
+   "text": "Abierta por un corte: una molécula de {glucose} está en el fondo de la hendidura, sujeta por puentes de hidrógeno de ambos lóbulos. El ATP se une a su lado, y la enzima pasa el fosfato terminal del ATP al azúcar. La glucosa-6-fosfato no puede salir de la célula, así que el azúcar queda atrapado allí, listo para la glucólisis o para otros usos.",
    "predict": {
     "question": "Antes de que llegue la glucosa, ¿cómo es esta hendidura?",
     "options": [
@@ -191,7 +281,7 @@
    "view": "cleft-slice",
    "lod": 0,
    "title": "Un freno incorporado",
-   "text": "La hexocinasa I se frena con su propio producto. En este cristal hay una {glucose-6-phosphate} en cada mitad; en la mitad catalítica, su fosfato ocupa el lugar donde se cree que se une el ATP. Así, cuando la glucosa-6-fosfato se acumula en una célula, la hexocinasa I se frena: es la inhibición por producto, una forma sencilla de retroalimentación."
+   "text": "La hexocinasa I se frena con su propio producto. En este cristal hay una {glucose-6-phosphate} en cada mitad; en la mitad catalítica, su fosfato ocupa el lugar donde se cree que se une el ATP. Así, cuando la glucosa-6-fosfato se acumula en una célula, la hexocinasa I se frena: es la inhibición por producto, una forma sencilla de retroalimentación. Así una célula no atrapa glucosa más deprisa de lo que puede usarla."
   }
  ]
 }

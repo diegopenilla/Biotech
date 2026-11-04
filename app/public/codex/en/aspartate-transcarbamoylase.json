@@ -9,7 +9,7 @@
  "id": "aspartate-transcarbamoylase",
  "number": 122,
  "title": "Aspartate transcarbamoylase",
- "subtitle": "An enzyme that slows itself down when the cell has enough of what it helps to make",
+ "subtitle": "The E. coli enzyme that starts making DNA and RNA letters, and slows down when there are enough",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,33 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A growing E. coli bacterium makes its own building blocks for DNA and RNA, the letters its genes are written in. This enzyme does the first step towards three of them: C, T and U. When the finished letters pile up, they slow it down, so the bacterium makes about as many as it uses.",
+   "facts": [
+    "atcase_feedback",
+    "atcase_cooperativity"
+   ]
+  },
+  "points": [
+   {
+    "id": "balance",
+    "text": "Found in 1956, it was one of the first cases of feedback: the end products CTP and UTP slow it. ATP, a letter of the other kind, speeds it up, keeping the two kinds balanced.",
+    "facts": [
+     "atcase_feedback",
+     "atcase_balance"
+    ]
+   },
+   {
+    "id": "still-learning",
+    "text": "It became the textbook example of an enzyme controlled from a distance, pictured as flipping between a slow shape and a fast one. A 2026 study suggests it breathes through many shapes in between.",
+    "facts": [
+     "atcase_balance",
+     "atcase_breathing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "A small rise in aspartate makes this enzyme much faster: its six active sites work as a team.",
   "fact": "atcase_cooperativity"
@@ -119,12 +145,36 @@
   }
  ],
  "facts": {
+  "atcase_balance": {
+   "statement": "E. coli aspartate transcarbamoylase controls the rate of pyrimidine nucleotide synthesis by feedback inhibition, and helps balance the pools of pyrimidine and purine nucleotides because ATP activates it; it has become the textbook example of allosteric control.",
+   "source": {
+    "citation": "Kantrowitz ER (2012) Allostery and cooperativity in Escherichia coli aspartate transcarbamoylase. Arch Biochem Biophys 519:81–90.",
+    "doi": "10.1016/j.abb.2011.10.024",
+    "pmid": 22198283
+   }
+  },
+  "atcase_breathing": {
+   "statement": "Cryo-electron microscopy, X-ray scattering and crystallography suggest that aspartate transcarbamoylase does not simply switch between two shapes but samples a continuum of them: CTP and UTP compress the enzyme and inhibit it, while ATP and GTP expand it and activate it.",
+   "source": {
+    "citation": "Miller RC, Patterson MG, Bhatt N, Pei X, Ando N (2026) Cooperativity in E. coli aspartate transcarbamoylase is tuned by allosteric breathing. Nat Commun 17:4285.",
+    "doi": "10.1038/s41467-026-70909-y",
+    "pmid": 41862478
+   }
+  },
   "atcase_cooperativity": {
    "statement": "E. coli aspartate transcarbamoylase binds its substrate aspartate cooperatively, so a small change in aspartate concentration gives a large change in activity; it is the textbook example of an enzyme that controls a metabolic pathway (pyrimidine nucleotide synthesis) by feedback.",
    "source": {
     "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
     "doi": "10.1021/ar200166p",
     "pmid": 22011033
+   }
+  },
+  "atcase_feedback": {
+   "statement": "E. coli aspartate transcarbamoylase, the first enzyme of the pathway that makes pyrimidine nucleotides, is inhibited by CTP and UTP, the pathway's end products. Yates and Pardee discovered this in 1956; it is feedback inhibition, which matches how much the pathway makes to how much is used to build DNA and RNA. With threonine deaminase, it was one of the first two enzymes whose allosteric properties were described.",
+   "source": {
+    "citation": "Gerhart J (2014) From feedback inhibition to allostery: the enduring example of aspartate transcarbamoylase. FEBS J 281:612–620.",
+    "doi": "10.1111/febs.12483",
+    "pmid": 23953008
    }
   }
  },
@@ -149,7 +199,7 @@
    "view": "side",
    "lod": 0,
    "title": "Twelve chains",
-   "text": "Twelve chains build this enzyme. Two catalytic trimers, the {upper-trimer} and the {lower-trimer}, face each other across a hollow centre. Three pairs of {regulatory-chains} around the middle hold them together. All the chemistry happens in the catalytic chains."
+   "text": "Twelve chains build this enzyme. Two catalytic trimers, the {upper-trimer} and the {lower-trimer}, face each other across a hollow centre. Three pairs of {regulatory-chains} around the middle hold them together. All the chemistry happens in the catalytic chains; the regulatory chains are where the cell's signals arrive."
   },
   {
    "id": "active-sites",
@@ -163,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "A brake far away",
-   "text": "Seen from above, the three pairs of {regulatory-chains} stick out from the {upper-trimer}. With PALA in every site, this crystal shows the busy R state. When a cell has made plenty of pyrimidine nucleotides, one of them, CTP, shifts the enzyme into its slow T state: feedback inhibition.",
+   "text": "Seen from above, the three pairs of {regulatory-chains} stick out from the {upper-trimer}. With PALA in every site, this crystal shows the busy R state. When a cell has made plenty of pyrimidine nucleotides, one of them, CTP, shifts the enzyme into its slow T state: feedback inhibition. That keeps the cell from spending energy on letters it already has.",
    "predict": {
     "question": "CTP, an end product of this pathway, slows the enzyme down. Where do you predict CTP binds?",
     "options": [

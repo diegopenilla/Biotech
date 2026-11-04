@@ -3,7 +3,28 @@
 
 id: hiv-protease
 title: "HIV protease"
-subtitle: "The enzyme HIV needs to cut its proteins into working parts"
+subtitle: "The enzyme HIV needs to make new viruses that work, and a target of HIV medicines"
+why:
+  lead:
+    text: >-
+      HIV, the virus that causes AIDS, makes its proteins joined end to end in
+      long chains. Inside each new virus particle, this protease cuts the
+      chains into working parts. Without those cuts the particle cannot infect
+      new cells, so drugs that block the protease became a way to treat HIV.
+    facts: [hiv_protease_essential, hiv_protease_combination_therapy]
+  points:
+    - id: medicines
+      text: >-
+        In the mid-1990s doctors began treating HIV with combinations of drugs.
+        In nine US clinics, deaths among people with advanced HIV fell by about
+        70% in two years, and adding a protease inhibitor helped further.
+      facts: [hiv_protease_combination_therapy]
+    - id: designed-to-fit
+      text: >-
+        These drugs are a major success of designing medicines from a protein's
+        3D structure: four were approved by 1998. HIV mutates its protease until
+        the drugs fit less well, so chemists keep designing new ones.
+      facts: [hiv_protease_structure_design]
 types: [enzyme, protein-structure]
 wonder:
   text: "This inhibitor was designed to push one particular water molecule out of the enzyme and take its place."
@@ -37,7 +58,8 @@ tour:
       HIV protease is two identical chains, {chain-a} and {chain-b}, of 99 amino
       acids each. Together they build a single active site, a tunnel through the
       middle, and each chain gives it one aspartate: the two
-      {catalytic-aspartates}. In this crystal an {inhibitor} fills the tunnel.
+      {catalytic-aspartates}. The enzyme only works as this pair. In this
+      crystal an {inhibitor} fills the tunnel.
   - id: jammed
     view: tunnel-slice
     lod: 0
@@ -47,7 +69,7 @@ tour:
       and hold it from above, while the {catalytic-aspartates} sit just below.
       Chemists designed this molecule using the enzyme's 3D structure. It fits
       snugly, but it has no peptide bond for the protease to cut, so the enzyme
-      stays jammed.
+      stays jammed and the virus's protein chains stay uncut.
   - id: why-block-it
     view: top
     lod: 0
@@ -55,7 +77,8 @@ tour:
     text: >-
       From above, the {flaps} close over the tunnel like a lid. HIV makes its
       proteins joined end to end in long chains, and this protease cuts them
-      apart. It is the virus's own enzyme, made from the virus's own genes.
+      apart, which the virus needs before it can infect another cell. It is the
+      virus's own enzyme, made from the virus's own genes.
     predict:
       question: "A drug blocks HIV protease. What happens to the virus?"
       options:
@@ -69,4 +92,5 @@ tour:
         particle cannot infect other cells. Researchers showed this by changing
         one amino acid of the protease, aspartate 25, into asparagine: the enzyme
         stopped working, and the particles it made were not infectious. Protease
-        inhibitors are now part of HIV treatment.
+        inhibitors became part of the drug combinations that, from the mid-1990s,
+        sharply cut deaths from AIDS.

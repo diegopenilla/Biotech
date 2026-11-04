@@ -9,7 +9,7 @@
  "id": "chymotrypsin",
  "number": 121,
  "title": "Chymotrypsin",
- "subtitle": "Ein Verdauungsenzym, das im Dünndarm Proteine zerschneidet",
+ "subtitle": "Ein Enzym aus deiner Bauchspeicheldrüse, das die Proteine in deinem Essen in Stücke schneidet",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,39 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bevor dein Körper die Proteine aus deinem Essen nutzen kann, müssen sie in kleine Stücke geschnitten werden. Deine Bauchspeicheldrüse bildet Enzyme, die einen großen Teil dieser Arbeit im Dünndarm erledigen, und Chymotrypsin ist eines davon.",
+   "facts": [
+    "chymotrypsin_pancreatic_enzymes",
+    "chymotrypsin_activation_cascade"
+   ]
+  },
+  "points": [
+   {
+    "id": "switched-on-in-the-gut",
+    "text": "Die Bauchspeicheldrüse schickt es ausgeschaltet los. Im Darm schaltet ein Enzym des Darms selbst Trypsin an, und Trypsin schaltet dann Chymotrypsin an. Kinder, die ohne dieses erste Enzym geboren werden, können Proteine nicht richtig verdauen und wachsen schlecht.",
+    "facts": [
+     "chymotrypsin_activation_cascade"
+    ]
+   },
+   {
+    "id": "pancreatitis",
+    "text": "Werden diese Enzyme stattdessen schon in der Bauchspeicheldrüse aktiv, schädigen sie sie: eine Bauchspeicheldrüsenentzündung (Pankreatitis). Chymotrypsin scheint davor zu schützen. Es baut Trypsin ab, und Mäuse ohne Chymotrypsin bekamen eine schwerere Pankreatitis.",
+    "facts": [
+     "chymotrypsin_pancreatitis",
+     "chymotrypsin_protects_mice"
+    ]
+   },
+   {
+    "id": "family",
+    "text": "Mehr als ein Drittel aller bekannten eiweißspaltenden Enzyme gehört zu seiner Gruppe, den Serinproteasen. Verwandte mit derselben Faltung wie Chymotrypsin verdauen Nahrung, lassen Blut gerinnen und helfen bei der Abwehr von Infektionen.",
+    "facts": [
+     "chymotrypsin_serine_proteases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Sein Schneidwerkzeug sind drei Aminosäuren, die Nummern 57, 102 und 195: weit auseinander in der Sequenz, Seite an Seite, sobald es gefaltet ist.",
   "fact": "chymotrypsin_triad"
@@ -122,6 +154,46 @@
   }
  ],
  "facts": {
+  "chymotrypsin_activation_cascade": {
+   "statement": "Im menschlichen Zwölffingerdarmsaft kommen die eiweißspaltenden Enzyme der Bauchspeicheldrüse als inaktive Vorstufen an und werden in einer Kaskade aktiviert: Die Enteropeptidase des Darms aktiviert Trypsinogen, und Trypsin aktiviert dann Chymotrypsinogen. Kinder, die ohne Enteropeptidase geboren werden, können diese Enzyme nicht aktivieren und haben eine schwere Störung der Eiweißverdauung mit Gedeihstörung.",
+   "source": {
+    "citation": "Freiburghaus AU, Roduner J, Hadorn HB (2021) Activation of human pancreatic proteolytic enzymes: the role of enteropeptidase and trypsin. JPGN Rep 2:e138.",
+    "doi": "10.1097/pg9.0000000000000138",
+    "pmid": 37206452
+   }
+  },
+  "chymotrypsin_pancreatic_enzymes": {
+   "statement": "Eine Hauptaufgabe der Bauchspeicheldrüse ist die Herstellung von Verdauungsenzymen, die sie in den Dünndarm abgibt, um komplexe Nährstoffe zu zerlegen; dazu gehören Proteasen, Lipasen und Amylasen.",
+   "source": {
+    "citation": "Whitcomb DC, Lowe ME (2007) Human pancreatic digestive enzymes. Dig Dis Sci 52:1–17.",
+    "doi": "10.1007/s10620-006-9589-z",
+    "pmid": 17205399
+   }
+  },
+  "chymotrypsin_pancreatitis": {
+   "statement": "Die vorzeitige Aktivierung von Verdauungsenzymen in der Bauchspeicheldrüse wird seit mehr als einem Jahrhundert mit Pankreatitis in Verbindung gebracht; aktives Trypsin führt dort zum Tod der Zellen, die die Enzyme herstellen. Chymotrypsin hilft, versehentlich aktiviertes Trypsin zu beseitigen.",
+   "source": {
+    "citation": "Saluja A, Dudeja V, Dawra R, Sah RP (2019) Early intra-acinar events in pathogenesis of pancreatitis. Gastroenterology 156:1979–1993.",
+    "doi": "10.1053/j.gastro.2019.01.268",
+    "pmid": 30776339
+   }
+  },
+  "chymotrypsin_protects_mice": {
+   "statement": "Mäuse mit ausgeschaltetem Chymotrypsinogen-B1-Gen hatten mehr Trypsinaktivität in der Bauchspeicheldrüse und entwickelten eine schwerere Pankreatitis: Chymotrypsin schützt, indem es Trypsin abbaut.",
+   "source": {
+    "citation": "Jancsó Z, Hegyi E, Sahin-Tóth M (2018) Chymotrypsin reduces the severity of secretagogue-induced pancreatitis in mice. Gastroenterology 155:1017–1021.",
+    "doi": "10.1053/j.gastro.2018.06.041",
+    "pmid": 30076839
+   }
+  },
+  "chymotrypsin_serine_proteases": {
+   "statement": "Mehr als ein Drittel aller bekannten eiweißspaltenden Enzyme sind Serinproteasen. Unter ihnen hat sich die trypsinartige Familie, zu der Chymotrypsin gehört, zu Enzymen für Verdauung, Blutgerinnung, Auflösung von Blutgerinnseln, Entwicklung, Befruchtung, Zelltod und Immunabwehr aufgefächert.",
+   "source": {
+    "citation": "Di Cera E (2009) Serine proteases. IUBMB Life 61:510–515.",
+    "doi": "10.1002/iub.186",
+    "pmid": 19180666
+   }
+  },
   "chymotrypsin_triad": {
    "statement": "Im freien α-Chymotrypsin bildet His57 eine starke Wasserstoffbrücke zu Ser195, wie im Ladungsrelais-System, zu dem auch das vergrabene Asp102 gehört.",
    "source": {
@@ -152,14 +224,14 @@
    "view": "back",
    "lod": 0,
    "title": "Drei Ketten aus einer",
-   "text": "Die Bauchspeicheldrüse bildet Chymotrypsin als eine einzige inaktive Kette, das Chymotrypsinogen. Im Darm schaltet ein erster Schnitt es an, und weitere Schnitte entfernen zwei kurze Stücke. Übrig bleiben die {a-chain}, die {b-chain} und die {c-chain}, noch immer durch Disulfidbrücken verbunden. Weil es erst im Darm aktiv wird, verdaut es nicht die Bauchspeicheldrüse selbst."
+   "text": "Die Bauchspeicheldrüse bildet Chymotrypsin als eine einzige inaktive Kette, das Chymotrypsinogen. Im Darm schaltet ein erster Schnitt, gesetzt von Trypsin, es an, und weitere Schnitte entfernen zwei kurze Stücke. Übrig bleiben die {a-chain}, die {b-chain} und die {c-chain}, noch immer durch Disulfidbrücken verbunden. Weil es erst im Darm aktiv wird, verdaut es nicht die Bauchspeicheldrüse selbst."
   },
   {
    "id": "the-triad",
    "view": "triad-slice",
    "lod": 0,
    "title": "Die katalytische Triade",
-   "text": "Durch das aktive Zentrum aufgeschnitten: {serine-195}, {histidine-57} und {aspartate-102} liegen in einer Reihe, verbunden durch Wasserstoffbrücken. Das Aspartat hält das Histidin an seinem Platz, und das Histidin zieht dem Serin ein Wasserstoffatom ab, sodass der Sauerstoff des Serins die zu spaltende Bindung angreifen kann.",
+   "text": "Durch das aktive Zentrum aufgeschnitten: {serine-195}, {histidine-57} und {aspartate-102} liegen in einer Reihe, verbunden durch Wasserstoffbrücken. Das Aspartat hält das Histidin an seinem Platz, und das Histidin zieht dem Serin ein Wasserstoffatom ab, sodass der Sauerstoff des Serins die zu spaltende Bindung angreifen kann. Jeder Schnitt trennt ein Glied in der Kette eines Nahrungsproteins.",
    "predict": {
     "question": "Das Serin bindet an das Protein, das es gerade schneidet. Was passiert nach einem Schnitt mit dem Chymotrypsin?",
     "options": [
@@ -178,7 +250,7 @@
    "view": "front",
    "lod": 0,
    "title": "Wo es schneidet",
-   "text": "Das aktive Zentrum ist eine Furche an der Oberfläche, mit {serine-195} in der Mitte. Daneben liegt eine tiefe Tasche, in die eine große, ölige Seitenkette passt, etwa die von Phenylalanin oder Tyrosin. Deshalb schneidet Chymotrypsin vor allem direkt hinter diesen Aminosäuren."
+   "text": "Das aktive Zentrum ist eine Furche an der Oberfläche, mit {serine-195} in der Mitte. Daneben liegt eine tiefe Tasche, in die eine große, ölige Seitenkette passt, etwa die von Phenylalanin oder Tyrosin. Deshalb schneidet Chymotrypsin vor allem direkt hinter diesen Aminosäuren. Trypsin, sein Partner aus der Bauchspeicheldrüse, bevorzugt andere Aminosäuren, sodass die beiden Proteine an vielen Stellen schneiden."
   }
  ]
 }

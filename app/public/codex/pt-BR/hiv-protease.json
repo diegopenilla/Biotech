@@ -9,7 +9,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "Protease do HIV",
- "subtitle": "A enzima de que o HIV precisa para cortar suas proteínas em peças funcionais",
+ "subtitle": "A enzima de que o HIV precisa para produzir novos vírus que funcionem, e um alvo dos remédios contra o HIV",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,31 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "O HIV, o vírus que causa a aids, produz suas proteínas emendadas uma atrás da outra em cadeias longas. Dentro de cada nova partícula viral, esta protease corta essas cadeias em peças funcionais. Sem esses cortes, a partícula não consegue infectar novas células; por isso, remédios que bloqueiam a protease se tornaram uma forma de tratar o HIV.",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Em meados dos anos 1990, os médicos começaram a tratar o HIV com combinações de remédios. Em nove clínicas dos EUA, as mortes entre pessoas com HIV avançado caíram cerca de 70% em dois anos, e acrescentar um inibidor de protease ajudou ainda mais.",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "Esses remédios são um grande sucesso do projeto de medicamentos a partir da estrutura 3D de uma proteína: até 1998, quatro já tinham sido aprovados. A protease do HIV sofre mutações até que os remédios se encaixem pior, então os químicos continuam projetando novos.",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este inibidor foi projetado para expulsar da enzima uma molécula de água específica e tomar o lugar dela.",
   "fact": "hiv_protease_cyclic_urea"
@@ -120,6 +144,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "Entre 1.255 pacientes com infecção avançada pelo HIV em nove clínicas dos EUA, as mortes caíram de 29,4 para 8,8 por 100 pessoas-ano entre o início de 1995 e meados de 1997, à medida que a terapia antirretroviral se tornou mais intensa; a terapia combinada trouxe o maior benefício, e a inclusão de um inibidor de protease trouxe benefício extra. A queda nas mortes por aids foi atribuída a essas terapias.",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "Esses inibidores não peptídicos da protease do HIV, do tipo ureia cíclica, foram projetados para que o oxigênio da carbonila da ureia desloque uma molécula de água estrutural importante e imite suas ligações de hidrogênio; estruturas de raios X confirmaram o projeto.",
    "source": {
@@ -137,6 +169,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "Trocar o aspartato 25 da protease do HIV por asparagina eliminou sua atividade; partículas virais feitas com a protease mutante mantinham o precursor Gag sem cortar e não conseguiam infectar células.",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "Os inibidores da protease do HIV-1 são um grande sucesso do planejamento de fármacos baseado na estrutura, com cristalografia, RMN, cálculos computacionais e síntese química: até 1998, quatro já tinham sido aprovados. As mutações na protease selecionadas pelos fármacos reduzem rapidamente a sua potência; por isso, novos inibidores continuam sendo desenvolvidos.",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -161,21 +209,21 @@
    "view": "front",
    "lod": 0,
    "title": "Duas cadeias, um sítio ativo",
-   "text": "A protease do HIV é formada por duas cadeias idênticas, a {chain-a} e a {chain-b}, com 99 aminoácidos cada. Juntas, elas formam um único sítio ativo, um túnel que a atravessa pelo meio, e cada cadeia contribui com um aspartato: os dois {catalytic-aspartates}. Neste cristal, um {inhibitor} preenche o túnel."
+   "text": "A protease do HIV é formada por duas cadeias idênticas, a {chain-a} e a {chain-b}, com 99 aminoácidos cada. Juntas, elas formam um único sítio ativo, um túnel que a atravessa pelo meio, e cada cadeia contribui com um aspartato: os dois {catalytic-aspartates}. A enzima só funciona como esse par. Neste cristal, um {inhibitor} preenche o túnel."
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "Emperrada",
-   "text": "Aberta por um corte através do túnel: as duas {flaps} se dobram sobre o {inhibitor} e o seguram por cima, enquanto os {catalytic-aspartates} ficam logo abaixo. Químicos projetaram esta molécula usando a estrutura 3D da enzima. Ela se encaixa bem, mas não tem nenhuma ligação peptídica que a protease possa cortar, então a enzima fica emperrada."
+   "text": "Aberta por um corte através do túnel: as duas {flaps} se dobram sobre o {inhibitor} e o seguram por cima, enquanto os {catalytic-aspartates} ficam logo abaixo. Químicos projetaram esta molécula usando a estrutura 3D da enzima. Ela se encaixa bem, mas não tem nenhuma ligação peptídica que a protease possa cortar, então a enzima fica emperrada e as cadeias de proteína do vírus continuam sem cortar."
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "Por que bloqueá-la?",
-   "text": "Vistas de cima, as {flaps} fecham o túnel como uma tampa. O HIV produz suas proteínas emendadas uma atrás da outra em cadeias longas, e esta protease as separa, cortando-as. É uma enzima do próprio vírus, feita a partir dos genes do próprio vírus.",
+   "text": "Vistas de cima, as {flaps} fecham o túnel como uma tampa. O HIV produz suas proteínas emendadas uma atrás da outra em cadeias longas, e esta protease as separa, cortando-as, algo de que o vírus precisa antes de poder infectar outra célula. É uma enzima do próprio vírus, feita a partir dos genes do próprio vírus.",
    "predict": {
     "question": "Um medicamento bloqueia a protease do HIV. O que acontece com o vírus?",
     "options": [
@@ -185,7 +233,7 @@
      "Nada: medicamentos não conseguem frear um vírus"
     ],
     "answer": 1,
-    "reveal": "Ficam imaturas. Se as longas cadeias de proteína não são cortadas, uma nova partícula viral não consegue infectar outras células. Pesquisadores mostraram isso trocando um único aminoácido da protease, o aspartato 25, por asparagina: a enzima parou de funcionar, e as partículas produzidas não eram infecciosas. Hoje, os inibidores de protease fazem parte do tratamento do HIV.",
+    "reveal": "Ficam imaturas. Se as longas cadeias de proteína não são cortadas, uma nova partícula viral não consegue infectar outras células. Pesquisadores mostraram isso trocando um único aminoácido da protease, o aspartato 25, por asparagina: a enzima parou de funcionar, e as partículas produzidas não eram infecciosas. Os inibidores de protease passaram a fazer parte das combinações de remédios que, a partir de meados dos anos 1990, reduziram muito as mortes por aids.",
     "key": "4d3a4a4788e5"
    }
   }

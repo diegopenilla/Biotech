@@ -9,7 +9,7 @@
  "id": "aspartate-transcarbamoylase",
  "number": 122,
  "title": "Aspartat-Transcarbamoylase",
- "subtitle": "Ein Enzym, das sich selbst bremst, wenn die Zelle genug von dem hat, was es herstellen hilft",
+ "subtitle": "Das Enzym von E. coli, das mit der Herstellung von DNA- und RNA-Buchstaben beginnt und langsamer wird, wenn es genug davon gibt",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,33 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Ein wachsendes E.-coli-Bakterium stellt die Bausteine seiner DNA und RNA selbst her, die Buchstaben, in denen seine Gene geschrieben sind. Dieses Enzym macht den ersten Schritt zu dreien davon: C, T und U. Häufen sich die fertigen Buchstaben an, bremsen sie es, sodass das Bakterium etwa so viele herstellt, wie es verbraucht.",
+   "facts": [
+    "atcase_feedback",
+    "atcase_cooperativity"
+   ]
+  },
+  "points": [
+   {
+    "id": "balance",
+    "text": "1956 entdeckt, war dies einer der ersten Fälle von Rückkopplung: Die Endprodukte CTP und UTP bremsen das Enzym. ATP, ein Buchstabe der anderen Sorte, beschleunigt es und hält so beide Sorten im Gleichgewicht.",
+    "facts": [
+     "atcase_feedback",
+     "atcase_balance"
+    ]
+   },
+   {
+    "id": "still-learning",
+    "text": "Es wurde zum Lehrbuchbeispiel für ein Enzym, das aus der Ferne gesteuert wird, und man stellte es sich als Schalter zwischen einer langsamen und einer schnellen Form vor. Eine Studie von 2026 deutet darauf hin, dass es durch viele Formen dazwischen atmet.",
+    "facts": [
+     "atcase_balance",
+     "atcase_breathing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ein wenig mehr Aspartat macht dieses Enzym viel schneller: Seine sechs aktiven Zentren arbeiten im Team.",
   "fact": "atcase_cooperativity"
@@ -119,12 +145,36 @@
   }
  ],
  "facts": {
+  "atcase_balance": {
+   "statement": "Die Aspartat-Transcarbamoylase von E. coli steuert die Geschwindigkeit der Pyrimidin-Nukleotid-Synthese durch Rückkopplungshemmung und hilft, die Vorräte an Pyrimidin- und Purin-Nukleotiden im Gleichgewicht zu halten, weil ATP sie aktiviert; sie ist zum Lehrbuchbeispiel für allosterische Regulation geworden.",
+   "source": {
+    "citation": "Kantrowitz ER (2012) Allostery and cooperativity in Escherichia coli aspartate transcarbamoylase. Arch Biochem Biophys 519:81–90.",
+    "doi": "10.1016/j.abb.2011.10.024",
+    "pmid": 22198283
+   }
+  },
+  "atcase_breathing": {
+   "statement": "Kryo-Elektronenmikroskopie, Röntgenstreuung und Kristallographie deuten darauf hin, dass die Aspartat-Transcarbamoylase nicht einfach zwischen zwei Formen wechselt, sondern ein Kontinuum von Formen durchläuft: CTP und UTP drücken das Enzym zusammen und hemmen es, ATP und GTP weiten es und aktivieren es.",
+   "source": {
+    "citation": "Miller RC, Patterson MG, Bhatt N, Pei X, Ando N (2026) Cooperativity in E. coli aspartate transcarbamoylase is tuned by allosteric breathing. Nat Commun 17:4285.",
+    "doi": "10.1038/s41467-026-70909-y",
+    "pmid": 41862478
+   }
+  },
   "atcase_cooperativity": {
    "statement": "Die Aspartat-Transcarbamoylase von E. coli bindet ihr Substrat Aspartat kooperativ, sodass eine kleine Änderung der Aspartatkonzentration eine große Änderung der Aktivität bewirkt; sie ist das Lehrbuchbeispiel für ein Enzym, das einen Stoffwechselweg (die Synthese der Pyrimidin-Nukleotide) durch Rückkopplung steuert.",
    "source": {
     "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
     "doi": "10.1021/ar200166p",
     "pmid": 22011033
+   }
+  },
+  "atcase_feedback": {
+   "statement": "Die Aspartat-Transcarbamoylase von E. coli, das erste Enzym des Stoffwechselwegs, der Pyrimidin-Nukleotide herstellt, wird von CTP und UTP gehemmt, den Endprodukten dieses Wegs. Yates und Pardee entdeckten das 1956; es ist Rückkopplungshemmung, die die Produktion des Wegs an den Verbrauch für den Aufbau von DNA und RNA anpasst. Zusammen mit der Threonin-Desaminase war sie eines der beiden ersten Enzyme, deren allosterische Eigenschaften beschrieben wurden.",
+   "source": {
+    "citation": "Gerhart J (2014) From feedback inhibition to allostery: the enduring example of aspartate transcarbamoylase. FEBS J 281:612–620.",
+    "doi": "10.1111/febs.12483",
+    "pmid": 23953008
    }
   }
  },
@@ -149,7 +199,7 @@
    "view": "side",
    "lod": 0,
    "title": "Zwölf Ketten",
-   "text": "Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt."
+   "text": "Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt; an den regulatorischen Ketten kommen die Signale der Zelle an."
   },
   {
    "id": "active-sites",
@@ -163,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Eine Bremse in der Ferne",
-   "text": "Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung.",
+   "text": "Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung. So verschwendet die Zelle keine Energie für Buchstaben, die sie schon hat.",
    "predict": {
     "question": "CTP, ein Endprodukt dieses Stoffwechselwegs, bremst das Enzym. Wo bindet CTP deiner Vorhersage nach?",
     "options": [

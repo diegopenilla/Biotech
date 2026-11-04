@@ -3,7 +3,34 @@
 
 id: chymotrypsin
 title: "Chymotrypsin"
-subtitle: "A digestive enzyme that cuts proteins apart in your small intestine"
+subtitle: "An enzyme from your pancreas that cuts the proteins you eat into pieces"
+why:
+  lead:
+    text: >-
+      Before your body can use the proteins in your food, they have to be cut
+      into small pieces. Your pancreas makes enzymes that do much of that
+      cutting in your small intestine, and chymotrypsin is one of them.
+    facts: [chymotrypsin_pancreatic_enzymes, chymotrypsin_activation_cascade]
+  points:
+    - id: switched-on-in-the-gut
+      text: >-
+        The pancreas sends it out switched off. In the gut, an enzyme from the
+        intestine switches on trypsin, which switches on chymotrypsin. Children
+        born without that first enzyme cannot digest protein properly and grow
+        poorly.
+      facts: [chymotrypsin_activation_cascade]
+    - id: pancreatitis
+      text: >-
+        If these enzymes switch on inside the pancreas instead, they injure it:
+        pancreatitis. Chymotrypsin seems to help guard against this. It breaks
+        down trypsin, and mice without chymotrypsin got worse pancreatitis.
+      facts: [chymotrypsin_pancreatitis, chymotrypsin_protects_mice]
+    - id: family
+      text: >-
+        Over a third of all known protein-cutting enzymes belong to its group,
+        the serine proteases. Relatives built on the same fold as chymotrypsin
+        digest food, clot blood and help fight infection.
+      facts: [chymotrypsin_serine_proteases]
 types: [enzyme, protein-structure]
 wonder:
   text: "Its cutting tool is three amino acids, numbers 57, 102 and 195: far apart in its sequence, side by side once it folds."
@@ -35,10 +62,10 @@ tour:
     title: "Three chains from one"
     text: >-
       The pancreas makes chymotrypsin as one inactive chain, chymotrypsinogen.
-      In the gut, a first cut switches it on, and later cuts remove two short
-      pieces. That leaves the {a-chain}, the {b-chain} and the {c-chain}, still
-      tied together by disulfide bonds. Being inactive until it reaches the gut
-      keeps it from digesting the pancreas itself.
+      In the gut, a first cut, made by trypsin, switches it on, and later cuts
+      remove two short pieces. That leaves the {a-chain}, the {b-chain} and the
+      {c-chain}, still tied together by disulfide bonds. Being inactive until it
+      reaches the gut keeps it from digesting the pancreas itself.
   - id: the-triad
     view: triad-slice
     lod: 0
@@ -47,7 +74,8 @@ tour:
       Sliced through the active site: {serine-195}, {histidine-57} and
       {aspartate-102} line up, linked by hydrogen bonds. The aspartate holds the
       histidine in place, and the histidine pulls a hydrogen off the serine, so
-      the serine's oxygen can attack the bond to be cut.
+      the serine's oxygen can attack the bond to be cut. Each cut breaks one
+      link in a food protein's chain.
     predict:
       question: "The serine bonds to the protein it is cutting. After one cut, what happens to chymotrypsin?"
       options:
@@ -69,4 +97,5 @@ tour:
       The active site is a groove on the surface, with {serine-195} at its
       centre. Beside it lies a deep pocket that fits a big, oily side chain,
       such as phenylalanine's or tyrosine's, so chymotrypsin cuts mainly just
-      after those amino acids.
+      after those amino acids. Trypsin, its partner from the pancreas, prefers
+      other amino acids, so between them they cut proteins in many places.

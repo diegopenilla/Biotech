@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.medicines.text",
+   "why.points.designed-to-fit.text",
    "wonder.text",
    "types.enzyme.label",
    "types.protein-structure.label",
@@ -41,8 +44,11 @@
    "tour.why-block-it.predict.options.2",
    "tour.why-block-it.predict.options.3",
    "tour.why-block-it.predict.reveal",
+   "facts.hiv_protease_combination_therapy.statement",
    "facts.hiv_protease_cyclic_urea.statement",
    "facts.hiv_protease_dimer.statement",
+   "facts.hiv_protease_essential.statement",
+   "facts.hiv_protease_structure_design.statement",
    "related.chymotrypsin.title",
    "related.aspartate-transcarbamoylase.title",
    "related.ribosome.title"
@@ -51,7 +57,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "⦃HÍV pŕóţéášé~~~~~⦄",
- "subtitle": "⦃Ţhé éñzýmé HÍV ñéédš ţó çúţ íţš pŕóţéíñš íñţó wóŕkíñg páŕţš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé HÍV ñéédš ţó máké ñéw víŕúšéš ţháţ wóŕk, áñd á ţáŕgéţ óf HÍV médíçíñéš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "enzyme",
@@ -62,7 +68,31 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃HÍV, ţhé víŕúš ţháţ çáúšéš ÁÍDŠ, mákéš íţš pŕóţéíñš jóíñéd éñd ţó éñd íñ lóñg çháíñš. Íñšídé éáçh ñéw víŕúš páŕţíçlé, ţhíš pŕóţéášé çúţš ţhé çháíñš íñţó wóŕkíñg páŕţš. Wíţhóúţ ţhóšé çúţš ţhé páŕţíçlé çáññóţ íñféçţ ñéw çéllš, šó dŕúgš ţháţ blóçk ţhé pŕóţéášé béçámé á wáý ţó ţŕéáţ HÍV.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "⦃Íñ ţhé míd-1990š dóçţóŕš bégáñ ţŕéáţíñg HÍV wíţh çómbíñáţíóñš óf dŕúgš. Íñ ñíñé ÚŠ çlíñíçš, déáţhš ámóñg péóplé wíţh ádváñçéd HÍV féll bý ábóúţ 70% íñ ţwó ýéáŕš, áñd áddíñg á pŕóţéášé íñhíbíţóŕ hélpéd fúŕţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "⦃Ţhéšé dŕúgš áŕé á májóŕ šúççéšš óf déšígñíñg médíçíñéš fŕóm á pŕóţéíñ'š 3D šţŕúçţúŕé: fóúŕ wéŕé áppŕóvéd bý 1998. HÍV múţáţéš íţš pŕóţéášé úñţíl ţhé dŕúgš fíţ léšš wéll, šó çhémíšţš kéép déšígñíñg ñéw óñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš íñhíbíţóŕ wáš déšígñéd ţó púšh óñé páŕţíçúláŕ wáţéŕ móléçúlé óúţ óf ţhé éñzýmé áñd ţáké íţš pláçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "hiv_protease_cyclic_urea"
@@ -162,6 +192,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "⦃Ámóñg 1,255 páţíéñţš wíţh ádváñçéd HÍV íñféçţíóñ áţ ñíñé ÚŠ çlíñíçš, déáţhš féll fŕóm 29.4 ţó 8.8 péŕ 100 péŕšóñ-ýéáŕš béţwééñ éáŕlý 1995 áñd míd-1997 áš áñţíŕéţŕóvíŕál ţhéŕápý béçámé móŕé íñţéñšívé; çómbíñáţíóñ ţhéŕápý bŕóúghţ ţhé móšţ béñéfíţ, áñd íñçlúdíñg á pŕóţéášé íñhíbíţóŕ áddéd fúŕţhéŕ béñéfíţ. Ţhé déçlíñé íñ ÁÍDŠ déáţhš wáš áţţŕíbúţéd ţó ţhéšé ţhéŕápíéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "⦃Ţhéšé ñóñpépţídé çýçlíç-úŕéá íñhíbíţóŕš óf HÍV pŕóţéášé wéŕé déšígñéd šó ţháţ ţhé úŕéá'š çáŕbóñýl óxýgéñ díšpláçéš á kéý šţŕúçţúŕál wáţéŕ móléçúlé áñd mímíçš íţš hýdŕógéñ bóñdš; X-ŕáý šţŕúçţúŕéš çóñfíŕméd ţhé déšígñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -179,6 +217,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "⦃Ŕépláçíñg ášpáŕţáţé 25 óf HÍV pŕóţéášé wíţh ášpáŕágíñé ábólíšhéd íţš áçţívíţý; víŕúš páŕţíçléš mádé wíţh ţhé múţáñţ pŕóţéášé képţ ţhéíŕ úñçúţ Gág pŕéçúŕšóŕ áñd çóúld ñóţ íñféçţ çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "⦃HÍV-1 pŕóţéášé íñhíbíţóŕš áŕé á májóŕ šúççéšš óf šţŕúçţúŕé-áššíšţéd dŕúg déšígñ, úšíñg çŕýšţállógŕáphý, ÑMŔ, çómpúţáţíóñ áñd çhémíçál šýñţhéšíš: fóúŕ dŕúgš wéŕé áppŕóvéd bý 1998. Múţáţíóñš íñ ţhé pŕóţéášé ţháţ ţhé dŕúgš šéléçţ fóŕ qúíçklý ŕédúçé ţhéíŕ póţéñçý, šó ñéw íñhíbíţóŕš kéép béíñg dévélópéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -203,21 +257,21 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Ţwó çháíñš, óñé áçţívé šíţé~~~~~~~~~~~⦄",
-   "text": "⦃HÍV pŕóţéášé íš ţwó ídéñţíçál çháíñš, {chain-a} áñd {chain-b}, óf 99 ámíñó áçídš éáçh. Ţógéţhéŕ ţhéý búíld á šíñglé áçţívé šíţé, á ţúññél ţhŕóúgh ţhé míddlé, áñd éáçh çháíñ gívéš íţ óñé ášpáŕţáţé: ţhé ţwó {catalytic-aspartates}. Íñ ţhíš çŕýšţál áñ {inhibitor} fíllš ţhé ţúññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃HÍV pŕóţéášé íš ţwó ídéñţíçál çháíñš, {chain-a} áñd {chain-b}, óf 99 ámíñó áçídš éáçh. Ţógéţhéŕ ţhéý búíld á šíñglé áçţívé šíţé, á ţúññél ţhŕóúgh ţhé míddlé, áñd éáçh çháíñ gívéš íţ óñé ášpáŕţáţé: ţhé ţwó {catalytic-aspartates}. Ţhé éñzýmé óñlý wóŕkš áš ţhíš páíŕ. Íñ ţhíš çŕýšţál áñ {inhibitor} fíllš ţhé ţúññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "⦃Jámméd šhúţ~~~~~⦄",
-   "text": "⦃Šlíçéd áçŕóšš ţhé ţúññél: ţhé ţwó {flaps} fóld dówñ óvéŕ ţhé {inhibitor} áñd hóld íţ fŕóm ábóvé, whílé ţhé {catalytic-aspartates} šíţ júšţ bélów. Çhémíšţš déšígñéd ţhíš móléçúlé úšíñg ţhé éñzýmé'š 3D šţŕúçţúŕé. Íţ fíţš šñúglý, búţ íţ háš ñó pépţídé bóñd fóŕ ţhé pŕóţéášé ţó çúţ, šó ţhé éñzýmé šţáýš jámméd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd áçŕóšš ţhé ţúññél: ţhé ţwó {flaps} fóld dówñ óvéŕ ţhé {inhibitor} áñd hóld íţ fŕóm ábóvé, whílé ţhé {catalytic-aspartates} šíţ júšţ bélów. Çhémíšţš déšígñéd ţhíš móléçúlé úšíñg ţhé éñzýmé'š 3D šţŕúçţúŕé. Íţ fíţš šñúglý, búţ íţ háš ñó pépţídé bóñd fóŕ ţhé pŕóţéášé ţó çúţ, šó ţhé éñzýmé šţáýš jámméd áñd ţhé víŕúš'š pŕóţéíñ çháíñš šţáý úñçúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "⦃Whý blóçk íţ?~~~~~~⦄",
-   "text": "⦃Fŕóm ábóvé, ţhé {flaps} çlóšé óvéŕ ţhé ţúññél líké á líd. HÍV mákéš íţš pŕóţéíñš jóíñéd éñd ţó éñd íñ lóñg çháíñš, áñd ţhíš pŕóţéášé çúţš ţhém ápáŕţ. Íţ íš ţhé víŕúš'š ówñ éñzýmé, mádé fŕóm ţhé víŕúš'š ówñ géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Fŕóm ábóvé, ţhé {flaps} çlóšé óvéŕ ţhé ţúññél líké á líd. HÍV mákéš íţš pŕóţéíñš jóíñéd éñd ţó éñd íñ lóñg çháíñš, áñd ţhíš pŕóţéášé çúţš ţhém ápáŕţ, whíçh ţhé víŕúš ñéédš béfóŕé íţ çáñ íñféçţ áñóţhéŕ çéll. Íţ íš ţhé víŕúš'š ówñ éñzýmé, mádé fŕóm ţhé víŕúš'š ówñ géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Á dŕúg blóçkš HÍV pŕóţéášé. Wháţ háppéñš ţó ţhé víŕúš?~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -227,7 +281,7 @@
      "⦃Ñóţhíñg: dŕúgš çáññóţ šlów dówñ á víŕúš~~~~~~~~~~~~~~~~⦄"
     ],
     "answer": 1,
-    "reveal": "⦃Ţhéý šţáý ímmáţúŕé. Wíţh íţš lóñg pŕóţéíñ çháíñš léfţ úñçúţ, á ñéw víŕúš páŕţíçlé çáññóţ íñféçţ óţhéŕ çéllš. Ŕéšéáŕçhéŕš šhówéd ţhíš bý çháñgíñg óñé ámíñó áçíd óf ţhé pŕóţéášé, ášpáŕţáţé 25, íñţó ášpáŕágíñé: ţhé éñzýmé šţóppéd wóŕkíñg, áñd ţhé páŕţíçléš íţ mádé wéŕé ñóţ íñféçţíóúš. Pŕóţéášé íñhíbíţóŕš áŕé ñów páŕţ óf HÍV ţŕéáţméñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "reveal": "⦃Ţhéý šţáý ímmáţúŕé. Wíţh íţš lóñg pŕóţéíñ çháíñš léfţ úñçúţ, á ñéw víŕúš páŕţíçlé çáññóţ íñféçţ óţhéŕ çéllš. Ŕéšéáŕçhéŕš šhówéd ţhíš bý çháñgíñg óñé ámíñó áçíd óf ţhé pŕóţéášé, ášpáŕţáţé 25, íñţó ášpáŕágíñé: ţhé éñzýmé šţóppéd wóŕkíñg, áñd ţhé páŕţíçléš íţ mádé wéŕé ñóţ íñféçţíóúš. Pŕóţéášé íñhíbíţóŕš béçámé páŕţ óf ţhé dŕúg çómbíñáţíóñš ţháţ, fŕóm ţhé míd-1990š, šháŕplý çúţ déáţhš fŕóm ÁÍDŠ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "key": "4d3a4a4788e5"
    }
   }

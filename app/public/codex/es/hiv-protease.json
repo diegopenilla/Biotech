@@ -9,7 +9,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "Proteasa del VIH",
- "subtitle": "La enzima que el VIH necesita para cortar sus proteínas en piezas útiles",
+ "subtitle": "La enzima que el VIH necesita para fabricar virus nuevos que funcionen, y un blanco de los medicamentos contra el VIH",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,31 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "El VIH, el virus que causa el sida, fabrica sus proteínas unidas una tras otra en largas cadenas. Dentro de cada partícula de virus nueva, esta proteasa corta esas cadenas en piezas útiles. Sin esos cortes, la partícula no puede infectar células nuevas, así que los fármacos que bloquean la proteasa se convirtieron en una forma de tratar el VIH.",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "A mediados de los años noventa, los médicos empezaron a tratar el VIH con combinaciones de fármacos. En nueve clínicas de EE. UU., las muertes entre personas con VIH avanzado bajaron alrededor de un 70 % en dos años, y añadir un inhibidor de la proteasa ayudó todavía más.",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "Estos fármacos son un gran éxito del diseño de medicamentos a partir de la estructura 3D de una proteína: en 1998 ya se habían aprobado cuatro. El VIH muta su proteasa hasta que los fármacos encajan peor, así que los químicos siguen diseñando otros nuevos.",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este inhibidor se diseñó para expulsar de la enzima una molécula de agua concreta y ocupar su lugar.",
   "fact": "hiv_protease_cyclic_urea"
@@ -120,6 +144,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "Entre 1255 pacientes con infección avanzada por el VIH en nueve clínicas de EE. UU., las muertes bajaron de 29,4 a 8,8 por cada 100 personas-año entre comienzos de 1995 y mediados de 1997, a medida que el tratamiento antirretroviral se hizo más intenso; el tratamiento combinado aportó el mayor beneficio, y la inclusión de un inhibidor de la proteasa añadió aún más. La caída de las muertes por sida se atribuyó a estos tratamientos.",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "Estos inhibidores no peptídicos de la proteasa del VIH, de tipo urea cíclica, se diseñaron para que el oxígeno del carbonilo de la urea desplace una molécula de agua estructural clave e imite sus puentes de hidrógeno; las estructuras de rayos X confirmaron el diseño.",
    "source": {
@@ -137,6 +169,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "Cambiar el aspartato 25 de la proteasa del VIH por asparagina anuló su actividad; las partículas virales hechas con la proteasa mutante conservaban su precursor Gag sin cortar y no podían infectar células.",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "Los inhibidores de la proteasa del VIH-1 son un gran éxito del diseño de fármacos asistido por la estructura, con cristalografía, RMN, cálculos por ordenador y síntesis química: en 1998 ya se habían aprobado cuatro. Las mutaciones de la proteasa que seleccionan los fármacos reducen rápidamente su potencia, así que se siguen desarrollando inhibidores nuevos.",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -161,21 +209,21 @@
    "view": "front",
    "lod": 0,
    "title": "Dos cadenas, un sitio activo",
-   "text": "La proteasa del VIH son dos cadenas idénticas, la {chain-a} y la {chain-b}, de 99 aminoácidos cada una. Juntas forman un único sitio activo, un túnel que la atraviesa por el medio, y cada cadena aporta un aspartato: los dos {catalytic-aspartates}. En este cristal, un {inhibitor} llena el túnel."
+   "text": "La proteasa del VIH son dos cadenas idénticas, la {chain-a} y la {chain-b}, de 99 aminoácidos cada una. Juntas forman un único sitio activo, un túnel que la atraviesa por el medio, y cada cadena aporta un aspartato: los dos {catalytic-aspartates}. La enzima solo funciona como pareja. En este cristal, un {inhibitor} llena el túnel."
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "Atascada",
-   "text": "Abierta por un corte a través del túnel: las dos {flaps} se pliegan sobre el {inhibitor} y lo sujetan desde arriba, mientras los {catalytic-aspartates} quedan justo debajo. Unos químicos diseñaron esta molécula a partir de la estructura 3D de la enzima. Encaja muy bien, pero no tiene ningún enlace peptídico que la proteasa pueda cortar, así que la enzima queda atascada."
+   "text": "Abierta por un corte a través del túnel: las dos {flaps} se pliegan sobre el {inhibitor} y lo sujetan desde arriba, mientras los {catalytic-aspartates} quedan justo debajo. Unos químicos diseñaron esta molécula a partir de la estructura 3D de la enzima. Encaja muy bien, pero no tiene ningún enlace peptídico que la proteasa pueda cortar, así que la enzima queda atascada y las cadenas de proteína del virus se quedan sin cortar."
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "¿Por qué bloquearla?",
-   "text": "Desde arriba, las {flaps} cierran el túnel como una tapa. El VIH fabrica sus proteínas unidas una tras otra en largas cadenas, y esta proteasa las separa cortándolas. Es una enzima del propio virus, fabricada a partir de sus propios genes.",
+   "text": "Desde arriba, las {flaps} cierran el túnel como una tapa. El VIH fabrica sus proteínas unidas una tras otra en largas cadenas, y esta proteasa las separa cortándolas, algo que el virus necesita antes de poder infectar otra célula. Es una enzima del propio virus, fabricada a partir de sus propios genes.",
    "predict": {
     "question": "Un fármaco bloquea la proteasa del VIH. ¿Qué le pasa al virus?",
     "options": [
@@ -185,7 +233,7 @@
      "Nada: los fármacos no pueden frenar a un virus"
     ],
     "answer": 1,
-    "reveal": "Quedan inmaduras. Si sus largas cadenas de proteína no se cortan, una partícula nueva no puede infectar otras células. Unos investigadores lo demostraron cambiando un solo aminoácido de la proteasa, el aspartato 25, por asparagina: la enzima dejó de funcionar y las partículas que se formaban no eran infecciosas. Hoy los inhibidores de la proteasa forman parte del tratamiento contra el VIH.",
+    "reveal": "Quedan inmaduras. Si sus largas cadenas de proteína no se cortan, una partícula nueva no puede infectar otras células. Unos investigadores lo demostraron cambiando un solo aminoácido de la proteasa, el aspartato 25, por asparagina: la enzima dejó de funcionar y las partículas que se formaban no eran infecciosas. Los inhibidores de la proteasa pasaron a formar parte de las combinaciones de fármacos que, desde mediados de los años noventa, redujeron mucho las muertes por sida.",
     "key": "4d3a4a4788e5"
    }
   }

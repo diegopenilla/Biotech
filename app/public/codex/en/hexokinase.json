@@ -9,7 +9,7 @@
  "id": "hexokinase",
  "number": 120,
  "title": "Hexokinase",
- "subtitle": "The first enzyme of glycolysis: it puts a phosphate on glucose",
+ "subtitle": "The enzyme that traps sugar inside your cells so they can use it",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,41 @@
    "label": "Energy"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Glucose, the sugar your blood carries, is fuel for your cells. The first thing a cell usually does with it is hand it to a hexokinase, which adds a phosphate. That traps the sugar inside the cell and draws more glucose in.",
+   "facts": [
+    "hexokinase_first_step",
+    "hexokinase_glucose_trap"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Your brain is about 2% of your weight but uses about 20% of the energy your body gets from glucose. In brain cells, hexokinase I, the form shown here, takes the first step.",
+    "facts": [
+     "hexokinase_brain_glucose",
+     "hexokinase_glucose_trap"
+    ]
+   },
+   {
+    "id": "red-blood-cells",
+    "text": "Red blood cells get all their energy by breaking down glucose. A rare inherited fault in their hexokinase, made from the same gene as this brain enzyme, shortens their lives and can cause severe anaemia.",
+    "facts": [
+     "hexokinase_red_cell_glycolysis",
+     "hexokinase_red_cell_gene",
+     "hexokinase_deficiency"
+    ]
+   },
+   {
+    "id": "pet-scans",
+    "text": "PET scans use FDG, a radioactive glucose look-alike that cells trap the same way. Many tumours, which use glucose fast, light up, but every cell takes some, so a bright spot is not always cancer.",
+    "facts": [
+     "hexokinase_fdg_pet"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "In your brain, this enzyme sets the pace at which glucose is broken down for energy.",
   "fact": "hexokinase_brain_pacemaker"
@@ -128,12 +162,44 @@
   }
  ],
  "facts": {
+  "hexokinase_brain_glucose": {
+   "statement": "The human brain is about 2% of body weight but consumes about 20% of glucose-derived energy, making it the body's main consumer of glucose.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
   "hexokinase_brain_pacemaker": {
    "statement": "Hexokinase I is the pacemaker of glycolysis in brain tissue, and its product, glucose 6-phosphate, inhibits it potently.",
    "source": {
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_deficiency": {
+   "statement": "Hexokinase deficiency is a rare inherited (autosomal recessive) disease whose main sign is severe destruction of red blood cells (hemolysis).",
+   "source": {
+    "citation": "van Wijk R, Rijksen G, Huizinga EG, Nieuwenhuis HK, van Solinge WW (2003) HK Utrecht: missense mutation in the active site of human hexokinase associated with hexokinase deficiency and severe nonspherocytic hemolytic anemia. Blood 101:345–347.",
+    "doi": "10.1182/blood-2002-06-1851",
+    "pmid": 12393545
+   }
+  },
+  "hexokinase_fdg_pet": {
+   "statement": "Tumours take up FDG (fluorine-18 deoxyglucose), the tracer of PET scans, because of their high glycolysis: FDG is phosphorylated and trapped inside cells, helped by highly active hexokinase bound to tumour mitochondria. Because all living cells need glucose, FDG uptake is not specific to tumours.",
+   "source": {
+    "citation": "Pauwels EK, Ribeiro MJ, Stoot JH, McCready VR, Bourguignon M, Mazière B (1998) FDG accumulation and tumor biology. Nucl Med Biol 25:317–322.",
+    "doi": "10.1016/s0969-8051(97)00226-6",
+    "pmid": 9639291
+   }
+  },
+  "hexokinase_first_step": {
+   "statement": "In mammals, the first step in using glucose is usually its phosphorylation by hexokinase; the glucose 6-phosphate made can then enter one of several pathways, such as glycolysis for energy, glycogen synthesis or the pentose phosphate pathway.",
+   "source": {
+    "citation": "Wilson JE (2003) Isozymes of mammalian hexokinase: structure, subcellular localization and metabolic function. J Exp Biol 206:2049–2057.",
+    "doi": "10.1242/jeb.00241",
+    "pmid": 12756287
    }
   },
   "hexokinase_glucose_sites": {
@@ -145,6 +211,30 @@
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_trap": {
+   "statement": "Inside brain cells, hexokinase I phosphorylates glucose to glucose 6-phosphate, trapping it in the cell and creating a sink that draws more glucose in.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
+  "hexokinase_red_cell_gene": {
+   "statement": "Red blood cell hexokinase is made from HK1, the hexokinase 1 gene, using a promoter that works only in red-cell precursors; a mutation in the shared part of the gene affects both hexokinase 1 and the red-cell form.",
+   "source": {
+    "citation": "de Vooght KM, van Solinge WW, van Wesel AC, Kersting S, van Wijk R (2009) First mutation in the red blood cell-specific promoter of hexokinase combined with a novel missense mutation causes hexokinase deficiency and mild chronic hemolysis. Haematologica 94:1203–1210.",
+    "doi": "10.3324/haematol.2008.002881",
+    "pmid": 19608687
+   }
+  },
+  "hexokinase_red_cell_glycolysis": {
+   "statement": "Red blood cells depend solely on breaking down glucose by glycolysis, without oxygen, to make their high-energy phosphates; inherited faults in glycolytic enzymes shorten their survival and cause hemolytic anaemia.",
+   "source": {
+    "citation": "van Wijk R, van Solinge WW (2005) The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis. Blood 106:4034–4042.",
+    "doi": "10.1182/blood-2005-04-1622",
+    "pmid": 16051738
    }
   }
  },
@@ -165,14 +255,14 @@
    "view": "front",
    "lod": 0,
    "title": "One chain, two halves",
-   "text": "Hexokinase I is one long chain folded into two similar halves, joined by a single helix. The top half does the chemistry: a {small-lobe} and a {large-lobe} with a deep cleft between them. The {regulatory-half} below has the same fold, but in this enzyme it controls the activity instead."
+   "text": "Hexokinase I is one long chain folded into two similar halves, joined by a single helix. The top half does the chemistry: a {small-lobe} and a {large-lobe} with a deep cleft between them. The {regulatory-half} below has the same fold, but in this enzyme it controls the activity instead, so one chain carries both the tool that traps glucose and a way to slow it."
   },
   {
    "id": "glucose-in-the-cleft",
    "view": "cleft-slice",
    "lod": 0,
    "title": "Glucose in the cleft",
-   "text": "Sliced open: a {glucose} molecule sits deep in the cleft, held by hydrogen bonds from both lobes. ATP binds beside it, and the enzyme moves ATP's outermost phosphate onto the sugar. Glucose 6-phosphate cannot leave the cell, so the sugar is trapped there for glycolysis.",
+   "text": "Sliced open: a {glucose} molecule sits deep in the cleft, held by hydrogen bonds from both lobes. ATP binds beside it, and the enzyme moves ATP's outermost phosphate onto the sugar. Glucose 6-phosphate cannot leave the cell, so the sugar is trapped there, ready for glycolysis or other uses.",
    "predict": {
     "question": "Before glucose arrives, what does this cleft look like?",
     "options": [
@@ -191,7 +281,7 @@
    "view": "cleft-slice",
    "lod": 0,
    "title": "A brake built in",
-   "text": "Hexokinase I is slowed by its own product. In this crystal a {glucose-6-phosphate} sits in each half; in the catalytic half, its phosphate takes the place where ATP is thought to bind. So when glucose 6-phosphate piles up in a cell, hexokinase I slows down: product inhibition, a simple kind of feedback."
+   "text": "Hexokinase I is slowed by its own product. In this crystal a {glucose-6-phosphate} sits in each half; in the catalytic half, its phosphate takes the place where ATP is thought to bind. So when glucose 6-phosphate piles up in a cell, hexokinase I slows down: product inhibition, a simple kind of feedback. That way a cell does not trap glucose faster than it can use it."
   }
  ]
 }

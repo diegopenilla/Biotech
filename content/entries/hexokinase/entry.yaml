@@ -3,7 +3,34 @@
 
 id: hexokinase
 title: "Hexokinase"
-subtitle: "The first enzyme of glycolysis: it puts a phosphate on glucose"
+subtitle: "The enzyme that traps sugar inside your cells so they can use it"
+why:
+  lead:
+    text: >-
+      Glucose, the sugar your blood carries, is fuel for your cells. The first
+      thing a cell usually does with it is hand it to a hexokinase, which adds
+      a phosphate. That traps the sugar inside the cell and draws more glucose
+      in.
+    facts: [hexokinase_first_step, hexokinase_glucose_trap]
+  points:
+    - id: brain
+      text: >-
+        Your brain is about 2% of your weight but uses about 20% of the energy
+        your body gets from glucose. In brain cells, hexokinase I, the form
+        shown here, takes the first step.
+      facts: [hexokinase_brain_glucose, hexokinase_glucose_trap]
+    - id: red-blood-cells
+      text: >-
+        Red blood cells get all their energy by breaking down glucose. A rare
+        inherited fault in their hexokinase, made from the same gene as this
+        brain enzyme, shortens their lives and can cause severe anaemia.
+      facts: [hexokinase_red_cell_glycolysis, hexokinase_red_cell_gene, hexokinase_deficiency]
+    - id: pet-scans
+      text: >-
+        PET scans use FDG, a radioactive glucose look-alike that cells trap the
+        same way. Many tumours, which use glucose fast, light up, but every cell
+        takes some, so a bright spot is not always cancer.
+      facts: [hexokinase_fdg_pet]
 types: [enzyme, energy]
 wonder:
   text: "In your brain, this enzyme sets the pace at which glucose is broken down for energy."
@@ -39,7 +66,8 @@ tour:
       Hexokinase I is one long chain folded into two similar halves, joined by
       a single helix. The top half does the chemistry: a {small-lobe} and a
       {large-lobe} with a deep cleft between them. The {regulatory-half} below
-      has the same fold, but in this enzyme it controls the activity instead.
+      has the same fold, but in this enzyme it controls the activity instead,
+      so one chain carries both the tool that traps glucose and a way to slow it.
   - id: glucose-in-the-cleft
     view: cleft-slice
     lod: 0
@@ -48,7 +76,7 @@ tour:
       Sliced open: a {glucose} molecule sits deep in the cleft, held by
       hydrogen bonds from both lobes. ATP binds beside it, and the enzyme moves
       ATP's outermost phosphate onto the sugar. Glucose 6-phosphate cannot leave
-      the cell, so the sugar is trapped there for glycolysis.
+      the cell, so the sugar is trapped there, ready for glycolysis or other uses.
     predict:
       question: "Before glucose arrives, what does this cleft look like?"
       options:
@@ -71,4 +99,5 @@ tour:
       {glucose-6-phosphate} sits in each half; in the catalytic half, its
       phosphate takes the place where ATP is thought to bind. So when glucose
       6-phosphate piles up in a cell, hexokinase I slows down: product
-      inhibition, a simple kind of feedback.
+      inhibition, a simple kind of feedback. That way a cell does not trap
+      glucose faster than it can use it.

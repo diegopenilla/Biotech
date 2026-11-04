@@ -1,5 +1,5 @@
 title: Protease do HIV
-subtitle: A enzima de que o HIV precisa para cortar suas proteínas em peças funcionais
+subtitle: A enzima de que o HIV precisa para produzir novos vírus que funcionem, e um alvo dos remédios contra o HIV
 habitat: Dentro das novas partículas do HIV · produzida em células humanas infectadas
 wonder:
   text: Este inibidor foi projetado para expulsar da enzima uma molécula de água específica e tomar o lugar dela.
@@ -40,13 +40,13 @@ stats:
 tour:
   two-chains:
     title: Duas cadeias, um sítio ativo
-    text: 'A protease do HIV é formada por duas cadeias idênticas, a {chain-a} e a {chain-b}, com 99 aminoácidos cada. Juntas, elas formam um único sítio ativo, um túnel que a atravessa pelo meio, e cada cadeia contribui com um aspartato: os dois {catalytic-aspartates}. Neste cristal, um {inhibitor} preenche o túnel.'
+    text: 'A protease do HIV é formada por duas cadeias idênticas, a {chain-a} e a {chain-b}, com 99 aminoácidos cada. Juntas, elas formam um único sítio ativo, um túnel que a atravessa pelo meio, e cada cadeia contribui com um aspartato: os dois {catalytic-aspartates}. A enzima só funciona como esse par. Neste cristal, um {inhibitor} preenche o túnel.'
   jammed:
     title: Emperrada
-    text: 'Aberta por um corte através do túnel: as duas {flaps} se dobram sobre o {inhibitor} e o seguram por cima, enquanto os {catalytic-aspartates} ficam logo abaixo. Químicos projetaram esta molécula usando a estrutura 3D da enzima. Ela se encaixa bem, mas não tem nenhuma ligação peptídica que a protease possa cortar, então a enzima fica emperrada.'
+    text: 'Aberta por um corte através do túnel: as duas {flaps} se dobram sobre o {inhibitor} e o seguram por cima, enquanto os {catalytic-aspartates} ficam logo abaixo. Químicos projetaram esta molécula usando a estrutura 3D da enzima. Ela se encaixa bem, mas não tem nenhuma ligação peptídica que a protease possa cortar, então a enzima fica emperrada e as cadeias de proteína do vírus continuam sem cortar.'
   why-block-it:
     title: Por que bloqueá-la?
-    text: Vistas de cima, as {flaps} fecham o túnel como uma tampa. O HIV produz suas proteínas emendadas uma atrás da outra em cadeias longas, e esta protease as separa, cortando-as. É uma enzima do próprio vírus, feita a partir dos genes do próprio vírus.
+    text: Vistas de cima, as {flaps} fecham o túnel como uma tampa. O HIV produz suas proteínas emendadas uma atrás da outra em cadeias longas, e esta protease as separa, cortando-as, algo de que o vírus precisa antes de poder infectar outra célula. É uma enzima do próprio vírus, feita a partir dos genes do próprio vírus.
     predict:
       question: Um medicamento bloqueia a protease do HIV. O que acontece com o vírus?
       options:
@@ -54,4 +54,12 @@ tour:
       - Novas partículas virais continuam se formando, mas ficam imaturas e não conseguem infectar células
       - Todas as células infectadas morrem de uma vez
       - 'Nada: medicamentos não conseguem frear um vírus'
-      reveal: 'Ficam imaturas. Se as longas cadeias de proteína não são cortadas, uma nova partícula viral não consegue infectar outras células. Pesquisadores mostraram isso trocando um único aminoácido da protease, o aspartato 25, por asparagina: a enzima parou de funcionar, e as partículas produzidas não eram infecciosas. Hoje, os inibidores de protease fazem parte do tratamento do HIV.'
+      reveal: 'Ficam imaturas. Se as longas cadeias de proteína não são cortadas, uma nova partícula viral não consegue infectar outras células. Pesquisadores mostraram isso trocando um único aminoácido da protease, o aspartato 25, por asparagina: a enzima parou de funcionar, e as partículas produzidas não eram infecciosas. Os inibidores de protease passaram a fazer parte das combinações de remédios que, a partir de meados dos anos 1990, reduziram muito as mortes por aids.'
+why:
+  lead:
+    text: O HIV, o vírus que causa a aids, produz suas proteínas emendadas uma atrás da outra em cadeias longas. Dentro de cada nova partícula viral, esta protease corta essas cadeias em peças funcionais. Sem esses cortes, a partícula não consegue infectar novas células; por isso, remédios que bloqueiam a protease se tornaram uma forma de tratar o HIV.
+  points:
+    medicines:
+      text: Em meados dos anos 1990, os médicos começaram a tratar o HIV com combinações de remédios. Em nove clínicas dos EUA, as mortes entre pessoas com HIV avançado caíram cerca de 70% em dois anos, e acrescentar um inibidor de protease ajudou ainda mais.
+    designed-to-fit:
+      text: 'Esses remédios são um grande sucesso do projeto de medicamentos a partir da estrutura 3D de uma proteína: até 1998, quatro já tinham sido aprovados. A protease do HIV sofre mutações até que os remédios se encaixem pior, então os químicos continuam projetando novos.'

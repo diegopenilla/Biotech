@@ -9,7 +9,7 @@
  "id": "chymotrypsin",
  "number": 121,
  "title": "Chymotrypsine",
- "subtitle": "Une enzyme digestive qui découpe les protéines dans l’intestin grêle",
+ "subtitle": "Une enzyme de votre pancréas qui découpe en morceaux les protéines que vous mangez",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,39 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Avant que votre corps puisse utiliser les protéines de vos aliments, il faut les couper en petits morceaux. Votre pancréas fabrique des enzymes qui font une bonne partie de ce découpage dans l’intestin grêle, et la chymotrypsine en fait partie.",
+   "facts": [
+    "chymotrypsin_pancreatic_enzymes",
+    "chymotrypsin_activation_cascade"
+   ]
+  },
+  "points": [
+   {
+    "id": "switched-on-in-the-gut",
+    "text": "Le pancréas l’envoie à l’état inactif. Dans l’intestin, une enzyme de l’intestin lui-même active la trypsine, qui active à son tour la chymotrypsine. Les enfants nés sans cette première enzyme digèrent mal les protéines et grandissent mal.",
+    "facts": [
+     "chymotrypsin_activation_cascade"
+    ]
+   },
+   {
+    "id": "pancreatitis",
+    "text": "Si ces enzymes s’activent plutôt dans le pancréas, elles l’abîment : c’est la pancréatite. La chymotrypsine semble aider à s’en protéger. Elle dégrade la trypsine, et des souris sans chymotrypsine ont eu des pancréatites plus graves.",
+    "facts": [
+     "chymotrypsin_pancreatitis",
+     "chymotrypsin_protects_mice"
+    ]
+   },
+   {
+    "id": "family",
+    "text": "Plus d’un tiers de toutes les enzymes connues qui coupent les protéines appartiennent à son groupe, les protéases à sérine. Des parentes bâties sur le même repliement que la chymotrypsine digèrent les aliments, font coaguler le sang et aident à combattre les infections.",
+    "facts": [
+     "chymotrypsin_serine_proteases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Son outil de coupe, ce sont trois acides aminés, les numéros 57, 102 et 195 : éloignés dans sa séquence, côte à côte une fois la chaîne repliée.",
   "fact": "chymotrypsin_triad"
@@ -122,6 +154,46 @@
   }
  ],
  "facts": {
+  "chymotrypsin_activation_cascade": {
+   "statement": "Dans le liquide duodénal humain, les enzymes du pancréas qui coupent les protéines arrivent sous forme de précurseurs inactifs et sont activées en cascade : l’entéropeptidase intestinale active le trypsinogène, puis la trypsine active le chymotrypsinogène. Les enfants nés sans entéropeptidase ne peuvent pas activer ces enzymes et souffrent d’un trouble grave de la digestion des protéines, avec un retard de croissance.",
+   "source": {
+    "citation": "Freiburghaus AU, Roduner J, Hadorn HB (2021) Activation of human pancreatic proteolytic enzymes: the role of enteropeptidase and trypsin. JPGN Rep 2:e138.",
+    "doi": "10.1097/pg9.0000000000000138",
+    "pmid": 37206452
+   }
+  },
+  "chymotrypsin_pancreatic_enzymes": {
+   "statement": "L’une des fonctions principales du pancréas est de fabriquer des enzymes digestives, qu’il envoie dans l’intestin grêle pour dégrader les nutriments complexes ; elles comprennent des protéases, des lipases et des amylases.",
+   "source": {
+    "citation": "Whitcomb DC, Lowe ME (2007) Human pancreatic digestive enzymes. Dig Dis Sci 52:1–17.",
+    "doi": "10.1007/s10620-006-9589-z",
+    "pmid": 17205399
+   }
+  },
+  "chymotrypsin_pancreatitis": {
+   "statement": "L’activation prématurée des enzymes digestives dans le pancréas est associée à la pancréatite depuis plus d’un siècle ; la trypsine active y entraîne la mort des cellules qui fabriquent les enzymes. La chymotrypsine aide à éliminer la trypsine activée par erreur.",
+   "source": {
+    "citation": "Saluja A, Dudeja V, Dawra R, Sah RP (2019) Early intra-acinar events in pathogenesis of pancreatitis. Gastroenterology 156:1979–1993.",
+    "doi": "10.1053/j.gastro.2019.01.268",
+    "pmid": 30776339
+   }
+  },
+  "chymotrypsin_protects_mice": {
+   "statement": "Des souris dont le gène du chymotrypsinogène B1 avait été inactivé avaient plus d’activité trypsine dans le pancréas et ont développé une pancréatite plus grave : la chymotrypsine protège en dégradant la trypsine.",
+   "source": {
+    "citation": "Jancsó Z, Hegyi E, Sahin-Tóth M (2018) Chymotrypsin reduces the severity of secretagogue-induced pancreatitis in mice. Gastroenterology 155:1017–1021.",
+    "doi": "10.1053/j.gastro.2018.06.041",
+    "pmid": 30076839
+   }
+  },
+  "chymotrypsin_serine_proteases": {
+   "statement": "Plus d’un tiers de toutes les enzymes protéolytiques connues sont des protéases à sérine. Parmi elles, la famille de type trypsine, à laquelle appartient la chymotrypsine, s’est diversifiée en enzymes de la digestion, de la coagulation du sang, de la dissolution des caillots, du développement, de la fécondation, de la mort cellulaire et de l’immunité.",
+   "source": {
+    "citation": "Di Cera E (2009) Serine proteases. IUBMB Life 61:510–515.",
+    "doi": "10.1002/iub.186",
+    "pmid": 19180666
+   }
+  },
   "chymotrypsin_triad": {
    "statement": "Dans l’α-chymotrypsine libre, His57 forme une liaison hydrogène forte avec Ser195, comme dans le système de relais de charge, qui implique aussi l’Asp102 enfoui.",
    "source": {
@@ -152,14 +224,14 @@
    "view": "back",
    "lod": 0,
    "title": "Trois chaînes nées d’une seule",
-   "text": "Le pancréas fabrique la chymotrypsine sous la forme d’une seule chaîne inactive, le chymotrypsinogène. Dans l’intestin, une première coupure l’active, puis d’autres coupures retirent deux courts fragments. Il reste la {a-chain}, la {b-chain} et la {c-chain}, toujours reliées par des ponts disulfure. Inactive jusqu’à son arrivée dans l’intestin, elle ne digère pas le pancréas lui-même."
+   "text": "Le pancréas fabrique la chymotrypsine sous la forme d’une seule chaîne inactive, le chymotrypsinogène. Dans l’intestin, une première coupure, faite par la trypsine, l’active, puis d’autres coupures retirent deux courts fragments. Il reste la {a-chain}, la {b-chain} et la {c-chain}, toujours reliées par des ponts disulfure. Inactive jusqu’à son arrivée dans l’intestin, elle ne digère pas le pancréas lui-même."
   },
   {
    "id": "the-triad",
    "view": "triad-slice",
    "lod": 0,
    "title": "La triade catalytique",
-   "text": "Ouverte par une coupe à travers le site actif : la {serine-195}, l’{histidine-57} et l’{aspartate-102} sont alignés, reliés par des liaisons hydrogène. L’aspartate maintient l’histidine en place, et l’histidine arrache un hydrogène à la sérine, si bien que l’oxygène de la sérine peut attaquer la liaison à couper.",
+   "text": "Ouverte par une coupe à travers le site actif : la {serine-195}, l’{histidine-57} et l’{aspartate-102} sont alignés, reliés par des liaisons hydrogène. L’aspartate maintient l’histidine en place, et l’histidine arrache un hydrogène à la sérine, si bien que l’oxygène de la sérine peut attaquer la liaison à couper. Chaque coupure rompt un maillon de la chaîne d’une protéine alimentaire.",
    "predict": {
     "question": "La sérine se lie à la protéine qu’elle coupe. Après une coupure, que devient la chymotrypsine ?",
     "options": [
@@ -178,7 +250,7 @@
    "view": "front",
    "lod": 0,
    "title": "Où elle coupe",
-   "text": "Le site actif est un sillon à la surface, avec la {serine-195} en son centre. À côté se trouve une poche profonde où loge une grosse chaîne latérale huileuse, comme celle de la phénylalanine ou de la tyrosine : la chymotrypsine coupe donc surtout juste après ces acides aminés."
+   "text": "Le site actif est un sillon à la surface, avec la {serine-195} en son centre. À côté se trouve une poche profonde où loge une grosse chaîne latérale huileuse, comme celle de la phénylalanine ou de la tyrosine : la chymotrypsine coupe donc surtout juste après ces acides aminés. La trypsine, sa partenaire venue du pancréas, préfère d’autres acides aminés : à elles deux, elles coupent donc les protéines en de nombreux endroits."
   }
  ]
 }
