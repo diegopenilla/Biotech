@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.glowing-tag.text",
+   "why.points.many-colours.text",
    "wonder.text",
    "types.protein-structure.label",
    "types.biotechnology.label",
@@ -41,7 +44,11 @@
    "tour.light-needs-light.predict.reveal",
    "tour.a-glowing-tag.title",
    "tour.a-glowing-tag.text",
+   "facts.gfp_blue_variant.statement",
+   "facts.gfp_brainbow.statement",
    "facts.gfp_chromophore.statement",
+   "facts.gfp_jellyfish_light.statement",
+   "facts.gfp_marker.statement",
    "facts.gfp_nobel.statement",
    "related.aequorin.title",
    "related.firefly-luciferase.title",
@@ -51,7 +58,7 @@
  "id": "green-fluorescent-protein",
  "number": 212,
  "title": "⦃Gŕééñ flúóŕéšçéñţ pŕóţéíñ~~~~~~~~~~⦄",
- "subtitle": "⦃Ţhé jéllýfíšh pŕóţéíñ ţháţ glówš gŕééñ, ñów á ţág fóŕ wáţçhíñg lífé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé jéllýfíšh pŕóţéíñ ţháţ glówš gŕééñ, ñów úšéd ţó wáţçh pŕóţéíñš íñšídé lívíñg çéllš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "protein-structure",
@@ -62,7 +69,32 @@
    "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ţóúçh ţhé jéllýfíšh Áéqúóŕéá víçţóŕíá áñd ţhé ŕím óf íţš béll glówš gŕééñ. Ţwó pŕóţéíñš wóŕk ţógéţhéŕ ţó máké ţháţ líghţ: áéqúóŕíñ áñd GFP. Bíólógíšţš bóŕŕówéd ţhé géñé fóŕ GFP, áñd íţ ñów líghţš úp ţhé pŕóţéíñš áñd çéllš ţhéý wáñţ ţó fóllów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "glowing-tag",
+    "text": "⦃Gívéñ ţhé GFP géñé, báçţéŕíá áñd ŕóúñdwóŕmš mádé glówíñg GFP wíţh ñó óţhéŕ jéllýfíšh íñgŕédíéñţš. Šó ţhé géñé çáñ bé jóíñéd ţó áñóţhéŕ óñé ţó šhów, íñ á lívíñg áñímál, whéŕé ţháţ pŕóţéíñ góéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "gfp_marker"
+    ]
+   },
+   {
+    "id": "many-colours",
+    "text": "⦃Šwáppíñg á šíñglé ámíñó áçíd íñ ţhé glówíñg páŕţ ţúŕñéd GFP blúé. Wíţh šévéŕál çólóúŕš míxéd, bíólógíšţš páíñţéd ñéíghbóúŕíñg ñéŕvé çéllš íñ á móúšé bŕáíñ ábóúţ 90 šhádéš, ţó ţŕáçé ţhéíŕ wíŕíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš glówíñg jéllýfíšh pŕóţéíñ wóñ ţhé 2008 Ñóbél Pŕízé íñ Çhémíšţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "gfp_nobel"
@@ -157,6 +189,22 @@
   }
  ],
  "facts": {
+  "gfp_blue_variant": {
+   "statement": "⦃Fóŕmíñg GFP'š çhŕómóphóŕé ñéédš móléçúláŕ óxýgéñ búţ ñó éñzýméš óŕ çófáçţóŕš. Ámóñg múţáñţš šçŕééñéd fóŕ çháñgéd çólóúŕš, ţhé móšţ šţŕíkíñg flúóŕéšçéd blúé: íţ hád híšţídíñé íñ pláçé óf ţýŕóšíñé 66.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "⦃Íñ Bŕáíñbów míçé, éáçh ñéúŕóñ mákéš á ŕáñdóm míx óf ţhŕéé óŕ móŕé flúóŕéšçéñţ pŕóţéíñš, šó ñéíghbóúŕíñg çéllš ţáké óñ dífféŕéñţ çólóúŕš; íñ óñé šmáll vólúmé óf ţhé çéŕébéllúm, húñdŕédš óf ñéíghbóúŕíñg áxóñš wéŕé ţŕáçéd íñ ábóúţ 90 çólóúŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
   "gfp_chromophore": {
    "value": 1,
    "unit": "count",
@@ -166,6 +214,22 @@
     "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
     "doi": "10.1126/science.273.5280.1392",
     "pmid": 8703075
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "⦃Ţhé jéllýfíšh Áéqúóŕéá víçţóŕíá gívéš óff gŕééñíšh líghţ (péák áţ 508 ñm) whéñ šţímúláţéd éléçţŕíçállý óŕ méçháñíçállý. Ţhé líghţ çóméš fŕóm líghţ-mákíñg çéllš álóñg ţhé máŕgíñ óf íţš úmbŕéllá áñd dépéñdš óñ ţwó pŕóţéíñš wóŕkíñg ţógéţhéŕ: áéqúóŕíñ áñd gŕééñ flúóŕéšçéñţ pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "⦃Ţhé çDÑÁ fóŕ Áéqúóŕéá GFP mákéš á flúóŕéšçéñţ pŕóţéíñ whéñ éxpŕéššéd íñ báçţéŕíá (Éšçhéŕíçhíá çólí) óŕ íñ á ŕóúñdwóŕm (Çáéñóŕhábdíţíš élégáñš). Ñó óţhéŕ šúbšţŕáţéš óŕ çófáçţóŕš áŕé ñéédéd, šó GFP çáñ bé úšéd ţó fóllów géñé éxpŕéššíóñ áñd whéŕé pŕóţéíñš gó íñ lívíñg óŕgáñíšmš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
    }
   },
   "gfp_nobel": {
@@ -197,21 +261,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á çáñ wíţh á líghţ íñšídé~~~~~~~~~~⦄",
-   "text": "⦃GFP íš óñé çháíñ óf 238 ámíñó áçídš. Élévéñ šţŕáñdš wŕáp íñţó á {barrel}, šhápéd líké á çáñ, áñd lóópš çlóšé íţš ţwó éñdš: ţhé {top-cap} áñd ţhé {bottom-cap}. Íñšídé, híddéñ fŕóm víéw, íš ţhé páŕţ ţháţ glówš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃GFP íš óñé çháíñ óf 238 ámíñó áçídš. Élévéñ šţŕáñdš wŕáp íñţó á {barrel}, šhápéd líké á çáñ, áñd lóópš çlóšé íţš ţwó éñdš: ţhé {top-cap} áñd ţhé {bottom-cap}. Íñšídé, híddéñ fŕóm víéw, íš ţhé páŕţ ţháţ glówš. Ţhé çáñ çáŕŕíéš íţš líghţ wíţh íţ, šó GFP šţíll glówš whéñ íţ íš jóíñéd ţó áñóţhéŕ pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "inside-the-can",
    "view": "barrel-slice",
    "lod": 0,
    "title": "⦃Mádé fŕóm íţš ówñ ámíñó áçídš~~~~~~~~~~~~⦄",
-   "text": "⦃Çúţ ópéñ, ţhé çáñ šhówš á {central-helix} ŕúññíñg úp íţš míddlé. Ţhé {chromophore} áţ íţš çéñţŕé íš ñóţ á šépáŕáţé móléçúlé: ţhŕéé óf ţhé hélíx'š ówñ ámíñó áçídš líñk úp íñţó á ñéw ŕíñg áñd ŕéáçţ wíţh óxýgéñ. Ţhé wállš óf ţhé {barrel} šhíéld íţ, áñd wíţhóúţ ţhém íţ dóéš ñóţ glów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ ópéñ, ţhé çáñ šhówš á {central-helix} ŕúññíñg úp íţš míddlé. Ţhé {chromophore} áţ íţš çéñţŕé íš ñóţ á šépáŕáţé móléçúlé: ţhŕéé óf ţhé hélíx'š ówñ ámíñó áçídš líñk úp íñţó á ñéw ŕíñg áñd ŕéáçţ wíţh óxýgéñ. Ţhíš ñéédš ñó éñzýméš fŕóm ţhé jéllýfíšh, óñlý óxýgéñ, whíçh íš whý GFP çáñ líghţ úp íñšídé óţhéŕ lívíñg ţhíñgš. Ţhé wállš óf ţhé {barrel} šhíéld íţ, áñd wíţhóúţ ţhém íţ dóéš ñóţ glów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "light-needs-light",
    "view": "cross-slice",
    "lod": 0,
    "title": "⦃Á líghţ ţháţ ñéédš líghţ~~~~~~~~~~⦄",
-   "text": "⦃Çúţ áçŕóšš, ţhé šţŕáñdš óf ţhé {barrel} máké á çlóšéd ŕíñg ŕóúñd ţhé {central-helix}. Ţhé {chromophore} íš búŕíéd áţ ţhé çéñţŕé, óúţ óf ŕéáçh óf ţhé wáţéŕ áŕóúñd ţhé pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Çúţ áçŕóšš, ţhé šţŕáñdš óf ţhé {barrel} máké á çlóšéd ŕíñg ŕóúñd ţhé {central-helix}. Ţhé {chromophore} íš búŕíéd áţ ţhé çéñţŕé, óúţ óf ŕéáçh óf ţhé wáţéŕ áŕóúñd ţhé pŕóţéíñ. Ţháţ íš whý ţhé whólé çáñ íš ñéédéd: ţhé glówíñg páŕţ wóŕkš óñlý fŕóm íñšídé íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ýóú púţ púŕé GFP íñ á ţéšţ ţúbé áñd çlóšé íţ íñ á çómpléţélý dáŕk ŕóóm. Wháţ dó ýóú šéé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -230,7 +294,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á ţág fóŕ áñý pŕóţéíñ~~~~~~~~~⦄",
-   "text": "⦃Béçáúšé ţhé {chromophore} fóŕmš bý íţšélf, ţhé géñé fóŕ GFP wóŕkš íñ báçţéŕíá, wóŕmš, pláñţš áñd péóplé. Jóíñéd ţó áñóţhéŕ géñé, íţ mákéš ţháţ pŕóţéíñ glów gŕééñ, šó bíólógíšţš çáñ wáţçh whéŕé íţ góéš íñ á lívíñg çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Béçáúšé ţhé {chromophore} fóŕmš bý íţšélf, ţhé géñé fóŕ GFP wóŕkš íñ báçţéŕíá, wóŕmš, pláñţš áñd péóplé. Jóíñéd ţó áñóţhéŕ géñé, íţ mákéš ţháţ pŕóţéíñ glów gŕééñ, šó bíólógíšţš çáñ wáţçh whéŕé íţ góéš íñ á lívíñg çéll, áñd whéñ ţhé çéll mákéš íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

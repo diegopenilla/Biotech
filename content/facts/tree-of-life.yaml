@@ -80,3 +80,141 @@ facts:
     source:
       citation: "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47."
       doi: "10.1038/nphoton.2007.251"
+
+  # Why it matters: what each molecule does for its organism, and why people use it.
+  # --- Bacteriorhodopsin ----------------------------------------------------------------
+  bacteriorhodopsin_light_atp:
+    statement: "Halobacterium halobium grown with little oxygen turns part of its cell membrane into purple membrane, which holds bacteriorhodopsin. Without oxygen, light restores the cells' ATP: the purple membrane works as a light-driven proton pump, and the cells use the resulting proton gradient to make ATP."
+    source:
+      citation: "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238."
+      doi: "10.1073/pnas.71.4.1234"
+      pmid: 4524635
+
+  bacteriorhodopsin_visual_pigment:
+    statement: "The purple membrane of Halobacterium halobium contains only one protein, bacteriorhodopsin, which closely resembles the visual pigments of animals. Starved or oxygen-deprived cells that contain it build and keep a proton gradient across the cell membrane for as long as they are lit."
+    source:
+      citation: "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857."
+      doi: "10.1073/pnas.70.10.2853"
+      pmid: 4517939
+
+  bacteriorhodopsin_red_brines:
+    statement: "Brines with more than 30% total salt, in salt lakes and in the crystallizer ponds of salterns where salt is made by evaporating seawater, are often coloured red by dense communities of salt-loving microbes. The most important are archaea of the class Halobacteria, which contain bacterioruberin carotenoids as well as bacteriorhodopsin and other retinal pigments; Dunaliella algae and Salinibacter bacteria also contribute."
+    source:
+      citation: "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110."
+      doi: "10.1016/bs.aambs.2020.07.003"
+      pmid: 32948267
+
+  bacteriorhodopsin_microbial_rhodopsins:
+    statement: "Microbial-type rhodopsins are found in archaea, bacteria and eukaryotes. They include the light-driven proton pump bacteriorhodopsin and channelrhodopsin-2 of the green alga Chlamydomonas reinhardtii, which is a directly light-switched cation channel."
+    source:
+      citation: "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945."
+      doi: "10.1073/pnas.1936192100"
+      pmid: 14615590
+
+  bacteriorhodopsin_optogenetics_on:
+    statement: "Delivered into mammalian neurons, the algal light-gated channel channelrhodopsin-2 let researchers make the neurons fire with light, with millisecond timing."
+    source:
+      citation: "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268."
+      doi: "10.1038/nn1525"
+      pmid: 16116447
+
+  bacteriorhodopsin_optogenetics_off:
+    statement: "Archaerhodopsin-3, a light-driven outward proton pump from Halorubrum sodomense, silenced nearly all activity of neurons in the cortex of awake mice when they were lit with yellow light."
+    source:
+      citation: "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102."
+      doi: "10.1038/nature08652"
+      pmid: 20054397
+
+  # --- Green fluorescent protein --------------------------------------------------------
+  gfp_jellyfish_light:
+    statement: "The jellyfish Aequorea victoria gives off greenish light (peak at 508 nm) when stimulated electrically or mechanically. The light comes from light-making cells along the margin of its umbrella and depends on two proteins working together: aequorin and green fluorescent protein."
+    source:
+      citation: "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796."
+      doi: "10.1002/jemt.20821"
+      pmid: 20169618
+
+  gfp_marker:
+    statement: "The cDNA for Aequorea GFP makes a fluorescent protein when expressed in bacteria (Escherichia coli) or in a roundworm (Caenorhabditis elegans). No other substrates or cofactors are needed, so GFP can be used to follow gene expression and where proteins go in living organisms."
+    source:
+      citation: "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805."
+      doi: "10.1126/science.8303295"
+      pmid: 8303295
+
+  gfp_blue_variant:
+    statement: "Forming GFP's chromophore needs molecular oxygen but no enzymes or cofactors. Among mutants screened for changed colours, the most striking fluoresced blue: it had histidine in place of tyrosine 66."
+    source:
+      citation: "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504."
+      doi: "10.1073/pnas.91.26.12501"
+      pmid: 7809066
+
+  gfp_brainbow:
+    statement: "In Brainbow mice, each neuron makes a random mix of three or more fluorescent proteins, so neighbouring cells take on different colours; in one small volume of the cerebellum, hundreds of neighbouring axons were traced in about 90 colours."
+    source:
+      citation: "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62."
+      doi: "10.1038/nature06293"
+      pmid: 17972876
+
+  # --- Aequorin -------------------------------------------------------------------------
+  aequorin_blue_flash:
+    statement: "The calcium-binding photoproteins of jellyfish emit blue light when calcium ions are present, with no need for molecular oxygen or any other cofactor at that moment."
+    source:
+      citation: "Ohmiya Y, Hirano T (1996) Shining the light: the mechanism of the bioluminescence reaction of calcium-binding photoproteins. Chem Biol 3:337–347."
+      doi: "10.1016/s1074-5521(96)90116-7"
+      pmid: 8807862
+
+  aequorin_calcium_assay:
+    statement: "Aequorin purified from the jellyfish Aequorea emits light when calcium (or strontium) ions are added, and only then, which gives a simple, quantitative way to measure small amounts of calcium, for example in biological fluids."
+    source:
+      citation: "Shimomura O, Johnson FH, Saiga Y (1963) Microdetermination of calcium by aequorin luminescence. Science 140:1339–1340."
+      doi: "10.1126/science.140.3573.1339"
+      pmid: 17802177
+
+  aequorin_egg_calcium:
+    statement: "Medaka fish eggs injected with aequorin glow very faintly before fertilization, showing low calcium. When a sperm activates the egg, the calcium-driven light rises to some 10,000 times the resting level, then slowly returns to rest."
+    source:
+      citation: "Ridgway EB, Gilkey JC, Jaffe LF (1977) Free calcium increases explosively in activating medaka eggs. PNAS 74:623–627."
+      doi: "10.1073/pnas.74.2.623"
+      pmid: 322135
+
+  aequorin_targeted:
+    statement: "Cells given aequorin's cDNA fused to a mitochondrial signal sequence make aequorin inside their mitochondria; after coelenterazine is added, calcium there can be followed continuously, and it rises quickly when the cell is stimulated."
+    source:
+      citation: "Rizzuto R, Simpson AWM, Brini M, Pozzan T (1992) Rapid changes of mitochondrial Ca2+ revealed by specifically targeted recombinant aequorin. Nature 358:325–327."
+      doi: "10.1038/358325a0"
+      pmid: 1322496
+
+  # --- Firefly luciferase ---------------------------------------------------------------
+  luciferase_courtship:
+    statement: "Firefly flashes are courtship signals that differ between species; in Photinus fireflies, females choose their mates on the basis of the males' flash signals. The signals have been shaped both by mate choice and by predators."
+    source:
+      citation: "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321."
+      doi: "10.1146/annurev.ento.53.103106.093346"
+      pmid: 17877452
+
+  luciferase_food_hygiene:
+    statement: "ATP is found in animals, plants and microorganisms, and rapid ATP hygiene tests are used in the food industry to check that surfaces have been cleaned. A newer version of the test, built on the luciferin–luciferase reaction, also detects ADP and AMP."
+    source:
+      citation: "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737."
+      doi: "10.4315/0362-028X.JFP-17-432"
+      pmid: 29611732
+
+  luciferase_hospital_hygiene:
+    statement: "Tests that detect ATP by bioluminescence, as a sign of microbial contamination, are increasingly used to check the cleanliness of hospital surfaces; they are quick and objective but still poorly standardized."
+    source:
+      citation: "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98."
+      doi: "10.1016/j.jiph.2013.09.005"
+      pmid: 24231159
+
+  luciferase_reporter:
+    statement: "The firefly (Photinus pyralis) luciferase gene, put into monkey cells, made active luciferase; measuring luciferase gives a rapid, inexpensive way to follow a promoter's activity, estimated as 30 to 1,000 times more sensitive than measuring the chloramphenicol acetyltransferase (CAT) reporter."
+    source:
+      citation: "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737."
+      doi: "10.1128/mcb.7.2.725-737.1987"
+      pmid: 3821727
+
+  luciferase_glowing_plants:
+    statement: "The firefly luciferase gene was used as a reporter in plant cells and in transgenic tobacco plants; light was detected from whole transgenic plants watered with luciferin, in leaves, stems and roots."
+    source:
+      citation: "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859."
+      doi: "10.1126/science.234.4778.856"
+      pmid: 17758108

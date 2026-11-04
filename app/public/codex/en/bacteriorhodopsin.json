@@ -9,7 +9,7 @@
  "id": "bacteriorhodopsin",
  "number": 211,
  "title": "Bacteriorhodopsin",
- "subtitle": "A light-driven pump that pushes protons out of a salt-loving archaeon",
+ "subtitle": "The pump that lets a salt-loving microbe live on light when oxygen runs short",
  "types": [
   {
    "id": "membrane",
@@ -24,7 +24,34 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Halobacterium salinarum, a salt-loving archaeon, lives in brines far saltier than the sea. When oxygen runs short, it fills patches of its membrane with bacteriorhodopsin. Each copy uses light, caught by a pigment much like the one in our eyes, to pump protons out of the cell; the cell turns that push into ATP, its energy currency.",
+   "facts": [
+    "bacteriorhodopsin_light_atp",
+    "bacteriorhodopsin_visual_pigment",
+    "bacteriorhodopsin_red_brines"
+   ]
+  },
+  "points": [
+   {
+    "id": "red-brines",
+    "text": "Where seawater is dried in ponds to make salt, the saltiest ponds often turn red. Salt-loving archaea like Halobacterium help colour them, with red pigments called carotenoids and with purple bacteriorhodopsin.",
+    "facts": [
+     "bacteriorhodopsin_red_brines"
+    ]
+   },
+   {
+    "id": "light-switches",
+    "text": "Its relatives let scientists control nerve cells with light. Put into the cells, a light-gated channel from a green alga makes them fire, and a proton pump from another archaeon silences them.",
+    "facts": [
+     "bacteriorhodopsin_microbial_rhodopsins",
+     "bacteriorhodopsin_optogenetics_on",
+     "bacteriorhodopsin_optogenetics_off"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Its seven helices, crossing the membrane, were first seen in 1975, in a 3D map made by electron microscopy.",
   "fact": "bacteriorhodopsin_seven_helices"
@@ -141,6 +168,46 @@
   }
  ],
  "facts": {
+  "bacteriorhodopsin_light_atp": {
+   "statement": "Halobacterium halobium grown with little oxygen turns part of its cell membrane into purple membrane, which holds bacteriorhodopsin. Without oxygen, light restores the cells' ATP: the purple membrane works as a light-driven proton pump, and the cells use the resulting proton gradient to make ATP.",
+   "source": {
+    "citation": "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238.",
+    "doi": "10.1073/pnas.71.4.1234",
+    "pmid": 4524635
+   }
+  },
+  "bacteriorhodopsin_microbial_rhodopsins": {
+   "statement": "Microbial-type rhodopsins are found in archaea, bacteria and eukaryotes. They include the light-driven proton pump bacteriorhodopsin and channelrhodopsin-2 of the green alga Chlamydomonas reinhardtii, which is a directly light-switched cation channel.",
+   "source": {
+    "citation": "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945.",
+    "doi": "10.1073/pnas.1936192100",
+    "pmid": 14615590
+   }
+  },
+  "bacteriorhodopsin_optogenetics_off": {
+   "statement": "Archaerhodopsin-3, a light-driven outward proton pump from Halorubrum sodomense, silenced nearly all activity of neurons in the cortex of awake mice when they were lit with yellow light.",
+   "source": {
+    "citation": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102.",
+    "doi": "10.1038/nature08652",
+    "pmid": 20054397
+   }
+  },
+  "bacteriorhodopsin_optogenetics_on": {
+   "statement": "Delivered into mammalian neurons, the algal light-gated channel channelrhodopsin-2 let researchers make the neurons fire with light, with millisecond timing.",
+   "source": {
+    "citation": "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268.",
+    "doi": "10.1038/nn1525",
+    "pmid": 16116447
+   }
+  },
+  "bacteriorhodopsin_red_brines": {
+   "statement": "Brines with more than 30% total salt, in salt lakes and in the crystallizer ponds of salterns where salt is made by evaporating seawater, are often coloured red by dense communities of salt-loving microbes. The most important are archaea of the class Halobacteria, which contain bacterioruberin carotenoids as well as bacteriorhodopsin and other retinal pigments; Dunaliella algae and Salinibacter bacteria also contribute.",
+   "source": {
+    "citation": "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110.",
+    "doi": "10.1016/bs.aambs.2020.07.003",
+    "pmid": 32948267
+   }
+  },
   "bacteriorhodopsin_retinal": {
    "statement": "In the L intermediate of the photocycle, the photoisomerized 13-cis retinal stays connected through a bound water to the proton acceptor Asp85; structures from the same crystals before and after illumination were refined at 1.53-1.73 Å.",
    "source": {
@@ -166,6 +233,14 @@
     "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
     "doi": "10.1006/jmbi.1999.3027",
     "pmid": 10452895
+   }
+  },
+  "bacteriorhodopsin_visual_pigment": {
+   "statement": "The purple membrane of Halobacterium halobium contains only one protein, bacteriorhodopsin, which closely resembles the visual pigments of animals. Starved or oxygen-deprived cells that contain it build and keep a proton gradient across the cell membrane for as long as they are lit.",
+   "source": {
+    "citation": "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857.",
+    "doi": "10.1073/pnas.70.10.2853",
+    "pmid": 4517939
    }
   }
  },
@@ -194,28 +269,28 @@
    "view": "side",
    "lod": 0,
    "title": "Three pumps in a membrane",
-   "text": "Seen edge-on in its membrane, with the cytoplasm at the top: three copies of bacteriorhodopsin sit side by side. Each is seven {helices} that cross the membrane, joined by {cytoplasmic-loops} at the top and {outer-loops} at the bottom. In the living cell, membrane lipids, not shown here, fill the gaps."
+   "text": "Seen edge-on in its membrane, with the cytoplasm at the top: three copies of bacteriorhodopsin sit side by side. Each is seven {helices} that cross the membrane, joined by {cytoplasmic-loops} at the top and {outer-loops} at the bottom. In the living cell, membrane lipids, not shown here, fill the gaps, and Halobacterium packs many of these groups of three together into patches of purple membrane."
   },
   {
    "id": "retinal-catches-light",
    "view": "retinal-slice",
    "lod": 0,
    "title": "Retinal catches the light",
-   "text": "Cut across the middle of the membrane, each ring of seven helices surrounds one {retinal}, the same light-catching molecule as in our own eyes. It is bound to {lysine}. When it absorbs a photon, the retinal bends at one double bond, from all-trans to 13-cis."
+   "text": "Cut across the middle of the membrane, each ring of seven helices surrounds one {retinal}, the same light-catching molecule as in our own eyes. It is bound to {lysine}. When it absorbs a photon, the retinal bends at one double bond, from all-trans to 13-cis. That one change of shape is how the energy of the light enters the pump."
   },
   {
    "id": "proton-path",
    "view": "pump-slice",
    "lod": 0,
    "title": "One proton out",
-   "text": "Sliced through one pump, the path runs top to bottom. The bend hands the proton on the link between {lysine} and the retinal to {asp85}, and from there it passes to the outside. Then {asp96} gives the link a new proton, taken from the cytoplasm. Each turn of this cycle moves one proton out of the cell."
+   "text": "Sliced through one pump, the path runs top to bottom. The bend hands the proton on the link between {lysine} and the retinal to {asp85}, and from there it passes to the outside. Then {asp96} gives the link a new proton, taken from the cytoplasm. Each turn of this cycle moves one proton out of the cell, and the retinal straightens again, so the pump keeps working for as long as light falls on it."
   },
   {
    "id": "light-to-atp",
    "view": "top",
    "lod": 0,
    "title": "From light to ATP",
-   "text": "Seen from the cytoplasm, the three copies pack together, with their {cytoplasmic-loops} facing you. Pumping protons out leaves the cell with more of them outside than in.",
+   "text": "Seen from the cytoplasm, the three copies pack together, with their {cytoplasmic-loops} facing you. Pumping protons out leaves the cell with more of them outside than in: a store of energy the cell can draw on when it has no oxygen to breathe.",
    "predict": {
     "question": "Halobacterium uses bacteriorhodopsin to harvest energy from light. How does that light end up as ATP?",
     "options": [

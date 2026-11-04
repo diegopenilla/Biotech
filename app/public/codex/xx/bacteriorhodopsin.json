@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.red-brines.text",
+   "why.points.light-switches.text",
    "wonder.text",
    "types.membrane.label",
    "types.energy.label",
@@ -51,9 +54,15 @@
    "tour.light-to-atp.predict.options.2",
    "tour.light-to-atp.predict.options.3",
    "tour.light-to-atp.predict.reveal",
+   "facts.bacteriorhodopsin_light_atp.statement",
+   "facts.bacteriorhodopsin_microbial_rhodopsins.statement",
+   "facts.bacteriorhodopsin_optogenetics_off.statement",
+   "facts.bacteriorhodopsin_optogenetics_on.statement",
+   "facts.bacteriorhodopsin_red_brines.statement",
    "facts.bacteriorhodopsin_retinal.statement",
    "facts.bacteriorhodopsin_seven_helices.statement",
    "facts.bacteriorhodopsin_trimer.statement",
+   "facts.bacteriorhodopsin_visual_pigment.statement",
    "related.atp-synthase.title",
    "related.rhodopsin.title",
    "related.green-fluorescent-protein.title"
@@ -62,7 +71,7 @@
  "id": "bacteriorhodopsin",
  "number": 211,
  "title": "⦃Báçţéŕíóŕhódópšíñ~~~~~~~⦄",
- "subtitle": "⦃Á líghţ-dŕívéñ púmp ţháţ púšhéš pŕóţóñš óúţ óf á šálţ-lóvíñg áŕçháéóñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé púmp ţháţ léţš á šálţ-lóvíñg míçŕóbé lívé óñ líghţ whéñ óxýgéñ ŕúñš šhóŕţ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "membrane",
@@ -77,7 +86,34 @@
    "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Hálóbáçţéŕíúm šálíñáŕúm, á šálţ-lóvíñg áŕçháéóñ, lívéš íñ bŕíñéš fáŕ šálţíéŕ ţháñ ţhé šéá. Whéñ óxýgéñ ŕúñš šhóŕţ, íţ fíllš páţçhéš óf íţš mémbŕáñé wíţh báçţéŕíóŕhódópšíñ. Éáçh çópý úšéš líghţ, çáúghţ bý á pígméñţ múçh líké ţhé óñé íñ óúŕ éýéš, ţó púmp pŕóţóñš óúţ óf ţhé çéll; ţhé çéll ţúŕñš ţháţ púšh íñţó ÁŢP, íţš éñéŕgý çúŕŕéñçý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "bacteriorhodopsin_light_atp",
+    "bacteriorhodopsin_visual_pigment",
+    "bacteriorhodopsin_red_brines"
+   ]
+  },
+  "points": [
+   {
+    "id": "red-brines",
+    "text": "⦃Whéŕé šéáwáţéŕ íš dŕíéd íñ póñdš ţó máké šálţ, ţhé šálţíéšţ póñdš ófţéñ ţúŕñ ŕéd. Šálţ-lóvíñg áŕçháéá líké Hálóbáçţéŕíúm hélp çólóúŕ ţhém, wíţh ŕéd pígméñţš çálléd çáŕóţéñóídš áñd wíţh púŕplé báçţéŕíóŕhódópšíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "bacteriorhodopsin_red_brines"
+    ]
+   },
+   {
+    "id": "light-switches",
+    "text": "⦃Íţš ŕéláţívéš léţ šçíéñţíšţš çóñţŕól ñéŕvé çéllš wíţh líghţ. Púţ íñţó ţhé çéllš, á líghţ-gáţéd çháññél fŕóm á gŕééñ álgá mákéš ţhém fíŕé, áñd á pŕóţóñ púmp fŕóm áñóţhéŕ áŕçháéóñ šíléñçéš ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "bacteriorhodopsin_microbial_rhodopsins",
+     "bacteriorhodopsin_optogenetics_on",
+     "bacteriorhodopsin_optogenetics_off"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Íţš šévéñ hélíçéš, çŕóššíñg ţhé mémbŕáñé, wéŕé fíŕšţ šééñ íñ 1975, íñ á 3D máp mádé bý éléçţŕóñ míçŕóšçópý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "bacteriorhodopsin_seven_helices"
@@ -194,6 +230,46 @@
   }
  ],
  "facts": {
+  "bacteriorhodopsin_light_atp": {
+   "statement": "⦃Hálóbáçţéŕíúm hálóbíúm gŕówñ wíţh líţţlé óxýgéñ ţúŕñš páŕţ óf íţš çéll mémbŕáñé íñţó púŕplé mémbŕáñé, whíçh hóldš báçţéŕíóŕhódópšíñ. Wíţhóúţ óxýgéñ, líghţ ŕéšţóŕéš ţhé çéllš' ÁŢP: ţhé púŕplé mémbŕáñé wóŕkš áš á líghţ-dŕívéñ pŕóţóñ púmp, áñd ţhé çéllš úšé ţhé ŕéšúlţíñg pŕóţóñ gŕádíéñţ ţó máké ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238.",
+    "doi": "10.1073/pnas.71.4.1234",
+    "pmid": 4524635
+   }
+  },
+  "bacteriorhodopsin_microbial_rhodopsins": {
+   "statement": "⦃Míçŕóbíál-ţýpé ŕhódópšíñš áŕé fóúñd íñ áŕçháéá, báçţéŕíá áñd éúkáŕýóţéš. Ţhéý íñçlúdé ţhé líghţ-dŕívéñ pŕóţóñ púmp báçţéŕíóŕhódópšíñ áñd çháññélŕhódópšíñ-2 óf ţhé gŕééñ álgá Çhlámýdómóñáš ŕéíñháŕdţíí, whíçh íš á díŕéçţlý líghţ-šwíţçhéd çáţíóñ çháññél.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945.",
+    "doi": "10.1073/pnas.1936192100",
+    "pmid": 14615590
+   }
+  },
+  "bacteriorhodopsin_optogenetics_off": {
+   "statement": "⦃Áŕçháéŕhódópšíñ-3, á líghţ-dŕívéñ óúţwáŕd pŕóţóñ púmp fŕóm Hálóŕúbŕúm šódóméñšé, šíléñçéd ñéáŕlý áll áçţívíţý óf ñéúŕóñš íñ ţhé çóŕţéx óf áwáké míçé whéñ ţhéý wéŕé líţ wíţh ýéllów líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102.",
+    "doi": "10.1038/nature08652",
+    "pmid": 20054397
+   }
+  },
+  "bacteriorhodopsin_optogenetics_on": {
+   "statement": "⦃Délívéŕéd íñţó mámmálíáñ ñéúŕóñš, ţhé álgál líghţ-gáţéd çháññél çháññélŕhódópšíñ-2 léţ ŕéšéáŕçhéŕš máké ţhé ñéúŕóñš fíŕé wíţh líghţ, wíţh míllíšéçóñd ţímíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268.",
+    "doi": "10.1038/nn1525",
+    "pmid": 16116447
+   }
+  },
+  "bacteriorhodopsin_red_brines": {
+   "statement": "⦃Bŕíñéš wíţh móŕé ţháñ 30% ţóţál šálţ, íñ šálţ lákéš áñd íñ ţhé çŕýšţállízéŕ póñdš óf šálţéŕñš whéŕé šálţ íš mádé bý évápóŕáţíñg šéáwáţéŕ, áŕé ófţéñ çólóúŕéd ŕéd bý déñšé çómmúñíţíéš óf šálţ-lóvíñg míçŕóbéš. Ţhé móšţ ímpóŕţáñţ áŕé áŕçháéá óf ţhé çlášš Hálóbáçţéŕíá, whíçh çóñţáíñ báçţéŕíóŕúbéŕíñ çáŕóţéñóídš áš wéll áš báçţéŕíóŕhódópšíñ áñd óţhéŕ ŕéţíñál pígméñţš; Dúñálíéllá álgáé áñd Šálíñíbáçţéŕ báçţéŕíá álšó çóñţŕíbúţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110.",
+    "doi": "10.1016/bs.aambs.2020.07.003",
+    "pmid": 32948267
+   }
+  },
   "bacteriorhodopsin_retinal": {
    "statement": "⦃Íñ ţhé L íñţéŕmédíáţé óf ţhé phóţóçýçlé, ţhé phóţóíšóméŕízéd 13-çíš ŕéţíñál šţáýš çóññéçţéd ţhŕóúgh á bóúñd wáţéŕ ţó ţhé pŕóţóñ áççépţóŕ Ášp85; šţŕúçţúŕéš fŕóm ţhé šámé çŕýšţálš béfóŕé áñd áfţéŕ íllúmíñáţíóñ wéŕé ŕéfíñéd áţ 1.53-1.73 Å.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -219,6 +295,14 @@
     "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
     "doi": "10.1006/jmbi.1999.3027",
     "pmid": 10452895
+   }
+  },
+  "bacteriorhodopsin_visual_pigment": {
+   "statement": "⦃Ţhé púŕplé mémbŕáñé óf Hálóbáçţéŕíúm hálóbíúm çóñţáíñš óñlý óñé pŕóţéíñ, báçţéŕíóŕhódópšíñ, whíçh çlóšélý ŕéšémbléš ţhé víšúál pígméñţš óf áñímálš. Šţáŕvéd óŕ óxýgéñ-dépŕívéd çéllš ţháţ çóñţáíñ íţ búíld áñd kéép á pŕóţóñ gŕádíéñţ áçŕóšš ţhé çéll mémbŕáñé fóŕ áš lóñg áš ţhéý áŕé líţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857.",
+    "doi": "10.1073/pnas.70.10.2853",
+    "pmid": 4517939
    }
   }
  },
@@ -247,28 +331,28 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţhŕéé púmpš íñ á mémbŕáñé~~~~~~~~~~⦄",
-   "text": "⦃Šééñ édgé-óñ íñ íţš mémbŕáñé, wíţh ţhé çýţóplášm áţ ţhé ţóp: ţhŕéé çópíéš óf báçţéŕíóŕhódópšíñ šíţ šídé bý šídé. Éáçh íš šévéñ {helices} ţháţ çŕóšš ţhé mémbŕáñé, jóíñéd bý {cytoplasmic-loops} áţ ţhé ţóp áñd {outer-loops} áţ ţhé bóţţóm. Íñ ţhé lívíñg çéll, mémbŕáñé lípídš, ñóţ šhówñ héŕé, fíll ţhé gápš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šééñ édgé-óñ íñ íţš mémbŕáñé, wíţh ţhé çýţóplášm áţ ţhé ţóp: ţhŕéé çópíéš óf báçţéŕíóŕhódópšíñ šíţ šídé bý šídé. Éáçh íš šévéñ {helices} ţháţ çŕóšš ţhé mémbŕáñé, jóíñéd bý {cytoplasmic-loops} áţ ţhé ţóp áñd {outer-loops} áţ ţhé bóţţóm. Íñ ţhé lívíñg çéll, mémbŕáñé lípídš, ñóţ šhówñ héŕé, fíll ţhé gápš, áñd Hálóbáçţéŕíúm páçkš máñý óf ţhéšé gŕóúpš óf ţhŕéé ţógéţhéŕ íñţó páţçhéš óf púŕplé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "retinal-catches-light",
    "view": "retinal-slice",
    "lod": 0,
    "title": "⦃Ŕéţíñál çáţçhéš ţhé líghţ~~~~~~~~~~⦄",
-   "text": "⦃Çúţ áçŕóšš ţhé míddlé óf ţhé mémbŕáñé, éáçh ŕíñg óf šévéñ hélíçéš šúŕŕóúñdš óñé {retinal}, ţhé šámé líghţ-çáţçhíñg móléçúlé áš íñ óúŕ ówñ éýéš. Íţ íš bóúñd ţó {lysine}. Whéñ íţ ábšóŕbš á phóţóñ, ţhé ŕéţíñál béñdš áţ óñé dóúblé bóñd, fŕóm áll-ţŕáñš ţó 13-çíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ áçŕóšš ţhé míddlé óf ţhé mémbŕáñé, éáçh ŕíñg óf šévéñ hélíçéš šúŕŕóúñdš óñé {retinal}, ţhé šámé líghţ-çáţçhíñg móléçúlé áš íñ óúŕ ówñ éýéš. Íţ íš bóúñd ţó {lysine}. Whéñ íţ ábšóŕbš á phóţóñ, ţhé ŕéţíñál béñdš áţ óñé dóúblé bóñd, fŕóm áll-ţŕáñš ţó 13-çíš. Ţháţ óñé çháñgé óf šhápé íš hów ţhé éñéŕgý óf ţhé líghţ éñţéŕš ţhé púmp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "proton-path",
    "view": "pump-slice",
    "lod": 0,
    "title": "⦃Óñé pŕóţóñ óúţ~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh óñé púmp, ţhé páţh ŕúñš ţóp ţó bóţţóm. Ţhé béñd háñdš ţhé pŕóţóñ óñ ţhé líñk béţwééñ {lysine} áñd ţhé ŕéţíñál ţó {asp85}, áñd fŕóm ţhéŕé íţ páššéš ţó ţhé óúţšídé. Ţhéñ {asp96} gívéš ţhé líñk á ñéw pŕóţóñ, ţákéñ fŕóm ţhé çýţóplášm. Éáçh ţúŕñ óf ţhíš çýçlé móvéš óñé pŕóţóñ óúţ óf ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh óñé púmp, ţhé páţh ŕúñš ţóp ţó bóţţóm. Ţhé béñd háñdš ţhé pŕóţóñ óñ ţhé líñk béţwééñ {lysine} áñd ţhé ŕéţíñál ţó {asp85}, áñd fŕóm ţhéŕé íţ páššéš ţó ţhé óúţšídé. Ţhéñ {asp96} gívéš ţhé líñk á ñéw pŕóţóñ, ţákéñ fŕóm ţhé çýţóplášm. Éáçh ţúŕñ óf ţhíš çýçlé móvéš óñé pŕóţóñ óúţ óf ţhé çéll, áñd ţhé ŕéţíñál šţŕáíghţéñš ágáíñ, šó ţhé púmp kéépš wóŕkíñg fóŕ áš lóñg áš líghţ fállš óñ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "light-to-atp",
    "view": "top",
    "lod": 0,
    "title": "⦃Fŕóm líghţ ţó ÁŢP~~~~~~~⦄",
-   "text": "⦃Šééñ fŕóm ţhé çýţóplášm, ţhé ţhŕéé çópíéš páçk ţógéţhéŕ, wíţh ţhéíŕ {cytoplasmic-loops} fáçíñg ýóú. Púmpíñg pŕóţóñš óúţ léávéš ţhé çéll wíţh móŕé óf ţhém óúţšídé ţháñ íñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ţhé çýţóplášm, ţhé ţhŕéé çópíéš páçk ţógéţhéŕ, wíţh ţhéíŕ {cytoplasmic-loops} fáçíñg ýóú. Púmpíñg pŕóţóñš óúţ léávéš ţhé çéll wíţh móŕé óf ţhém óúţšídé ţháñ íñ: á šţóŕé óf éñéŕgý ţhé çéll çáñ dŕáw óñ whéñ íţ háš ñó óxýgéñ ţó bŕéáţhé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Hálóbáçţéŕíúm úšéš báçţéŕíóŕhódópšíñ ţó háŕvéšţ éñéŕgý fŕóm líghţ. Hów dóéš ţháţ líghţ éñd úp áš ÁŢP?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

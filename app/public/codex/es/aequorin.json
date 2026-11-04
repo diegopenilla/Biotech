@@ -9,7 +9,7 @@
  "id": "aequorin",
  "number": 213,
  "title": "Ecuorina",
- "subtitle": "La proteína de medusa que destella en azul cuando llega el calcio",
+ "subtitle": "La proteína de medusa que destella cuando llega el calcio, usada para ver el calcio dentro de las células",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotecnología"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La medusa Aequorea victoria brilla cuando se la toca, desde un anillo de células productoras de luz en el borde de su campana. La luz empieza con la ecuorina, una proteína que tiene su combustible listo y solo lo deja reaccionar cuando llega el calcio. Su destello es azul; en la medusa, la GFP lo vuelve verde.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "aequorin_blue_flash",
+    "aequorin_coelenterazine"
+   ]
+  },
+  "points": [
+   {
+    "id": "calcium-meter",
+    "text": "Como solo se ilumina donde hay calcio, la ecuorina se convirtió en un medidor de calcio. Inyectada en huevos de pez, mostró un estallido de calcio al llegar un espermatozoide: el brillo subió a unas 10 000 veces su nivel en reposo.",
+    "facts": [
+     "aequorin_calcium_assay",
+     "aequorin_egg_calcium"
+    ]
+   },
+   {
+    "id": "made-by-cells",
+    "text": "Hoy se puede dar a las células el gen de la ecuorina para que la fabriquen ellas mismas. Con una etiqueta de dirección, se puede enviar a las mitocondrias para seguir allí el calcio, una vez que se añade su combustible, la coelenterazina.",
+    "facts": [
+     "aequorin_targeted"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Los biólogos introducen ecuorina en las células como alarma de calcio: destella allí donde sube el calcio.",
   "fact": "aequorin_calcium_probe"
@@ -103,6 +129,22 @@
   }
  ],
  "facts": {
+  "aequorin_blue_flash": {
+   "statement": "Las fotoproteínas de medusa que unen calcio emiten luz azul en presencia de iones de calcio, sin necesitar en ese momento oxígeno molecular ni ningún otro cofactor.",
+   "source": {
+    "citation": "Ohmiya Y, Hirano T (1996) Shining the light: the mechanism of the bioluminescence reaction of calcium-binding photoproteins. Chem Biol 3:337–347.",
+    "doi": "10.1016/s1074-5521(96)90116-7",
+    "pmid": 8807862
+   }
+  },
+  "aequorin_calcium_assay": {
+   "statement": "La ecuorina purificada de la medusa Aequorea emite luz cuando se añaden iones de calcio (o de estroncio), y solo entonces, lo que ofrece un método sencillo y cuantitativo para medir pequeñas cantidades de calcio, por ejemplo en líquidos biológicos.",
+   "source": {
+    "citation": "Shimomura O, Johnson FH, Saiga Y (1963) Microdetermination of calcium by aequorin luminescence. Science 140:1339–1340.",
+    "doi": "10.1126/science.140.3573.1339",
+    "pmid": 17802177
+   }
+  },
   "aequorin_calcium_probe": {
    "statement": "Como es muy sensible a los iones de calcio e inocua para los seres vivos, la ecuorina se usa mucho como sonda para medir el nivel de calcio libre dentro de las células.",
    "source": {
@@ -120,6 +162,30 @@
     "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
     "doi": "10.1038/35012659",
     "pmid": 10830969
+   }
+  },
+  "aequorin_egg_calcium": {
+   "statement": "Los huevos del pez medaka inyectados con ecuorina brillan muy débilmente antes de la fecundación, lo que indica poco calcio. Cuando un espermatozoide activa el huevo, la luz debida al calcio sube a unas 10 000 veces el nivel de reposo y después vuelve lentamente al reposo.",
+   "source": {
+    "citation": "Ridgway EB, Gilkey JC, Jaffe LF (1977) Free calcium increases explosively in activating medaka eggs. PNAS 74:623–627.",
+    "doi": "10.1073/pnas.74.2.623",
+    "pmid": 322135
+   }
+  },
+  "aequorin_targeted": {
+   "statement": "Las células que reciben el ADNc de la ecuorina unido a una secuencia señal mitocondrial fabrican ecuorina dentro de sus mitocondrias; tras añadir coelenterazina, se puede seguir allí el calcio de forma continua, y este sube rápidamente cuando se estimula la célula.",
+   "source": {
+    "citation": "Rizzuto R, Simpson AWM, Brini M, Pozzan T (1992) Rapid changes of mitochondrial Ca2+ revealed by specifically targeted recombinant aequorin. Nature 358:325–327.",
+    "doi": "10.1038/358325a0",
+    "pmid": 1322496
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "La medusa Aequorea victoria emite una luz verdosa (con un máximo a 508 nm) cuando se la estimula eléctrica o mecánicamente. La luz procede de células productoras de luz situadas a lo largo del borde de su umbrela y depende de dos proteínas que trabajan juntas: la ecuorina y la proteína verde fluorescente.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
    }
   }
  },
@@ -144,14 +210,14 @@
    "view": "side",
    "lod": 0,
    "title": "Cargada y a la espera",
-   "text": "La {protein|ecuorina} es una proteína pequeña y redonda que guarda su combustible, la {coelenterazine}, ya unida a una molécula de oxígeno. Así cargada, permanece a oscuras hasta que llega el calcio."
+   "text": "La {protein|ecuorina} es una proteína pequeña y redonda que guarda su combustible, la {coelenterazine}, ya unida a una molécula de oxígeno. Así cargada, permanece a oscuras hasta que llega el calcio, así que cualquier luz que emita es señal de que hay calcio."
   },
   {
    "id": "fuel-in-the-core",
    "view": "pocket-slice",
    "lod": 0,
    "title": "Combustible en el núcleo",
-   "text": "En el corte, la {coelenterazine} aparece en un hueco en el centro, rodeado de cadenas laterales aceitosas y aislado del agua exterior. Las hélices de la {protein|ecuorina} la encierran por todos lados."
+   "text": "En el corte, la {coelenterazine} aparece en un hueco en el centro, rodeado de cadenas laterales aceitosas y aislado del agua exterior. Las hélices de la {protein|ecuorina} la encierran por todos lados y mantienen quietos el combustible y su oxígeno, que esperan sin reaccionar."
   },
   {
    "id": "calcium-trigger",

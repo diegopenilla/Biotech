@@ -1,5 +1,5 @@
 title: Bacteriorrodopsina
-subtitle: Uma bomba movida a luz que expulsa prótons de uma arqueia que adora sal
+subtitle: A bomba que deixa um micróbio que adora sal viver de luz quando falta oxigênio
 habitat: A membrana púrpura de Halobacterium salinarum · salinas e salmouras
 wonder:
   text: Suas sete hélices, atravessando a membrana, foram vistas pela primeira vez em 1975, num mapa 3D feito por microscopia eletrônica.
@@ -50,16 +50,16 @@ stats:
 tour:
   three-pumps:
     title: Três bombas numa membrana
-    text: 'Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços.'
+    text: 'Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços, e Halobacterium junta muitos desses grupos de três em placas de membrana púrpura.'
   retinal-catches-light:
     title: O retinal capta a luz
-    text: Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis.
+    text: Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis. Essa única mudança de forma é o jeito como a energia da luz entra na bomba.
   proton-path:
     title: Um próton para fora
-    text: No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula.
+    text: No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula, e o retinal volta a se endireitar, então a bomba continua funcionando enquanto houver luz sobre ela.
   light-to-atp:
     title: Da luz ao ATP
-    text: Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro.
+    text: 'Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro: uma reserva de energia que a célula pode usar quando não tem oxigênio para respirar.'
     predict:
       question: Halobacterium usa a bacteriorrodopsina para obter energia da luz. Como essa luz acaba virando ATP?
       options:
@@ -68,3 +68,11 @@ tour:
       - A luz quebra moléculas de água, como na fotossíntese das plantas
       - O retinal é degradado para liberar sua energia
       reveal: 'Pela ATP sintase. A bacteriorrodopsina só bombeia prótons: não produz ATP nem quebra água, e seu retinal é usado de novo e de novo. Os prótons voltam para a célula pela ATP sintase, que transforma esse fluxo em ATP, do mesmo jeito que nas mitocôndrias e nos cloroplastos.'
+why:
+  lead:
+    text: Halobacterium salinarum, uma arqueia que adora sal, vive em salmouras muito mais salgadas que o mar. Quando falta oxigênio, ela enche partes da sua membrana com bacteriorrodopsina. Cada cópia usa a luz, captada por um pigmento muito parecido com o dos nossos olhos, para bombear prótons para fora da célula; a célula transforma esse empurrão em ATP, sua moeda de energia.
+  points:
+    red-brines:
+      text: Onde a água do mar seca em tanques para produzir sal, os tanques mais salgados muitas vezes ficam vermelhos. Arqueias que adoram sal, como Halobacterium, ajudam a colori-los, com pigmentos vermelhos chamados carotenoides e com a bacteriorrodopsina púrpura.
+    light-switches:
+      text: Seus parentes permitem que cientistas controlem células nervosas com luz. Colocados nessas células, um canal que se abre com a luz, vindo de uma alga verde, faz com que elas disparem, e uma bomba de prótons de outra arqueia as silencia.

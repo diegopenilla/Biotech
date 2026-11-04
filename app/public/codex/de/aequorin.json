@@ -9,7 +9,7 @@
  "id": "aequorin",
  "number": 213,
  "title": "Aequorin",
- "subtitle": "Das Quallenprotein, das blau aufblitzt, wenn Calcium kommt",
+ "subtitle": "Das Quallenprotein, das aufblitzt, wenn Calcium kommt – genutzt, um Calcium in Zellen sichtbar zu machen",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotechnologie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Die Qualle Aequorea victoria leuchtet, wenn man sie berührt, aus einem Ring lichterzeugender Zellen am Rand ihres Schirms. Das Licht beginnt mit Aequorin, einem Protein, das seinen Brennstoff bereithält und ihn erst reagieren lässt, wenn Calcium kommt. Sein Blitz ist blau; in der Qualle macht GFP ihn grün.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "aequorin_blue_flash",
+    "aequorin_coelenterazine"
+   ]
+  },
+  "points": [
+   {
+    "id": "calcium-meter",
+    "text": "Weil es nur dort leuchtet, wo Calcium ist, wurde Aequorin zum Calcium-Messgerät. In Fischeier gespritzt, zeigte es einen Calciumschub, als ein Spermium ankam: Das Leuchten stieg auf etwa das 10.000-Fache seines Ruhewerts.",
+    "facts": [
+     "aequorin_calcium_assay",
+     "aequorin_egg_calcium"
+    ]
+   },
+   {
+    "id": "made-by-cells",
+    "text": "Heute kann man Zellen das Gen für Aequorin geben, damit sie es selbst herstellen. Mit einem Adressetikett lässt es sich in die Mitochondrien schicken, um dort Calcium zu verfolgen, sobald sein Brennstoff Coelenterazin zugegeben wird.",
+    "facts": [
+     "aequorin_targeted"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Biologen bringen Aequorin als Calcium-Alarm in Zellen: Es blitzt überall dort auf, wo Calcium ansteigt.",
   "fact": "aequorin_calcium_probe"
@@ -103,6 +129,22 @@
   }
  ],
  "facts": {
+  "aequorin_blue_flash": {
+   "statement": "Die calciumbindenden Photoproteine von Quallen geben in Gegenwart von Calcium-Ionen blaues Licht ab und brauchen in diesem Moment weder molekularen Sauerstoff noch einen anderen Cofaktor.",
+   "source": {
+    "citation": "Ohmiya Y, Hirano T (1996) Shining the light: the mechanism of the bioluminescence reaction of calcium-binding photoproteins. Chem Biol 3:337–347.",
+    "doi": "10.1016/s1074-5521(96)90116-7",
+    "pmid": 8807862
+   }
+  },
+  "aequorin_calcium_assay": {
+   "statement": "Aus der Qualle Aequorea gereinigtes Aequorin gibt Licht ab, wenn Calcium- (oder Strontium-)Ionen zugegeben werden, und nur dann; das ergibt eine einfache, quantitative Methode, um kleine Mengen Calcium zu messen, etwa in Körperflüssigkeiten.",
+   "source": {
+    "citation": "Shimomura O, Johnson FH, Saiga Y (1963) Microdetermination of calcium by aequorin luminescence. Science 140:1339–1340.",
+    "doi": "10.1126/science.140.3573.1339",
+    "pmid": 17802177
+   }
+  },
   "aequorin_calcium_probe": {
    "statement": "Weil es sehr empfindlich auf Calcium-Ionen reagiert und für Lebewesen harmlos ist, wird Aequorin vielfach als Sonde genutzt, um den Spiegel an freiem Calcium in Zellen zu messen.",
    "source": {
@@ -120,6 +162,30 @@
     "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
     "doi": "10.1038/35012659",
     "pmid": 10830969
+   }
+  },
+  "aequorin_egg_calcium": {
+   "statement": "Eier des Medaka-Fischs, in die Aequorin gespritzt wurde, leuchten vor der Befruchtung nur sehr schwach, ein Zeichen für wenig Calcium. Wenn ein Spermium das Ei aktiviert, steigt das calciumabhängige Licht auf etwa das 10.000-Fache des Ruhewerts und kehrt dann langsam zur Ruhe zurück.",
+   "source": {
+    "citation": "Ridgway EB, Gilkey JC, Jaffe LF (1977) Free calcium increases explosively in activating medaka eggs. PNAS 74:623–627.",
+    "doi": "10.1073/pnas.74.2.623",
+    "pmid": 322135
+   }
+  },
+  "aequorin_targeted": {
+   "statement": "Zellen, die die cDNA von Aequorin, gekoppelt an eine mitochondriale Signalsequenz, erhalten, stellen Aequorin in ihren Mitochondrien her; nach Zugabe von Coelenterazin lässt sich das Calcium dort fortlaufend verfolgen, und es steigt rasch an, wenn die Zelle stimuliert wird.",
+   "source": {
+    "citation": "Rizzuto R, Simpson AWM, Brini M, Pozzan T (1992) Rapid changes of mitochondrial Ca2+ revealed by specifically targeted recombinant aequorin. Nature 358:325–327.",
+    "doi": "10.1038/358325a0",
+    "pmid": 1322496
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "Die Qualle Aequorea victoria gibt grünliches Licht ab (Maximum bei 508 nm), wenn sie elektrisch oder mechanisch gereizt wird. Das Licht stammt aus lichterzeugenden Zellen am Schirmrand und beruht auf zwei Proteinen, die zusammenarbeiten: Aequorin und grün fluoreszierendem Protein.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
    }
   }
  },
@@ -144,14 +210,14 @@
    "view": "side",
    "lod": 0,
    "title": "Geladen und wartend",
-   "text": "{protein|Aequorin} ist ein kleines, rundes Protein, das seinen Brennstoff hält, {coelenterazine}, schon an ein Sauerstoffmolekül gebunden. So geladen bleibt es dunkel, bis Calcium kommt."
+   "text": "{protein|Aequorin} ist ein kleines, rundes Protein, das seinen Brennstoff hält, {coelenterazine}, schon an ein Sauerstoffmolekül gebunden. So geladen bleibt es dunkel, bis Calcium kommt. Jedes Licht, das es abgibt, zeigt darum an, dass Calcium da ist."
   },
   {
    "id": "fuel-in-the-core",
    "view": "pocket-slice",
    "lod": 0,
    "title": "Brennstoff im Inneren",
-   "text": "Aufgeschnitten liegt das {coelenterazine} in einer Tasche in der Mitte, ausgekleidet mit öligen Seitenketten und vom Wasser draußen abgeschirmt. Die Helices des {protein|Aequorins} schließen es von allen Seiten ein."
+   "text": "Aufgeschnitten liegt das {coelenterazine} in einer Tasche in der Mitte, ausgekleidet mit öligen Seitenketten und vom Wasser draußen abgeschirmt. Die Helices des {protein|Aequorins} schließen es von allen Seiten ein und halten Brennstoff und Sauerstoff ruhig, sodass sie warten, ohne zu reagieren."
   },
   {
    "id": "calcium-trigger",

@@ -9,7 +9,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "Luciferase de vaga-lume",
- "subtitle": "A enzima que transforma o combustível químico do vaga-lume em luz",
+ "subtitle": "A enzima por trás das piscadas de acasalamento dos vaga-lumes, hoje usada para detectar ATP",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotecnologia"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Os vaga-lumes piscam para cortejar uns aos outros. Espécies diferentes piscam em padrões diferentes, e nos vaga-lumes Photinus as fêmeas escolhem o parceiro pelas piscadas dos machos. O brilho é produzido na lanterna do abdome do vaga-lume, onde a luciferase usa ATP e oxigênio para transformar em luz um combustível chamado luciferina.",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "Toda célula viva contém ATP, então a luciferase pode revelar vestígios de vida e de comida. Fábricas de alimentos e hospitais testam superfícies assim para verificar a limpeza, embora nos hospitais o método ainda não seja bem padronizado.",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "Unido a um interruptor genético, o gene da luciferase produz luz quando o interruptor está ligado: um jeito sensível de ver genes em ação. Em 1986, plantas de tabaco que receberam o gene brilharam ao serem regadas com luciferina.",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Medido no tubo de ensaio, cerca de quatro em cada dez moléculas de luciferina que ela usa emitem um fóton de luz.",
   "fact": "luciferase_quantum_yield"
@@ -111,6 +137,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "As piscadas dos vaga-lumes são sinais de corte que variam entre espécies; nos vaga-lumes Photinus, as fêmeas escolhem seus parceiros com base nos sinais luminosos dos machos. Esses sinais foram moldados tanto pela escolha de parceiros quanto pelos predadores.",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "O ATP está presente em animais, plantas e microrganismos, e testes rápidos de ATP são usados na indústria de alimentos para verificar se as superfícies foram limpas. Uma versão mais nova do teste, baseada na reação luciferina-luciferase, também detecta ADP e AMP.",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "O gene da luciferase de vaga-lume foi usado como gene repórter em células vegetais e em plantas de tabaco transgênicas; detectou-se luz em plantas transgênicas inteiras regadas com luciferina, nas folhas, caules e raízes.",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "Testes que detectam ATP por bioluminescência, como sinal de contaminação microbiana, são cada vez mais usados para verificar a limpeza de superfícies hospitalares; são rápidos e objetivos, mas ainda pouco padronizados.",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -129,6 +187,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "O gene da luciferase do vaga-lume Photinus pyralis, colocado em células de macaco, produziu luciferase ativa; medir a luciferase é um modo rápido e barato de acompanhar a atividade de um promotor, estimado como 30 a 1.000 vezes mais sensível do que medir o gene repórter da cloranfenicol acetiltransferase (CAT).",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -153,14 +219,14 @@
    "view": "side",
    "lod": 0,
    "title": "Dois domínios e uma dobradiça",
-   "text": "A luciferase é uma cadeia dobrada em um {n-domain} e um {c-domain}, unidos por uma dobradiça curta. Entre eles, numa cavidade do domínio grande, fica o combustível: aqui, uma {adenylate|imitação de luciferil-AMP}."
+   "text": "A luciferase é uma cadeia dobrada em um {n-domain} e um {c-domain}, unidos por uma dobradiça curta. Entre eles, numa cavidade do domínio grande, fica o combustível: aqui, uma {adenylate|imitação de luciferil-AMP}. É nessa cavidade que o combustível do vaga-lume vira luz."
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "Combustível em duas etapas",
-   "text": "No corte, a cavidade mostra a {adenylate} no lugar. Primeiro a enzima usa ATP para ligar AMP à luciferina, formando luciferil-AMP. Depois o oxigênio reage com ele, liberando CO₂ e AMP e deixando oxiluciferina num estado excitado, que emite a luz."
+   "text": "No corte, a cavidade mostra a {adenylate} no lugar. Primeiro a enzima usa ATP para ligar AMP à luciferina, formando luciferil-AMP. Depois o oxigênio reage com ele, liberando CO₂ e AMP e deixando oxiluciferina num estado excitado, que emite a luz. Como o primeiro passo precisa de ATP, só há luz onde há ATP: é isso que permite à luciferase detectá-lo."
   },
   {
    "id": "where-the-energy-comes-from",

@@ -9,7 +9,7 @@
  "id": "green-fluorescent-protein",
  "number": 212,
  "title": "Grün fluoreszierendes Protein",
- "subtitle": "Das Quallenprotein, das grün leuchtet – heute eine Markierung, um Leben zu beobachten",
+ "subtitle": "Das Quallenprotein, das grün leuchtet – heute genutzt, um Proteine in lebenden Zellen zu beobachten",
  "types": [
   {
    "id": "protein-structure",
@@ -20,7 +20,32 @@
    "label": "Biotechnologie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Berührst du die Qualle Aequorea victoria, leuchtet der Rand ihres Schirms grün. Zwei Proteine erzeugen dieses Licht gemeinsam: Aequorin und GFP. Biologen haben sich das Gen für GFP ausgeliehen, und heute lässt es die Proteine und Zellen leuchten, die sie verfolgen wollen.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "glowing-tag",
+    "text": "Mit dem GFP-Gen stellten Bakterien und Fadenwürmer leuchtendes GFP her, ganz ohne weitere Zutaten aus der Qualle. Darum lässt sich das Gen an ein anderes koppeln, um in einem lebenden Tier zu zeigen, wohin dieses Protein wandert.",
+    "facts": [
+     "gfp_marker"
+    ]
+   },
+   {
+    "id": "many-colours",
+    "text": "Der Tausch einer einzigen Aminosäure im leuchtenden Teil machte GFP blau. Mit mehreren gemischten Farben färbten Biologen benachbarte Nervenzellen in einem Mäusegehirn in etwa 90 Tönen ein, um ihre Verschaltung zu verfolgen.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dieses leuchtende Quallenprotein brachte den Chemie-Nobelpreis 2008.",
   "fact": "gfp_nobel"
@@ -115,6 +140,22 @@
   }
  ],
  "facts": {
+  "gfp_blue_variant": {
+   "statement": "Die Bildung des GFP-Chromophors braucht molekularen Sauerstoff, aber keine Enzyme oder Cofaktoren. Unter den auf veränderte Farben durchmusterten Mutanten fluoreszierte die auffälligste blau: Sie trug Histidin anstelle von Tyrosin 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "In Brainbow-Mäusen stellt jedes Neuron eine zufällige Mischung aus drei oder mehr fluoreszierenden Proteinen her, sodass benachbarte Zellen verschiedene Farben annehmen; in einem kleinen Volumen des Kleinhirns wurden Hunderte benachbarter Axone in etwa 90 Farben verfolgt.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
   "gfp_chromophore": {
    "value": 1,
    "unit": "count",
@@ -124,6 +165,22 @@
     "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
     "doi": "10.1126/science.273.5280.1392",
     "pmid": 8703075
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "Die Qualle Aequorea victoria gibt grünliches Licht ab (Maximum bei 508 nm), wenn sie elektrisch oder mechanisch gereizt wird. Das Licht stammt aus lichterzeugenden Zellen am Schirmrand und beruht auf zwei Proteinen, die zusammenarbeiten: Aequorin und grün fluoreszierendem Protein.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "Die cDNA für das GFP von Aequorea erzeugt ein fluoreszierendes Protein, wenn sie in Bakterien (Escherichia coli) oder in einem Fadenwurm (Caenorhabditis elegans) exprimiert wird. Weitere Substrate oder Cofaktoren sind nicht nötig, daher lässt sich mit GFP verfolgen, wann Gene abgelesen werden und wohin Proteine in lebenden Organismen gelangen.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
    }
   },
   "gfp_nobel": {
@@ -155,21 +212,21 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Dose mit Licht darin",
-   "text": "GFP ist eine einzige Kette aus 238 Aminosäuren. Elf Stränge rollen sich zu einem {barrel}, geformt wie eine Dose, und Schleifen schließen ihre beiden Enden: den {top-cap|oberen Deckel} und den {bottom-cap|unteren Deckel}. Innen, nicht zu sehen, liegt der Teil, der leuchtet."
+   "text": "GFP ist eine einzige Kette aus 238 Aminosäuren. Elf Stränge rollen sich zu einem {barrel}, geformt wie eine Dose, und Schleifen schließen ihre beiden Enden: den {top-cap|oberen Deckel} und den {bottom-cap|unteren Deckel}. Innen, nicht zu sehen, liegt der Teil, der leuchtet. Die Dose trägt ihr Licht mit sich, darum leuchtet GFP auch dann noch, wenn es an ein anderes Protein gekoppelt ist."
   },
   {
    "id": "inside-the-can",
    "view": "barrel-slice",
    "lod": 0,
    "title": "Aus eigenen Aminosäuren gemacht",
-   "text": "Aufgeschnitten zeigt die Dose eine {central-helix}, die mitten hindurch nach oben läuft. Der {chromophore} in ihrer Mitte ist kein eigenes Molekül: Drei Aminosäuren der Helix selbst verbinden sich zu einem neuen Ring und reagieren mit Sauerstoff. Die Wände des {barrel|β-Fasses} schirmen ihn ab, und ohne sie leuchtet er nicht."
+   "text": "Aufgeschnitten zeigt die Dose eine {central-helix}, die mitten hindurch nach oben läuft. Der {chromophore} in ihrer Mitte ist kein eigenes Molekül: Drei Aminosäuren der Helix selbst verbinden sich zu einem neuen Ring und reagieren mit Sauerstoff. Dafür braucht es keine Enzyme aus der Qualle, nur Sauerstoff – deshalb kann GFP auch in anderen Lebewesen leuchten. Die Wände des {barrel|β-Fasses} schirmen ihn ab, und ohne sie leuchtet er nicht."
   },
   {
    "id": "light-needs-light",
    "view": "cross-slice",
    "lod": 0,
    "title": "Ein Licht, das Licht braucht",
-   "text": "Quer geschnitten bilden die Stränge des {barrel|β-Fasses} einen geschlossenen Ring um die {central-helix}. Der {chromophore} liegt tief in der Mitte, außer Reichweite des Wassers um das Protein.",
+   "text": "Quer geschnitten bilden die Stränge des {barrel|β-Fasses} einen geschlossenen Ring um die {central-helix}. Der {chromophore} liegt tief in der Mitte, außer Reichweite des Wassers um das Protein. Deshalb braucht es die ganze Dose: Der leuchtende Teil funktioniert nur in ihrem Inneren.",
    "predict": {
     "question": "Du gibst reines GFP in ein Reagenzglas und schließt es in einem völlig dunklen Raum ein. Was siehst du?",
     "options": [
@@ -188,7 +245,7 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Markierung für jedes Protein",
-   "text": "Weil sich der {chromophore} von selbst bildet, funktioniert das GFP-Gen in Bakterien, Würmern, Pflanzen und Menschen. An ein anderes Gen gekoppelt, lässt es dieses Protein grün leuchten, sodass Biologen verfolgen können, wohin es in einer lebenden Zelle wandert."
+   "text": "Weil sich der {chromophore} von selbst bildet, funktioniert das GFP-Gen in Bakterien, Würmern, Pflanzen und Menschen. An ein anderes Gen gekoppelt, lässt es dieses Protein grün leuchten, sodass Biologen verfolgen können, wohin es in einer lebenden Zelle wandert und wann die Zelle es herstellt."
   }
  ]
 }

@@ -3,7 +3,28 @@
 
 id: green-fluorescent-protein
 title: "Green fluorescent protein"
-subtitle: "The jellyfish protein that glows green, now a tag for watching life"
+subtitle: "The jellyfish protein that glows green, now used to watch proteins inside living cells"
+why:
+  lead:
+    text: >-
+      Touch the jellyfish Aequorea victoria and the rim of its bell glows
+      green. Two proteins work together to make that light: aequorin and GFP.
+      Biologists borrowed the gene for GFP, and it now lights up the proteins
+      and cells they want to follow.
+    facts: [gfp_jellyfish_light, gfp_marker]
+  points:
+    - id: glowing-tag
+      text: >-
+        Given the GFP gene, bacteria and roundworms made glowing GFP with no
+        other jellyfish ingredients. So the gene can be joined to another one
+        to show, in a living animal, where that protein goes.
+      facts: [gfp_marker]
+    - id: many-colours
+      text: >-
+        Swapping a single amino acid in the glowing part turned GFP blue. With
+        several colours mixed, biologists painted neighbouring nerve cells in a
+        mouse brain about 90 shades, to trace their wiring.
+      facts: [gfp_blue_variant, gfp_brainbow]
 types: [protein-structure, biotechnology]
 wonder:
   text: "This glowing jellyfish protein won the 2008 Nobel Prize in Chemistry."
@@ -36,7 +57,8 @@ tour:
       GFP is one chain of 238 amino acids. Eleven strands wrap into a
       {barrel}, shaped like a can, and loops close its two ends: the
       {top-cap} and the {bottom-cap}. Inside, hidden from view, is the part
-      that glows.
+      that glows. The can carries its light with it, so GFP still glows when
+      it is joined to another protein.
   - id: inside-the-can
     view: barrel-slice
     lod: 0
@@ -44,8 +66,10 @@ tour:
     text: >-
       Cut open, the can shows a {central-helix} running up its middle. The
       {chromophore} at its centre is not a separate molecule: three of the
-      helix's own amino acids link up into a new ring and react with oxygen. The walls
-      of the {barrel} shield it, and without them it does not glow.
+      helix's own amino acids link up into a new ring and react with oxygen.
+      This needs no enzymes from the jellyfish, only oxygen, which is why GFP
+      can light up inside other living things. The walls of the {barrel}
+      shield it, and without them it does not glow.
   - id: light-needs-light
     view: cross-slice
     lod: 0
@@ -53,7 +77,8 @@ tour:
     text: >-
       Cut across, the strands of the {barrel} make a closed ring round the
       {central-helix}. The {chromophore} is buried at the centre, out of reach
-      of the water around the protein.
+      of the water around the protein. That is why the whole can is needed:
+      the glowing part works only from inside it.
     predict:
       question: "You put pure GFP in a test tube and close it in a completely dark room. What do you see?"
       options:
@@ -75,4 +100,4 @@ tour:
       Because the {chromophore} forms by itself, the gene for GFP works in
       bacteria, worms, plants and people. Joined to another gene, it makes
       that protein glow green, so biologists can watch where it goes in a
-      living cell.
+      living cell, and when the cell makes it.

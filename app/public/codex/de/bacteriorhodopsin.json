@@ -9,7 +9,7 @@
  "id": "bacteriorhodopsin",
  "number": 211,
  "title": "Bakteriorhodopsin",
- "subtitle": "Eine lichtgetriebene Pumpe, die Protonen aus einer salzliebenden Archaee hinausbefördert",
+ "subtitle": "Die Pumpe, mit der eine salzliebende Mikrobe von Licht leben kann, wenn der Sauerstoff knapp wird",
  "types": [
   {
    "id": "membrane",
@@ -24,7 +24,34 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Halobacterium salinarum, eine salzliebende Archaee, lebt in Solen, die viel salziger sind als das Meer. Wird der Sauerstoff knapp, füllt es Flecken seiner Membran mit Bakteriorhodopsin. Jede Kopie pumpt mithilfe von Licht, eingefangen von einem Farbstoff, der dem in unseren Augen sehr ähnelt, Protonen aus der Zelle; die Zelle macht aus diesem Schub ATP, ihre Energiewährung.",
+   "facts": [
+    "bacteriorhodopsin_light_atp",
+    "bacteriorhodopsin_visual_pigment",
+    "bacteriorhodopsin_red_brines"
+   ]
+  },
+  "points": [
+   {
+    "id": "red-brines",
+    "text": "Wo Meerwasser in Becken verdunstet, um Salz zu gewinnen, färben sich die salzigsten Becken oft rot. Salzliebende Archaeen wie Halobacterium tragen dazu bei, mit roten Farbstoffen namens Carotinoide und mit purpurnem Bakteriorhodopsin.",
+    "facts": [
+     "bacteriorhodopsin_red_brines"
+    ]
+   },
+   {
+    "id": "light-switches",
+    "text": "Seine Verwandten erlauben Forschenden, Nervenzellen mit Licht zu steuern. In diese Zellen eingebaut, bringt ein lichtgesteuerter Kanal aus einer Grünalge sie zum Feuern, und eine Protonenpumpe aus einer anderen Archaee bringt sie zum Schweigen.",
+    "facts": [
+     "bacteriorhodopsin_microbial_rhodopsins",
+     "bacteriorhodopsin_optogenetics_on",
+     "bacteriorhodopsin_optogenetics_off"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Seine sieben Helices, die die Membran durchqueren, wurden 1975 zum ersten Mal gesehen, in einer 3D-Karte aus der Elektronenmikroskopie.",
   "fact": "bacteriorhodopsin_seven_helices"
@@ -141,6 +168,46 @@
   }
  ],
  "facts": {
+  "bacteriorhodopsin_light_atp": {
+   "statement": "Halobacterium halobium wandelt bei Wachstum mit wenig Sauerstoff einen Teil seiner Zellmembran in Purpurmembran um, die Bakteriorhodopsin enthält. Ohne Sauerstoff stellt Licht das ATP der Zellen wieder her: Die Purpurmembran arbeitet als lichtgetriebene Protonenpumpe, und die Zellen nutzen den entstehenden Protonengradienten, um ATP herzustellen.",
+   "source": {
+    "citation": "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238.",
+    "doi": "10.1073/pnas.71.4.1234",
+    "pmid": 4524635
+   }
+  },
+  "bacteriorhodopsin_microbial_rhodopsins": {
+   "statement": "Rhodopsine vom mikrobiellen Typ kommen in Archaeen, Bakterien und Eukaryoten vor. Zu ihnen gehören die lichtgetriebene Protonenpumpe Bakteriorhodopsin und Channelrhodopsin-2 der Grünalge Chlamydomonas reinhardtii, ein direkt durch Licht geschalteter Kationenkanal.",
+   "source": {
+    "citation": "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945.",
+    "doi": "10.1073/pnas.1936192100",
+    "pmid": 14615590
+   }
+  },
+  "bacteriorhodopsin_optogenetics_off": {
+   "statement": "Archaerhodopsin-3, eine lichtgetriebene, nach außen pumpende Protonenpumpe aus Halorubrum sodomense, brachte die Aktivität von Neuronen in der Großhirnrinde wacher Mäuse fast vollständig zum Schweigen, wenn sie mit gelbem Licht beleuchtet wurden.",
+   "source": {
+    "citation": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102.",
+    "doi": "10.1038/nature08652",
+    "pmid": 20054397
+   }
+  },
+  "bacteriorhodopsin_optogenetics_on": {
+   "statement": "In Nervenzellen von Säugetieren eingebracht, ermöglichte der lichtgesteuerte Algenkanal Channelrhodopsin-2 es Forschenden, die Neuronen mit Licht feuern zu lassen, auf die Millisekunde genau.",
+   "source": {
+    "citation": "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268.",
+    "doi": "10.1038/nn1525",
+    "pmid": 16116447
+   }
+  },
+  "bacteriorhodopsin_red_brines": {
+   "statement": "Solen mit mehr als 30 % Gesamtsalz, in Salzseen und in den Kristallisationsbecken von Salinen, in denen Salz durch Verdunsten von Meerwasser gewonnen wird, sind oft durch dichte Gemeinschaften salzliebender Mikroben rot gefärbt. Am wichtigsten sind Archaeen der Klasse Halobacteria, die Bacterioruberin-Carotinoide sowie Bakteriorhodopsin und andere Retinal-Farbstoffe enthalten; auch Dunaliella-Algen und Salinibacter-Bakterien tragen dazu bei.",
+   "source": {
+    "citation": "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110.",
+    "doi": "10.1016/bs.aambs.2020.07.003",
+    "pmid": 32948267
+   }
+  },
   "bacteriorhodopsin_retinal": {
    "statement": "Im L-Intermediat des Photozyklus bleibt das photoisomerisierte 13-cis-Retinal über ein gebundenes Wassermolekül mit dem Protonenakzeptor Asp85 verbunden; Strukturen aus denselben Kristallen vor und nach der Belichtung wurden bei 1,53–1,73 Å verfeinert.",
    "source": {
@@ -166,6 +233,14 @@
     "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
     "doi": "10.1006/jmbi.1999.3027",
     "pmid": 10452895
+   }
+  },
+  "bacteriorhodopsin_visual_pigment": {
+   "statement": "Die Purpurmembran von Halobacterium halobium enthält nur ein einziges Protein, Bakteriorhodopsin, das den Sehfarbstoffen von Tieren sehr ähnelt. Hungernde oder sauerstofflose Zellen, die es enthalten, bauen einen Protonengradienten über die Zellmembran auf und halten ihn, solange sie belichtet werden.",
+   "source": {
+    "citation": "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857.",
+    "doi": "10.1073/pnas.70.10.2853",
+    "pmid": 4517939
    }
   }
  },
@@ -194,28 +269,28 @@
    "view": "side",
    "lod": 0,
    "title": "Drei Pumpen in einer Membran",
-   "text": "Von der Kante gesehen in seiner Membran, das Cytoplasma oben: Drei Kopien von Bakteriorhodopsin liegen nebeneinander. Jede besteht aus sieben {helices}, die die Membran durchqueren, verbunden durch {cytoplasmic-loops|cytoplasmatische Schleifen} oben und {outer-loops|äußere Schleifen} unten. In der lebenden Zelle füllen Membranlipide, hier nicht gezeigt, die Lücken."
+   "text": "Von der Kante gesehen in seiner Membran, das Cytoplasma oben: Drei Kopien von Bakteriorhodopsin liegen nebeneinander. Jede besteht aus sieben {helices}, die die Membran durchqueren, verbunden durch {cytoplasmic-loops|cytoplasmatische Schleifen} oben und {outer-loops|äußere Schleifen} unten. In der lebenden Zelle füllen Membranlipide, hier nicht gezeigt, die Lücken, und Halobacterium packt viele dieser Dreiergruppen zu Flecken aus Purpurmembran zusammen."
   },
   {
    "id": "retinal-catches-light",
    "view": "retinal-slice",
    "lod": 0,
    "title": "Retinal fängt das Licht",
-   "text": "Quer durch die Mitte der Membran geschnitten, umgibt jeder Ring aus sieben Helices ein {retinal}, dasselbe lichtfangende Molekül wie in unseren Augen. Es ist an {lysine} gebunden. Wenn es ein Photon aufnimmt, knickt das Retinal an einer Doppelbindung ab, von all-trans zu 13-cis."
+   "text": "Quer durch die Mitte der Membran geschnitten, umgibt jeder Ring aus sieben Helices ein {retinal}, dasselbe lichtfangende Molekül wie in unseren Augen. Es ist an {lysine} gebunden. Wenn es ein Photon aufnimmt, knickt das Retinal an einer Doppelbindung ab, von all-trans zu 13-cis. Über diese eine Formänderung gelangt die Energie des Lichts in die Pumpe."
   },
   {
    "id": "proton-path",
    "view": "pump-slice",
    "lod": 0,
    "title": "Ein Proton hinaus",
-   "text": "Im Schnitt durch eine Pumpe verläuft der Weg von oben nach unten. Durch den Knick gibt das Retinal das Proton der Bindung zwischen {lysine} und Retinal an {asp85} ab, und von dort gelangt es nach außen. Dann gibt {asp96} der Bindung ein neues Proton aus dem Cytoplasma. Jede Runde dieses Zyklus befördert ein Proton aus der Zelle."
+   "text": "Im Schnitt durch eine Pumpe verläuft der Weg von oben nach unten. Durch den Knick gibt das Retinal das Proton der Bindung zwischen {lysine} und Retinal an {asp85} ab, und von dort gelangt es nach außen. Dann gibt {asp96} der Bindung ein neues Proton aus dem Cytoplasma. Jede Runde dieses Zyklus befördert ein Proton aus der Zelle, und das Retinal streckt sich wieder, sodass die Pumpe weiterarbeitet, solange Licht auf sie fällt."
   },
   {
    "id": "light-to-atp",
    "view": "top",
    "lod": 0,
    "title": "Vom Licht zum ATP",
-   "text": "Vom Cytoplasma aus gesehen liegen die drei Kopien dicht beisammen, ihre {cytoplasmic-loops|cytoplasmatischen Schleifen} dir zugewandt. Das Hinauspumpen von Protonen lässt außen mehr Protonen zurück als innen.",
+   "text": "Vom Cytoplasma aus gesehen liegen die drei Kopien dicht beisammen, ihre {cytoplasmic-loops|cytoplasmatischen Schleifen} dir zugewandt. Das Hinauspumpen von Protonen lässt außen mehr Protonen zurück als innen: ein Energievorrat, auf den die Zelle zurückgreifen kann, wenn ihr der Sauerstoff zum Atmen fehlt.",
    "predict": {
     "question": "Halobacterium nutzt Bakteriorhodopsin, um Energie aus Licht zu gewinnen. Wie wird aus diesem Licht ATP?",
     "options": [

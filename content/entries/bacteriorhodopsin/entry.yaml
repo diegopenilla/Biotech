@@ -3,7 +3,29 @@
 
 id: bacteriorhodopsin
 title: "Bacteriorhodopsin"
-subtitle: "A light-driven pump that pushes protons out of a salt-loving archaeon"
+subtitle: "The pump that lets a salt-loving microbe live on light when oxygen runs short"
+why:
+  lead:
+    text: >-
+      Halobacterium salinarum, a salt-loving archaeon, lives in brines far
+      saltier than the sea. When oxygen runs short, it fills patches of its
+      membrane with bacteriorhodopsin. Each copy uses light, caught by a pigment
+      much like the one in our eyes, to pump protons out of the cell; the cell
+      turns that push into ATP, its energy currency.
+    facts: [bacteriorhodopsin_light_atp, bacteriorhodopsin_visual_pigment, bacteriorhodopsin_red_brines]
+  points:
+    - id: red-brines
+      text: >-
+        Where seawater is dried in ponds to make salt, the saltiest ponds often
+        turn red. Salt-loving archaea like Halobacterium help colour them, with
+        red pigments called carotenoids and with purple bacteriorhodopsin.
+      facts: [bacteriorhodopsin_red_brines]
+    - id: light-switches
+      text: >-
+        Its relatives let scientists control nerve cells with light. Put into
+        the cells, a light-gated channel from a green alga makes them fire, and
+        a proton pump from another archaeon silences them.
+      facts: [bacteriorhodopsin_microbial_rhodopsins, bacteriorhodopsin_optogenetics_on, bacteriorhodopsin_optogenetics_off]
 types: [membrane, energy, transport]
 wonder:
   text: "Its seven helices, crossing the membrane, were first seen in 1975, in a 3D map made by electron microscopy."
@@ -40,7 +62,8 @@ tour:
       of bacteriorhodopsin sit side by side. Each is seven {helices} that cross
       the membrane, joined by {cytoplasmic-loops} at the top and {outer-loops}
       at the bottom. In the living cell, membrane lipids, not shown here, fill
-      the gaps.
+      the gaps, and Halobacterium packs many of these groups of three
+      together into patches of purple membrane.
   - id: retinal-catches-light
     view: retinal-slice
     lod: 0
@@ -49,16 +72,19 @@ tour:
       Cut across the middle of the membrane, each ring of seven helices
       surrounds one {retinal}, the same light-catching molecule as in our own
       eyes. It is bound to {lysine}. When it absorbs a photon, the retinal
-      bends at one double bond, from all-trans to 13-cis.
+      bends at one double bond, from all-trans to 13-cis. That one change of
+      shape is how the energy of the light enters the pump.
   - id: proton-path
     view: pump-slice
     lod: 0
     title: "One proton out"
     text: >-
-      Sliced through one pump, the path runs top to bottom. The bend hands the proton on the link between {lysine} and the retinal
-      to {asp85}, and from there it passes to the outside. Then {asp96} gives
-      the link a new proton, taken from the cytoplasm. Each turn of this cycle
-      moves one proton out of the cell.
+      Sliced through one pump, the path runs top to bottom. The bend hands the
+      proton on the link between {lysine} and the retinal to {asp85}, and from
+      there it passes to the outside. Then {asp96} gives the link a new proton,
+      taken from the cytoplasm. Each turn of this cycle moves one proton out of
+      the cell, and the retinal straightens again, so the pump keeps working
+      for as long as light falls on it.
   - id: light-to-atp
     view: top
     lod: 0
@@ -66,7 +92,8 @@ tour:
     text: >-
       Seen from the cytoplasm, the three copies pack together, with their
       {cytoplasmic-loops} facing you. Pumping protons out leaves the cell with
-      more of them outside than in.
+      more of them outside than in: a store of energy the cell can draw on when
+      it has no oxygen to breathe.
     predict:
       question: "Halobacterium uses bacteriorhodopsin to harvest energy from light. How does that light end up as ATP?"
       options:

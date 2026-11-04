@@ -9,7 +9,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "Luciferasa de luciérnaga",
- "subtitle": "La enzima que convierte el combustible químico de la luciérnaga en luz",
+ "subtitle": "La enzima detrás de los destellos de cortejo de las luciérnagas, hoy usada para detectar ATP",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotecnología"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Las luciérnagas destellan para cortejarse. Las distintas especies destellan con patrones distintos, y en las luciérnagas Photinus las hembras eligen pareja por los destellos de los machos. El brillo se produce en el farol del abdomen de la luciérnaga, donde la luciferasa usa ATP y oxígeno para convertir en luz un combustible llamado luciferina.",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "Toda célula viva contiene ATP, así que la luciferasa puede revelar restos de vida y de comida. Fábricas de alimentos y hospitales analizan superficies así para comprobar la limpieza, aunque en los hospitales el método aún no está bien estandarizado.",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "Unido a un interruptor genético, el gen de la luciferasa produce luz cuando el interruptor está encendido: una forma sensible de ver los genes en acción. En 1986, plantas de tabaco con el gen brillaron al regarlas con luciferina.",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Medido en el tubo de ensayo, unas cuatro de cada diez moléculas de luciferina que usa emiten un fotón de luz.",
   "fact": "luciferase_quantum_yield"
@@ -111,6 +137,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "Los destellos de las luciérnagas son señales de cortejo que varían entre especies; en las luciérnagas Photinus, las hembras eligen pareja según las señales luminosas de los machos. Esas señales han sido moldeadas tanto por la elección de pareja como por los depredadores.",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "El ATP está presente en animales, plantas y microorganismos, y en la industria alimentaria se usan pruebas rápidas de ATP para comprobar que las superficies se han limpiado. Una versión más reciente de la prueba, basada en la reacción luciferina-luciferasa, detecta también ADP y AMP.",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "El gen de la luciferasa de luciérnaga se usó como gen indicador en células vegetales y en plantas de tabaco transgénicas; se detectó luz en plantas transgénicas enteras regadas con luciferina, en hojas, tallos y raíces.",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "Las pruebas que detectan ATP por bioluminiscencia, como indicio de contaminación microbiana, se usan cada vez más para comprobar la limpieza de las superficies hospitalarias; son rápidas y objetivas, pero aún están poco estandarizadas.",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -129,6 +187,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "El gen de la luciferasa de la luciérnaga Photinus pyralis, introducido en células de mono, produjo luciferasa activa; medir la luciferasa ofrece una forma rápida y barata de seguir la actividad de un promotor, que se estima entre 30 y 1000 veces más sensible que medir el gen indicador de la cloranfenicol acetiltransferasa (CAT).",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -153,14 +219,14 @@
    "view": "side",
    "lod": 0,
    "title": "Dos dominios y una bisagra",
-   "text": "La luciferasa es una cadena plegada en un {n-domain} y un {c-domain}, unidos por una bisagra corta. Entre ellos, en un hueco del dominio grande, está el combustible: aquí, una {adenylate|imitación de luciferil-AMP}."
+   "text": "La luciferasa es una cadena plegada en un {n-domain} y un {c-domain}, unidos por una bisagra corta. Entre ellos, en un hueco del dominio grande, está el combustible: aquí, una {adenylate|imitación de luciferil-AMP}. Ese hueco es donde el combustible de la luciérnaga se convierte en luz."
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "Combustible en dos pasos",
-   "text": "En el corte, el hueco muestra la {adenylate} en su sitio. Primero la enzima usa ATP para unir AMP a la luciferina y forma luciferil-AMP. Después el oxígeno reacciona con él, libera CO₂ y AMP y deja oxiluciferina en un estado excitado, que emite la luz."
+   "text": "En el corte, el hueco muestra la {adenylate} en su sitio. Primero la enzima usa ATP para unir AMP a la luciferina y forma luciferil-AMP. Después el oxígeno reacciona con él, libera CO₂ y AMP y deja oxiluciferina en un estado excitado, que emite la luz. Como el primer paso necesita ATP, solo hay luz donde hay ATP: eso es lo que permite a la luciferasa detectarlo."
   },
   {
    "id": "where-the-energy-comes-from",
