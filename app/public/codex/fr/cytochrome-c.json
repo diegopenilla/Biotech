@@ -9,7 +9,7 @@
  "id": "cytochrome-c",
  "number": 44,
  "title": "Cytochrome c",
- "subtitle": "La petite protéine qui relie le complexe III au complexe IV",
+ "subtitle": "Une petite navette à électrons qui peut aussi ordonner à une cellule de s'autodétruire",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,31 @@
    "label": "Énergie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Vers la fin du chemin qui va de vos aliments à l'oxygène que vous respirez, les électrons doivent franchir un espace entre le complexe III et le complexe IV. Le cytochrome c les fait traverser, un par voyage. Il a un second rôle : dans une cellule gravement endommagée, il s'échappe des mitochondries et aide à déclencher l'autodestruction de la cellule.",
+   "facts": [
+    "cytochrome_c_two_jobs",
+    "cytochrome_c_apoptosis"
+   ]
+  },
+  "points": [
+   {
+    "id": "self-destruct",
+    "text": "Des cellules fabriquées sans cytochrome c sont plus difficiles à tuer. Elles survivent aux ultraviolets et à d'autres agressions qui poussent les cellules normales à s'autodétruire, même si un signal de mort agit sur elles encore mieux que sur des cellules normales.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   },
+   {
+    "id": "cannot-do-without",
+    "text": "Des embryons de souris sans cytochrome c meurent à mi-gestation. Les cellules prélevées sur eux ne poussent en boîte que dans des conditions qui compensent leur chaîne en panne.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Échappée de la mitochondrie, cette même protéine aide à ordonner à la cellule de s'autodétruire.",
   "fact": "cytochrome_c_apoptosis"
@@ -144,6 +168,22 @@
     "doi": "10.1016/S0092-8674(00)80085-9",
     "pmid": 8689682
    }
+  },
+  "cytochrome_c_knockout_mice": {
+   "statement": "Les embryons de souris sans cytochrome c meurent vers la mi-gestation ; leurs cellules ne poussent que dans des conditions qui compensent leur chaîne respiratoire défaillante, et elles résistent à l'apoptose déclenchée par les UV, le retrait du sérum ou la staurosporine, mais sont plus sensibles au TNFα.",
+   "source": {
+    "citation": "Li K, Li Y, Shelton JM, Richardson JA, Spencer E, Chen ZJ, Wang X, Williams RS (2000) Cytochrome c deficiency causes embryonic lethality and attenuates stress-induced apoptosis. Cell 101:389–399.",
+    "doi": "10.1016/S0092-8674(00)80849-1",
+    "pmid": 10830166
+   }
+  },
+  "cytochrome_c_two_jobs": {
+   "statement": "Le cytochrome c est indispensable à la fois au transport des électrons dans les mitochondries et à la voie intrinsèque de l'apoptose, au cours de laquelle il est libéré des mitochondries.",
+   "source": {
+    "citation": "Hüttemann M, Pecina P, Rainbolt M, Sanderson TH, Kagan VE, Samavati L, Doan JW, Lee I (2011) The multiple functions of cytochrome c and their regulation in life and death decisions of the mammalian cell: from respiration to apoptosis. Mitochondrion 11:369–381.",
+    "doi": "10.1016/j.mito.2011.01.010",
+    "pmid": 21296189
+   }
   }
  },
  "default_view": "front",
@@ -167,7 +207,7 @@
    "view": "front",
    "lod": 0,
    "title": "Petit mais essentiel",
-   "text": "Le cytochrome c est minuscule à côté des complexes qu'il relie : une {protein} de 104 acides aminés autour d'un {heme}. Il vit dans l'étroit espace entre les deux membranes mitochondriales, à l'extérieur de la membrane interne où se trouvent les complexes III et IV.",
+   "text": "Le cytochrome c est minuscule à côté des complexes qu'il relie : une {protein} de 104 acides aminés autour d'un {heme}. Il vit dans l'étroit espace entre les deux membranes mitochondriales, à l'extérieur de la membrane interne où se trouvent les complexes III et IV. C'est le dernier transporteur avant l'oxygène.",
    "predict": {
     "question": "Comment le cytochrome c transporte-t-il des électrons du complexe III au complexe IV ?",
     "options": [
@@ -186,14 +226,14 @@
    "view": "heme-slice",
    "lod": 0,
    "title": "Un fer tenu des deux côtés",
-   "text": "Coupé à travers l'{heme}, vu par la tranche : l'{his18} et la {met80} tiennent son fer de chaque côté, si bien que l'oxygène ne peut pas s'y fixer comme dans l'hémoglobine. Le fer passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron."
+   "text": "Coupé à travers l'{heme}, vu par la tranche : l'{his18} et la {met80} tiennent son fer de chaque côté, si bien que l'oxygène ne peut pas s'y fixer comme dans l'hémoglobine. Ici, le fer transporte des électrons, pas de l'oxygène : il passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron."
   },
   {
    "id": "open-edge",
    "view": "top",
    "lod": 0,
    "title": "Un bord à découvert",
-   "text": "Vu de dessus, un bord de l'{heme} affleure à la surface de la {protein}. C'est là que le cytochrome c touche ses partenaires, et que l'électron saute de l'un à l'autre."
+   "text": "Vu de dessus, un bord de l'{heme} affleure à la surface de la {protein}. C'est là que le cytochrome c touche ses partenaires, et que l'électron saute de l'un à l'autre. Comme il flotte librement entre les membranes au lieu d'être pris dans l'une d'elles, il peut aussi partir : dans une cellule qui commence à s'autodétruire, le cytochrome c se répand dans le reste de la cellule."
   }
  ]
 }

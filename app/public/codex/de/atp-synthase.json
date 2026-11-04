@@ -24,7 +24,40 @@
    "label": "Energie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Fast alle Arbeit deiner Zellen wird mit ATP bezahlt: Proteine bauen, Ionen pumpen, Muskeln bewegen, Nervensignale senden. Die ATP-Synthase stellt fast das ganze ATP her. Sie ist die letzte Station auf dem Weg, der bei Nahrung und Sauerstoff beginnt: Protonen, die die Kette hinausgepumpt hat, strömen durch sie zurück und drehen sie, und jede Umdrehung liefert ATP.",
+   "facts": [
+    "atp_synthase_atp_uses",
+    "atp_synthase_brain_signalling",
+    "atp_turnover_per_day",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "where-it-goes",
+    "text": "In Ruhe fließt etwa ein Viertel deines ATP in den Bau von Proteinen und ein Fünftel bis ein Viertel in das Pumpen von Natrium und Kalium durch die Zellmembranen. Ruhende Muskeln verbrauchen nur wenige Prozent.",
+    "facts": [
+     "atp_synthase_atp_uses"
+    ]
+   },
+   {
+    "id": "brain",
+    "text": "Auch Denken kostet ATP. Schätzungen für Nagetiergehirne zufolge geht von der Energie, die für Signale anfällt, etwa die Hälfte in Nervenimpulse und ein Drittel in ihren Empfang an der nächsten Nervenzelle.",
+    "facts": [
+     "atp_synthase_brain_signalling"
+    ]
+   },
+   {
+    "id": "tuberculosis",
+    "text": "Bedaquilin, ein Medikament gegen Tuberkulose, die anderen Mitteln widersteht, verstopft den {c-ring} der ATP-Synthase des Erregers selbst und bringt den Motor zum Stehen. Es war das erste Medikament seit 40 Jahren, das für solche Tuberkulose zugelassen wurde.",
+    "facts": [
+     "atp_synthase_bedaquiline"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Zusammen stellen deine ATP-Synthasen jeden Tag ungefähr dein Körpergewicht an ATP her.",
   "fact": "atp_turnover_per_day"
@@ -240,11 +273,36 @@
   }
  ],
  "facts": {
+  "atp_synthase_atp_uses": {
+   "statement": "Bei einem ruhenden Säugetier entfallen vom an die ATP-Synthese gekoppelten Sauerstoffverbrauch etwa 25–30 % auf die Proteinsynthese, 19–28 % auf die Na⁺,K⁺-ATPase, 4–8 % auf die Ca²⁺-ATPase und 2–8 % auf die Aktomyosin-ATPase des Muskels.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "atp_synthase_bedaquiline": {
+   "statement": "Bedaquilin, das erste seit 40 Jahren zugelassene Medikament gegen multiresistente Tuberkulose, hemmt gezielt die ATP-Synthase der Mykobakterien: Es bedeckt die Ionenbindestellen des c-Ring-Rotors und bringt das Enzym zum Stillstand.",
+   "source": {
+    "citation": "Preiss L, Langer JD, Yildiz Ö, Eckhardt-Strelau L, Guillemont JE, Koul A, Meier T (2015) Structure of the mycobacterial ATP synthase Fo rotor ring in complex with the anti-TB drug bedaquiline. Sci Adv 1:e1500106.",
+    "doi": "10.1126/sciadv.1500106",
+    "pmid": 26601184
+   }
+  },
+  "atp_synthase_brain_signalling": {
+   "statement": "Eine Energiebilanz für die graue Substanz des Nagetiergehirns sagt voraus, dass Aktionspotenziale etwa 47 % der Energie für die erregende Signalübertragung verbrauchen und die postsynaptischen Wirkungen von Glutamat etwa 34 %; die Signalübertragung verbraucht einen großen Teil der Energie des Gehirns.",
+   "source": {
+    "citation": "Attwell D, Laughlin SB (2001) An energy budget for signaling in the grey matter of the brain. J Cereb Blood Flow Metab 21:1133–1145.",
+    "doi": "10.1097/00004647-200110000-00001",
+    "pmid": 11598490
+   }
+  },
   "atp_turnover_per_day": {
    "statement": "Ein Mensch verbraucht pro Tag etwa sein eigenes Körpergewicht an ATP; fast alles davon regeneriert die ATP-Synthase.",
    "source": {
     "citation": "Dimroth P, von Ballmoos C, Meier T (2006) Catalytic and mechanical cycles in F-ATP synthases. EMBO Rep 7:276–282.",
-    "doi": "10.1038/sj.embor.7400646"
+    "doi": "10.1038/sj.embor.7400646",
+    "pmid": 16607397
    }
   },
   "c_ring_subunits": {
@@ -275,6 +333,14 @@
     }
    }
   },
+  "complex_iv_oxygen_to_water": {
+   "statement": "Die Cytochrom-c-Oxidase (Komplex IV), die in allen Mitochondrien vorkommt, reduziert O₂ zu Wasser und koppelt diese Reaktion an das Pumpen von Protonen über die Membran; so baut sie den Protonengradienten auf, der die ATP-Synthase antreibt.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "f1_diameter": {
    "value": 110,
    "unit": "angstrom",
@@ -287,16 +353,13 @@
    }
   },
   "rotation_rate": {
-   "range": [
-    130,
-    350
-   ],
+   "value": 130,
    "unit": "rotations per second",
-   "statement": "Gemessene Höchstgeschwindigkeiten: etwa 130 Umdrehungen/s für isoliertes F1 bei sättigender ATP-Konzentration (Yasuda 2001) und ein angepasstes Maximum von etwa 350 Umdrehungen/s für das vollständige FoF1-Enzym bei 37 °C (Ueno 2005). Beide sind Enzyme thermophiler Bacillus-Arten, gemessen mit angehefteten Kügelchen, nicht Motoren in Zellen.",
+   "statement": "Bei sättigender ATP-Konzentration dreht sich isoliertes F1 aus einem thermophilen Bacillus, angetrieben von ATP und beobachtet über ein an seinem Rotor befestigtes Kügelchen, mit etwa 130 Umdrehungen pro Sekunde; das ist kein in einer Zelle gemessener Motor.",
    "source": {
-    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904; Ueno H, Suzuki T, Kinosita K Jr, Yoshida M (2005) ATP-driven stepwise rotation of FoF1-ATP synthase. PNAS 102:1333–1338.",
+    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904.",
     "doi": "10.1038/35073513",
-    "pmid": 15668386
+    "pmid": 11309608
    }
   }
  },
@@ -321,21 +384,21 @@
    "view": "side",
    "lod": 0,
    "title": "Ein Rotationsmotor in der inneren Membran",
-   "text": "Protonen, die durch die {subunit-a} strömen, drehen den {c-ring} und den daran befestigten {central-stalk|zentralen Stiel}. Der {peripheral-stalk|periphere Stiel} hält den Kopf fest, sodass der sich drehende Stiel die {beta} verformt und sie dazu bringt, ATP herzustellen."
+   "text": "Protonen, die durch die {subunit-a} strömen, drehen den {c-ring} und den daran befestigten {central-stalk|zentralen Stiel}. Der {peripheral-stalk|periphere Stiel} hält den Kopf fest, sodass der sich drehende Stiel die {beta} verformt und sie dazu bringt, ATP herzustellen. Die Protonen haben die Komplexe I, III und IV mit der Energie aus deiner Nahrung hinausgepumpt: Hier wird diese Energie zu ATP."
   },
   {
    "id": "three-catalytic-sites",
    "view": "f1-slice",
    "lod": 0,
    "title": "Drei katalytische Zentren, je 120° versetzt",
-   "text": "Durch den Kopf geschnitten und von der Matrix aus gesehen: Drei {alpha} und drei {beta} wechseln sich um die {central-stalk|Spitze des Stiels} ab. Jede 120°-Drehung bringt eine andere β-Untereinheit in die Form, die ATP freisetzt; eine volle Umdrehung liefert also 3 ATP."
+   "text": "Durch den Kopf geschnitten und von der Matrix aus gesehen: Drei {alpha} und drei {beta} wechseln sich um die {central-stalk|Spitze des Stiels} ab. Jede 120°-Drehung bringt eine andere β-Untereinheit in die Form, die ATP freisetzt; eine volle Umdrehung liefert also 3 ATP. Die Protonen erreichen den Kopf nie: Das ATP entsteht durch die Drehung des Stiels."
   },
   {
    "id": "count-the-ring",
    "view": "membrane-slice",
    "lod": 0,
    "title": "Zähle die c-Untereinheiten",
-   "text": "Schnitt durch die Membran: Jede Untereinheit des {c-ring|c-Rings} trägt pro Umdrehung ein Proton, das ihr die {subunit-a} übergibt.",
+   "text": "Schnitt durch die Membran: Jede Untereinheit des {c-ring|c-Rings} trägt pro Umdrehung ein Proton, das ihr die {subunit-a} übergibt. Die Größe des Rings bestimmt, wie viele Protonen jedes ATP kostet.",
    "predict": {
     "question": "Mitochondrien vom Rind haben 8 c-Untereinheiten und stellen pro Umdrehung 3 ATP her. Wie viele Protonen kostet jedes ATP?",
     "options": [

@@ -1,5 +1,5 @@
 title: Complexe IV
-subtitle: La fin de la chaîne, où sert l'oxygène que tu respires
+subtitle: Là où l'oxygène que vous respirez est enfin utilisé, et transformé en eau
 habitat: Membrane mitochondriale interne
 wonder:
   text: Chaque O₂ est cassé entre un atome de fer et un atome de cuivre distants de moins d'un demi-nanomètre.
@@ -55,13 +55,13 @@ stats:
 tour:
   the-last-stop:
     title: Le dernier arrêt
-    text: Le complexe IV termine la chaîne. Le cytochrome c s'arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}.
+    text: 'Le complexe IV termine la chaîne : c''est ici que l''oxygène que vous respirez est utilisé. Le cytochrome c s''arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}.'
   metal-relay:
     title: Un relais de métaux
-    text: 'Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l''{heme-a}, puis au duo formé par l''{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l''endroit où l''O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un.'
+    text: 'Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l''{heme-a}, puis au duo formé par l''{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l''endroit où l''O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un, et le fer et le cuivre le tiennent entre eux jusqu''à ce qu''il soit entièrement transformé en eau. Le cyanure et le monoxyde de carbone se fixent sur ce même duo : c''est ainsi qu''ils le bloquent.'
   what-oxygen-becomes:
     title: Que devient l'oxygène ?
-    text: 'Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l''autre côté.'
+    text: 'Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l''autre côté, ce qui ajoute à la poussée qui fait tourner l''ATP synthase.'
     predict:
       question: Au site hème a3–CuB, une molécule d'O₂ reçoit quatre électrons. Que devient-elle ?
       options:
@@ -69,4 +69,14 @@ tour:
       - De l'eau (H₂O)
       - De l'ATP
       - Elle brûle et devient chaleur
-      reveal: 'Deux molécules d''eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L''oxygène ne brûle pas, et ce n''est pas de lui que vient le CO₂ que tu expires : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s''arrête.'
+      reveal: 'Deux molécules d''eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L''oxygène ne brûle pas, et ce n''est pas de lui que vient le CO₂ que vous expirez : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s''arrête.'
+why:
+  lead:
+    text: L'oxygène que vous respirez termine ici son voyage. L'hémoglobine le transporte dans votre sang et la myoglobine le relaie dans vos muscles. Dans les mitochondries, le complexe IV l'unit aux électrons de vos aliments, ce qui forme de l'eau, et utilise l'énergie libérée pour pomper des protons au profit de l'ATP synthase.
+  points:
+    oxygen-budget:
+      text: Environ 90 % de l'oxygène qu'utilise un mammifère au repos est consommé dans les mitochondries. Les quatre cinquièmes servent à fabriquer de l'ATP ; le reste est perdu par des protons qui refluent à travers la membrane.
+    poisons:
+      text: Le cyanure, le monoxyde de carbone et le sulfure d'hydrogène empêchent tous le complexe IV d'utiliser l'oxygène. Ce blocage explique en grande partie pourquoi il est si dangereux de respirer ces gaz.
+    own-gas:
+      text: Votre corps produit de petites quantités de l'un de ces gaz, le monoxyde d'azote, comme signal. On discute encore pour savoir s'il ralentit normalement le complexe IV, même si de bons arguments vont dans ce sens.

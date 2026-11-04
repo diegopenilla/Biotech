@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.malaria.text",
+   "why.points.fungicides.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.membrane.label",
@@ -50,7 +53,12 @@
    "tour.the-ferry.predict.options.2",
    "tour.the-ferry.predict.options.3",
    "tour.the-ferry.predict.reveal",
+   "facts.complex_iii_atovaquone.statement",
+   "facts.complex_iii_azoxystrobin_site.statement",
+   "facts.complex_iii_bc1_role.statement",
    "facts.complex_iii_presequence.statement",
+   "facts.complex_iii_strobilurin_origin.statement",
+   "facts.complex_iii_strobilurins.statement",
    "facts.complex_iii_subunits.statement",
    "zoom_trail.cell.title",
    "zoom_trail.mitochondrion.title",
@@ -64,7 +72,7 @@
  "id": "complex-iii",
  "number": 43,
  "title": "⦃Çómpléx ÍÍÍ~~~~~⦄",
- "subtitle": "⦃Ţhé míddlé óf ţhé çháíñ: fŕóm úbíqúíñól ţó çýţóçhŕómé ç~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé míddlé óf ţhé çháíñ ţháţ çáŕŕíéš éñéŕgý fŕóm ýóúŕ fóód ţó óxýgéñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -79,7 +87,32 @@
    "label": "⦃Éñéŕgý~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Çómpléx ÍÍÍ íš ţhé míddlé óf ţhé páţh fŕóm ýóúŕ fóód ţó ţhé óxýgéñ ýóú bŕéáţhé. Éléçţŕóñš fŕóm fóód áŕŕívé óñ úbíqúíñól, á šmáll çáŕŕíéŕ ţháţ çómpléx Í lóádš áñd ţháţ dŕífţš wíţhíñ ţhé mémbŕáñé. Çómpléx ÍÍÍ háñdš ţhém ţó çýţóçhŕómé ç, ţhé šhúţţlé ţó çómpléx ÍV, áñd úšéš ţhéíŕ éñéŕgý ţó púmp móŕé pŕóţóñš áçŕóšš ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "complex_iii_bc1_role"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "⦃Áţóváqúóñé, á médíçíñé ágáíñšţ máláŕíá, wóŕkš bý jámmíñg ţhé máláŕíá páŕášíţé'š ówñ çómpléx ÍÍÍ. Á féw çháñgéš íñ ţháţ çómpléx çáñ máké ţhé páŕášíţé ŕéšíšţáñţ ţó ţhé dŕúg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_iii_atovaquone"
+    ]
+   },
+   {
+    "id": "fungicides",
+    "text": "⦃Šómé óf ţhé móšţ ímpóŕţáñţ fáŕm fúñgíçídéš blóçk çómpléx ÍÍÍ. Ţhéý wéŕé módélléd óñ á çómpóúñd fŕóm á fúñgúš ţháţ gŕówš óñ píñé çóñéš; óñé óf ţhém, ázóxýšţŕóbíñ, béçámé ţhé wóŕld'š béšţ-šéllíñg fúñgíçídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_iii_strobilurins",
+     "complex_iii_strobilurin_origin",
+     "complex_iii_azoxystrobin_site"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Çómpléx ÍÍÍ kéépš ţhé çúţ-óff áddŕéšš lábél óf óñé óf íţš ówñ pŕóţéíñš, wédgéd béţwééñ íţš çóŕé pŕóţéíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "complex_iii_presequence"
@@ -242,12 +275,52 @@
   }
  ],
  "facts": {
+  "complex_iii_atovaquone": {
+   "statement": "⦃Ţhé áñţímáláŕíál dŕúg áţóváqúóñé wóŕkš bý íñhíbíţíñg ţhé máláŕíá páŕášíţé'š míţóçhóñdŕíál çýţóçhŕómé bç1 çómpléx, bíñdíñg áţ íţš úbíqúíñól-óxídáţíóñ (Qó) šíţé; múţáţíóñš íñ ţhé çómpléx máké páŕášíţéš ŕéšíšţáñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Birth D, Kao WC, Hunte C (2014) Structural analysis of atovaquone-inhibited cytochrome bc1 complex reveals the molecular basis of antimalarial drug action. Nat Commun 5:4029.",
+    "doi": "10.1038/ncomms5029",
+    "pmid": 24893593
+   }
+  },
+  "complex_iii_azoxystrobin_site": {
+   "statement": "⦃Çŕýšţál šţŕúçţúŕéš óf bóvíñé çýţóçhŕómé bç1 šhów ţhé fúñgíçídé ázóxýšţŕóbíñ bóúñd íñ ţhé úbíqúíñól-óxídáţíóñ (Qó) šíţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Esser L, Quinn B, Li YF, Zhang M, Elberry M, Yu L, Yu CA, Xia D (2004) Crystallographic studies of quinol oxidation site inhibitors: a modified classification of inhibitors for the cytochrome bc1 complex. J Mol Biol 341:281–302.",
+    "doi": "10.1016/j.jmb.2004.05.065",
+    "pmid": 15312779
+   }
+  },
+  "complex_iii_bc1_role": {
+   "statement": "⦃Ţhé çýţóçhŕómé bç1 çómpléx (çómpléx ÍÍÍ) óxídízéš úbíqúíñól áñd ŕédúçéš çýţóçhŕómé ç; ţhŕóúgh íţš Q çýçlé íţ çóúpléš ţhíš éléçţŕóñ ţŕáñšféŕ ţó búíldíñg ţhé pŕóţóñ gŕádíéñţ ţháţ dŕívéš ÁŢP šýñţhéšíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Crofts AR (2004) The cytochrome bc1 complex: function in the context of structure. Annu Rev Physiol 66:689–733.",
+    "doi": "10.1146/annurev.physiol.66.032102.150251",
+    "pmid": 14977419
+   }
+  },
   "complex_iii_presequence": {
    "statement": "⦃Ţhé míţóçhóñdŕíál ţáŕgéţíñg pŕéšéqúéñçé óf ţhé Ŕíéšké pŕóţéíñ (šúbúñíţ 9) íš lódgéd béţwééñ ţhé ţwó çóŕé šúbúñíţš áţ ţhé máţŕíx šídé óf ţhé bç1 çómpléx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
     "doi": "10.1126/science.281.5373.64",
     "pmid": 9651245
+   }
+  },
+  "complex_iii_strobilurin_origin": {
+   "statement": "⦃Ţhé šţŕóbílúŕíñ fúñgíçídéš wéŕé dévélópéd fŕóm šţŕóbílúŕíñ Á, áñ áñţífúñgál çómpóúñd mádé bý á fúñgúš ţháţ gŕówš óñ píñé çóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Sauter H, Steglich W, Anke T (1999) Strobilurins: evolution of a new class of active substances. Angew Chem Int Ed 38:1328–1349.",
+    "doi": "10.1002/(SICI)1521-3773(19990517)38:10<1328::AID-ANIE1328>3.0.CO;2-1",
+    "pmid": 29711574
+   }
+  },
+  "complex_iii_strobilurins": {
+   "statement": "⦃Ţhé šţŕóbílúŕíñš, íñšpíŕéd bý ñáţúŕál fúñgíçídál çómpóúñdš áñd fíŕšţ láúñçhéd íñ 1996, áŕé óñé óf ţhé móšţ ímpóŕţáñţ çláššéš óf ágŕíçúlţúŕál fúñgíçídé; ţhéý íñçlúdé ázóxýšţŕóbíñ, ţhé wóŕld'š bíggéšţ-šéllíñg fúñgíçídé íñ 2002.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bartlett DW, Clough JM, Godwin JR, Hall AA, Hamer M, Parr-Dobrzanski B (2002) The strobilurin fungicides. Pest Manag Sci 58:649–662.",
+    "doi": "10.1002/ps.520",
+    "pmid": 12146165
    }
   },
   "complex_iii_subunits": {
@@ -284,21 +357,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó ídéñţíçál hálvéš~~~~~~~~⦄",
-   "text": "⦃Çómpléx ÍÍÍ íš á páíŕ óf ídéñţíçál hálvéš. Ţhé {core-proteins} búlgé íñţó ţhé máţŕíx, {cytochrome-b} špáñš ţhé mémbŕáñé, áñd {cytochrome-c1} áñd ţhé {rieske} šíţ óñ ţhé óúţéŕ šídé, whéŕé çýţóçhŕómé ç çóméš ţó çólléçţ éléçţŕóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çómpléx ÍÍÍ íš á páíŕ óf ídéñţíçál hálvéš. Ţhé {core-proteins} búlgé íñţó ţhé máţŕíx, {cytochrome-b} špáñš ţhé mémbŕáñé, áñd {cytochrome-c1} áñd ţhé {rieske} šíţ óñ ţhé óúţéŕ šídé, whéŕé çýţóçhŕómé ç çóméš ţó çólléçţ éléçţŕóñš áñd çáŕŕý ţhém óñ ţó çómpléx ÍV.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "the-hemes",
    "view": "heme-slice",
    "lod": 0,
    "title": "⦃Ţwó páţhš fóŕ ţwó éléçţŕóñš~~~~~~~~~~~⦄",
-   "text": "⦃Úbíqúíñól, mádé bý çómpléx Í, bŕíñgš ţwó éléçţŕóñš. Íţ gívéš ţhém úp áţ ţwó pláçéš: óñé góéš ţó ţhé {fe-s} óf ţhé {rieske} áñd óñ ţó {heme-c1}; ţhé óţhéŕ dŕópš ţhŕóúgh ţhé ţwó {heme-b|b héméš} ţó áñóţhéŕ úbíqúíñóñé. Ţhíš šplíţ, ţhé Q çýçlé, móvéš éxţŕá pŕóţóñš áçŕóšš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Úbíqúíñól, mádé bý çómpléx Í, bŕíñgš ţwó éléçţŕóñš. Íţ gívéš ţhém úp áţ ţwó pláçéš: óñé góéš ţó ţhé {fe-s} óf ţhé {rieske} áñd óñ ţó {heme-c1}; ţhé óţhéŕ dŕópš ţhŕóúgh ţhé ţwó {heme-b|b héméš} ţó áñóţhéŕ úbíqúíñóñé. Ţhíš šplíţ, ţhé Q çýçlé, móvéš éxţŕá pŕóţóñš áçŕóšš, šó éáçh páíŕ óf éléçţŕóñš áddš móŕé ţó ţhé púšh ţháţ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "the-ferry",
    "view": "from-below",
    "lod": 0,
    "title": "⦃Míñd ţhé gáp~~~~~⦄",
-   "text": "⦃Šééñ fŕóm ţhé íñţéŕmémbŕáñé špáçé: béšídé ţhé ţwó {cytochrome-c1|çýţóçhŕómé ç1} héádš líéš ţhé héád óf á {rieske}. Éáçh Ŕíéšké pŕóţéíñ íš áñçhóŕéd íñ óñé hálf, ýéţ íţš héád wóŕkš wíţh ţhé úbíqúíñól šíţé óf ţhé óţhéŕ hálf: ţhé ţwó hálvéš wóŕk ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ţhé íñţéŕmémbŕáñé špáçé: béšídé ţhé ţwó {cytochrome-c1|çýţóçhŕómé ç1} héádš líéš ţhé héád óf á {rieske}. Éáçh Ŕíéšké pŕóţéíñ íš áñçhóŕéd íñ óñé hálf, ýéţ íţš héád wóŕkš wíţh ţhé úbíqúíñól šíţé óf ţhé óţhéŕ hálf: ţhé ţwó hálvéš wóŕk ţógéţhéŕ. Ţháţ úbíqúíñól šíţé íš álšó ţhé póçkéţ whéŕé ţhé máláŕíá dŕúg áţóváqúóñé áñd ţhé šţŕóbílúŕíñ fúñgíçídéš lódgé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ñó šíñglé špóţ púţš ţhé Ŕíéšké çlúšţéŕ çlóšé éñóúgh ţó bóţh úbíqúíñól áñd hémé ç1 fóŕ á fášţ háñd-óff. Hów dó íţš éléçţŕóñš géţ áçŕóšš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

@@ -62,13 +62,13 @@ stats:
 tour:
   meet-the-motor:
     title: Un moteur rotatif dans la membrane interne
-    text: 'Les protons qui traversent la {subunit-a} font tourner l’{c-ring} et la {central-stalk} qui y est fixée. La {peripheral-stalk} maintient la tête immobile : en tournant, la tige déforme les {beta} et les force à fabriquer de l’ATP.'
+    text: 'Les protons qui traversent la {subunit-a} font tourner l’{c-ring} et la {central-stalk} qui y est fixée. La {peripheral-stalk} maintient la tête immobile : en tournant, la tige déforme les {beta} et les force à fabriquer de l’ATP. Ces protons ont été pompés par les complexes I, III et IV grâce à l’énergie de vos aliments : c’est ici que cette énergie devient de l’ATP.'
   three-catalytic-sites:
     title: Trois sites catalytiques, à 120° les uns des autres
-    text: 'Coupée à travers la tête et vue depuis la matrice : trois {alpha} et trois {beta} alternent autour de la {central-stalk|pointe de la tige}. Chaque rotation de 120° amène une β différente dans la forme qui libère l’ATP ; un tour complet produit donc 3 ATP.'
+    text: 'Coupée à travers la tête et vue depuis la matrice : trois {alpha} et trois {beta} alternent autour de la {central-stalk|pointe de la tige}. Chaque rotation de 120° amène une β différente dans la forme qui libère l’ATP ; un tour complet produit donc 3 ATP. Les protons n’atteignent jamais la tête : c’est la rotation de la tige qui fabrique l’ATP.'
   count-the-ring:
     title: Comptez les sous-unités c
-    text: 'Coupe à travers la membrane : chaque sous-unité de l’{c-ring} transporte un proton par tour, transmis par la {subunit-a}.'
+    text: 'Coupe à travers la membrane : chaque sous-unité de l’{c-ring} transporte un proton par tour, transmis par la {subunit-a}. La taille de l’anneau fixe le nombre de protons que coûte chaque ATP.'
     predict:
       question: Les mitochondries de vache ont 8 sous-unités c et fabriquent 3 ATP par tour. Combien de protons coûte chaque ATP ?
       options:
@@ -77,3 +77,13 @@ tour:
       - '3'
       - '8'
       reveal: 8 protons ÷ 3 ATP ≈ 2,7 par ATP, le coût le plus bas connu pour le moteur lui-même (faire entrer l’ADP et le phosphate coûte environ un proton de plus). E. coli (10) et les chloroplastes (14) paient davantage. Changez d’organisme pour comparer.
+why:
+  lead:
+    text: 'Presque tout le travail de vos cellules se paie en ATP : fabriquer des protéines, pomper des ions, faire bouger les muscles, envoyer des signaux nerveux. L’ATP synthase fabrique presque tout cet ATP. C’est le dernier arrêt du chemin qui part des aliments et de l’oxygène : les protons pompés vers l’extérieur par la chaîne reviennent à travers elle et la font tourner, et chaque tour produit de l’ATP.'
+  points:
+    where-it-goes:
+      text: Au repos, environ un quart de votre ATP sert à fabriquer des protéines, et d’un cinquième à un quart à pomper du sodium et du potassium à travers les membranes des cellules. Les muscles au repos n’en utilisent que quelques pour cent.
+    brain:
+      text: Penser consomme aussi de l’ATP. Selon les estimations faites chez les rongeurs, de l’énergie que le cerveau consacre aux signaux, environ la moitié va aux influx nerveux et un tiers à leur réception par le neurone suivant.
+    tuberculosis:
+      text: La bédaquiline, un médicament contre la tuberculose résistante aux autres traitements, bloque l’{c-ring} de l’ATP synthase du microbe lui-même et arrête le moteur. C’est le premier médicament autorisé contre cette tuberculose depuis 40 ans.

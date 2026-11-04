@@ -24,7 +24,40 @@
    "label": "Énergie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Presque tout le travail de vos cellules se paie en ATP : fabriquer des protéines, pomper des ions, faire bouger les muscles, envoyer des signaux nerveux. L’ATP synthase fabrique presque tout cet ATP. C’est le dernier arrêt du chemin qui part des aliments et de l’oxygène : les protons pompés vers l’extérieur par la chaîne reviennent à travers elle et la font tourner, et chaque tour produit de l’ATP.",
+   "facts": [
+    "atp_synthase_atp_uses",
+    "atp_synthase_brain_signalling",
+    "atp_turnover_per_day",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "where-it-goes",
+    "text": "Au repos, environ un quart de votre ATP sert à fabriquer des protéines, et d’un cinquième à un quart à pomper du sodium et du potassium à travers les membranes des cellules. Les muscles au repos n’en utilisent que quelques pour cent.",
+    "facts": [
+     "atp_synthase_atp_uses"
+    ]
+   },
+   {
+    "id": "brain",
+    "text": "Penser consomme aussi de l’ATP. Selon les estimations faites chez les rongeurs, de l’énergie que le cerveau consacre aux signaux, environ la moitié va aux influx nerveux et un tiers à leur réception par le neurone suivant.",
+    "facts": [
+     "atp_synthase_brain_signalling"
+    ]
+   },
+   {
+    "id": "tuberculosis",
+    "text": "La bédaquiline, un médicament contre la tuberculose résistante aux autres traitements, bloque l’{c-ring} de l’ATP synthase du microbe lui-même et arrête le moteur. C’est le premier médicament autorisé contre cette tuberculose depuis 40 ans.",
+    "facts": [
+     "atp_synthase_bedaquiline"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ensemble, vos ATP synthases fabriquent chaque jour à peu près votre poids en ATP.",
   "fact": "atp_turnover_per_day"
@@ -240,11 +273,36 @@
   }
  ],
  "facts": {
+  "atp_synthase_atp_uses": {
+   "statement": "Chez un mammifère au repos, de la consommation d’oxygène couplée à la synthèse d’ATP, environ 25–30 % paie la synthèse des protéines, 19–28 % la Na⁺,K⁺-ATPase, 4–8 % la Ca²⁺-ATPase et 2–8 % l’ATPase de l’actomyosine du muscle.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "atp_synthase_bedaquiline": {
+   "statement": "La bédaquiline, premier médicament autorisé depuis 40 ans pour traiter la tuberculose multirésistante, inhibe spécifiquement l’ATP synthase des mycobactéries : elle recouvre les sites de fixation des ions du rotor en anneau c et bloque l’enzyme.",
+   "source": {
+    "citation": "Preiss L, Langer JD, Yildiz Ö, Eckhardt-Strelau L, Guillemont JE, Koul A, Meier T (2015) Structure of the mycobacterial ATP synthase Fo rotor ring in complex with the anti-TB drug bedaquiline. Sci Adv 1:e1500106.",
+    "doi": "10.1126/sciadv.1500106",
+    "pmid": 26601184
+   }
+  },
+  "atp_synthase_brain_signalling": {
+   "statement": "Un bilan énergétique de la substance grise du cerveau de rongeur prédit que les potentiels d’action utilisent environ 47 % de l’énergie dépensée pour la signalisation excitatrice et les effets postsynaptiques du glutamate environ 34 % ; la signalisation consomme une grande part de l’énergie du cerveau.",
+   "source": {
+    "citation": "Attwell D, Laughlin SB (2001) An energy budget for signaling in the grey matter of the brain. J Cereb Blood Flow Metab 21:1133–1145.",
+    "doi": "10.1097/00004647-200110000-00001",
+    "pmid": 11598490
+   }
+  },
   "atp_turnover_per_day": {
    "statement": "Un être humain utilise chaque jour à peu près son propre poids en ATP ; presque tout est régénéré par l’ATP synthase.",
    "source": {
     "citation": "Dimroth P, von Ballmoos C, Meier T (2006) Catalytic and mechanical cycles in F-ATP synthases. EMBO Rep 7:276–282.",
-    "doi": "10.1038/sj.embor.7400646"
+    "doi": "10.1038/sj.embor.7400646",
+    "pmid": 16607397
    }
   },
   "c_ring_subunits": {
@@ -275,6 +333,14 @@
     }
    }
   },
+  "complex_iv_oxygen_to_water": {
+   "statement": "La cytochrome c oxydase (complexe IV), présente dans toutes les mitochondries, réduit l'O₂ en eau et couple cette réaction au pompage de protons à travers la membrane, ce qui crée le gradient de protons qui fait fonctionner l'ATP synthase.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "f1_diameter": {
    "value": 110,
    "unit": "angstrom",
@@ -287,16 +353,13 @@
    }
   },
   "rotation_rate": {
-   "range": [
-    130,
-    350
-   ],
+   "value": 130,
    "unit": "rotations per second",
-   "statement": "Vitesses maximales mesurées : environ 130 tours/s pour F1 isolé avec un ATP saturant (Yasuda 2001) et un maximum ajusté d’environ 350 tours/s pour l’enzyme FoF1 entière à 37 °C (Ueno 2005). Ce sont deux enzymes de Bacillus thermophiles mesurées avec des billes fixées, pas des moteurs à l’intérieur de cellules.",
+   "statement": "Avec un ATP saturant, le F1 isolé d’un Bacillus thermophile, entraîné par l’ATP et observé grâce à une bille fixée à son rotor, tourne à environ 130 tours par seconde ; ce n’est pas un moteur mesuré à l’intérieur d’une cellule.",
    "source": {
-    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904; Ueno H, Suzuki T, Kinosita K Jr, Yoshida M (2005) ATP-driven stepwise rotation of FoF1-ATP synthase. PNAS 102:1333–1338.",
+    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904.",
     "doi": "10.1038/35073513",
-    "pmid": 15668386
+    "pmid": 11309608
    }
   }
  },
@@ -321,21 +384,21 @@
    "view": "side",
    "lod": 0,
    "title": "Un moteur rotatif dans la membrane interne",
-   "text": "Les protons qui traversent la {subunit-a} font tourner l’{c-ring} et la {central-stalk} qui y est fixée. La {peripheral-stalk} maintient la tête immobile : en tournant, la tige déforme les {beta} et les force à fabriquer de l’ATP."
+   "text": "Les protons qui traversent la {subunit-a} font tourner l’{c-ring} et la {central-stalk} qui y est fixée. La {peripheral-stalk} maintient la tête immobile : en tournant, la tige déforme les {beta} et les force à fabriquer de l’ATP. Ces protons ont été pompés par les complexes I, III et IV grâce à l’énergie de vos aliments : c’est ici que cette énergie devient de l’ATP."
   },
   {
    "id": "three-catalytic-sites",
    "view": "f1-slice",
    "lod": 0,
    "title": "Trois sites catalytiques, à 120° les uns des autres",
-   "text": "Coupée à travers la tête et vue depuis la matrice : trois {alpha} et trois {beta} alternent autour de la {central-stalk|pointe de la tige}. Chaque rotation de 120° amène une β différente dans la forme qui libère l’ATP ; un tour complet produit donc 3 ATP."
+   "text": "Coupée à travers la tête et vue depuis la matrice : trois {alpha} et trois {beta} alternent autour de la {central-stalk|pointe de la tige}. Chaque rotation de 120° amène une β différente dans la forme qui libère l’ATP ; un tour complet produit donc 3 ATP. Les protons n’atteignent jamais la tête : c’est la rotation de la tige qui fabrique l’ATP."
   },
   {
    "id": "count-the-ring",
    "view": "membrane-slice",
    "lod": 0,
    "title": "Comptez les sous-unités c",
-   "text": "Coupe à travers la membrane : chaque sous-unité de l’{c-ring} transporte un proton par tour, transmis par la {subunit-a}.",
+   "text": "Coupe à travers la membrane : chaque sous-unité de l’{c-ring} transporte un proton par tour, transmis par la {subunit-a}. La taille de l’anneau fixe le nombre de protons que coûte chaque ATP.",
    "predict": {
     "question": "Les mitochondries de vache ont 8 sous-unités c et fabriquent 3 ATP par tour. Combien de protons coûte chaque ATP ?",
     "options": [

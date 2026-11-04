@@ -5,6 +5,34 @@
 id: atp-synthase
 title: "ATP synthase"
 subtitle: "The rotary motor that makes most of your ATP"
+why:
+  lead:
+    text: >-
+      Most of the work your cells do is paid for with ATP: building proteins,
+      pumping ions, moving muscles, sending nerve signals. ATP synthase makes
+      almost all of it. It is the last stop on the path from food and oxygen:
+      protons pumped out by the chain flow back through it and turn it, and
+      each turn makes ATP.
+    facts: [atp_synthase_atp_uses, atp_synthase_brain_signalling, atp_turnover_per_day, complex_iv_oxygen_to_water]
+  points:
+    - id: where-it-goes
+      text: >-
+        At rest, about a quarter of your ATP goes into building proteins and
+        a fifth to a quarter into pumping sodium and potassium across cell
+        membranes. Resting muscles use only a few per cent.
+      facts: [atp_synthase_atp_uses]
+    - id: brain
+      text: >-
+        Thinking runs on ATP too. Estimates for rodent brains put about half
+        the energy spent on signalling into nerve impulses and a third into
+        receiving them at the next nerve cell.
+      facts: [atp_synthase_brain_signalling]
+    - id: tuberculosis
+      text: >-
+        Bedaquiline, a medicine for tuberculosis that resists other drugs,
+        clogs the {c-ring} of the germ's own ATP synthase and stalls the
+        motor. It was the first drug approved for such tuberculosis in 40 years.
+      facts: [atp_synthase_bedaquiline]
 types: [molecular-machine, membrane, energy]
 wonder:
   text: "Together, your ATP synthases make about your body weight in ATP every day."
@@ -47,7 +75,9 @@ tour:
     text: >-
       Protons flowing through {subunit-a} turn the {c-ring} and the
       {central-stalk} fixed to it. The {peripheral-stalk} holds the head
-      still, so the turning stalk squeezes the {beta} into making ATP.
+      still, so the turning stalk squeezes the {beta} into making ATP. The
+      protons were pumped out by complexes I, III and IV with the energy of
+      your food: this is where that energy becomes ATP.
   - id: three-catalytic-sites
     view: f1-slice
     lod: 0
@@ -56,14 +86,16 @@ tour:
       Sliced through the head and seen from the matrix: three {alpha} and three
       {beta} alternate around the {central-stalk|tip of the stalk}. Each 120°
       turn moves a different β into the shape that releases ATP, so one full
-      turn makes 3 ATP.
+      turn makes 3 ATP. The protons never reach the head: it is the turning
+      of the stalk that makes the ATP.
   - id: count-the-ring
     view: membrane-slice
     lod: 0
     title: "Count the c subunits"
     text: >-
       Sliced through the membrane: each subunit of the {c-ring} carries one
-      proton per turn, passed on by {subunit-a}.
+      proton per turn, passed on by {subunit-a}. The size of the ring sets
+      how many protons each ATP costs.
     predict:
       question: "Cow mitochondria have 8 c subunits and make 3 ATP per turn. How many protons does each ATP cost?"
       options: ["1", "8/3 ≈ 2.7", "3", "8"]

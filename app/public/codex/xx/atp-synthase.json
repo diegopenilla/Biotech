@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.where-it-goes.text",
+   "why.points.brain.text",
+   "why.points.tuberculosis.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.membrane.label",
@@ -55,8 +59,12 @@
    "tour.count-the-ring.predict.options.2",
    "tour.count-the-ring.predict.options.3",
    "tour.count-the-ring.predict.reveal",
+   "facts.atp_synthase_atp_uses.statement",
+   "facts.atp_synthase_bedaquiline.statement",
+   "facts.atp_synthase_brain_signalling.statement",
    "facts.atp_turnover_per_day.statement",
    "facts.c_ring_subunits.statement",
+   "facts.complex_iv_oxygen_to_water.statement",
    "facts.f1_diameter.statement",
    "facts.rotation_rate.statement",
    "zoom_trail.cell.title",
@@ -87,7 +95,40 @@
    "label": "⦃Éñéŕgý~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Móšţ óf ţhé wóŕk ýóúŕ çéllš dó íš páíd fóŕ wíţh ÁŢP: búíldíñg pŕóţéíñš, púmpíñg íóñš, móvíñg múšçléš, šéñdíñg ñéŕvé šígñálš. ÁŢP šýñţhášé mákéš álmóšţ áll óf íţ. Íţ íš ţhé lášţ šţóp óñ ţhé páţh fŕóm fóód áñd óxýgéñ: pŕóţóñš púmpéd óúţ bý ţhé çháíñ flów báçk ţhŕóúgh íţ áñd ţúŕñ íţ, áñd éáçh ţúŕñ mákéš ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "atp_synthase_atp_uses",
+    "atp_synthase_brain_signalling",
+    "atp_turnover_per_day",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "where-it-goes",
+    "text": "⦃Áţ ŕéšţ, ábóúţ á qúáŕţéŕ óf ýóúŕ ÁŢP góéš íñţó búíldíñg pŕóţéíñš áñd á fífţh ţó á qúáŕţéŕ íñţó púmpíñg šódíúm áñd póţáššíúm áçŕóšš çéll mémbŕáñéš. Ŕéšţíñg múšçléš úšé óñlý á féw péŕ çéñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "atp_synthase_atp_uses"
+    ]
+   },
+   {
+    "id": "brain",
+    "text": "⦃Ţhíñkíñg ŕúñš óñ ÁŢP ţóó. Éšţímáţéš fóŕ ŕódéñţ bŕáíñš púţ ábóúţ hálf ţhé éñéŕgý špéñţ óñ šígñállíñg íñţó ñéŕvé ímpúlšéš áñd á ţhíŕd íñţó ŕéçéívíñg ţhém áţ ţhé ñéxţ ñéŕvé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "atp_synthase_brain_signalling"
+    ]
+   },
+   {
+    "id": "tuberculosis",
+    "text": "⦃Bédáqúílíñé, á médíçíñé fóŕ ţúbéŕçúlóšíš ţháţ ŕéšíšţš óţhéŕ dŕúgš, çlógš ţhé {c-ring} óf ţhé géŕm'š ówñ ÁŢP šýñţhášé áñd šţállš ţhé móţóŕ. Íţ wáš ţhé fíŕšţ dŕúg áppŕóvéd fóŕ šúçh ţúbéŕçúlóšíš íñ 40 ýéáŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "atp_synthase_bedaquiline"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţógéţhéŕ, ýóúŕ ÁŢP šýñţhášéš máké ábóúţ ýóúŕ bódý wéíghţ íñ ÁŢP évéŕý dáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "atp_turnover_per_day"
@@ -303,11 +344,36 @@
   }
  ],
  "facts": {
+  "atp_synthase_atp_uses": {
+   "statement": "⦃Íñ á ŕéšţíñg mámmál, óf ţhé óxýgéñ úšé çóúpléd ţó ÁŢP šýñţhéšíš, ábóúţ 25–30% páýš fóŕ pŕóţéíñ šýñţhéšíš, 19–28% fóŕ ţhé Ñá⁺,K⁺-ÁŢPášé, 4–8% fóŕ ţhé Çá²⁺-ÁŢPášé áñd 2–8% fóŕ ţhé áçţómýóšíñ ÁŢPášé óf múšçlé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "atp_synthase_bedaquiline": {
+   "statement": "⦃Bédáqúílíñé, ţhé fíŕšţ dŕúg íñ 40 ýéáŕš áppŕóvéd ţó ţŕéáţ múlţídŕúg-ŕéšíšţáñţ ţúbéŕçúlóšíš, špéçífíçállý íñhíbíţš ţhé mýçóbáçţéŕíál ÁŢP šýñţhášé: íţ çóvéŕš ţhé íóñ-bíñdíñg šíţéš óf ţhé ç-ŕíñg ŕóţóŕ áñd šţállš ţhé éñzýmé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Preiss L, Langer JD, Yildiz Ö, Eckhardt-Strelau L, Guillemont JE, Koul A, Meier T (2015) Structure of the mycobacterial ATP synthase Fo rotor ring in complex with the anti-TB drug bedaquiline. Sci Adv 1:e1500106.",
+    "doi": "10.1126/sciadv.1500106",
+    "pmid": 26601184
+   }
+  },
+  "atp_synthase_brain_signalling": {
+   "statement": "⦃Áñ éñéŕgý búdgéţ fóŕ ţhé gŕéý máţţéŕ óf ŕódéñţ bŕáíñ pŕédíçţš ţháţ áçţíóñ póţéñţíálš úšé ábóúţ 47% óf ţhé éñéŕgý špéñţ óñ éxçíţáţóŕý šígñállíñg áñd ţhé póšţšýñápţíç éfféçţš óf glúţámáţé ábóúţ 34%; šígñállíñg úšéš á láŕgé fŕáçţíóñ óf ţhé bŕáíñ'š éñéŕgý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Attwell D, Laughlin SB (2001) An energy budget for signaling in the grey matter of the brain. J Cereb Blood Flow Metab 21:1133–1145.",
+    "doi": "10.1097/00004647-200110000-00001",
+    "pmid": 11598490
+   }
+  },
   "atp_turnover_per_day": {
    "statement": "⦃Á húmáñ úšéš ábóúţ ţhéíŕ ówñ bódý wéíghţ íñ ÁŢP péŕ dáý; álmóšţ áll óf íţ íš ŕégéñéŕáţéd bý ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Dimroth P, von Ballmoos C, Meier T (2006) Catalytic and mechanical cycles in F-ATP synthases. EMBO Rep 7:276–282.",
-    "doi": "10.1038/sj.embor.7400646"
+    "doi": "10.1038/sj.embor.7400646",
+    "pmid": 16607397
    }
   },
   "c_ring_subunits": {
@@ -338,6 +404,14 @@
     }
    }
   },
+  "complex_iv_oxygen_to_water": {
+   "statement": "⦃Çýţóçhŕómé ç óxídášé (çómpléx ÍV), fóúñd íñ áll míţóçhóñdŕíá, ŕédúçéš Ó₂ ţó wáţéŕ áñd çóúpléš ţháţ ŕéáçţíóñ ţó púmpíñg pŕóţóñš áçŕóšš ţhé mémbŕáñé, búíldíñg ţhé pŕóţóñ gŕádíéñţ ţháţ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "f1_diameter": {
    "value": 110,
    "unit": "angstrom",
@@ -350,16 +424,13 @@
    }
   },
   "rotation_rate": {
-   "range": [
-    130,
-    350
-   ],
+   "value": 130,
    "unit": "rotations per second",
-   "statement": "⦃Méášúŕéd ţóp špéédš: ábóúţ 130 ţúŕñš/š fóŕ íšóláţéd F1 áţ šáţúŕáţíñg ÁŢP (Ýášúdá 2001) áñd á fíţţéd máxímúm óf ábóúţ 350 ţúŕñš/š fóŕ ţhé whólé FóF1 éñzýmé áţ 37 °Ç (Úéñó 2005). Bóţh áŕé ţhéŕmóphílíç Báçíllúš éñzýméš méášúŕéd wíţh áţţáçhéd béádš, ñóţ móţóŕš íñšídé çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "statement": "⦃Áţ šáţúŕáţíñg ÁŢP, íšóláţéd F1 fŕóm á ţhéŕmóphílíç Báçíllúš, ŕúñ bý ÁŢP áñd wáţçhéd ţhŕóúgh á béád áţţáçhéd ţó íţš ŕóţóŕ, ţúŕñš áţ ábóúţ 130 ŕévólúţíóñš péŕ šéçóñd; ţhíš íš ñóţ á móţóŕ méášúŕéd íñšídé á çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
-    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904; Ueno H, Suzuki T, Kinosita K Jr, Yoshida M (2005) ATP-driven stepwise rotation of FoF1-ATP synthase. PNAS 102:1333–1338.",
+    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904.",
     "doi": "10.1038/35073513",
-    "pmid": 15668386
+    "pmid": 11309608
    }
   }
  },
@@ -384,21 +455,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á ŕóţáŕý móţóŕ íñ ţhé íññéŕ mémbŕáñé~~~~~~~~~~~~~~~⦄",
-   "text": "⦃Pŕóţóñš flówíñg ţhŕóúgh {subunit-a} ţúŕñ ţhé {c-ring} áñd ţhé {central-stalk} fíxéd ţó íţ. Ţhé {peripheral-stalk} hóldš ţhé héád šţíll, šó ţhé ţúŕñíñg šţálk šqúéézéš ţhé {beta} íñţó mákíñg ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Pŕóţóñš flówíñg ţhŕóúgh {subunit-a} ţúŕñ ţhé {c-ring} áñd ţhé {central-stalk} fíxéd ţó íţ. Ţhé {peripheral-stalk} hóldš ţhé héád šţíll, šó ţhé ţúŕñíñg šţálk šqúéézéš ţhé {beta} íñţó mákíñg ÁŢP. Ţhé pŕóţóñš wéŕé púmpéd óúţ bý çómpléxéš Í, ÍÍÍ áñd ÍV wíţh ţhé éñéŕgý óf ýóúŕ fóód: ţhíš íš whéŕé ţháţ éñéŕgý béçóméš ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "three-catalytic-sites",
    "view": "f1-slice",
    "lod": 0,
    "title": "⦃Ţhŕéé çáţálýţíç šíţéš, 120° ápáŕţ~~~~~~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé héád áñd šééñ fŕóm ţhé máţŕíx: ţhŕéé {alpha} áñd ţhŕéé {beta} álţéŕñáţé áŕóúñd ţhé {central-stalk|ţíp óf ţhé šţálk}. Éáçh 120° ţúŕñ móvéš á dífféŕéñţ β íñţó ţhé šhápé ţháţ ŕéléášéš ÁŢP, šó óñé fúll ţúŕñ mákéš 3 ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé héád áñd šééñ fŕóm ţhé máţŕíx: ţhŕéé {alpha} áñd ţhŕéé {beta} álţéŕñáţé áŕóúñd ţhé {central-stalk|ţíp óf ţhé šţálk}. Éáçh 120° ţúŕñ móvéš á dífféŕéñţ β íñţó ţhé šhápé ţháţ ŕéléášéš ÁŢP, šó óñé fúll ţúŕñ mákéš 3 ÁŢP. Ţhé pŕóţóñš ñévéŕ ŕéáçh ţhé héád: íţ íš ţhé ţúŕñíñg óf ţhé šţálk ţháţ mákéš ţhé ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "count-the-ring",
    "view": "membrane-slice",
    "lod": 0,
    "title": "⦃Çóúñţ ţhé ç šúbúñíţš~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé mémbŕáñé: éáçh šúbúñíţ óf ţhé {c-ring} çáŕŕíéš óñé pŕóţóñ péŕ ţúŕñ, páššéd óñ bý {subunit-a}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé mémbŕáñé: éáçh šúbúñíţ óf ţhé {c-ring} çáŕŕíéš óñé pŕóţóñ péŕ ţúŕñ, páššéd óñ bý {subunit-a}. Ţhé šízé óf ţhé ŕíñg šéţš hów máñý pŕóţóñš éáçh ÁŢP çóšţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Çów míţóçhóñdŕíá hávé 8 ç šúbúñíţš áñd máké 3 ÁŢP péŕ ţúŕñ. Hów máñý pŕóţóñš dóéš éáçh ÁŢP çóšţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

@@ -9,7 +9,7 @@
  "id": "complex-iv",
  "number": 45,
  "title": "Complejo IV",
- "subtitle": "El final de la cadena, donde se usa el oxígeno que respiras",
+ "subtitle": "Donde por fin se usa el oxígeno que respiras, y se convierte en agua",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,38 @@
    "label": "Energía"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "El oxígeno que respiras termina aquí su viaje. La hemoglobina lo transporta en tu sangre y la mioglobina lo pasa adelante dentro de tus músculos. En las mitocondrias, el complejo IV lo une a los electrones de tus alimentos, forma agua y usa la energía liberada para bombear protones para la ATP sintasa.",
+   "facts": [
+    "complex_iv_oxygen_to_water",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "oxygen-budget",
+    "text": "Cerca del 90 % del oxígeno que usa un mamífero en reposo se consume en las mitocondrias. Cuatro quintas partes de ese oxígeno sirven para fabricar ATP; el resto se pierde con los protones que vuelven a cruzar la membrana por fugas.",
+    "facts": [
+     "complex_iv_mitochondrial_oxygen"
+    ]
+   },
+   {
+    "id": "poisons",
+    "text": "El cianuro, el monóxido de carbono y el sulfuro de hidrógeno impiden que el complejo IV use el oxígeno. Ese bloqueo explica buena parte de por qué es tan peligroso respirar estos gases.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   },
+   {
+    "id": "own-gas",
+    "text": "Tu cuerpo fabrica pequeñas cantidades de uno de esos gases, el óxido nítrico, como señal. Aún se discute si normalmente frena el complejo IV, aunque hay argumentos razonables a favor.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cada O₂ se rompe entre un átomo de hierro y uno de cobre separados por menos de medio nanómetro.",
   "fact": "complex_iv_fe_cub_distance"
@@ -204,6 +235,32 @@
     "pmid": 7652554
    }
   },
+  "complex_iv_gases": {
+   "statement": "El monóxido de carbono, el óxido nítrico, el cianuro de hidrógeno y el sulfuro de hidrógeno inhiben el consumo de oxígeno por la citocromo oxidasa, lo que explica buena parte de su toxicidad cuando entran en el cuerpo; se discute si el óxido nítrico del propio cuerpo la inhibe en condiciones normales, aunque hay argumentos razonables a favor.",
+   "source": {
+    "citation": "Cooper CE, Brown GC (2008) The inhibition of mitochondrial cytochrome oxidase by the gases carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide: chemical mechanism and physiological significance. J Bioenerg Biomembr 40:533–539.",
+    "doi": "10.1007/s10863-008-9166-6",
+    "pmid": 18839291
+   }
+  },
+  "complex_iv_mitochondrial_oxygen": {
+   "value": 90,
+   "unit": "percent",
+   "statement": "Cerca del 90 % del consumo de oxígeno de un mamífero en reposo es mitocondrial; de ese, cerca del 80 % está acoplado a la síntesis de ATP y cerca del 20 % se desacopla por la fuga de protones mitocondrial.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "La citocromo c oxidasa (complejo IV), presente en todas las mitocondrias, reduce el O₂ a agua y acopla esa reacción al bombeo de protones a través de la membrana, con lo que forma el gradiente de protones que impulsa la ATP sintasa.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "complex_iv_subunits": {
    "value": 13,
    "unit": "count",
@@ -214,6 +271,14 @@
     "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
     "doi": "10.1126/science.272.5265.1136",
     "pmid": 8638158
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "En el corazón y en los músculos que trabajan durante mucho tiempo, la mioglobina une oxígeno dentro de la célula muscular y acelera su paso hacia las mitocondrias, donde se consume.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
    }
   }
  },
@@ -238,21 +303,21 @@
    "view": "side",
    "lod": 0,
    "title": "La última parada",
-   "text": "El complejo IV cierra la cadena. El citocromo c se acopla a la {subunit-ii}, en el lado externo de la membrana, y cede un electrón al {cu-a|par de cobres CuA}. La {subunit-i}, el núcleo, atraviesa la membrana, con la {subunit-iii} y las {small-subunits} alrededor."
+   "text": "El complejo IV cierra la cadena: aquí se usa el oxígeno que respiras. El citocromo c se acopla a la {subunit-ii}, en el lado externo de la membrana, y cede un electrón al {cu-a|par de cobres CuA}. La {subunit-i}, el núcleo, atraviesa la membrana, con la {subunit-iii} y las {small-subunits} alrededor."
   },
   {
    "id": "metal-relay",
    "view": "site-slice",
    "lod": 0,
    "title": "Un relevo de metales",
-   "text": "Cortado a través de la subunidad I: desde el {cu-a|CuA}, cada electrón pasa al {heme-a} y luego a la pareja que forman el {heme-a3} y el {cu-b}. Esta pareja, en lo hondo de la membrana, es donde se une el O₂. Cada O₂ necesita cuatro electrones en total, que llegan de uno en uno."
+   "text": "Cortado a través de la subunidad I: desde el {cu-a|CuA}, cada electrón pasa al {heme-a} y luego a la pareja que forman el {heme-a3} y el {cu-b}. Esta pareja, en lo hondo de la membrana, es donde se une el O₂. Cada O₂ necesita cuatro electrones en total, que llegan de uno en uno, y el hierro y el cobre lo sujetan entre ellos hasta convertirlo por completo en agua. El cianuro y el monóxido de carbono se unen a esta misma pareja, y así es como la bloquean."
   },
   {
    "id": "what-oxygen-becomes",
    "view": "membrane-slice",
    "lod": 0,
    "title": "¿En qué se convierte el oxígeno?",
-   "text": "Cortado a lo ancho de la membrana y visto desde la matriz: la {subunit-i} está en el centro, con la {subunit-iii} al lado. Por este lado, el complejo IV capta protones (H⁺), unos para su química y otros para bombearlos al otro lado.",
+   "text": "Cortado a lo ancho de la membrana y visto desde la matriz: la {subunit-i} está en el centro, con la {subunit-iii} al lado. Por este lado, el complejo IV capta protones (H⁺), unos para su química y otros para bombearlos al otro lado, lo que suma al empuje que mueve la ATP sintasa.",
    "predict": {
     "question": "En el sitio hemo a3–CuB, una molécula de O₂ recibe cuatro electrones. ¿En qué se convierte?",
     "options": [

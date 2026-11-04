@@ -9,7 +9,7 @@
  "id": "complex-i",
  "number": 42,
  "title": "Complejo I",
- "subtitle": "La entrada de la cadena de transporte de electrones, donde el NADH descarga",
+ "subtitle": "Donde la energía de tus alimentos entra en la cadena que termina en el oxígeno",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energía"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Tus células descomponen los alimentos que comes y cargan su energía en un transportador llamado NADH. El complejo I es la primera parada del camino que va de ahí al oxígeno que respiras: toma electrones del NADH, los pasa adelante y usa su energía para bombear protones a través de una membrana, el empuje que luego mueve la ATP sintasa.",
+   "facts": [
+    "complex_i_nadh_role",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "disease",
+    "text": "Los fallos del complejo I son la causa más frecuente de enfermedad mitocondrial hereditaria debida a una sola enzima. Una sola letra del ADN cambiada en ND4, un gen que se hereda de la madre, hace que el nervio óptico se deteriore.",
+    "facts": [
+     "complex_i_deficiency_common",
+     "complex_i_lhon"
+    ]
+   },
+   {
+    "id": "rotenone",
+    "text": "El pesticida rotenona bloquea el complejo I. Las ratas que lo reciben de forma continua pierden las neuronas que destruye la enfermedad de Parkinson y se vuelven lentas y rígidas; es una de las razones por las que se estudia el complejo I en el párkinson.",
+    "facts": [
+     "complex_i_rotenone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "De sus 45 subunidades, las 14 que hacen la química también están en las bacterias.",
   "fact": "complex_i_core_subunits"
@@ -189,6 +214,38 @@
     "pmid": 27509854
    }
   },
+  "complex_i_deficiency_common": {
+   "statement": "La deficiencia del complejo I es la deficiencia de una sola enzima más frecuente en los pacientes con un trastorno mitocondrial, y se han encontrado mutaciones causantes de enfermedad en la mayoría de los 44 genes de sus subunidades estructurales; aún no tiene cura.",
+   "source": {
+    "citation": "Rodenburg RJ (2016) Mitochondrial complex I-linked disease. Biochim Biophys Acta 1857:938–945.",
+    "doi": "10.1016/j.bbabio.2016.02.012",
+    "pmid": 26906428
+   }
+  },
+  "complex_i_lhon": {
+   "statement": "La neuropatía óptica hereditaria de Leber, una enfermedad de herencia materna en la que degenera el nervio óptico, se asocia a una mutación de una sola base en el gen mitocondrial de la subunidad 4 de la NADH deshidrogenasa (ND4) del complejo I.",
+   "source": {
+    "citation": "Wallace DC, Singh G, Lott MT, Hodge JA, Schurr TG, Lezza AM, Elsas LJ, Nikoskelainen EK (1988) Mitochondrial DNA mutation associated with Leber's hereditary optic neuropathy. Science 242:1427–1430.",
+    "doi": "10.1126/science.3201231",
+    "pmid": 3201231
+   }
+  },
+  "complex_i_nadh_role": {
+   "statement": "En las mitocondrias, el complejo I toma electrones del NADH producido al degradar azúcares (ciclo del ácido cítrico) y grasas (β-oxidación), los pasa a la ubiquinona y transporta protones a través de la membrana interna, lo que contribuye a la fuerza protón-motriz.",
+   "source": {
+    "citation": "Hirst J (2013) Mitochondrial complex I. Annu Rev Biochem 82:551–575.",
+    "doi": "10.1146/annurev-biochem-070511-103700",
+    "pmid": 23527692
+   }
+  },
+  "complex_i_rotenone": {
+   "statement": "La inhibición crónica y sistémica del complejo I por el pesticida rotenona hace que las ratas pierdan neuronas dopaminérgicas nigroestriatales y se vuelvan lentas y rígidas, lo que reproduce rasgos de la enfermedad de Parkinson, en la que también se ha descrito un defecto del complejo I.",
+   "source": {
+    "citation": "Betarbet R, Sherer TB, MacKenzie G, Garcia-Osuna M, Panov AV, Greenamyre JT (2000) Chronic systemic pesticide exposure reproduces features of Parkinson's disease. Nat Neurosci 3:1301–1306.",
+    "doi": "10.1038/81834",
+    "pmid": 11100151
+   }
+  },
   "complex_i_subunits": {
    "value": 45,
    "unit": "count",
@@ -199,6 +256,14 @@
     "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
     "doi": "10.1038/nature19095",
     "pmid": 27509854
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "La citocromo c oxidasa (complejo IV), presente en todas las mitocondrias, reduce el O₂ a agua y acopla esa reacción al bombeo de protones a través de la membrana, con lo que forma el gradiente de protones que impulsa la ATP sintasa.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
    }
   }
  },
@@ -223,21 +288,21 @@
    "view": "l-slice",
    "lod": 0,
    "title": "Una L en la membrana",
-   "text": "El complejo I es la primera parada de la cadena de transporte de electrones. Cortado por la mitad, su {membrane-arm} está tendido en la membrana interna y su {matrix-arm} se eleva hacia la matriz: juntos forman una L."
+   "text": "El complejo I es la primera parada de la cadena de transporte de electrones, el camino que lleva la energía de tus alimentos hasta el oxígeno que respiras. Cortado por la mitad, su {membrane-arm} está tendido en la membrana interna y su {matrix-arm} se eleva hacia la matriz: juntos forman una L. El brazo vertical se ocupa de los electrones; el tendido mueve protones."
   },
   {
    "id": "where-nadh-enters",
    "view": "arm-slice",
    "lod": 0,
-   "title": "Donde el NADH descarga",
-   "text": "Abierto por un corte: en la punta del {matrix-arm}, el NADH cede dos electrones a una {fmn|flavina (FMN)}. Una cadena de {fe-s} los pasa luego de uno en uno, bajando por el brazo hasta la ubiquinona, que espera donde se unen los dos brazos."
+   "title": "Donde entra la energía de los alimentos",
+   "text": "Abierto por un corte: en la punta del {matrix-arm}, el NADH, el transportador cargado con la energía de tus alimentos, cede dos electrones a una {fmn|flavina (FMN)}. Una cadena de {fe-s} los pasa luego de uno en uno, bajando por el brazo hasta la ubiquinona, que espera donde se unen los dos brazos y los llevará hasta el complejo III."
   },
   {
    "id": "what-crosses",
    "view": "l-slice",
    "lod": 0,
    "title": "Un brazo largo con una tarea",
-   "text": "El {membrane-arm} se extiende mucho más allá de la esquina de la L, donde se detienen los electrones.",
+   "text": "El {membrane-arm} se extiende mucho más allá de la esquina de la L, donde se detienen los electrones. Ese brazo largo es la manera en que el complejo I guarda la energía de los electrones en una forma que el resto de la mitocondria puede usar.",
    "predict": {
     "question": "Los electrones terminan su viaje en la ubiquinona, cerca de la esquina de la L. ¿Qué cruza la membrana a través del largo brazo de membrana?",
     "options": [
@@ -256,7 +321,7 @@
    "view": "side",
    "lod": 0,
    "title": "Un núcleo de 14, más extras",
-   "text": "El {matrix-arm}, el {membrane-arm} y la {nd1} son las 14 subunidades centrales: las bacterias también las tienen, y hacen toda la química. En los mamíferos, 31 {accessory|subunidades accesorias} rodean este núcleo; la función de muchas aún se está investigando."
+   "text": "El {matrix-arm}, el {membrane-arm} y la {nd1} son las 14 subunidades centrales: las bacterias también las tienen, y hacen toda la química. En los mamíferos, 31 {accessory|subunidades accesorias} rodean este núcleo; la función de muchas aún se está investigando. Se han encontrado fallos que causan enfermedades en la mayoría de estas subunidades, tanto centrales como accesorias."
   }
  ]
 }

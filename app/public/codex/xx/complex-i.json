@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.disease.text",
+   "why.points.rotenone.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.membrane.label",
@@ -52,7 +55,12 @@
    "tour.core-and-extras.title",
    "tour.core-and-extras.text",
    "facts.complex_i_core_subunits.statement",
+   "facts.complex_i_deficiency_common.statement",
+   "facts.complex_i_lhon.statement",
+   "facts.complex_i_nadh_role.statement",
+   "facts.complex_i_rotenone.statement",
    "facts.complex_i_subunits.statement",
+   "facts.complex_iv_oxygen_to_water.statement",
    "zoom_trail.cell.title",
    "zoom_trail.mitochondrion.title",
    "zoom_trail.crista.title",
@@ -65,7 +73,7 @@
  "id": "complex-i",
  "number": 42,
  "title": "⦃Çómpléx Í~~~~⦄",
- "subtitle": "⦃Ţhé éñţŕáñçé ţó ţhé éléçţŕóñ ţŕáñšpóŕţ çháíñ, whéŕé ÑÁDH úñlóádš~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Whéŕé ţhé éñéŕgý fŕóm ýóúŕ fóód éñţéŕš ţhé çháíñ ţháţ éñdš áţ óxýgéñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -80,7 +88,32 @@
    "label": "⦃Éñéŕgý~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ýóúŕ çéllš bŕéák dówñ ţhé fóód ýóú éáţ áñd lóád íţš éñéŕgý óñţó á çáŕŕíéŕ çálléd ÑÁDH. Çómpléx Í íš ţhé fíŕšţ šţóp óñ ţhé páţh fŕóm ţhéŕé ţó ţhé óxýgéñ ýóú bŕéáţhé: íţ ţákéš éléçţŕóñš fŕóm ÑÁDH, páššéš ţhém álóñg, áñd úšéš ţhéíŕ éñéŕgý ţó púmp pŕóţóñš áçŕóšš á mémbŕáñé, ţhé púšh ţháţ láţéŕ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "complex_i_nadh_role",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "disease",
+    "text": "⦃Fáúlţš íñ çómpléx Í áŕé ţhé móšţ çómmóñ šíñglé-éñzýmé çáúšé óf íñhéŕíţéd míţóçhóñdŕíál díšéášé. Óñé çháñgéd DÑÁ léţţéŕ íñ ÑD4, á géñé ţháţ çhíldŕéñ íñhéŕíţ fŕóm ţhéíŕ móţhéŕ, mákéš ţhé ópţíç ñéŕvé wášţé áwáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_i_deficiency_common",
+     "complex_i_lhon"
+    ]
+   },
+   {
+    "id": "rotenone",
+    "text": "⦃Ţhé péšţíçídé ŕóţéñóñé blóçkš çómpléx Í. Ŕáţš gívéñ íţ šţéádílý lóšé ţhé bŕáíñ çéllš ţháţ Páŕkíñšóñ'š díšéášé déšţŕóýš áñd béçómé šlów áñd šţíff, óñé ŕéášóñ šçíéñţíšţš lóók áţ çómpléx Í íñ Páŕkíñšóñ'š.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_i_rotenone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Óf íţš 45 šúbúñíţš, ţhé 14 ţháţ dó ţhé çhémíšţŕý áŕé šháŕéd wíţh báçţéŕíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "complex_i_core_subunits"
@@ -245,6 +278,38 @@
     "pmid": 27509854
    }
   },
+  "complex_i_deficiency_common": {
+   "statement": "⦃Çómpléx Í défíçíéñçý íš ţhé móšţ çómmóñ šíñglé-éñzýmé défíçíéñçý íñ páţíéñţš wíţh á míţóçhóñdŕíál díšóŕdéŕ, áñd díšéášé-çáúšíñg múţáţíóñš hávé bééñ fóúñd íñ móšţ óf ţhé 44 géñéš fóŕ íţš šţŕúçţúŕál šúbúñíţš; ţhéŕé íš ñó çúŕé ýéţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rodenburg RJ (2016) Mitochondrial complex I-linked disease. Biochim Biophys Acta 1857:938–945.",
+    "doi": "10.1016/j.bbabio.2016.02.012",
+    "pmid": 26906428
+   }
+  },
+  "complex_i_lhon": {
+   "statement": "⦃Lébéŕ'š héŕédíţáŕý ópţíç ñéúŕópáţhý, á máţéŕñállý íñhéŕíţéd díšéášé íñ whíçh ţhé ópţíç ñéŕvé dégéñéŕáţéš, íš áššóçíáţéd wíţh á šíñglé-bášé múţáţíóñ íñ ţhé míţóçhóñdŕíál géñé fóŕ ÑÁDH déhýdŕógéñášé šúbúñíţ 4 (ÑD4) óf çómpléx Í.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wallace DC, Singh G, Lott MT, Hodge JA, Schurr TG, Lezza AM, Elsas LJ, Nikoskelainen EK (1988) Mitochondrial DNA mutation associated with Leber's hereditary optic neuropathy. Science 242:1427–1430.",
+    "doi": "10.1126/science.3201231",
+    "pmid": 3201231
+   }
+  },
+  "complex_i_nadh_role": {
+   "statement": "⦃Íñ míţóçhóñdŕíá, çómpléx Í ţákéš éléçţŕóñš fŕóm ţhé ÑÁDH mádé bý ţhé bŕéákdówñ óf šúgáŕš (ţhé çíţŕíç áçíd çýçlé) áñd fáţš (β-óxídáţíóñ), páššéš ţhém ţó úbíqúíñóñé, áñd móvéš pŕóţóñš áçŕóšš ţhé íññéŕ mémbŕáñé, áddíñg ţó ţhé pŕóţóñ-móţívé fóŕçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hirst J (2013) Mitochondrial complex I. Annu Rev Biochem 82:551–575.",
+    "doi": "10.1146/annurev-biochem-070511-103700",
+    "pmid": 23527692
+   }
+  },
+  "complex_i_rotenone": {
+   "statement": "⦃Çhŕóñíç, šýšţémíç íñhíbíţíóñ óf çómpléx Í bý ţhé péšţíçídé ŕóţéñóñé mákéš ŕáţš lóšé ñígŕóšţŕíáţál dópámíñé ñéúŕóñš áñd béçómé šlów áñd ŕígíd, ŕépŕódúçíñg féáţúŕéš óf Páŕkíñšóñ'š díšéášé, íñ whíçh á çómpléx Í déféçţ háš álšó bééñ ŕépóŕţéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Betarbet R, Sherer TB, MacKenzie G, Garcia-Osuna M, Panov AV, Greenamyre JT (2000) Chronic systemic pesticide exposure reproduces features of Parkinson's disease. Nat Neurosci 3:1301–1306.",
+    "doi": "10.1038/81834",
+    "pmid": 11100151
+   }
+  },
   "complex_i_subunits": {
    "value": 45,
    "unit": "count",
@@ -255,6 +320,14 @@
     "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
     "doi": "10.1038/nature19095",
     "pmid": 27509854
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "⦃Çýţóçhŕómé ç óxídášé (çómpléx ÍV), fóúñd íñ áll míţóçhóñdŕíá, ŕédúçéš Ó₂ ţó wáţéŕ áñd çóúpléš ţháţ ŕéáçţíóñ ţó púmpíñg pŕóţóñš áçŕóšš ţhé mémbŕáñé, búíldíñg ţhé pŕóţóñ gŕádíéñţ ţháţ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
    }
   }
  },
@@ -279,21 +352,21 @@
    "view": "l-slice",
    "lod": 0,
    "title": "⦃Áñ L íñ ţhé mémbŕáñé~~~~~~~~⦄",
-   "text": "⦃Çómpléx Í íš ţhé fíŕšţ šţóp óf ţhé éléçţŕóñ ţŕáñšpóŕţ çháíñ. Šlíçéd ţhŕóúgh ţhé míddlé, íţš {membrane-arm} líéš fláţ íñ ţhé íññéŕ mémbŕáñé áñd íţš {matrix-arm} ŕíšéš íñţó ţhé máţŕíx: ţógéţhéŕ ţhéý máké áñ L.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çómpléx Í íš ţhé fíŕšţ šţóp óf ţhé éléçţŕóñ ţŕáñšpóŕţ çháíñ, ţhé páţh ţháţ ţákéš éñéŕgý fŕóm ýóúŕ fóód ţó ţhé óxýgéñ ýóú bŕéáţhé. Šlíçéd ţhŕóúgh ţhé míddlé, íţš {membrane-arm} líéš fláţ íñ ţhé íññéŕ mémbŕáñé áñd íţš {matrix-arm} ŕíšéš íñţó ţhé máţŕíx: ţógéţhéŕ ţhéý máké áñ L. Ţhé úpŕíghţ áŕm háñdléš ţhé éléçţŕóñš; ţhé fláţ óñé móvéš pŕóţóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "where-nadh-enters",
    "view": "arm-slice",
    "lod": 0,
-   "title": "⦃Whéŕé ÑÁDH úñlóádš~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ópéñ: áţ ţhé fáŕ ţíp óf ţhé {matrix-arm}, ÑÁDH háñdš ţwó éléçţŕóñš ţó á {fmn|flávíñ (FMÑ)}. Á çháíñ óf {fe-s} ţhéñ páššéš ţhém óñ óñé áţ á ţímé, dówñ ţhé áŕm ţó úbíqúíñóñé, whíçh wáíţš whéŕé ţhé ţwó áŕmš mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "title": "⦃Whéŕé ţhé fóód'š éñéŕgý çóméš íñ~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ: áţ ţhé fáŕ ţíp óf ţhé {matrix-arm}, ÑÁDH, ţhé çáŕŕíéŕ lóádéd wíţh éñéŕgý fŕóm ýóúŕ fóód, háñdš ţwó éléçţŕóñš ţó á {fmn|flávíñ (FMÑ)}. Á çháíñ óf {fe-s} ţhéñ páššéš ţhém óñ óñé áţ á ţímé, dówñ ţhé áŕm ţó úbíqúíñóñé, whíçh wáíţš whéŕé ţhé ţwó áŕmš mééţ áñd wíll çáŕŕý ţhém óñ ţó çómpléx ÍÍÍ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "what-crosses",
    "view": "l-slice",
    "lod": 0,
    "title": "⦃Á lóñg áŕm wíţh á jób~~~~~~~~~⦄",
-   "text": "⦃Ţhé {membrane-arm} šţŕéţçhéš fáŕ béýóñd ţhé çóŕñéŕ óf ţhé L, whéŕé ţhé éléçţŕóñš šţóp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Ţhé {membrane-arm} šţŕéţçhéš fáŕ béýóñd ţhé çóŕñéŕ óf ţhé L, whéŕé ţhé éléçţŕóñš šţóp. Ţháţ lóñg áŕm íš hów çómpléx Í šţóŕéš ţhé éléçţŕóñš' éñéŕgý íñ á fóŕm ţhé ŕéšţ óf ţhé míţóçhóñdŕíóñ çáñ úšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ţhé éléçţŕóñš éñd ţhéíŕ ţŕíp óñ úbíqúíñóñé, ñéáŕ ţhé çóŕñéŕ óf ţhé L. Wháţ çŕóššéš ţhé mémbŕáñé ţhŕóúgh ţhé lóñg mémbŕáñé áŕm?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -312,7 +385,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á çóŕé óf 14, plúš éxţŕáš~~~~~~~~~~⦄",
-   "text": "⦃Ţhé {matrix-arm}, ţhé {membrane-arm} áñd {nd1} áŕé ţhé 14 çóŕé šúbúñíţš: báçţéŕíá hávé ţhém ţóó, áñd ţhéý dó áll ţhé çhémíšţŕý. Íñ mámmálš, 31 {accessory|áççéššóŕý šúbúñíţš} wŕáp áŕóúñd ţhíš çóŕé; ţhé jóbš óf máñý áŕé šţíll béíñg wóŕkéd óúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhé {matrix-arm}, ţhé {membrane-arm} áñd {nd1} áŕé ţhé 14 çóŕé šúbúñíţš: báçţéŕíá hávé ţhém ţóó, áñd ţhéý dó áll ţhé çhémíšţŕý. Íñ mámmálš, 31 {accessory|áççéššóŕý šúbúñíţš} wŕáp áŕóúñd ţhíš çóŕé; ţhé jóbš óf máñý áŕé šţíll béíñg wóŕkéd óúţ. Fáúlţš íñ móšţ óf ţhéšé šúbúñíţš, çóŕé óŕ éxţŕá, hávé bééñ fóúñd ţó çáúšé díšéášé íñ péóplé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

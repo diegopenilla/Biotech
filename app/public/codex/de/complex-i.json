@@ -9,7 +9,7 @@
  "id": "complex-i",
  "number": 42,
  "title": "Komplex I",
- "subtitle": "Der Eingang der Elektronentransportkette, wo NADH seine Fracht ablädt",
+ "subtitle": "Wo die Energie aus deiner Nahrung in die Kette gelangt, die beim Sauerstoff endet",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Deine Zellen bauen die Nahrung ab, die du isst, und laden ihre Energie auf einen Träger namens NADH. Komplex I ist die erste Station auf dem Weg von dort zum Sauerstoff, den du einatmest: Er nimmt dem NADH Elektronen ab, reicht sie weiter und pumpt mit ihrer Energie Protonen über eine Membran. Dieser Schub treibt später die ATP-Synthase an.",
+   "facts": [
+    "complex_i_nadh_role",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "disease",
+    "text": "Defekte in Komplex I sind die häufigste Ursache erblicher Mitochondrienkrankheiten, die auf ein einzelnes Enzym zurückgehen. Ein einziger veränderter DNA-Buchstabe in ND4, einem Gen, das Kinder von der Mutter erben, lässt den Sehnerv verkümmern.",
+    "facts": [
+     "complex_i_deficiency_common",
+     "complex_i_lhon"
+    ]
+   },
+   {
+    "id": "rotenone",
+    "text": "Das Pestizid Rotenon blockiert Komplex I. Ratten, die es dauerhaft bekommen, verlieren die Nervenzellen, die die Parkinson-Krankheit zerstört, und werden langsam und steif. Das ist ein Grund, warum Forscher Komplex I bei Parkinson untersuchen.",
+    "facts": [
+     "complex_i_rotenone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Von seinen 45 Untereinheiten kommen die 14, die die Chemie erledigen, auch in Bakterien vor.",
   "fact": "complex_i_core_subunits"
@@ -189,6 +214,38 @@
     "pmid": 27509854
    }
   },
+  "complex_i_deficiency_common": {
+   "statement": "Ein Mangel an Komplex I ist der häufigste Einzelenzymdefekt bei Patienten mit einer Mitochondrienerkrankung, und krankheitsauslösende Mutationen wurden in den meisten der 44 Gene für seine Struktur-Untereinheiten gefunden; eine Heilung gibt es noch nicht.",
+   "source": {
+    "citation": "Rodenburg RJ (2016) Mitochondrial complex I-linked disease. Biochim Biophys Acta 1857:938–945.",
+    "doi": "10.1016/j.bbabio.2016.02.012",
+    "pmid": 26906428
+   }
+  },
+  "complex_i_lhon": {
+   "statement": "Die Lebersche hereditäre Optikusneuropathie, eine mütterlich vererbte Krankheit, bei der der Sehnerv degeneriert, ist mit einer Einzelbasenmutation im mitochondrialen Gen für die NADH-Dehydrogenase-Untereinheit 4 (ND4) von Komplex I verbunden.",
+   "source": {
+    "citation": "Wallace DC, Singh G, Lott MT, Hodge JA, Schurr TG, Lezza AM, Elsas LJ, Nikoskelainen EK (1988) Mitochondrial DNA mutation associated with Leber's hereditary optic neuropathy. Science 242:1427–1430.",
+    "doi": "10.1126/science.3201231",
+    "pmid": 3201231
+   }
+  },
+  "complex_i_nadh_role": {
+   "statement": "In Mitochondrien nimmt Komplex I Elektronen vom NADH auf, das beim Abbau von Zuckern (Citratzyklus) und Fetten (β-Oxidation) entsteht, gibt sie an Ubichinon weiter und transportiert Protonen über die innere Membran; so trägt er zur protonenmotorischen Kraft bei.",
+   "source": {
+    "citation": "Hirst J (2013) Mitochondrial complex I. Annu Rev Biochem 82:551–575.",
+    "doi": "10.1146/annurev-biochem-070511-103700",
+    "pmid": 23527692
+   }
+  },
+  "complex_i_rotenone": {
+   "statement": "Eine chronische, systemische Hemmung von Komplex I durch das Pestizid Rotenon lässt Ratten nigrostriatale Dopamin-Neuronen verlieren und langsam und steif werden; das bildet Merkmale der Parkinson-Krankheit nach, bei der ebenfalls ein Komplex-I-Defekt beschrieben wurde.",
+   "source": {
+    "citation": "Betarbet R, Sherer TB, MacKenzie G, Garcia-Osuna M, Panov AV, Greenamyre JT (2000) Chronic systemic pesticide exposure reproduces features of Parkinson's disease. Nat Neurosci 3:1301–1306.",
+    "doi": "10.1038/81834",
+    "pmid": 11100151
+   }
+  },
   "complex_i_subunits": {
    "value": 45,
    "unit": "count",
@@ -199,6 +256,14 @@
     "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
     "doi": "10.1038/nature19095",
     "pmid": 27509854
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "Die Cytochrom-c-Oxidase (Komplex IV), die in allen Mitochondrien vorkommt, reduziert O₂ zu Wasser und koppelt diese Reaktion an das Pumpen von Protonen über die Membran; so baut sie den Protonengradienten auf, der die ATP-Synthase antreibt.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
    }
   }
  },
@@ -223,21 +288,21 @@
    "view": "l-slice",
    "lod": 0,
    "title": "Ein L in der Membran",
-   "text": "Komplex I ist die erste Station der Elektronentransportkette. In der Mitte aufgeschnitten liegt sein {membrane-arm} flach in der inneren Membran, und sein {matrix-arm} ragt in die Matrix: Zusammen bilden sie ein L."
+   "text": "Komplex I ist die erste Station der Elektronentransportkette, des Wegs, der die Energie aus deiner Nahrung zum Sauerstoff bringt, den du einatmest. In der Mitte aufgeschnitten liegt sein {membrane-arm} flach in der inneren Membran, und sein {matrix-arm} ragt in die Matrix: Zusammen bilden sie ein L. Der aufrechte Arm kümmert sich um die Elektronen, der liegende bewegt Protonen."
   },
   {
    "id": "where-nadh-enters",
    "view": "arm-slice",
    "lod": 0,
-   "title": "Wo NADH ablädt",
-   "text": "Aufgeschnitten: An der Spitze des {matrix-arm|Matrixarms} gibt NADH zwei Elektronen an ein {fmn|Flavin (FMN)} ab. Eine Kette von {fe-s|Eisen-Schwefel-Clustern} reicht sie dann einzeln den Arm hinunter bis zum Ubichinon, das dort wartet, wo sich die beiden Arme treffen."
+   "title": "Wo die Energie der Nahrung hereinkommt",
+   "text": "Aufgeschnitten: An der Spitze des {matrix-arm|Matrixarms} gibt NADH, der mit Energie aus deiner Nahrung beladene Träger, zwei Elektronen an ein {fmn|Flavin (FMN)} ab. Eine Kette von {fe-s|Eisen-Schwefel-Clustern} reicht sie dann einzeln den Arm hinunter bis zum Ubichinon, das dort wartet, wo sich die beiden Arme treffen, und sie weiter zu Komplex III trägt."
   },
   {
    "id": "what-crosses",
    "view": "l-slice",
    "lod": 0,
    "title": "Ein langer Arm mit einer Aufgabe",
-   "text": "Der {membrane-arm} reicht weit über die Ecke des L hinaus, an der die Elektronen haltmachen.",
+   "text": "Der {membrane-arm} reicht weit über die Ecke des L hinaus, an der die Elektronen haltmachen. Mit diesem langen Arm speichert Komplex I die Energie der Elektronen in einer Form, die der Rest des Mitochondriums nutzen kann.",
    "predict": {
     "question": "Die Elektronen beenden ihre Reise am Ubichinon, nahe der Ecke des L. Was durchquert die Membran durch den langen Membranarm?",
     "options": [
@@ -256,7 +321,7 @@
    "view": "side",
    "lod": 0,
    "title": "Ein Kern aus 14, dazu Extras",
-   "text": "Der {matrix-arm}, der {membrane-arm} und die {nd1} sind die 14 Kernuntereinheiten: Bakterien haben sie auch, und sie erledigen die ganze Chemie. Bei Säugetieren umhüllen 31 {accessory|akzessorische Untereinheiten} diesen Kern; die Aufgaben vieler davon werden noch erforscht."
+   "text": "Der {matrix-arm}, der {membrane-arm} und die {nd1} sind die 14 Kernuntereinheiten: Bakterien haben sie auch, und sie erledigen die ganze Chemie. Bei Säugetieren umhüllen 31 {accessory|akzessorische Untereinheiten} diesen Kern; die Aufgaben vieler davon werden noch erforscht. In den meisten dieser Untereinheiten, ob Kern oder Zusatz, hat man schon Defekte gefunden, die beim Menschen Krankheiten auslösen."
   }
  ]
 }

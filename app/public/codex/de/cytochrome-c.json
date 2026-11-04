@@ -9,7 +9,7 @@
  "id": "cytochrome-c",
  "number": 44,
  "title": "Cytochrom c",
- "subtitle": "Das kleine Protein, das Komplex III mit Komplex IV verbindet",
+ "subtitle": "Ein kleiner Elektronenpendler, der einer Zelle auch befehlen kann, sich selbst zu zerstören",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,31 @@
    "label": "Energie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Gegen Ende des Wegs von deiner Nahrung zum Sauerstoff, den du einatmest, müssen Elektronen eine Lücke zwischen Komplex III und Komplex IV überqueren. Cytochrom c trägt sie hinüber, eines pro Fahrt. Es hat noch eine zweite Aufgabe: In einer schwer geschädigten Zelle entweicht es aus den Mitochondrien und hilft, die Selbstzerstörung der Zelle in Gang zu setzen.",
+   "facts": [
+    "cytochrome_c_two_jobs",
+    "cytochrome_c_apoptosis"
+   ]
+  },
+  "points": [
+   {
+    "id": "self-destruct",
+    "text": "Zellen, die ohne Cytochrom c hergestellt wurden, sind schwerer zu töten. Sie überleben UV-Licht und andere Belastungen, durch die sich normale Zellen selbst zerstören, auch wenn ein Todessignal bei ihnen sogar besser wirkt als bei normalen Zellen.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   },
+   {
+    "id": "cannot-do-without",
+    "text": "Mausembryonen ohne Cytochrom c sterben in der Mitte der Trächtigkeit. Zellen aus ihnen wachsen in der Schale nur unter Bedingungen, die ihre kaputte Kette ausgleichen.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Gelangt es aus dem Mitochondrium, hilft dasselbe Protein, der Zelle die Selbstzerstörung zu befehlen.",
   "fact": "cytochrome_c_apoptosis"
@@ -144,6 +168,22 @@
     "doi": "10.1016/S0092-8674(00)80085-9",
     "pmid": 8689682
    }
+  },
+  "cytochrome_c_knockout_mice": {
+   "statement": "Mausembryonen ohne Cytochrom c sterben bis zur Mitte der Trächtigkeit; ihre Zellen wachsen nur unter Bedingungen, die die defekte Atmungskette ausgleichen, und widerstehen einer Apoptose durch UV-Licht, Serumentzug oder Staurosporin, sind aber empfindlicher gegenüber TNFα.",
+   "source": {
+    "citation": "Li K, Li Y, Shelton JM, Richardson JA, Spencer E, Chen ZJ, Wang X, Williams RS (2000) Cytochrome c deficiency causes embryonic lethality and attenuates stress-induced apoptosis. Cell 101:389–399.",
+    "doi": "10.1016/S0092-8674(00)80849-1",
+    "pmid": 10830166
+   }
+  },
+  "cytochrome_c_two_jobs": {
+   "statement": "Cytochrom c ist sowohl für den Elektronentransport in den Mitochondrien als auch für den intrinsischen Weg der Apoptose unverzichtbar, bei dem es aus den Mitochondrien freigesetzt wird.",
+   "source": {
+    "citation": "Hüttemann M, Pecina P, Rainbolt M, Sanderson TH, Kagan VE, Samavati L, Doan JW, Lee I (2011) The multiple functions of cytochrome c and their regulation in life and death decisions of the mammalian cell: from respiration to apoptosis. Mitochondrion 11:369–381.",
+    "doi": "10.1016/j.mito.2011.01.010",
+    "pmid": 21296189
+   }
   }
  },
  "default_view": "front",
@@ -167,7 +207,7 @@
    "view": "front",
    "lod": 0,
    "title": "Klein, aber unverzichtbar",
-   "text": "Cytochrom c ist winzig neben den Komplexen, die es verbindet: eine {protein} aus 104 Aminosäuren um ein {heme}. Es lebt im schmalen Raum zwischen den beiden Mitochondrienmembranen, außerhalb der inneren Membran, in der die Komplexe III und IV sitzen.",
+   "text": "Cytochrom c ist winzig neben den Komplexen, die es verbindet: eine {protein} aus 104 Aminosäuren um ein {heme}. Es lebt im schmalen Raum zwischen den beiden Mitochondrienmembranen, außerhalb der inneren Membran, in der die Komplexe III und IV sitzen. Es ist der letzte Träger vor dem Sauerstoff.",
    "predict": {
     "question": "Wie bringt Cytochrom c Elektronen von Komplex III zu Komplex IV?",
     "options": [
@@ -186,14 +226,14 @@
    "view": "heme-slice",
    "lod": 0,
    "title": "Ein Eisen, von beiden Seiten gehalten",
-   "text": "Quer durch das {heme} geschnitten und von der Kante gesehen: {his18} und {met80} halten sein Eisen von beiden Seiten, sodass Sauerstoff dort nicht binden kann wie im Hämoglobin. Das Eisen wechselt nur zwischen Fe³⁺ und Fe²⁺ und nimmt dabei ein Elektron auf und gibt es wieder ab."
+   "text": "Quer durch das {heme} geschnitten und von der Kante gesehen: {his18} und {met80} halten sein Eisen von beiden Seiten, sodass Sauerstoff dort nicht binden kann wie im Hämoglobin. Hier trägt das Eisen Elektronen, keinen Sauerstoff: Es wechselt nur zwischen Fe³⁺ und Fe²⁺ und nimmt dabei ein Elektron auf und gibt es wieder ab."
   },
   {
    "id": "open-edge",
    "view": "top",
    "lod": 0,
    "title": "Eine offene Kante",
-   "text": "Von oben gesehen reicht eine Kante des {heme|Häms c} bis an die Oberfläche der {protein}. Hier berührt Cytochrom c seine Partner, und das Elektron springt hinüber."
+   "text": "Von oben gesehen reicht eine Kante des {heme|Häms c} bis an die Oberfläche der {protein}. Hier berührt Cytochrom c seine Partner, und das Elektron springt hinüber. Weil es lose zwischen den Membranen schwimmt, statt in einer zu stecken, kann es auch fort: In einer Zelle, die sich selbst zu zerstören beginnt, strömt Cytochrom c in den Rest der Zelle hinaus."
   }
  ]
 }

@@ -3,7 +3,29 @@
 
 id: complex-iii
 title: "Complex III"
-subtitle: "The middle of the chain: from ubiquinol to cytochrome c"
+subtitle: "The middle of the chain that carries energy from your food to oxygen"
+why:
+  lead:
+    text: >-
+      Complex III is the middle of the path from your food to the oxygen you
+      breathe. Electrons from food arrive on ubiquinol, a small carrier that
+      complex I loads and that drifts within the membrane. Complex III hands
+      them to cytochrome c, the shuttle to complex IV, and uses their energy
+      to pump more protons across the membrane.
+    facts: [complex_iii_bc1_role]
+  points:
+    - id: malaria
+      text: >-
+        Atovaquone, a medicine against malaria, works by jamming the malaria
+        parasite's own complex III. A few changes in that complex can make the
+        parasite resistant to the drug.
+      facts: [complex_iii_atovaquone]
+    - id: fungicides
+      text: >-
+        Some of the most important farm fungicides block complex III. They
+        were modelled on a compound from a fungus that grows on pine cones;
+        one of them, azoxystrobin, became the world's best-selling fungicide.
+      facts: [complex_iii_strobilurins, complex_iii_strobilurin_origin, complex_iii_azoxystrobin_site]
 types: [molecular-machine, membrane, energy]
 wonder:
   text: "Complex III keeps the cut-off address label of one of its own proteins, wedged between its core proteins."
@@ -43,7 +65,7 @@ tour:
       Complex III is a pair of identical halves. The {core-proteins} bulge
       into the matrix, {cytochrome-b} spans the membrane, and
       {cytochrome-c1} and the {rieske} sit on the outer side, where
-      cytochrome c comes to collect electrons.
+      cytochrome c comes to collect electrons and carry them on to complex IV.
   - id: the-hemes
     view: heme-slice
     lod: 0
@@ -52,7 +74,8 @@ tour:
       Ubiquinol, made by complex I, brings two electrons. It gives them up at
       two places: one goes to the {fe-s} of the {rieske} and on to
       {heme-c1}; the other drops through the two {heme-b|b hemes} to another
-      ubiquinone. This split, the Q cycle, moves extra protons across.
+      ubiquinone. This split, the Q cycle, moves extra protons across, so
+      each pair of electrons adds more to the push that drives ATP synthase.
   - id: the-ferry
     view: from-below
     lod: 0
@@ -61,7 +84,9 @@ tour:
       Seen from the intermembrane space: beside the two {cytochrome-c1|cytochrome
       c1} heads lies the head of a {rieske}. Each Rieske protein is anchored
       in one half, yet its head works with the ubiquinol site of the other
-      half: the two halves work together.
+      half: the two halves work together. That ubiquinol site is also the
+      pocket where the malaria drug atovaquone and the strobilurin fungicides
+      lodge.
     predict:
       question: "No single spot puts the Rieske cluster close enough to both ubiquinol and heme c1 for a fast hand-off. How do its electrons get across?"
       options: ["They flow along it as in a copper wire", "Its head swings from one site to the other", "The Rieske protein leaves complex III", "ATP pushes them across"]
