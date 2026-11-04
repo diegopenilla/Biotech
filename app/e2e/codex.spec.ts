@@ -54,7 +54,7 @@ test("live words, labels, parts list and model are linked", async ({ page }) => 
   const before = inkAround(await screenshotPng(page), canvas.x + other.ax, canvas.y + other.ay);
 
   // Text -> model: hovering a live word lights its label and list row and dims the rest.
-  await page.locator(".live-word[data-part='c-ring']").hover();
+  await page.locator(".narrative .live-word[data-part='c-ring']").hover();
   expect(await storeState(page, "s.hovered")).toBe("c-ring");
   await expect(page.locator("g.leader-label[data-part='c-ring']")).toHaveClass(/lit/);
   await expect(page.locator(".part[data-part='c-ring']")).toHaveClass(/lit/);
@@ -68,7 +68,7 @@ test("live words, labels, parts list and model are linked", async ({ page }) => 
   const ring = items.find((l) => l.part === "c-ring")!;
   await page.mouse.move(canvas.x + ring.ax, canvas.y + ring.ay);
   await expect.poll(() => storeState(page, "s.hovered")).toBe("c-ring");
-  await expect(page.locator(".live-word[data-part='c-ring']")).toHaveClass(/lit/);
+  await expect(page.locator(".narrative .live-word[data-part='c-ring']")).toHaveClass(/lit/);
 });
 
 test("a selected part can be let go, so the whole model is in full colour again", async ({ page }) => {

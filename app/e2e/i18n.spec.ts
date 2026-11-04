@@ -288,7 +288,7 @@ test("bilingual mode: a second language's names beside the first, turned on and 
   await waitForLabels(page);
   await expect(page.locator("g.leader-label[data-part='c-ring'] tspan.alt")).toHaveText("anillo c");
   expectTidyLabels(await labelGeometry(page));
-  await expect(page.locator(".live-word[data-part='c-ring']")).toHaveAttribute("title", "anillo c");
+  await expect(page.locator(".narrative .live-word[data-part='c-ring']")).toHaveAttribute("title", "anillo c");
 
   // Kept on this device; turned off the same way.
   await openView(page, "entry=atp-synthase", [], true);
