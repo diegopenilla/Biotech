@@ -1,5 +1,5 @@
 title: Cas9
-subtitle: El cortador de ADN guiado por ARN de la edición genética con CRISPR
+subtitle: Un arma de las bacterias contra los virus, hoy el editor de genes detrás de CRISPR
 habitat: Bacterias (Streptococcus pyogenes) · hoy, en laboratorios de edición genética de todo el mundo
 wonder:
   text: Emmanuelle Charpentier y Jennifer Doudna ganaron el Premio Nobel de Química 2020 por convertir Cas9 en una herramienta para editar genes.
@@ -49,7 +49,7 @@ stats:
 tour:
   two-lobes-and-a-guide:
     title: Dos lóbulos y una guía
-    text: Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína.
+    text: Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína. La guía decide dónde corta Cas9; la proteína hace el corte.
     predict:
       question: Entre miles de millones de letras de ADN, ¿cómo encuentra Cas9 el único lugar que debe cortar?
       options:
@@ -60,7 +60,17 @@ tour:
       reveal: 'Con su ARN guía. Una secuencia guía de 20 letras se empareja, base a base, con el ADN diana, así que al cambiar esas 20 letras Cas9 se dirige a otro gen. La proteína añade una comprobación propia: solo corta junto a una secuencia corta llamada PAM (NGG), que lee el dominio de interacción con el PAM.'
   guide-meets-target:
     title: La guía encuentra la diana
-    text: 'Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio.'
+    text: 'Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio. En la bacteria, la guía se copia de un trozo de ADN viral guardado; en el laboratorio, los científicos escriben la suya.'
   two-cuts:
     title: Dos cuchillas, una rotura
     text: 'La {hnh|HNH} corta la cadena diana y la {ruvc|RuvC} corta la otra cadena de ADN, que falta en este cristal: juntas rompen la doble hélice. Cuando la célula repara la rotura, el gen puede cambiar. A esta Cas9 se le cambiaron dos aminoácidos de corte (D10A, H840A), así que sujetaba el ADN sin cortarlo.'
+why:
+  lead:
+    text: 'Las bacterias guardan un registro de los virus que las han atacado: trozos cortos de ADN viral almacenados en su propio genoma, en una región llamada CRISPR. Cas9 lleva una copia en ARN de uno de esos trozos y corta cualquier ADN que coincida con ella, así que, si el virus vuelve, su ADN queda cortado.'
+  points:
+    editing:
+      text: 'En 2012, unos científicos demostraron que un único ARN guía diseñado puede enviar a Cas9 a cortar la secuencia de ADN que ellos elijan. Si se cambia la guía, Cas9 corta en otro sitio: una herramienta para cambiar genes.'
+    first-medicine:
+      text: En 2023, Casgevy se convirtió en el primer medicamento aprobado hecho con CRISPR, para la anemia falciforme y otro trastorno de la sangre emparentado. En su ensayo, 28 de 29 pacientes con anemia falciforme no tuvieron crisis de dolor graves durante al menos un año.
+    fetal-hemoglobin:
+      text: No repara la mutación de la anemia falciforme. Cas9 corta un interruptor genético en las propias células madre de la sangre del paciente, para que sus glóbulos rojos vuelvan a fabricar hemoglobina fetal, la que se produce antes de nacer.

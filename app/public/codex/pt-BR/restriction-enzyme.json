@@ -9,7 +9,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "Enzima de restrição",
- "subtitle": "Tesouras moleculares que cortam o DNA em uma única sequência de seis letras",
+ "subtitle": "Uma defesa das bactérias que corta o DNA dos vírus, hoje a tesoura da clonagem de genes",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "As bactérias são atacadas por vírus que injetam o próprio DNA na célula. As enzimas de restrição são uma de suas defesas: cada uma corta o DNA onde quer que encontre uma sequência curta de letras. Uma enzima parceira marca essa sequência no DNA da própria bactéria, por isso só o DNA do invasor é cortado.",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "Em 1973, cientistas cortaram dois anéis diferentes de DNA bacteriano com uma enzima de restrição, juntaram os pedaços num só anel e o colocaram em E. coli, onde ele funcionou: o início da clonagem de genes.",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "Cortar e juntar DNA dessa forma, o chamado DNA recombinante, permitiu que bactérias produzissem proteínas humanas. O primeiro medicamento feito assim foi a insulina humana, o hormônio que muitas pessoas com diabetes injetam.",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Werner Arber, Daniel Nathans e Hamilton Smith dividiram o Prêmio Nobel de Fisiologia ou Medicina de 1978 por descobrir as enzimas de restrição e colocá-las para trabalhar na genética.",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Antes de cortar, a EcoRV dobra seu DNA em cerca de 50°, bem no meio do sítio de seis letras.",
   "fact": "ecorv_dna_kink"
@@ -175,6 +208,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "Os sistemas de restrição-modificação estão espalhados pelas bactérias e costumam ser descritos como sistemas imunológicos primitivos que defendem a célula contra DNA invasor; eles também podem ter outras funções na célula.",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "Fragmentos de dois plasmídeos diferentes, gerados por uma endonuclease de restrição, foram unidos no tubo de ensaio; os novos plasmídeos, colocados em E. coli, se replicaram e levavam propriedades genéticas de ambos os plasmídeos de origem.",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "As enzimas de restrição foram descobertas porque algumas bactérias restringem o crescimento dos vírus que as infectam; cada sistema de restrição-modificação combina uma endonuclease que corta o DNA com uma metiltransferase que marca, e assim protege, o DNA da própria célula. As enzimas de restrição do tipo II, como a EcoRI, deram origem à tecnologia do DNA recombinante.",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "A insulina humana produzida por tecnologia de DNA recombinante foi o primeiro produto comercial de saúde dessa tecnologia.",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "Genes sintéticos para as cadeias A e B da insulina humana foram clonados num plasmídeo e expressos em E. coli; as cadeias purificadas foram combinadas para formar insulina.",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "O Prêmio Nobel de Fisiologia ou Medicina de 1978 foi concedido conjuntamente a Werner Arber, Daniel Nathans e Hamilton O. Smith pela descoberta das enzimas de restrição e sua aplicação a problemas de genética molecular.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -198,7 +278,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "Uma pinça para o DNA",
-   "text": "As bactérias produzem enzimas de restrição para picotar o DNA dos vírus que as invadem. A EcoRV é formada por duas metades idênticas, a {subunit-a} e a {subunit-b}, que se fecham em torno da dupla hélice como duas mãos. Ela só corta onde encontra seis letras seguidas, GATATC: o seu {recognition-site}.",
+   "text": "A EcoRV é formada por duas metades idênticas, a {subunit-a} e a {subunit-b}, que se fecham em torno da dupla hélice como duas mãos. Ela só corta onde encontra seis letras seguidas, GATATC: o seu {recognition-site}. É isso que a torna útil no laboratório: em qualquer pedaço de DNA, os cortes caem em lugares que dá para prever a partir da sequência.",
    "predict": {
     "question": "Para procurar GATATC, a EcoRV precisa separar as duas fitas do DNA?",
     "options": [
@@ -217,14 +297,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "Ler sem abrir",
-   "text": "Um corte fino pelo meio do sítio. Cada subunidade enfia sua {recognition-loops|alça de reconhecimento} no sulco maior, onde ela toca as bases do {recognition-site}. GATATC é um palíndromo: lidas de 5′ para 3′, as duas fitas dizem o mesmo, então cada subunidade idêntica lê uma metade."
+   "text": "Um corte fino pelo meio do sítio. Cada subunidade enfia sua {recognition-loops|alça de reconhecimento} no sulco maior, onde ela toca as bases do {recognition-site}. GATATC é um palíndromo: lidas de 5′ para 3′, as duas fitas dizem o mesmo, então cada subunidade idêntica lê uma metade. Em outro DNA, a EcoRV segura com menos força e a dupla hélice continua reta; só em GATATC ela se prende por completo."
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "Dobrado, depois cortado",
-   "text": "Num corte ao longo do DNA dá para ver a dobra: a EcoRV dobra a dupla hélice em cerca de 50° no meio do {recognition-site}. O esqueleto de cada fita fica então encostado nos {cutting-residues}, que, com magnésio, cortam as duas fitas entre o T e o A, deixando extremidades cegas. A bactéria marca seus próprios sítios GATATC com grupos metil, por isso só o DNA estranho é cortado."
+   "text": "Num corte ao longo do DNA dá para ver a dobra: a EcoRV dobra a dupla hélice em cerca de 50° no meio do {recognition-site}. O esqueleto de cada fita fica então encostado nos {cutting-residues}, que, com magnésio, cortam as duas fitas entre o T e o A, deixando extremidades cegas. A bactéria marca seus próprios sítios GATATC com grupos metil, por isso só o DNA estranho é cortado. No laboratório, extremidades cegas como essas podem ser unidas a outros pedaços de DNA para construir novos genes."
   }
  ]
 }

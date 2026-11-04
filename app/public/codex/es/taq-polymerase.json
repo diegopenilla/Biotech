@@ -9,7 +9,7 @@
  "id": "taq-polymerase",
  "number": 191,
  "title": "Taq polimerasa",
- "subtitle": "La copiadora de ADN resistente al calor que hace funcionar la PCR",
+ "subtitle": "La copiadora de ADN de una bacteria de fuentes termales, hoy el motor resistente al calor de la PCR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Máquina molecular"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La bacteria Thermus aquaticus vive en fuentes termales y crece hasta a 79 °C. Como toda célula, tiene que copiar su ADN, y esta polimerasa ayuda: retira los cortos cebadores de ARN que quedan en una de las cadenas nuevas y rellena los huecos con ADN. Funciona mejor a 80 °C.",
+   "facts": [
+    "thermus_hot_springs",
+    "taq_polymerase_pol_i",
+    "taq_optimum_temperature"
+   ]
+  },
+  "points": [
+   {
+    "id": "pcr",
+    "text": "La PCR copia una y otra vez un tramo de ADN elegido. En cada ronda se calienta el ADN para separar sus cadenas, y la Taq resiste. Un tramo de un genoma humano se copió más de 10 millones de veces.",
+    "facts": [
+     "pcr_with_taq"
+    ]
+   },
+   {
+    "id": "covid",
+    "text": "En enero de 2020 ya había una prueba de PCR para el virus que causa la COVID-19, diseñada antes de que los laboratorios tuvieran muestras del virus. Copia una parte de los genes del virus hasta que hay suficiente para detectarla.",
+    "facts": [
+     "taq_polymerase_covid_test"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Kary Mullis compartió el Premio Nobel de Química de 1993 por inventar la PCR. La Taq, como el calor no la destruye, hizo el método mucho más sencillo.",
+    "facts": [
+     "taq_polymerase_pcr_nobel",
+     "pcr_with_taq"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La bacteria que fabrica esta enzima se descubrió en las fuentes termales del Parque Nacional de Yellowstone.",
   "fact": "thermus_hot_springs"
@@ -161,11 +194,52 @@
   }
  ],
  "facts": {
+  "pcr_with_taq": {
+   "statement": "Usar la ADN polimerasa termoestable de Thermus aquaticus simplificó mucho la PCR y, al permitir copiar a temperaturas más altas, mejoró su especificidad, su rendimiento, su sensibilidad y la longitud de las copias; secuencias presentes una sola vez en el genoma humano se amplificaron más de 10 millones de veces.",
+   "source": {
+    "citation": "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491.",
+    "doi": "10.1126/science.2448875",
+    "pmid": 2448875
+   }
+  },
   "taq_one_chain": {
    "value": 1,
    "unit": "count",
    "measure": "taq_chain_count",
    "statement": "La Taq polimerasa es una sola cadena proteica: un dominio nucleasa 5′ en el extremo N (residuos 1–290), un dominio intermedio que ha perdido la actividad exonucleasa 3′–5′ (de corrección) y un dominio polimerasa en el extremo C.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "taq_optimum_temperature": {
+   "value": 80,
+   "unit": "celsius",
+   "statement": "La ADN polimerasa purificada de Thermus aquaticus funciona mejor a 80 °C.",
+   "source": {
+    "citation": "Chien A, Edgar DB, Trela JM (1976) Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. J Bacteriol 127:1550–1557.",
+    "doi": "10.1128/jb.127.3.1550-1557.1976",
+    "pmid": 8432
+   }
+  },
+  "taq_polymerase_covid_test": {
+   "statement": "En enero de 2020, antes de que hubiera aislados del virus, se diseñó una prueba de RT-PCR en tiempo real para el nuevo coronavirus (2019-nCoV) a partir de su estrecho parentesco con el coronavirus del SARS, usando ácidos nucleicos sintéticos, y se validó con muestras clínicas.",
+   "source": {
+    "citation": "Corman VM, Landt O, Kaiser M, Molenkamp R, Meijer A, Chu DKW, Bleicker T, Brünink S, Schneider J, Schmidt ML, Mulders DGJC, Haagmans BL, van der Veer B, van den Brink S, Wijsman L, Goderski G, Romette JL, Ellis J, Zambon M, Peiris M, Goossens H, Reusken C, Koopmans MPG, Drosten C (2020) Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR. Euro Surveill 25:2000045.",
+    "doi": "10.2807/1560-7917.ES.2020.25.3.2000045",
+    "pmid": 31992387
+   }
+  },
+  "taq_polymerase_pcr_nobel": {
+   "statement": "La mitad del Premio Nobel de Química de 1993 se concedió a Kary B. Mullis por su invención del método de la reacción en cadena de la polimerasa (PCR).",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 1993. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1993/summary/"
+   }
+  },
+  "taq_polymerase_pol_i": {
+   "statement": "La Taq polimerasa es la equivalente en Thermus aquaticus de la ADN polimerasa I de E. coli; su dominio nucleasa 5′ es la parte que retira los cebadores de ARN (ARN de Okazaki) durante la replicación de la cadena retrasada.",
    "source": {
     "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
     "doi": "10.1038/376612a0",
@@ -207,7 +281,7 @@
    "view": "hand",
    "lod": 0,
    "title": "Una mano que copia ADN",
-   "text": "Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la nueva cadena se construye sobre la palma. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.",
+   "text": "Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la hendidura lo mantiene firme mientras la nueva cadena se construye sobre la palma, letra a letra. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.",
    "predict": {
     "question": "En la PCR, el tubo se calienta a unos 95 °C en cada ciclo para separar las cadenas de ADN. ¿Qué le pasa a la Taq polimerasa?",
     "options": [
@@ -226,7 +300,7 @@
    "view": "active-site-slice",
    "lod": 0,
    "title": "Dentro de la hendidura",
-   "text": "Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega."
+   "text": "Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece: aquí se añade cada letra de cada copia de PCR. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega."
   },
   {
    "id": "no-proofreading",

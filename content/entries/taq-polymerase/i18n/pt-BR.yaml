@@ -1,5 +1,5 @@
 title: Taq polimerase
-subtitle: A copiadora de DNA resistente ao calor que faz a PCR funcionar
+subtitle: A copiadora de DNA de uma bactéria de fontes termais, hoje o motor resistente ao calor da PCR
 habitat: Fontes termais (Thermus aquaticus) · hoje, em tubos de PCR do mundo todo
 wonder:
   text: A bactéria que produz esta enzima foi encontrada pela primeira vez nas fontes termais do Parque Nacional de Yellowstone.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-hand-that-copies:
     title: Uma mão que copia DNA
-    text: 'Como outras DNA polimerases, a Taq tem um domínio copiador em forma de mão direita: uma {palm}, os {fingers} e um {thumb}. O DNA fica na fenda entre os dedos e o polegar, e a nova fita é construída sobre a palma. Ao lado ficam mais dois domínios: um {nuclease-domain} e um {exo-domain|domínio que antes fazia revisão}.'
+    text: 'Como outras DNA polimerases, a Taq tem um domínio copiador em forma de mão direita: uma {palm}, os {fingers} e um {thumb}. O DNA fica na fenda entre os dedos e o polegar, e a fenda o mantém firme enquanto a nova fita é construída sobre a palma, uma letra de cada vez. Ao lado ficam mais dois domínios: um {nuclease-domain} e um {exo-domain|domínio que antes fazia revisão}.'
     predict:
       question: Na PCR, o tubo é aquecido a cerca de 95 °C em cada ciclo para separar as fitas de DNA. O que acontece com a Taq polimerase?
       options:
@@ -61,7 +61,17 @@ tour:
       reveal: Sobrevive. A Taq vem de uma bactéria que vive em fontes termais, e seu enovelamento resiste aos breves aquecimentos, então uma única dose de enzima dura a reação inteira; ela copia DNA mais rápido perto de 80 °C. Os primeiros experimentos de PCR usavam uma polimerase de E. coli que o calor destruía, por isso era preciso adicionar enzima nova depois de cada aquecimento.
   inside-the-cleft:
     title: Dentro da fenda
-    text: 'Um corte através da fenda: os dois {catalytic-aspartates} ficam sobre a {palm}, no fundo do sulco onde o DNA se liga. Com dois íons de magnésio, eles ligam cada novo nucleotídeo à fita que cresce. O {thumb} envolve a nova dupla hélice, e os {fingers} se fecham sobre cada nucleotídeo que chega.'
+    text: 'Um corte através da fenda: os dois {catalytic-aspartates} ficam sobre a {palm}, no fundo do sulco onde o DNA se liga. Com dois íons de magnésio, eles ligam cada novo nucleotídeo à fita que cresce: cada letra de cada cópia de PCR é adicionada aqui. O {thumb} envolve a nova dupla hélice, e os {fingers} se fecham sobre cada nucleotídeo que chega.'
   no-proofreading:
     title: Sem revisão
     text: De lado. O {exo-domain} tem a forma do domínio que faz a revisão na polimerase de E. coli, mas faltam nele os aminoácidos que cortam os erros. Por isso a Taq não consegue corrigir os próprios erros. Quando as cópias precisam ser perfeitas, os laboratórios costumam usar outras polimerases resistentes ao calor que fazem revisão.
+why:
+  lead:
+    text: 'A bactéria Thermus aquaticus vive em fontes termais e cresce a até 79 °C. Como toda célula, ela precisa copiar seu DNA, e esta polimerase ajuda: remove os curtos iniciadores de RNA deixados numa das fitas novas e preenche as lacunas com DNA. Ela funciona melhor a 80 °C.'
+  points:
+    pcr:
+      text: A PCR copia um trecho escolhido de DNA muitas e muitas vezes. Cada rodada aquece o DNA para separar suas fitas, e a Taq resiste. Um trecho de um genoma humano foi copiado mais de 10 milhões de vezes.
+    covid:
+      text: Um teste de PCR para o vírus que causa a COVID-19 ficou pronto em janeiro de 2020, desenhado antes que os laboratórios tivessem amostras do vírus. Ele copia parte dos genes do vírus até haver o suficiente para detectar.
+    nobel:
+      text: Kary Mullis dividiu o Prêmio Nobel de Química de 1993 por inventar a PCR. A Taq, como o calor não a destrói, tornou o método muito mais simples.

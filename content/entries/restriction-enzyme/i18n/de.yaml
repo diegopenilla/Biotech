@@ -1,5 +1,5 @@
 title: Restriktionsenzym
-subtitle: Eine molekulare Schere, die DNA an einer einzigen Folge aus sechs Buchstaben schneidet
+subtitle: Eine Abwehr der Bakterien, die Virus-DNA zerschneidet – heute die Schere beim Klonieren von Genen
 habitat: Bakterien (E. coli) · heute ein Standardwerkzeug in DNA-Laboren
 wonder:
   text: Bevor EcoRV schneidet, knickt es seine DNA um etwa 50°, genau in der Mitte der Erkennungssequenz aus sechs Buchstaben.
@@ -44,7 +44,7 @@ stats:
 tour:
   a-clamp-for-dna:
     title: Eine Klammer für DNA
-    text: 'Bakterien bilden Restriktionsenzyme, um die DNA eindringender Viren zu zerschneiden. EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}.'
+    text: 'EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}. Genau das macht es im Labor nützlich: In jedem DNA-Stück liegen die Schnitte an Stellen, die du aus der Sequenz vorhersagen kannst.'
     predict:
       question: Muss EcoRV die beiden DNA-Stränge trennen, um GATATC zu finden?
       options:
@@ -55,7 +55,17 @@ tour:
       reveal: Nein. Die Kanten der Basenpaare liegen in den Furchen der DNA offen. Eine kurze Schleife jeder Untereinheit greift in die große Furche und bildet Wasserstoffbrücken mit den Basen von GATATC, während die beiden Stränge gepaart bleiben. Viele DNA-bindende Proteine lesen DNA auf diese Weise.
   reading-without-unzipping:
     title: Lesen, ohne zu öffnen
-    text: 'Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte.'
+    text: 'Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte. An anderer DNA greift EcoRV lockerer zu, und die Doppelhelix bleibt gerade; nur bei GATATC packt es ganz zu.'
   kinked-then-cut:
     title: Geknickt, dann geschnitten
-    text: 'Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird.'
+    text: 'Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird. Im Labor lassen sich solche glatten Enden mit anderen DNA-Stücken verbinden, um neue Gene zu bauen.'
+why:
+  lead:
+    text: 'Bakterien werden von Viren angegriffen, die ihre eigene DNA in die Zelle spritzen. Restriktionsenzyme sind eine ihrer Abwehrwaffen: Jedes schneidet DNA überall dort, wo es eine bestimmte kurze Buchstabenfolge findet. Ein Partnerenzym markiert dieselbe Folge in der DNA des Bakteriums selbst, sodass nur die DNA des Eindringlings geschnitten wird.'
+  points:
+    cloning:
+      text: '1973 schnitten Forschende zwei verschiedene Ringe aus Bakterien-DNA mit einem Restriktionsenzym, fügten die Stücke zu einem Ring zusammen und brachten ihn in E. coli, wo er funktionierte: der Beginn des Klonierens von Genen.'
+    insulin:
+      text: DNA so zu schneiden und neu zu verbinden – man nennt das rekombinante DNA – ließ Bakterien menschliche Proteine herstellen. Das erste so hergestellte Medikament war menschliches Insulin, das Hormon, das sich viele Menschen mit Diabetes spritzen.
+    nobel:
+      text: Werner Arber, Daniel Nathans und Hamilton Smith teilten sich den Nobelpreis für Physiologie oder Medizin 1978 für die Entdeckung der Restriktionsenzyme und ihren Einsatz in der Genetik.

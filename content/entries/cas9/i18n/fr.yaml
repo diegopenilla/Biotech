@@ -1,5 +1,5 @@
 title: Cas9
-subtitle: Le coupeur d’ADN guidé par un ARN, au cœur de l’édition génétique CRISPR
+subtitle: Une arme des bactéries contre les virus, devenue l’outil d’édition des gènes derrière CRISPR
 habitat: Bactéries (Streptococcus pyogenes) · aujourd’hui dans les laboratoires d’édition génétique du monde entier
 wonder:
   text: Emmanuelle Charpentier et Jennifer Doudna ont reçu le prix Nobel de chimie 2020 pour avoir fait de Cas9 un outil d’édition des gènes.
@@ -49,7 +49,7 @@ stats:
 tour:
   two-lobes-and-a-guide:
     title: Deux lobes et un guide
-    text: Cas9 est une seule grande protéine repliée en deux lobes. Le {rec-lobe} se trouve en haut ; le lobe nucléase, en dessous, porte deux domaines de coupure, la {ruvc} et la {hnh}, et un {pam-interacting}. Cas9 porte aussi un ARN guide, dont l’{rna-scaffold} dépasse de la protéine.
+    text: Cas9 est une seule grande protéine repliée en deux lobes. Le {rec-lobe} se trouve en haut ; le lobe nucléase, en dessous, porte deux domaines de coupure, la {ruvc} et la {hnh}, et un {pam-interacting}. Cas9 porte aussi un ARN guide, dont l’{rna-scaffold} dépasse de la protéine. Le guide décide où Cas9 coupe ; la protéine fait la coupure.
     predict:
       question: Parmi des milliards de lettres d’ADN, comment Cas9 trouve-t-elle le seul endroit qu’elle doit couper ?
       options:
@@ -60,7 +60,17 @@ tour:
       reveal: 'Grâce à son ARN guide. Une séquence guide de 20 lettres s’apparie, base par base, à l’ADN cible : en changeant ces 20 lettres, on envoie Cas9 vers un autre gène. La protéine ajoute sa propre vérification : elle ne coupe qu’à côté d’une courte séquence appelée PAM (NGG), que lit le domaine d’interaction avec le PAM.'
   guide-meets-target:
     title: Le guide rencontre la cible
-    text: 'Coupe par le milieu : la {guide-sequence} et le {target-dna} forment une courte double hélice ARN–ADN d’environ 20 paires de bases, couchée dans un sillon entre les deux lobes. Le {rec-lobe} se referme dessus par le haut, et l’{rna-scaffold} maintient le guide en place.'
+    text: 'Coupe par le milieu : la {guide-sequence} et le {target-dna} forment une courte double hélice ARN–ADN d’environ 20 paires de bases, couchée dans un sillon entre les deux lobes. Le {rec-lobe} se referme dessus par le haut, et l’{rna-scaffold} maintient le guide en place. Dans la bactérie, le guide est copié d’un morceau d’ADN viral mis en réserve ; au laboratoire, les scientifiques écrivent le leur.'
   two-cuts:
     title: Deux lames, une cassure
     text: 'La {hnh|HNH} coupe le brin cible et la {ruvc|RuvC} coupe l’autre brin d’ADN, absent de ce cristal : ensemble, elles cassent la double hélice. Quand la cellule répare la cassure, le gène peut être modifié. Dans cette Cas9, deux acides aminés de coupure ont été remplacés (D10A, H840A) : elle tenait l’ADN sans le couper.'
+why:
+  lead:
+    text: 'Les bactéries gardent une trace des virus qui les ont attaquées : de courts morceaux d’ADN viral stockés dans leur propre génome, dans une région appelée CRISPR. Cas9 porte une copie en ARN de l’un de ces morceaux et coupe tout ADN qui lui correspond ; ainsi, si le virus revient, son ADN est coupé.'
+  points:
+    editing:
+      text: 'En 2012, des scientifiques ont montré qu’un seul ARN guide conçu sur mesure peut envoyer Cas9 couper la séquence d’ADN de leur choix. Changez le guide, et Cas9 coupe ailleurs : un outil pour modifier les gènes.'
+    first-medicine:
+      text: En 2023, Casgevy est devenu le premier médicament autorisé fabriqué avec CRISPR, contre la drépanocytose et une maladie du sang apparentée. Dans son essai, 28 des 29 patients drépanocytaires n’ont eu aucune crise douloureuse grave pendant au moins un an.
+    fetal-hemoglobin:
+      text: Il ne répare pas la mutation de la drépanocytose. Cas9 coupe un interrupteur génétique dans les propres cellules souches sanguines du patient, pour que ses globules rouges fabriquent de nouveau de l’hémoglobine fœtale, celle produite avant la naissance.

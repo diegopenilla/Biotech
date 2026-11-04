@@ -9,7 +9,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "Enzyme de restriction",
- "subtitle": "Des ciseaux moléculaires qui coupent l’ADN à une seule séquence de six lettres",
+ "subtitle": "Une défense des bactéries qui coupe l’ADN des virus, devenue les ciseaux du clonage des gènes",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Acide nucléique"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les bactéries sont attaquées par des virus qui injectent leur propre ADN dans la cellule. Les enzymes de restriction sont l’une de leurs défenses : chacune coupe l’ADN partout où elle trouve une courte séquence de lettres. Une enzyme partenaire marque cette séquence dans l’ADN de la bactérie elle-même, si bien que seul l’ADN de l’envahisseur est coupé.",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "En 1973, des scientifiques ont coupé deux anneaux différents d’ADN bactérien avec une enzyme de restriction, ont réuni les morceaux en un seul anneau et l’ont introduit dans E. coli, où il a fonctionné : c’était le début du clonage des gènes.",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "Couper et assembler l’ADN de cette façon, ce qu’on appelle l’ADN recombinant, a permis à des bactéries de fabriquer des protéines humaines. Le premier médicament fabriqué ainsi a été l’insuline humaine, l’hormone que s’injectent beaucoup de personnes diabétiques.",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Werner Arber, Daniel Nathans et Hamilton Smith ont partagé le prix Nobel de physiologie ou médecine 1978 pour avoir découvert les enzymes de restriction et les avoir mises au service de la génétique.",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Avant de couper, EcoRV coude son ADN d’environ 50°, en plein milieu du site de six lettres.",
   "fact": "ecorv_dna_kink"
@@ -175,6 +208,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "Les systèmes de restriction-modification sont présents dans tout le monde bactérien et sont souvent décrits comme des systèmes immunitaires primitifs qui défendent la cellule contre l’ADN envahisseur ; ils peuvent aussi avoir d’autres rôles dans la cellule.",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "Des fragments de deux plasmides différents, produits par une endonucléase de restriction, ont été assemblés en tube à essai ; les nouveaux plasmides, introduits dans E. coli, se sont répliqués et portaient des propriétés génétiques des deux plasmides d’origine.",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "Les enzymes de restriction ont été découvertes parce que certaines bactéries restreignent la croissance des virus qui les infectent ; chaque système de restriction-modification associe une endonucléase qui coupe l’ADN à une méthyltransférase qui marque, et protège ainsi, l’ADN de la cellule elle-même. Les enzymes de restriction de type II, comme EcoRI, ont donné naissance à la technologie de l’ADN recombinant.",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "L’insuline humaine produite par la technologie de l’ADN recombinant a été le premier produit de santé commercial issu de cette technologie.",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "Des gènes synthétiques des chaînes A et B de l’insuline humaine ont été clonés dans un plasmide et exprimés dans E. coli ; les chaînes purifiées ont été combinées pour donner de l’insuline.",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "Le prix Nobel de physiologie ou médecine 1978 a été décerné conjointement à Werner Arber, Daniel Nathans et Hamilton O. Smith pour la découverte des enzymes de restriction et leur application aux problèmes de génétique moléculaire.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -198,7 +278,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "Une pince pour l’ADN",
-   "text": "Les bactéries fabriquent des enzymes de restriction pour découper l’ADN des virus qui les envahissent. EcoRV est faite de deux moitiés identiques, la {subunit-a} et la {subunit-b}, qui se referment autour de la double hélice comme deux mains. Elle ne coupe que là où elle trouve six lettres à la suite, GATATC : son {recognition-site}.",
+   "text": "EcoRV est faite de deux moitiés identiques, la {subunit-a} et la {subunit-b}, qui se referment autour de la double hélice comme deux mains. Elle ne coupe que là où elle trouve six lettres à la suite, GATATC : son {recognition-site}. C’est ce qui la rend utile au laboratoire : dans n’importe quel morceau d’ADN, les coupures tombent à des endroits que l’on peut prévoir d’après la séquence.",
    "predict": {
     "question": "Pour repérer GATATC, EcoRV doit-elle séparer les deux brins de l’ADN ?",
     "options": [
@@ -217,14 +297,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "Lire sans ouvrir",
-   "text": "Une fine coupe au milieu du site. Chaque sous-unité enfonce sa {recognition-loops|boucle de reconnaissance} dans le grand sillon, où elle touche les bases du {recognition-site}. GATATC est un palindrome : lus de 5′ à 3′, les deux brins disent la même chose, donc chaque sous-unité identique lit une moitié."
+   "text": "Une fine coupe au milieu du site. Chaque sous-unité enfonce sa {recognition-loops|boucle de reconnaissance} dans le grand sillon, où elle touche les bases du {recognition-site}. GATATC est un palindrome : lus de 5′ à 3′, les deux brins disent la même chose, donc chaque sous-unité identique lit une moitié. Sur un autre ADN, EcoRV serre moins fort et la double hélice reste droite ; ce n’est que sur GATATC qu’elle a une prise complète."
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "Coudé, puis coupé",
-   "text": "Coupé dans sa longueur, l’ADN apparaît coudé : EcoRV le plie d’environ 50° au milieu du {recognition-site}. Le squelette de chaque brin se trouve alors contre les {cutting-residues}, qui, avec le magnésium, coupent les deux brins entre le T et le A, en laissant des extrémités franches. La bactérie marque ses propres sites GATATC avec des groupes méthyle, si bien que seul l’ADN étranger est coupé."
+   "text": "Coupé dans sa longueur, l’ADN apparaît coudé : EcoRV le plie d’environ 50° au milieu du {recognition-site}. Le squelette de chaque brin se trouve alors contre les {cutting-residues}, qui, avec le magnésium, coupent les deux brins entre le T et le A, en laissant des extrémités franches. La bactérie marque ses propres sites GATATC avec des groupes méthyle, si bien que seul l’ADN étranger est coupé. Au laboratoire, des extrémités franches comme celles-ci peuvent être raccordées à d’autres morceaux d’ADN pour construire de nouveaux gènes."
   }
  ]
 }

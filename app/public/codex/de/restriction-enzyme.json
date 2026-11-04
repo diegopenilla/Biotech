@@ -9,7 +9,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "Restriktionsenzym",
- "subtitle": "Eine molekulare Schere, die DNA an einer einzigen Folge aus sechs Buchstaben schneidet",
+ "subtitle": "Eine Abwehr der Bakterien, die Virus-DNA zerschneidet – heute die Schere beim Klonieren von Genen",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Nukleinsäure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bakterien werden von Viren angegriffen, die ihre eigene DNA in die Zelle spritzen. Restriktionsenzyme sind eine ihrer Abwehrwaffen: Jedes schneidet DNA überall dort, wo es eine bestimmte kurze Buchstabenfolge findet. Ein Partnerenzym markiert dieselbe Folge in der DNA des Bakteriums selbst, sodass nur die DNA des Eindringlings geschnitten wird.",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "1973 schnitten Forschende zwei verschiedene Ringe aus Bakterien-DNA mit einem Restriktionsenzym, fügten die Stücke zu einem Ring zusammen und brachten ihn in E. coli, wo er funktionierte: der Beginn des Klonierens von Genen.",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "DNA so zu schneiden und neu zu verbinden – man nennt das rekombinante DNA – ließ Bakterien menschliche Proteine herstellen. Das erste so hergestellte Medikament war menschliches Insulin, das Hormon, das sich viele Menschen mit Diabetes spritzen.",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Werner Arber, Daniel Nathans und Hamilton Smith teilten sich den Nobelpreis für Physiologie oder Medizin 1978 für die Entdeckung der Restriktionsenzyme und ihren Einsatz in der Genetik.",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Bevor EcoRV schneidet, knickt es seine DNA um etwa 50°, genau in der Mitte der Erkennungssequenz aus sechs Buchstaben.",
   "fact": "ecorv_dna_kink"
@@ -175,6 +208,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "Restriktions-Modifikations-Systeme sind bei Bakterien weit verbreitet und werden oft als einfache Immunsysteme beschrieben, die die Zelle gegen eindringende DNA verteidigen; sie können in der Zelle auch andere Aufgaben haben.",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "Mit einer Restriktionsendonuklease erzeugte Fragmente zweier verschiedener Plasmide wurden im Reagenzglas verbunden; die neuen Plasmide vermehrten sich nach dem Einbringen in E. coli und trugen genetische Eigenschaften beider Ausgangsplasmide.",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "Restriktionsenzyme wurden entdeckt, weil manche Bakterien das Wachstum der Viren einschränken, die sie infizieren; jedes Restriktions-Modifikations-System verbindet eine DNA-schneidende Endonuklease mit einer Methyltransferase, die die eigene DNA der Zelle markiert und so schützt. Typ-II-Restriktionsenzyme wie EcoRI begründeten die Technik der rekombinanten DNA.",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "Mit rekombinanter DNA-Technik hergestelltes Humaninsulin war das erste kommerzielle Gesundheitsprodukt dieser Technik.",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "Synthetische Gene für die A- und die B-Kette des menschlichen Insulins wurden in einem Plasmid kloniert und in E. coli exprimiert; die gereinigten Ketten wurden zu Insulin zusammengefügt.",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "Der Nobelpreis für Physiologie oder Medizin 1978 ging gemeinsam an Werner Arber, Daniel Nathans und Hamilton O. Smith für die Entdeckung der Restriktionsenzyme und ihre Anwendung auf Probleme der Molekulargenetik.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -198,7 +278,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "Eine Klammer für DNA",
-   "text": "Bakterien bilden Restriktionsenzyme, um die DNA eindringender Viren zu zerschneiden. EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}.",
+   "text": "EcoRV besteht aus zwei identischen Hälften, der {subunit-a|Untereinheit A} und der {subunit-b|Untereinheit B}, die sich wie zwei Hände um die Doppelhelix schließen. Es schneidet nur dort, wo es sechs Buchstaben hintereinander findet, GATATC: seine {recognition-site}. Genau das macht es im Labor nützlich: In jedem DNA-Stück liegen die Schnitte an Stellen, die du aus der Sequenz vorhersagen kannst.",
    "predict": {
     "question": "Muss EcoRV die beiden DNA-Stränge trennen, um GATATC zu finden?",
     "options": [
@@ -217,14 +297,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "Lesen, ohne zu öffnen",
-   "text": "Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte."
+   "text": "Ein dünner Schnitt quer durch die Mitte der Stelle. Jede Untereinheit schiebt ihre {recognition-loops|Erkennungsschleife} in die große Furche und berührt dort die Basen der {recognition-site}. GATATC ist ein Palindrom: Von 5′ nach 3′ gelesen sagen beide Stränge dasselbe, also liest jede der identischen Untereinheiten eine Hälfte. An anderer DNA greift EcoRV lockerer zu, und die Doppelhelix bleibt gerade; nur bei GATATC packt es ganz zu."
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "Geknickt, dann geschnitten",
-   "text": "Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird."
+   "text": "Im Schnitt entlang der DNA sieht man den Knick: EcoRV biegt die Doppelhelix in der Mitte der {recognition-site} um etwa 50°. Das Rückgrat jedes Strangs liegt dann an den {cutting-residues|katalytischen Resten}, die mit Magnesium beide Stränge zwischen T und A schneiden und glatte Enden hinterlassen. Das Bakterium markiert seine eigenen GATATC-Stellen mit Methylgruppen, sodass nur fremde DNA geschnitten wird. Im Labor lassen sich solche glatten Enden mit anderen DNA-Stücken verbinden, um neue Gene zu bauen."
   }
  ]
 }

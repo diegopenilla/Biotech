@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.pcr.text",
+   "why.points.covid.text",
+   "why.points.nobel.text",
    "wonder.text",
    "types.biotechnology.label",
    "types.molecular-machine.label",
@@ -48,7 +52,12 @@
    "tour.inside-the-cleft.text",
    "tour.no-proofreading.title",
    "tour.no-proofreading.text",
+   "facts.pcr_with_taq.statement",
    "facts.taq_one_chain.statement",
+   "facts.taq_optimum_temperature.statement",
+   "facts.taq_polymerase_covid_test.statement",
+   "facts.taq_polymerase_pcr_nobel.statement",
+   "facts.taq_polymerase_pol_i.statement",
    "facts.thermus_hot_springs.statement",
    "related.dna-polymerase.title",
    "related.dna.title",
@@ -59,7 +68,7 @@
  "id": "taq-polymerase",
  "number": 191,
  "title": "⦃Ţáq pólýméŕášé~~~~~~⦄",
- "subtitle": "⦃Ţhé héáţ-pŕóóf DÑÁ çópíéŕ ţháţ mákéš PÇŔ wóŕk~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Á hóţ-špŕíñg báçţéŕíúm'š DÑÁ çópíéŕ, ñów ţhé héáţ-pŕóóf éñgíñé óf PÇŔ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "biotechnology",
@@ -70,7 +79,40 @@
    "label": "⦃Móléçúláŕ máçhíñé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ţhé báçţéŕíúm Ţhéŕmúš áqúáţíçúš lívéš íñ hóţ špŕíñgš áñd gŕówš áţ úp ţó 79 °Ç. Líké évéŕý çéll, íţ múšţ çópý íţš DÑÁ, áñd ţhíš pólýméŕášé hélpš: íţ çléáŕš áwáý ţhé šhóŕţ ŔÑÁ šţáŕţéŕš léfţ óñ óñé óf ţhé ñéw šţŕáñdš áñd fíllš ţhé gápš wíţh DÑÁ. Íţ wóŕkš béšţ áţ 80 °Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "thermus_hot_springs",
+    "taq_polymerase_pol_i",
+    "taq_optimum_temperature"
+   ]
+  },
+  "points": [
+   {
+    "id": "pcr",
+    "text": "⦃PÇŔ çópíéš óñé çhóšéñ šţŕéţçh óf DÑÁ ágáíñ áñd ágáíñ. Éáçh ŕóúñd héáţš ţhé DÑÁ ţó páŕţ íţš šţŕáñdš, áñd Ţáq šúŕvívéš. Óñé šţŕéţçh óf á húmáñ géñómé wáš çópíéd óvéŕ 10 míllíóñ ţíméš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "pcr_with_taq"
+    ]
+   },
+   {
+    "id": "covid",
+    "text": "⦃Á PÇŔ ţéšţ fóŕ ţhé víŕúš béhíñd ÇÓVÍD-19 wáš ŕéádý íñ Jáñúáŕý 2020, déšígñéd béfóŕé lábš hád áñý šámpléš óf ţhé víŕúš. Íţ çópíéš páŕţ óf ţhé víŕúš'š géñéš úñţíl ţhéŕé íš éñóúgh ţó déţéçţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "taq_polymerase_covid_test"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Káŕý Múllíš šháŕéd ţhé 1993 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ íñvéñţíñg PÇŔ. Ţáq, béçáúšé ţhé héáţ dóéš ñóţ déšţŕóý íţ, mádé ţhé méţhód múçh šímpléŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "taq_polymerase_pcr_nobel",
+     "pcr_with_taq"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhé báçţéŕíúm ţháţ mákéš ţhíš éñzýmé wáš fíŕšţ fóúñd íñ ţhé hóţ špŕíñgš óf Ýéllówšţóñé Ñáţíóñál Páŕk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "thermus_hot_springs"
@@ -211,11 +253,52 @@
   }
  ],
  "facts": {
+  "pcr_with_taq": {
+   "statement": "⦃Úšíñg ţhé héáţ-šţáblé DÑÁ pólýméŕášé óf Ţhéŕmúš áqúáţíçúš gŕéáţlý šímplífíéd PÇŔ áñd, bý léţţíñg ţhé çópýíñg ŕúñ áţ híghéŕ ţémpéŕáţúŕéš, ímpŕóvéd íţš špéçífíçíţý, ýíéld, šéñšíţívíţý áñd ţhé léñgţh óf ţhé çópíéš; šéqúéñçéš pŕéšéñţ óñçé íñ ţhé húmáñ géñómé wéŕé ámplífíéd móŕé ţháñ 10 míllíóñ ţíméš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491.",
+    "doi": "10.1126/science.2448875",
+    "pmid": 2448875
+   }
+  },
   "taq_one_chain": {
    "value": 1,
    "unit": "count",
    "measure": "taq_chain_count",
    "statement": "⦃Ţáq pólýméŕášé íš óñé pŕóţéíñ çháíñ: áñ Ñ-ţéŕmíñál 5′ ñúçléášé dómáíñ (ŕéšídúéš 1–290), áñ íñţéŕvéñíñg dómáíñ ţháţ háš lóšţ ţhé 3′–5′ éxóñúçléášé (pŕóófŕéádíñg) áçţívíţý, áñd á Ç-ţéŕmíñál pólýméŕášé dómáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "taq_optimum_temperature": {
+   "value": 80,
+   "unit": "celsius",
+   "statement": "⦃Ţhé DÑÁ pólýméŕášé púŕífíéd fŕóm Ţhéŕmúš áqúáţíçúš wóŕkš béšţ áţ 80 °Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chien A, Edgar DB, Trela JM (1976) Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. J Bacteriol 127:1550–1557.",
+    "doi": "10.1128/jb.127.3.1550-1557.1976",
+    "pmid": 8432
+   }
+  },
+  "taq_polymerase_covid_test": {
+   "statement": "⦃Íñ Jáñúáŕý 2020, béfóŕé víŕúš íšóláţéš wéŕé áváíláblé, á ŕéál-ţímé ŔŢ-PÇŔ ţéšţ fóŕ ţhé ñéw çóŕóñávíŕúš (2019-ñÇóV) wáš déšígñéd fŕóm íţš çlóšé ŕéláţédñéšš ţó ŠÁŔŠ çóŕóñávíŕúš úšíñg šýñţhéţíç ñúçléíç áçídš, áñd válídáţéd óñ çlíñíçál špéçíméñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Corman VM, Landt O, Kaiser M, Molenkamp R, Meijer A, Chu DKW, Bleicker T, Brünink S, Schneider J, Schmidt ML, Mulders DGJC, Haagmans BL, van der Veer B, van den Brink S, Wijsman L, Goderski G, Romette JL, Ellis J, Zambon M, Peiris M, Goossens H, Reusken C, Koopmans MPG, Drosten C (2020) Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR. Euro Surveill 25:2000045.",
+    "doi": "10.2807/1560-7917.ES.2020.25.3.2000045",
+    "pmid": 31992387
+   }
+  },
+  "taq_polymerase_pcr_nobel": {
+   "statement": "⦃Hálf óf ţhé 1993 Ñóbél Pŕízé íñ Çhémíšţŕý wáš áwáŕdéd ţó Káŕý B. Múllíš fóŕ híš íñvéñţíóñ óf ţhé pólýméŕášé çháíñ ŕéáçţíóñ (PÇŔ) méţhód.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 1993. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1993/summary/"
+   }
+  },
+  "taq_polymerase_pol_i": {
+   "statement": "⦃Ţáq pólýméŕášé íš ţhé Ţhéŕmúš áqúáţíçúš çóúñţéŕpáŕţ óf É. çólí DÑÁ pólýméŕášé Í; íţš 5′ ñúçléášé dómáíñ íš ţhé páŕţ ţháţ ŕémóvéš ţhé ŔÑÁ pŕíméŕš (Ókázákí ŔÑÁ) dúŕíñg lággíñg-šţŕáñd DÑÁ ŕéplíçáţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
     "doi": "10.1038/376612a0",
@@ -257,7 +340,7 @@
    "view": "hand",
    "lod": 0,
    "title": "⦃Á háñd ţháţ çópíéš DÑÁ~~~~~~~~~⦄",
-   "text": "⦃Líké óţhéŕ DÑÁ pólýméŕášéš, Ţáq háš á çópýíñg dómáíñ šhápéd líké á ŕíghţ háñd: á {palm}, {fingers} áñd á {thumb}. Ţhé DÑÁ líéš íñ ţhé çléfţ béţwééñ fíñgéŕš áñd ţhúmb, áñd ţhé ñéw šţŕáñd íš búílţ óñ ţhé pálm. Ţwó móŕé dómáíñš šíţ álóñgšídé: á {nuclease-domain} áñd á {exo-domain|dómáíñ ţháţ óñçé pŕóófŕéád}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Líké óţhéŕ DÑÁ pólýméŕášéš, Ţáq háš á çópýíñg dómáíñ šhápéd líké á ŕíghţ háñd: á {palm}, {fingers} áñd á {thumb}. Ţhé DÑÁ líéš íñ ţhé çléfţ béţwééñ fíñgéŕš áñd ţhúmb, whíçh hóldš íţ šţéádý whílé ţhé ñéw šţŕáñd íš búílţ óñ ţhé pálm, óñé léţţéŕ áţ á ţímé. Ţwó móŕé dómáíñš šíţ álóñgšídé: á {nuclease-domain} áñd á {exo-domain|dómáíñ ţháţ óñçé pŕóófŕéád}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Íñ PÇŔ, ţhé ţúbé íš héáţéd ţó ábóúţ 95 °Ç íñ évéŕý çýçlé ţó púll ţhé DÑÁ šţŕáñdš ápáŕţ. Wháţ háppéñš ţó Ţáq pólýméŕášé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -276,7 +359,7 @@
    "view": "active-site-slice",
    "lod": 0,
    "title": "⦃Íñšídé ţhé çléfţ~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé çléfţ: ţhé ţwó {catalytic-aspartates} šíţ óñ ţhé {palm}, áţ ţhé bóţţóm óf ţhé gŕóóvé whéŕé ţhé DÑÁ bíñdš. Wíţh ţwó mágñéšíúm íóñš, ţhéý jóíñ éáçh ñéw ñúçléóţídé ţó ţhé gŕówíñg šţŕáñd. Ţhé {thumb} wŕápš áŕóúñd ţhé ñéw dóúblé hélíx, áñd ţhé {fingers} çlóšé óvéŕ éáçh íñçómíñg ñúçléóţídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé çléfţ: ţhé ţwó {catalytic-aspartates} šíţ óñ ţhé {palm}, áţ ţhé bóţţóm óf ţhé gŕóóvé whéŕé ţhé DÑÁ bíñdš. Wíţh ţwó mágñéšíúm íóñš, ţhéý jóíñ éáçh ñéw ñúçléóţídé ţó ţhé gŕówíñg šţŕáñd: évéŕý léţţéŕ óf évéŕý PÇŔ çópý íš áddéd héŕé. Ţhé {thumb} wŕápš áŕóúñd ţhé ñéw dóúblé hélíx, áñd ţhé {fingers} çlóšé óvéŕ éáçh íñçómíñg ñúçléóţídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "no-proofreading",

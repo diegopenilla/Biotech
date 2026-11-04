@@ -9,7 +9,7 @@
  "id": "cas9",
  "number": 192,
  "title": "Cas9",
- "subtitle": "Der RNA-gesteuerte DNA-Schneider, mit dem CRISPR Gene verändert",
+ "subtitle": "Eine Waffe der Bakterien gegen Viren – heute der Gen-Editor hinter CRISPR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,38 @@
    "label": "Molekulare Maschine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bakterien führen Buch über Viren, die sie angegriffen haben: kurze Stücke Virus-DNA, gespeichert im eigenen Genom, in einem Bereich namens CRISPR. Cas9 trägt eine RNA-Kopie eines solchen Stücks und schneidet jede DNA, die dazu passt. Kommt das Virus wieder, wird seine DNA zerschnitten.",
+   "facts": [
+    "cas9_virus_memory",
+    "cas9_two_nucleases"
+   ]
+  },
+  "points": [
+   {
+    "id": "editing",
+    "text": "2012 zeigten Forschende, dass eine einzige entworfene Guide-RNA Cas9 zu einer DNA-Sequenz ihrer Wahl schicken kann. Tausche die Guide-RNA aus, und Cas9 schneidet woanders: ein Werkzeug, um Gene zu verändern.",
+    "facts": [
+     "cas9_two_nucleases"
+    ]
+   },
+   {
+    "id": "first-medicine",
+    "text": "2023 wurde Casgevy das erste zugelassene Medikament, das mit CRISPR hergestellt wird, gegen die Sichelzellkrankheit und eine verwandte Blutkrankheit. In der Studie hatten 28 von 29 Sichelzell-Patienten mindestens ein Jahr lang keine schweren Schmerzkrisen.",
+    "facts": [
+     "cas9_casgevy_approval"
+    ]
+   },
+   {
+    "id": "fetal-hemoglobin",
+    "text": "Es repariert die Sichelzell-Mutation nicht. Cas9 schneidet einen Genschalter in den eigenen Blutstammzellen des Patienten, sodass seine roten Blutkörperchen wieder fetales Hämoglobin bilden, die Form, die vor der Geburt gebildet wird.",
+    "facts": [
+     "cas9_casgevy_fetal_hemoglobin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Emmanuelle Charpentier und Jennifer Doudna erhielten den Chemie-Nobelpreis 2020 dafür, dass sie Cas9 zu einem Werkzeug für die Genom-Editierung machten.",
   "fact": "crispr_nobel_2020"
@@ -153,6 +184,21 @@
   }
  ],
  "facts": {
+  "cas9_casgevy_approval": {
+   "statement": "Am 16. November 2023 ließ die britische Arzneimittelbehörde Casgevy gegen die Sichelzellkrankheit und die transfusionsabhängige β-Thalassämie bei Patienten ab 12 Jahren zu: das erste zugelassene Medikament, das CRISPR nutzt. In der Zwischenauswertung der Sichelzellstudie blieben 28 von 29 Patienten mindestens 12 Monate lang frei von schweren Schmerzkrisen.",
+   "source": {
+    "citation": "Medicines and Healthcare products Regulatory Agency (2023) MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia. GOV.UK press release.",
+    "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+   }
+  },
+  "cas9_casgevy_fetal_hemoglobin": {
+   "statement": "Die eigenen Blutstammzellen der Patienten wurden mit CRISPR-Cas9 an einem Enhancer von BCL11A editiert, einem Gen, das in den Vorläufern der roten Blutkörperchen das fetale Hämoglobin abschaltet; nach der Rückgabe der editierten Zellen stieg das fetale Hämoglobin, und der Patient mit Sichelzellkrankheit hatte keine vasookklusiven Krisen mehr.",
+   "source": {
+    "citation": "Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, Foell J, de la Fuente J, Grupp S, Handgretinger R, Ho TW, Kattamis A, Kernytsky A, Lekstrom-Himes J, Li AM, Locatelli F, Mapara MY, de Montalembert M, Rondelli D, Sharma A, Sheth S, Soni S, Steinberg MH, Wall D, Yen A, Corbacioglu S (2021) CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. N Engl J Med 384:252–260.",
+    "doi": "10.1056/NEJMoa2031054",
+    "pmid": 33283989
+   }
+  },
   "cas9_complex": {
    "value": 3,
    "unit": "count",
@@ -162,6 +208,22 @@
     "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
     "doi": "10.1016/j.cell.2014.02.001",
     "pmid": 24529477
+   }
+  },
+  "cas9_two_nucleases": {
+   "statement": "Gesteuert von einer Doppel-RNA oder einer einzelnen, gentechnisch gebauten Guide-RNA schneidet Cas9 beide DNA-Stränge an einer zur Guide-RNA passenden Stelle: Seine HNH-Domäne schneidet den komplementären Strang, seine RuvC-ähnliche Domäne den nicht komplementären.",
+   "source": {
+    "citation": "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E (2012) A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science 337:816–821.",
+    "doi": "10.1126/science.1225829",
+    "pmid": 22745249
+   }
+  },
+  "cas9_virus_memory": {
+   "statement": "Nach einem Virusangriff bauten Bakterien neue Spacer aus der DNA des Virus in ihren CRISPR-Locus ein; zusammen mit den cas-Genen machten diese Spacer sie gegen dieses Virus resistent, und das Hinzufügen oder Entfernen von Spacern änderte, gegen welche Viren die Zelle resistent war.",
+   "source": {
+    "citation": "Barrangou R, Fremaux C, Deveau H, Richards M, Boyaval P, Moineau S, Romero DA, Horvath P (2007) CRISPR provides acquired resistance against viruses in prokaryotes. Science 315:1709–1712.",
+    "doi": "10.1126/science.1138140",
+    "pmid": 17379808
    }
   },
   "crispr_nobel_2020": {
@@ -193,7 +255,7 @@
    "view": "front",
    "lod": 0,
    "title": "Zwei Bereiche und eine Guide-RNA",
-   "text": "Cas9 ist ein einziges großes Protein, gefaltet in zwei Bereiche. Oben sitzt der {rec-lobe}; der Nukleasebereich darunter trägt zwei Schneidedomänen, die {ruvc} und die {hnh}, sowie eine {pam-interacting}. Außerdem trägt Cas9 eine Guide-RNA, deren {rna-scaffold|Gerüst} aus dem Protein herausragt.",
+   "text": "Cas9 ist ein einziges großes Protein, gefaltet in zwei Bereiche. Oben sitzt der {rec-lobe}; der Nukleasebereich darunter trägt zwei Schneidedomänen, die {ruvc} und die {hnh}, sowie eine {pam-interacting}. Außerdem trägt Cas9 eine Guide-RNA, deren {rna-scaffold|Gerüst} aus dem Protein herausragt. Die Guide-RNA bestimmt, wo Cas9 schneidet; das Protein übernimmt das Schneiden.",
    "predict": {
     "question": "Wie findet Cas9 unter Milliarden DNA-Buchstaben die eine Stelle, die es schneiden soll?",
     "options": [
@@ -212,7 +274,7 @@
    "view": "duplex-slice",
    "lod": 0,
    "title": "Guide trifft Ziel",
-   "text": "Ein Schnitt durch die Mitte: Die {guide-sequence} und der {target-dna} bilden eine kurze RNA-DNA-Doppelhelix von etwa 20 Basenpaaren, die in einer Furche zwischen den beiden Bereichen liegt. Der {rec-lobe} schließt sich von oben darüber, und das {rna-scaffold} hält die Guide-Sequenz an ihrem Platz."
+   "text": "Ein Schnitt durch die Mitte: Die {guide-sequence} und der {target-dna} bilden eine kurze RNA-DNA-Doppelhelix von etwa 20 Basenpaaren, die in einer Furche zwischen den beiden Bereichen liegt. Der {rec-lobe} schließt sich von oben darüber, und das {rna-scaffold} hält die Guide-Sequenz an ihrem Platz. Im Bakterium wird die Guide-RNA von einem gespeicherten Stück Virus-DNA abgeschrieben; im Labor schreiben Forschende ihre eigene."
   },
   {
    "id": "two-cuts",

@@ -9,7 +9,7 @@
  "id": "antibody-drug",
  "number": 193,
  "title": "Antibody drug",
- "subtitle": "Trastuzumab (Herceptin): an antibody made into a cancer medicine",
+ "subtitle": "Trastuzumab (Herceptin): an antibody medicine for HER2-positive breast cancer",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,39 @@
    "label": "Medicine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Antibodies are the immune system's grabbers: each one locks on to one target. Trastuzumab, sold as Herceptin, is an antibody made to grab HER2, a receptor that some breast cancer cells make far too much of. Those tumours tend to grow more aggressively.",
+   "facts": [
+    "antibody_drug_metastatic_trial",
+    "trastuzumab_humanized"
+   ]
+  },
+  "points": [
+   {
+    "id": "who-it-helps",
+    "text": "About one breast cancer in seven diagnosed in the United States is HER2-positive: these are the cancers the drug is made for.",
+    "facts": [
+     "antibody_drug_her2_share",
+     "antibody_drug_metastatic_trial"
+    ]
+   },
+   {
+    "id": "after-surgery",
+    "text": "After surgery for HER2-positive cancer, adding a year of trastuzumab to chemotherapy halved the risk of the cancer returning (or of a new cancer or death) and cut the risk of death by a third.",
+    "facts": [
+     "antibody_drug_adjuvant_trial"
+    ]
+   },
+   {
+    "id": "spread",
+    "text": "For cancer that had spread, adding it to chemotherapy lengthened median survival from about 20 to 25 months. It can also weaken the heart, which doctors watch for.",
+    "facts": [
+     "antibody_drug_metastatic_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Herceptin began as a mouse antibody: scientists kept its binding loops and rebuilt almost all the rest from human antibody parts.",
   "fact": "trastuzumab_humanized"
@@ -148,6 +180,29 @@
   }
  ],
  "facts": {
+  "antibody_drug_adjuvant_trial": {
+   "statement": "In two combined trials of women with surgically removed HER2-positive breast cancer, adding a year of trastuzumab to chemotherapy roughly halved the rate of recurrence, second cancer or death (hazard ratio 0.48) and reduced the risk of death by 33%.",
+   "source": {
+    "citation": "Romond EH, Perez EA, Bryant J, Suman VJ, Geyer CE Jr, Davidson NE, Tan-Chiu E, Martino S, Paik S, Kaufman PA, Swain SM, Pisansky TM, Fehrenbacher L, Kutteh LA, Vogel VG, Visscher DW, Yothers G, Jenkins RB, Brown AM, Dakhil SR, Mamounas EP, Lingle WL, Klein PM, Ingle JN, Wolmark N (2005) Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med 353:1673–1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": 16236738
+   }
+  },
+  "antibody_drug_her2_share": {
+   "statement": "Of female breast cancers diagnosed in 2019–2023 in the SEER 21 registries (United States), about 13% were HER2-positive (9.3% hormone-receptor-positive/HER2-positive and 4.0% hormone-receptor-negative/HER2-positive); the subtype of 5.5% was unknown.",
+   "source": {
+    "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Female Breast Cancer Subtypes. SEER.",
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html"
+   }
+  },
+  "antibody_drug_metastatic_trial": {
+   "statement": "HER2 is overexpressed in a large share of breast cancers and makes the tumours more aggressive. In women with metastatic breast cancer overexpressing HER2, adding trastuzumab to chemotherapy lengthened median survival from 20.3 to 25.1 months; the main side effect was weakening of the heart (cardiac dysfunction).",
+   "source": {
+    "citation": "Slamon DJ, Leyland-Jones B, Shak S, Fuchs H, Paton V, Bajamonde A, Fleming T, Eiermann W, Wolter J, Pegram M, Baselga J, Norton L (2001) Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med 344:783–792.",
+    "doi": "10.1056/NEJM200103153441101",
+    "pmid": 11248153
+   }
+  },
   "herceptin_fab_her2": {
    "value": 2,
    "unit": "count",
@@ -189,7 +244,7 @@
    "view": "end-of-arm",
    "lod": 0,
    "title": "One arm of the Y",
-   "text": "An antibody is shaped like a Y. This is one arm of the Y, called a Fab, made of a {light-chain} and a {heavy-chain}. Seen from the end of the arm, it hides its tip against HER2, a receptor that stands on the surface of cells.",
+   "text": "An antibody is shaped like a Y. This is one arm of the Y, called a Fab, made of a {light-chain} and a {heavy-chain}. Seen from the end of the arm, it hides its tip against HER2, a receptor that stands on the surface of cells. That tip is where the drug does its job: holding on to HER2.",
    "predict": {
     "question": "Which part of the antibody actually touches HER2?",
     "options": [
@@ -208,7 +263,7 @@
    "view": "front",
    "lod": 0,
    "title": "A grip near the membrane",
-   "text": "From the front: the {her2} rises from the cell surface, which would lie below the picture. The drug grips {her2-domain-iv}, the part closest to the membrane. In some breast cancers, the cells make far too much HER2, which helps drive their growth; the drug latches on to it there."
+   "text": "From the front: the {her2} rises from the cell surface, which would lie below the picture. The drug grips {her2-domain-iv}, the part closest to the membrane. In some breast cancers, the cells make far too much HER2, which helps drive their growth; the drug latches on to it there. In the lab, the antibody slows the growth of such cells and helps immune cells kill them."
   },
   {
    "id": "six-loops",

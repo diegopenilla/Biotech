@@ -1,5 +1,5 @@
 title: Taq-Polymerase
-subtitle: Der hitzefeste DNA-Kopierer, der die PCR möglich macht
+subtitle: Der DNA-Kopierer eines Bakteriums aus heißen Quellen – heute der hitzefeste Motor der PCR
 habitat: Heiße Quellen (Thermus aquaticus) · heute in PCR-Röhrchen auf der ganzen Welt
 wonder:
   text: Das Bakterium, das dieses Enzym bildet, wurde zuerst in den heißen Quellen des Yellowstone-Nationalparks gefunden.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-hand-that-copies:
     title: Eine Hand, die DNA kopiert
-    text: 'Wie andere DNA-Polymerasen hat die Taq eine Kopierdomäne in Form einer rechten Hand: eine {palm}, {fingers} und einen {thumb}. Die DNA liegt im Spalt zwischen Fingern und Daumen, und der neue Strang wird auf der Handfläche gebaut. Daneben sitzen zwei weitere Domänen: eine {nuclease-domain} und eine {exo-domain|Domäne, die früher Korrektur las}.'
+    text: 'Wie andere DNA-Polymerasen hat die Taq eine Kopierdomäne in Form einer rechten Hand: eine {palm}, {fingers} und einen {thumb}. Die DNA liegt im Spalt zwischen Fingern und Daumen, der sie festhält, während der neue Strang auf der Handfläche gebaut wird, Buchstabe für Buchstabe. Daneben sitzen zwei weitere Domänen: eine {nuclease-domain} und eine {exo-domain|Domäne, die früher Korrektur las}.'
     predict:
       question: Bei der PCR wird das Röhrchen in jedem Zyklus auf etwa 95 °C erhitzt, um die DNA-Stränge zu trennen. Was passiert mit der Taq-Polymerase?
       options:
@@ -61,7 +61,17 @@ tour:
       reveal: Sie übersteht es. Taq stammt aus einem Bakterium, das in heißen Quellen lebt, und ihre Faltung hält die kurzen Heizschritte aus, sodass eine einzige Portion Enzym für den ganzen Lauf reicht; am schnellsten kopiert sie DNA bei etwa 80 °C. Die ersten PCR-Versuche nutzten eine Polymerase aus E. coli, die von der Hitze zerstört wurde, sodass nach jedem Heizschritt neues Enzym zugegeben werden musste.
   inside-the-cleft:
     title: Im Spalt
-    text: 'Ein Schnitt durch den Spalt: Die beiden {catalytic-aspartates|katalytischen Aspartate} sitzen auf der {palm}, am Grund der Furche, in der die DNA bindet. Mit zwei Magnesium-Ionen hängen sie jedes neue Nukleotid an den wachsenden Strang. Der {thumb} umgreift die neue Doppelhelix, und die {fingers} schließen sich über jedem ankommenden Nukleotid.'
+    text: 'Ein Schnitt durch den Spalt: Die beiden {catalytic-aspartates|katalytischen Aspartate} sitzen auf der {palm}, am Grund der Furche, in der die DNA bindet. Mit zwei Magnesium-Ionen hängen sie jedes neue Nukleotid an den wachsenden Strang: Jeder Buchstabe jeder PCR-Kopie wird hier angefügt. Der {thumb} umgreift die neue Doppelhelix, und die {fingers} schließen sich über jedem ankommenden Nukleotid.'
   no-proofreading:
     title: Kein Korrekturlesen
     text: Von der Seite. Die {exo-domain} hat die Form der Domäne, die bei der Polymerase von E. coli Korrektur liest, doch ihr fehlen die Aminosäuren, die Fehler herausschneiden. Deshalb kann Taq ihre eigenen Fehler nicht korrigieren. Für Kopien, die fehlerfrei sein müssen, nehmen Labore oft andere hitzestabile Polymerasen, die Korrektur lesen können.
+why:
+  lead:
+    text: 'Das Bakterium Thermus aquaticus lebt in heißen Quellen und wächst bei bis zu 79 °C. Wie jede Zelle muss es seine DNA kopieren, und diese Polymerase hilft dabei: Sie entfernt die kurzen RNA-Starter, die auf einem der neuen Stränge zurückbleiben, und füllt die Lücken mit DNA. Am besten arbeitet sie bei 80 °C.'
+  points:
+    pcr:
+      text: Die PCR kopiert einen ausgewählten DNA-Abschnitt immer wieder. In jeder Runde wird die DNA erhitzt, damit sich ihre Stränge trennen, und die Taq übersteht das. Ein Abschnitt eines menschlichen Genoms wurde so mehr als 10 Millionen Mal kopiert.
+    covid:
+      text: Ein PCR-Test für das Virus, das COVID-19 auslöst, war im Januar 2020 fertig – entworfen, bevor die Labore überhaupt Proben des Virus hatten. Er kopiert einen Teil der Virusgene, bis genug da ist, um ihn nachzuweisen.
+    nobel:
+      text: Kary Mullis erhielt 1993 einen Teil des Nobelpreises für Chemie für die Erfindung der PCR. Die Taq machte die Methode viel einfacher, weil die Hitze sie nicht zerstört.

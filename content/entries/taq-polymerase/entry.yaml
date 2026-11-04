@@ -3,7 +3,34 @@
 
 id: taq-polymerase
 title: "Taq polymerase"
-subtitle: "The heat-proof DNA copier that makes PCR work"
+subtitle: "A hot-spring bacterium's DNA copier, now the heat-proof engine of PCR"
+why:
+  lead:
+    text: >-
+      The bacterium Thermus aquaticus lives in hot springs and grows at up to
+      79 °C. Like every cell, it must copy its DNA, and this polymerase helps:
+      it clears away the short RNA starters left on one of the new strands
+      and fills the gaps with DNA. It works best at 80 °C.
+    facts: [thermus_hot_springs, taq_polymerase_pol_i, taq_optimum_temperature]
+  points:
+    - id: pcr
+      text: >-
+        PCR copies one chosen stretch of DNA again and again. Each round heats
+        the DNA to part its strands, and Taq survives. One stretch of a human
+        genome was copied over 10 million times.
+      facts: [pcr_with_taq]
+    - id: covid
+      text: >-
+        A PCR test for the virus behind COVID-19 was ready in January 2020,
+        designed before labs had any samples of the virus. It copies part of
+        the virus's genes until there is enough to detect.
+      facts: [taq_polymerase_covid_test]
+    - id: nobel
+      text: >-
+        Kary Mullis shared the 1993 Nobel Prize in Chemistry for inventing
+        PCR. Taq, because the heat does not destroy it, made the method much
+        simpler.
+      facts: [taq_polymerase_pcr_nobel, pcr_with_taq]
 types: [biotechnology, molecular-machine]
 wonder:
   text: "The bacterium that makes this enzyme was first found in the hot springs of Yellowstone National Park."
@@ -42,8 +69,9 @@ tour:
     text: >-
       Like other DNA polymerases, Taq has a copying domain shaped like a
       right hand: a {palm}, {fingers} and a {thumb}. The DNA lies in the
-      cleft between fingers and thumb, and the new strand is built on the
-      palm. Two more domains sit alongside: a {nuclease-domain} and a
+      cleft between fingers and thumb, which holds it steady while the new
+      strand is built on the palm, one letter at a time. Two more domains
+      sit alongside: a {nuclease-domain} and a
       {exo-domain|domain that once proofread}.
     predict:
       question: "In PCR, the tube is heated to about 95 °C in every cycle to pull the DNA strands apart. What happens to Taq polymerase?"
@@ -66,7 +94,8 @@ tour:
     text: >-
       Sliced through the cleft: the two {catalytic-aspartates} sit on the
       {palm}, at the bottom of the groove where the DNA binds. With two
-      magnesium ions, they join each new nucleotide to the growing strand.
+      magnesium ions, they join each new nucleotide to the growing strand:
+      every letter of every PCR copy is added here.
       The {thumb} wraps around the new double helix, and the {fingers}
       close over each incoming nucleotide.
   - id: no-proofreading

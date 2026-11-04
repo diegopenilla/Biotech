@@ -9,7 +9,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "Enzima de restricción",
- "subtitle": "Tijeras moleculares que cortan el ADN en una sola secuencia de seis letras",
+ "subtitle": "Una defensa de las bacterias que corta el ADN de los virus, hoy las tijeras de la clonación de genes",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Las bacterias sufren el ataque de virus que inyectan su propio ADN en la célula. Las enzimas de restricción son una de sus defensas: cada una corta el ADN allí donde encuentra una secuencia corta de letras. Una enzima compañera marca esa secuencia en el ADN de la propia bacteria, así que solo se corta el ADN del invasor.",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "En 1973, unos científicos cortaron dos anillos distintos de ADN bacteriano con una enzima de restricción, unieron los trozos en un solo anillo y lo introdujeron en E. coli, donde funcionó: el comienzo de la clonación de genes.",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "Cortar y unir ADN de esta forma, lo que se llama ADN recombinante, permitió que las bacterias fabricaran proteínas humanas. El primer medicamento hecho así fue la insulina humana, la hormona que se inyectan muchas personas con diabetes.",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Werner Arber, Daniel Nathans y Hamilton Smith compartieron el Premio Nobel de Fisiología o Medicina de 1978 por descubrir las enzimas de restricción y ponerlas a trabajar en la genética.",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Antes de cortar, EcoRV dobla su ADN unos 50°, justo en el centro del sitio de seis letras.",
   "fact": "ecorv_dna_kink"
@@ -175,6 +208,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "Los sistemas de restricción-modificación están presentes en todo el mundo bacteriano y a menudo se describen como sistemas inmunitarios primitivos que defienden a la célula del ADN invasor; también pueden tener otras funciones en la célula.",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "Se unieron en el tubo de ensayo fragmentos de dos plásmidos distintos obtenidos con una endonucleasa de restricción; los nuevos plásmidos, introducidos en E. coli, se replicaron y llevaban propiedades genéticas de ambos progenitores.",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "Las enzimas de restricción se descubrieron porque algunas bacterias restringen el crecimiento de los virus que las infectan; cada sistema de restricción-modificación combina una endonucleasa que corta el ADN con una metiltransferasa que marca, y así protege, el ADN de la propia célula. Las enzimas de restricción de tipo II, como EcoRI, dieron origen a la tecnología del ADN recombinante.",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "La insulina humana obtenida mediante tecnología de ADN recombinante fue el primer producto sanitario comercial de esa tecnología.",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "Se clonaron en un plásmido genes sintéticos para las cadenas A y B de la insulina humana y se expresaron en E. coli; las cadenas purificadas se combinaron para dar insulina.",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "El Premio Nobel de Fisiología o Medicina de 1978 se concedió conjuntamente a Werner Arber, Daniel Nathans y Hamilton O. Smith por el descubrimiento de las enzimas de restricción y su aplicación a problemas de genética molecular.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -198,7 +278,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "Una pinza para el ADN",
-   "text": "Las bacterias fabrican enzimas de restricción para trocear el ADN de los virus que las invaden. EcoRV está formada por dos mitades idénticas, la {subunit-a} y la {subunit-b}, que se cierran alrededor de la doble hélice como dos manos. Solo corta donde encuentra seis letras seguidas, GATATC: su {recognition-site}.",
+   "text": "EcoRV está formada por dos mitades idénticas, la {subunit-a} y la {subunit-b}, que se cierran alrededor de la doble hélice como dos manos. Solo corta donde encuentra seis letras seguidas, GATATC: su {recognition-site}. Eso es lo que la hace útil en un laboratorio: en cualquier trozo de ADN, los cortes caen en lugares que se pueden predecir a partir de la secuencia.",
    "predict": {
     "question": "Para buscar GATATC, ¿tiene EcoRV que separar las dos cadenas del ADN?",
     "options": [
@@ -217,14 +297,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "Leer sin abrir",
-   "text": "Un corte fino por el centro del sitio. Cada subunidad mete su {recognition-loops|bucle de reconocimiento} en el surco mayor, donde toca las bases del {recognition-site}. GATATC es un palíndromo: leídas de 5′ a 3′, las dos cadenas dicen lo mismo, así que cada subunidad idéntica lee una mitad."
+   "text": "Un corte fino por el centro del sitio. Cada subunidad mete su {recognition-loops|bucle de reconocimiento} en el surco mayor, donde toca las bases del {recognition-site}. GATATC es un palíndromo: leídas de 5′ a 3′, las dos cadenas dicen lo mismo, así que cada subunidad idéntica lee una mitad. En otro ADN, EcoRV lo sujeta con menos fuerza y la doble hélice sigue recta; solo en GATATC lo agarra del todo."
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "Doblado y cortado",
-   "text": "En un corte a lo largo del ADN se ve el codo: EcoRV dobla la doble hélice unos 50° en el centro del {recognition-site}. El esqueleto de cada cadena queda entonces junto a los {cutting-residues}, que, con magnesio, cortan las dos cadenas entre la T y la A y dejan extremos romos. La bacteria marca sus propios sitios GATATC con grupos metilo, así que solo se corta el ADN ajeno."
+   "text": "En un corte a lo largo del ADN se ve el codo: EcoRV dobla la doble hélice unos 50° en el centro del {recognition-site}. El esqueleto de cada cadena queda entonces junto a los {cutting-residues}, que, con magnesio, cortan las dos cadenas entre la T y la A y dejan extremos romos. La bacteria marca sus propios sitios GATATC con grupos metilo, así que solo se corta el ADN ajeno. En el laboratorio, los extremos romos como estos pueden unirse a otros trozos de ADN para construir genes nuevos."
   }
  ]
 }

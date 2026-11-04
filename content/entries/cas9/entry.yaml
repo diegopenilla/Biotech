@@ -3,7 +3,35 @@
 
 id: cas9
 title: "Cas9"
-subtitle: "The RNA-guided DNA cutter behind CRISPR gene editing"
+subtitle: "A bacterial weapon against viruses, now the gene editor behind CRISPR"
+why:
+  lead:
+    text: >-
+      Bacteria keep a record of viruses that have attacked them: short pieces
+      of virus DNA stored in their own genome, in a region called CRISPR.
+      Cas9 carries an RNA copy of one piece and cuts any DNA that matches it,
+      so a virus that returns has its DNA cut.
+    facts: [cas9_virus_memory, cas9_two_nucleases]
+  points:
+    - id: editing
+      text: >-
+        In 2012, scientists showed that one designed guide RNA can send Cas9
+        to cut a DNA sequence of their choosing. Change the guide and Cas9
+        cuts somewhere else: a tool for changing genes.
+      facts: [cas9_two_nucleases]
+    - id: first-medicine
+      text: >-
+        In 2023, Casgevy became the first approved medicine made with CRISPR,
+        for sickle-cell disease and a related blood disorder. In its trial,
+        28 of 29 sickle-cell patients had no severe pain crises for at least
+        a year.
+      facts: [cas9_casgevy_approval]
+    - id: fetal-hemoglobin
+      text: >-
+        It does not repair the sickle-cell mutation. Cas9 cuts a gene switch
+        in the patient's own blood stem cells, so their red cells make fetal
+        hemoglobin again, the kind made before birth.
+      facts: [cas9_casgevy_fetal_hemoglobin]
 types: [biotechnology, molecular-machine]
 wonder:
   text: "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for turning Cas9 into a tool for editing genes."
@@ -38,7 +66,8 @@ tour:
       Cas9 is one large protein folded into two lobes. The {rec-lobe} sits on
       top; the nuclease lobe below carries two cutting domains, {ruvc} and
       {hnh}, and a {pam-interacting}. Cas9 also carries a guide RNA, whose
-      {rna-scaffold} sticks out of the protein.
+      {rna-scaffold} sticks out of the protein. The guide decides where Cas9
+      cuts; the protein does the cutting.
     predict:
       question: "Out of billions of DNA letters, how does Cas9 find the one place it should cut?"
       options:
@@ -61,7 +90,9 @@ tour:
       Sliced through the middle: the {guide-sequence} and the {target-dna}
       form a short RNA–DNA double helix, about 20 base pairs long, lying in
       a groove between the two lobes. The {rec-lobe} closes over it from
-      above, and the {rna-scaffold} anchors the guide in place.
+      above, and the {rna-scaffold} anchors the guide in place. In the
+      bacterium, the guide is copied from a stored piece of virus DNA; in the
+      lab, scientists write their own.
   - id: two-cuts
     view: front
     lod: 0

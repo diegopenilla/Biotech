@@ -3,7 +3,33 @@
 
 id: antibody-drug
 title: "Antibody drug"
-subtitle: "Trastuzumab (Herceptin): an antibody made into a cancer medicine"
+subtitle: "Trastuzumab (Herceptin): an antibody medicine for HER2-positive breast cancer"
+why:
+  lead:
+    text: >-
+      Antibodies are the immune system's grabbers: each one locks on to one
+      target. Trastuzumab, sold as Herceptin, is an antibody made to grab
+      HER2, a receptor that some breast cancer cells make far too much of.
+      Those tumours tend to grow more aggressively.
+    facts: [antibody_drug_metastatic_trial, trastuzumab_humanized]
+  points:
+    - id: who-it-helps
+      text: >-
+        About one breast cancer in seven diagnosed in the United States is
+        HER2-positive: these are the cancers the drug is made for.
+      facts: [antibody_drug_her2_share, antibody_drug_metastatic_trial]
+    - id: after-surgery
+      text: >-
+        After surgery for HER2-positive cancer, adding a year of trastuzumab
+        to chemotherapy halved the risk of the cancer returning (or of a new
+        cancer or death) and cut the risk of death by a third.
+      facts: [antibody_drug_adjuvant_trial]
+    - id: spread
+      text: >-
+        For cancer that had spread, adding it to chemotherapy lengthened
+        median survival from about 20 to 25 months. It can also weaken the
+        heart, which doctors watch for.
+      facts: [antibody_drug_metastatic_trial]
 types: [biotechnology, medicine]
 wonder:
   text: "Herceptin began as a mouse antibody: scientists kept its binding loops and rebuilt almost all the rest from human antibody parts."
@@ -38,7 +64,8 @@ tour:
       An antibody is shaped like a Y. This is one arm of the Y, called a Fab,
       made of a {light-chain} and a {heavy-chain}. Seen from the end of the
       arm, it hides its tip against HER2, a receptor that stands on the
-      surface of cells.
+      surface of cells. That tip is where the drug does its job: holding on
+      to HER2.
     predict:
       question: "Which part of the antibody actually touches HER2?"
       options:
@@ -60,7 +87,9 @@ tour:
       From the front: the {her2} rises from the cell surface, which would lie
       below the picture. The drug grips {her2-domain-iv}, the part closest to
       the membrane. In some breast cancers, the cells make far too much HER2,
-      which helps drive their growth; the drug latches on to it there.
+      which helps drive their growth; the drug latches on to it there. In
+      the lab, the antibody slows the growth of such cells and helps immune
+      cells kill them.
   - id: six-loops
     view: contact-slice
     lod: 0

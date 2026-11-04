@@ -9,7 +9,7 @@
  "id": "antibody-drug",
  "number": 193,
  "title": "Therapeutischer Antikörper",
- "subtitle": "Trastuzumab (Herceptin): ein Antikörper als Krebsmedikament",
+ "subtitle": "Trastuzumab (Herceptin): ein Antikörper als Medikament gegen HER2-positiven Brustkrebs",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,39 @@
    "label": "Medizin"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Antikörper sind die Greifer des Immunsystems: Jeder hält sich an genau einem Ziel fest. Trastuzumab, verkauft als Herceptin, ist ein Antikörper, der gezielt HER2 packt, einen Rezeptor, den manche Brustkrebszellen in viel zu großer Menge bilden. Solche Tumoren wachsen meist aggressiver.",
+   "facts": [
+    "antibody_drug_metastatic_trial",
+    "trastuzumab_humanized"
+   ]
+  },
+  "points": [
+   {
+    "id": "who-it-helps",
+    "text": "Etwa jeder siebte Brustkrebs, der in den USA diagnostiziert wird, ist HER2-positiv: Für diese Krebsarten ist das Medikament gemacht.",
+    "facts": [
+     "antibody_drug_her2_share",
+     "antibody_drug_metastatic_trial"
+    ]
+   },
+   {
+    "id": "after-surgery",
+    "text": "Nach der Operation eines HER2-positiven Krebses halbierte ein Jahr Trastuzumab zusätzlich zur Chemotherapie das Risiko, dass der Krebs zurückkehrt (oder ein neuer Krebs oder der Tod eintritt), und senkte das Sterberisiko um ein Drittel.",
+    "facts": [
+     "antibody_drug_adjuvant_trial"
+    ]
+   },
+   {
+    "id": "spread",
+    "text": "Bei Krebs, der schon gestreut hatte, verlängerte es zusammen mit Chemotherapie das mittlere Überleben von etwa 20 auf 25 Monate. Es kann auch das Herz schwächen, worauf Ärztinnen und Ärzte achten.",
+    "facts": [
+     "antibody_drug_metastatic_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Herceptin war ursprünglich ein Mausantikörper: Forschende behielten seine Bindungsschleifen und bauten fast den ganzen Rest aus Teilen menschlicher Antikörper neu.",
   "fact": "trastuzumab_humanized"
@@ -148,6 +180,29 @@
   }
  ],
  "facts": {
+  "antibody_drug_adjuvant_trial": {
+   "statement": "In zwei gemeinsam ausgewerteten Studien mit Frauen, deren HER2-positiver Brustkrebs operativ entfernt worden war, halbierte ein Jahr Trastuzumab zusätzlich zur Chemotherapie ungefähr die Rate von Rückfall, Zweitkrebs oder Tod (Hazard Ratio 0,48) und senkte das Sterberisiko um 33 %.",
+   "source": {
+    "citation": "Romond EH, Perez EA, Bryant J, Suman VJ, Geyer CE Jr, Davidson NE, Tan-Chiu E, Martino S, Paik S, Kaufman PA, Swain SM, Pisansky TM, Fehrenbacher L, Kutteh LA, Vogel VG, Visscher DW, Yothers G, Jenkins RB, Brown AM, Dakhil SR, Mamounas EP, Lingle WL, Klein PM, Ingle JN, Wolmark N (2005) Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med 353:1673–1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": 16236738
+   }
+  },
+  "antibody_drug_her2_share": {
+   "statement": "Von den Brustkrebsfällen bei Frauen, die 2019–2023 in den SEER-21-Registern (USA) diagnostiziert wurden, waren etwa 13 % HER2-positiv (9,3 % hormonrezeptorpositiv/HER2-positiv und 4,0 % hormonrezeptornegativ/HER2-positiv); bei 5,5 % war der Subtyp unbekannt.",
+   "source": {
+    "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Female Breast Cancer Subtypes. SEER.",
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html"
+   }
+  },
+  "antibody_drug_metastatic_trial": {
+   "statement": "HER2 ist in einem großen Teil der Brustkrebsfälle überexprimiert und macht die Tumoren aggressiver. Bei Frauen mit metastasiertem, HER2-überexprimierendem Brustkrebs verlängerte Trastuzumab zusätzlich zur Chemotherapie das mediane Überleben von 20,3 auf 25,1 Monate; die wichtigste Nebenwirkung war eine Schwächung des Herzens (kardiale Dysfunktion).",
+   "source": {
+    "citation": "Slamon DJ, Leyland-Jones B, Shak S, Fuchs H, Paton V, Bajamonde A, Fleming T, Eiermann W, Wolter J, Pegram M, Baselga J, Norton L (2001) Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med 344:783–792.",
+    "doi": "10.1056/NEJM200103153441101",
+    "pmid": 11248153
+   }
+  },
   "herceptin_fab_her2": {
    "value": 2,
    "unit": "count",
@@ -189,7 +244,7 @@
    "view": "end-of-arm",
    "lod": 0,
    "title": "Ein Arm des Y",
-   "text": "Ein Antikörper hat die Form eines Y. Hier ist ein Arm des Y, Fab genannt; er besteht aus einer {light-chain|leichten Kette} und einer {heavy-chain|schweren Kette}. Vom Ende des Arms aus gesehen verbirgt er seine Spitze an HER2, einem Rezeptor, der auf der Oberfläche von Zellen steht.",
+   "text": "Ein Antikörper hat die Form eines Y. Hier ist ein Arm des Y, Fab genannt; er besteht aus einer {light-chain|leichten Kette} und einer {heavy-chain|schweren Kette}. Vom Ende des Arms aus gesehen verbirgt er seine Spitze an HER2, einem Rezeptor, der auf der Oberfläche von Zellen steht. An dieser Spitze erledigt das Medikament seine Aufgabe: HER2 festhalten.",
    "predict": {
     "question": "Welcher Teil des Antikörpers berührt HER2 tatsächlich?",
     "options": [
@@ -208,7 +263,7 @@
    "view": "front",
    "lod": 0,
    "title": "Ein Griff nahe der Membran",
-   "text": "Von vorn: Der {her2} ragt von der Zelloberfläche auf, die unterhalb des Bildes läge. Das Medikament packt die {her2-domain-iv}, den Teil, der der Membran am nächsten liegt. Bei manchen Brustkrebsarten bilden die Zellen viel zu viel HER2, was ihr Wachstum mit antreibt; dort hält sich das Medikament daran fest."
+   "text": "Von vorn: Der {her2} ragt von der Zelloberfläche auf, die unterhalb des Bildes läge. Das Medikament packt die {her2-domain-iv}, den Teil, der der Membran am nächsten liegt. Bei manchen Brustkrebsarten bilden die Zellen viel zu viel HER2, was ihr Wachstum mit antreibt; dort hält sich das Medikament daran fest. Im Labor bremst der Antikörper das Wachstum solcher Zellen und hilft Immunzellen, sie abzutöten."
   },
   {
    "id": "six-loops",
