@@ -15,7 +15,7 @@
 **URL state:**
 - The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`, plus `cut=nx,ny,nz,w` (only while a cut is on) and `look=illustration` (only when not shaded). A `?view=` query drops the hash's `cam` and `cut`.
 - Query flags are in `state/params.ts`. `entryHref(id)` keeps the flags, including `lang`.
-- Entry changes are full page loads; there is no router yet.
+- **Turning to another entry** happens in place (`App.tsx useEntryTurns`, `codex/pageTurn.ts`): a click on any link that `entryHref()` would make (previous/next, Contents, related entries), and the browser's back/forward (`popstate`), load the entry JSON, its second-language page and its default pack (`fetchPage`, cached; `preloadMolecule`) while the old page stays up (the pages on either side are prefetched once the page is drawn and idle, and any entry link on hover or focus), then `pushState` and swap in a fresh store (`CodexPage` is keyed by entry, so the specimen remounts). The swap runs inside a same-document view transition that waits for `body[data-ready]` (≤ 150 ms, so a click never feels slow) and turns the spread like a book leaf (codex.css, "turning the page": `html[data-turn=next|prev]` names `.topbar`, `.page-left`, `.page-right`; phones turn the whole page at its left edge; reduced motion fades). The drawing style carries over; back restores the view from that history entry's hash. A link that changes other query flags (the language) still reloads.
 
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
@@ -128,7 +128,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 The owner's 2026-10-28 report (crowded header, wrapping "Nr. 023", a bare second-language select, no app identity, chapter or previous/next; overlapping Contents cards; a stack of pills on the specimen) was addressed by the top bar, the language control, the Contents rework and the one-row dock above. Contents now says "3 of 9 parts found" (index `counts`), and the ledger counts the same way: labelled parts across every variant. Ions are listed but not counted. Still open:
 - Contents counts a labelled part as found only if it has a review card, so discoveries migrated from v1 storage (no cards) don't count there.
 - Previous/next are icon buttons (named by their tooltip and `aria-label`); there is no keyboard shortcut for them.
-- The drawing style lives only in the hash, so it is not carried to another entry (`entryHref` starts a fresh hash); remembering it needs a `settings` field in `state/progress.ts`.
+- The drawing style lives only in the hash and the store: a page turn carries it, but a reload or a new tab opened from a link starts shaded; remembering it needs a `settings` field in `state/progress.ts`.
 - A cut removes whole spheres (centre beyond the plane), so its face is the bumpy layer of atoms just behind the plane, not a sliced surface.
 
 Keep while changing the chrome: the notebook look, every string through `t()`, the phone bottom sheet, label-fit tests and the privacy rules.

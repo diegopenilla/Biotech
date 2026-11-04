@@ -33,6 +33,7 @@ async function turnTo(page: Page, dir: "prev" | "next") {
 }
 
 test("previous and next turn through the codex in reading order, skipping entries not drawn yet", async ({ page }) => {
+  test.slow(); // every entry, each with its page-turn animation
   await page.setViewportSize({ width: 1440, height: 900 });
   const order = readingOrder("de");
   expect(order.length).toBeGreaterThanOrEqual(2);
@@ -59,6 +60,31 @@ test("previous and next turn through the codex in reading order, skipping entrie
   await turnTo(page, "prev");
   expect(await storeState(page, "s.entry.id")).toBe(order[order.length - 2]);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
+});
+
+test("pages turn in place: no reload, the style carries on, back and forward return to each page as it was", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const order = readingOrder();
+  await openView(page, `entry=${order[0]}`);
+  await page.evaluate(() => ((window as unknown as { __sameDocument: boolean }).__sameDocument = true));
+  await page.locator("button[data-look='illustration']").click();
+  await page.waitForFunction(() => location.hash.includes("look=illustration"));
+  const first = await page.evaluate(() => location.hash);
+
+  await turnTo(page, "next");
+  expect(await storeState(page, "s.entry.id")).toBe(order[1]);
+  expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
+  expect(await storeState(page, "s.look")).toBe("illustration");
+  await expect(page.locator("html")).not.toHaveAttribute("data-turn");
+  await expect(page.locator(".pager-link[data-action='next']")).toBeFocused(); // still paging from the keyboard's spot
+
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText(codexIndex().entries.find((e: IndexEntry) => e.id === order[0]).title);
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  expect(await page.evaluate(() => location.hash)).toBe(first);
+  await page.goForward();
+  await expect.poll(() => storeState(page, "s.entry.id")).toBe(order[1]);
+  expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
 });
 
 test("the breadcrumb names the chapter and the entry, and opens the contents at that chapter", async ({ page }) => {

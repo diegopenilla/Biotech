@@ -12,27 +12,36 @@ export interface Molecule {
 }
 
 const cache = new Map<string, Promise<Molecule>>();
+/** Molecules already loaded, so a page that opens on one draws it from its first render. */
+const loaded = new Map<string, Molecule>();
 
 async function load(path: string): Promise<Molecule> {
   const meta = await loadMeta(path);
   const lods = await Promise.all(meta.lods.map((l) => loadSpherePack(asset(path + l.file))));
-  return { path, meta, lods };
+  const molecule = { path, meta, lods };
+  loaded.set(path, molecule);
+  return molecule;
+}
+
+/** Fetch a pack ahead of showing it (e.g. before turning to another entry's page). */
+export function preloadMolecule(path: string): Promise<Molecule> {
+  if (!cache.has(path)) cache.set(path, load(path));
+  const p = cache.get(path)!;
+  p.catch(() => cache.get(path) === p && cache.delete(path));
+  return p;
 }
 
 export function useMolecule(path: string | null): { molecule: Molecule | null; error: string | null } {
-  const [state, setState] = useState<{ molecule: Molecule | null; error: string | null }>({
-    molecule: null,
+  const [state, setState] = useState<{ molecule: Molecule | null; error: string | null }>(() => ({
+    molecule: (path && loaded.get(path)) || null,
     error: null,
-  });
+  }));
   useEffect(() => {
     if (!path) return;
     let live = true;
-    if (!cache.has(path)) cache.set(path, load(path));
-    cache
-      .get(path)!
+    preloadMolecule(path)
       .then((molecule) => live && setState({ molecule, error: null }))
       .catch((e: unknown) => {
-        cache.delete(path);
         if (live) setState((s) => ({ molecule: s.molecule, error: String(e) }));
       });
     return () => {
