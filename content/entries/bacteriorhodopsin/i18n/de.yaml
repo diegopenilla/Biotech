@@ -1,5 +1,5 @@
 title: Bakteriorhodopsin
-subtitle: Eine lichtgetriebene Pumpe, die Protonen aus einer salzliebenden Archaee hinausbefördert
+subtitle: Die Pumpe, mit der eine salzliebende Mikrobe von Licht leben kann, wenn der Sauerstoff knapp wird
 habitat: Die Purpurmembran von Halobacterium salinarum · Salzteiche und Solen
 wonder:
   text: Seine sieben Helices, die die Membran durchqueren, wurden 1975 zum ersten Mal gesehen, in einer 3D-Karte aus der Elektronenmikroskopie.
@@ -50,16 +50,16 @@ stats:
 tour:
   three-pumps:
     title: Drei Pumpen in einer Membran
-    text: 'Von der Kante gesehen in seiner Membran, das Cytoplasma oben: Drei Kopien von Bakteriorhodopsin liegen nebeneinander. Jede besteht aus sieben {helices}, die die Membran durchqueren, verbunden durch {cytoplasmic-loops|cytoplasmatische Schleifen} oben und {outer-loops|äußere Schleifen} unten. In der lebenden Zelle füllen Membranlipide, hier nicht gezeigt, die Lücken.'
+    text: 'Von der Kante gesehen in seiner Membran, das Cytoplasma oben: Drei Kopien von Bakteriorhodopsin liegen nebeneinander. Jede besteht aus sieben {helices}, die die Membran durchqueren, verbunden durch {cytoplasmic-loops|cytoplasmatische Schleifen} oben und {outer-loops|äußere Schleifen} unten. In der lebenden Zelle füllen Membranlipide, hier nicht gezeigt, die Lücken, und Halobacterium packt viele dieser Dreiergruppen zu Flecken aus Purpurmembran zusammen.'
   retinal-catches-light:
     title: Retinal fängt das Licht
-    text: Quer durch die Mitte der Membran geschnitten, umgibt jeder Ring aus sieben Helices ein {retinal}, dasselbe lichtfangende Molekül wie in unseren Augen. Es ist an {lysine} gebunden. Wenn es ein Photon aufnimmt, knickt das Retinal an einer Doppelbindung ab, von all-trans zu 13-cis.
+    text: Quer durch die Mitte der Membran geschnitten, umgibt jeder Ring aus sieben Helices ein {retinal}, dasselbe lichtfangende Molekül wie in unseren Augen. Es ist an {lysine} gebunden. Wenn es ein Photon aufnimmt, knickt das Retinal an einer Doppelbindung ab, von all-trans zu 13-cis. Über diese eine Formänderung gelangt die Energie des Lichts in die Pumpe.
   proton-path:
     title: Ein Proton hinaus
-    text: Im Schnitt durch eine Pumpe verläuft der Weg von oben nach unten. Durch den Knick gibt das Retinal das Proton der Bindung zwischen {lysine} und Retinal an {asp85} ab, und von dort gelangt es nach außen. Dann gibt {asp96} der Bindung ein neues Proton aus dem Cytoplasma. Jede Runde dieses Zyklus befördert ein Proton aus der Zelle.
+    text: Im Schnitt durch eine Pumpe verläuft der Weg von oben nach unten. Durch den Knick gibt das Retinal das Proton der Bindung zwischen {lysine} und Retinal an {asp85} ab, und von dort gelangt es nach außen. Dann gibt {asp96} der Bindung ein neues Proton aus dem Cytoplasma. Jede Runde dieses Zyklus befördert ein Proton aus der Zelle, und das Retinal streckt sich wieder, sodass die Pumpe weiterarbeitet, solange Licht auf sie fällt.
   light-to-atp:
     title: Vom Licht zum ATP
-    text: Vom Cytoplasma aus gesehen liegen die drei Kopien dicht beisammen, ihre {cytoplasmic-loops|cytoplasmatischen Schleifen} dir zugewandt. Das Hinauspumpen von Protonen lässt außen mehr Protonen zurück als innen.
+    text: 'Vom Cytoplasma aus gesehen liegen die drei Kopien dicht beisammen, ihre {cytoplasmic-loops|cytoplasmatischen Schleifen} dir zugewandt. Das Hinauspumpen von Protonen lässt außen mehr Protonen zurück als innen: ein Energievorrat, auf den die Zelle zurückgreifen kann, wenn ihr der Sauerstoff zum Atmen fehlt.'
     predict:
       question: Halobacterium nutzt Bakteriorhodopsin, um Energie aus Licht zu gewinnen. Wie wird aus diesem Licht ATP?
       options:
@@ -68,3 +68,11 @@ tour:
       - Das Licht spaltet Wasser, wie bei der Fotosynthese der Pflanzen
       - Das Retinal wird abgebaut, um seine Energie freizusetzen
       reveal: 'Über die ATP-Synthase. Bakteriorhodopsin pumpt nur Protonen: Es stellt kein ATP her, spaltet kein Wasser, und sein Retinal wird immer wieder verwendet. Die Protonen strömen durch die ATP-Synthase in die Zelle zurück, und diese macht aus ihrem Fluss ATP – genauso wie in Mitochondrien und Chloroplasten.'
+why:
+  lead:
+    text: Halobacterium salinarum, eine salzliebende Archaee, lebt in Solen, die viel salziger sind als das Meer. Wird der Sauerstoff knapp, füllt es Flecken seiner Membran mit Bakteriorhodopsin. Jede Kopie pumpt mithilfe von Licht, eingefangen von einem Farbstoff, der dem in unseren Augen sehr ähnelt, Protonen aus der Zelle; die Zelle macht aus diesem Schub ATP, ihre Energiewährung.
+  points:
+    red-brines:
+      text: Wo Meerwasser in Becken verdunstet, um Salz zu gewinnen, färben sich die salzigsten Becken oft rot. Salzliebende Archaeen wie Halobacterium tragen dazu bei, mit roten Farbstoffen namens Carotinoide und mit purpurnem Bakteriorhodopsin.
+    light-switches:
+      text: Seine Verwandten erlauben Forschenden, Nervenzellen mit Licht zu steuern. In diese Zellen eingebaut, bringt ein lichtgesteuerter Kanal aus einer Grünalge sie zum Feuern, und eine Protonenpumpe aus einer anderen Archaee bringt sie zum Schweigen.

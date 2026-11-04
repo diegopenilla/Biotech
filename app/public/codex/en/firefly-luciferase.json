@@ -9,7 +9,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "Firefly luciferase",
- "subtitle": "The enzyme that turns a firefly's chemical fuel into light",
+ "subtitle": "The enzyme behind a firefly's mating flashes, now used to detect ATP",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotechnology"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Fireflies flash to court one another. Different kinds flash in different patterns, and in Photinus fireflies the females choose a mate by the males' flashes. The glow is made in the lantern in the firefly's abdomen, where luciferase uses ATP and oxygen to turn a fuel called luciferin into light.",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "Every living cell holds ATP, so luciferase can reveal traces of life and food. Food factories and hospitals test surfaces this way to check cleaning, though in hospitals the method is not yet well standardized.",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "Joined to a gene switch, the luciferase gene makes light when the switch is on, a sensitive way to watch genes at work. In 1986, tobacco plants given the gene glowed when watered with luciferin.",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Measured in the test tube, about four of every ten luciferin molecules it uses give off a photon of light.",
   "fact": "luciferase_quantum_yield"
@@ -111,6 +137,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "Firefly flashes are courtship signals that differ between species; in Photinus fireflies, females choose their mates on the basis of the males' flash signals. The signals have been shaped both by mate choice and by predators.",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "ATP is found in animals, plants and microorganisms, and rapid ATP hygiene tests are used in the food industry to check that surfaces have been cleaned. A newer version of the test, built on the luciferin–luciferase reaction, also detects ADP and AMP.",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "The firefly luciferase gene was used as a reporter in plant cells and in transgenic tobacco plants; light was detected from whole transgenic plants watered with luciferin, in leaves, stems and roots.",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "Tests that detect ATP by bioluminescence, as a sign of microbial contamination, are increasingly used to check the cleanliness of hospital surfaces; they are quick and objective but still poorly standardized.",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -129,6 +187,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "The firefly (Photinus pyralis) luciferase gene, put into monkey cells, made active luciferase; measuring luciferase gives a rapid, inexpensive way to follow a promoter's activity, estimated as 30 to 1,000 times more sensitive than measuring the chloramphenicol acetyltransferase (CAT) reporter.",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -153,14 +219,14 @@
    "view": "side",
    "lod": 0,
    "title": "Two domains and a hinge",
-   "text": "Luciferase is one chain folded into a {n-domain} and a {c-domain}, joined by a short hinge. Between them, in a pocket of the large domain, sits the fuel: here a {adenylate|mimic of luciferyl-AMP}."
+   "text": "Luciferase is one chain folded into a {n-domain} and a {c-domain}, joined by a short hinge. Between them, in a pocket of the large domain, sits the fuel: here a {adenylate|mimic of luciferyl-AMP}. That pocket is where the firefly's fuel is turned into light."
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "Fuel in two steps",
-   "text": "Cut open, the pocket shows the {adenylate} in place. First the enzyme uses ATP to join AMP to luciferin, making luciferyl-AMP. Then oxygen reacts with it, releasing CO₂ and AMP and leaving oxyluciferin in an excited state, which gives off the light."
+   "text": "Cut open, the pocket shows the {adenylate} in place. First the enzyme uses ATP to join AMP to luciferin, making luciferyl-AMP. Then oxygen reacts with it, releasing CO₂ and AMP and leaving oxyluciferin in an excited state, which gives off the light. Because the first step needs ATP, there is light only where ATP is: that is what lets luciferase detect it."
   },
   {
    "id": "where-the-energy-comes-from",

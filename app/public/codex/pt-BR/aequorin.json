@@ -9,7 +9,7 @@
  "id": "aequorin",
  "number": 213,
  "title": "Aequorina",
- "subtitle": "A proteína de água-viva que pisca em azul quando chega o cálcio",
+ "subtitle": "A proteína de água-viva que pisca quando chega o cálcio, usada para ver o cálcio dentro das células",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotecnologia"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A água-viva Aequorea victoria brilha quando é tocada, a partir de um anel de células produtoras de luz na borda do seu sino. A luz começa com a aequorina, uma proteína que guarda seu combustível pronto e só o deixa reagir quando o cálcio chega. Seu clarão é azul; na água-viva, a GFP o torna verde.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "aequorin_blue_flash",
+    "aequorin_coelenterazine"
+   ]
+  },
+  "points": [
+   {
+    "id": "calcium-meter",
+    "text": "Como só se acende onde há cálcio, a aequorina virou um medidor de cálcio. Injetada em ovos de peixe, ela mostrou uma explosão de cálcio quando um espermatozoide chegou: o brilho subiu para cerca de 10.000 vezes o nível de repouso.",
+    "facts": [
+     "aequorin_calcium_assay",
+     "aequorin_egg_calcium"
+    ]
+   },
+   {
+    "id": "made-by-cells",
+    "text": "Hoje é possível dar às células o gene da aequorina para que elas mesmas a produzam. Com uma etiqueta de endereço, ela pode ser enviada às mitocôndrias para acompanhar o cálcio ali, depois que seu combustível, a coelenterazina, é adicionado.",
+    "facts": [
+     "aequorin_targeted"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Biólogos colocam aequorina dentro das células como alarme de cálcio: ela pisca onde quer que o cálcio suba.",
   "fact": "aequorin_calcium_probe"
@@ -103,6 +129,22 @@
   }
  ],
  "facts": {
+  "aequorin_blue_flash": {
+   "statement": "As fotoproteínas de águas-vivas que se ligam ao cálcio emitem luz azul na presença de íons de cálcio, sem precisar naquele momento de oxigênio molecular nem de nenhum outro cofator.",
+   "source": {
+    "citation": "Ohmiya Y, Hirano T (1996) Shining the light: the mechanism of the bioluminescence reaction of calcium-binding photoproteins. Chem Biol 3:337–347.",
+    "doi": "10.1016/s1074-5521(96)90116-7",
+    "pmid": 8807862
+   }
+  },
+  "aequorin_calcium_assay": {
+   "statement": "A aequorina purificada da água-viva Aequorea emite luz quando se adicionam íons de cálcio (ou de estrôncio), e só então, o que oferece um método simples e quantitativo para medir pequenas quantidades de cálcio, por exemplo em líquidos biológicos.",
+   "source": {
+    "citation": "Shimomura O, Johnson FH, Saiga Y (1963) Microdetermination of calcium by aequorin luminescence. Science 140:1339–1340.",
+    "doi": "10.1126/science.140.3573.1339",
+    "pmid": 17802177
+   }
+  },
   "aequorin_calcium_probe": {
    "statement": "Por ser muito sensível a íons de cálcio e inofensiva para os seres vivos, a aequorina é muito usada como sonda para medir o nível de cálcio livre dentro das células.",
    "source": {
@@ -120,6 +162,30 @@
     "citation": "Head JF, Inouye S, Teranishi K, Shimomura O (2000) The crystal structure of the photoprotein aequorin at 2.3 Å resolution. Nature 405:372–376.",
     "doi": "10.1038/35012659",
     "pmid": 10830969
+   }
+  },
+  "aequorin_egg_calcium": {
+   "statement": "Ovos do peixe medaka injetados com aequorina brilham muito fracamente antes da fecundação, o que indica pouco cálcio. Quando um espermatozoide ativa o ovo, a luz causada pelo cálcio sobe para cerca de 10.000 vezes o nível de repouso e depois volta lentamente ao repouso.",
+   "source": {
+    "citation": "Ridgway EB, Gilkey JC, Jaffe LF (1977) Free calcium increases explosively in activating medaka eggs. PNAS 74:623–627.",
+    "doi": "10.1073/pnas.74.2.623",
+    "pmid": 322135
+   }
+  },
+  "aequorin_targeted": {
+   "statement": "Células que recebem o cDNA da aequorina unido a uma sequência sinal mitocondrial produzem aequorina dentro das suas mitocôndrias; depois que se adiciona coelenterazina, o cálcio ali pode ser acompanhado continuamente, e ele sobe rapidamente quando a célula é estimulada.",
+   "source": {
+    "citation": "Rizzuto R, Simpson AWM, Brini M, Pozzan T (1992) Rapid changes of mitochondrial Ca2+ revealed by specifically targeted recombinant aequorin. Nature 358:325–327.",
+    "doi": "10.1038/358325a0",
+    "pmid": 1322496
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "A água-viva Aequorea victoria emite uma luz esverdeada (com pico em 508 nm) quando estimulada elétrica ou mecanicamente. A luz vem de células produtoras de luz ao longo da borda da sua umbrela e depende de duas proteínas trabalhando juntas: a aequorina e a proteína verde fluorescente.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
    }
   }
  },
@@ -144,14 +210,14 @@
    "view": "side",
    "lod": 0,
    "title": "Carregada e à espera",
-   "text": "A {protein|aequorina} é uma proteína pequena e redonda que guarda seu combustível, a {coelenterazine}, já ligada a uma molécula de oxigênio. Carregada assim, ela fica apagada até o cálcio chegar."
+   "text": "A {protein|aequorina} é uma proteína pequena e redonda que guarda seu combustível, a {coelenterazine}, já ligada a uma molécula de oxigênio. Carregada assim, ela fica apagada até o cálcio chegar, então qualquer luz que ela emita é sinal de que há cálcio."
   },
   {
    "id": "fuel-in-the-core",
    "view": "pocket-slice",
    "lod": 0,
    "title": "Combustível no núcleo",
-   "text": "No corte, a {coelenterazine} aparece numa cavidade no centro, cercada de cadeias laterais oleosas e isolada da água de fora. As hélices da {protein|aequorina} a envolvem por todos os lados."
+   "text": "No corte, a {coelenterazine} aparece numa cavidade no centro, cercada de cadeias laterais oleosas e isolada da água de fora. As hélices da {protein|aequorina} a envolvem por todos os lados, mantendo o combustível e seu oxigênio parados, à espera, sem reagir."
   },
   {
    "id": "calcium-trigger",

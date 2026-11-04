@@ -9,7 +9,7 @@
  "id": "green-fluorescent-protein",
  "number": 212,
  "title": "Proteína verde fluorescente",
- "subtitle": "La proteína de medusa que brilla en verde, hoy una etiqueta para observar la vida",
+ "subtitle": "La proteína de medusa que brilla en verde, hoy usada para observar proteínas dentro de células vivas",
  "types": [
   {
    "id": "protein-structure",
@@ -20,7 +20,32 @@
    "label": "Biotecnología"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Si tocas la medusa Aequorea victoria, el borde de su campana brilla en verde. Dos proteínas trabajan juntas para producir esa luz: la ecuorina y la GFP. Los biólogos tomaron prestado el gen de la GFP, y hoy ilumina las proteínas y las células que quieren seguir.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "glowing-tag",
+    "text": "Con el gen de la GFP, bacterias y gusanos nematodos fabricaron GFP luminosa sin ningún otro ingrediente de la medusa. Así, el gen puede unirse a otro para mostrar, en un animal vivo, adónde va esa proteína.",
+    "facts": [
+     "gfp_marker"
+    ]
+   },
+   {
+    "id": "many-colours",
+    "text": "Cambiar un solo aminoácido en la parte que brilla volvió azul la GFP. Mezclando varios colores, los biólogos pintaron neuronas vecinas de un cerebro de ratón en unos 90 tonos, para seguir su cableado.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Esta proteína luminosa de una medusa ganó el Premio Nobel de Química de 2008.",
   "fact": "gfp_nobel"
@@ -115,6 +140,22 @@
   }
  ],
  "facts": {
+  "gfp_blue_variant": {
+   "statement": "La formación del cromóforo de la GFP necesita oxígeno molecular, pero no enzimas ni cofactores. Entre los mutantes examinados en busca de colores distintos, el más llamativo emitía fluorescencia azul: tenía histidina en lugar de la tirosina 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "En los ratones Brainbow, cada neurona produce una mezcla al azar de tres o más proteínas fluorescentes, de modo que las células vecinas adquieren colores distintos; en un pequeño volumen del cerebelo se siguieron cientos de axones vecinos en unos 90 colores.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
   "gfp_chromophore": {
    "value": 1,
    "unit": "count",
@@ -124,6 +165,22 @@
     "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
     "doi": "10.1126/science.273.5280.1392",
     "pmid": 8703075
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "La medusa Aequorea victoria emite una luz verdosa (con un máximo a 508 nm) cuando se la estimula eléctrica o mecánicamente. La luz procede de células productoras de luz situadas a lo largo del borde de su umbrela y depende de dos proteínas que trabajan juntas: la ecuorina y la proteína verde fluorescente.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "El ADNc de la GFP de Aequorea produce una proteína fluorescente cuando se expresa en bacterias (Escherichia coli) o en un nematodo (Caenorhabditis elegans). No hacen falta otros sustratos ni cofactores, así que la GFP sirve para seguir la expresión génica y adónde van las proteínas en organismos vivos.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
    }
   },
   "gfp_nobel": {
@@ -155,21 +212,21 @@
    "view": "side",
    "lod": 0,
    "title": "Una lata con una luz dentro",
-   "text": "La GFP es una sola cadena de 238 aminoácidos. Once hebras se enrollan en un {barrel}, con forma de lata, y unos bucles cierran sus dos extremos: la {top-cap} y la {bottom-cap}. Dentro, oculta a la vista, está la parte que brilla."
+   "text": "La GFP es una sola cadena de 238 aminoácidos. Once hebras se enrollan en un {barrel}, con forma de lata, y unos bucles cierran sus dos extremos: la {top-cap} y la {bottom-cap}. Dentro, oculta a la vista, está la parte que brilla. La lata lleva su luz consigo, así que la GFP sigue brillando cuando está unida a otra proteína."
   },
   {
    "id": "inside-the-can",
    "view": "barrel-slice",
    "lod": 0,
    "title": "Hecho con sus propios aminoácidos",
-   "text": "Abierta, la lata muestra una {central-helix} que recorre su centro. El {chromophore} que hay en medio no es una molécula aparte: tres aminoácidos de la propia hélice se unen en un anillo nuevo y reaccionan con el oxígeno. Las paredes del {barrel} lo protegen, y sin ellas no brilla."
+   "text": "Abierta, la lata muestra una {central-helix} que recorre su centro. El {chromophore} que hay en medio no es una molécula aparte: tres aminoácidos de la propia hélice se unen en un anillo nuevo y reaccionan con el oxígeno. Esto no necesita enzimas de la medusa, solo oxígeno, y por eso la GFP puede iluminarse dentro de otros seres vivos. Las paredes del {barrel} lo protegen, y sin ellas no brilla."
   },
   {
    "id": "light-needs-light",
    "view": "cross-slice",
    "lod": 0,
    "title": "Una luz que necesita luz",
-   "text": "En un corte transversal, las hebras del {barrel} forman un anillo cerrado alrededor de la {central-helix}. El {chromophore} queda enterrado en el centro, fuera del alcance del agua que rodea la proteína.",
+   "text": "En un corte transversal, las hebras del {barrel} forman un anillo cerrado alrededor de la {central-helix}. El {chromophore} queda enterrado en el centro, fuera del alcance del agua que rodea la proteína. Por eso hace falta la lata entera: la parte que brilla solo funciona desde dentro.",
    "predict": {
     "question": "Pones GFP pura en un tubo de ensayo y lo encierras en una habitación totalmente oscura. ¿Qué ves?",
     "options": [
@@ -188,7 +245,7 @@
    "view": "side",
    "lod": 0,
    "title": "Una etiqueta para cualquier proteína",
-   "text": "Como el {chromophore} se forma solo, el gen de la GFP funciona en bacterias, gusanos, plantas y personas. Unido a otro gen, hace que esa proteína brille en verde, y así los biólogos pueden ver adónde va dentro de una célula viva."
+   "text": "Como el {chromophore} se forma solo, el gen de la GFP funciona en bacterias, gusanos, plantas y personas. Unido a otro gen, hace que esa proteína brille en verde, y así los biólogos pueden ver adónde va dentro de una célula viva, y cuándo la fabrica la célula."
   }
  ]
 }

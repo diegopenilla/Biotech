@@ -9,7 +9,7 @@
  "id": "bacteriorhodopsin",
  "number": 211,
  "title": "Bacteriorrodopsina",
- "subtitle": "Uma bomba movida a luz que expulsa prótons de uma arqueia que adora sal",
+ "subtitle": "A bomba que deixa um micróbio que adora sal viver de luz quando falta oxigênio",
  "types": [
   {
    "id": "membrane",
@@ -24,7 +24,34 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Halobacterium salinarum, uma arqueia que adora sal, vive em salmouras muito mais salgadas que o mar. Quando falta oxigênio, ela enche partes da sua membrana com bacteriorrodopsina. Cada cópia usa a luz, captada por um pigmento muito parecido com o dos nossos olhos, para bombear prótons para fora da célula; a célula transforma esse empurrão em ATP, sua moeda de energia.",
+   "facts": [
+    "bacteriorhodopsin_light_atp",
+    "bacteriorhodopsin_visual_pigment",
+    "bacteriorhodopsin_red_brines"
+   ]
+  },
+  "points": [
+   {
+    "id": "red-brines",
+    "text": "Onde a água do mar seca em tanques para produzir sal, os tanques mais salgados muitas vezes ficam vermelhos. Arqueias que adoram sal, como Halobacterium, ajudam a colori-los, com pigmentos vermelhos chamados carotenoides e com a bacteriorrodopsina púrpura.",
+    "facts": [
+     "bacteriorhodopsin_red_brines"
+    ]
+   },
+   {
+    "id": "light-switches",
+    "text": "Seus parentes permitem que cientistas controlem células nervosas com luz. Colocados nessas células, um canal que se abre com a luz, vindo de uma alga verde, faz com que elas disparem, e uma bomba de prótons de outra arqueia as silencia.",
+    "facts": [
+     "bacteriorhodopsin_microbial_rhodopsins",
+     "bacteriorhodopsin_optogenetics_on",
+     "bacteriorhodopsin_optogenetics_off"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Suas sete hélices, atravessando a membrana, foram vistas pela primeira vez em 1975, num mapa 3D feito por microscopia eletrônica.",
   "fact": "bacteriorhodopsin_seven_helices"
@@ -141,6 +168,46 @@
   }
  ],
  "facts": {
+  "bacteriorhodopsin_light_atp": {
+   "statement": "Halobacterium halobium cultivada com pouco oxigênio transforma parte da sua membrana celular em membrana púrpura, que contém bacteriorrodopsina. Sem oxigênio, a luz restaura o ATP das células: a membrana púrpura funciona como uma bomba de prótons movida a luz, e as células usam o gradiente de prótons resultante para produzir ATP.",
+   "source": {
+    "citation": "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238.",
+    "doi": "10.1073/pnas.71.4.1234",
+    "pmid": 4524635
+   }
+  },
+  "bacteriorhodopsin_microbial_rhodopsins": {
+   "statement": "Rodopsinas do tipo microbiano são encontradas em arqueias, bactérias e eucariotos. Entre elas estão a bacteriorrodopsina, uma bomba de prótons movida a luz, e a canalrodopsina-2 da alga verde Chlamydomonas reinhardtii, um canal de cátions aberto diretamente pela luz.",
+   "source": {
+    "citation": "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945.",
+    "doi": "10.1073/pnas.1936192100",
+    "pmid": 14615590
+   }
+  },
+  "bacteriorhodopsin_optogenetics_off": {
+   "statement": "A arqueorrodopsina-3, uma bomba de prótons para fora movida a luz, de Halorubrum sodomense, silenciou quase toda a atividade dos neurônios do córtex de camundongos acordados quando iluminados com luz amarela.",
+   "source": {
+    "citation": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102.",
+    "doi": "10.1038/nature08652",
+    "pmid": 20054397
+   }
+  },
+  "bacteriorhodopsin_optogenetics_on": {
+   "statement": "Introduzida em neurônios de mamíferos, a canalrodopsina-2, um canal de alga aberto pela luz, permitiu aos pesquisadores fazer os neurônios dispararem com luz, com precisão de milissegundos.",
+   "source": {
+    "citation": "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268.",
+    "doi": "10.1038/nn1525",
+    "pmid": 16116447
+   }
+  },
+  "bacteriorhodopsin_red_brines": {
+   "statement": "Salmouras com mais de 30% de sal total, em lagos salgados e nos tanques de cristalização das salinas, onde o sal é obtido pela evaporação da água do mar, costumam ser coloridas de vermelho por densas comunidades de micróbios que adoram sal. Os mais importantes são as arqueias da classe Halobacteria, que contêm carotenoides de bacteriorruberina, além de bacteriorrodopsina e outros pigmentos de retinal; algas Dunaliella e bactérias Salinibacter também contribuem.",
+   "source": {
+    "citation": "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110.",
+    "doi": "10.1016/bs.aambs.2020.07.003",
+    "pmid": 32948267
+   }
+  },
   "bacteriorhodopsin_retinal": {
    "statement": "No intermediário L do fotociclo, o retinal 13-cis fotoisomerizado continua ligado, por meio de uma molécula de água, ao aceptor de prótons Asp85; as estruturas dos mesmos cristais antes e depois da iluminação foram refinadas a 1,53-1,73 Å.",
    "source": {
@@ -166,6 +233,14 @@
     "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
     "doi": "10.1006/jmbi.1999.3027",
     "pmid": 10452895
+   }
+  },
+  "bacteriorhodopsin_visual_pigment": {
+   "statement": "A membrana púrpura de Halobacterium halobium contém uma única proteína, a bacteriorrodopsina, muito parecida com os pigmentos visuais dos animais. Células privadas de alimento ou de oxigênio que a contêm criam e mantêm um gradiente de prótons através da membrana celular enquanto estiverem iluminadas.",
+   "source": {
+    "citation": "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857.",
+    "doi": "10.1073/pnas.70.10.2853",
+    "pmid": 4517939
    }
   }
  },
@@ -194,28 +269,28 @@
    "view": "side",
    "lod": 0,
    "title": "Três bombas numa membrana",
-   "text": "Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços."
+   "text": "Vista de lado na sua membrana, com o citoplasma em cima: três cópias de bacteriorrodopsina ficam lado a lado. Cada uma é formada por sete {helices} que atravessam a membrana, ligadas por {cytoplasmic-loops} em cima e {outer-loops} embaixo. Na célula viva, os lipídios da membrana, que não aparecem aqui, preenchem os espaços, e Halobacterium junta muitos desses grupos de três em placas de membrana púrpura."
   },
   {
    "id": "retinal-catches-light",
    "view": "retinal-slice",
    "lod": 0,
    "title": "O retinal capta a luz",
-   "text": "Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis."
+   "text": "Num corte pelo meio da membrana, cada anel de sete hélices envolve um {retinal}, a mesma molécula que capta a luz nos nossos olhos. Ele está ligado à {lysine}. Quando absorve um fóton, o retinal se dobra numa ligação dupla, passando de todo-trans para 13-cis. Essa única mudança de forma é o jeito como a energia da luz entra na bomba."
   },
   {
    "id": "proton-path",
    "view": "pump-slice",
    "lod": 0,
    "title": "Um próton para fora",
-   "text": "No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula."
+   "text": "No corte por uma bomba, o caminho vai de cima para baixo. Ao se dobrar, o retinal passa o próton da ligação entre a {lysine} e o retinal para o {asp85}, e dali ele sai para o exterior. Depois o {asp96} dá à ligação um próton novo, vindo do citoplasma. Cada volta deste ciclo leva um próton para fora da célula, e o retinal volta a se endireitar, então a bomba continua funcionando enquanto houver luz sobre ela."
   },
   {
    "id": "light-to-atp",
    "view": "top",
    "lod": 0,
    "title": "Da luz ao ATP",
-   "text": "Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro.",
+   "text": "Vistas do citoplasma, as três cópias se agrupam, com suas {cytoplasmic-loops} voltadas para você. Bombear prótons para fora deixa a célula com mais prótons fora do que dentro: uma reserva de energia que a célula pode usar quando não tem oxigênio para respirar.",
    "predict": {
     "question": "Halobacterium usa a bacteriorrodopsina para obter energia da luz. Como essa luz acaba virando ATP?",
     "options": [

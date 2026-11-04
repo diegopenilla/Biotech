@@ -9,7 +9,7 @@
  "id": "green-fluorescent-protein",
  "number": 212,
  "title": "Protéine fluorescente verte",
- "subtitle": "La protéine de méduse qui brille en vert, devenue un marqueur pour observer le vivant",
+ "subtitle": "La protéine de méduse qui brille en vert, aujourd’hui utilisée pour observer les protéines dans les cellules vivantes",
  "types": [
   {
    "id": "protein-structure",
@@ -20,7 +20,32 @@
    "label": "Biotechnologie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Touchez la méduse Aequorea victoria et le bord de son ombrelle s’illumine en vert. Deux protéines travaillent ensemble pour produire cette lumière : l’aequorine et la GFP. Les biologistes ont emprunté le gène de la GFP, qui éclaire aujourd’hui les protéines et les cellules qu’ils veulent suivre.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "glowing-tag",
+    "text": "Munies du gène de la GFP, des bactéries et des vers nématodes ont fabriqué de la GFP lumineuse sans aucun autre ingrédient de la méduse. Le gène peut donc être accolé à un autre pour montrer, dans un animal vivant, où va cette protéine.",
+    "facts": [
+     "gfp_marker"
+    ]
+   },
+   {
+    "id": "many-colours",
+    "text": "Changer un seul acide aminé dans la partie qui brille a rendu la GFP bleue. En mélangeant plusieurs couleurs, des biologistes ont peint des neurones voisins d’un cerveau de souris en environ 90 teintes, pour suivre leur câblage.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cette protéine lumineuse de méduse a valu le prix Nobel de chimie 2008.",
   "fact": "gfp_nobel"
@@ -115,6 +140,22 @@
   }
  ],
  "facts": {
+  "gfp_blue_variant": {
+   "statement": "La formation du chromophore de la GFP exige de l’oxygène moléculaire, mais ni enzyme ni cofacteur. Parmi les mutants criblés pour des couleurs modifiées, le plus frappant émettait une fluorescence bleue : il portait une histidine à la place de la tyrosine 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "Chez les souris Brainbow, chaque neurone produit un mélange aléatoire de trois protéines fluorescentes ou plus, si bien que des cellules voisines prennent des couleurs différentes ; dans un petit volume du cervelet, des centaines d’axones voisins ont été suivis en environ 90 couleurs.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
   "gfp_chromophore": {
    "value": 1,
    "unit": "count",
@@ -124,6 +165,22 @@
     "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
     "doi": "10.1126/science.273.5280.1392",
     "pmid": 8703075
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "La méduse Aequorea victoria émet une lumière verdâtre (maximum à 508 nm) quand elle est stimulée électriquement ou mécaniquement. La lumière vient de cellules productrices de lumière le long du bord de son ombrelle et dépend de deux protéines qui travaillent ensemble : l’aequorine et la protéine fluorescente verte.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "L’ADNc de la GFP d’Aequorea produit une protéine fluorescente quand il est exprimé chez des bactéries (Escherichia coli) ou chez un ver nématode (Caenorhabditis elegans). Aucun autre substrat ni cofacteur n’est nécessaire : la GFP peut donc servir à suivre l’expression des gènes et le trajet des protéines dans des organismes vivants.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
    }
   },
   "gfp_nobel": {
@@ -155,21 +212,21 @@
    "view": "side",
    "lod": 0,
    "title": "Une boîte avec une lumière dedans",
-   "text": "La GFP est une seule chaîne de 238 acides aminés. Onze brins s’enroulent en un {barrel}, en forme de boîte, et des boucles ferment ses deux bouts : le {top-cap} et le {bottom-cap}. À l’intérieur, cachée, se trouve la partie qui brille."
+   "text": "La GFP est une seule chaîne de 238 acides aminés. Onze brins s’enroulent en un {barrel}, en forme de boîte, et des boucles ferment ses deux bouts : le {top-cap} et le {bottom-cap}. À l’intérieur, cachée, se trouve la partie qui brille. La boîte emporte sa lumière avec elle : la GFP brille encore quand elle est accolée à une autre protéine."
   },
   {
    "id": "inside-the-can",
    "view": "barrel-slice",
    "lod": 0,
    "title": "Fait de ses propres acides aminés",
-   "text": "Ouverte, la boîte montre une {central-helix} qui remonte en son milieu. Le {chromophore} en son centre n’est pas une molécule à part : trois acides aminés de l’hélice elle-même se lient en un nouveau cycle et réagissent avec l’oxygène. Les parois du {barrel} le protègent, et sans elles il ne brille pas."
+   "text": "Ouverte, la boîte montre une {central-helix} qui remonte en son milieu. Le {chromophore} en son centre n’est pas une molécule à part : trois acides aminés de l’hélice elle-même se lient en un nouveau cycle et réagissent avec l’oxygène. Il ne faut aucune enzyme de la méduse, seulement de l’oxygène : c’est pourquoi la GFP peut s’allumer chez d’autres êtres vivants. Les parois du {barrel} le protègent, et sans elles il ne brille pas."
   },
   {
    "id": "light-needs-light",
    "view": "cross-slice",
    "lod": 0,
    "title": "Une lumière qui a besoin de lumière",
-   "text": "En coupe transversale, les brins du {barrel} forment un anneau fermé autour de l’{central-helix}. Le {chromophore} est enfoui au centre, hors d’atteinte de l’eau qui entoure la protéine.",
+   "text": "En coupe transversale, les brins du {barrel} forment un anneau fermé autour de l’{central-helix}. Le {chromophore} est enfoui au centre, hors d’atteinte de l’eau qui entoure la protéine. Voilà pourquoi toute la boîte est nécessaire : la partie qui brille ne fonctionne que de l’intérieur.",
    "predict": {
     "question": "Vous mettez de la GFP pure dans un tube à essai, enfermé dans une pièce totalement noire. Que voyez-vous ?",
     "options": [
@@ -188,7 +245,7 @@
    "view": "side",
    "lod": 0,
    "title": "Un marqueur pour n’importe quelle protéine",
-   "text": "Comme le {chromophore} se forme tout seul, le gène de la GFP fonctionne chez les bactéries, les vers, les plantes et les humains. Accolé à un autre gène, il fait briller en vert la protéine correspondante, et les biologistes peuvent suivre où elle va dans une cellule vivante."
+   "text": "Comme le {chromophore} se forme tout seul, le gène de la GFP fonctionne chez les bactéries, les vers, les plantes et les humains. Accolé à un autre gène, il fait briller en vert la protéine correspondante, et les biologistes peuvent suivre où elle va dans une cellule vivante, et quand la cellule la fabrique."
   }
  ]
 }

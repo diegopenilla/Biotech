@@ -3,7 +3,29 @@
 
 id: firefly-luciferase
 title: "Firefly luciferase"
-subtitle: "The enzyme that turns a firefly's chemical fuel into light"
+subtitle: "The enzyme behind a firefly's mating flashes, now used to detect ATP"
+why:
+  lead:
+    text: >-
+      Fireflies flash to court one another. Different kinds flash in different
+      patterns, and in Photinus fireflies the females choose a mate by the
+      males' flashes. The glow is made in the lantern in the firefly's abdomen,
+      where luciferase uses ATP and oxygen to turn a fuel called luciferin into
+      light.
+    facts: [luciferase_courtship, luciferase_intermediate]
+  points:
+    - id: atp-test
+      text: >-
+        Every living cell holds ATP, so luciferase can reveal traces of life
+        and food. Food factories and hospitals test surfaces this way to check
+        cleaning, though in hospitals the method is not yet well standardized.
+      facts: [luciferase_food_hygiene, luciferase_hospital_hygiene]
+    - id: glowing-plants
+      text: >-
+        Joined to a gene switch, the luciferase gene makes light when the
+        switch is on, a sensitive way to watch genes at work. In 1986, tobacco
+        plants given the gene glowed when watered with luciferin.
+      facts: [luciferase_reporter, luciferase_glowing_plants]
 types: [bioluminescence, enzyme, biotechnology]
 wonder:
   text: "Measured in the test tube, about four of every ten luciferin molecules it uses give off a photon of light."
@@ -34,7 +56,8 @@ tour:
     text: >-
       Luciferase is one chain folded into a {n-domain} and a {c-domain}, joined
       by a short hinge. Between them, in a pocket of the large domain, sits
-      the fuel: here a {adenylate|mimic of luciferyl-AMP}.
+      the fuel: here a {adenylate|mimic of luciferyl-AMP}. That pocket is
+      where the firefly's fuel is turned into light.
   - id: two-steps
     view: active-site-slice
     lod: 0
@@ -43,7 +66,9 @@ tour:
       Cut open, the pocket shows the {adenylate} in place. First the enzyme
       uses ATP to join AMP to luciferin, making luciferyl-AMP. Then oxygen
       reacts with it, releasing CO₂ and AMP and leaving oxyluciferin in an
-      excited state, which gives off the light.
+      excited state, which gives off the light. Because the first step needs
+      ATP, there is light only where ATP is: that is what lets luciferase
+      detect it.
   - id: where-the-energy-comes-from
     view: side
     lod: 0

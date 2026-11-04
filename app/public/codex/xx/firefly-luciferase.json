@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.atp-test.text",
+   "why.points.glowing-plants.text",
    "wonder.text",
    "types.bioluminescence.label",
    "types.enzyme.label",
@@ -40,8 +43,13 @@
    "tour.where-the-energy-comes-from.predict.reveal",
    "tour.colour.title",
    "tour.colour.text",
+   "facts.luciferase_courtship.statement",
+   "facts.luciferase_food_hygiene.statement",
+   "facts.luciferase_glowing_plants.statement",
+   "facts.luciferase_hospital_hygiene.statement",
    "facts.luciferase_intermediate.statement",
    "facts.luciferase_quantum_yield.statement",
+   "facts.luciferase_reporter.statement",
    "related.aequorin.title",
    "related.green-fluorescent-protein.title",
    "related.atp-synthase.title"
@@ -50,7 +58,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "⦃Fíŕéflý lúçíféŕášé~~~~~~~~⦄",
- "subtitle": "⦃Ţhé éñzýmé ţháţ ţúŕñš á fíŕéflý'š çhémíçál fúél íñţó líghţ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé béhíñd á fíŕéflý'š máţíñg flášhéš, ñów úšéd ţó déţéçţ ÁŢP~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "bioluminescence",
@@ -65,7 +73,33 @@
    "label": "⦃Bíóţéçhñólógý~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Fíŕéflíéš flášh ţó çóúŕţ óñé áñóţhéŕ. Dífféŕéñţ kíñdš flášh íñ dífféŕéñţ páţţéŕñš, áñd íñ Phóţíñúš fíŕéflíéš ţhé fémáléš çhóóšé á máţé bý ţhé máléš' flášhéš. Ţhé glów íš mádé íñ ţhé láñţéŕñ íñ ţhé fíŕéflý'š ábdóméñ, whéŕé lúçíféŕášé úšéš ÁŢP áñd óxýgéñ ţó ţúŕñ á fúél çálléd lúçíféŕíñ íñţó líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "⦃Évéŕý lívíñg çéll hóldš ÁŢP, šó lúçíféŕášé çáñ ŕévéál ţŕáçéš óf lífé áñd fóód. Fóód fáçţóŕíéš áñd hóšpíţálš ţéšţ šúŕfáçéš ţhíš wáý ţó çhéçk çléáñíñg, ţhóúgh íñ hóšpíţálš ţhé méţhód íš ñóţ ýéţ wéll šţáñdáŕdízéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "⦃Jóíñéd ţó á géñé šwíţçh, ţhé lúçíféŕášé géñé mákéš líghţ whéñ ţhé šwíţçh íš óñ, á šéñšíţívé wáý ţó wáţçh géñéš áţ wóŕk. Íñ 1986, ţóbáççó pláñţš gívéñ ţhé géñé glówéd whéñ wáţéŕéd wíţh lúçíféŕíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Méášúŕéd íñ ţhé ţéšţ ţúbé, ábóúţ fóúŕ óf évéŕý ţéñ lúçíféŕíñ móléçúléš íţ úšéš gívé óff á phóţóñ óf líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "luciferase_quantum_yield"
@@ -152,6 +186,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "⦃Fíŕéflý flášhéš áŕé çóúŕţšhíp šígñálš ţháţ dífféŕ béţwééñ špéçíéš; íñ Phóţíñúš fíŕéflíéš, fémáléš çhóóšé ţhéíŕ máţéš óñ ţhé bášíš óf ţhé máléš' flášh šígñálš. Ţhé šígñálš hávé bééñ šhápéd bóţh bý máţé çhóíçé áñd bý pŕédáţóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "⦃ÁŢP íš fóúñd íñ áñímálš, pláñţš áñd míçŕóóŕgáñíšmš, áñd ŕápíd ÁŢP hýgíéñé ţéšţš áŕé úšéd íñ ţhé fóód íñdúšţŕý ţó çhéçk ţháţ šúŕfáçéš hávé bééñ çléáñéd. Á ñéwéŕ véŕšíóñ óf ţhé ţéšţ, búílţ óñ ţhé lúçíféŕíñ–lúçíféŕášé ŕéáçţíóñ, álšó déţéçţš ÁDP áñd ÁMP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "⦃Ţhé fíŕéflý lúçíféŕášé géñé wáš úšéd áš á ŕépóŕţéŕ íñ pláñţ çéllš áñd íñ ţŕáñšgéñíç ţóbáççó pláñţš; líghţ wáš déţéçţéd fŕóm whólé ţŕáñšgéñíç pláñţš wáţéŕéd wíţh lúçíféŕíñ, íñ léávéš, šţémš áñd ŕóóţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "⦃Ţéšţš ţháţ déţéçţ ÁŢP bý bíólúmíñéšçéñçé, áš á šígñ óf míçŕóbíál çóñţámíñáţíóñ, áŕé íñçŕéášíñglý úšéd ţó çhéçk ţhé çléáñlíñéšš óf hóšpíţál šúŕfáçéš; ţhéý áŕé qúíçk áñd óbjéçţívé búţ šţíll póóŕlý šţáñdáŕdízéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -170,6 +236,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "⦃Ţhé fíŕéflý (Phóţíñúš pýŕálíš) lúçíféŕášé géñé, púţ íñţó móñkéý çéllš, mádé áçţívé lúçíféŕášé; méášúŕíñg lúçíféŕášé gívéš á ŕápíd, íñéxpéñšívé wáý ţó fóllów á pŕómóţéŕ'š áçţívíţý, éšţímáţéd áš 30 ţó 1,000 ţíméš móŕé šéñšíţívé ţháñ méášúŕíñg ţhé çhlóŕámphéñíçól áçéţýlţŕáñšféŕášé (ÇÁŢ) ŕépóŕţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -194,14 +268,14 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó dómáíñš áñd á híñgé~~~~~~~~~~⦄",
-   "text": "⦃Lúçíféŕášé íš óñé çháíñ fóldéd íñţó á {n-domain} áñd á {c-domain}, jóíñéd bý á šhóŕţ híñgé. Béţwééñ ţhém, íñ á póçkéţ óf ţhé láŕgé dómáíñ, šíţš ţhé fúél: héŕé á {adenylate|mímíç óf lúçíféŕýl-ÁMP}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Lúçíféŕášé íš óñé çháíñ fóldéd íñţó á {n-domain} áñd á {c-domain}, jóíñéd bý á šhóŕţ híñgé. Béţwééñ ţhém, íñ á póçkéţ óf ţhé láŕgé dómáíñ, šíţš ţhé fúél: héŕé á {adenylate|mímíç óf lúçíféŕýl-ÁMP}. Ţháţ póçkéţ íš whéŕé ţhé fíŕéflý'š fúél íš ţúŕñéd íñţó líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "⦃Fúél íñ ţwó šţépš~~~~~~~⦄",
-   "text": "⦃Çúţ ópéñ, ţhé póçkéţ šhówš ţhé {adenylate} íñ pláçé. Fíŕšţ ţhé éñzýmé úšéš ÁŢP ţó jóíñ ÁMP ţó lúçíféŕíñ, mákíñg lúçíféŕýl-ÁMP. Ţhéñ óxýgéñ ŕéáçţš wíţh íţ, ŕéléášíñg ÇÓ₂ áñd ÁMP áñd léávíñg óxýlúçíféŕíñ íñ áñ éxçíţéd šţáţé, whíçh gívéš óff ţhé líghţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ ópéñ, ţhé póçkéţ šhówš ţhé {adenylate} íñ pláçé. Fíŕšţ ţhé éñzýmé úšéš ÁŢP ţó jóíñ ÁMP ţó lúçíféŕíñ, mákíñg lúçíféŕýl-ÁMP. Ţhéñ óxýgéñ ŕéáçţš wíţh íţ, ŕéléášíñg ÇÓ₂ áñd ÁMP áñd léávíñg óxýlúçíféŕíñ íñ áñ éxçíţéd šţáţé, whíçh gívéš óff ţhé líghţ. Béçáúšé ţhé fíŕšţ šţép ñéédš ÁŢP, ţhéŕé íš líghţ óñlý whéŕé ÁŢP íš: ţháţ íš wháţ léţš lúçíféŕášé déţéçţ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "where-the-energy-comes-from",

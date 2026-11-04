@@ -9,7 +9,7 @@
  "id": "bacteriorhodopsin",
  "number": 211,
  "title": "Bactériorhodopsine",
- "subtitle": "Une pompe actionnée par la lumière qui expulse des protons d’une archée amie du sel",
+ "subtitle": "La pompe qui permet à un microbe ami du sel de vivre de lumière quand l’oxygène manque",
  "types": [
   {
    "id": "membrane",
@@ -24,7 +24,34 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Halobacterium salinarum, une archée amie du sel, vit dans des saumures bien plus salées que la mer. Quand l’oxygène manque, elle remplit des plaques de sa membrane de bactériorhodopsine. Chaque copie utilise la lumière, captée par un pigment très proche de celui de nos yeux, pour pomper des protons hors de la cellule ; la cellule transforme cette poussée en ATP, sa monnaie d’énergie.",
+   "facts": [
+    "bacteriorhodopsin_light_atp",
+    "bacteriorhodopsin_visual_pigment",
+    "bacteriorhodopsin_red_brines"
+   ]
+  },
+  "points": [
+   {
+    "id": "red-brines",
+    "text": "Là où l’on fait sécher l’eau de mer dans des bassins pour produire du sel, les bassins les plus salés virent souvent au rouge. Les archées amies du sel comme Halobacterium aident à les colorer, avec des pigments rouges appelés caroténoïdes et avec la bactériorhodopsine pourpre.",
+    "facts": [
+     "bacteriorhodopsin_red_brines"
+    ]
+   },
+   {
+    "id": "light-switches",
+    "text": "Ses cousines permettent aux scientifiques de contrôler des cellules nerveuses par la lumière. Placés dans ces cellules, un canal ouvert par la lumière, venu d’une algue verte, les fait décharger, et une pompe à protons d’une autre archée les réduit au silence.",
+    "facts": [
+     "bacteriorhodopsin_microbial_rhodopsins",
+     "bacteriorhodopsin_optogenetics_on",
+     "bacteriorhodopsin_optogenetics_off"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ses sept hélices, qui traversent la membrane, ont été vues pour la première fois en 1975, sur une carte 3D obtenue par microscopie électronique.",
   "fact": "bacteriorhodopsin_seven_helices"
@@ -141,6 +168,46 @@
   }
  ],
  "facts": {
+  "bacteriorhodopsin_light_atp": {
+   "statement": "Halobacterium halobium cultivée avec peu d’oxygène transforme une partie de sa membrane cellulaire en membrane pourpre, qui contient la bactériorhodopsine. Sans oxygène, la lumière rétablit l’ATP des cellules : la membrane pourpre fonctionne comme une pompe à protons actionnée par la lumière, et les cellules utilisent le gradient de protons obtenu pour fabriquer de l’ATP.",
+   "source": {
+    "citation": "Danon A, Stoeckenius W (1974) Photophosphorylation in Halobacterium halobium. PNAS 71:1234–1238.",
+    "doi": "10.1073/pnas.71.4.1234",
+    "pmid": 4524635
+   }
+  },
+  "bacteriorhodopsin_microbial_rhodopsins": {
+   "statement": "Les rhodopsines de type microbien se trouvent chez les archées, les bactéries et les eucaryotes. Parmi elles figurent la bactériorhodopsine, une pompe à protons actionnée par la lumière, et la channelrhodopsine-2 de l’algue verte Chlamydomonas reinhardtii, un canal à cations ouvert directement par la lumière.",
+   "source": {
+    "citation": "Nagel G, Szellas T, Huhn W, Kateriya S, Adeishvili N, Berthold P, Ollig D, Hegemann P, Bamberg E (2003) Channelrhodopsin-2, a directly light-gated cation-selective membrane channel. PNAS 100:13940–13945.",
+    "doi": "10.1073/pnas.1936192100",
+    "pmid": 14615590
+   }
+  },
+  "bacteriorhodopsin_optogenetics_off": {
+   "statement": "L’archaerhodopsine-3, une pompe à protons sortante actionnée par la lumière, issue d’Halorubrum sodomense, a réduit au silence presque toute l’activité des neurones du cortex de souris éveillées éclairées en lumière jaune.",
+   "source": {
+    "citation": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES (2010) High-performance genetically targetable optical neural silencing by light-driven proton pumps. Nature 463:98–102.",
+    "doi": "10.1038/nature08652",
+    "pmid": 20054397
+   }
+  },
+  "bacteriorhodopsin_optogenetics_on": {
+   "statement": "Introduite dans des neurones de mammifère, la channelrhodopsine-2, un canal d’algue ouvert par la lumière, a permis aux chercheurs de faire décharger ces neurones par la lumière, avec une précision de l’ordre de la milliseconde.",
+   "source": {
+    "citation": "Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K (2005) Millisecond-timescale, genetically targeted optical control of neural activity. Nat Neurosci 8:1263–1268.",
+    "doi": "10.1038/nn1525",
+    "pmid": 16116447
+   }
+  },
+  "bacteriorhodopsin_red_brines": {
+   "statement": "Les saumures à plus de 30 % de sel total, dans les lacs salés et dans les bassins de cristallisation des marais salants où l’on produit le sel en évaporant l’eau de mer, sont souvent colorées en rouge par des communautés denses de microbes amis du sel. Les plus importants sont les archées de la classe des Halobacteria, qui contiennent des caroténoïdes (bactériorubérine) ainsi que de la bactériorhodopsine et d’autres pigments à rétinal ; les algues Dunaliella et les bactéries Salinibacter y contribuent aussi.",
+   "source": {
+    "citation": "Oren A (2020) The microbiology of red brines. Adv Appl Microbiol 113:57–110.",
+    "doi": "10.1016/bs.aambs.2020.07.003",
+    "pmid": 32948267
+   }
+  },
   "bacteriorhodopsin_retinal": {
    "statement": "Dans l’intermédiaire L du photocycle, le rétinal 13-cis photo-isomérisé reste relié, par une molécule d’eau liée, à l’accepteur de protons Asp85 ; les structures des mêmes cristaux avant et après illumination ont été affinées à 1,53-1,73 Å.",
    "source": {
@@ -166,6 +233,14 @@
     "citation": "Luecke H, Schobert B, Richter HT, Cartailler JP, Lanyi JK (1999) Structure of bacteriorhodopsin at 1.55 Å resolution. J Mol Biol 291:899–911.",
     "doi": "10.1006/jmbi.1999.3027",
     "pmid": 10452895
+   }
+  },
+  "bacteriorhodopsin_visual_pigment": {
+   "statement": "La membrane pourpre d’Halobacterium halobium ne contient qu’une seule protéine, la bactériorhodopsine, très proche des pigments visuels des animaux. Les cellules affamées ou privées d’oxygène qui la contiennent créent et maintiennent un gradient de protons à travers la membrane cellulaire tant qu’elles sont éclairées.",
+   "source": {
+    "citation": "Oesterhelt D, Stoeckenius W (1973) Functions of a new photoreceptor membrane. PNAS 70:2853–2857.",
+    "doi": "10.1073/pnas.70.10.2853",
+    "pmid": 4517939
    }
   }
  },
@@ -194,28 +269,28 @@
    "view": "side",
    "lod": 0,
    "title": "Trois pompes dans une membrane",
-   "text": "Vue par la tranche dans sa membrane, le cytoplasme en haut : trois copies de bactériorhodopsine sont côte à côte. Chacune est faite de sept {helices} qui traversent la membrane, reliées par des {cytoplasmic-loops} en haut et des {outer-loops} en bas. Dans la cellule vivante, les lipides de la membrane, non montrés ici, comblent les espaces."
+   "text": "Vue par la tranche dans sa membrane, le cytoplasme en haut : trois copies de bactériorhodopsine sont côte à côte. Chacune est faite de sept {helices} qui traversent la membrane, reliées par des {cytoplasmic-loops} en haut et des {outer-loops} en bas. Dans la cellule vivante, les lipides de la membrane, non montrés ici, comblent les espaces, et Halobacterium rassemble beaucoup de ces groupes de trois en plaques de membrane pourpre."
   },
   {
    "id": "retinal-catches-light",
    "view": "retinal-slice",
    "lod": 0,
    "title": "Le rétinal capte la lumière",
-   "text": "En coupe au milieu de la membrane, chaque anneau de sept hélices entoure un {retinal}, la même molécule qui capte la lumière dans nos yeux. Il est lié à la {lysine}. Quand il absorbe un photon, le rétinal se plie au niveau d’une double liaison, passant de tout-trans à 13-cis."
+   "text": "En coupe au milieu de la membrane, chaque anneau de sept hélices entoure un {retinal}, la même molécule qui capte la lumière dans nos yeux. Il est lié à la {lysine}. Quand il absorbe un photon, le rétinal se plie au niveau d’une double liaison, passant de tout-trans à 13-cis. Ce seul changement de forme est la porte d’entrée de l’énergie de la lumière dans la pompe."
   },
   {
    "id": "proton-path",
    "view": "pump-slice",
    "lod": 0,
    "title": "Un proton dehors",
-   "text": "Dans la coupe à travers une pompe, le trajet va de haut en bas. En se pliant, le rétinal cède le proton de la liaison entre la {lysine} et le rétinal à l’{asp85}, d’où il passe à l’extérieur. Puis l’{asp96} redonne à la liaison un proton, pris dans le cytoplasme. Chaque tour de ce cycle fait sortir un proton de la cellule."
+   "text": "Dans la coupe à travers une pompe, le trajet va de haut en bas. En se pliant, le rétinal cède le proton de la liaison entre la {lysine} et le rétinal à l’{asp85}, d’où il passe à l’extérieur. Puis l’{asp96} redonne à la liaison un proton, pris dans le cytoplasme. Chaque tour de ce cycle fait sortir un proton de la cellule, puis le rétinal se redresse, si bien que la pompe continue de fonctionner tant que la lumière l’éclaire."
   },
   {
    "id": "light-to-atp",
    "view": "top",
    "lod": 0,
    "title": "De la lumière à l’ATP",
-   "text": "Vues depuis le cytoplasme, les trois copies se serrent, leurs {cytoplasmic-loops} tournées vers vous. En pompant des protons vers l’extérieur, la cellule se retrouve avec plus de protons dehors que dedans.",
+   "text": "Vues depuis le cytoplasme, les trois copies se serrent, leurs {cytoplasmic-loops} tournées vers vous. En pompant des protons vers l’extérieur, la cellule se retrouve avec plus de protons dehors que dedans : une réserve d’énergie où elle peut puiser quand elle n’a pas d’oxygène pour respirer.",
    "predict": {
     "question": "Halobacterium utilise la bactériorhodopsine pour tirer de l’énergie de la lumière. Comment cette lumière finit-elle en ATP ?",
     "options": [

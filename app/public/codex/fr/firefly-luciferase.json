@@ -9,7 +9,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "Luciférase de luciole",
- "subtitle": "L’enzyme qui transforme le carburant chimique de la luciole en lumière",
+ "subtitle": "L’enzyme derrière les signaux de séduction des lucioles, aujourd’hui utilisée pour détecter l’ATP",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotechnologie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les lucioles clignotent pour se faire la cour. Les différentes espèces clignotent selon des rythmes différents, et chez les lucioles Photinus, les femelles choisissent un partenaire d’après les éclairs des mâles. La lueur est produite dans la lanterne de l’abdomen de la luciole, où la luciférase utilise l’ATP et l’oxygène pour transformer en lumière un carburant appelé luciférine.",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "Toute cellule vivante contient de l’ATP : la luciférase peut donc révéler des traces de vie et d’aliments. Usines alimentaires et hôpitaux testent ainsi des surfaces pour vérifier le nettoyage, même si, à l’hôpital, la méthode n’est pas encore bien standardisée.",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "Accolé à un interrupteur génétique, le gène de la luciférase produit de la lumière quand l’interrupteur est allumé : une façon sensible de voir les gènes à l’œuvre. En 1986, des plants de tabac porteurs du gène ont brillé une fois arrosés de luciférine.",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Mesuré en tube à essai, environ quatre molécules de luciférine sur dix qu’elle utilise émettent un photon de lumière.",
   "fact": "luciferase_quantum_yield"
@@ -111,6 +137,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "Les éclairs des lucioles sont des signaux de cour qui diffèrent selon les espèces ; chez les lucioles Photinus, les femelles choisissent leurs partenaires d’après les signaux lumineux des mâles. Ces signaux ont été façonnés à la fois par le choix du partenaire et par les prédateurs.",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "L’ATP est présent chez les animaux, les plantes et les micro-organismes, et des tests rapides d’ATP sont utilisés dans l’industrie alimentaire pour vérifier que les surfaces ont été nettoyées. Une version plus récente du test, fondée sur la réaction luciférine-luciférase, détecte aussi l’ADP et l’AMP.",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "Le gène de la luciférase de luciole a servi de gène rapporteur dans des cellules végétales et dans des plants de tabac transgéniques ; de la lumière a été détectée sur des plants transgéniques entiers arrosés de luciférine, dans les feuilles, les tiges et les racines.",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "Les tests qui détectent l’ATP par bioluminescence, comme signe de contamination microbienne, sont de plus en plus utilisés pour vérifier la propreté des surfaces à l’hôpital ; ils sont rapides et objectifs, mais encore mal standardisés.",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -129,6 +187,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "Le gène de la luciférase de la luciole Photinus pyralis, introduit dans des cellules de singe, a produit une luciférase active ; doser la luciférase offre un moyen rapide et peu coûteux de suivre l’activité d’un promoteur, estimé de 30 à 1000 fois plus sensible que le dosage du gène rapporteur de la chloramphénicol acétyltransférase (CAT).",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -153,14 +219,14 @@
    "view": "side",
    "lod": 0,
    "title": "Deux domaines et une charnière",
-   "text": "La luciférase est une chaîne repliée en un {n-domain} et un {c-domain}, reliés par une courte charnière. Entre eux, dans une poche du grand domaine, se trouve le carburant : ici, une {adenylate|imitation de luciféryl-AMP}."
+   "text": "La luciférase est une chaîne repliée en un {n-domain} et un {c-domain}, reliés par une courte charnière. Entre eux, dans une poche du grand domaine, se trouve le carburant : ici, une {adenylate|imitation de luciféryl-AMP}. C’est dans cette poche que le carburant de la luciole devient lumière."
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "Le carburant en deux étapes",
-   "text": "En coupe, la poche montre l’{adenylate} en place. D’abord l’enzyme utilise l’ATP pour lier l’AMP à la luciférine, ce qui donne du luciféryl-AMP. Puis l’oxygène réagit avec lui, libérant du CO₂ et de l’AMP et laissant de l’oxyluciférine dans un état excité, qui émet la lumière."
+   "text": "En coupe, la poche montre l’{adenylate} en place. D’abord l’enzyme utilise l’ATP pour lier l’AMP à la luciférine, ce qui donne du luciféryl-AMP. Puis l’oxygène réagit avec lui, libérant du CO₂ et de l’AMP et laissant de l’oxyluciférine dans un état excité, qui émet la lumière. Comme la première étape a besoin d’ATP, il n’y a de lumière que là où il y a de l’ATP : c’est ce qui permet à la luciférase de le détecter."
   },
   {
    "id": "where-the-energy-comes-from",

@@ -9,7 +9,7 @@
  "id": "firefly-luciferase",
  "number": 214,
  "title": "Glühwürmchen-Luciferase",
- "subtitle": "Das Enzym, das den chemischen Brennstoff eines Glühwürmchens in Licht verwandelt",
+ "subtitle": "Das Enzym hinter den Balzsignalen der Glühwürmchen – heute genutzt, um ATP nachzuweisen",
  "types": [
   {
    "id": "bioluminescence",
@@ -24,7 +24,33 @@
    "label": "Biotechnologie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Glühwürmchen blinken, um einander zu umwerben. Verschiedene Arten blinken in verschiedenen Mustern, und bei Photinus-Glühwürmchen wählen die Weibchen ihren Partner nach den Blitzen der Männchen. Das Leuchten entsteht in der Laterne im Hinterleib, wo Luciferase mit ATP und Sauerstoff einen Brennstoff namens Luciferin in Licht verwandelt.",
+   "facts": [
+    "luciferase_courtship",
+    "luciferase_intermediate"
+   ]
+  },
+  "points": [
+   {
+    "id": "atp-test",
+    "text": "Jede lebende Zelle enthält ATP, deshalb kann Luciferase Spuren von Leben und Essensresten verraten. Lebensmittelbetriebe und Krankenhäuser prüfen so Oberflächen auf Sauberkeit, auch wenn die Methode in Krankenhäusern noch nicht gut standardisiert ist.",
+    "facts": [
+     "luciferase_food_hygiene",
+     "luciferase_hospital_hygiene"
+    ]
+   },
+   {
+    "id": "glowing-plants",
+    "text": "An einen Genschalter gekoppelt, erzeugt das Luciferase-Gen Licht, wenn der Schalter an ist – ein empfindlicher Weg, Gene bei der Arbeit zu beobachten. 1986 leuchteten Tabakpflanzen mit dem Gen, als man sie mit Luciferin goss.",
+    "facts": [
+     "luciferase_reporter",
+     "luciferase_glowing_plants"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Im Reagenzglas gemessen geben etwa vier von zehn Luciferin-Molekülen, die es umsetzt, ein Lichtphoton ab.",
   "fact": "luciferase_quantum_yield"
@@ -111,6 +137,38 @@
   }
  ],
  "facts": {
+  "luciferase_courtship": {
+   "statement": "Die Blitze von Glühwürmchen sind Balzsignale, die sich von Art zu Art unterscheiden; bei Photinus-Glühwürmchen wählen die Weibchen ihre Partner anhand der Lichtsignale der Männchen. Die Signale wurden sowohl durch Partnerwahl als auch durch Fressfeinde geformt.",
+   "source": {
+    "citation": "Lewis SM, Cratsley CK (2008) Flash signal evolution, mate choice, and predation in fireflies. Annu Rev Entomol 53:293–321.",
+    "doi": "10.1146/annurev.ento.53.103106.093346",
+    "pmid": 17877452
+   }
+  },
+  "luciferase_food_hygiene": {
+   "statement": "ATP kommt in Tieren, Pflanzen und Mikroorganismen vor, und schnelle ATP-Hygienetests werden in der Lebensmittelindustrie genutzt, um zu prüfen, ob Oberflächen gereinigt wurden. Eine neuere Version des Tests, die auf der Luciferin-Luciferase-Reaktion beruht, erfasst auch ADP und AMP.",
+   "source": {
+    "citation": "Bakke M, Suzuki S (2018) Development of a novel hygiene monitoring system based on the detection of total adenylate (ATP+ADP+AMP). J Food Prot 81:729–737.",
+    "doi": "10.4315/0362-028X.JFP-17-432",
+    "pmid": 29611732
+   }
+  },
+  "luciferase_glowing_plants": {
+   "statement": "Das Luciferase-Gen von Glühwürmchen wurde als Reportergen in Pflanzenzellen und in transgenen Tabakpflanzen eingesetzt; Licht wurde von ganzen transgenen Pflanzen nachgewiesen, die mit Luciferin gegossen wurden, in Blättern, Stängeln und Wurzeln.",
+   "source": {
+    "citation": "Ow DW, Wood KV, DeLuca M, de Wet JR, Helinski DR, Howell SH (1986) Transient and stable expression of the firefly luciferase gene in plant cells and transgenic plants. Science 234:856–859.",
+    "doi": "10.1126/science.234.4778.856",
+    "pmid": 17758108
+   }
+  },
+  "luciferase_hospital_hygiene": {
+   "statement": "Tests, die ATP durch Biolumineszenz als Zeichen mikrobieller Verunreinigung nachweisen, werden zunehmend genutzt, um die Sauberkeit von Krankenhausoberflächen zu prüfen; sie sind schnell und objektiv, aber noch wenig standardisiert.",
+   "source": {
+    "citation": "Amodio E, Dino C (2014) Use of ATP bioluminescence for assessing the cleanliness of hospital surfaces: a review of the published literature (1990–2012). J Infect Public Health 7:92–98.",
+    "doi": "10.1016/j.jiph.2013.09.005",
+    "pmid": 24231159
+   }
+  },
   "luciferase_intermediate": {
    "value": 1,
    "unit": "count",
@@ -129,6 +187,14 @@
    "source": {
     "citation": "Ando Y, Niwa K, Yamada N, Enomoto T, Irie T, Kubota H, Ohmiya Y, Akiyama H (2008) Firefly bioluminescence quantum yield and colour change by pH-sensitive green emission. Nat Photonics 2:44–47.",
     "doi": "10.1038/nphoton.2007.251"
+   }
+  },
+  "luciferase_reporter": {
+   "statement": "Das Luciferase-Gen des Glühwürmchens Photinus pyralis, in Affenzellen eingebracht, erzeugte aktive Luciferase; die Messung der Luciferase ist ein schneller, preiswerter Weg, die Aktivität eines Promotors zu verfolgen, schätzungsweise 30- bis 1000-mal empfindlicher als die Messung des Reportergens Chloramphenicol-Acetyltransferase (CAT).",
+   "source": {
+    "citation": "de Wet JR, Wood KV, DeLuca M, Helinski DR, Subramani S (1987) Firefly luciferase gene: structure and expression in mammalian cells. Mol Cell Biol 7:725–737.",
+    "doi": "10.1128/mcb.7.2.725-737.1987",
+    "pmid": 3821727
    }
   }
  },
@@ -153,14 +219,14 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei Domänen und ein Gelenk",
-   "text": "Luciferase ist eine Kette, gefaltet zu einer {n-domain|großen Domäne} und einer {c-domain|kleinen Domäne}, verbunden durch ein kurzes Gelenk. Zwischen ihnen, in einer Tasche der großen Domäne, sitzt der Brennstoff: hier ein {adenylate|Imitat von Luciferyl-AMP}."
+   "text": "Luciferase ist eine Kette, gefaltet zu einer {n-domain|großen Domäne} und einer {c-domain|kleinen Domäne}, verbunden durch ein kurzes Gelenk. Zwischen ihnen, in einer Tasche der großen Domäne, sitzt der Brennstoff: hier ein {adenylate|Imitat von Luciferyl-AMP}. In dieser Tasche wird der Brennstoff des Glühwürmchens zu Licht."
   },
   {
    "id": "two-steps",
    "view": "active-site-slice",
    "lod": 0,
    "title": "Brennstoff in zwei Schritten",
-   "text": "Aufgeschnitten zeigt die Tasche das {adenylate} an seinem Platz. Zuerst verknüpft das Enzym mithilfe von ATP AMP mit Luciferin zu Luciferyl-AMP. Dann reagiert Sauerstoff damit, setzt CO₂ und AMP frei und hinterlässt Oxyluciferin in einem angeregten Zustand, das das Licht abgibt."
+   "text": "Aufgeschnitten zeigt die Tasche das {adenylate} an seinem Platz. Zuerst verknüpft das Enzym mithilfe von ATP AMP mit Luciferin zu Luciferyl-AMP. Dann reagiert Sauerstoff damit, setzt CO₂ und AMP frei und hinterlässt Oxyluciferin in einem angeregten Zustand, das das Licht abgibt. Weil der erste Schritt ATP braucht, gibt es nur dort Licht, wo ATP ist: Darum kann Luciferase es nachweisen."
   },
   {
    "id": "where-the-energy-comes-from",

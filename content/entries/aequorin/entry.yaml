@@ -3,7 +3,28 @@
 
 id: aequorin
 title: "Aequorin"
-subtitle: "The jellyfish protein that flashes blue when calcium arrives"
+subtitle: "The jellyfish protein that flashes when calcium arrives, used to see calcium inside cells"
+why:
+  lead:
+    text: >-
+      The jellyfish Aequorea victoria glows when it is touched, from a ring of
+      light-making cells around the edge of its bell. The light starts with
+      aequorin, a protein that holds its fuel ready and lets it react only when
+      calcium arrives. Its flash is blue; in the jellyfish, GFP turns it green.
+    facts: [gfp_jellyfish_light, aequorin_blue_flash, aequorin_coelenterazine]
+  points:
+    - id: calcium-meter
+      text: >-
+        Lighting only where calcium is, aequorin became a calcium meter.
+        Injected into fish eggs, it showed a burst of calcium when a sperm
+        arrived: the glow rose to some 10,000 times its resting level.
+      facts: [aequorin_calcium_assay, aequorin_egg_calcium]
+    - id: made-by-cells
+      text: >-
+        Cells can now be given the gene for aequorin and make it themselves.
+        With an address tag, it can be sent into the mitochondria to follow
+        calcium there, once its fuel, coelenterazine, is added.
+      facts: [aequorin_targeted]
 types: [bioluminescence, signaling, biotechnology]
 wonder:
   text: "Biologists put aequorin into cells as a calcium alarm: it flashes wherever calcium rises."
@@ -33,7 +54,8 @@ tour:
     text: >-
       {protein|Aequorin} is a small, round protein that holds its fuel,
       {coelenterazine}, already joined to a molecule of oxygen. Loaded like
-      this, it stays dark until calcium arrives.
+      this, it stays dark until calcium arrives, so any light it gives is a
+      sign that calcium is there.
   - id: fuel-in-the-core
     view: pocket-slice
     lod: 0
@@ -41,7 +63,8 @@ tour:
     text: >-
       Cut open, the {coelenterazine} lies in a pocket at the centre, lined with
       oily side chains and sealed off from the water outside. The helices of
-      {protein|aequorin} close around it on every side.
+      {protein|aequorin} close around it on every side, holding the fuel and
+      its oxygen steady so they wait without reacting.
   - id: calcium-trigger
     view: back
     lod: 0
