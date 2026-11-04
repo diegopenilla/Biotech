@@ -2,7 +2,7 @@
 
 > Working on this repo with an AI agent? Start with the project skill `.claude/skills/zoom-atlas/`: the setup, the rules and the workflows.
 
-A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (Campbell-aligned, AP/undergrad). Every structure is a **Codex Entry**: a naturalist's-notebook page.
+A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (aligned to AP Biology and NGSS). Every structure is a **Codex Entry**: a naturalist's-notebook page.
 - On the right, a living 3D specimen with handwritten leader labels and ink studies.
 - On the left, a ledger: entry №, live-word narrative, predict-then-reveal questions, cited measurements and parts.
 
@@ -97,7 +97,7 @@ Leader labels fit their margin column in this order:
 - **Completion slip.** Finishing a tour gives a 20-character code holding the entry, stops, right answers, parts found and the day, with no name. A teacher pastes codes into `?teacher=1` to read them; nothing leaves the device.
 - **Bilingual mode.** "Also show a second language" puts the second language's part names under the first, in the parts list, the leader labels and the live-word tooltips.
 - **How do we know?** Each entry's sources line opens a drawer: the experiment, what was measured on the model (and how), and every cited paper.
-- **Browse by course.** Contents groups entries by AP Biology unit, NGSS performance expectation or Campbell chapter (`content/curricula/`, tagged in `codex.yaml`).
+- **Browse by course.** Contents groups entries by AP Biology unit or NGSS performance expectation (`content/curricula/`, tagged in `codex.yaml`).
 - **Progress stays on the device** (`localStorage` `codex:v2`; `app/src/state/progress.ts`):
   - each part is validated separately;
   - unreadable data is backed up before anything overwrites it;

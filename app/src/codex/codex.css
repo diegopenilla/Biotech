@@ -2389,6 +2389,12 @@ a.entry-card:hover {
   color: var(--ink);
 }
 
+.contents-trademarks {
+  margin: 24px 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
 /* ---- how do we know? ---------------------------------------------------------- */
 
 .provenance {
@@ -2416,4 +2422,210 @@ a.entry-card:hover {
 
 .provenance ul {
   padding-inline-start: 18px;
+}
+
+/* ---- turning the page (codex/pageTurn.ts) ------------------------------------- */
+
+/*
+ * Another entry opens like the next leaf of a book. The names exist only during a turn.
+ * Forward: the right-hand page lifts at its outer edge and turns over the spine (rotating
+ * towards the reader until it stands edge-on), then its back, the new left-hand page,
+ * comes down on the left; the new right-hand page lies beneath, out of the leaf's shadow.
+ * Backward is the mirror image. Each half is one swing: the first accelerates and the
+ * second decelerates at the same rate, so the leaf never stops at the spine.
+ */
+html[data-turn] .topbar {
+  view-transition-name: atlas-head;
+}
+
+html[data-turn] .page-left {
+  view-transition-name: atlas-left;
+}
+
+html[data-turn] .page-right {
+  view-transition-name: atlas-right;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(atlas-head) {
+  animation-duration: 340ms;
+}
+
+::view-transition-old(atlas-left),
+::view-transition-new(atlas-left),
+::view-transition-old(atlas-right),
+::view-transition-new(atlas-right) {
+  animation: none;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+}
+
+/* The leaf: above the page it uncovers, with a soft shadow that turns with it. */
+html[data-turn="next"]::view-transition-old(atlas-right),
+html[data-turn="next"]::view-transition-new(atlas-left),
+html[data-turn="prev"]::view-transition-old(atlas-left),
+html[data-turn="prev"]::view-transition-new(atlas-right) {
+  z-index: 1;
+  box-shadow: 0 0 46px rgba(43, 33, 24, 0.28);
+}
+
+html[data-turn="next"]::view-transition-old(atlas-right) {
+  transform-origin: left center;
+  animation: leaf-lift-forward 360ms cubic-bezier(0.55, 0.05, 0.85, 0.45) both;
+}
+
+html[data-turn="next"]::view-transition-new(atlas-left) {
+  transform-origin: right center;
+  animation: leaf-land-forward 360ms cubic-bezier(0.15, 0.55, 0.45, 0.95) 360ms both;
+}
+
+html[data-turn="prev"]::view-transition-old(atlas-left) {
+  transform-origin: right center;
+  animation: leaf-lift-back 360ms cubic-bezier(0.55, 0.05, 0.85, 0.45) both;
+}
+
+html[data-turn="prev"]::view-transition-new(atlas-right) {
+  transform-origin: left center;
+  animation: leaf-land-back 360ms cubic-bezier(0.15, 0.55, 0.45, 0.95) 360ms both;
+}
+
+/* The page being uncovered comes out of the leaf's shadow; the one being covered falls into it. */
+html[data-turn="next"]::view-transition-new(atlas-right),
+html[data-turn="prev"]::view-transition-new(atlas-left) {
+  animation: leaf-uncover 720ms ease-out both;
+}
+
+html[data-turn="next"]::view-transition-old(atlas-left),
+html[data-turn="prev"]::view-transition-old(atlas-right) {
+  animation: leaf-cover 720ms ease-in both;
+}
+
+@keyframes leaf-lift-forward {
+  from {
+    transform: perspective(3000px) rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: perspective(3000px) rotateY(-90deg);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes leaf-land-forward {
+  from {
+    transform: perspective(3000px) rotateY(90deg);
+    filter: brightness(0.78);
+  }
+  to {
+    transform: perspective(3000px) rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes leaf-lift-back {
+  from {
+    transform: perspective(3000px) rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: perspective(3000px) rotateY(90deg);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes leaf-land-back {
+  from {
+    transform: perspective(3000px) rotateY(-90deg);
+    filter: brightness(0.78);
+  }
+  to {
+    transform: perspective(3000px) rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes leaf-uncover {
+  from {
+    filter: brightness(0.84);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+
+@keyframes leaf-cover {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(0.86);
+  }
+}
+
+/* Phones: the page is one sheet, bound at its left edge; forward it turns away, backward it comes back. */
+@media (max-width: 900px) {
+  html[data-turn]::view-transition-old(atlas-left),
+  html[data-turn]::view-transition-new(atlas-left),
+  html[data-turn]::view-transition-old(atlas-right),
+  html[data-turn]::view-transition-new(atlas-right) {
+    transform-origin: left center;
+    box-shadow: none;
+  }
+
+  html[data-turn="next"]::view-transition-old(atlas-left),
+  html[data-turn="next"]::view-transition-old(atlas-right) {
+    z-index: 1;
+    animation: leaf-lift-forward 520ms cubic-bezier(0.5, 0, 0.75, 0.4) both;
+  }
+
+  html[data-turn="next"]::view-transition-new(atlas-left),
+  html[data-turn="next"]::view-transition-new(atlas-right) {
+    z-index: 0;
+    animation: leaf-uncover 520ms ease-out both;
+  }
+
+  html[data-turn="prev"]::view-transition-new(atlas-left),
+  html[data-turn="prev"]::view-transition-new(atlas-right) {
+    z-index: 1;
+    animation: leaf-land-back 520ms cubic-bezier(0.25, 0.6, 0.5, 1) both;
+  }
+
+  html[data-turn="prev"]::view-transition-old(atlas-left),
+  html[data-turn="prev"]::view-transition-old(atlas-right) {
+    z-index: 0;
+    animation: leaf-cover 520ms ease-in both;
+  }
+}
+
+/* Reduced motion: no turning, the new page fades in over the old one. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-turn]::view-transition-old(atlas-left),
+  html[data-turn]::view-transition-old(atlas-right) {
+    z-index: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  html[data-turn]::view-transition-new(atlas-left),
+  html[data-turn]::view-transition-new(atlas-right) {
+    z-index: 1;
+    box-shadow: none;
+    animation: leaf-fade 200ms ease-out both;
+  }
+}
+
+@keyframes leaf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-life {
+    animation: none;
+  }
 }

@@ -252,6 +252,7 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
                 {!visible.length && !visibleUnits.length && (
                   <p className="empty">{t("contents.empty", { query: query.trim() })}</p>
                 )}
+                {!byUnits && <p className="contents-trademarks">{t("contents.trademarks")}</p>}
               </div>
             </div>
           </div>

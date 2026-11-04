@@ -260,6 +260,8 @@ function CameraRig(p: SceneProps) {
   const bottom = p.frame?.bottom ?? 0;
   const fitHeight = Math.max(size.height - top - bottom, size.height * 0.5);
   const shift = Math.round((bottom - top) / 2);
+  // The next page's specimen starts unplaced (turning to another entry remounts the scene).
+  useEffect(() => () => void (rig.placed = rig.flying = false), []);
 
   const desired = useMemo(
     () => (p.cam ? poseFromCam(p.cam) : presetPose(p.spec, fitAspect, FOV, fitHeight / size.height)),
