@@ -3,7 +3,35 @@
 
 id: adrenaline-receptor
 title: "Adrenaline receptor"
-subtitle: "The receptor that senses adrenaline outside a cell and switches on a G protein inside"
+subtitle: "The receptor that lets your cells feel adrenaline and pass the alarm inside"
+why:
+  lead:
+    text: >-
+      When you get a fright, your adrenal glands release adrenaline into your
+      blood. Your heart speeds up, your airways widen and sugar and fat flood
+      your blood, so your muscles get more fuel and oxygen. Cells feel the
+      adrenaline through receptors in their outer membrane, such as this one,
+      the β2 receptor, common in the airways.
+    facts: [adrenaline_receptor_fright, adrenaline_receptor_airways]
+  points:
+    - id: inhalers
+      text: >-
+        During an asthma attack the airways narrow. Reliever inhalers such as
+        salbutamol (albuterol in the US) switch this receptor on, which relaxes
+        the muscle around the airways and lets air through again.
+      facts: [adrenaline_receptor_albuterol, adrenaline_receptor_airways]
+    - id: beta-blockers
+      text: >-
+        Adrenaline has two kinds of receptor, alpha and beta, and beta
+        receptors mainly drive the heart. Medicines that block them, the beta
+        blockers, are among the most used heart medicines.
+      facts: [adrenaline_receptor_beta_blockers]
+    - id: nobel
+      text: >-
+        In 2011 Brian Kobilka's team caught this receptor in the act of passing
+        a signal into the cell: this crystal. In 2012 he and Robert Lefkowitz
+        shared the Nobel Prize in Chemistry.
+      facts: [adrenaline_receptor_nobel, b2ar_gs_complex]
 types: [signaling, membrane]
 wonder:
   text: "About a third of all medicines approved in the US act on receptors of this family, the G-protein-coupled receptors."
@@ -41,6 +69,7 @@ tour:
       its receptor, the {receptor}, switched on by an {agonist}, a lab-made
       stand-in for adrenaline. The receptor grips its partner, a G protein
       made of three subunits: {g-alpha-gtpase|Gα}, {g-beta} and {g-gamma}.
+      Gripping the G protein is how the receptor hands the alarm on.
     predict:
       question: "Adrenaline brings its message to a cell. Where does the adrenaline molecule end up?"
       options:
@@ -64,7 +93,8 @@ tour:
       outer surface. At its bottom, the last helix of {g-alpha-gtpase|Gα} pushes
       into a cavity that opened inside the receptor when one of its helices
       swung outward by 14 Å. Nothing passes through: a change of shape
-      carries the message across the membrane.
+      carries the message across the membrane, so adrenaline works without
+      ever entering the cell.
   - id: prying-it-open
     view: side
     lod: 0
@@ -74,6 +104,8 @@ tour:
       {g-alpha-gtpase}, opening the pocket where GDP sat: this crystal holds
       no nucleotide at all. In the cell, GTP moves in next, and Gα goes off to
       switch on adenylyl cyclase, the enzyme that makes the messenger cAMP.
+      cAMP then sets protein kinase A free, which carries the alarm on to the
+      cell's enzymes.
   - id: lab-add-ons
     view: side
     lod: 0
@@ -83,4 +115,4 @@ tour:
       {t4-lysozyme} is a small virus enzyme fused to the receptor's outer
       end, and the {nanobody} is a tiny llama antibody that held the G
       protein together. Both were added so that the complex would form
-      crystals.
+      crystals; in your cells the receptor works without them.

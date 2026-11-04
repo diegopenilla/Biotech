@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.smooth-muscle.text",
+   "why.points.heart-rhythm.text",
    "wonder.text",
    "types.signaling.label",
    "types.protein-structure.label",
@@ -39,7 +42,12 @@
    "tour.grabbing-a-target.predict.options.3",
    "tour.grabbing-a-target.predict.reveal",
    "facts.calmodulin_calcium.statement",
+   "facts.calmodulin_calcium_signals.statement",
+   "facts.calmodulin_heartbeat_calcium.statement",
+   "facts.calmodulin_infant_arrhythmia.statement",
    "facts.calmodulin_length.statement",
+   "facts.calmodulin_sensor.statement",
+   "facts.calmodulin_smooth_muscle.statement",
    "facts.calmodulin_three_genes.statement",
    "related.protein-kinase-a.title",
    "related.adrenaline-receptor.title",
@@ -49,7 +57,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "⦃Çálmódúlíñ~~~~⦄",
- "subtitle": "⦃Ţhé çálçíúm šéñšóŕ ţháţ šwíţçhéš óţhéŕ pŕóţéíñš óñ~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ ŕéádš çálçíúm šígñálš áñd šwíţçhéš óţhéŕ pŕóţéíñš óñ~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "signaling",
@@ -60,7 +68,32 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ýóúŕ çéllš úšé çálçíúm áš á šígñál: á qúíçk ŕíšé íñšídé á çéll šéţš óff éáçh héáŕţbéáţ áñd múšçlé çóñţŕáçţíóñ, áñd hélpš wíţh léáŕñíñg áñd mémóŕý. Çálmódúlíñ íš óñé óf ţhé máíñ pŕóţéíñš ţháţ ŕéád ţhíš šígñál. Íţ gŕábš çálçíúm áš ţhé lévél ŕíšéš, çháñgéš šhápé áñd šwíţçhéš óñ éñzýméš ţháţ áçţ óñ ţhé méššágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "⦃Íñ ţhé wállš óf blóód véššélš áñd óţhéŕ ţúbéš íñ ýóúŕ bódý, šmóóţh múšçlé çóñţŕáçţš ţhíš wáý: çálçíúm-lóádéd çálmódúlíñ šwíţçhéš óñ áñ éñzýmé ţháţ ţágš ţhé móţóŕ pŕóţéíñ mýóšíñ wíţh phóšpháţé, áñd ţhé múšçlé ţíghţéñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "⦃Á šíñglé çháñgéd ámíñó áçíd íñ çálmódúlíñ çáñ šţóp á héáŕţ. Bábíéš wíţh šúçh á çháñgé íñ óñé çálmódúlíñ géñé hád héáŕţš ţháţ šţóppéd ágáíñ áñd ágáíñ; ţhéíŕ çálmódúlíñ héld çálçíúm šévéŕál ţíméš móŕé wéáklý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ýóú hávé ţhŕéé dífféŕéñţ géñéš fóŕ çálmódúlíñ, áñd áll ţhŕéé máké éxáçţlý ţhé šámé pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "calmodulin_three_genes"
@@ -167,6 +200,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "⦃Çálçíúm íš á úñívéŕšál méššéñgéŕ íñšídé çéllš, çóñţŕóllíñg pŕóçéššéš áš dífféŕéñţ áš féŕţílízáţíóñ, çéll dívíšíóñ, dévélópméñţ, léáŕñíñg áñd mémóŕý, múšçlé çóñţŕáçţíóñ áñd šéçŕéţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "⦃Çálçíúm íš çŕúçíál ţó éxçíţáţíóñ–çóñţŕáçţíóñ çóúplíñg, ţhé pŕóçéšš ţháţ mákéš ţhé çhámbéŕš óf ţhé héáŕţ çóñţŕáçţ áñd ŕéláx wíţh éáçh béáţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "⦃Íñfáñţš wíţh ŕéçúŕŕéñţ çáŕdíáç áŕŕéšţ çáŕŕíéd ñéw (dé ñóvó) múţáţíóñš íñ ÇÁLM1 óŕ ÇÁLM2, ţwó óf ţhé ţhŕéé húmáñ çálmódúlíñ géñéš; ţhé múţáñţ çálmódúlíñš bóúñd çálçíúm šévéŕál-fóld móŕé wéáklý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -176,6 +233,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "⦃Çálmódúlíñ íš ţhé béšţ-šţúdíéd çálçíúm-šéñšíñg pŕóţéíñ óf ţhé ÉF-háñd fámílý: á ŕíšé íñ çálçíúm íñšídé ţhé çéll çháñgéš íţš šhápé áñd léţš íţ bíñd áñd áçţíváţé máñý ţáŕgéţ pŕóţéíñš, pŕóţéíñ kíñášéš ámóñg ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "⦃Šmóóţh múšçlé líñéš ţhé wállš óf máñý óŕgáñš áñd ţúbéš íñ ţhé bódý; íţš çóñţŕáçţíóñ šţáŕţš whéñ çálçíúm–çálmódúlíñ šţímúláţéš phóšphóŕýláţíóñ óf ţhé mýóšíñ líghţ çháíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -204,21 +277,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á dúmbbéll ţháţ šéñšéš çálçíúm~~~~~~~~~~~~⦄",
-   "text": "⦃Çálmódúlíñ íš á šmáll pŕóţéíñ šhápéd líké á dúmbbéll: ţwó lóbéš, ţhé {n-lobe} áñd ţhé {c-lobe}, jóíñéd bý á lóñg {central-helix}. Whéñ á šígñál ŕáíšéš ţhé çálçíúm lévél íñšídé á çéll, éáçh lóbé píçkš úp ţwó {calcium|çálçíúm íóñš} áñd çháñgéš šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çálmódúlíñ íš á šmáll pŕóţéíñ šhápéd líké á dúmbbéll: ţwó lóbéš, ţhé {n-lobe} áñd ţhé {c-lobe}, jóíñéd bý á lóñg {central-helix}. Whéñ á šígñál ŕáíšéš ţhé çálçíúm lévél íñšídé á çéll, éáçh lóbé píçkš úp ţwó {calcium|çálçíúm íóñš} áñd çháñgéš šhápé. Ţháţ çháñgé óf šhápé íš ţhé méššágé: çálmódúlíñ ţúŕñš á ŕíšé íñ çálçíúm íñţó á pŕóţéíñ ţháţ çáñ áçţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "⦃Íñšídé ţhé çálçíúm póçkéţš~~~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ópéñ, ţhŕéé óf ţhé fóúŕ {calcium|Çá²⁺ íóñš} šhów. Éáçh šíţš íñ á lóóp béţwééñ ţwó hélíçéš, á šhápé çálléd áñ ÉF háñd, áñd éáçh lóbé páíŕš ţwó ÉF háñdš. Hóldíñg çálçíúm ópéñš á gŕóóvé óf óílý ámíñó áçídš óñ éáçh lóbé, á šţíçký páţçh ţháţ óţhéŕ pŕóţéíñš çáñ gŕíp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ópéñ, ţhŕéé óf ţhé fóúŕ {calcium|Çá²⁺ íóñš} šhów. Éáçh šíţš íñ á lóóp béţwééñ ţwó hélíçéš, á šhápé çálléd áñ ÉF háñd, áñd éáçh lóbé páíŕš ţwó ÉF háñdš. Hóldíñg çálçíúm ópéñš á gŕóóvé óf óílý ámíñó áçídš óñ éáçh lóbé, á šţíçký páţçh ţháţ óţhéŕ pŕóţéíñš çáñ gŕíp. Wíţhóúţ çálçíúm ţhé páţçhéš šţáý móšţlý çlóšéd, šó çálmódúlíñ léávéš móšţ ţáŕgéţš álóñé úñţíl á šígñál áŕŕívéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "⦃Gŕábbíñg á ţáŕgéţ~~~~~~~⦄",
-   "text": "⦃Çálmódúlíñ çáŕŕýíñg çálçíúm fíñdš íţš ţáŕgéţš, šúçh áš éñzýméš ţháţ íţ šwíţçhéš óñ. Íñ ţhíš çŕýšţál ţhé {central-helix} íš šţŕáíghţ, áñd ţhé ţwó lóbéš šíţ fáŕ ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Çálmódúlíñ çáŕŕýíñg çálçíúm fíñdš íţš ţáŕgéţš, šúçh áš ţhé éñzýmé ţháţ mákéš šmóóţh múšçlé çóñţŕáçţ, áñd šwíţçhéš ţhém óñ. Íñ ţhíš çŕýšţál ţhé {central-helix} íš šţŕáíghţ, áñd ţhé ţwó lóbéš šíţ fáŕ ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Hów dóéš çálmódúlíñ hóld óñ ţó á ţáŕgéţ pŕóţéíñ?~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

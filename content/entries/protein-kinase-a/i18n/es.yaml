@@ -1,5 +1,5 @@
 title: Proteína cinasa A
-subtitle: La enzima que transmite una señal añadiendo fosfatos a las proteínas
+subtitle: La enzima que lleva el mensaje de una hormona a las proteínas del interior de la célula
 habitat: Dentro de las células · animales y hongos
 wonder:
   text: Tu genoma tiene 518 genes de proteínas cinasas, enzimas que regulan otras proteínas añadiéndoles fosfatos.
@@ -47,13 +47,13 @@ stats:
 tour:
   two-lobes:
     title: Dos lóbulos y una hendidura
-    text: 'La PKA es una proteína cinasa: una enzima que traslada un fosfato del ATP a otras proteínas. Su {small-lobe} sujeta el ATP y su {large-lobe} sujeta la proteína diana. Se juntan en una hendidura profunda, el sitio activo. Los dos extremos de la cadena, las {tails}, se enrollan por fuera.'
+    text: 'La PKA es una proteína cinasa: una enzima que traslada un fosfato del ATP a otras proteínas. Su {small-lobe} sujeta el ATP y su {large-lobe} sujeta la proteína diana. Se juntan en una hendidura profunda, el sitio activo. Como sujeta el ATP y la diana lado a lado, la PKA puede pasar el fosfato directamente de uno a otra. Los dos extremos de la cadena, las {tails}, se enrollan por fuera.'
   inside-the-cleft:
     title: Dentro de la hendidura
-    text: 'Cortada por la hendidura: el último fosfato del {atp} apunta a la {p-site}, y dos {manganese|iones metálicos} sujetan los fosfatos. En una diana real, aquí hay una serina o una treonina que recibe el fosfato. El {inhibitor} engaña a la enzima: tiene una alanina, que no tiene grupo –OH para aceptar un fosfato.'
+    text: 'Cortada por la hendidura: el último fosfato del {atp} apunta a la {p-site}, y dos {manganese|iones metálicos} sujetan los fosfatos. En una diana real, aquí hay una serina o una treonina que recibe el fosfato. El {inhibitor} engaña a la enzima: tiene una alanina, que no tiene grupo –OH para aceptar un fosfato. Un fosfato nuevo cambia la forma y la carga de una diana, y así la PKA enciende o apaga enzimas.'
   freed-by-camp:
     title: Liberada por el AMPc
-    text: En una célula en reposo, la PKA está sujeta por proteínas reguladoras. Cuando la adrenalina llega a su receptor, la célula fabrica AMPc, que se une a ellas y deja libre a la cinasa. La PKA lleva además un fosfato propio, en la {phosphothreonine|treonina 197}, que necesita para trabajar a toda velocidad.
+    text: En una célula en reposo, la PKA está sujeta por proteínas reguladoras. Cuando la adrenalina llega a su receptor, la célula fabrica AMPc, que se une a ellas y deja libre a la cinasa. La PKA lleva además un fosfato propio, en la {phosphothreonine|treonina 197}, que necesita para trabajar a toda velocidad. En el hígado, una de sus dianas pone en marcha la descomposición del glucógeno.
     predict:
       question: Una vez libre, ¿a cuántas proteínas diana puede fosforilar una sola molécula de PKA?
       options:
@@ -62,3 +62,13 @@ tour:
       - 'A ninguna: la propia PKA es el mensaje final'
       - Solo al ATP de su propia hendidura
       reveal: 'A muchas. La PKA es una enzima, así que no se gasta: fosforila una diana tras otra mientras sigue libre. Pasos como este multiplican la señal, de modo que unas pocas moléculas de hormona fuera de la célula pueden cambiar una enorme cantidad de moléculas dentro de ella.'
+why:
+  lead:
+    text: Cuando la adrenalina llega a una célula del hígado, nunca entra. Su receptor hace que la célula fabrique dentro un pequeño mensajero, el AMPc, y el AMPc deja libre a la PKA. La PKA activa otra enzima, que a su vez activa la que descompone el glucógeno, la reserva de azúcar del hígado, y así llega más azúcar a tu sangre.
+  points:
+    two-nobel-prizes:
+      text: 'Descifrar este relevo valió dos premios Nobel: el de Earl Sutherland en 1971, por descubrir el AMPc, y el de Edmond Fischer y Edwin Krebs en 1992, por cómo los fosfatos encienden y apagan proteínas. El laboratorio de Krebs purificó la PKA en 1968.'
+    many-jobs:
+      text: Muchas hormonas usan este mismo relevo. En el músculo que rodea tus vías respiratorias, el receptor β2 de la adrenalina actúa sobre todo a través del AMPc y la PKA, y así es como los inhaladores de rescate para el asma lo relajan.
+    cushing:
+      text: Una PKA que no se puede frenar causa enfermedad. En 22 de 59 tumores suprarrenales causantes del síndrome de Cushing (exceso de la hormona cortisol), una mutación en la PKA impedía que sus proteínas reguladoras la frenaran.

@@ -1,5 +1,5 @@
 title: Récepteur de l’adrénaline
-subtitle: Le récepteur qui perçoit l’adrénaline hors de la cellule et active une protéine G à l’intérieur
+subtitle: Le récepteur qui permet à vos cellules de sentir l’adrénaline et de transmettre l’alerte à l’intérieur
 habitat: Membrane cellulaire · voies respiratoires, vaisseaux sanguins et muscles
 wonder:
   text: Environ un tiers de tous les médicaments approuvés aux États-Unis agissent sur des récepteurs de cette famille, les récepteurs couplés aux protéines G.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-message-at-the-surface:
     title: Un message à la surface
-    text: 'L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}.'
+    text: 'L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}. C’est en tenant la protéine G que le récepteur transmet l’alerte.'
     predict:
       question: L’adrénaline apporte son message à une cellule. Où la molécule d’adrénaline finit-elle ?
       options:
@@ -61,10 +61,20 @@ tour:
       reveal: 'Elle reste dehors. L’adrénaline se fixe dans une poche ouverte vers l’extérieur de la cellule et ne traverse jamais la membrane. En se fixant, elle change la forme du récepteur, et ce changement atteint l’intérieur, où attend la protéine G. Les hormones stéroïdes sont différentes : elles, elles traversent la membrane.'
   across-the-membrane:
     title: À travers la membrane
-    text: 'Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane.'
+    text: 'Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane, si bien que l’adrénaline agit sans jamais entrer dans la cellule.'
   prying-it-open:
     title: Ouvrir la protéine G
-    text: 'En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc.'
+    text: 'En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc. L’AMPc libère ensuite la protéine kinase A, qui porte l’alerte jusqu’aux enzymes de la cellule.'
   lab-add-ons:
     title: L’aide du laboratoire
-    text: Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux.
+    text: Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux ; dans vos cellules, le récepteur fonctionne sans eux.
+why:
+  lead:
+    text: 'Quand vous avez peur, vos glandes surrénales libèrent de l’adrénaline dans le sang. Votre cœur s’accélère, vos voies respiratoires s’élargissent, et le sucre et les graisses envahissent votre sang : vos muscles reçoivent ainsi plus de carburant et d’oxygène. Les cellules sentent l’adrénaline grâce à des récepteurs de leur membrane externe, comme celui-ci, le récepteur β2, très présent dans les voies respiratoires.'
+  points:
+    inhalers:
+      text: Pendant une crise d’asthme, les voies respiratoires se resserrent. Les inhalateurs de secours comme le salbutamol (appelé albutérol aux États-Unis) activent ce récepteur, ce qui détend le muscle autour des voies respiratoires et laisse de nouveau passer l’air.
+    beta-blockers:
+      text: L’adrénaline a deux sortes de récepteurs, alpha et bêta, et les récepteurs bêta stimulent surtout le cœur. Les médicaments qui les bloquent, les bêtabloquants, comptent parmi les médicaments du cœur les plus utilisés.
+    nobel:
+      text: 'En 2011, l’équipe de Brian Kobilka a saisi ce récepteur au moment même où il transmet un signal dans la cellule : c’est ce cristal. En 2012, Kobilka et Robert Lefkowitz ont partagé le prix Nobel de chimie.'

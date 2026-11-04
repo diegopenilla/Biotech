@@ -9,7 +9,7 @@
  "id": "ras",
  "number": 131,
  "title": "Ras",
- "subtitle": "El interruptor molecular que le dice a una célula que crezca y se divida",
+ "subtitle": "El interruptor de encendido y apagado que le dice a una célula cuándo crecer y dividirse",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,38 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Tus células solo se dividen cuando se les ordena. Una señal de crecimiento que llega a la superficie de la célula enciende Ras, y Ras pasa el mensaje hacia dentro; luego vuelve a apagarse sola. Si una mutación deja el interruptor bloqueado en encendido, la célula sigue recibiendo la orden de dividirse, y eso puede ayudar a crecer a un cáncer.",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "Alrededor de una de cada cinco personas con cáncer tiene un tumor con un gen Ras alterado: unos 3,4 millones de casos nuevos al año en todo el mundo.",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "Ras sujeta el GTP con fuerza y no ofrece ningún bolsillo evidente para un fármaco. En 2013, unos químicos encontraron uno oculto en KRAS G12C, una forma cancerosa de una prima cercana de esta Ras, y fabricaron moléculas que la dejan bloqueada en apagado.",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "Uno de esos fármacos, el sotorasib, es una pastilla diaria. En un ensayo de 2021 con personas cuyo cáncer de pulmón llevaba G12C y ya había recibido tratamiento, los tumores se redujeron en más de un tercio de ellas.",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "En 1982, un tumor de vejiga humano se atribuyó a un solo aminoácido cambiado en Ras: la glicina 12 se había vuelto valina.",
   "fact": "ras_g12v_bladder"
@@ -129,6 +160,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "Al cruzar las principales bases de datos de mutaciones en cáncer, alrededor del 19 % de las personas con cáncer tienen una mutación en Ras: unos 3,4 millones de casos nuevos al año en todo el mundo.",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "K-Ras se había resistido a los fármacos directos porque une el GTP y el GDP con muchísima fuerza y no tenía ningún sitio alostérico conocido; unas moléculas pequeñas que se unen de forma irreversible a la cisteína mutante de K-Ras(G12C) ocupan un bolsillo recién descubierto bajo el switch II y desplazan a Ras hacia el GDP, el estado apagado, sin afectar a la Ras normal.",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "El oncogén de las células de carcinoma de vejiga humano T24 se diferencia del gen normal en una sola mutación puntual, que pone valina en lugar de glicina en el aminoácido 12 de la proteína Ras (p21); ese único cambio basta para que el gen transforme las células.",
    "source": {
@@ -146,6 +193,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "En un ensayo de fase 2 del sotorasib, un fármaco oral que se toma una vez al día, en cáncer de pulmón no microcítico avanzado con KRAS G12C y tratado previamente, los tumores respondieron en 46 de 124 pacientes evaluables (37,1 %).",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "Las proteínas RAS son interruptores binarios que alternan entre encendido y apagado durante la señalización; en el cáncer y en otras enfermedades relacionadas con RAS, mutaciones en los genes RAS o en sus reguladores mantienen RAS activa de forma persistente.",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -170,21 +233,21 @@
    "view": "top",
    "lod": 0,
    "title": "Un interruptor para crecer",
-   "text": "Ras transmite señales de «crece y divídete» desde los receptores de la superficie celular hacia el núcleo. Es un interruptor: encendido mientras sujeta GTP, apagado cuando sujeta GDP. Aquí sujeta {gtp|GppNHp}, un imitador del GTP, así que está atrapada encendida, con su {switch-1} y su {switch-2} cerrados sobre el extremo del GTP."
+   "text": "Ras transmite señales de «crece y divídete» desde los receptores de la superficie celular hacia el núcleo. Es un interruptor: encendido mientras sujeta GTP, apagado cuando sujeta GDP. Aquí sujeta {gtp|GppNHp}, un imitador del GTP, así que está atrapada encendida, con su {switch-1} y su {switch-2} cerrados sobre el extremo del GTP. Cerrados así, los switches forman la superficie que agarran las proteínas compañeras de Ras para pasar el mensaje."
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "Dentro del bolsillo",
-   "text": "Cortado por el bolsillo: el {gtp|imitador del GTP} está en un surco, con sus tres fosfatos sujetos por un bucle de Ras y por un {magnesium|ion magnesio}. Los dos switches tocan el último fosfato. Cuando Ras corta ese fosfato y deja GDP, los switches se aflojan: es la forma apagada."
+   "text": "Cortado por el bolsillo: el {gtp|imitador del GTP} está en un surco, con sus tres fosfatos sujetos por un bucle de Ras y por un {magnesium|ion magnesio}. Los dos switches tocan el último fosfato. Cuando Ras corta ese fosfato y deja GDP, los switches se aflojan: es la forma apagada. Perder ese único fosfato basta para terminar el mensaje de crecimiento."
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "Apagarse",
-   "text": "Por sí sola, Ras rompe el GTP despacio. Unas proteínas ayudantes llamadas GAP lo aceleran, para que cada señal de «crece» se detenga a tiempo. Los {hotspots} están justo al lado del GTP.",
+   "text": "Por sí sola, Ras rompe el GTP despacio. Unas proteínas ayudantes llamadas GAP lo aceleran, para que cada señal de «crece» se detenga a tiempo. Los {hotspots} están justo al lado del GTP, donde una GAP ayuda a cortarlo.",
    "predict": {
     "question": "Muchos cánceres llevan una Ras con un aminoácido de un punto caliente cambiado. ¿Qué hace ese cambio?",
     "options": [

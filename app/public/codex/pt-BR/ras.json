@@ -9,7 +9,7 @@
  "id": "ras",
  "number": 131,
  "title": "Ras",
- "subtitle": "O interruptor molecular que manda a célula crescer e se dividir",
+ "subtitle": "O interruptor liga-desliga que diz a uma célula quando crescer e se dividir",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,38 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Suas células só se dividem quando recebem a ordem. Um sinal de crescimento que chega à superfície da célula liga a Ras, e a Ras passa a mensagem para dentro; depois ela se desliga sozinha. Se uma mutação trava o interruptor na posição ligada, a célula continua recebendo a ordem de se dividir, e isso pode ajudar um câncer a crescer.",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "Cerca de uma em cada cinco pessoas com câncer tem um tumor com um gene Ras alterado: uns 3,4 milhões de casos novos por ano no mundo.",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "A Ras segura o GTP com força e não oferece nenhum bolso óbvio para um remédio. Em 2013, químicos encontraram um bolso escondido na KRAS G12C, uma forma cancerosa de uma prima próxima desta Ras, e criaram moléculas que a travam desligada.",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "Um desses remédios, o sotorasibe, é um comprimido diário. Num estudo de 2021 com pessoas cujo câncer de pulmão tinha G12C e já tinha sido tratado, os tumores encolheram em mais de um terço delas.",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Em 1982, um tumor de bexiga humano foi atribuído a um único aminoácido trocado na Ras: a glicina 12 tinha virado valina.",
   "fact": "ras_g12v_bladder"
@@ -129,6 +160,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "Cruzando os principais bancos de dados de mutações em câncer, cerca de 19% das pessoas com câncer têm uma mutação em Ras: uns 3,4 milhões de casos novos por ano no mundo.",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "A K-Ras resistia a remédios diretos porque liga o GTP e o GDP com força extrema e não tinha nenhum sítio alostérico conhecido; pequenas moléculas que se ligam de forma irreversível à cisteína mutante da K-Ras(G12C) ocupam um bolso recém-descoberto sob o switch II e deslocam a Ras para o GDP, o estado desligado, sem afetar a Ras normal.",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "O oncogene das células de carcinoma de bexiga humano T24 difere do gene normal por uma única mutação pontual, que coloca valina no lugar de glicina no aminoácido 12 da proteína Ras (p21); essa única mudança basta para tornar o gene transformante.",
    "source": {
@@ -146,6 +193,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "Num estudo de fase 2 do sotorasibe, um remédio oral tomado uma vez por dia, em câncer de pulmão de células não pequenas avançado com KRAS G12C e já tratado, os tumores responderam em 46 de 124 pacientes avaliáveis (37,1%).",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "As proteínas RAS são interruptores binários que alternam entre ligado e desligado durante a sinalização; no câncer e em outras doenças ligadas à RAS, mutações nos genes RAS ou em seus reguladores mantêm a RAS ativa de forma persistente.",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -170,21 +233,21 @@
    "view": "top",
    "lod": 0,
    "title": "Um interruptor para crescer",
-   "text": "A Ras transmite sinais de “cresça e divida-se” dos receptores da superfície celular em direção ao núcleo. Ela é um interruptor: ligada enquanto segura GTP, desligada quando segura GDP. Aqui ela segura {gtp|GppNHp}, um imitador do GTP, então está presa no estado ligado, com seu {switch-1} e seu {switch-2} fechados sobre a ponta do GTP."
+   "text": "A Ras transmite sinais de “cresça e divida-se” dos receptores da superfície celular em direção ao núcleo. Ela é um interruptor: ligada enquanto segura GTP, desligada quando segura GDP. Aqui ela segura {gtp|GppNHp}, um imitador do GTP, então está presa no estado ligado, com seu {switch-1} e seu {switch-2} fechados sobre a ponta do GTP. Fechados assim, os switches formam a superfície que as proteínas parceiras da Ras agarram para passar a mensagem adiante."
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "Dentro do bolso",
-   "text": "Cortado pelo bolso: o {gtp|imitador do GTP} fica em um sulco, com seus três fosfatos presos por uma alça da Ras e por um {magnesium|íon magnésio}. Os dois switches tocam o último fosfato. Quando a Ras corta esse fosfato e deixa GDP, os switches afrouxam: é a forma desligada."
+   "text": "Cortado pelo bolso: o {gtp|imitador do GTP} fica em um sulco, com seus três fosfatos presos por uma alça da Ras e por um {magnesium|íon magnésio}. Os dois switches tocam o último fosfato. Quando a Ras corta esse fosfato e deixa GDP, os switches afrouxam: é a forma desligada. Perder esse único fosfato basta para encerrar a mensagem de crescimento."
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "Desligando",
-   "text": "Sozinha, a Ras quebra o GTP devagar. Proteínas ajudantes chamadas GAPs aceleram isso, para que cada sinal de “cresça” pare na hora certa. Os {hotspots} ficam bem ao lado do GTP.",
+   "text": "Sozinha, a Ras quebra o GTP devagar. Proteínas ajudantes chamadas GAPs aceleram isso, para que cada sinal de “cresça” pare na hora certa. Os {hotspots} ficam bem ao lado do GTP, onde uma GAP ajuda a cortá-lo.",
    "predict": {
     "question": "Muitos cânceres têm uma Ras com um aminoácido de ponto quente trocado. O que essa troca faz?",
     "options": [

@@ -9,7 +9,7 @@
  "id": "adrenaline-receptor",
  "number": 130,
  "title": "Adrenozeptor",
- "subtitle": "Der Rezeptor, der Adrenalin außerhalb der Zelle erkennt und innen ein G-Protein einschaltet",
+ "subtitle": "Der Rezeptor, mit dem deine Zellen Adrenalin spüren und den Alarm nach innen weitergeben",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Membran"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Wenn du erschrickst, schütten deine Nebennieren Adrenalin ins Blut aus. Dein Herz schlägt schneller, deine Atemwege weiten sich, und Zucker und Fett strömen ins Blut, damit deine Muskeln mehr Brennstoff und Sauerstoff bekommen. Zellen spüren das Adrenalin über Rezeptoren in ihrer äußeren Membran, etwa diesen hier, den β2-Rezeptor, der in den Atemwegen häufig ist.",
+   "facts": [
+    "adrenaline_receptor_fright",
+    "adrenaline_receptor_airways"
+   ]
+  },
+  "points": [
+   {
+    "id": "inhalers",
+    "text": "Bei einem Asthmaanfall werden die Atemwege eng. Notfallsprays wie Salbutamol (in den USA Albuterol genannt) schalten diesen Rezeptor ein. Dadurch entspannt sich der Muskel um die Atemwege, und die Luft kommt wieder durch.",
+    "facts": [
+     "adrenaline_receptor_albuterol",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "beta-blockers",
+    "text": "Adrenalin hat zwei Arten von Rezeptoren, Alpha und Beta, und die Beta-Rezeptoren treiben vor allem das Herz an. Medikamente, die sie blockieren, die Betablocker, gehören zu den meistverwendeten Herzmedikamenten.",
+    "facts": [
+     "adrenaline_receptor_beta_blockers"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "2011 erwischte das Team von Brian Kobilka diesen Rezeptor genau in dem Moment, in dem er ein Signal in die Zelle weitergibt. Das ist dieser Kristall. 2012 teilten er und Robert Lefkowitz sich den Nobelpreis für Chemie.",
+    "facts": [
+     "adrenaline_receptor_nobel",
+     "b2ar_gs_complex"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Etwa ein Drittel aller in den USA zugelassenen Arzneimittel wirkt an Rezeptoren dieser Familie, den G-Protein-gekoppelten Rezeptoren.",
   "fact": "gpcr_drugs"
@@ -139,6 +172,43 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "Der β2-adrenerge Rezeptor ist in den Atemwegen weit verbreitet; er signalisiert vor allem über cAMP und Proteinkinase A, und β2-Agonisten entspannen die glatte Muskulatur der Atemwege und erweitern sie bei Menschen mit Asthma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
+  "adrenaline_receptor_albuterol": {
+   "statement": "Albuterol, auch Salbutamol genannt, ist ein häufig verschriebenes bronchienerweiterndes Mittel, das die Verengung der Atemwege bei Asthma behandelt und ihr vorbeugt, auch bei Asthma, das durch Anstrengung ausgelöst wird.",
+   "source": {
+    "citation": "Johnson DB, Merrell BJ, Bounds CG (2024) Albuterol. StatPearls. Treasure Island (FL): StatPearls Publishing.",
+    "pmid": 29489143,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482272/"
+   }
+  },
+  "adrenaline_receptor_beta_blockers": {
+   "statement": "In den 1940er-Jahren folgerte Raymond Ahlquist, dass Adrenalin über zwei Arten von Rezeptoren wirkt: Alpha, die vor allem die glatte Muskulatur der Blutgefäße zusammenziehen, und Beta, die vor allem das Herz anregen. Danach kamen die Betablocker, die heute zu den meistverwendeten Herzmedikamenten gehören.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_fright": {
+   "statement": "Bei einem Schreck schütten die Nebennieren Adrenalin ins Blut aus; die Atemwege weiten sich, das Herz schlägt schneller, und das Blut füllt sich mit Zucker und Fett, damit die Muskeln mehr Energie und Sauerstoff bekommen.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_nobel": {
+   "statement": "Robert J. Lefkowitz und Brian K. Kobilka teilten sich den Nobelpreis für Chemie 2012 für Studien über G-Protein-gekoppelte Rezeptoren; 2011 hatte Kobilkas Team ein Bild des β-adrenergen Rezeptors in dem Moment eingefangen, in dem ein Hormon ihn aktiviert und er ein Signal in die Zelle schickt.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/press-release/"
+   }
+  },
   "b2ar_gs_complex": {
    "value": 3,
    "unit": "count",
@@ -176,7 +246,7 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Nachricht an der Oberfläche",
-   "text": "Adrenalin macht deine Zellen bereit zum Handeln. Dieser Kristall hat seinen Rezeptor eingefangen, den {receptor|β₂-adrenergen Rezeptor}, eingeschaltet durch einen {agonist|Agonisten}, einen im Labor hergestellten Ersatz für Adrenalin. Der Rezeptor hält seinen Partner fest, ein G-Protein aus drei Untereinheiten: {g-alpha-gtpase|Gα}, {g-beta} und {g-gamma}.",
+   "text": "Adrenalin macht deine Zellen bereit zum Handeln. Dieser Kristall hat seinen Rezeptor eingefangen, den {receptor|β₂-adrenergen Rezeptor}, eingeschaltet durch einen {agonist|Agonisten}, einen im Labor hergestellten Ersatz für Adrenalin. Der Rezeptor hält seinen Partner fest, ein G-Protein aus drei Untereinheiten: {g-alpha-gtpase|Gα}, {g-beta} und {g-gamma}. Indem er das G-Protein packt, gibt der Rezeptor den Alarm weiter.",
    "predict": {
     "question": "Adrenalin bringt seine Nachricht zu einer Zelle. Wo landet das Adrenalinmolekül?",
     "options": [
@@ -195,21 +265,21 @@
    "view": "receptor-slice",
    "lod": 0,
    "title": "Quer durch die Membran",
-   "text": "Durch den Rezeptor geschnitten: Der {agonist} sitzt in einer Tasche nahe der Außenseite. Unten schiebt sich die letzte Helix von {g-alpha-gtpase|Gα} in einen Hohlraum, der sich im Rezeptor geöffnet hat, als eine seiner Helices um 14 Å nach außen schwenkte. Nichts geht hindurch: Eine Formänderung trägt die Nachricht über die Membran."
+   "text": "Durch den Rezeptor geschnitten: Der {agonist} sitzt in einer Tasche nahe der Außenseite. Unten schiebt sich die letzte Helix von {g-alpha-gtpase|Gα} in einen Hohlraum, der sich im Rezeptor geöffnet hat, als eine seiner Helices um 14 Å nach außen schwenkte. Nichts geht hindurch: Eine Formänderung trägt die Nachricht über die Membran. Deshalb wirkt Adrenalin, ohne je in die Zelle zu gelangen."
   },
   {
    "id": "prying-it-open",
    "view": "side",
    "lod": 0,
    "title": "Das G-Protein aufhebeln",
-   "text": "Der Griff des Rezeptors schwenkt die {g-alpha-helical|helikale Domäne von Gα} von der {g-alpha-gtpase|GTPase-Domäne} weg und öffnet die Tasche, in der GDP saß: Dieser Kristall enthält gar kein Nukleotid. In der Zelle zieht als Nächstes GTP ein, und Gα löst sich, um die Adenylatcyclase einzuschalten, das Enzym, das den Botenstoff cAMP herstellt."
+   "text": "Der Griff des Rezeptors schwenkt die {g-alpha-helical|helikale Domäne von Gα} von der {g-alpha-gtpase|GTPase-Domäne} weg und öffnet die Tasche, in der GDP saß: Dieser Kristall enthält gar kein Nukleotid. In der Zelle zieht als Nächstes GTP ein, und Gα löst sich, um die Adenylatcyclase einzuschalten, das Enzym, das den Botenstoff cAMP herstellt. cAMP setzt dann die Proteinkinase A frei, die den Alarm an die Enzyme der Zelle weitergibt."
   },
   {
    "id": "lab-add-ons",
    "view": "side",
    "lod": 0,
    "title": "Hilfe aus dem Labor",
-   "text": "Zwei Teile dieses Kristalls gehören nicht zum Signal. Das {t4-lysozyme|T4-Lysozym} ist ein kleines Virusenzym, das an das äußere Ende des Rezeptors angehängt wurde, und der {nanobody|Nanobody} ist ein winziger Lama-Antikörper, der das G-Protein zusammenhielt. Beide wurden hinzugefügt, damit der Komplex Kristalle bildet."
+   "text": "Zwei Teile dieses Kristalls gehören nicht zum Signal. Das {t4-lysozyme|T4-Lysozym} ist ein kleines Virusenzym, das an das äußere Ende des Rezeptors angehängt wurde, und der {nanobody|Nanobody} ist ein winziger Lama-Antikörper, der das G-Protein zusammenhielt. Beide wurden hinzugefügt, damit der Komplex Kristalle bildet; in deinen Zellen arbeitet der Rezeptor ohne sie."
   }
  ]
 }

@@ -1,5 +1,5 @@
 title: Receptor de adrenalina
-subtitle: O receptor que detecta a adrenalina fora da célula e ativa uma proteína G lá dentro
+subtitle: O receptor que permite às suas células sentir a adrenalina e passar o alarme para dentro
 habitat: Membrana celular · vias respiratórias, vasos sanguíneos e músculos
 wonder:
   text: Cerca de um terço de todos os medicamentos aprovados nos EUA age sobre receptores desta família, os receptores acoplados à proteína G.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-message-at-the-surface:
     title: Uma mensagem na superfície
-    text: 'A adrenalina prepara suas células para a ação. Este cristal capturou o receptor dela, o {receptor}, ativado por um {agonist}, um substituto da adrenalina feito em laboratório. O receptor segura sua parceira, uma proteína G formada por três subunidades: {g-alpha-gtpase|Gα}, {g-beta} e {g-gamma}.'
+    text: 'A adrenalina prepara suas células para a ação. Este cristal capturou o receptor dela, o {receptor}, ativado por um {agonist}, um substituto da adrenalina feito em laboratório. O receptor segura sua parceira, uma proteína G formada por três subunidades: {g-alpha-gtpase|Gα}, {g-beta} e {g-gamma}. Segurar a proteína G é o modo como o receptor passa o alarme adiante.'
     predict:
       question: A adrenalina leva sua mensagem a uma célula. Onde a molécula de adrenalina vai parar?
       options:
@@ -61,10 +61,20 @@ tour:
       reveal: 'Ela fica do lado de fora. A adrenalina se liga em um bolso que se abre para fora da célula e nunca atravessa a membrana. A ligação muda a forma do receptor, e essa mudança chega ao lado de dentro, onde a proteína G espera. Os hormônios esteroides são diferentes: esses atravessam a membrana.'
   across-the-membrane:
     title: Através da membrana
-    text: 'Cortado pelo receptor: o {agonist} fica em um bolso perto da superfície externa. Na parte de baixo, a última hélice da {g-alpha-gtpase|Gα} entra em uma cavidade que se abriu dentro do receptor quando uma de suas hélices se deslocou 14 Å para fora. Nada passa através dele: uma mudança de forma leva a mensagem através da membrana.'
+    text: 'Cortado pelo receptor: o {agonist} fica em um bolso perto da superfície externa. Na parte de baixo, a última hélice da {g-alpha-gtpase|Gα} entra em uma cavidade que se abriu dentro do receptor quando uma de suas hélices se deslocou 14 Å para fora. Nada passa através dele: uma mudança de forma leva a mensagem através da membrana; por isso a adrenalina age sem nunca entrar na célula.'
   prying-it-open:
     title: Abrindo a proteína G
-    text: 'Ao agarrá-la, o receptor afasta o {g-alpha-helical} do {g-alpha-gtpase} e abre o bolso onde ficava o GDP: este cristal não tem nenhum nucleotídeo. Na célula, o GTP entra em seguida, e a Gα sai para ativar a adenilato ciclase, a enzima que produz o mensageiro AMPc.'
+    text: 'Ao agarrá-la, o receptor afasta o {g-alpha-helical} do {g-alpha-gtpase} e abre o bolso onde ficava o GDP: este cristal não tem nenhum nucleotídeo. Na célula, o GTP entra em seguida, e a Gα sai para ativar a adenilato ciclase, a enzima que produz o mensageiro AMPc. Em seguida, o AMPc liberta a proteína quinase A, que leva o alarme até as enzimas da célula.'
   lab-add-ons:
     title: Ajuda do laboratório
-    text: Duas partes deste cristal não fazem parte do sinal. A {t4-lysozyme} é uma pequena enzima de vírus ligada à ponta externa do receptor, e o {nanobody} é um minúsculo anticorpo de lhama que manteve a proteína G unida. Os dois foram acrescentados para que o complexo formasse cristais.
+    text: Duas partes deste cristal não fazem parte do sinal. A {t4-lysozyme} é uma pequena enzima de vírus ligada à ponta externa do receptor, e o {nanobody} é um minúsculo anticorpo de lhama que manteve a proteína G unida. Os dois foram acrescentados para que o complexo formasse cristais; nas suas células, o receptor funciona sem eles.
+why:
+  lead:
+    text: Quando você leva um susto, suas glândulas suprarrenais liberam adrenalina no sangue. O coração acelera, as vias aéreas se alargam e açúcar e gordura inundam o sangue, para que seus músculos recebam mais combustível e oxigênio. As células sentem a adrenalina por meio de receptores da sua membrana externa, como este, o receptor β2, comum nas vias aéreas.
+  points:
+    inhalers:
+      text: Durante uma crise de asma, as vias aéreas se estreitam. Os inaladores de alívio, como o salbutamol (chamado albuterol nos EUA), ativam este receptor, o que relaxa o músculo em volta das vias aéreas e deixa o ar passar de novo.
+    beta-blockers:
+      text: A adrenalina tem dois tipos de receptor, alfa e beta, e os receptores beta estimulam sobretudo o coração. Os remédios que os bloqueiam, os betabloqueadores, estão entre os medicamentos para o coração mais usados.
+    nobel:
+      text: 'Em 2011, a equipe de Brian Kobilka flagrou este receptor no momento em que passava um sinal para dentro da célula: este cristal. Em 2012, ele e Robert Lefkowitz dividiram o Prêmio Nobel de Química.'

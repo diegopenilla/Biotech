@@ -9,7 +9,7 @@
  "id": "protein-kinase-a",
  "number": 132,
  "title": "Proteína cinasa A",
- "subtitle": "La enzima que transmite una señal añadiendo fosfatos a las proteínas",
+ "subtitle": "La enzima que lleva el mensaje de una hormona a las proteínas del interior de la célula",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cuando la adrenalina llega a una célula del hígado, nunca entra. Su receptor hace que la célula fabrique dentro un pequeño mensajero, el AMPc, y el AMPc deja libre a la PKA. La PKA activa otra enzima, que a su vez activa la que descompone el glucógeno, la reserva de azúcar del hígado, y así llega más azúcar a tu sangre.",
+   "facts": [
+    "protein_kinase_a_adrenaline_liver",
+    "protein_kinase_a_glycogen"
+   ]
+  },
+  "points": [
+   {
+    "id": "two-nobel-prizes",
+    "text": "Descifrar este relevo valió dos premios Nobel: el de Earl Sutherland en 1971, por descubrir el AMPc, y el de Edmond Fischer y Edwin Krebs en 1992, por cómo los fosfatos encienden y apagan proteínas. El laboratorio de Krebs purificó la PKA en 1968.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "protein_kinase_a_glycogen"
+    ]
+   },
+   {
+    "id": "many-jobs",
+    "text": "Muchas hormonas usan este mismo relevo. En el músculo que rodea tus vías respiratorias, el receptor β2 de la adrenalina actúa sobre todo a través del AMPc y la PKA, y así es como los inhaladores de rescate para el asma lo relajan.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "cushing",
+    "text": "Una PKA que no se puede frenar causa enfermedad. En 22 de 59 tumores suprarrenales causantes del síndrome de Cushing (exceso de la hormona cortisol), una mutación en la PKA impedía que sus proteínas reguladoras la frenaran.",
+    "facts": [
+     "protein_kinase_a_cushing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Tu genoma tiene 518 genes de proteínas cinasas, enzimas que regulan otras proteínas añadiéndoles fosfatos.",
   "fact": "human_kinome"
@@ -145,6 +178,14 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "El receptor adrenérgico β2 abunda en las vías respiratorias; señaliza sobre todo a través del AMPc y la proteína cinasa A, y los agonistas β2 relajan el músculo liso de las vías respiratorias y las ensanchan en las personas con asma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
   "human_kinome": {
    "value": 518,
    "unit": "count",
@@ -165,6 +206,29 @@
     "doi": "10.1107/S0907444993000423",
     "pmid": 15299527
    }
+  },
+  "protein_kinase_a_adrenaline_liver": {
+   "statement": "La adrenalina, liberada en situaciones de estrés, hace que las células del hígado formen AMP cíclico, que activa la fosforilasa y así libera glucosa del glucógeno; Earl Sutherland, que descubrió este «segundo mensajero» y mostró que muchas otras hormonas lo usan, recibió el Premio Nobel de Fisiología o Medicina de 1971.",
+   "source": {
+    "citation": "Karolinska Institutet (1971) The Nobel Prize in Physiology or Medicine 1971: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1971/press-release/"
+   }
+  },
+  "protein_kinase_a_cushing": {
+   "statement": "Se hallaron mutaciones somáticas en PRKACA, el gen de la subunidad catalítica de la PKA, en 22 de 59 adenomas suprarrenales productores de cortisol de pacientes con síndrome de Cushing manifiesto; las cinasas mutantes escapan a la inhibición por la subunidad reguladora, lo que aumenta la actividad de la PKA.",
+   "source": {
+    "citation": "Beuschlein F, Fassnacht M, Assié G, Calebiro D, Stratakis CA, Osswald A, Ronchi CL, Wieland T, Sbiera S, Faucz FR, Schaak K, Schmittfull A, Schwarzmayr T, Barreau O, Vezzosi D, Rizk-Rabin M, Zabel U, Szarek E, Salpea P, Forlino A, Vetro A, Zuffardi O, Kisker C, Diener S, Meitinger T, Lohse MJ, Reincke M, Bertherat J, Strom TM, Allolio B (2014) Constitutive activation of PKA catalytic subunit in adrenal Cushing's syndrome. N Engl J Med 370:1019–1028.",
+    "doi": "10.1056/NEJMoa1310359",
+    "pmid": 24571724
+   }
+  },
+  "protein_kinase_a_glycogen": {
+   "statement": "La PKA se descubrió como la enzima dependiente de AMPc que activa la fosforilasa cinasa, que a su vez activa la glucógeno fosforilasa; se purificó en el laboratorio de Edwin Krebs en 1968, y Edmond Fischer y Krebs recibieron el Premio Nobel de Fisiología o Medicina de 1992 por este trabajo sobre la fosforilación de proteínas. El AMPc libera las subunidades catalíticas de la PKA de sus subunidades reguladoras.",
+   "source": {
+    "citation": "Turnham RE, Scott JD (2016) Protein kinase A catalytic subunit isoform PRKACA; history, function and physiology. Gene 577:101–108.",
+    "doi": "10.1016/j.gene.2015.11.052",
+    "pmid": 26687711
+   }
   }
  },
  "default_view": "front",
@@ -184,21 +248,21 @@
    "view": "front",
    "lod": 0,
    "title": "Dos lóbulos y una hendidura",
-   "text": "La PKA es una proteína cinasa: una enzima que traslada un fosfato del ATP a otras proteínas. Su {small-lobe} sujeta el ATP y su {large-lobe} sujeta la proteína diana. Se juntan en una hendidura profunda, el sitio activo. Los dos extremos de la cadena, las {tails}, se enrollan por fuera."
+   "text": "La PKA es una proteína cinasa: una enzima que traslada un fosfato del ATP a otras proteínas. Su {small-lobe} sujeta el ATP y su {large-lobe} sujeta la proteína diana. Se juntan en una hendidura profunda, el sitio activo. Como sujeta el ATP y la diana lado a lado, la PKA puede pasar el fosfato directamente de uno a otra. Los dos extremos de la cadena, las {tails}, se enrollan por fuera."
   },
   {
    "id": "inside-the-cleft",
    "view": "atp-slice",
    "lod": 0,
    "title": "Dentro de la hendidura",
-   "text": "Cortada por la hendidura: el último fosfato del {atp} apunta a la {p-site}, y dos {manganese|iones metálicos} sujetan los fosfatos. En una diana real, aquí hay una serina o una treonina que recibe el fosfato. El {inhibitor} engaña a la enzima: tiene una alanina, que no tiene grupo –OH para aceptar un fosfato."
+   "text": "Cortada por la hendidura: el último fosfato del {atp} apunta a la {p-site}, y dos {manganese|iones metálicos} sujetan los fosfatos. En una diana real, aquí hay una serina o una treonina que recibe el fosfato. El {inhibitor} engaña a la enzima: tiene una alanina, que no tiene grupo –OH para aceptar un fosfato. Un fosfato nuevo cambia la forma y la carga de una diana, y así la PKA enciende o apaga enzimas."
   },
   {
    "id": "freed-by-camp",
    "view": "front",
    "lod": 0,
    "title": "Liberada por el AMPc",
-   "text": "En una célula en reposo, la PKA está sujeta por proteínas reguladoras. Cuando la adrenalina llega a su receptor, la célula fabrica AMPc, que se une a ellas y deja libre a la cinasa. La PKA lleva además un fosfato propio, en la {phosphothreonine|treonina 197}, que necesita para trabajar a toda velocidad.",
+   "text": "En una célula en reposo, la PKA está sujeta por proteínas reguladoras. Cuando la adrenalina llega a su receptor, la célula fabrica AMPc, que se une a ellas y deja libre a la cinasa. La PKA lleva además un fosfato propio, en la {phosphothreonine|treonina 197}, que necesita para trabajar a toda velocidad. En el hígado, una de sus dianas pone en marcha la descomposición del glucógeno.",
    "predict": {
     "question": "Una vez libre, ¿a cuántas proteínas diana puede fosforilar una sola molécula de PKA?",
     "options": [

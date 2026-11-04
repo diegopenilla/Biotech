@@ -9,7 +9,7 @@
  "id": "adrenaline-receptor",
  "number": 130,
  "title": "Receptor de adrenalina",
- "subtitle": "O receptor que detecta a adrenalina fora da célula e ativa uma proteína G lá dentro",
+ "subtitle": "O receptor que permite às suas células sentir a adrenalina e passar o alarme para dentro",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Membrana"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quando você leva um susto, suas glândulas suprarrenais liberam adrenalina no sangue. O coração acelera, as vias aéreas se alargam e açúcar e gordura inundam o sangue, para que seus músculos recebam mais combustível e oxigênio. As células sentem a adrenalina por meio de receptores da sua membrana externa, como este, o receptor β2, comum nas vias aéreas.",
+   "facts": [
+    "adrenaline_receptor_fright",
+    "adrenaline_receptor_airways"
+   ]
+  },
+  "points": [
+   {
+    "id": "inhalers",
+    "text": "Durante uma crise de asma, as vias aéreas se estreitam. Os inaladores de alívio, como o salbutamol (chamado albuterol nos EUA), ativam este receptor, o que relaxa o músculo em volta das vias aéreas e deixa o ar passar de novo.",
+    "facts": [
+     "adrenaline_receptor_albuterol",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "beta-blockers",
+    "text": "A adrenalina tem dois tipos de receptor, alfa e beta, e os receptores beta estimulam sobretudo o coração. Os remédios que os bloqueiam, os betabloqueadores, estão entre os medicamentos para o coração mais usados.",
+    "facts": [
+     "adrenaline_receptor_beta_blockers"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Em 2011, a equipe de Brian Kobilka flagrou este receptor no momento em que passava um sinal para dentro da célula: este cristal. Em 2012, ele e Robert Lefkowitz dividiram o Prêmio Nobel de Química.",
+    "facts": [
+     "adrenaline_receptor_nobel",
+     "b2ar_gs_complex"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cerca de um terço de todos os medicamentos aprovados nos EUA age sobre receptores desta família, os receptores acoplados à proteína G.",
   "fact": "gpcr_drugs"
@@ -139,6 +172,43 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "O receptor adrenérgico β2 é muito comum nas vias aéreas; ele sinaliza sobretudo por meio do AMPc e da proteína quinase A, e os agonistas β2 relaxam o músculo liso das vias aéreas, alargando-as nas pessoas com asma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
+  "adrenaline_receptor_albuterol": {
+   "statement": "O albuterol, também chamado salbutamol, é um broncodilatador muito receitado para tratar e prevenir o estreitamento das vias aéreas na asma, inclusive na asma provocada por exercício.",
+   "source": {
+    "citation": "Johnson DB, Merrell BJ, Bounds CG (2024) Albuterol. StatPearls. Treasure Island (FL): StatPearls Publishing.",
+    "pmid": 29489143,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482272/"
+   }
+  },
+  "adrenaline_receptor_beta_blockers": {
+   "statement": "Nos anos 1940, Raymond Ahlquist concluiu que a adrenalina age por dois tipos de receptor: alfa, que sobretudo faz contrair o músculo liso dos vasos sanguíneos, e beta, que sobretudo estimula o coração. Depois vieram os betabloqueadores, hoje entre os medicamentos para o coração mais usados.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_fright": {
+   "statement": "Num susto, as glândulas suprarrenais liberam adrenalina no sangue; as vias aéreas se alargam, o coração bate mais rápido e o sangue se enche de açúcar e gordura, para que os músculos recebam mais energia e oxigênio.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_nobel": {
+   "statement": "Robert J. Lefkowitz e Brian K. Kobilka dividiram o Prêmio Nobel de Química de 2012 por estudos dos receptores acoplados à proteína G; em 2011, a equipe de Kobilka tinha captado uma imagem do receptor β-adrenérgico no momento em que é ativado por um hormônio e envia um sinal para dentro da célula.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/press-release/"
+   }
+  },
   "b2ar_gs_complex": {
    "value": 3,
    "unit": "count",
@@ -176,7 +246,7 @@
    "view": "side",
    "lod": 0,
    "title": "Uma mensagem na superfície",
-   "text": "A adrenalina prepara suas células para a ação. Este cristal capturou o receptor dela, o {receptor}, ativado por um {agonist}, um substituto da adrenalina feito em laboratório. O receptor segura sua parceira, uma proteína G formada por três subunidades: {g-alpha-gtpase|Gα}, {g-beta} e {g-gamma}.",
+   "text": "A adrenalina prepara suas células para a ação. Este cristal capturou o receptor dela, o {receptor}, ativado por um {agonist}, um substituto da adrenalina feito em laboratório. O receptor segura sua parceira, uma proteína G formada por três subunidades: {g-alpha-gtpase|Gα}, {g-beta} e {g-gamma}. Segurar a proteína G é o modo como o receptor passa o alarme adiante.",
    "predict": {
     "question": "A adrenalina leva sua mensagem a uma célula. Onde a molécula de adrenalina vai parar?",
     "options": [
@@ -195,21 +265,21 @@
    "view": "receptor-slice",
    "lod": 0,
    "title": "Através da membrana",
-   "text": "Cortado pelo receptor: o {agonist} fica em um bolso perto da superfície externa. Na parte de baixo, a última hélice da {g-alpha-gtpase|Gα} entra em uma cavidade que se abriu dentro do receptor quando uma de suas hélices se deslocou 14 Å para fora. Nada passa através dele: uma mudança de forma leva a mensagem através da membrana."
+   "text": "Cortado pelo receptor: o {agonist} fica em um bolso perto da superfície externa. Na parte de baixo, a última hélice da {g-alpha-gtpase|Gα} entra em uma cavidade que se abriu dentro do receptor quando uma de suas hélices se deslocou 14 Å para fora. Nada passa através dele: uma mudança de forma leva a mensagem através da membrana; por isso a adrenalina age sem nunca entrar na célula."
   },
   {
    "id": "prying-it-open",
    "view": "side",
    "lod": 0,
    "title": "Abrindo a proteína G",
-   "text": "Ao agarrá-la, o receptor afasta o {g-alpha-helical} do {g-alpha-gtpase} e abre o bolso onde ficava o GDP: este cristal não tem nenhum nucleotídeo. Na célula, o GTP entra em seguida, e a Gα sai para ativar a adenilato ciclase, a enzima que produz o mensageiro AMPc."
+   "text": "Ao agarrá-la, o receptor afasta o {g-alpha-helical} do {g-alpha-gtpase} e abre o bolso onde ficava o GDP: este cristal não tem nenhum nucleotídeo. Na célula, o GTP entra em seguida, e a Gα sai para ativar a adenilato ciclase, a enzima que produz o mensageiro AMPc. Em seguida, o AMPc liberta a proteína quinase A, que leva o alarme até as enzimas da célula."
   },
   {
    "id": "lab-add-ons",
    "view": "side",
    "lod": 0,
    "title": "Ajuda do laboratório",
-   "text": "Duas partes deste cristal não fazem parte do sinal. A {t4-lysozyme} é uma pequena enzima de vírus ligada à ponta externa do receptor, e o {nanobody} é um minúsculo anticorpo de lhama que manteve a proteína G unida. Os dois foram acrescentados para que o complexo formasse cristais."
+   "text": "Duas partes deste cristal não fazem parte do sinal. A {t4-lysozyme} é uma pequena enzima de vírus ligada à ponta externa do receptor, e o {nanobody} é um minúsculo anticorpo de lhama que manteve a proteína G unida. Os dois foram acrescentados para que o complexo formasse cristais; nas suas células, o receptor funciona sem eles."
   }
  ]
 }

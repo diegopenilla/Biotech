@@ -1,5 +1,5 @@
 title: Ras
-subtitle: 'Der molekulare Schalter, der einer Zelle sagt: wachse und teile dich'
+subtitle: Der An-aus-Schalter, der einer Zelle sagt, wann sie wachsen und sich teilen soll
 habitat: Innenseite der Zellmembran · Tiere und Pilze
 wonder:
   text: '1982 wurde ein menschlicher Blasentumor auf eine einzige veränderte Aminosäure in Ras zurückgeführt: Aus Glycin 12 war Valin geworden.'
@@ -42,13 +42,13 @@ stats:
 tour:
   a-switch:
     title: Ein Schalter für Wachstum
-    text: 'Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen.'
+    text: 'Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen. So geschlossen bilden die Switches die Fläche, an der die Partnerproteine von Ras zupacken, um die Nachricht weiterzugeben.'
   inside-the-pocket:
     title: In der Tasche
-    text: 'Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form.'
+    text: 'Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form. Der Verlust dieses einen Phosphats genügt, um die Wachstumsnachricht zu beenden.'
   switching-off:
     title: Ausschalten
-    text: Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP.
+    text: Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP, dort, wo ein GAP beim Spalten hilft.
     predict:
       question: Viele Krebsarten tragen ein Ras, bei dem eine Hotspot-Aminosäure verändert ist. Was bewirkt die Änderung?
       options:
@@ -57,3 +57,13 @@ tour:
       - Die Zelle stellt viel mehr Ras her als sonst
       - Ras verlässt die Zelle und gibt den Nachbarzellen Bescheid
       reveal: 'Es bleibt auf AN hängen. Eine Änderung an Glycin 12, Glycin 13 oder Glutamin 61 hindert Ras daran, sein GTP schnell zu spalten, selbst mit Hilfe der GAPs, und so sagt es der Zelle weiter, sie solle sich teilen. Ein krebsauslösendes Ras ist nicht kaputt: Es ist ein Schalter, der nicht mehr ausgeht.'
+why:
+  lead:
+    text: Deine Zellen teilen sich nur, wenn sie dazu aufgefordert werden. Ein Wachstumssignal, das an der Zelloberfläche ankommt, schaltet Ras AN, und Ras gibt die Nachricht nach innen weiter; danach schaltet es sich selbst wieder AUS. Klemmt eine Mutation den Schalter auf AN fest, bekommt die Zelle immer weiter die Nachricht, sich zu teilen, und das kann einem Krebs beim Wachsen helfen.
+  points:
+    how-common:
+      text: 'Etwa jeder fünfte Mensch mit Krebs hat einen Tumor mit einem veränderten Ras-Gen: rund 3,4 Millionen neue Fälle pro Jahr weltweit.'
+    a-hidden-pocket:
+      text: Ras hält sein GTP fest und bietet keine offensichtliche Tasche für Medikamente. 2013 fanden Chemiker eine versteckte Tasche in KRAS G12C, einer Krebsform eines nahen Verwandten dieses Ras, und bauten Moleküle, die es auf AUS festhalten.
+    a-daily-pill:
+      text: Eines dieser Medikamente, Sotorasib, ist eine tägliche Tablette. In einer Studie von 2021 mit Menschen, deren Lungenkrebs G12C trug und schon behandelt worden war, schrumpften die Tumoren bei mehr als einem Drittel von ihnen.

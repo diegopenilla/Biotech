@@ -1,5 +1,5 @@
 title: Ras
-subtitle: L’interrupteur moléculaire qui dit à une cellule de grandir et de se diviser
+subtitle: L’interrupteur marche-arrêt qui indique à une cellule quand grandir et se diviser
 habitat: Face interne de la membrane cellulaire · animaux et champignons
 wonder:
   text: 'En 1982, une tumeur de la vessie humaine a été attribuée à un seul acide aminé changé dans Ras : la glycine 12 était devenue une valine.'
@@ -42,13 +42,13 @@ stats:
 tour:
   a-switch:
     title: Un interrupteur pour grandir
-    text: 'Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP.'
+    text: 'Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP. Refermés ainsi, les switches forment la surface que saisissent les protéines partenaires de Ras pour transmettre le message.'
   inside-the-pocket:
     title: Dans la poche
-    text: 'Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte.'
+    text: 'Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte. Perdre ce seul phosphate suffit à mettre fin au message de croissance.'
   switching-off:
     title: S’éteindre
-    text: Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP.
+    text: Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP, là où une GAP aide à le couper.
     predict:
       question: Beaucoup de cancers portent une Ras dont un acide aminé de point chaud est changé. Que fait ce changement ?
       options:
@@ -57,3 +57,13 @@ tour:
       - La cellule fabrique beaucoup plus de Ras que d’habitude
       - Ras sort de la cellule et prévient ses voisines
       reveal: 'Bloquée en position allumée. Un changement de la glycine 12, de la glycine 13 ou de la glutamine 61 empêche Ras de couper rapidement son GTP, même avec l’aide des GAP : elle continue donc de dire à la cellule de se diviser. Une Ras cancérigène n’est pas cassée : c’est un interrupteur qui ne s’éteint plus.'
+why:
+  lead:
+    text: Vos cellules ne se divisent que lorsqu’on le leur demande. Un signal de croissance qui arrive à la surface de la cellule allume Ras, et Ras transmet le message vers l’intérieur ; puis elle s’éteint d’elle-même. Si une mutation bloque l’interrupteur en position allumée, la cellule continue de recevoir l’ordre de se diviser, ce qui peut aider un cancer à se développer.
+  points:
+    how-common:
+      text: 'Environ une personne atteinte de cancer sur cinq a une tumeur dont un gène Ras est modifié : à peu près 3,4 millions de nouveaux cas par an dans le monde.'
+    a-hidden-pocket:
+      text: Ras serre fort son GTP et n’offre aucune poche évidente pour un médicament. En 2013, des chimistes en ont trouvé une cachée dans KRAS G12C, une forme cancéreuse d’une proche cousine de cette Ras, et ont conçu des molécules qui la bloquent en position éteinte.
+    a-daily-pill:
+      text: L’un de ces médicaments, le sotorasib, se prend en comprimé chaque jour. Dans un essai de 2021 chez des personnes dont le cancer du poumon portait G12C et avait déjà été traité, les tumeurs ont diminué chez plus d’un tiers d’entre elles.

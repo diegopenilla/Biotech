@@ -9,7 +9,7 @@
  "id": "ras",
  "number": 131,
  "title": "Ras",
- "subtitle": "L’interrupteur moléculaire qui dit à une cellule de grandir et de se diviser",
+ "subtitle": "L’interrupteur marche-arrêt qui indique à une cellule quand grandir et se diviser",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,38 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Vos cellules ne se divisent que lorsqu’on le leur demande. Un signal de croissance qui arrive à la surface de la cellule allume Ras, et Ras transmet le message vers l’intérieur ; puis elle s’éteint d’elle-même. Si une mutation bloque l’interrupteur en position allumée, la cellule continue de recevoir l’ordre de se diviser, ce qui peut aider un cancer à se développer.",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "Environ une personne atteinte de cancer sur cinq a une tumeur dont un gène Ras est modifié : à peu près 3,4 millions de nouveaux cas par an dans le monde.",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "Ras serre fort son GTP et n’offre aucune poche évidente pour un médicament. En 2013, des chimistes en ont trouvé une cachée dans KRAS G12C, une forme cancéreuse d’une proche cousine de cette Ras, et ont conçu des molécules qui la bloquent en position éteinte.",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "L’un de ces médicaments, le sotorasib, se prend en comprimé chaque jour. Dans un essai de 2021 chez des personnes dont le cancer du poumon portait G12C et avait déjà été traité, les tumeurs ont diminué chez plus d’un tiers d’entre elles.",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "En 1982, une tumeur de la vessie humaine a été attribuée à un seul acide aminé changé dans Ras : la glycine 12 était devenue une valine.",
   "fact": "ras_g12v_bladder"
@@ -129,6 +160,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "En croisant les grandes bases de données de mutations des cancers, environ 19 % des personnes atteintes de cancer portent une mutation de Ras, soit à peu près 3,4 millions de nouveaux cas par an dans le monde.",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "K-Ras résistait aux médicaments directs parce qu’elle fixe le GTP et le GDP extrêmement fort et n’avait aucun site allostérique connu ; de petites molécules qui se lient de façon irréversible à la cystéine mutante de K-Ras(G12C) occupent une poche nouvellement découverte sous le switch II et font basculer Ras vers le GDP, l’état éteint, sans toucher la Ras normale.",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "L’oncogène des cellules de carcinome de vessie humain T24 diffère du gène normal par une seule mutation ponctuelle, qui place une valine au lieu d’une glycine en position 12 de la protéine Ras (p21) ; ce seul changement suffit à rendre le gène transformant.",
    "source": {
@@ -146,6 +193,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "Dans un essai de phase 2 du sotorasib, un médicament oral pris une fois par jour, dans le cancer du poumon non à petites cellules avancé, porteur de KRAS G12C et déjà traité, les tumeurs ont répondu chez 46 des 124 patients évaluables (37,1 %).",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "Les protéines RAS sont des interrupteurs binaires qui passent d’allumé à éteint pendant la signalisation ; dans le cancer et d’autres maladies liées à RAS, des mutations des gènes RAS ou de leurs régulateurs maintiennent RAS active en permanence.",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -170,21 +233,21 @@
    "view": "top",
    "lod": 0,
    "title": "Un interrupteur pour grandir",
-   "text": "Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP."
+   "text": "Ras transmet des signaux « grandis et divise-toi » des récepteurs de la surface cellulaire vers le noyau. C’est un interrupteur : Ras est allumée tant qu’elle tient du GTP, éteinte dès qu’elle tient du GDP. Ici, elle tient le {gtp|GppNHp}, une imitation du GTP : elle est donc prise en position allumée, avec son {switch-1} et son {switch-2} refermés sur le bout du GTP. Refermés ainsi, les switches forment la surface que saisissent les protéines partenaires de Ras pour transmettre le message."
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "Dans la poche",
-   "text": "Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte."
+   "text": "Coupée à travers la poche : l’{gtp|imitation du GTP} est couchée dans un sillon, ses trois phosphates tenus par une boucle de Ras et par un {magnesium|ion magnésium}. Les deux switches touchent le dernier phosphate. Quand Ras coupe ce phosphate et laisse du GDP, les switches se relâchent : c’est la forme éteinte. Perdre ce seul phosphate suffit à mettre fin au message de croissance."
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "S’éteindre",
-   "text": "Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP.",
+   "text": "Seule, Ras coupe le GTP lentement. Des protéines auxiliaires appelées GAP accélèrent la réaction, pour que chaque signal « grandis » s’arrête à temps. Les {hotspots} sont juste à côté du GTP, là où une GAP aide à le couper.",
    "predict": {
     "question": "Beaucoup de cancers portent une Ras dont un acide aminé de point chaud est changé. Que fait ce changement ?",
     "options": [

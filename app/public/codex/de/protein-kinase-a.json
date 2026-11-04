@@ -9,7 +9,7 @@
  "id": "protein-kinase-a",
  "number": 132,
  "title": "Proteinkinase A",
- "subtitle": "Das Enzym, das ein Signal weitergibt, indem es Proteinen Phosphate anhängt",
+ "subtitle": "Das Enzym, das die Nachricht eines Hormons zu den Proteinen im Inneren der Zelle bringt",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Wenn Adrenalin eine Leberzelle erreicht, gelangt es nie hinein. Sein Rezeptor lässt die Zelle innen einen kleinen Botenstoff herstellen, cAMP, und cAMP setzt die PKA frei. Die PKA schaltet ein anderes Enzym ein, das wiederum das Enzym einschaltet, das Glykogen abbaut, den Zuckervorrat der Leber. So gelangt mehr Zucker in dein Blut.",
+   "facts": [
+    "protein_kinase_a_adrenaline_liver",
+    "protein_kinase_a_glycogen"
+   ]
+  },
+  "points": [
+   {
+    "id": "two-nobel-prizes",
+    "text": "Diese Staffel zu entschlüsseln, brachte zwei Nobelpreise: 1971 für Earl Sutherland, der cAMP entdeckte, und 1992 für Edmond Fischer und Edwin Krebs, die zeigten, wie Phosphate Proteine an- und ausschalten. Im Labor von Krebs wurde die PKA 1968 gereinigt.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "protein_kinase_a_glycogen"
+    ]
+   },
+   {
+    "id": "many-jobs",
+    "text": "Viele Hormone nutzen dieselbe Staffel. Im Muskel um deine Atemwege wirkt der β2-Rezeptor des Adrenalins vor allem über cAMP und PKA, und so entspannen Asthma-Notfallsprays diesen Muskel.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "cushing",
+    "text": "Eine PKA, die sich nicht mehr bremsen lässt, macht krank. In 22 von 59 Nebennierentumoren, die ein Cushing-Syndrom auslösten (zu viel des Hormons Cortisol), hinderte eine Mutation in der PKA ihre regulatorischen Partner daran, sie festzuhalten.",
+    "facts": [
+     "protein_kinase_a_cushing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dein Genom enthält 518 Gene für Proteinkinasen, Enzyme, die andere Proteine steuern, indem sie ihnen Phosphate anhängen.",
   "fact": "human_kinome"
@@ -145,6 +178,14 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "Der β2-adrenerge Rezeptor ist in den Atemwegen weit verbreitet; er signalisiert vor allem über cAMP und Proteinkinase A, und β2-Agonisten entspannen die glatte Muskulatur der Atemwege und erweitern sie bei Menschen mit Asthma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
   "human_kinome": {
    "value": 518,
    "unit": "count",
@@ -165,6 +206,29 @@
     "doi": "10.1107/S0907444993000423",
     "pmid": 15299527
    }
+  },
+  "protein_kinase_a_adrenaline_liver": {
+   "statement": "Adrenalin, das bei Stress ausgeschüttet wird, lässt Leberzellen zyklisches AMP bilden, das die Phosphorylase aktiviert und so Glucose aus Glykogen freisetzt; Earl Sutherland, der diesen „zweiten Botenstoff“ entdeckte und zeigte, dass viele andere Hormone ihn nutzen, erhielt den Nobelpreis für Physiologie oder Medizin 1971.",
+   "source": {
+    "citation": "Karolinska Institutet (1971) The Nobel Prize in Physiology or Medicine 1971: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1971/press-release/"
+   }
+  },
+  "protein_kinase_a_cushing": {
+   "statement": "Somatische Mutationen in PRKACA, dem Gen für die katalytische Untereinheit der PKA, fanden sich in 22 von 59 cortisolbildenden Nebennierenadenomen von Patienten mit manifestem Cushing-Syndrom; die mutierten Kinasen entgehen der Hemmung durch die regulatorische Untereinheit, sodass die PKA-Aktivität steigt.",
+   "source": {
+    "citation": "Beuschlein F, Fassnacht M, Assié G, Calebiro D, Stratakis CA, Osswald A, Ronchi CL, Wieland T, Sbiera S, Faucz FR, Schaak K, Schmittfull A, Schwarzmayr T, Barreau O, Vezzosi D, Rizk-Rabin M, Zabel U, Szarek E, Salpea P, Forlino A, Vetro A, Zuffardi O, Kisker C, Diener S, Meitinger T, Lohse MJ, Reincke M, Bertherat J, Strom TM, Allolio B (2014) Constitutive activation of PKA catalytic subunit in adrenal Cushing's syndrome. N Engl J Med 370:1019–1028.",
+    "doi": "10.1056/NEJMoa1310359",
+    "pmid": 24571724
+   }
+  },
+  "protein_kinase_a_glycogen": {
+   "statement": "Die PKA wurde als das cAMP-abhängige Enzym entdeckt, das die Phosphorylase-Kinase aktiviert, die wiederum die Glykogen-Phosphorylase aktiviert; sie wurde 1968 im Labor von Edwin Krebs gereinigt, und Edmond Fischer und Krebs erhielten 1992 den Nobelpreis für Physiologie oder Medizin für diese Arbeit über Proteinphosphorylierung. cAMP löst die katalytischen Untereinheiten der PKA von ihren regulatorischen Untereinheiten.",
+   "source": {
+    "citation": "Turnham RE, Scott JD (2016) Protein kinase A catalytic subunit isoform PRKACA; history, function and physiology. Gene 577:101–108.",
+    "doi": "10.1016/j.gene.2015.11.052",
+    "pmid": 26687711
+   }
   }
  },
  "default_view": "front",
@@ -184,21 +248,21 @@
    "view": "front",
    "lod": 0,
    "title": "Zwei Lappen und ein Spalt",
-   "text": "PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Die beiden {tails|Enden der Kette} wickeln sich außen herum."
+   "text": "PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Weil die PKA ATP und Zielprotein nebeneinander hält, kann sie das Phosphat direkt hinüberreichen. Die beiden {tails|Enden der Kette} wickeln sich außen herum."
   },
   {
    "id": "inside-the-cleft",
    "view": "atp-slice",
    "lod": 0,
    "title": "Im Spalt",
-   "text": "In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte."
+   "text": "In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte. Ein neues Phosphat verändert Form und Ladung eines Zielproteins; so schaltet die PKA Enzyme an oder aus."
   },
   {
    "id": "freed-by-camp",
    "view": "front",
    "lod": 0,
    "title": "Befreit durch cAMP",
-   "text": "In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten.",
+   "text": "In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten. In der Leber startet eines ihrer Zielproteine den Abbau von Glykogen.",
    "predict": {
     "question": "Wie viele Zielproteine kann ein einziges freies PKA-Molekül phosphorylieren?",
     "options": [

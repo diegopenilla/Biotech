@@ -3,7 +3,33 @@
 
 id: ras
 title: "Ras"
-subtitle: "The molecular switch that tells a cell to grow and divide"
+subtitle: "The on–off switch that tells a cell when to grow and divide"
+why:
+  lead:
+    text: >-
+      Your cells divide only when they are told to. A growth signal reaching
+      the cell surface flips Ras ON, and Ras passes the message inward; then
+      it switches itself OFF again. If a mutation jams the switch ON, the cell
+      keeps getting the message to divide, and that can help a cancer grow.
+    facts: [ras_stuck_on, ras_g12v_bladder]
+  points:
+    - id: how-common
+      text: >-
+        About one in five people with cancer have a tumour with a changed Ras
+        gene: roughly 3.4 million new cases each year worldwide.
+      facts: [ras_cancer_frequency]
+    - id: a-hidden-pocket
+      text: >-
+        Ras grips GTP hard and has no obvious pocket for drugs. In 2013
+        chemists found a hidden one in KRAS G12C, a cancer form of this Ras's
+        close cousin, and made molecules that lock it OFF.
+      facts: [ras_g12c_pocket]
+    - id: a-daily-pill
+      text: >-
+        One such drug, sotorasib, is a daily pill. In a 2021 trial in people
+        whose lung cancer carried G12C and had already been treated, tumours
+        shrank in more than a third of them.
+      facts: [ras_sotorasib_trial]
 types: [signaling, protein-structure]
 wonder:
   text: "In 1982, a human bladder tumour was traced to one changed amino acid in Ras: glycine 12 had become valine."
@@ -38,6 +64,8 @@ tour:
       towards the nucleus. It is a switch: ON while it holds GTP, OFF once it
       holds GDP. Here it holds {gtp|GppNHp}, a GTP look-alike, so it is caught ON,
       with its {switch-1} and {switch-2} closed around the end of the GTP.
+      Closed like this, the switches form the surface that Ras's partner
+      proteins grab to pass the message on.
   - id: inside-the-pocket
     view: gtp-slice
     lod: 0
@@ -46,7 +74,8 @@ tour:
       Sliced through the pocket: the {gtp|GTP look-alike} lies in a groove, its
       three phosphates held by a loop of Ras and by a {magnesium|magnesium ion}.
       Both switches touch the last phosphate. When Ras splits that phosphate
-      off, leaving GDP, the switches go slack: the OFF shape.
+      off, leaving GDP, the switches go slack: the OFF shape. Losing that one
+      phosphate is all it takes to end the growth message.
   - id: switching-off
     view: front
     lod: 0
@@ -54,7 +83,7 @@ tour:
     text: >-
       On its own, Ras splits GTP slowly. Helper proteins called GAPs speed it
       up, so each "grow" signal stops in time. The {hotspots} sit right
-      beside the GTP.
+      beside the GTP, where a GAP helps cut it.
     predict:
       question: "Many cancers carry a Ras with one hotspot amino acid changed. What does the change do?"
       options:

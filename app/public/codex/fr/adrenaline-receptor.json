@@ -9,7 +9,7 @@
  "id": "adrenaline-receptor",
  "number": 130,
  "title": "Récepteur de l’adrénaline",
- "subtitle": "Le récepteur qui perçoit l’adrénaline hors de la cellule et active une protéine G à l’intérieur",
+ "subtitle": "Le récepteur qui permet à vos cellules de sentir l’adrénaline et de transmettre l’alerte à l’intérieur",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Membrane"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quand vous avez peur, vos glandes surrénales libèrent de l’adrénaline dans le sang. Votre cœur s’accélère, vos voies respiratoires s’élargissent, et le sucre et les graisses envahissent votre sang : vos muscles reçoivent ainsi plus de carburant et d’oxygène. Les cellules sentent l’adrénaline grâce à des récepteurs de leur membrane externe, comme celui-ci, le récepteur β2, très présent dans les voies respiratoires.",
+   "facts": [
+    "adrenaline_receptor_fright",
+    "adrenaline_receptor_airways"
+   ]
+  },
+  "points": [
+   {
+    "id": "inhalers",
+    "text": "Pendant une crise d’asthme, les voies respiratoires se resserrent. Les inhalateurs de secours comme le salbutamol (appelé albutérol aux États-Unis) activent ce récepteur, ce qui détend le muscle autour des voies respiratoires et laisse de nouveau passer l’air.",
+    "facts": [
+     "adrenaline_receptor_albuterol",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "beta-blockers",
+    "text": "L’adrénaline a deux sortes de récepteurs, alpha et bêta, et les récepteurs bêta stimulent surtout le cœur. Les médicaments qui les bloquent, les bêtabloquants, comptent parmi les médicaments du cœur les plus utilisés.",
+    "facts": [
+     "adrenaline_receptor_beta_blockers"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "En 2011, l’équipe de Brian Kobilka a saisi ce récepteur au moment même où il transmet un signal dans la cellule : c’est ce cristal. En 2012, Kobilka et Robert Lefkowitz ont partagé le prix Nobel de chimie.",
+    "facts": [
+     "adrenaline_receptor_nobel",
+     "b2ar_gs_complex"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Environ un tiers de tous les médicaments approuvés aux États-Unis agissent sur des récepteurs de cette famille, les récepteurs couplés aux protéines G.",
   "fact": "gpcr_drugs"
@@ -139,6 +172,43 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "Le récepteur β2-adrénergique est très répandu dans les voies respiratoires ; il agit surtout par l’AMPc et la protéine kinase A, et les agonistes β2 détendent le muscle lisse des voies respiratoires, ce qui les élargit chez les personnes asthmatiques.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
+  "adrenaline_receptor_albuterol": {
+   "statement": "L’albutérol, aussi appelé salbutamol, est un bronchodilatateur couramment prescrit pour traiter et prévenir le rétrécissement des voies respiratoires dans l’asthme, y compris l’asthme déclenché par l’effort.",
+   "source": {
+    "citation": "Johnson DB, Merrell BJ, Bounds CG (2024) Albuterol. StatPearls. Treasure Island (FL): StatPearls Publishing.",
+    "pmid": 29489143,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482272/"
+   }
+  },
+  "adrenaline_receptor_beta_blockers": {
+   "statement": "Dans les années 1940, Raymond Ahlquist a conclu que l’adrénaline agit par deux sortes de récepteurs : alpha, qui fait surtout contracter le muscle lisse des vaisseaux sanguins, et bêta, qui stimule surtout le cœur. Les bêtabloquants ont suivi et comptent aujourd’hui parmi les médicaments du cœur les plus utilisés.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_fright": {
+   "statement": "Lors d’une frayeur, les glandes surrénales libèrent de l’adrénaline dans le sang ; les voies respiratoires s’élargissent, le cœur bat plus vite et le sang se charge de sucre et de graisses, pour que les muscles reçoivent plus d’énergie et d’oxygène.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_nobel": {
+   "statement": "Robert J. Lefkowitz et Brian K. Kobilka ont partagé le prix Nobel de chimie 2012 pour leurs études des récepteurs couplés aux protéines G ; en 2011, l’équipe de Kobilka avait obtenu une image du récepteur β-adrénergique au moment où une hormone l’active et où il envoie un signal dans la cellule.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/press-release/"
+   }
+  },
   "b2ar_gs_complex": {
    "value": 3,
    "unit": "count",
@@ -176,7 +246,7 @@
    "view": "side",
    "lod": 0,
    "title": "Un message à la surface",
-   "text": "L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}.",
+   "text": "L’adrénaline prépare vos cellules à l’action. Ce cristal a capturé son récepteur, le {receptor}, activé par un {agonist}, un remplaçant de l’adrénaline fabriqué au laboratoire. Le récepteur tient sa partenaire, une protéine G formée de trois sous-unités : {g-alpha-gtpase|Gα}, {g-beta} et {g-gamma}. C’est en tenant la protéine G que le récepteur transmet l’alerte.",
    "predict": {
     "question": "L’adrénaline apporte son message à une cellule. Où la molécule d’adrénaline finit-elle ?",
     "options": [
@@ -195,21 +265,21 @@
    "view": "receptor-slice",
    "lod": 0,
    "title": "À travers la membrane",
-   "text": "Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane."
+   "text": "Coupe à travers le récepteur : l’{agonist} se trouve dans une poche près de la surface extérieure. En bas, la dernière hélice de {g-alpha-gtpase|Gα} s’enfonce dans une cavité qui s’est ouverte dans le récepteur quand l’une de ses hélices s’est écartée de 14 Å vers l’extérieur. Rien ne passe à travers : un changement de forme porte le message à travers la membrane, si bien que l’adrénaline agit sans jamais entrer dans la cellule."
   },
   {
    "id": "prying-it-open",
    "view": "side",
    "lod": 0,
    "title": "Ouvrir la protéine G",
-   "text": "En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc."
+   "text": "En la saisissant, le récepteur écarte le {g-alpha-helical} du {g-alpha-gtpase} et ouvre la poche où se trouvait le GDP : ce cristal ne contient aucun nucléotide. Dans la cellule, le GTP entre ensuite, et Gα s’en va activer l’adénylate cyclase, l’enzyme qui fabrique le messager AMPc. L’AMPc libère ensuite la protéine kinase A, qui porte l’alerte jusqu’aux enzymes de la cellule."
   },
   {
    "id": "lab-add-ons",
    "view": "side",
    "lod": 0,
    "title": "L’aide du laboratoire",
-   "text": "Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux."
+   "text": "Deux parties de ce cristal ne font pas partie du signal. Le {t4-lysozyme} est une petite enzyme de virus fixée au bout extérieur du récepteur, et le {nanobody} est un minuscule anticorps de lama qui a maintenu la protéine G assemblée. Tous deux ont été ajoutés pour que le complexe forme des cristaux ; dans vos cellules, le récepteur fonctionne sans eux."
   }
  ]
 }

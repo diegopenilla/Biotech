@@ -1,5 +1,5 @@
 title: Proteinkinase A
-subtitle: Das Enzym, das ein Signal weitergibt, indem es Proteinen Phosphate anhängt
+subtitle: Das Enzym, das die Nachricht eines Hormons zu den Proteinen im Inneren der Zelle bringt
 habitat: In Zellen · Tiere und Pilze
 wonder:
   text: Dein Genom enthält 518 Gene für Proteinkinasen, Enzyme, die andere Proteine steuern, indem sie ihnen Phosphate anhängen.
@@ -47,13 +47,13 @@ stats:
 tour:
   two-lobes:
     title: Zwei Lappen und ein Spalt
-    text: 'PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Die beiden {tails|Enden der Kette} wickeln sich außen herum.'
+    text: 'PKA ist eine Proteinkinase: ein Enzym, das ein Phosphat vom ATP auf andere Proteine überträgt. Sein {small-lobe|kleiner Lappen} hält das ATP, sein {large-lobe|großer Lappen} das Zielprotein. Sie treffen sich an einem tiefen Spalt, dem aktiven Zentrum. Weil die PKA ATP und Zielprotein nebeneinander hält, kann sie das Phosphat direkt hinüberreichen. Die beiden {tails|Enden der Kette} wickeln sich außen herum.'
   inside-the-cleft:
     title: Im Spalt
-    text: 'In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte.'
+    text: 'In den Spalt geschnitten: Das letzte Phosphat des {atp|ATP} zeigt auf das {p-site|P-Stellen-Alanin}, und zwei {manganese|Metallionen} halten die Phosphate. In einem echten Zielprotein sitzt hier ein Serin oder Threonin und erhält das Phosphat. Das {inhibitor|Inhibitorpeptid} täuscht das Enzym: Es hat stattdessen Alanin, dem eine –OH-Gruppe fehlt, die ein Phosphat aufnehmen könnte. Ein neues Phosphat verändert Form und Ladung eines Zielproteins; so schaltet die PKA Enzyme an oder aus.'
   freed-by-camp:
     title: Befreit durch cAMP
-    text: In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten.
+    text: In einer ruhenden Zelle wird die PKA von regulatorischen Proteinen festgehalten. Erreicht Adrenalin seinen Rezeptor, bildet die Zelle cAMP, das an sie bindet und die Kinase freisetzt. PKA trägt außerdem ein eigenes Phosphat, am {phosphothreonine|Threonin 197}, das sie braucht, um mit voller Geschwindigkeit zu arbeiten. In der Leber startet eines ihrer Zielproteine den Abbau von Glykogen.
     predict:
       question: Wie viele Zielproteine kann ein einziges freies PKA-Molekül phosphorylieren?
       options:
@@ -62,3 +62,13 @@ tour:
       - 'Keines: PKA selbst ist die letzte Nachricht'
       - Nur das ATP im eigenen Spalt
       reveal: 'Viele. PKA ist ein Enzym und wird nicht verbraucht: Sie phosphoryliert ein Zielprotein nach dem anderen, solange sie frei bleibt. Solche Schritte vervielfachen das Signal, sodass wenige Hormonmoleküle außerhalb der Zelle eine riesige Zahl von Molekülen in ihr verändern können.'
+why:
+  lead:
+    text: Wenn Adrenalin eine Leberzelle erreicht, gelangt es nie hinein. Sein Rezeptor lässt die Zelle innen einen kleinen Botenstoff herstellen, cAMP, und cAMP setzt die PKA frei. Die PKA schaltet ein anderes Enzym ein, das wiederum das Enzym einschaltet, das Glykogen abbaut, den Zuckervorrat der Leber. So gelangt mehr Zucker in dein Blut.
+  points:
+    two-nobel-prizes:
+      text: 'Diese Staffel zu entschlüsseln, brachte zwei Nobelpreise: 1971 für Earl Sutherland, der cAMP entdeckte, und 1992 für Edmond Fischer und Edwin Krebs, die zeigten, wie Phosphate Proteine an- und ausschalten. Im Labor von Krebs wurde die PKA 1968 gereinigt.'
+    many-jobs:
+      text: Viele Hormone nutzen dieselbe Staffel. Im Muskel um deine Atemwege wirkt der β2-Rezeptor des Adrenalins vor allem über cAMP und PKA, und so entspannen Asthma-Notfallsprays diesen Muskel.
+    cushing:
+      text: Eine PKA, die sich nicht mehr bremsen lässt, macht krank. In 22 von 59 Nebennierentumoren, die ein Cushing-Syndrom auslösten (zu viel des Hormons Cortisol), hinderte eine Mutation in der PKA ihre regulatorischen Partner daran, sie festzuhalten.

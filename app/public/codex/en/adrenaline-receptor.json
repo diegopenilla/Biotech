@@ -9,7 +9,7 @@
  "id": "adrenaline-receptor",
  "number": 130,
  "title": "Adrenaline receptor",
- "subtitle": "The receptor that senses adrenaline outside a cell and switches on a G protein inside",
+ "subtitle": "The receptor that lets your cells feel adrenaline and pass the alarm inside",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Membrane"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "When you get a fright, your adrenal glands release adrenaline into your blood. Your heart speeds up, your airways widen and sugar and fat flood your blood, so your muscles get more fuel and oxygen. Cells feel the adrenaline through receptors in their outer membrane, such as this one, the β2 receptor, common in the airways.",
+   "facts": [
+    "adrenaline_receptor_fright",
+    "adrenaline_receptor_airways"
+   ]
+  },
+  "points": [
+   {
+    "id": "inhalers",
+    "text": "During an asthma attack the airways narrow. Reliever inhalers such as salbutamol (albuterol in the US) switch this receptor on, which relaxes the muscle around the airways and lets air through again.",
+    "facts": [
+     "adrenaline_receptor_albuterol",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "beta-blockers",
+    "text": "Adrenaline has two kinds of receptor, alpha and beta, and beta receptors mainly drive the heart. Medicines that block them, the beta blockers, are among the most used heart medicines.",
+    "facts": [
+     "adrenaline_receptor_beta_blockers"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "In 2011 Brian Kobilka's team caught this receptor in the act of passing a signal into the cell: this crystal. In 2012 he and Robert Lefkowitz shared the Nobel Prize in Chemistry.",
+    "facts": [
+     "adrenaline_receptor_nobel",
+     "b2ar_gs_complex"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "About a third of all medicines approved in the US act on receptors of this family, the G-protein-coupled receptors.",
   "fact": "gpcr_drugs"
@@ -139,6 +172,43 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "The β2 adrenergic receptor is widespread in the airways; it signals mainly through cAMP and protein kinase A, and β2 agonists relax airway smooth muscle, widening the airways of people with asthma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
+  "adrenaline_receptor_albuterol": {
+   "statement": "Albuterol, also called salbutamol, is a commonly prescribed bronchodilator, used to treat and prevent the narrowing of the airways in asthma, including asthma brought on by exercise.",
+   "source": {
+    "citation": "Johnson DB, Merrell BJ, Bounds CG (2024) Albuterol. StatPearls. Treasure Island (FL): StatPearls Publishing.",
+    "pmid": 29489143,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482272/"
+   }
+  },
+  "adrenaline_receptor_beta_blockers": {
+   "statement": "In the 1940s Raymond Ahlquist concluded that adrenaline acts through two kinds of receptor: alpha, which mainly makes the smooth muscle of blood vessels contract, and beta, which mainly stimulates the heart. Beta blockers followed and are now among the most often used heart medicines.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_fright": {
+   "statement": "In a fright, the adrenal glands release adrenaline into the blood; the airways widen, the heart beats faster and the blood fills with sugar and fat, so that the muscles get more energy and oxygen.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_nobel": {
+   "statement": "Robert J. Lefkowitz and Brian K. Kobilka shared the 2012 Nobel Prize in Chemistry for studies of G-protein-coupled receptors; in 2011 Kobilka's team had captured an image of the β-adrenergic receptor at the moment it is activated by a hormone and sends a signal into the cell.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/press-release/"
+   }
+  },
   "b2ar_gs_complex": {
    "value": 3,
    "unit": "count",
@@ -176,7 +246,7 @@
    "view": "side",
    "lod": 0,
    "title": "A message at the surface",
-   "text": "Adrenaline tells your cells to get ready for action. This crystal caught its receptor, the {receptor}, switched on by an {agonist}, a lab-made stand-in for adrenaline. The receptor grips its partner, a G protein made of three subunits: {g-alpha-gtpase|Gα}, {g-beta} and {g-gamma}.",
+   "text": "Adrenaline tells your cells to get ready for action. This crystal caught its receptor, the {receptor}, switched on by an {agonist}, a lab-made stand-in for adrenaline. The receptor grips its partner, a G protein made of three subunits: {g-alpha-gtpase|Gα}, {g-beta} and {g-gamma}. Gripping the G protein is how the receptor hands the alarm on.",
    "predict": {
     "question": "Adrenaline brings its message to a cell. Where does the adrenaline molecule end up?",
     "options": [
@@ -195,21 +265,21 @@
    "view": "receptor-slice",
    "lod": 0,
    "title": "Across the membrane",
-   "text": "Sliced through the receptor: the {agonist} sits in a pocket near the outer surface. At its bottom, the last helix of {g-alpha-gtpase|Gα} pushes into a cavity that opened inside the receptor when one of its helices swung outward by 14 Å. Nothing passes through: a change of shape carries the message across the membrane."
+   "text": "Sliced through the receptor: the {agonist} sits in a pocket near the outer surface. At its bottom, the last helix of {g-alpha-gtpase|Gα} pushes into a cavity that opened inside the receptor when one of its helices swung outward by 14 Å. Nothing passes through: a change of shape carries the message across the membrane, so adrenaline works without ever entering the cell."
   },
   {
    "id": "prying-it-open",
    "view": "side",
    "lod": 0,
    "title": "Prying the G protein open",
-   "text": "The receptor's grip swings the {g-alpha-helical} away from the {g-alpha-gtpase}, opening the pocket where GDP sat: this crystal holds no nucleotide at all. In the cell, GTP moves in next, and Gα goes off to switch on adenylyl cyclase, the enzyme that makes the messenger cAMP."
+   "text": "The receptor's grip swings the {g-alpha-helical} away from the {g-alpha-gtpase}, opening the pocket where GDP sat: this crystal holds no nucleotide at all. In the cell, GTP moves in next, and Gα goes off to switch on adenylyl cyclase, the enzyme that makes the messenger cAMP. cAMP then sets protein kinase A free, which carries the alarm on to the cell's enzymes."
   },
   {
    "id": "lab-add-ons",
    "view": "side",
    "lod": 0,
    "title": "Help from the lab",
-   "text": "Two parts of this crystal are not part of the signal. The {t4-lysozyme} is a small virus enzyme fused to the receptor's outer end, and the {nanobody} is a tiny llama antibody that held the G protein together. Both were added so that the complex would form crystals."
+   "text": "Two parts of this crystal are not part of the signal. The {t4-lysozyme} is a small virus enzyme fused to the receptor's outer end, and the {nanobody} is a tiny llama antibody that held the G protein together. Both were added so that the complex would form crystals; in your cells the receptor works without them."
   }
  ]
 }

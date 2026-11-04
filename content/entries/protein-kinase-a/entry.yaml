@@ -3,7 +3,36 @@
 
 id: protein-kinase-a
 title: "Protein kinase A"
-subtitle: "The enzyme that passes a signal on by adding phosphates to proteins"
+subtitle: "The enzyme that carries a hormone's message to the proteins inside a cell"
+why:
+  lead:
+    text: >-
+      When adrenaline reaches a liver cell, it never goes in. Its receptor has
+      the cell make a small messenger inside, cAMP, and cAMP sets PKA free.
+      PKA switches on another enzyme, which switches on the one that breaks
+      down glycogen, the liver's sugar store, so more sugar reaches your
+      blood.
+    facts: [protein_kinase_a_adrenaline_liver, protein_kinase_a_glycogen]
+  points:
+    - id: two-nobel-prizes
+      text: >-
+        Working out this relay earned two Nobel Prizes: Earl Sutherland's in
+        1971 for finding cAMP, and Edmond Fischer and Edwin Krebs's in 1992
+        for switching proteins with phosphates. Krebs's lab purified PKA in
+        1968.
+      facts: [protein_kinase_a_adrenaline_liver, protein_kinase_a_glycogen]
+    - id: many-jobs
+      text: >-
+        Many hormones use the same relay. In the muscle around your airways,
+        adrenaline's β2 receptor works largely through cAMP and PKA, and that
+        is how asthma reliever inhalers relax it.
+      facts: [protein_kinase_a_adrenaline_liver, adrenaline_receptor_airways]
+    - id: cushing
+      text: >-
+        A PKA that cannot be held back causes disease. In 22 of 59 adrenal
+        tumours behind Cushing's syndrome (too much cortisol, a hormone), a
+        mutation kept PKA's regulatory partners from holding it back.
+      facts: [protein_kinase_a_cushing]
 types: [signaling, protein-structure]
 wonder:
   text: "Your genome holds 518 genes for protein kinases, enzymes that switch other proteins by adding phosphates."
@@ -39,7 +68,9 @@ tour:
       PKA is a protein kinase: an enzyme that moves a phosphate from ATP onto
       other proteins. Its {small-lobe} holds the ATP and its {large-lobe}
       holds the target protein. They meet at a deep cleft, the active site.
-      The two ends of the chain, the {tails}, wrap around the outside.
+      Holding the ATP and the target side by side lets PKA pass the phosphate
+      straight across. The two ends of the chain, the {tails}, wrap around the
+      outside.
   - id: inside-the-cleft
     view: atp-slice
     lod: 0
@@ -49,7 +80,8 @@ tour:
       {p-site}, with two {manganese|metal ions} holding the phosphates. In a
       real target, a serine or threonine sits here and receives the phosphate.
       The {inhibitor} fools the enzyme: it has alanine instead, which has no
-      –OH group to take a phosphate.
+      –OH group to take a phosphate. A new phosphate changes a target's shape
+      and charge, which is how PKA switches enzymes on or off.
   - id: freed-by-camp
     view: front
     lod: 0
@@ -59,6 +91,7 @@ tour:
       reaches its receptor, the cell makes cAMP, which binds them and sets the
       kinase free. PKA also carries a phosphate of its own, on
       {phosphothreonine|threonine 197}, which it needs to work at full speed.
+      In the liver, one of its targets starts the breakdown of glycogen.
     predict:
       question: "Once it is free, how many target proteins can one PKA molecule phosphorylate?"
       options:
