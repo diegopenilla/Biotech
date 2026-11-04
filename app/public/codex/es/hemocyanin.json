@@ -9,7 +9,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "Hemocianina",
- "subtitle": "Una proteína con cobre que transporta oxígeno en muchos artrópodos y moluscos",
+ "subtitle": "La proteína con cobre que transporta el oxígeno en la sangre del cangrejo herradura",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,40 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Los cangrejos herradura viven en mares poco profundos desde hace unos 445 millones de años: el fósil más antiguo ya se parece mucho a los actuales. Respiran por branquias. El oxígeno que toman allí lo transporta la hemocianina, que flota libre en la sangre en lugar de viajar dentro de células.",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "Los pulpos también transportan oxígeno con cobre. Su hemocianina se pliega de forma muy distinta a la del cangrejo herradura, pero el sitio del cobre es muy parecido: quizá la evolución encontró esta solución dos veces.",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "Los fabricantes de medicamentos extraen sangre de cangrejos herradura para una prueba que detecta toxinas bacterianas en medicamentos inyectables y vacunas. La prueba usa las células de la sangre del cangrejo, no su hemocianina, y la extracción mata a algunos.",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "Cada hemocianina parece ajustada a su hogar: en especies de lugares más fríos y más cálidos, el trabajo en equipo entre sus subunidades funciona mejor a la temperatura en la que vive el animal.",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "En el cangrejo herradura, 48 subunidades como esta forman un único gigante de 3,5 millones de daltons.",
   "fact": "limulus_hemocyanin_giant"
@@ -139,6 +172,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "Las hemocianinas de los artrópodos no muestran ningún parentesco apreciable con las de los moluscos; evolucionaron a partir de enzimas fenoloxidasas al principio de la historia de los artrópodos.",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -148,6 +189,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "Las hemocianinas son transportadores de oxígeno que flotan libremente disueltos en la hemolinfa (sangre) de muchos artrópodos y moluscos. En especies que viven a distintas temperaturas, la cooperatividad de la unión del oxígeno es máxima a la temperatura típica del hábitat del animal.",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "El cangrejo herradura del Atlántico respira por branquias y transporta el oxígeno en su sangre con hemocianina.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "A los cangrejos herradura se les extrae sangre para la prueba del lisado de amebocitos de Limulus (LAL), hecha con sus células sanguíneas (amebocitos), que los fabricantes de medicamentos y productos sanitarios usan para comprobar que los fármacos intravenosos y las vacunas no contienen endotoxinas bacterianas. La extracción a veces es mortal para los cangrejos.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "La hemocianina del pulpo se pliega de forma distinta a la del cangrejo herradura, pero ambas tienen un sitio activo de cobre parecido: quizá un ejemplo de evolución a la vez convergente y divergente.",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "El cangrejo herradura más antiguo que se conoce, Lunataspis aurora, procede de depósitos marinos poco profundos de unos 445 millones de años (Ordovícico superior, Manitoba) y se parece de forma sorprendente a los cangrejos herradura actuales.",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -187,7 +265,7 @@
    "view": "side",
    "lod": 0,
    "title": "Una subunidad, tres dominios",
-   "text": "Esta es una subunidad del transportador de oxígeno del cangrejo herradura del Atlántico. Su única cadena se pliega en tres dominios: el {domain-1}, el {domain-2}, que contiene el sitio de unión del oxígeno, y el {domain-3}. No tiene ningún grupo hemo.",
+   "text": "Esta es una subunidad del transportador de oxígeno del cangrejo herradura del Atlántico. Su única cadena se pliega en tres dominios: el {domain-1}, el {domain-2}, que contiene el sitio de unión del oxígeno, y el {domain-3}. No tiene ningún grupo hemo: el sitio de cobre del segundo dominio hace el trabajo que hace el grupo hemo en nuestra hemoglobina.",
    "predict": {
     "question": "El cangrejo herradura transporta el O₂ con hemocianina, no con hemoglobina. ¿De qué color es su sangre cuando está llena de oxígeno?",
     "options": [
@@ -206,14 +284,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "Dos cobres, un O₂",
-   "text": "Corte por el segundo dominio: dos {copper|iones de cobre}, cada uno sujeto por tres {copper-histidines|histidinas}, atrapan una {oxygen|molécula de O₂} entre ellos. Cuando se une el O₂, los dos cobres se acercan cerca de 1 Å, hasta quedar a 3,6 Å."
+   "text": "Corte por el segundo dominio: dos {copper|iones de cobre}, cada uno sujeto por tres {copper-histidines|histidinas}, atrapan una {oxygen|molécula de O₂} entre ellos. Cuando se une el O₂, los dos cobres se acercan cerca de 1 Å, hasta quedar a 3,6 Å. Donde a los tejidos del cangrejo les falta oxígeno, el O₂ se suelta y los cobres vuelven a separarse."
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "Unidas en un gigante",
-   "text": "En la sangre del cangrejo, 48 de estas subunidades se unen, en grupos de seis, en una sola molécula gigante. Como las cuatro cadenas de la hemoglobina, trabajan en equipo: cuando algunas subunidades toman O₂, las demás lo toman con más facilidad, así que el gigante carga oxígeno en las branquias y lo descarga en los tejidos."
+   "text": "En la sangre del cangrejo, 48 de estas subunidades se unen, en grupos de seis, en una sola molécula gigante. Como las cuatro cadenas de la hemoglobina, trabajan en equipo: cuando algunas subunidades toman O₂, las demás lo toman con más facilidad, así que el gigante carga oxígeno en las branquias y lo descarga en los tejidos. Algunas hemocianinas muestran el trabajo en equipo más fuerte de todos los transportadores de oxígeno conocidos."
   }
  ]
 }

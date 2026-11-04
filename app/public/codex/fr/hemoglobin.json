@@ -9,7 +9,7 @@
  "id": "hemoglobin",
  "number": 23,
  "title": "Hémoglobine",
- "subtitle": "La protéine qui transporte l’oxygène dans votre sang",
+ "subtitle": "La protéine qui transporte l’oxygène de vos poumons au reste de votre corps",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,39 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Chaque inspiration fait entrer de l’oxygène dans vos poumons, et votre sang le porte dans tout votre corps. C’est l’hémoglobine, dans les globules rouges, qui le transporte : ses quatre chaînes travaillent en équipe, si bien qu’elle se charge d’oxygène dans les poumons et le libère dans les tissus. Dans vos muscles, la myoglobine prend le relais.",
+   "facts": [
+    "hemoglobin_oxygen_transport",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "carbon-monoxide",
+    "text": "Le monoxyde de carbone, un gaz sans odeur qui provient des incendies, des moteurs et des chauffages défectueux, se fixe à l’hémoglobine environ 250 fois plus fortement que l’oxygène. Il prend la place de l’oxygène et pousse les autres hèmes à retenir le leur.",
+    "facts": [
+     "hemoglobin_carbon_monoxide"
+    ]
+   },
+   {
+    "id": "before-birth",
+    "text": "Avant votre naissance, vous fabriquiez de l’hémoglobine fœtale, avec des chaînes γ à la place des chaînes β. Peu après la naissance, le corps passe à la forme adulte ; relancer la production d’hémoglobine fœtale soulage la drépanocytose.",
+    "facts": [
+     "hemoglobin_fetal_switch",
+     "sickle_cell_gene_editing"
+    ]
+   },
+   {
+    "id": "anaemia",
+    "text": "En 2010, environ une personne sur trois dans le monde souffrait d’anémie : trop peu d’hémoglobine dans le sang. La cause la plus fréquente était le manque de fer, le métal au centre de chaque hème.",
+    "facts": [
+     "hemoglobin_anaemia"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Globules rouges · environ un tiers du poids de chaque cellule",
  "zoom_trail": [],
@@ -130,6 +162,30 @@
   }
  ],
  "facts": {
+  "hemoglobin_anaemia": {
+   "statement": "En 2010, 32,9 % de la population mondiale souffrait d’anémie ; la carence en fer en était la cause la plus fréquente dans le monde.",
+   "source": {
+    "citation": "Kassebaum NJ, Jasrasaria R, Naghavi M, Wulf SK, Johns N, Lozano R, Regan M, Weatherall D, Chou DP, Eisele TP, Flaxman SR, Pullan RL, Brooker SJ, Murray CJ (2014) A systematic analysis of global anemia burden from 1990 to 2010. Blood 123:615–624.",
+    "doi": "10.1182/blood-2013-06-508325",
+    "pmid": 24297872
+   }
+  },
+  "hemoglobin_carbon_monoxide": {
+   "statement": "Le monoxyde de carbone, un gaz incolore et inodore issu des incendies, des gaz d’échappement et des chaudières défectueuses, se fixe à l’hémoglobine avec une affinité environ 250 fois supérieure à celle de l’oxygène. Il déplace l’oxygène et maintient l’hémoglobine dans son état R de forte affinité, si bien que l’oxygène restant est moins bien libéré dans les tissus.",
+   "source": {
+    "citation": "Rose JJ, Wang L, Xu Q, McTiernan CF, Shiva S, Tejero J, Gladwin MT (2017) Carbon monoxide poisoning: pathogenesis, management, and future directions of therapy. Am J Respir Crit Care Med 195:596–606.",
+    "doi": "10.1164/rccm.201606-1275CI",
+    "pmid": 27753502
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "L’hémoglobine fœtale, formée de chaînes α et de chaînes γ à la place des β, est l’hémoglobine principale pendant la plus grande partie de la grossesse ; peu après la naissance, la production passe à l’hémoglobine adulte. Relever à nouveau l’hémoglobine fœtale atténue les symptômes de la drépanocytose et de la β-thalassémie.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
   "hemoglobin_hemes": {
    "value": 4,
    "unit": "count",
@@ -139,6 +195,30 @@
     "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
     "doi": "10.1016/0022-2836(84)90472-8",
     "pmid": 6726807
+   }
+  },
+  "hemoglobin_oxygen_transport": {
+   "statement": "Le rôle principal de l’hémoglobine est de transporter l’oxygène des poumons aux tissus, en le fixant et en le libérant de façon coopérative : le passage entre son état T, de faible affinité, et son état R, de forte affinité, lui permet de capter et de céder l’oxygène efficacement dans l’organisme.",
+   "source": {
+    "citation": "Ahmed MH, Ghatge MS, Safo MK (2020) Hemoglobin: structure, function and allostery. Subcell Biochem 94:345–382.",
+    "doi": "10.1007/978-3-030-41769-7_14",
+    "pmid": 32189307
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Dans le cœur et dans les muscles qui travaillent longtemps, la myoglobine fixe l’oxygène dans la cellule musculaire et accélère son passage vers les mitochondries, où il est consommé.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Le traitement exa-cel utilise CRISPR-Cas9 pour modifier les cellules souches sanguines du patient lui-même afin qu’elles fabriquent à nouveau de l’hémoglobine fœtale. Sur 30 patients atteints de drépanocytose sévère suivis assez longtemps, 29 n’ont eu aucune crise vaso-occlusive (douloureuse) grave pendant au moins 12 mois consécutifs.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
    }
   }
  },
@@ -159,21 +239,21 @@
    "view": "side",
    "lod": 0,
    "title": "Quatre chaînes, quatre hèmes",
-   "text": "Deux {alpha} et deux {beta} se replient presque de la même façon, un air de famille appelé repliement globine. Chaque chaîne abrite un {heme|groupe hème} : un cycle plat avec un atome de fer en son centre, où se fixe une molécule d’oxygène."
+   "text": "Deux {alpha} et deux {beta} se replient presque de la même façon, un air de famille appelé repliement globine. Chaque chaîne abrite un {heme|groupe hème} : un cycle plat avec un atome de fer en son centre, où se fixe une molécule d’oxygène. Là où les chaînes se touchent, elles peuvent se transmettre des signaux : c’est ce qui permet aux quatre de travailler en équipe."
   },
   {
    "id": "t-to-r",
    "view": "side",
    "lod": 0,
    "title": "L’oxygène change sa forme",
-   "text": "Passez d’une forme à l’autre ci-dessus. Quand l’{oxygen} se fixe, chaque fer rejoint le plan de son {heme|cycle hème} et une paire α–β tourne d’environ 15° par rapport à l’autre : c’est le passage de l’état T à l’état R."
+   "text": "Passez d’une forme à l’autre ci-dessus. Quand l’{oxygen} se fixe, chaque fer rejoint le plan de son {heme|cycle hème} et une paire α–β tourne d’environ 15° par rapport à l’autre : c’est le passage de l’état T à l’état R. L’état T retient l’oxygène faiblement et l’état R fortement, et c’est en passant de l’un à l’autre que l’hémoglobine se charge dans les poumons et se décharge dans les tissus."
   },
   {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
    "title": "Combien d’oxygène ?",
-   "text": "Vus du dessus, les quatre {heme|hèmes} logent dans des poches proches de la surface, loin les uns des autres.",
+   "text": "Vus du dessus, les quatre {heme|hèmes} logent dans des poches proches de la surface, loin les uns des autres. Ils ne se touchent jamais : la nouvelle qu’un hème a capté un O₂ parvient aux autres à travers les chaînes protéiques.",
    "predict": {
     "question": "Une hémoglobine a quatre hèmes. Combien de molécules d’O₂ peut-elle transporter au maximum ?",
     "options": [

@@ -9,7 +9,7 @@
  "id": "hemoglobin",
  "number": 23,
  "title": "Hemoglobina",
- "subtitle": "La proteína que transporta el oxígeno en tu sangre",
+ "subtitle": "La proteína que lleva el oxígeno de tus pulmones al resto de tu cuerpo",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,39 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cada vez que respiras, entra oxígeno en tus pulmones, y tu sangre lo lleva a todo tu cuerpo. La hemoglobina, dentro de los glóbulos rojos, es la que lo transporta: sus cuatro cadenas trabajan en equipo, así que se llena de oxígeno en los pulmones y lo suelta en los tejidos. En tus músculos, la mioglobina toma el relevo.",
+   "facts": [
+    "hemoglobin_oxygen_transport",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "carbon-monoxide",
+    "text": "El monóxido de carbono, un gas sin olor que sale de incendios, motores y calentadores averiados, se une a la hemoglobina unas 250 veces más fuerte que el oxígeno. Ocupa el lugar del oxígeno y hace que los demás grupos hemo se aferren al suyo.",
+    "facts": [
+     "hemoglobin_carbon_monoxide"
+    ]
+   },
+   {
+    "id": "before-birth",
+    "text": "Antes de nacer fabricabas hemoglobina fetal, con cadenas γ en lugar de las cadenas β. Poco después del nacimiento, tu cuerpo pasa a la forma adulta; volver a activar la hemoglobina fetal alivia la anemia falciforme.",
+    "facts": [
+     "hemoglobin_fetal_switch",
+     "sickle_cell_gene_editing"
+    ]
+   },
+   {
+    "id": "anaemia",
+    "text": "En 2010, alrededor de una de cada tres personas en el mundo tenía anemia: demasiado poca hemoglobina en la sangre. La causa más común era la falta de hierro, el metal que hay en el centro de cada grupo hemo.",
+    "facts": [
+     "hemoglobin_anaemia"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Glóbulos rojos · cerca de un tercio del peso de cada célula",
  "zoom_trail": [],
@@ -130,6 +162,30 @@
   }
  ],
  "facts": {
+  "hemoglobin_anaemia": {
+   "statement": "En 2010, el 32,9 % de la población mundial tenía anemia; la carencia de hierro era su causa más común en todo el mundo.",
+   "source": {
+    "citation": "Kassebaum NJ, Jasrasaria R, Naghavi M, Wulf SK, Johns N, Lozano R, Regan M, Weatherall D, Chou DP, Eisele TP, Flaxman SR, Pullan RL, Brooker SJ, Murray CJ (2014) A systematic analysis of global anemia burden from 1990 to 2010. Blood 123:615–624.",
+    "doi": "10.1182/blood-2013-06-508325",
+    "pmid": 24297872
+   }
+  },
+  "hemoglobin_carbon_monoxide": {
+   "statement": "El monóxido de carbono, un gas incoloro e inodoro que procede de incendios, gases de escape de motores y calderas averiadas, se une a la hemoglobina con unas 250 veces la afinidad del oxígeno. Desplaza al oxígeno y mantiene a la hemoglobina en su estado R de alta afinidad, de modo que el oxígeno restante se libera peor en los tejidos.",
+   "source": {
+    "citation": "Rose JJ, Wang L, Xu Q, McTiernan CF, Shiva S, Tejero J, Gladwin MT (2017) Carbon monoxide poisoning: pathogenesis, management, and future directions of therapy. Am J Respir Crit Care Med 195:596–606.",
+    "doi": "10.1164/rccm.201606-1275CI",
+    "pmid": 27753502
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "La hemoglobina fetal, formada por cadenas α y cadenas γ en lugar de β, es la hemoglobina principal durante la mayor parte del embarazo; poco después del nacimiento la producción pasa a la hemoglobina adulta. Volver a elevar la hemoglobina fetal alivia los síntomas de la anemia falciforme y de la β-talasemia.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
   "hemoglobin_hemes": {
    "value": 4,
    "unit": "count",
@@ -139,6 +195,30 @@
     "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
     "doi": "10.1016/0022-2836(84)90472-8",
     "pmid": 6726807
+   }
+  },
+  "hemoglobin_oxygen_transport": {
+   "statement": "La función principal de la hemoglobina es llevar el oxígeno de los pulmones a los tejidos, uniéndolo y liberándolo de forma cooperativa: el cambio entre su estado T, de baja afinidad, y su estado R, de alta afinidad, le permite captar y ceder oxígeno de forma eficaz en el cuerpo.",
+   "source": {
+    "citation": "Ahmed MH, Ghatge MS, Safo MK (2020) Hemoglobin: structure, function and allostery. Subcell Biochem 94:345–382.",
+    "doi": "10.1007/978-3-030-41769-7_14",
+    "pmid": 32189307
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "En el corazón y en los músculos que trabajan durante mucho tiempo, la mioglobina une oxígeno dentro de la célula muscular y acelera su paso hacia las mitocondrias, donde se consume.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "El tratamiento exa-cel usa CRISPR-Cas9 para editar las células madre de la sangre del propio paciente de modo que vuelvan a fabricar hemoglobina fetal. De 30 pacientes con enfermedad falciforme grave seguidos el tiempo suficiente, 29 no tuvieron crisis vasooclusivas (de dolor) graves durante al menos 12 meses seguidos.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
    }
   }
  },
@@ -159,21 +239,21 @@
    "view": "side",
    "lod": 0,
    "title": "Cuatro cadenas, cuatro grupos hemo",
-   "text": "Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno."
+   "text": "Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno. Donde las cadenas se tocan, pueden pasarse señales: eso es lo que permite a las cuatro trabajar en equipo."
   },
   {
    "id": "t-to-r",
    "view": "side",
    "lod": 0,
    "title": "El oxígeno cambia su forma",
-   "text": "Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R."
+   "text": "Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R. El estado T sujeta el oxígeno con poca fuerza y el estado R con mucha, y pasar de uno a otro es lo que permite a la hemoglobina cargarse en los pulmones y descargarse en los tejidos."
   },
   {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
    "title": "¿Cuánto oxígeno?",
-   "text": "Vistos desde arriba, los cuatro {heme|grupos hemo} están en bolsillos cerca de la superficie, lejos unos de otros.",
+   "text": "Vistos desde arriba, los cuatro {heme|grupos hemo} están en bolsillos cerca de la superficie, lejos unos de otros. Nunca se tocan, así que la noticia de que un grupo hemo ha atrapado un O₂ llega a los demás a través de las cadenas de proteína.",
    "predict": {
     "question": "Una hemoglobina tiene cuatro grupos hemo. ¿Cuántas moléculas de O₂ puede transportar como máximo?",
     "options": [

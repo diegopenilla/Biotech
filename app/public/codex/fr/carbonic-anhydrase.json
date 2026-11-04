@@ -9,7 +9,7 @@
  "id": "carbonic-anhydrase",
  "number": 25,
  "title": "Anhydrase carbonique",
- "subtitle": "L’enzyme qui transforme le dioxyde de carbone en bicarbonate, et inversement",
+ "subtitle": "L’enzyme qui aide votre sang à se débarrasser du dioxyde de carbone",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,37 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Chaque cellule qui brûle de l’oxygène pour produire de l’énergie fabrique du dioxyde de carbone, et votre sang l’emporte jusqu’aux poumons, où vous le rejetez en expirant. En chemin, l’anhydrase carbonique accélère la réaction qui transforme le CO₂ et l’eau en bicarbonate, et inversement. Elle agit dans les globules rouges, sur les parois des vaisseaux sanguins et dans les muscles.",
+   "facts": [
+    "carbonic_anhydrase_co2_transport"
+   ]
+  },
+  "points": [
+   {
+    "id": "bones-and-kidneys",
+    "text": "Les personnes nées sans anhydrase carbonique II, la forme de ce modèle, ont des os qui deviennent trop denses et des reins qui n’arrivent pas à empêcher leur sang de devenir trop acide.",
+    "facts": [
+     "carbonic_anhydrase_ii_deficiency"
+    ]
+   },
+   {
+    "id": "altitude",
+    "text": "L’acétazolamide, un médicament qui bloque l’anhydrase carbonique, est le traitement de référence pour prévenir le mal des montagnes. Dans les essais, les personnes qui le prenaient pour monter au-dessus de 3000 m tombaient moins souvent malades.",
+    "facts": [
+     "carbonic_anhydrase_altitude"
+    ]
+   },
+   {
+    "id": "fizz",
+    "text": "Le pétillant d’une boisson gazeuse est en partie un goût. Chez la souris, l’anhydrase carbonique 4, une parente de cette enzyme située sur les cellules gustatives qui détectent l’acide, est le principal capteur du CO₂.",
+    "facts": [
+     "carbonic_anhydrase_carbonation_taste"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Une seule anhydrase carbonique peut transformer environ un million de molécules de CO₂ en bicarbonate chaque seconde.",
   "fact": "carbonic_anhydrase_speed"
@@ -115,6 +145,38 @@
   }
  ],
  "facts": {
+  "carbonic_anhydrase_altitude": {
+   "statement": "L’acétazolamide, un inhibiteur de l’anhydrase carbonique, est le médicament de référence pour prévenir le mal aigu des montagnes. Dans des essais randomisés, des doses quotidiennes de 250 à 750 mg ont toutes mieux prévenu le mal aigu des montagnes au-dessus de 3000 m que le placebo.",
+   "source": {
+    "citation": "Low EV, Avery AJ, Gupta V, Schedlbauer A, Grocott MP (2012) Identifying the lowest effective dose of acetazolamide for the prophylaxis of acute mountain sickness: systematic review and meta-analysis. BMJ 345:e6779.",
+    "doi": "10.1136/bmj.e6779",
+    "pmid": 23081689
+   }
+  },
+  "carbonic_anhydrase_carbonation_taste": {
+   "statement": "Chez la souris, les cellules gustatives sensibles à l’acide sont les capteurs du goût du gaz carbonique dans les boissons, et l’anhydrase carbonique 4, une enzyme ancrée à la surface des cellules, est le principal capteur gustatif du CO₂.",
+   "source": {
+    "citation": "Chandrashekar J, Yarmolinsky D, von Buchholtz L, Oka Y, Sly W, Ryba NJ, Zuker CS (2009) The taste of carbonation. Science 326:443–445.",
+    "doi": "10.1126/science.1174601",
+    "pmid": 19833970
+   }
+  },
+  "carbonic_anhydrase_co2_transport": {
+   "statement": "Le CO₂ produit dans les tissus voyage dans le sang jusqu’aux poumons et quitte le corps par la respiration, transporté dissous, sous forme de bicarbonate (HCO₃⁻) ou lié aux protéines. L’anhydrase carbonique accélère la réaction entre CO₂, HCO₃⁻ et H⁺ ; ses formes se trouvent dans les globules rouges, sur les parois des capillaires et dans les muscles.",
+   "source": {
+    "citation": "Geers C, Gros G (2000) Carbon dioxide transport and carbonic anhydrase in blood and muscle. Physiol Rev 80:681–715.",
+    "doi": "10.1152/physrev.2000.80.2.681",
+    "pmid": 10747205
+   }
+  },
+  "carbonic_anhydrase_ii_deficiency": {
+   "statement": "Les personnes atteintes du syndrome héréditaire d’ostéopétrose (os trop denses) avec acidose tubulaire rénale et calcifications cérébrales n’ont pratiquement pas d’anhydrase carbonique II ; l’enzyme est nécessaire à la résorption osseuse ainsi qu’à l’acidification de l’urine et à la réabsorption du bicarbonate par le rein.",
+   "source": {
+    "citation": "Sly WS, Hewett-Emmett D, Whyte MP, Yu YS, Tashian RE (1983) Carbonic anhydrase II deficiency identified as the primary defect in the autosomal recessive syndrome of osteopetrosis with renal tubular acidosis and cerebral calcification. Proc Natl Acad Sci U S A 80:2752–2756.",
+    "doi": "10.1073/pnas.80.9.2752",
+    "pmid": 6405388
+   }
+  },
   "carbonic_anhydrase_speed": {
    "statement": "L’anhydrase carbonique II est l’une des enzymes les plus rapides : pour soutenir sa catalyse, les protons quittent le site actif par l’histidine 64 et une chaîne de molécules d’eau, à des vitesses allant jusqu’à un million par seconde (10⁶ s⁻¹).",
    "source": {
@@ -156,21 +218,21 @@
    "view": "into-the-pit",
    "lod": 0,
    "title": "Un zinc au fond d’une cavité",
-   "text": "Regardez droit dans le {active-site} : une cavité en forme de cône qui atteint le milieu de l’enzyme. Au fond se trouve un {zinc|ion zinc}, tenu par trois {zinc-histidines|histidines}. Près du bord se dresse une histidine de plus, la {proton-shuttle}."
+   "text": "Regardez droit dans le {active-site} : une cavité en forme de cône qui atteint le milieu de l’enzyme. Au fond se trouve un {zinc|ion zinc}, tenu par trois {zinc-histidines|histidines}. Près du bord se dresse une histidine de plus, la {proton-shuttle}. C’est dans cette cavité que le travail se fait : le CO₂ y entre, le bicarbonate en sort."
   },
   {
    "id": "co2-to-bicarbonate",
    "view": "pit-slice",
    "lod": 0,
    "title": "Du CO₂ au bicarbonate",
-   "text": "Coupée, la cavité révèle sa profondeur. Le {zinc|zinc} retient une molécule d’eau (non dessinée) sous forme d’ion hydroxyde, OH⁻, qui attaque un CO₂ en attente du côté apolaire du {active-site} : il en résulte du bicarbonate, HCO₃⁻. Pour préparer le zinc au CO₂ suivant, une nouvelle molécule d’eau cède un proton, par une chaîne de molécules d’eau, à la {proton-shuttle}."
+   "text": "Coupée, la cavité révèle sa profondeur. Le {zinc|zinc} retient une molécule d’eau (non dessinée) sous forme d’ion hydroxyde, OH⁻, qui attaque un CO₂ en attente du côté apolaire du {active-site} : il en résulte du bicarbonate, HCO₃⁻. Pour préparer le zinc au CO₂ suivant, une nouvelle molécule d’eau cède un proton, par une chaîne de molécules d’eau, à la {proton-shuttle}. Transmettre ce proton est l’étape la plus lente : c’est donc la navette qui fixe la vitesse à laquelle l’enzyme suit le CO₂ que produit votre corps."
   },
   {
    "id": "co2-in-blood",
    "view": "front",
    "lod": 0,
    "title": "Le CO₂ vers la sortie",
-   "text": "Chaque cellule de votre corps produit du CO₂, et votre sang doit l’emporter jusqu’aux poumons. Les globules rouges sont remplis d’hémoglobine, et ils contiennent aussi de l’anhydrase carbonique.",
+   "text": "Chaque cellule de votre corps produit du CO₂, et votre sang doit l’emporter jusqu’aux poumons. Les globules rouges sont remplis d’hémoglobine, et ils contiennent aussi de l’anhydrase carbonique : le CO₂ qui y entre est donc converti presque aussitôt.",
    "predict": {
     "question": "Sous quelle forme la plus grande partie du CO₂ de vos tissus voyage-t-elle jusqu’aux poumons ?",
     "options": [

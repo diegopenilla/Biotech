@@ -9,7 +9,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "Hemocyanin",
- "subtitle": "A copper protein that carries oxygen for many arthropods and molluscs",
+ "subtitle": "The copper protein that carries oxygen in a horseshoe crab's blood",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,40 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Horseshoe crabs have lived in shallow seas for about 445 million years: the oldest fossil already looks much like the crabs alive today. They breathe through gills. The oxygen they take up there is carried by hemocyanin, which floats free in the blood instead of riding inside cells.",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "Octopuses carry oxygen on copper too. Their hemocyanin folds quite differently from the horseshoe crab's, yet the copper site looks much the same: evolution may have found this solution twice.",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "Drug makers collect horseshoe crab blood for a test that checks injected medicines and vaccines for bacterial toxins. The test uses the crab's blood cells, not its hemocyanin, and the bleeding kills some crabs.",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "Each hemocyanin seems tuned to its home: in species from colder and warmer places, the teamwork between its subunits works best at the temperature where the animal lives.",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "In the horseshoe crab, 48 subunits like this one build a single giant of 3.5 million daltons.",
   "fact": "limulus_hemocyanin_giant"
@@ -139,6 +172,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "Arthropod hemocyanins show no discernible relationship to mollusc hemocyanins; they evolved from phenoloxidase enzymes early in arthropod history.",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -148,6 +189,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "Hemocyanins are oxygen carriers that float freely dissolved in the hemolymph (blood) of many arthropods and molluscs. In species living at different temperatures, the cooperativity of oxygen binding is highest at the typical temperature of the animal's habitat.",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "The Atlantic horseshoe crab breathes through gills and carries oxygen in its blood with hemocyanin.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "Horseshoe crabs are bled for the Limulus amebocyte lysate (LAL) test, made from their blood cells (amebocytes), which drug and medical-device makers use to check intravenous drugs and vaccines for bacterial endotoxins. The bleeding is sometimes lethal for the crabs.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "Octopus hemocyanin folds differently from horseshoe crab hemocyanin, yet the two have a similar copper active site: perhaps an example of both convergent and divergent evolution.",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "The oldest known horseshoe crab, Lunataspis aurora, comes from shallow marine deposits about 445 million years old (Late Ordovician, Manitoba) and is strikingly similar to living horseshoe crabs.",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -187,7 +265,7 @@
    "view": "side",
    "lod": 0,
    "title": "One subunit, three domains",
-   "text": "This is one subunit of the oxygen carrier of the Atlantic horseshoe crab. Its single chain folds into three domains: the {domain-1}, the {domain-2}, which holds the oxygen-binding site, and the {domain-3}. There is no heme anywhere in it.",
+   "text": "This is one subunit of the oxygen carrier of the Atlantic horseshoe crab. Its single chain folds into three domains: the {domain-1}, the {domain-2}, which holds the oxygen-binding site, and the {domain-3}. There is no heme anywhere in it: the second domain's copper site does the job that the heme does in our hemoglobin.",
    "predict": {
     "question": "The horseshoe crab carries O₂ with hemocyanin, not hemoglobin. What colour is its blood when it is full of oxygen?",
     "options": [
@@ -206,14 +284,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "Two coppers, one O₂",
-   "text": "Sliced open through the second domain: two {copper|copper ions}, each held by three {copper-histidines|histidines}, grip one {oxygen|O₂ molecule} between them. When O₂ binds, the two coppers move about 1 Å closer together, to 3.6 Å apart."
+   "text": "Sliced open through the second domain: two {copper|copper ions}, each held by three {copper-histidines|histidines}, grip one {oxygen|O₂ molecule} between them. When O₂ binds, the two coppers move about 1 Å closer together, to 3.6 Å apart. Where the crab's tissues are short of oxygen, the O₂ comes off and the coppers move apart again."
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "Built into a giant",
-   "text": "In the crab's blood, 48 of these subunits join, in groups of six, into one giant molecule. Like hemoglobin's four chains they work as a team: once some subunits take up O₂, the others take it up more readily, so the giant loads oxygen at the gills and unloads it in the tissues."
+   "text": "In the crab's blood, 48 of these subunits join, in groups of six, into one giant molecule. Like hemoglobin's four chains they work as a team: once some subunits take up O₂, the others take it up more readily, so the giant loads oxygen at the gills and unloads it in the tissues. Some hemocyanins show the strongest teamwork of any oxygen carrier known."
   }
  ]
 }

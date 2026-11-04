@@ -9,7 +9,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "Hämocyanin",
- "subtitle": "Ein Kupferprotein, das bei vielen Gliederfüßern und Weichtieren Sauerstoff transportiert",
+ "subtitle": "Das Kupferprotein, das im Blut des Pfeilschwanzkrebses Sauerstoff transportiert",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,40 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Pfeilschwanzkrebse leben seit etwa 445 Millionen Jahren in flachen Meeren: Das älteste Fossil sieht den heutigen Tieren schon sehr ähnlich. Sie atmen mit Kiemen. Den Sauerstoff, den sie dort aufnehmen, transportiert Hämocyanin, das frei im Blut schwimmt, statt in Zellen verpackt zu sein.",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "Auch Kraken transportieren Sauerstoff mit Kupfer. Ihr Hämocyanin faltet sich ganz anders als das des Pfeilschwanzkrebses, doch die Kupferstelle sieht fast gleich aus: Vielleicht hat die Evolution diese Lösung zweimal gefunden.",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "Arzneimittelhersteller entnehmen Pfeilschwanzkrebsen Blut für einen Test, der gespritzte Medikamente und Impfstoffe auf Bakteriengifte prüft. Der Test nutzt die Blutzellen der Tiere, nicht ihr Hämocyanin, und die Blutentnahme tötet manche von ihnen.",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "Jedes Hämocyanin scheint auf seine Heimat abgestimmt: Bei Arten aus kälteren und wärmeren Gegenden funktioniert die Teamarbeit seiner Untereinheiten bei der Temperatur am besten, bei der das Tier lebt.",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Im Pfeilschwanzkrebs bilden 48 Untereinheiten wie diese einen einzigen Riesen von 3,5 Millionen Dalton.",
   "fact": "limulus_hemocyanin_giant"
@@ -139,6 +172,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "Die Hämocyanine der Gliederfüßer zeigen keine erkennbare Verwandtschaft mit denen der Weichtiere; sie entstanden früh in der Geschichte der Gliederfüßer aus Phenoloxidase-Enzymen.",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -148,6 +189,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "Hämocyanine sind Sauerstoffträger, die frei gelöst in der Hämolymphe (dem Blut) vieler Gliederfüßer und Weichtiere schwimmen. Bei Arten, die bei unterschiedlichen Temperaturen leben, ist die Kooperativität der Sauerstoffbindung bei der typischen Temperatur ihres Lebensraums am höchsten.",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "Der Atlantische Pfeilschwanzkrebs atmet mit Kiemen und transportiert Sauerstoff in seinem Blut mit Hämocyanin.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "Pfeilschwanzkrebsen wird Blut für den Limulus-Amöbozyten-Lysat-Test (LAL) entnommen. Er wird aus ihren Blutzellen (Amöbozyten) hergestellt, und Hersteller von Arzneimitteln und Medizinprodukten prüfen damit intravenöse Medikamente und Impfstoffe auf bakterielle Endotoxine. Die Blutentnahme ist für die Krebse manchmal tödlich.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "Das Hämocyanin des Kraken faltet sich anders als das des Pfeilschwanzkrebses, doch beide haben ein ähnliches aktives Zentrum mit Kupfer: vielleicht ein Beispiel für zugleich konvergente und divergente Evolution.",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "Der älteste bekannte Pfeilschwanzkrebs, Lunataspis aurora, stammt aus flachmarinen Ablagerungen von etwa 445 Millionen Jahren (spätes Ordovizium, Manitoba) und ähnelt den heutigen Pfeilschwanzkrebsen auffallend.",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -187,7 +265,7 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Untereinheit, drei Domänen",
-   "text": "Das ist eine Untereinheit des Sauerstofftransporters des Atlantischen Pfeilschwanzkrebses. Ihre einzige Kette faltet sich zu drei Domänen: die {domain-1}, die {domain-2}, die die Sauerstoff-Bindestelle trägt, und die {domain-3}. Nirgends darin gibt es eine Hämgruppe.",
+   "text": "Das ist eine Untereinheit des Sauerstofftransporters des Atlantischen Pfeilschwanzkrebses. Ihre einzige Kette faltet sich zu drei Domänen: die {domain-1}, die {domain-2}, die die Sauerstoff-Bindestelle trägt, und die {domain-3}. Nirgends darin gibt es eine Hämgruppe: Die Kupferstelle der zweiten Domäne erledigt die Arbeit, die in unserem Hämoglobin die Hämgruppe leistet.",
    "predict": {
     "question": "Der Pfeilschwanzkrebs transportiert O₂ mit Hämocyanin, nicht mit Hämoglobin. Welche Farbe hat sein Blut, wenn es voller Sauerstoff ist?",
     "options": [
@@ -206,14 +284,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "Zwei Kupfer-Ionen, ein O₂",
-   "text": "Aufgeschnitten durch die zweite Domäne: Zwei {copper|Kupfer-Ionen}, jedes von drei {copper-histidines|Histidinen} gehalten, fassen ein {oxygen|O₂-Molekül} zwischen sich. Wenn O₂ bindet, rücken die beiden Kupfer-Ionen etwa 1 Å näher zusammen, auf 3,6 Å."
+   "text": "Aufgeschnitten durch die zweite Domäne: Zwei {copper|Kupfer-Ionen}, jedes von drei {copper-histidines|Histidinen} gehalten, fassen ein {oxygen|O₂-Molekül} zwischen sich. Wenn O₂ bindet, rücken die beiden Kupfer-Ionen etwa 1 Å näher zusammen, auf 3,6 Å. Wo dem Gewebe des Krebses Sauerstoff fehlt, löst sich das O₂, und die Kupfer-Ionen rücken wieder auseinander."
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "Zu einem Riesen gebaut",
-   "text": "Im Blut des Krebses lagern sich 48 dieser Untereinheiten in Sechsergruppen zu einem einzigen Riesenmolekül zusammen. Wie die vier Ketten des Hämoglobins arbeiten sie im Team: Haben einige Untereinheiten O₂ aufgenommen, nehmen die anderen es leichter auf. So belädt sich der Riese an den Kiemen mit Sauerstoff und gibt ihn im Gewebe ab."
+   "text": "Im Blut des Krebses lagern sich 48 dieser Untereinheiten in Sechsergruppen zu einem einzigen Riesenmolekül zusammen. Wie die vier Ketten des Hämoglobins arbeiten sie im Team: Haben einige Untereinheiten O₂ aufgenommen, nehmen die anderen es leichter auf. So belädt sich der Riese an den Kiemen mit Sauerstoff und gibt ihn im Gewebe ab. Manche Hämocyanine zeigen die stärkste Teamarbeit aller bekannten Sauerstoffträger."
   }
  ]
 }

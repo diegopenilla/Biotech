@@ -9,7 +9,7 @@
  "id": "carbonic-anhydrase",
  "number": 25,
  "title": "Carboanhydrase",
- "subtitle": "Das Enzym, das Kohlendioxid in Hydrogencarbonat umwandelt – und zurück",
+ "subtitle": "Das Enzym, das deinem Blut hilft, Kohlendioxid loszuwerden",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,37 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Jede Zelle, die Sauerstoff zur Energiegewinnung verbrennt, erzeugt Kohlendioxid, und dein Blut bringt es zur Lunge, wo du es ausatmest. Unterwegs beschleunigt Carboanhydrase die Reaktion, die CO₂ und Wasser in Hydrogencarbonat umwandelt – und zurück. Sie arbeitet in den roten Blutkörperchen, an den Wänden der Blutgefäße und im Muskel.",
+   "facts": [
+    "carbonic_anhydrase_co2_transport"
+   ]
+  },
+  "points": [
+   {
+    "id": "bones-and-kidneys",
+    "text": "Menschen, die ohne Carboanhydrase II geboren werden, die Form in diesem Modell, haben Knochen, die zu dicht werden, und Nieren, die ihr Blut nicht davor bewahren können, zu sauer zu werden.",
+    "facts": [
+     "carbonic_anhydrase_ii_deficiency"
+    ]
+   },
+   {
+    "id": "altitude",
+    "text": "Acetazolamid, ein Medikament, das Carboanhydrase hemmt, ist das Standardmittel zur Vorbeugung gegen Höhenkrankheit. In Studien erkrankten Menschen, die es beim Aufstieg über 3000 m nahmen, seltener.",
+    "facts": [
+     "carbonic_anhydrase_altitude"
+    ]
+   },
+   {
+    "id": "fizz",
+    "text": "Das Prickeln eines Sprudels ist zum Teil ein Geschmack. Bei Mäusen ist Carboanhydrase 4, ein Verwandter dieses Enzyms auf den Geschmackszellen für Saures, der wichtigste Sensor für das CO₂.",
+    "facts": [
+     "carbonic_anhydrase_carbonation_taste"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Eine einzige Carboanhydrase kann jede Sekunde etwa eine Million CO₂-Moleküle in Hydrogencarbonat umwandeln.",
   "fact": "carbonic_anhydrase_speed"
@@ -115,6 +145,38 @@
   }
  ],
  "facts": {
+  "carbonic_anhydrase_altitude": {
+   "statement": "Der Carboanhydrase-Hemmer Acetazolamid ist das Standardmedikament zur Vorbeugung gegen akute Höhenkrankheit. In randomisierten Studien verhinderten Tagesdosen von 250 bis 750 mg die akute Höhenkrankheit oberhalb von 3000 m alle besser als ein Placebo.",
+   "source": {
+    "citation": "Low EV, Avery AJ, Gupta V, Schedlbauer A, Grocott MP (2012) Identifying the lowest effective dose of acetazolamide for the prophylaxis of acute mountain sickness: systematic review and meta-analysis. BMJ 345:e6779.",
+    "doi": "10.1136/bmj.e6779",
+    "pmid": 23081689
+   }
+  },
+  "carbonic_anhydrase_carbonation_taste": {
+   "statement": "Bei Mäusen sind die Geschmackszellen für Saures die Geschmackssensoren für Kohlensäure, und Carboanhydrase 4, ein an der Zelloberfläche verankertes Enzym, ist der wichtigste Geschmackssensor für CO₂.",
+   "source": {
+    "citation": "Chandrashekar J, Yarmolinsky D, von Buchholtz L, Oka Y, Sly W, Ryba NJ, Zuker CS (2009) The taste of carbonation. Science 326:443–445.",
+    "doi": "10.1126/science.1174601",
+    "pmid": 19833970
+   }
+  },
+  "carbonic_anhydrase_co2_transport": {
+   "statement": "Im Gewebe gebildetes CO₂ gelangt mit dem Blut zur Lunge und verlässt den Körper mit dem Atem, gelöst, als Hydrogencarbonat (HCO₃⁻) oder an Proteine gebunden. Carboanhydrase beschleunigt die Reaktion zwischen CO₂, HCO₃⁻ und H⁺; ihre Formen sitzen in den roten Blutkörperchen, an den Kapillarwänden und im Muskel.",
+   "source": {
+    "citation": "Geers C, Gros G (2000) Carbon dioxide transport and carbonic anhydrase in blood and muscle. Physiol Rev 80:681–715.",
+    "doi": "10.1152/physrev.2000.80.2.681",
+    "pmid": 10747205
+   }
+  },
+  "carbonic_anhydrase_ii_deficiency": {
+   "statement": "Menschen mit dem erblichen Syndrom aus Osteopetrose (zu dichten Knochen), renaler tubulärer Azidose und Verkalkungen im Gehirn haben praktisch keine Carboanhydrase II; das Enzym wird für den Knochenabbau gebraucht und dafür, dass die Niere den Harn ansäuert und Hydrogencarbonat zurückgewinnt.",
+   "source": {
+    "citation": "Sly WS, Hewett-Emmett D, Whyte MP, Yu YS, Tashian RE (1983) Carbonic anhydrase II deficiency identified as the primary defect in the autosomal recessive syndrome of osteopetrosis with renal tubular acidosis and cerebral calcification. Proc Natl Acad Sci U S A 80:2752–2756.",
+    "doi": "10.1073/pnas.80.9.2752",
+    "pmid": 6405388
+   }
+  },
   "carbonic_anhydrase_speed": {
    "statement": "Carboanhydrase II ist eines der schnellsten Enzyme: Damit ihre Katalyse nicht stockt, verlassen Protonen das aktive Zentrum über Histidin 64 und eine Kette von Wassermolekülen mit Raten von bis zu einer Million pro Sekunde (10⁶ s⁻¹).",
    "source": {
@@ -156,21 +218,21 @@
    "view": "into-the-pit",
    "lod": 0,
    "title": "Ein Zink am Grund einer Vertiefung",
-   "text": "Schau direkt in das {active-site|aktive Zentrum}: eine kegelförmige Vertiefung, die bis in die Mitte des Enzyms reicht. An ihrem Grund sitzt ein {zinc|Zink-Ion}, gehalten von drei {zinc-histidines|Histidinen}. Nahe am Rand steht ein weiteres Histidin, das als {proton-shuttle} dient."
+   "text": "Schau direkt in das {active-site|aktive Zentrum}: eine kegelförmige Vertiefung, die bis in die Mitte des Enzyms reicht. An ihrem Grund sitzt ein {zinc|Zink-Ion}, gehalten von drei {zinc-histidines|Histidinen}. Nahe am Rand steht ein weiteres Histidin, das als {proton-shuttle} dient. In dieser Vertiefung geschieht die Arbeit: CO₂ gleitet hinein, Hydrogencarbonat kommt heraus."
   },
   {
    "id": "co2-to-bicarbonate",
    "view": "pit-slice",
    "lod": 0,
    "title": "Vom CO₂ zum Hydrogencarbonat",
-   "text": "Aufgeschnitten zeigt die Vertiefung ihre Tiefe. Das {zinc} hält ein Wassermolekül (nicht gezeichnet) als Hydroxid-Ion, OH⁻, das ein CO₂ angreift, das an der unpolaren Seite des {active-site|aktiven Zentrums} wartet: Es entsteht Hydrogencarbonat, HCO₃⁻. Damit das Zink für das nächste CO₂ bereit ist, gibt ein neues Wassermolekül über eine Kette von Wassermolekülen ein Proton an {proton-shuttle|Histidin 64} ab."
+   "text": "Aufgeschnitten zeigt die Vertiefung ihre Tiefe. Das {zinc} hält ein Wassermolekül (nicht gezeichnet) als Hydroxid-Ion, OH⁻, das ein CO₂ angreift, das an der unpolaren Seite des {active-site|aktiven Zentrums} wartet: Es entsteht Hydrogencarbonat, HCO₃⁻. Damit das Zink für das nächste CO₂ bereit ist, gibt ein neues Wassermolekül über eine Kette von Wassermolekülen ein Proton an {proton-shuttle|Histidin 64} ab. Dieses Proton weiterzugeben ist der langsamste Schritt, also bestimmt das Histidin am Rand, wie schnell das Enzym mit dem CO₂ mithalten kann, das dein Körper erzeugt."
   },
   {
    "id": "co2-in-blood",
    "view": "front",
    "lod": 0,
    "title": "CO₂ auf dem Weg nach draußen",
-   "text": "Jede Zelle deines Körpers erzeugt CO₂, und dein Blut muss es zur Lunge bringen. Rote Blutkörperchen sind voller Hämoglobin, und sie enthalten auch Carboanhydrase.",
+   "text": "Jede Zelle deines Körpers erzeugt CO₂, und dein Blut muss es zur Lunge bringen. Rote Blutkörperchen sind voller Hämoglobin, und sie enthalten auch Carboanhydrase, sodass CO₂, das in sie gelangt, fast sofort umgewandelt wird.",
    "predict": {
     "question": "Wie gelangt der größte Teil des CO₂ aus deinen Geweben zur Lunge?",
     "options": [

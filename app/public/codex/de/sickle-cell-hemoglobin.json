@@ -9,7 +9,7 @@
  "id": "sickle-cell-hemoglobin",
  "number": 24,
  "title": "Sichelzellhämoglobin",
- "subtitle": "Hämoglobin mit einer einzigen veränderten Aminosäure – und warum das zählt",
+ "subtitle": "Hämoglobin mit einer einzigen veränderten Aminosäure – die Ursache der Sichelzellkrankheit",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,32 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Die Sichelzellkrankheit ist erblich; geschätzt 300.000 bis 400.000 Babys kommen jedes Jahr damit zur Welt, die meisten in Afrika südlich der Sahara. Wenn ihr Hämoglobin den Sauerstoff abgibt, verklumpt es zu Fasern, die rote Blutkörperchen zu steifen Sicheln verbiegen. Diese Zellen zerfallen und verstopfen kleine Blutgefäße; das führt zu Schmerzkrisen und Schlaganfällen.",
+   "facts": [
+    "sickle_cell_disease_burden",
+    "sickle_glu6val"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "Kinder, die das Gen nur von einem Elternteil geerbt hatten, waren in einer Studie in Kenia zu fast 90 % vor schwerer Malaria geschützt. Die Karten passen dazu: Das Gen ist dort am häufigsten, wo Malaria verbreitet war, am deutlichsten in Afrika.",
+    "facts": [
+     "sickle_cell_trait_malaria",
+     "sickle_cell_malaria_map"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "Eine neue Behandlung verändert mit CRISPR-Cas9 die eigenen Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. In einer Studie hatten 29 von 30 Menschen mindestens ein Jahr lang keine schwere Schmerzkrise.",
+    "facts": [
+     "sickle_cell_gene_editing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Die Sichelzellanämie war 1957 die erste Erbkrankheit, die auf eine einzige veränderte Aminosäure zurückgeführt wurde.",
   "fact": "sickle_cell_one_amino_acid"
@@ -155,12 +180,44 @@
     "pmid": 6726807
    }
   },
+  "sickle_cell_disease_burden": {
+   "statement": "Die Sichelzellkrankheit ist eine Gruppe erblicher Störungen, die durch Mutationen im β-Globin-Gen entstehen; geschätzt 300.000 bis 400.000 Babys werden jedes Jahr damit geboren, die meisten in Afrika südlich der Sahara. Hämoglobin mit Sichelzell-β-Ketten kann polymerisieren, und rote Blutkörperchen voller Polymer nehmen Sichelform an und zerfallen leicht; verstopfte Blutgefäße, akute Schmerzen und Schlaganfälle sind häufige Komplikationen.",
+   "source": {
+    "citation": "Kato GJ, Piel FB, Reid CD, Gaston MH, Ohene-Frempong K, Krishnamurti L, Smith WR, Panepinto JA, Weatherall DJ, Costa FF, Vichinsky EP (2018) Sickle cell disease. Nat Rev Dis Primers 4:18010.",
+    "doi": "10.1038/nrdp.2018.10",
+    "pmid": 29542687
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Die Behandlung exa-cel verändert mit CRISPR-Cas9 die eigenen Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. Von 30 Patienten mit schwerer Sichelzellkrankheit, die lange genug beobachtet wurden, hatten 29 mindestens 12 Monate in Folge keine schweren vasookklusiven Krisen (Schmerzkrisen).",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_malaria_map": {
+   "statement": "Eine weltweite Karte der Häufigkeit des Sichelzell-Allels, verglichen mit der Verbreitung der Malaria vor ihrer modernen Bekämpfung, stützt die Malaria-Hypothese: Das Allel ist dort häufig, wo Malaria stark verbreitet war. Der Zusammenhang ist in Afrika deutlich, ließ sich in Amerika und Asien aber nicht klären.",
+   "source": {
+    "citation": "Piel FB, Patil AP, Howes RE, Nyangiri OA, Gething PW, Williams TN, Weatherall DJ, Hay SI (2010) Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis. Nat Commun 1:104.",
+    "doi": "10.1038/ncomms1104",
+    "pmid": 21045822
+   }
+  },
   "sickle_cell_one_amino_acid": {
    "statement": "Ingram fand heraus, dass sich Sichelzellhämoglobin von normalem Erwachsenen-Hämoglobin in einer einzigen Aminosäure unterscheidet – einem Valin anstelle einer Glutaminsäure. Damit wurde zum ersten Mal eine Erbkrankheit auf eine einzige veränderte Aminosäure in einem Protein zurückgeführt.",
    "source": {
     "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
     "doi": "10.1038/180326a0",
     "pmid": 13464827
+   }
+  },
+  "sickle_cell_trait_malaria": {
+   "statement": "In zwei Kohorten von Kindern an der Küste Kenias schützte die Sichelzellanlage (ein Sichelzell-Allel, HbAS) zu 50 % vor leichter klinischer Malaria, zu 75 % vor einer Krankenhausaufnahme wegen Malaria und zu fast 90 % vor schwerer oder komplizierter Malaria.",
+   "source": {
+    "citation": "Williams TN, Mwangi TW, Wambua S, Alexander ND, Kortok M, Snow RW, Marsh K (2005) Sickle cell trait and the risk of Plasmodium falciparum malaria and other childhood diseases. J Infect Dis 192:178–186.",
+    "doi": "10.1086/430744",
+    "pmid": 15942909
    }
   },
   "sickle_glu6val": {
@@ -196,14 +253,14 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Aminosäure verändert",
-   "text": "Sichelzellhämoglobin hat dieselben zwei {alpha} und zwei {beta} wie normales Erwachsenen-Hämoglobin, genauso gefaltet um vier {heme|Hämgruppen}. Nur eines ist anders: In jeder β-Kette ist Aminosäure 6 ein {valine-6|Valin} statt einer Glutaminsäure. Die Ursache ist ein einziger veränderter Buchstabe im β-Globin-Gen, GAG zu GTG."
+   "text": "Sichelzellhämoglobin hat dieselben zwei {alpha} und zwei {beta} wie normales Erwachsenen-Hämoglobin, genauso gefaltet um vier {heme|Hämgruppen}. Nur eines ist anders: In jeder β-Kette ist Aminosäure 6 ein {valine-6|Valin} statt einer Glutaminsäure. Die Ursache der Krankheit ist ein einziger veränderter Buchstabe im β-Globin-Gen, GAG zu GTG, geerbt von einem Elternteil."
   },
   {
    "id": "sticky-patch",
    "view": "top",
    "lod": 0,
    "title": "Ein klebriger Fleck",
-   "text": "Glutaminsäure trägt eine Ladung und fühlt sich im Wasser wohl; Valin ist unpolar, wie Öl. Deshalb bildet jedes {valine-6|Valin} einen kleinen, klebrigen Fleck auf der Oberfläche. Jede β-Kette hat außerdem eine {pocket|Tasche}: eine unpolare Mulde zwischen zwei ihrer Helices, in die ein Valin passt.",
+   "text": "Glutaminsäure trägt eine Ladung und fühlt sich im Wasser wohl; Valin ist unpolar, wie Öl. Deshalb bildet jedes {valine-6|Valin} einen kleinen, klebrigen Fleck auf der Oberfläche. Jede β-Kette hat außerdem eine {pocket|Tasche}: eine unpolare Mulde zwischen zwei ihrer Helices, in die ein Valin passt. Bei der Krankheit beginnt an diesem Fleck das Problem.",
    "predict": {
     "question": "Kann Sichelzellhämoglobin noch Sauerstoff transportieren?",
     "options": [
@@ -222,14 +279,14 @@
    "view": "slice",
    "lod": 0,
    "title": "Von Molekülen zu Fasern",
-   "text": "Wechsle oben zu „Zwei Moleküle in Kontakt“. Im Schnitt durch die Mitte sitzt das {neighbour-valine|Valin des Nachbarmoleküls} in einer {pocket|Tasche} des ersten. Ohne Sauerstoff lagern sich Moleküle von Hämoglobin S so zu langen, steifen Fasern zusammen, die das rote Blutkörperchen zur Sichel verformen."
+   "text": "Wechsle oben zu „Zwei Moleküle in Kontakt“. Im Schnitt durch die Mitte sitzt das {neighbour-valine|Valin des Nachbarmoleküls} in einer {pocket|Tasche} des ersten. Ohne Sauerstoff lagern sich Moleküle von Hämoglobin S so zu langen, steifen Fasern zusammen, die das rote Blutkörperchen zur Sichel verformen. Genau solche steifen, verformten Zellen zerfallen und verstopfen kleine Blutgefäße."
   },
   {
    "id": "why-common",
    "view": "top",
    "lod": 0,
    "title": "Warum das Allel häufig ist",
-   "text": "Menschen mit einem Sichelzell-Allel und einem normalen Allel (Sichelzellanlage) sind meist gesund und teilweise vor schwerer Malaria geschützt. Wo Malaria verbreitet ist, hält die natürliche Selektion das Allel deshalb häufig, obwohl zwei Kopien Krankheit verursachen: ein klassisches Beispiel für den Heterozygotenvorteil."
+   "text": "Mit einem Sichelzell-Allel und einem normalen Allel (Sichelzellanlage) enthält jedes rote Blutkörperchen auch normales Hämoglobin, das Hämoglobin S verdünnt; deshalb bilden sich kaum Fasern, und die Menschen sind meist gesund. Außerdem sind sie teilweise vor schwerer Malaria geschützt. Wo Malaria verbreitet ist, hält die natürliche Selektion das Allel deshalb häufig, obwohl zwei Kopien Krankheit verursachen: ein klassisches Beispiel für den Heterozygotenvorteil."
   }
  ]
 }

@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.carbon-monoxide.text",
+   "why.points.before-birth.text",
+   "why.points.anaemia.text",
    "types.transport.label",
    "types.protein-structure.label",
    "variants.deoxy.label",
@@ -38,7 +42,13 @@
    "tour.how-much-oxygen.predict.options.2",
    "tour.how-much-oxygen.predict.options.3",
    "tour.how-much-oxygen.predict.reveal",
+   "facts.hemoglobin_anaemia.statement",
+   "facts.hemoglobin_carbon_monoxide.statement",
+   "facts.hemoglobin_fetal_switch.statement",
    "facts.hemoglobin_hemes.statement",
+   "facts.hemoglobin_oxygen_transport.statement",
+   "facts.myoglobin_muscle_oxygen.statement",
+   "facts.sickle_cell_gene_editing.statement",
    "related.myoglobin.title",
    "related.sickle-cell-hemoglobin.title",
    "related.atp-synthase.title",
@@ -48,7 +58,7 @@
  "id": "hemoglobin",
  "number": 23,
  "title": "⦃Hémóglóbíñ~~~~⦄",
- "subtitle": "⦃Ţhé pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ íñ ýóúŕ blóód~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ fŕóm ýóúŕ lúñgš ţó ţhé ŕéšţ óf ýóúŕ bódý~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "transport",
@@ -59,7 +69,39 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Éáçh bŕéáţh bŕíñgš óxýgéñ íñţó ýóúŕ lúñgš, áñd ýóúŕ blóód çáŕŕíéš íţ ţó évéŕý páŕţ óf ýóú. Hémóglóbíñ, íñšídé ŕéd blóód çéllš, dóéš ţhé çáŕŕýíñg: íţš fóúŕ çháíñš wóŕk áš á ţéám, šó íţ fíllš úp wíţh óxýgéñ íñ ţhé lúñgš áñd léţš íţ gó íñ ţhé ţíššúéš. Íñ ýóúŕ múšçléš, mýóglóbíñ ţákéš óvéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "hemoglobin_oxygen_transport",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "carbon-monoxide",
+    "text": "⦃Çáŕbóñ móñóxídé, áñ ódóúŕléšš gáš fŕóm fíŕéš, éñgíñéš áñd fáúlţý héáţéŕš, bíñdš hémóglóbíñ ábóúţ 250 ţíméš móŕé ţíghţlý ţháñ óxýgéñ. Íţ ţákéš óxýgéñ'š pláçé áñd mákéš ţhé óţhéŕ héméš çlíñg ţó ţhéíŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemoglobin_carbon_monoxide"
+    ]
+   },
+   {
+    "id": "before-birth",
+    "text": "⦃Béfóŕé bíŕţh ýóú mádé féţál hémóglóbíñ, wíţh γ çháíñš íñ pláçé óf ţhé β çháíñš. Šóóñ áfţéŕ bíŕţh ýóúŕ bódý šwíţçhéš ţó ţhé ádúlţ kíñd; šwíţçhíñg féţál hémóglóbíñ báçk óñ éášéš šíçklé-çéll díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemoglobin_fetal_switch",
+     "sickle_cell_gene_editing"
+    ]
+   },
+   {
+    "id": "anaemia",
+    "text": "⦃Íñ 2010 ábóúţ óñé péŕšóñ íñ ţhŕéé wóŕldwídé hád áñáémíá: ţóó líţţlé hémóglóbíñ íñ ţhé blóód. Ţhé móšţ çómmóñ çáúšé wáš á láçk óf íŕóñ, ţhé méţál áţ ţhé çéñţŕé óf évéŕý hémé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemoglobin_anaemia"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "⦃Ŕéd blóód çéllš · ábóúţ á ţhíŕd óf éáçh çéll'š wéíghţ~~~~~~~~~~~~~~~~~~~~~~⦄",
  "zoom_trail": [],
@@ -169,6 +211,30 @@
   }
  ],
  "facts": {
+  "hemoglobin_anaemia": {
+   "statement": "⦃Íñ 2010, 32.9% óf ţhé wóŕld'š pópúláţíóñ hád áñáémíá; íŕóñ défíçíéñçý wáš íţš móšţ çómmóñ çáúšé wóŕldwídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kassebaum NJ, Jasrasaria R, Naghavi M, Wulf SK, Johns N, Lozano R, Regan M, Weatherall D, Chou DP, Eisele TP, Flaxman SR, Pullan RL, Brooker SJ, Murray CJ (2014) A systematic analysis of global anemia burden from 1990 to 2010. Blood 123:615–624.",
+    "doi": "10.1182/blood-2013-06-508325",
+    "pmid": 24297872
+   }
+  },
+  "hemoglobin_carbon_monoxide": {
+   "statement": "⦃Çáŕbóñ móñóxídé, á çólóúŕléšš, ódóúŕléšš gáš fŕóm fíŕéš, éñgíñé éxháúšţ áñd fáúlţý fúŕñáçéš, bíñdš hémóglóbíñ wíţh ábóúţ 250 ţíméš ţhé áffíñíţý óf óxýgéñ. Íţ díšpláçéš óxýgéñ áñd hóldš hémóglóbíñ íñ íţš hígh-áffíñíţý Ŕ šţáţé, šó ţhé ŕémáíñíñg óxýgéñ íš ŕéléášéd léšš ŕéádílý ţó ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rose JJ, Wang L, Xu Q, McTiernan CF, Shiva S, Tejero J, Gladwin MT (2017) Carbon monoxide poisoning: pathogenesis, management, and future directions of therapy. Am J Respir Crit Care Med 195:596–606.",
+    "doi": "10.1164/rccm.201606-1275CI",
+    "pmid": 27753502
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "⦃Féţál hémóglóbíñ, mádé óf α çháíñš wíţh γ çháíñš íñ pláçé óf β, íš ţhé máíñ hémóglóbíñ fóŕ móšţ óf pŕégñáñçý; šhóŕţlý áfţéŕ bíŕţh pŕódúçţíóñ šwíţçhéš ţó ádúlţ hémóglóbíñ. Ŕáíšíñg féţál hémóglóbíñ ágáíñ léššéñš ţhé šýmpţómš óf šíçklé-çéll díšéášé áñd β-ţháláššémíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
   "hemoglobin_hemes": {
    "value": 4,
    "unit": "count",
@@ -178,6 +244,30 @@
     "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
     "doi": "10.1016/0022-2836(84)90472-8",
     "pmid": 6726807
+   }
+  },
+  "hemoglobin_oxygen_transport": {
+   "statement": "⦃Hémóglóbíñ'š máíñ jób íš ţó çáŕŕý óxýgéñ fŕóm ţhé lúñgš ţó ţhé ţíššúéš, bíñdíñg áñd ŕéléášíñg íţ çóópéŕáţívélý: ţhé šwíţçh béţwééñ íţš lów-áffíñíţý Ţ šţáţé áñd hígh-áffíñíţý Ŕ šţáţé léţš íţ ţáké úp áñd gívé óff óxýgéñ éffíçíéñţlý íñ ţhé bódý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ahmed MH, Ghatge MS, Safo MK (2020) Hemoglobin: structure, function and allostery. Subcell Biochem 94:345–382.",
+    "doi": "10.1007/978-3-030-41769-7_14",
+    "pmid": 32189307
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "⦃Íñ ţhé héáŕţ áñd íñ múšçléš ţháţ wóŕk fóŕ lóñg péŕíódš, mýóglóbíñ bíñdš óxýgéñ íñšídé ţhé múšçlé çéll áñd špéédš íţš flów ţó ţhé míţóçhóñdŕíá, whéŕé íţ íš úšéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "⦃Éxágámglógéñé áúţóţémçél (éxá-çél) úšéš ÇŔÍŠPŔ-Çáš9 ţó édíţ á páţíéñţ'š ówñ blóód šţém çéllš šó ţháţ ţhéý máké féţál hémóglóbíñ ágáíñ. Óf 30 páţíéñţš wíţh šévéŕé šíçklé-çéll díšéášé fóllówéd lóñg éñóúgh, 29 hád ñó šévéŕé vášó-óççlúšívé (páíñ) çŕíšéš fóŕ áţ léášţ 12 çóñšéçúţívé móñţhš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
    }
   }
  },
@@ -198,21 +288,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Fóúŕ çháíñš, fóúŕ héméš~~~~~~~~~~⦄",
-   "text": "⦃Ţwó {alpha} áñd ţwó {beta} fóld íñ ñéáŕlý ţhé šámé wáý, á fámílý líkéñéšš çálléd ţhé glóbíñ fóld. Éáçh çháíñ çŕádléš á {heme|hémé gŕóúp}: á fláţ ŕíñg wíţh áñ íŕóñ áţóm áţ íţš çéñţŕé, whéŕé óñé óxýgéñ móléçúlé bíñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţwó {alpha} áñd ţwó {beta} fóld íñ ñéáŕlý ţhé šámé wáý, á fámílý líkéñéšš çálléd ţhé glóbíñ fóld. Éáçh çháíñ çŕádléš á {heme|hémé gŕóúp}: á fláţ ŕíñg wíţh áñ íŕóñ áţóm áţ íţš çéñţŕé, whéŕé óñé óxýgéñ móléçúlé bíñdš. Whéŕé ţhé çháíñš ţóúçh, ţhéý çáñ pášš šígñálš ţó éáçh óţhéŕ: ţháţ íš wháţ léţš ţhé fóúŕ wóŕk áš á ţéám.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "t-to-r",
    "view": "side",
    "lod": 0,
    "title": "⦃Óxýgéñ çháñgéš íţš šhápé~~~~~~~~~~⦄",
-   "text": "⦃Šwíţçh béţwééñ ţhé ţwó fóŕmš ábóvé. Whéñ {oxygen} bíñdš, éáçh íŕóñ móvéš íñţó ţhé pláñé óf íţš {heme|hémé ŕíñg}, áñd óñé α–β páíŕ ţúŕñš bý ábóúţ 15° ágáíñšţ ţhé óţhéŕ: ţhé šwíţçh fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šwíţçh béţwééñ ţhé ţwó fóŕmš ábóvé. Whéñ {oxygen} bíñdš, éáçh íŕóñ móvéš íñţó ţhé pláñé óf íţš {heme|hémé ŕíñg}, áñd óñé α–β páíŕ ţúŕñš bý ábóúţ 15° ágáíñšţ ţhé óţhéŕ: ţhé šwíţçh fŕóm ţhé Ţ šţáţé ţó ţhé Ŕ šţáţé. Ţhé Ţ šţáţé hóldš óxýgéñ lóóšélý áñd ţhé Ŕ šţáţé ţíghţlý, áñd móvíñg béţwééñ ţhém íš hów hémóglóbíñ lóádš úp íñ ţhé lúñgš áñd úñlóádš íñ ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
    "title": "⦃Hów múçh óxýgéñ?~~~~~~~⦄",
-   "text": "⦃Šééñ fŕóm ábóvé, ţhé fóúŕ {heme|héméš} šíţ íñ póçkéţš ñéáŕ ţhé šúŕfáçé, fáŕ ápáŕţ fŕóm éáçh óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šééñ fŕóm ábóvé, ţhé fóúŕ {heme|héméš} šíţ íñ póçkéţš ñéáŕ ţhé šúŕfáçé, fáŕ ápáŕţ fŕóm éáçh óţhéŕ. Ţhéý ñévéŕ ţóúçh, šó ñéwš ţháţ óñé hémé háš çáúghţ áñ Ó₂ ţŕávélš ţó ţhé óţhéŕš ţhŕóúgh ţhé pŕóţéíñ çháíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Óñé hémóglóbíñ háš fóúŕ héméš. Hów máñý Ó₂ móléçúléš çáñ íţ çáŕŕý áţ móšţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

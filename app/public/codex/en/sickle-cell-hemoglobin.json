@@ -9,7 +9,7 @@
  "id": "sickle-cell-hemoglobin",
  "number": 24,
  "title": "Sickle-cell hemoglobin",
- "subtitle": "Hemoglobin with one amino acid changed, and why that matters",
+ "subtitle": "Hemoglobin with one amino acid changed: the cause of sickle-cell disease",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,32 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Sickle-cell disease is inherited, and an estimated 300,000 to 400,000 babies are born with it each year, most in sub-Saharan Africa. When their hemoglobin gives up its oxygen, it clumps into fibres that bend red blood cells into stiff sickles. These cells break apart and block small blood vessels, causing bouts of pain and strokes.",
+   "facts": [
+    "sickle_cell_disease_burden",
+    "sickle_glu6val"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "Children who inherit the gene from just one parent were almost 90% protected from severe malaria in a Kenyan study. Maps match: the gene is most common where malaria was, most clearly in Africa.",
+    "facts": [
+     "sickle_cell_trait_malaria",
+     "sickle_cell_malaria_map"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "A new treatment edits a patient's own blood stem cells with CRISPR-Cas9 so they make fetal hemoglobin again. In a trial, 29 of 30 people had no severe pain crises for at least a year.",
+    "facts": [
+     "sickle_cell_gene_editing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Sickle-cell disease was the first inherited disease traced to a single changed amino acid, in 1957.",
   "fact": "sickle_cell_one_amino_acid"
@@ -155,12 +180,44 @@
     "pmid": 6726807
    }
   },
+  "sickle_cell_disease_burden": {
+   "statement": "Sickle cell disease is a group of inherited disorders caused by mutations in the β-globin gene; an estimated 300,000 to 400,000 babies are born with it each year, most in sub-Saharan Africa. Hemoglobin with sickle β chains can polymerize, and red blood cells full of the polymer take a sickled shape and break apart easily; blocked blood vessels, acute pain and stroke are common complications.",
+   "source": {
+    "citation": "Kato GJ, Piel FB, Reid CD, Gaston MH, Ohene-Frempong K, Krishnamurti L, Smith WR, Panepinto JA, Weatherall DJ, Costa FF, Vichinsky EP (2018) Sickle cell disease. Nat Rev Dis Primers 4:18010.",
+    "doi": "10.1038/nrdp.2018.10",
+    "pmid": 29542687
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Exagamglogene autotemcel (exa-cel) uses CRISPR-Cas9 to edit a patient's own blood stem cells so that they make fetal hemoglobin again. Of 30 patients with severe sickle-cell disease followed long enough, 29 had no severe vaso-occlusive (pain) crises for at least 12 consecutive months.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_malaria_map": {
+   "statement": "A global map of sickle-cell allele frequencies, compared with where malaria was common before modern control, supports the malaria hypothesis: the allele is frequent where malaria was intense. The match is strong in Africa but could not be resolved in the Americas or Asia.",
+   "source": {
+    "citation": "Piel FB, Patil AP, Howes RE, Nyangiri OA, Gething PW, Williams TN, Weatherall DJ, Hay SI (2010) Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis. Nat Commun 1:104.",
+    "doi": "10.1038/ncomms1104",
+    "pmid": 21045822
+   }
+  },
   "sickle_cell_one_amino_acid": {
    "statement": "Ingram found that sickle-cell hemoglobin differs from normal adult hemoglobin by a single amino acid, a valine in place of a glutamic acid: the first time an inherited disease was traced to one changed amino acid in a protein.",
    "source": {
     "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
     "doi": "10.1038/180326a0",
     "pmid": 13464827
+   }
+  },
+  "sickle_cell_trait_malaria": {
+   "statement": "In two cohorts of children on the coast of Kenya, sickle-cell trait (one sickle allele, HbAS) was 50% protective against mild clinical malaria, 75% against admission to hospital for malaria and almost 90% against severe or complicated malaria.",
+   "source": {
+    "citation": "Williams TN, Mwangi TW, Wambua S, Alexander ND, Kortok M, Snow RW, Marsh K (2005) Sickle cell trait and the risk of Plasmodium falciparum malaria and other childhood diseases. J Infect Dis 192:178–186.",
+    "doi": "10.1086/430744",
+    "pmid": 15942909
    }
   },
   "sickle_glu6val": {
@@ -196,14 +253,14 @@
    "view": "side",
    "lod": 0,
    "title": "One amino acid changed",
-   "text": "Sickle-cell hemoglobin has the same two {alpha} and two {beta} as normal adult hemoglobin, folded the same way around four {heme|hemes}. Only one thing differs: in each β chain, amino acid 6 is a {valine-6|valine} instead of a glutamic acid. A single changed letter in the β-globin gene, GAG to GTG, is the cause."
+   "text": "Sickle-cell hemoglobin has the same two {alpha} and two {beta} as normal adult hemoglobin, folded the same way around four {heme|hemes}. Only one thing differs: in each β chain, amino acid 6 is a {valine-6|valine} instead of a glutamic acid. A single changed letter in the β-globin gene, GAG to GTG, inherited from a parent, is the cause of the disease."
   },
   {
    "id": "sticky-patch",
    "view": "top",
    "lod": 0,
    "title": "A sticky patch",
-   "text": "Glutamic acid carries a charge and is at home in water; valine is oily. So each {valine-6|valine} makes a small, sticky patch on the surface. Each β chain also has a {pocket}: an oily dent between two of its helices, into which a valine can fit.",
+   "text": "Glutamic acid carries a charge and is at home in water; valine is oily. So each {valine-6|valine} makes a small, sticky patch on the surface. Each β chain also has a {pocket}: an oily dent between two of its helices, into which a valine can fit. In the disease, that patch is where the trouble starts.",
    "predict": {
     "question": "Can sickle-cell hemoglobin still carry oxygen?",
     "options": [
@@ -222,14 +279,14 @@
    "view": "slice",
    "lod": 0,
    "title": "From molecules to fibres",
-   "text": "Switch to “Two molecules in contact” above. Sliced through the middle, the {neighbour-valine|valine of the neighbouring molecule} sits in a {pocket} of the first. Without oxygen, molecules of hemoglobin S join this way into long, stiff fibres that bend the red blood cell into a sickle."
+   "text": "Switch to “Two molecules in contact” above. Sliced through the middle, the {neighbour-valine|valine of the neighbouring molecule} sits in a {pocket} of the first. Without oxygen, molecules of hemoglobin S join this way into long, stiff fibres that bend the red blood cell into a sickle. Stiff, misshapen cells like these are the ones that break apart and jam small blood vessels."
   },
   {
    "id": "why-common",
    "view": "top",
    "lod": 0,
    "title": "Why the allele is common",
-   "text": "People with one sickle-cell allele and one normal allele (sickle-cell trait) are usually healthy, and are partly protected from severe malaria. So where malaria is common, natural selection keeps the allele frequent, although two copies cause disease: a classic case of heterozygote advantage."
+   "text": "With one sickle-cell allele and one normal allele (sickle-cell trait), each red blood cell also holds normal hemoglobin, which dilutes the hemoglobin S, so fibres rarely form and people are usually healthy. They are also partly protected from severe malaria. So where malaria is common, natural selection keeps the allele frequent, although two copies cause disease: a classic case of heterozygote advantage."
   }
  ]
 }

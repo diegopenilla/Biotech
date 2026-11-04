@@ -9,7 +9,7 @@
  "id": "sickle-cell-hemoglobin",
  "number": 24,
  "title": "Hémoglobine drépanocytaire",
- "subtitle": "Une hémoglobine dont un seul acide aminé a changé, et pourquoi c’est important",
+ "subtitle": "Une hémoglobine dont un seul acide aminé a changé : la cause de la drépanocytose",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,32 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La drépanocytose est héréditaire, et on estime que 300 000 à 400 000 bébés naissent avec elle chaque année, la plupart en Afrique subsaharienne. Quand leur hémoglobine libère son oxygène, elle s’agglomère en fibres qui déforment les globules rouges en faucilles rigides. Ces cellules se brisent et bouchent les petits vaisseaux sanguins, ce qui provoque des crises douloureuses et des AVC.",
+   "facts": [
+    "sickle_cell_disease_burden",
+    "sickle_glu6val"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "Dans une étude au Kenya, les enfants qui avaient hérité du gène d’un seul parent étaient protégés à près de 90 % contre le paludisme grave. Les cartes concordent : le gène est le plus fréquent là où sévissait le paludisme, surtout en Afrique.",
+    "facts": [
+     "sickle_cell_trait_malaria",
+     "sickle_cell_malaria_map"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "Un nouveau traitement modifie avec CRISPR-Cas9 les cellules souches sanguines du patient lui-même pour qu’elles fabriquent à nouveau de l’hémoglobine fœtale. Dans un essai, 29 personnes sur 30 n’ont eu aucune crise douloureuse grave pendant au moins un an.",
+    "facts": [
+     "sickle_cell_gene_editing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La drépanocytose a été la première maladie héréditaire attribuée à un seul acide aminé modifié, en 1957.",
   "fact": "sickle_cell_one_amino_acid"
@@ -155,12 +180,44 @@
     "pmid": 6726807
    }
   },
+  "sickle_cell_disease_burden": {
+   "statement": "La drépanocytose est un groupe de maladies héréditaires causées par des mutations du gène de la β-globine ; on estime que 300 000 à 400 000 bébés naissent avec elle chaque année, la plupart en Afrique subsaharienne. L’hémoglobine à chaînes β drépanocytaires peut polymériser, et les globules rouges remplis de polymère prennent une forme de faucille et se brisent facilement ; l’obstruction des vaisseaux sanguins, les douleurs aiguës et les AVC sont des complications fréquentes.",
+   "source": {
+    "citation": "Kato GJ, Piel FB, Reid CD, Gaston MH, Ohene-Frempong K, Krishnamurti L, Smith WR, Panepinto JA, Weatherall DJ, Costa FF, Vichinsky EP (2018) Sickle cell disease. Nat Rev Dis Primers 4:18010.",
+    "doi": "10.1038/nrdp.2018.10",
+    "pmid": 29542687
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Le traitement exa-cel utilise CRISPR-Cas9 pour modifier les cellules souches sanguines du patient lui-même afin qu’elles fabriquent à nouveau de l’hémoglobine fœtale. Sur 30 patients atteints de drépanocytose sévère suivis assez longtemps, 29 n’ont eu aucune crise vaso-occlusive (douloureuse) grave pendant au moins 12 mois consécutifs.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_malaria_map": {
+   "statement": "Une carte mondiale des fréquences de l’allèle drépanocytaire, comparée aux régions où le paludisme était répandu avant la lutte moderne, soutient l’hypothèse du paludisme : l’allèle est fréquent là où le paludisme était intense. La concordance est forte en Afrique, mais n’a pas pu être établie dans les Amériques ni en Asie.",
+   "source": {
+    "citation": "Piel FB, Patil AP, Howes RE, Nyangiri OA, Gething PW, Williams TN, Weatherall DJ, Hay SI (2010) Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis. Nat Commun 1:104.",
+    "doi": "10.1038/ncomms1104",
+    "pmid": 21045822
+   }
+  },
   "sickle_cell_one_amino_acid": {
    "statement": "Ingram a montré que l’hémoglobine drépanocytaire diffère de l’hémoglobine adulte normale par un seul acide aminé, une valine à la place d’un acide glutamique : la première fois qu’une maladie héréditaire était attribuée à un seul acide aminé modifié dans une protéine.",
    "source": {
     "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
     "doi": "10.1038/180326a0",
     "pmid": 13464827
+   }
+  },
+  "sickle_cell_trait_malaria": {
+   "statement": "Dans deux cohortes d’enfants de la côte du Kenya, le trait drépanocytaire (un allèle drépanocytaire, HbAS) protégeait à 50 % contre le paludisme clinique bénin, à 75 % contre l’hospitalisation pour paludisme et à près de 90 % contre le paludisme grave ou compliqué.",
+   "source": {
+    "citation": "Williams TN, Mwangi TW, Wambua S, Alexander ND, Kortok M, Snow RW, Marsh K (2005) Sickle cell trait and the risk of Plasmodium falciparum malaria and other childhood diseases. J Infect Dis 192:178–186.",
+    "doi": "10.1086/430744",
+    "pmid": 15942909
    }
   },
   "sickle_glu6val": {
@@ -196,14 +253,14 @@
    "view": "side",
    "lod": 0,
    "title": "Un acide aminé modifié",
-   "text": "L’hémoglobine drépanocytaire a, comme l’hémoglobine adulte normale, deux {alpha} et deux {beta}, repliées de la même façon autour de quatre {heme|groupes hème}. Une seule chose diffère : dans chaque chaîne β, l’acide aminé 6 est une {valine-6|valine} au lieu d’un acide glutamique. La cause : une seule lettre changée dans le gène de la β-globine, GAG devenu GTG."
+   "text": "L’hémoglobine drépanocytaire a, comme l’hémoglobine adulte normale, deux {alpha} et deux {beta}, repliées de la même façon autour de quatre {heme|groupes hème}. Une seule chose diffère : dans chaque chaîne β, l’acide aminé 6 est une {valine-6|valine} au lieu d’un acide glutamique. La cause de la maladie : une seule lettre changée dans le gène de la β-globine, GAG devenu GTG, héritée d’un parent."
   },
   {
    "id": "sticky-patch",
    "view": "top",
    "lod": 0,
    "title": "Une tache collante",
-   "text": "L’acide glutamique porte une charge et se plaît dans l’eau ; la valine est apolaire, comme l’huile. Chaque {valine-6|valine} forme donc une petite tache collante à la surface. Chaque chaîne β possède aussi une {pocket|poche} : un creux apolaire entre deux de ses hélices, où une valine peut se loger.",
+   "text": "L’acide glutamique porte une charge et se plaît dans l’eau ; la valine est apolaire, comme l’huile. Chaque {valine-6|valine} forme donc une petite tache collante à la surface. Chaque chaîne β possède aussi une {pocket|poche} : un creux apolaire entre deux de ses hélices, où une valine peut se loger. Dans la maladie, c’est par cette tache que les ennuis commencent.",
    "predict": {
     "question": "L’hémoglobine drépanocytaire peut-elle encore transporter l’oxygène ?",
     "options": [
@@ -222,14 +279,14 @@
    "view": "slice",
    "lod": 0,
    "title": "Des molécules aux fibres",
-   "text": "Passez à « Deux molécules en contact » en haut. Dans la coupe par le milieu, la {neighbour-valine|valine de la molécule voisine} se loge dans une {pocket|poche} de la première. Sans oxygène, les molécules d’hémoglobine S s’assemblent ainsi en longues fibres rigides qui déforment le globule rouge en faucille."
+   "text": "Passez à « Deux molécules en contact » en haut. Dans la coupe par le milieu, la {neighbour-valine|valine de la molécule voisine} se loge dans une {pocket|poche} de la première. Sans oxygène, les molécules d’hémoglobine S s’assemblent ainsi en longues fibres rigides qui déforment le globule rouge en faucille. Ce sont ces cellules rigides et déformées qui se brisent et bouchent les petits vaisseaux sanguins."
   },
   {
    "id": "why-common",
    "view": "top",
    "lod": 0,
    "title": "Pourquoi l’allèle est fréquent",
-   "text": "Les personnes porteuses d’un allèle drépanocytaire et d’un allèle normal (trait drépanocytaire) sont en général en bonne santé et en partie protégées contre le paludisme grave. Là où le paludisme est fréquent, la sélection naturelle maintient donc l’allèle à une fréquence élevée, bien que deux copies causent la maladie : un exemple classique d’avantage de l’hétérozygote."
+   "text": "Avec un allèle drépanocytaire et un allèle normal (trait drépanocytaire), chaque globule rouge contient aussi de l’hémoglobine normale, qui dilue l’hémoglobine S : les fibres se forment rarement et la personne est en général en bonne santé. Elle est aussi en partie protégée contre le paludisme grave. Là où le paludisme est fréquent, la sélection naturelle maintient donc l’allèle à une fréquence élevée, bien que deux copies causent la maladie : un exemple classique d’avantage de l’hétérozygote."
   }
  ]
 }

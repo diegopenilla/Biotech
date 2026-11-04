@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.evolved-twice.text",
+   "why.points.medicine-test.text",
+   "why.points.tuned-to-home.text",
    "wonder.text",
    "types.transport.label",
    "types.protein-structure.label",
@@ -44,7 +48,13 @@
    "tour.copper-site.text",
    "tour.giant.title",
    "tour.giant.text",
+   "facts.hemocyanin_arthropod_origin.statement",
    "facts.hemocyanin_copper_site.statement",
+   "facts.hemocyanin_free_in_blood.statement",
+   "facts.hemocyanin_gills.statement",
+   "facts.hemocyanin_lal_test.statement",
+   "facts.hemocyanin_octopus.statement",
+   "facts.hemocyanin_oldest_horseshoe_crab.statement",
    "facts.hemocyanin_oxygen.statement",
    "facts.limulus_hemocyanin_giant.statement",
    "related.hemoglobin.title",
@@ -54,7 +64,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "⦃Hémóçýáñíñ~~~~⦄",
- "subtitle": "⦃Á çóppéŕ pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ fóŕ máñý áŕţhŕópódš áñd móllúšçš~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé çóppéŕ pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ íñ á hóŕšéšhóé çŕáb'š blóód~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "transport",
@@ -65,7 +75,40 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Hóŕšéšhóé çŕábš hávé lívéd íñ šhállów šéáš fóŕ ábóúţ 445 míllíóñ ýéáŕš: ţhé óldéšţ fóššíl álŕéádý lóókš múçh líké ţhé çŕábš álívé ţódáý. Ţhéý bŕéáţhé ţhŕóúgh gíllš. Ţhé óxýgéñ ţhéý ţáké úp ţhéŕé íš çáŕŕíéd bý hémóçýáñíñ, whíçh flóáţš fŕéé íñ ţhé blóód íñšţéád óf ŕídíñg íñšídé çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "⦃Óçţópúšéš çáŕŕý óxýgéñ óñ çóppéŕ ţóó. Ţhéíŕ hémóçýáñíñ fóldš qúíţé dífféŕéñţlý fŕóm ţhé hóŕšéšhóé çŕáb'š, ýéţ ţhé çóppéŕ šíţé lóókš múçh ţhé šámé: évólúţíóñ máý hávé fóúñd ţhíš šólúţíóñ ţwíçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "⦃Dŕúg mákéŕš çólléçţ hóŕšéšhóé çŕáb blóód fóŕ á ţéšţ ţháţ çhéçkš íñjéçţéd médíçíñéš áñd váççíñéš fóŕ báçţéŕíál ţóxíñš. Ţhé ţéšţ úšéš ţhé çŕáb'š blóód çéllš, ñóţ íţš hémóçýáñíñ, áñd ţhé bléédíñg kíllš šómé çŕábš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "⦃Éáçh hémóçýáñíñ šéémš ţúñéd ţó íţš hómé: íñ špéçíéš fŕóm çóldéŕ áñd wáŕméŕ pláçéš, ţhé ţéámwóŕk béţwééñ íţš šúbúñíţš wóŕkš béšţ áţ ţhé ţémpéŕáţúŕé whéŕé ţhé áñímál lívéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Íñ ţhé hóŕšéšhóé çŕáb, 48 šúbúñíţš líké ţhíš óñé búíld á šíñglé gíáñţ óf 3.5 míllíóñ dálţóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "limulus_hemocyanin_giant"
@@ -184,6 +227,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "⦃Áŕţhŕópód hémóçýáñíñš šhów ñó díšçéŕñíblé ŕéláţíóñšhíp ţó móllúšç hémóçýáñíñš; ţhéý évólvéd fŕóm phéñólóxídášé éñzýméš éáŕlý íñ áŕţhŕópód híšţóŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -193,6 +244,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "⦃Hémóçýáñíñš áŕé óxýgéñ çáŕŕíéŕš ţháţ flóáţ fŕéélý díššólvéd íñ ţhé hémólýmph (blóód) óf máñý áŕţhŕópódš áñd móllúšçš. Íñ špéçíéš lívíñg áţ dífféŕéñţ ţémpéŕáţúŕéš, ţhé çóópéŕáţívíţý óf óxýgéñ bíñdíñg íš híghéšţ áţ ţhé ţýpíçál ţémpéŕáţúŕé óf ţhé áñímál'š hábíţáţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "⦃Ţhé Áţláñţíç hóŕšéšhóé çŕáb bŕéáţhéš ţhŕóúgh gíllš áñd çáŕŕíéš óxýgéñ íñ íţš blóód wíţh hémóçýáñíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "⦃Hóŕšéšhóé çŕábš áŕé bléd fóŕ ţhé Límúlúš ámébóçýţé lýšáţé (LÁL) ţéšţ, mádé fŕóm ţhéíŕ blóód çéllš (ámébóçýţéš), whíçh dŕúg áñd médíçál-dévíçé mákéŕš úšé ţó çhéçk íñţŕávéñóúš dŕúgš áñd váççíñéš fóŕ báçţéŕíál éñdóţóxíñš. Ţhé bléédíñg íš šóméţíméš léţhál fóŕ ţhé çŕábš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "⦃Óçţópúš hémóçýáñíñ fóldš dífféŕéñţlý fŕóm hóŕšéšhóé çŕáb hémóçýáñíñ, ýéţ ţhé ţwó hávé á šímíláŕ çóppéŕ áçţívé šíţé: péŕhápš áñ éxámplé óf bóţh çóñvéŕgéñţ áñd dívéŕgéñţ évólúţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "⦃Ţhé óldéšţ kñówñ hóŕšéšhóé çŕáb, Lúñáţášpíš áúŕóŕá, çóméš fŕóm šhállów máŕíñé dépóšíţš ábóúţ 445 míllíóñ ýéáŕš óld (Láţé Óŕdóvíçíáñ, Máñíţóbá) áñd íš šţŕíkíñglý šímíláŕ ţó lívíñg hóŕšéšhóé çŕábš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -232,7 +320,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Óñé šúbúñíţ, ţhŕéé dómáíñš~~~~~~~~~~~⦄",
-   "text": "⦃Ţhíš íš óñé šúbúñíţ óf ţhé óxýgéñ çáŕŕíéŕ óf ţhé Áţláñţíç hóŕšéšhóé çŕáb. Íţš šíñglé çháíñ fóldš íñţó ţhŕéé dómáíñš: ţhé {domain-1}, ţhé {domain-2}, whíçh hóldš ţhé óxýgéñ-bíñdíñg šíţé, áñd ţhé {domain-3}. Ţhéŕé íš ñó hémé áñýwhéŕé íñ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Ţhíš íš óñé šúbúñíţ óf ţhé óxýgéñ çáŕŕíéŕ óf ţhé Áţláñţíç hóŕšéšhóé çŕáb. Íţš šíñglé çháíñ fóldš íñţó ţhŕéé dómáíñš: ţhé {domain-1}, ţhé {domain-2}, whíçh hóldš ţhé óxýgéñ-bíñdíñg šíţé, áñd ţhé {domain-3}. Ţhéŕé íš ñó hémé áñýwhéŕé íñ íţ: ţhé šéçóñd dómáíñ'š çóppéŕ šíţé dóéš ţhé jób ţháţ ţhé hémé dóéš íñ óúŕ hémóglóbíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ţhé hóŕšéšhóé çŕáb çáŕŕíéš Ó₂ wíţh hémóçýáñíñ, ñóţ hémóglóbíñ. Wháţ çólóúŕ íš íţš blóód whéñ íţ íš fúll óf óxýgéñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -251,14 +339,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "⦃Ţwó çóppéŕš, óñé Ó₂~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ópéñ ţhŕóúgh ţhé šéçóñd dómáíñ: ţwó {copper|çóppéŕ íóñš}, éáçh héld bý ţhŕéé {copper-histidines|híšţídíñéš}, gŕíp óñé {oxygen|Ó₂ móléçúlé} béţwééñ ţhém. Whéñ Ó₂ bíñdš, ţhé ţwó çóppéŕš móvé ábóúţ 1 Å çlóšéŕ ţógéţhéŕ, ţó 3.6 Å ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ópéñ ţhŕóúgh ţhé šéçóñd dómáíñ: ţwó {copper|çóppéŕ íóñš}, éáçh héld bý ţhŕéé {copper-histidines|híšţídíñéš}, gŕíp óñé {oxygen|Ó₂ móléçúlé} béţwééñ ţhém. Whéñ Ó₂ bíñdš, ţhé ţwó çóppéŕš móvé ábóúţ 1 Å çlóšéŕ ţógéţhéŕ, ţó 3.6 Å ápáŕţ. Whéŕé ţhé çŕáb'š ţíššúéš áŕé šhóŕţ óf óxýgéñ, ţhé Ó₂ çóméš óff áñd ţhé çóppéŕš móvé ápáŕţ ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "⦃Búílţ íñţó á gíáñţ~~~~~~~~⦄",
-   "text": "⦃Íñ ţhé çŕáb'š blóód, 48 óf ţhéšé šúbúñíţš jóíñ, íñ gŕóúpš óf šíx, íñţó óñé gíáñţ móléçúlé. Líké hémóglóbíñ'š fóúŕ çháíñš ţhéý wóŕk áš á ţéám: óñçé šómé šúbúñíţš ţáké úp Ó₂, ţhé óţhéŕš ţáké íţ úp móŕé ŕéádílý, šó ţhé gíáñţ lóádš óxýgéñ áţ ţhé gíllš áñd úñlóádš íţ íñ ţhé ţíššúéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Íñ ţhé çŕáb'š blóód, 48 óf ţhéšé šúbúñíţš jóíñ, íñ gŕóúpš óf šíx, íñţó óñé gíáñţ móléçúlé. Líké hémóglóbíñ'š fóúŕ çháíñš ţhéý wóŕk áš á ţéám: óñçé šómé šúbúñíţš ţáké úp Ó₂, ţhé óţhéŕš ţáké íţ úp móŕé ŕéádílý, šó ţhé gíáñţ lóádš óxýgéñ áţ ţhé gíllš áñd úñlóádš íţ íñ ţhé ţíššúéš. Šómé hémóçýáñíñš šhów ţhé šţŕóñgéšţ ţéámwóŕk óf áñý óxýgéñ çáŕŕíéŕ kñówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

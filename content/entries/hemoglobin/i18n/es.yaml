@@ -1,5 +1,5 @@
 title: Hemoglobina
-subtitle: La proteína que transporta el oxígeno en tu sangre
+subtitle: La proteína que lleva el oxígeno de tus pulmones al resto de tu cuerpo
 habitat: Glóbulos rojos · cerca de un tercio del peso de cada célula
 variants:
   deoxy:
@@ -36,13 +36,13 @@ stats:
 tour:
   four-chains:
     title: Cuatro cadenas, cuatro grupos hemo
-    text: 'Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno.'
+    text: 'Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno. Donde las cadenas se tocan, pueden pasarse señales: eso es lo que permite a las cuatro trabajar en equipo.'
   t-to-r:
     title: El oxígeno cambia su forma
-    text: 'Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R.'
+    text: 'Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R. El estado T sujeta el oxígeno con poca fuerza y el estado R con mucha, y pasar de uno a otro es lo que permite a la hemoglobina cargarse en los pulmones y descargarse en los tejidos.'
   how-much-oxygen:
     title: ¿Cuánto oxígeno?
-    text: Vistos desde arriba, los cuatro {heme|grupos hemo} están en bolsillos cerca de la superficie, lejos unos de otros.
+    text: Vistos desde arriba, los cuatro {heme|grupos hemo} están en bolsillos cerca de la superficie, lejos unos de otros. Nunca se tocan, así que la noticia de que un grupo hemo ha atrapado un O₂ llega a los demás a través de las cadenas de proteína.
     predict:
       question: Una hemoglobina tiene cuatro grupos hemo. ¿Cuántas moléculas de O₂ puede transportar como máximo?
       options:
@@ -51,3 +51,13 @@ tour:
       - '4'
       - '8'
       reveal: Cuatro, una por cada hierro del hemo. Cada O₂ que se une facilita la unión del siguiente (cooperatividad), así que la hemoglobina se llena en los pulmones y se vacía en los tejidos, donde escasea el oxígeno.
+why:
+  lead:
+    text: 'Cada vez que respiras, entra oxígeno en tus pulmones, y tu sangre lo lleva a todo tu cuerpo. La hemoglobina, dentro de los glóbulos rojos, es la que lo transporta: sus cuatro cadenas trabajan en equipo, así que se llena de oxígeno en los pulmones y lo suelta en los tejidos. En tus músculos, la mioglobina toma el relevo.'
+  points:
+    carbon-monoxide:
+      text: El monóxido de carbono, un gas sin olor que sale de incendios, motores y calentadores averiados, se une a la hemoglobina unas 250 veces más fuerte que el oxígeno. Ocupa el lugar del oxígeno y hace que los demás grupos hemo se aferren al suyo.
+    before-birth:
+      text: Antes de nacer fabricabas hemoglobina fetal, con cadenas γ en lugar de las cadenas β. Poco después del nacimiento, tu cuerpo pasa a la forma adulta; volver a activar la hemoglobina fetal alivia la anemia falciforme.
+    anaemia:
+      text: 'En 2010, alrededor de una de cada tres personas en el mundo tenía anemia: demasiado poca hemoglobina en la sangre. La causa más común era la falta de hierro, el metal que hay en el centro de cada grupo hemo.'

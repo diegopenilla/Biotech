@@ -9,7 +9,7 @@
  "id": "hemoglobin",
  "number": 23,
  "title": "Hämoglobin",
- "subtitle": "Das Protein, das den Sauerstoff in deinem Blut transportiert",
+ "subtitle": "Das Protein, das Sauerstoff von deiner Lunge in den ganzen Körper bringt",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,39 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Mit jedem Atemzug gelangt Sauerstoff in deine Lunge, und dein Blut trägt ihn in jeden Teil deines Körpers. Den Transport übernimmt Hämoglobin in den roten Blutkörperchen: Seine vier Ketten arbeiten im Team, sodass es sich in der Lunge mit Sauerstoff füllt und ihn im Gewebe wieder abgibt. In deinen Muskeln übernimmt dann Myoglobin.",
+   "facts": [
+    "hemoglobin_oxygen_transport",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "carbon-monoxide",
+    "text": "Kohlenmonoxid, ein geruchloses Gas aus Bränden, Motoren und defekten Heizungen, bindet etwa 250-mal fester an Hämoglobin als Sauerstoff. Es verdrängt den Sauerstoff und bringt die übrigen Hämgruppen dazu, ihren festzuhalten.",
+    "facts": [
+     "hemoglobin_carbon_monoxide"
+    ]
+   },
+   {
+    "id": "before-birth",
+    "text": "Vor deiner Geburt hast du fetales Hämoglobin gebildet, mit γ-Ketten anstelle der β-Ketten. Kurz nach der Geburt stellt dein Körper auf die Erwachsenenform um; fetales Hämoglobin wieder einzuschalten lindert die Sichelzellkrankheit.",
+    "facts": [
+     "hemoglobin_fetal_switch",
+     "sickle_cell_gene_editing"
+    ]
+   },
+   {
+    "id": "anaemia",
+    "text": "2010 hatte etwa jeder dritte Mensch weltweit eine Anämie: zu wenig Hämoglobin im Blut. Die häufigste Ursache war Eisenmangel – Eisen ist das Metall in der Mitte jeder Hämgruppe.",
+    "facts": [
+     "hemoglobin_anaemia"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Rote Blutkörperchen · etwa ein Drittel des Gewichts jeder Zelle",
  "zoom_trail": [],
@@ -130,6 +162,30 @@
   }
  ],
  "facts": {
+  "hemoglobin_anaemia": {
+   "statement": "2010 hatten 32,9 % der Weltbevölkerung eine Anämie; Eisenmangel war weltweit die häufigste Ursache.",
+   "source": {
+    "citation": "Kassebaum NJ, Jasrasaria R, Naghavi M, Wulf SK, Johns N, Lozano R, Regan M, Weatherall D, Chou DP, Eisele TP, Flaxman SR, Pullan RL, Brooker SJ, Murray CJ (2014) A systematic analysis of global anemia burden from 1990 to 2010. Blood 123:615–624.",
+    "doi": "10.1182/blood-2013-06-508325",
+    "pmid": 24297872
+   }
+  },
+  "hemoglobin_carbon_monoxide": {
+   "statement": "Kohlenmonoxid, ein farb- und geruchloses Gas aus Bränden, Motorabgasen und defekten Heizkesseln, bindet mit etwa 250-mal höherer Affinität an Hämoglobin als Sauerstoff. Es verdrängt den Sauerstoff und hält das Hämoglobin in seinem R-Zustand hoher Affinität, sodass der verbleibende Sauerstoff schlechter an die Gewebe abgegeben wird.",
+   "source": {
+    "citation": "Rose JJ, Wang L, Xu Q, McTiernan CF, Shiva S, Tejero J, Gladwin MT (2017) Carbon monoxide poisoning: pathogenesis, management, and future directions of therapy. Am J Respir Crit Care Med 195:596–606.",
+    "doi": "10.1164/rccm.201606-1275CI",
+    "pmid": 27753502
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "Fetales Hämoglobin aus α-Ketten und γ-Ketten anstelle der β-Ketten ist während des größten Teils der Schwangerschaft das wichtigste Hämoglobin; kurz nach der Geburt wechselt die Bildung zu Erwachsenen-Hämoglobin. Wird fetales Hämoglobin wieder erhöht, mildert das die Beschwerden bei Sichelzellkrankheit und β-Thalassämie.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
   "hemoglobin_hemes": {
    "value": 4,
    "unit": "count",
@@ -139,6 +195,30 @@
     "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
     "doi": "10.1016/0022-2836(84)90472-8",
     "pmid": 6726807
+   }
+  },
+  "hemoglobin_oxygen_transport": {
+   "statement": "Die Hauptaufgabe von Hämoglobin ist, Sauerstoff von der Lunge zu den Geweben zu tragen; es bindet und löst ihn kooperativ: Der Wechsel zwischen seinem T-Zustand mit niedriger und seinem R-Zustand mit hoher Affinität lässt es Sauerstoff im Körper effizient aufnehmen und abgeben.",
+   "source": {
+    "citation": "Ahmed MH, Ghatge MS, Safo MK (2020) Hemoglobin: structure, function and allostery. Subcell Biochem 94:345–382.",
+    "doi": "10.1007/978-3-030-41769-7_14",
+    "pmid": 32189307
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Im Herzen und in Muskeln, die lange arbeiten, bindet Myoglobin Sauerstoff in der Muskelzelle und beschleunigt seinen Weg zu den Mitochondrien, wo er verbraucht wird.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Die Behandlung exa-cel verändert mit CRISPR-Cas9 die eigenen Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. Von 30 Patienten mit schwerer Sichelzellkrankheit, die lange genug beobachtet wurden, hatten 29 mindestens 12 Monate in Folge keine schweren vasookklusiven Krisen (Schmerzkrisen).",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
    }
   }
  },
@@ -159,21 +239,21 @@
    "view": "side",
    "lod": 0,
    "title": "Vier Ketten, vier Hämgruppen",
-   "text": "Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet."
+   "text": "Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet. Wo sich die Ketten berühren, können sie einander Signale weitergeben: Das lässt die vier im Team arbeiten."
   },
   {
    "id": "t-to-r",
    "view": "side",
    "lod": 0,
    "title": "Sauerstoff verändert seine Form",
-   "text": "Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand."
+   "text": "Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand. Der T-Zustand hält Sauerstoff locker, der R-Zustand fest, und durch den Wechsel zwischen beiden belädt sich Hämoglobin in der Lunge und entlädt sich im Gewebe."
   },
   {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
    "title": "Wie viel Sauerstoff?",
-   "text": "Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt.",
+   "text": "Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt. Sie berühren sich nie, also gelangt die Nachricht, dass eine Hämgruppe ein O₂ gefangen hat, über die Proteinketten zu den anderen.",
    "predict": {
     "question": "Ein Hämoglobin hat vier Hämgruppen. Wie viele O₂-Moleküle kann es höchstens tragen?",
     "options": [
