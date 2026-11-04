@@ -9,7 +9,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "MHC-Klasse-I-Molekül",
- "subtitle": "Hält Bruchstücke der Proteine einer Zelle hoch, damit T-Zellen sie prüfen können",
+ "subtitle": "Wie eine Zelle T-Zellen zeigt, was sie in ihrem Inneren herstellt",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,33 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Fast jede Zelle deines Körpers zeigt, was sie in ihrem Inneren herstellt. Das MHC-Klasse-I-Molekül bringt kurze Stücke der Proteine der Zelle an ihre Oberfläche, wo Killer-T-Zellen sie prüfen. Eine von einem Virus befallene Zelle oder eine Krebszelle, die fehlerhafte Proteine herstellt, zeigt auch Stücke davon und kann so gefunden und zerstört werden.",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "Beim Menschen heißen diese Moleküle HLA. Ihre Gene sind der variabelste Teil des menschlichen Genoms, mit über 25.000 bekannten Varianten. Deshalb werden Spender und Empfänger vor einer Transplantation nach ihren HLA-Merkmalen ausgewählt.",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "Manche Viren blockieren diese Anzeige, und viele Krebsarten verlieren sie, sodass T-Zellen sie nicht sehen können. Versuche an Mäusen wiesen auf eine Reserve hin: Natürliche Killerzellen greifen Zellen an, die zu wenig MHC-Klasse-I-Moleküle zeigen.",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Jedes Peptid wird an seinen beiden Enden festgehalten, doch seine Mitte kann nach oben, nach unten oder zur Seite zeigen: So zeigt jedes den T-Zellen ein eigenes Gesicht.",
   "fact": "mhc_peptide_middles"
@@ -106,12 +132,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "Der menschliche MHC, dessen Gene die HLA-Moleküle codieren, ist die polymorphste Region des menschlichen Genoms: 2019 waren über 25.000 Allelsequenzen von 45 Genen bekannt, und diese Varianten sind entscheidend für den Erfolg einer Transplantation.",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "Lymphomzellen von Mäusen, die ihre MHC-Klasse-I-Moleküle (H-2) verloren hatten, wurden von einer nicht adaptiven Abwehr abgestoßen, die nach Ansicht der Autoren von natürlichen Killerzellen getragen wird, die fehlendes oder vermindertes eigenes MHC erkennen.",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "Bei fünf an HLA-A2 gebundenen Viruspeptiden binden die Enden und die Anker-Seitenketten gleich, doch die Mitte jedes Peptids nimmt eine auffallend andere Form an: Ein zentraler Rest zeigt bei manchen Peptiden nach oben, bei anderen nach unten oder zur Seite, und dort kann ein T-Zell-Rezeptor sie unterscheiden.",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "MHC-Klasse-I-Moleküle binden Peptide aus den Proteinen, die eine Zelle bildet, und zeigen sie auf der Zelloberfläche, sodass CD8-T-Zellen (Killer-T-Zellen) Zellen erkennen können, die abnorme Proteine herstellen, etwa Krebszellen mit mutierten Proteinen. Der Verlust der MHC-Klasse-I-Präsentation ist bei vielen Krebsarten häufig und einer der Wege, auf denen sie diesen T-Zellen entgehen.",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "Die Präsentation von Peptiden durch MHC-Klasse-I-Moleküle ist ein Überwachungssystem gegen eindringende Erreger, und viele Viren haben Wege entwickelt, Schritte dieses Prozesses zu blockieren, damit ihre Peptide nicht gezeigt werden.",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -136,7 +194,7 @@
    "view": "side",
    "lod": 0,
    "title": "Ein Schaukasten",
-   "text": "Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche.",
+   "text": "Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche. Die Furche sitzt oben und zeigt von der Zelle weg, wo eine vorbeikommende T-Zelle sie lesen kann.",
    "predict": {
     "question": "Auch gesunde, nicht infizierte Zellen tragen MHC-Klasse-I-Moleküle. Was halten diese dort fest?",
     "options": [
@@ -155,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Ein Peptid in der Furche",
-   "text": "Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker."
+   "text": "Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker. Weil sie vor allem die Enden festhält, kann eine Furche viele verschiedene Peptide aufnehmen, und so kann eine Zelle Stücke vieler ihrer Proteine zeigen."
   },
   {
    "id": "held-by-both-ends",

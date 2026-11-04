@@ -9,7 +9,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "CMH de classe I",
- "subtitle": "Présente des fragments des protéines d’une cellule à l’inspection des lymphocytes T",
+ "subtitle": "Comment une cellule montre aux lymphocytes T ce qu’elle fabrique à l’intérieur",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,33 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Presque toutes les cellules de votre corps montrent ce qu’elles fabriquent à l’intérieur. Le CMH de classe I porte de courts fragments des protéines de la cellule jusqu’à sa surface, où les lymphocytes T tueurs les inspectent. Une cellule infectée par un virus, ou une cellule cancéreuse qui fabrique des protéines défectueuses, en montre aussi des fragments, et peut ainsi être repérée et détruite.",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "Chez l’être humain, ces molécules s’appellent HLA. Leurs gènes sont la partie la plus variable du génome humain, avec plus de 25 000 versions connues : c’est pourquoi on cherche, avant une greffe, la compatibilité HLA entre donneur et patient.",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "Certains virus bloquent cet affichage, et beaucoup de cancers le perdent : les lymphocytes T ne peuvent alors plus les voir. Des expériences chez la souris ont suggéré un renfort : les cellules tueuses naturelles (NK) attaquent les cellules qui montrent trop peu de CMH de classe I.",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Chaque peptide est tenu par ses deux bouts, mais son milieu peut pointer vers le haut, vers le bas ou sur le côté : chacun montre ainsi aux lymphocytes T un visage qui lui est propre.",
   "fact": "mhc_peptide_middles"
@@ -106,12 +132,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "Le CMH humain, dont les gènes codent les molécules HLA, est la région la plus polymorphe du génome humain : plus de 25 000 séquences d’allèles de 45 gènes étaient connues en 2019, et ces variants sont déterminants pour la réussite d’une greffe.",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "Des cellules de lymphome de souris ayant perdu leurs molécules du CMH de classe I (H-2) ont été rejetées par une défense non adaptative, que les auteurs ont attribuée à des cellules tueuses naturelles (NK) détectant l’absence ou la diminution du CMH du soi.",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "Dans cinq peptides viraux liés à HLA-A2, les extrémités et les chaînes latérales d’ancrage se fixent de la même façon, mais le milieu de chaque peptide prend une forme nettement différente : un résidu central pointe vers le haut dans certains peptides, vers le bas ou sur le côté dans d’autres, là où un récepteur des lymphocytes T peut les distinguer.",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "Les molécules du CMH de classe I fixent des peptides issus des protéines qu’une cellule exprime et les présentent à sa surface, ce qui permet aux lymphocytes T CD8 (tueurs) de repérer les cellules qui fabriquent des protéines anormales, comme les cellules cancéreuses porteuses de protéines mutées. La perte de la présentation par le CMH de classe I est fréquente dans de nombreux cancers et c’est l’un des moyens par lesquels ils échappent à ces lymphocytes T.",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "La présentation de peptides par le CMH de classe I est un système de surveillance contre les pathogènes envahisseurs, et de nombreux virus ont acquis des moyens de bloquer certaines étapes de cette voie pour que leurs peptides ne soient pas présentés.",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -136,7 +194,7 @@
    "view": "side",
    "lod": 0,
    "title": "Un présentoir",
-   "text": "Le CMH de classe I se trouve à la surface de presque toutes les cellules de ton corps. Une longue chaîne lourde se replie pour former en haut le {groove|sillon de liaison au peptide} et en bas le {alpha3}, qui dans une cellule vivante se prolonge jusqu’à la membrane ; ce modèle s’arrête juste avant. Une petite partenaire, la {b2m}, se loge à côté de α3, sous le sillon.",
+   "text": "Le CMH de classe I se trouve à la surface de presque toutes les cellules de votre corps. Une longue chaîne lourde se replie pour former en haut le {groove|sillon de liaison au peptide} et en bas le {alpha3}, qui dans une cellule vivante se prolonge jusqu’à la membrane ; ce modèle s’arrête juste avant. Une petite partenaire, la {b2m}, se loge à côté de α3, sous le sillon. Le sillon se trouve en haut, tourné vers l’extérieur de la cellule, là où un lymphocyte T qui passe peut le lire.",
    "predict": {
     "question": "Les cellules saines, non infectées, portent aussi le CMH de classe I. Que présente-t-il chez elles ?",
     "options": [
@@ -155,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Un peptide dans le sillon",
-   "text": "Vu de dessus : deux longues hélices bordent le {groove}, dont le plancher est un feuillet β. Dedans est couché un {peptide} de neuf acides aminés, découpé dans une protéine du virus HTLV-1. Des poches à chaque bout du sillon retiennent les deux extrémités du peptide et quelques-unes de ses chaînes latérales, appelées ancres."
+   "text": "Vu de dessus : deux longues hélices bordent le {groove}, dont le plancher est un feuillet β. Dedans est couché un {peptide} de neuf acides aminés, découpé dans une protéine du virus HTLV-1. Des poches à chaque bout du sillon retiennent les deux extrémités du peptide et quelques-unes de ses chaînes latérales, appelées ancres. Comme il retient surtout les extrémités, un même sillon peut accueillir beaucoup de peptides différents : une cellule peut ainsi montrer des fragments de nombre de ses protéines."
   },
   {
    "id": "held-by-both-ends",

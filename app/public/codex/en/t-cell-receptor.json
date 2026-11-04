@@ -9,7 +9,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "T-cell receptor",
- "subtitle": "How a T cell reads a peptide held up by another cell",
+ "subtitle": "The receptor a killer T cell uses to find infected cells",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,31 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Viruses multiply inside your cells. Killer T cells find infected cells and destroy them. Each T cell's receptor reads the protein pieces that other cells show on MHC class I; when it fits a virus piece, the T cell kills that cell.",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "Between them, your T cells carry at least 100 million different receptors. Most are built in the thymus, an organ in your chest, during the first twenty years of life.",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "In a trial, patients' own T cells were given a receptor that reads a cancer protein on HLA-A2, the MHC shown here. Tumours shrank in 17 of 44 people with synovial sarcoma, a rare cancer.",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "This receptor and another, called A6, read the same virus peptide on the same MHC. They differ in 16 of the 17 amino acids that touch it, yet both lie across it on the same diagonal.",
   "fact": "tcr_same_diagonal"
@@ -130,6 +154,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "In the SPEARHEAD-1 trial, patients' own T cells were given an affinity-enhanced receptor that recognizes a MAGE-A4 peptide on HLA-A*02; after one infusion, tumours shrank (an objective response) in 17 of 44 people with synovial sarcoma (39%).",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "Cytotoxic (killer) T cells are critical for eliminating infected or malignant cells in the body.",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "MHC class I and class II molecules capture peptide antigens and present them to T-cell receptors; over thirty structures of receptors bound to peptide–MHC class I show a broadly shared docking geometry.",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "Young adults carry at least 100 million different T-cell receptor β-chain sequences in their naive CD4 and CD8 T cells; this diversity is generated in the thymus during the first two decades of life.",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "The human T-cell receptor B7 differs from the A6 receptor in 16 of the 17 residues that contact HLA-A2/Tax, yet binds the complex in a similar diagonal manner, only slightly tipped and rotated relative to A6.",
    "source": {
@@ -160,7 +216,7 @@
    "view": "side",
    "lod": 0,
    "title": "Two cells meet",
-   "text": "A receptor from a T cell (top) grips an MHC class I molecule from another cell (bottom). The receptor has two chains, an {tcr-alpha} and a {tcr-beta}, each with a variable part at its tip and a constant part near the T cell. Below, the MHC's {groove|groove} holds a virus {peptide}, the same one shown in the MHC class I entry.",
+   "text": "A receptor from a T cell (top) grips an MHC class I molecule from another cell (bottom). The receptor has two chains, an {tcr-alpha} and a {tcr-beta}, each with a variable part at its tip and a constant part near the T cell. The variable tips are the part that differs from one T cell to the next. Below, the MHC's {groove|groove} holds a virus {peptide}, the same one shown in the MHC class I entry.",
    "predict": {
     "question": "How many different kinds of receptor does a single T cell carry on its surface?",
     "options": [
@@ -179,7 +235,7 @@
    "view": "cut",
    "lod": 0,
    "title": "Reading the peptide",
-   "text": "Cut through the peptide: the receptor's loops press down onto the {groove|groove}. The two {cdr3|CDR3 loops}, the most variable parts of the receptor, sit over the middle of the {peptide}. The other loops rest on the tops of the MHC's two helices, so the receptor reads peptide and MHC together."
+   "text": "Cut through the peptide: the receptor's loops press down onto the {groove|groove}. The two {cdr3|CDR3 loops}, the most variable parts of the receptor, sit over the middle of the {peptide}. The other loops rest on the tops of the MHC's two helices, so the receptor reads peptide and MHC together. Sitting over the peptide, the CDR3 loops are best placed to tell a virus peptide from one of the cell's own."
   },
   {
    "id": "helpers-at-the-membrane",

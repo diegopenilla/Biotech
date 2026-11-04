@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.amplification.text",
+   "why.points.deficiency.text",
+   "why.points.medicine.text",
    "wonder.text",
    "types.immunity.label",
    "types.protein-structure.label",
@@ -43,6 +47,10 @@
    "tour.a-hidden-bond.predict.options.2",
    "tour.a-hidden-bond.predict.options.3",
    "tour.a-hidden-bond.predict.reveal",
+   "facts.c3_amplification_loop.statement",
+   "facts.c3_deficiency.statement",
+   "facts.c3_pnh_pegcetacoplan.statement",
+   "facts.c3_ready_in_blood.statement",
    "facts.c3_thirteen_domains.statement",
    "related.antibody.title",
    "related.mhc-class-i.title",
@@ -52,7 +60,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "⦃Çómpléméñţ Ç3~~~~~~⦄",
- "subtitle": "⦃Á blóód pŕóţéíñ ţháţ, óñçé çúţ, šţíçkš ţó géŕmš áñd máŕkš ţhém~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Á blóód pŕóţéíñ ţháţ šţíçkš ţó géŕmš áñd máŕkš ţhém ţó bé éáţéñ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "immunity",
@@ -63,7 +71,37 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ýóúŕ blóód íš ŕéádý fóŕ géŕmš béfóŕé ýóú hávé évéŕ méţ ţhém. Ç3, óñé óf íţš móšţ pléñţífúl pŕóţéíñš, wáíţš ţhéŕé šwíţçhéd óff. Whéñ ţhé çómpléméñţ šýšţém déţéçţš á géŕm, Ç3 íš çúţ, šţíçkš ţó ţhé géŕm'š šúŕfáçé áñd máŕkš íţ, šó ţháţ whíţé blóód çéllš ţáké hóld óf íţ áñd šwállów íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "⦃Éáçh Ç3 ţháţ šţíçkš hélpš šwíţçh óñ móŕé: íţ jóíñš wíţh áñóţhéŕ pŕóţéíñ ţó fóŕm áñ éñzýmé ţháţ çúţš fúŕţhéŕ Ç3, šó máŕkš pílé úp qúíçklý óñ ţhé géŕm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "⦃Óñlý ábóúţ 40 péóplé wóŕldwídé hávé bééñ fóúñd ţó bé bóŕñ wíţh ñó Ç3 áţ áll. Ţhéý çáţçh báçţéŕíál íñféçţíóñš móŕé éášílý, éšpéçíállý áš ýóúñg çhíldŕéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "⦃Íñ ţhé ŕáŕé díšéášé PÑH, çómpléméñţ déšţŕóýš á péŕšóñ'š ówñ ŕéd blóód çéllš. Íñ á ţŕíál, 35 óf 41 páţíéñţš gívéñ pégçéţáçópláñ, á dŕúg ţháţ blóçkš Ç3, ñó lóñgéŕ ñéédéd blóód ţŕáñšfúšíóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš óñé pŕóţéíñ fóldš íñţó ţhíŕţééñ dómáíñš áñd kéépš á ŕéáçţívé çhémíçál bóñd híddéñ íñšídé, gúáŕdéd ţwíçé óvéŕ ágáíñšţ wáţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "c3_thirteen_domains"
@@ -171,6 +209,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "⦃Ç3b dépóšíţéd óñ á šúŕfáçé çómbíñéš wíţh fáçţóŕ B ţó fóŕm á çóñvéŕţášé (Ç3bBb) ţháţ çléávéš móŕé Ç3 íñţó Ç3b, áñ ámplífíçáţíóñ lóóp ţháţ búíldš úp Ç3b óñ ţhé ţáŕgéţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "⦃Çómpléţé Ç3 défíçíéñçý íš ŕáŕé: ábóúţ 40 çášéš hád bééñ déšçŕíbéd wóŕldwídé bý 2016. Íţ íš áššóçíáţéd wíţh íñçŕéášéd šúšçépţíbílíţý ţó báçţéŕíál íñféçţíóñš íñ éáŕlý çhíldhóód, áñd šómé páţíéñţš álšó dévélóp kídñéý óŕ lúpúš-líké díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "⦃Íñ páŕóxýšmál ñóçţúŕñál hémóglóbíñúŕíá (PÑH), çómpléméñţ déšţŕóýš ţhé páţíéñţ'š ŕéd blóód çéllš. Íñ á phášé 3 ţŕíál íñ páţíéñţš šţíll áñáémíç óñ éçúlízúmáb, 35 óf 41 páţíéñţš (85%) gívéñ pégçéţáçópláñ, á pépţídé ţháţ ţáŕgéţš Ç3, ñó lóñgéŕ ñéédéd ţŕáñšfúšíóñš, ágáíñšţ 6 óf 39 (15%) óñ éçúlízúmáb.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "⦃Çómpléméñţ múšţ ŕéšpóñd áţ óñçé ţó páţhógéñš, évéñ áţ fíŕšţ éñçóúñţéŕ, whílé špáŕíñg ţhé bódý'š ówñ çéllš. Ç3, áţ ábóúţ 1.2 mg/mL óñé óf ţhé móšţ ábúñdáñţ pŕóţéíñš íñ blóód plášmá, íš whéŕé ţhé áçţíváţíóñ ŕóúţéš mééţ; óñçé çúţ, Ç3b bíñdš çóváléñţlý ţó ţhé ñéáŕbý šúŕfáçé áñd ţágš íţ fóŕ phágóçýţéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "⦃Ñáţívé húmáñ çómpléméñţ Ç3 (1,641 ŕéšídúéš) fóldš íñţó ţhíŕţééñ dómáíñš, áñd á dóúblé méçháñíšm pŕévéñţš hýdŕólýšíš óf íţš ţhíóéšţéŕ gŕóúp, whíçh íš éššéñţíál fóŕ ţhé çóváléñţ áţţáçhméñţ óf áçţíváţéd Ç3 ţó ţáŕgéţ šúŕfáçéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -201,14 +271,14 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Wáíţíñg íñ ţhé blóód~~~~~~~~⦄",
-   "text": "⦃Ç3 íš á láŕgé pŕóţéíñ ţháţ dŕífţš ţhŕóúgh ýóúŕ blóód, šwíţçhéd óff. Íţš ţwó çháíñš, ţhé {beta-chain} áñd ţhé {alpha-chain}, fóld íñţó ţhíŕţééñ dómáíñš. Óñ óñé šídé šíţš ţhé {ted|ţhíóéšţéŕ dómáíñ}, whíçh hídéš á ŕéáçţívé bóñd íñšídé. Ç3 íš ţhé pŕóţéíñ áţ whíçh áll ţhé ŕóúţéš óf ţhé çómpléméñţ šýšţém mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ç3 íš á láŕgé pŕóţéíñ ţháţ dŕífţš ţhŕóúgh ýóúŕ blóód, šwíţçhéd óff. Íţš ţwó çháíñš, ţhé {beta-chain} áñd ţhé {alpha-chain}, fóld íñţó ţhíŕţééñ dómáíñš. Óñ óñé šídé šíţš ţhé {ted|ţhíóéšţéŕ dómáíñ}, whíçh hídéš á ŕéáçţívé bóñd íñšídé. Ç3 íš ţhé pŕóţéíñ áţ whíçh áll ţhé ŕóúţéš óf ţhé çómpléméñţ šýšţém mééţ. Képţ šwíţçhéd óff, íţ çáñ wáíţ íñ ţhé blóód wíţhóúţ šţíçkíñg ţó áñýţhíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "⦃Çúţ ţó šwíţçh óñ~~~~~~~⦄",
-   "text": "⦃Whéñ çómpléméñţ íš ţŕíggéŕéd, áñ éñzýmé çúţš ţhé šmáll {c3a} píéçé óff ţhé α çháíñ. Ç3á dŕífţš áwáý áñd hélpš šţíŕ úp íñflámmáţíóñ, ţhé šwéllíñg áñd ŕédñéšš áŕóúñd áñ íñféçţíóñ. Ţhé ŕéšţ, ñów çálléd Ç3b, çháñgéš šhápé: íţš α çháíñ ŕéáŕŕáñgéš áñd ţhé {ted|ţhíóéšţéŕ dómáíñ} šwíñgš óúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Whéñ çómpléméñţ íš ţŕíggéŕéd, áñ éñzýmé çúţš ţhé šmáll {c3a} píéçé óff ţhé α çháíñ. Ç3á dŕífţš áwáý áñd hélpš šţíŕ úp íñflámmáţíóñ, ţhé šwéllíñg áñd ŕédñéšš áŕóúñd áñ íñféçţíóñ. Ţhé ŕéšţ, ñów çálléd Ç3b, çháñgéš šhápé: íţš α çháíñ ŕéáŕŕáñgéš áñd ţhé {ted|ţhíóéšţéŕ dómáíñ} šwíñgš óúţ, ŕéádý ţó gŕáb ţhé šúŕfáçé whéŕé Ç3 wáš çúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "a-hidden-bond",

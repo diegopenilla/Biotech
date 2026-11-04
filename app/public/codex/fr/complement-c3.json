@@ -9,7 +9,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "Protéine C3 du complément",
- "subtitle": "Une protéine du sang qui, une fois coupée, se colle aux microbes et les marque",
+ "subtitle": "Une protéine du sang qui se colle aux microbes et les marque pour qu’ils soient avalés",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Votre sang est prêt à affronter les microbes avant même que vous les ayez rencontrés. C3, l’une de ses protéines les plus abondantes, y attend, au repos. Quand le système du complément détecte un microbe, C3 est coupée, se colle à la surface du microbe et le marque, pour que les globules blancs s’en emparent et l’avalent.",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "Chaque C3 qui se colle aide à en activer d’autres : elle s’associe à une autre protéine pour former une enzyme qui coupe davantage de C3, si bien que les marques s’accumulent vite sur le microbe.",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "On ne connaît dans le monde qu’une quarantaine de personnes nées totalement dépourvues de C3. Elles attrapent plus facilement des infections bactériennes, surtout pendant la petite enfance.",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Dans une maladie rare, l’HPN, le complément détruit les propres globules rouges de la personne. Lors d’un essai clinique, 35 des 41 patients traités par pegcétacoplan, un médicament qui bloque C3, n’ont plus eu besoin de transfusions sanguines.",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cette seule protéine se replie en treize domaines et garde à l’intérieur une liaison chimique réactive, doublement protégée de l’eau.",
   "fact": "c3_thirteen_domains"
@@ -128,6 +158,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "Déposée sur une surface, C3b s’associe au facteur B pour former une convertase (C3bBb) qui coupe davantage de C3 en C3b : une boucle d’amplification qui accumule C3b sur la cible.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "Le déficit complet en C3 est rare : une quarantaine de cas avaient été décrits dans le monde en 2016. Il est associé à une plus grande sensibilité aux infections bactériennes dans la petite enfance, et certains patients développent aussi une maladie rénale ou de type lupus.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "Dans l’hémoglobinurie paroxystique nocturne (HPN), le complément détruit les globules rouges du patient. Dans un essai de phase 3 chez des patients restés anémiques sous éculizumab, 35 des 41 patients (85 %) traités par pegcétacoplan, un peptide qui cible C3, n’avaient plus besoin de transfusions, contre 6 sur 39 (15 %) sous éculizumab.",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "Le complément doit répondre immédiatement aux pathogènes, même lors d’une première rencontre, tout en épargnant les cellules de l’organisme. C3, qui avec environ 1,2 mg/mL compte parmi les protéines les plus abondantes du plasma sanguin, est le point où convergent les voies d’activation ; une fois coupée, C3b se fixe de manière covalente à la surface voisine et la marque pour les phagocytes.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "La protéine C3 du complément humaine native (1 641 résidus) se replie en treize domaines, et un double mécanisme empêche l’hydrolyse de son groupe thioester, indispensable à la fixation covalente de C3 activée sur les surfaces cibles.",
    "source": {
@@ -158,14 +220,14 @@
    "view": "front",
    "lod": 0,
    "title": "En attente dans le sang",
-   "text": "C3 est une grosse protéine qui circule dans ton sang, au repos. Ses deux chaînes, la {beta-chain} et la {alpha-chain}, se replient en treize domaines. D’un côté se trouve le {ted|domaine thioester}, qui cache une liaison réactive. C3 est la protéine où se rejoignent toutes les voies du système du complément."
+   "text": "C3 est une grosse protéine qui circule dans votre sang, au repos. Ses deux chaînes, la {beta-chain} et la {alpha-chain}, se replient en treize domaines. D’un côté se trouve le {ted|domaine thioester}, qui cache une liaison réactive. C3 est la protéine où se rejoignent toutes les voies du système du complément. Tant qu’elle est au repos, elle peut attendre dans le sang sans se coller à rien."
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "Coupée pour s’activer",
-   "text": "Quand le complément est déclenché, une enzyme coupe le petit fragment {c3a} de la chaîne α. C3a s’éloigne et aide à provoquer l’inflammation, le gonflement et la rougeur autour d’une infection. Le reste, appelé désormais C3b, change de forme : sa chaîne α se réarrange et le {ted|domaine thioester} pivote vers l’extérieur."
+   "text": "Quand le complément est déclenché, une enzyme coupe le petit fragment {c3a} de la chaîne α. C3a s’éloigne et aide à provoquer l’inflammation, le gonflement et la rougeur autour d’une infection. Le reste, appelé désormais C3b, change de forme : sa chaîne α se réarrange et le {ted|domaine thioester} pivote vers l’extérieur, prêt à saisir la surface où C3 a été coupée."
   },
   {
    "id": "a-hidden-bond",
@@ -174,15 +236,15 @@
    "title": "Une liaison cachée",
    "text": "Coupée au niveau de la {thioester} : cette liaison réactive entre une cystéine et une glutamine du {ted|domaine thioester} est blottie contre le reste de la protéine, là où l’eau a du mal à l’atteindre. Une fois que C3b l’a fait pivoter vers l’extérieur, la liaison réagit avec la surface la plus proche et y fixe C3b. Les globules blancs reconnaissent alors la surface marquée et l’avalent.",
    "predict": {
-    "question": "C3b activée se colle à la surface la plus proche. Comment tes propres cellules évitent-elles d’être marquées et détruites ?",
+    "question": "C3b activée se colle à la surface la plus proche. Comment vos propres cellules évitent-elles d’être marquées et détruites ?",
     "options": [
      "C3b reconnaît les bactéries et ne touche jamais les cellules humaines",
-     "C3b se pose aussi sur tes cellules, mais des protéines de tes cellules la désactivent vite",
-     "Tes cellules sont couvertes d’anticorps qui la bloquent",
+     "C3b se pose aussi sur vos cellules, mais des protéines de vos cellules la désactivent vite",
+     "Vos cellules sont couvertes d’anticorps qui la bloquent",
      "Les cellules humaines n’ont pas de groupes en surface auxquels elle peut se lier"
     ],
     "answer": 1,
-    "reveal": "C3b ne choisit pas : son thioester réagit avec ce qui est le plus proche, y compris tes propres cellules. Ce qui te protège, c’est un ensemble de protéines régulatrices, sur tes cellules et dans ton sang, qui dégradent ou désactivent C3b sur les surfaces humaines. La plupart des microbes n’ont pas ces protecteurs : C3b s’accumule donc sur eux.",
+    "reveal": "C3b ne choisit pas : son thioester réagit avec ce qui est le plus proche, y compris vos propres cellules. Ce qui vous protège, c’est un ensemble de protéines régulatrices, sur vos cellules et dans votre sang, qui dégradent ou désactivent C3b sur les surfaces humaines. La plupart des microbes n’ont pas ces protecteurs : C3b s’accumule donc sur eux.",
     "key": "ba2b6e11ea2b"
    }
   }

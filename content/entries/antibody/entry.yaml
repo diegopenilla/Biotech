@@ -3,7 +3,34 @@
 
 id: antibody
 title: "Antibody"
-subtitle: "A Y-shaped protein that grabs a germ and flags it for destruction"
+subtitle: "The protein your body makes to catch a germ and flag it for destruction"
+why:
+  lead:
+    text: >-
+      When a germ gets into your body, your immune system makes antibodies
+      that fit it. Antibodies stick to the germ. They can stop a virus or a
+      toxin from doing harm, and they flag the germ so that white blood cells
+      and other defences clear it away.
+    facts: [antibody_effector_functions]
+  points:
+    - id: memory
+      text: >-
+        After an infection or a vaccine, antibodies against that germ stay in
+        your blood for years. Measles antibodies would take an estimated 200
+        years or more to halve; tetanus antibodies halve in about 11.
+      facts: [antibody_lasting_immunity]
+    - id: variety
+      text: >-
+        Your body can make an estimated trillion or more different antibodies,
+        so in principle it can answer almost any germ, even one it has never
+        met.
+      facts: [antibody_repertoire_size]
+    - id: from-mother
+      text: >-
+        Before birth, a baby receives IgG antibodies, the kind shown here, from
+        its mother through the placenta. They protect the newborn while its
+        own antibody defences are still weak.
+      facts: [antibody_placental_transfer]
 types: [immunity, protein-structure]
 wonder:
   text: "This antibody is lopsided: its stem sits at a slant to its arms, and the two arms bend at elbow angles 16° apart."
@@ -40,7 +67,8 @@ tour:
       {light-chains|light chain} paired with the top half of a
       {heavy-chains|heavy chain}. The lower halves of both heavy chains pair
       up to form the stem, the {fc|Fc}. Four chains in all, two heavy and two
-      light, held together by disulfide bonds.
+      light, held together by disulfide bonds. The arms catch the target;
+      the stem is the part the rest of the immune system reads.
   - id: tips-that-fit
     view: front
     lod: 0
@@ -50,7 +78,8 @@ tour:
       chain, form a binding site. These loops differ from one antibody to the
       next, so each antibody fits its own target shape, its antigen. The two
       tips of one antibody are identical, so it can hold two copies of its
-      antigen at once.
+      antigen at once. Changing only these loops is how one body can make
+      antibodies for so many different germs.
     predict:
       question: "An antibody has latched onto a bacterium. What happens next?"
       options:

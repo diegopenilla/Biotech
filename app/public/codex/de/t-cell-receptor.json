@@ -9,7 +9,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "T-Zell-Rezeptor",
- "subtitle": "Wie eine T-Zelle ein Peptid liest, das ihr eine andere Zelle zeigt",
+ "subtitle": "Der Rezeptor, mit dem eine Killer-T-Zelle infizierte Zellen findet",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,31 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Viren vermehren sich in deinen Zellen. Killer-T-Zellen finden infizierte Zellen und zerstören sie. Der Rezeptor jeder T-Zelle liest die Proteinstücke, die andere Zellen auf MHC-Klasse-I-Molekülen zeigen; passt er zu einem Virusstück, tötet die T-Zelle diese Zelle.",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "Zusammen tragen deine T-Zellen mindestens 100 Millionen verschiedene Rezeptoren. Die meisten entstehen im Thymus, einem Organ in deiner Brust, in den ersten zwanzig Lebensjahren.",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "In einer Studie erhielten die eigenen T-Zellen von Patienten einen Rezeptor, der ein Krebsprotein auf HLA-A2 liest, dem hier gezeigten MHC. Bei 17 von 44 Menschen mit Synovialsarkom, einem seltenen Krebs, schrumpften die Tumoren.",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dieser Rezeptor und ein anderer namens A6 lesen dasselbe Viruspeptid auf demselben MHC. Sie unterscheiden sich in 16 der 17 Aminosäuren, die es berühren, und doch legen sich beide in derselben Diagonale darüber.",
   "fact": "tcr_same_diagonal"
@@ -130,6 +154,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "In der SPEARHEAD-1-Studie erhielten die eigenen T-Zellen der Patienten einen affinitätsverstärkten Rezeptor, der ein MAGE-A4-Peptid auf HLA-A*02 erkennt; nach einer einzigen Infusion schrumpften die Tumoren (objektives Ansprechen) bei 17 von 44 Menschen mit Synovialsarkom (39 %).",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "Zytotoxische T-Zellen (Killer-T-Zellen) sind entscheidend, um infizierte oder bösartige Zellen im Körper zu beseitigen.",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "MHC-Klasse-I- und -Klasse-II-Moleküle fangen Peptidantigene ein und präsentieren sie T-Zell-Rezeptoren; über dreißig Strukturen von Rezeptoren, die an Peptid-MHC-Klasse-I gebunden sind, zeigen eine weitgehend gemeinsame Andockgeometrie.",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "Junge Erwachsene tragen in ihren naiven CD4- und CD8-T-Zellen mindestens 100 Millionen verschiedene Sequenzen der β-Kette des T-Zell-Rezeptors; diese Vielfalt entsteht im Thymus während der ersten zwei Lebensjahrzehnte.",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "Der menschliche T-Zell-Rezeptor B7 unterscheidet sich vom Rezeptor A6 in 16 der 17 Reste, die HLA-A2/Tax berühren, bindet den Komplex aber in einer ähnlichen Diagonale, gegenüber A6 nur leicht gekippt und gedreht.",
    "source": {
@@ -160,7 +216,7 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei Zellen begegnen sich",
-   "text": "Ein Rezeptor einer T-Zelle (oben) packt ein MHC-Klasse-I-Molekül einer anderen Zelle (unten). Der Rezeptor hat zwei Ketten, eine {tcr-alpha} und eine {tcr-beta}, jede mit einem variablen Teil an der Spitze und einem konstanten Teil nahe der T-Zelle. Unten hält die {groove|Furche} des MHC ein {peptide|Peptid} eines Virus, dasselbe wie im Eintrag zum MHC-Klasse-I-Molekül.",
+   "text": "Ein Rezeptor einer T-Zelle (oben) packt ein MHC-Klasse-I-Molekül einer anderen Zelle (unten). Der Rezeptor hat zwei Ketten, eine {tcr-alpha} und eine {tcr-beta}, jede mit einem variablen Teil an der Spitze und einem konstanten Teil nahe der T-Zelle. Die variablen Spitzen sind der Teil, der sich von T-Zelle zu T-Zelle unterscheidet. Unten hält die {groove|Furche} des MHC ein {peptide|Peptid} eines Virus, dasselbe wie im Eintrag zum MHC-Klasse-I-Molekül.",
    "predict": {
     "question": "Wie viele verschiedene Sorten von Rezeptoren trägt eine einzelne T-Zelle auf ihrer Oberfläche?",
     "options": [
@@ -179,7 +235,7 @@
    "view": "cut",
    "lod": 0,
    "title": "Das Peptid lesen",
-   "text": "Schnitt durch das Peptid: Die Schleifen des Rezeptors drücken sich auf die {groove|Furche}. Die beiden {cdr3|CDR3-Schleifen}, die variabelsten Teile des Rezeptors, liegen über der Mitte des {peptide|Peptids}. Die übrigen Schleifen ruhen auf den Oberseiten der beiden Helices des MHC, so liest der Rezeptor Peptid und MHC zusammen."
+   "text": "Schnitt durch das Peptid: Die Schleifen des Rezeptors drücken sich auf die {groove|Furche}. Die beiden {cdr3|CDR3-Schleifen}, die variabelsten Teile des Rezeptors, liegen über der Mitte des {peptide|Peptids}. Die übrigen Schleifen ruhen auf den Oberseiten der beiden Helices des MHC, so liest der Rezeptor Peptid und MHC zusammen. Da sie über dem Peptid liegen, sind die CDR3-Schleifen am besten dafür platziert, ein Viruspeptid von einem zelleigenen zu unterscheiden."
   },
   {
    "id": "helpers-at-the-membrane",

@@ -9,7 +9,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "Récepteur des lymphocytes T",
- "subtitle": "Comment un lymphocyte T lit un peptide que lui présente une autre cellule",
+ "subtitle": "Le récepteur qu’un lymphocyte T tueur utilise pour trouver les cellules infectées",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,31 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les virus se multiplient à l’intérieur de vos cellules. Les lymphocytes T tueurs trouvent les cellules infectées et les détruisent. Le récepteur de chaque lymphocyte T lit les fragments de protéines que les autres cellules montrent sur le CMH de classe I ; quand il correspond à un fragment de virus, le lymphocyte T tue cette cellule.",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "À eux tous, vos lymphocytes T portent au moins 100 millions de récepteurs différents. La plupart sont fabriqués dans le thymus, un organe situé dans la poitrine, pendant les vingt premières années de la vie.",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "Lors d’un essai clinique, les lymphocytes T des patients eux-mêmes ont reçu un récepteur qui lit une protéine du cancer sur HLA-A2, le CMH montré ici. Les tumeurs ont diminué chez 17 des 44 personnes atteintes de sarcome synovial, un cancer rare.",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ce récepteur et un autre, appelé A6, lisent le même peptide de virus sur le même CMH. Ils diffèrent par 16 des 17 acides aminés qui le touchent, et pourtant tous deux se posent dessus selon la même diagonale.",
   "fact": "tcr_same_diagonal"
@@ -130,6 +154,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "Dans l’essai SPEARHEAD-1, les lymphocytes T des patients eux-mêmes ont reçu un récepteur à affinité renforcée qui reconnaît un peptide de MAGE-A4 sur HLA-A*02 ; après une seule perfusion, les tumeurs ont diminué (réponse objective) chez 17 des 44 personnes atteintes de sarcome synovial (39 %).",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "Les lymphocytes T cytotoxiques (tueurs) sont essentiels pour éliminer de l’organisme les cellules infectées ou malignes.",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "Les molécules du CMH de classe I et de classe II capturent des antigènes peptidiques et les présentent aux récepteurs des lymphocytes T ; plus de trente structures de récepteurs liés à un complexe peptide-CMH de classe I montrent une géométrie d’arrimage largement commune.",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "Les jeunes adultes possèdent au moins 100 millions de séquences différentes de chaîne β du récepteur des lymphocytes T dans leurs lymphocytes T CD4 et CD8 naïfs ; cette diversité est produite dans le thymus pendant les deux premières décennies de la vie.",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "Le récepteur des lymphocytes T humain B7 diffère du récepteur A6 par 16 des 17 résidus qui touchent HLA-A2/Tax, et pourtant il se fixe au complexe selon une diagonale semblable, à peine plus incliné et tourné que A6.",
    "source": {
@@ -160,7 +216,7 @@
    "view": "side",
    "lod": 0,
    "title": "Deux cellules se rencontrent",
-   "text": "Un récepteur d’un lymphocyte T (en haut) saisit une molécule de CMH de classe I d’une autre cellule (en bas). Le récepteur a deux chaînes, une {tcr-alpha} et une {tcr-beta}, chacune avec une partie variable à son extrémité et une partie constante près du lymphocyte T. En bas, le {groove|sillon} du CMH tient un {peptide} de virus, le même que dans la fiche du CMH de classe I.",
+   "text": "Un récepteur d’un lymphocyte T (en haut) saisit une molécule de CMH de classe I d’une autre cellule (en bas). Le récepteur a deux chaînes, une {tcr-alpha} et une {tcr-beta}, chacune avec une partie variable à son extrémité et une partie constante près du lymphocyte T. Les extrémités variables sont la partie qui change d’un lymphocyte T à l’autre. En bas, le {groove|sillon} du CMH tient un {peptide} de virus, le même que dans la fiche du CMH de classe I.",
    "predict": {
     "question": "Combien de sortes de récepteurs différents un seul lymphocyte T porte-t-il à sa surface ?",
     "options": [
@@ -179,7 +235,7 @@
    "view": "cut",
    "lod": 0,
    "title": "Lire le peptide",
-   "text": "Coupe à travers le peptide : les boucles du récepteur appuient sur le {groove|sillon}. Les deux {cdr3|boucles CDR3}, les parties les plus variables du récepteur, se placent au-dessus du milieu du {peptide}. Les autres boucles reposent sur le sommet des deux hélices du CMH : le récepteur lit donc le peptide et le CMH ensemble."
+   "text": "Coupe à travers le peptide : les boucles du récepteur appuient sur le {groove|sillon}. Les deux {cdr3|boucles CDR3}, les parties les plus variables du récepteur, se placent au-dessus du milieu du {peptide}. Les autres boucles reposent sur le sommet des deux hélices du CMH : le récepteur lit donc le peptide et le CMH ensemble. Placées au-dessus du peptide, les boucles CDR3 sont les mieux situées pour distinguer un peptide de virus d’un peptide de la cellule elle-même."
   },
   {
    "id": "helpers-at-the-membrane",

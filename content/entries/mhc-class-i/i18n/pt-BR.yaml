@@ -1,5 +1,5 @@
 title: MHC de classe I
-subtitle: Exibe pedaços das proteínas de uma célula para os linfócitos T inspecionarem
+subtitle: Como uma célula mostra aos linfócitos T o que está fabricando por dentro
 habitat: Superfície de quase todas as células que têm núcleo
 wonder:
   text: 'Todo peptídeo fica preso pelas duas pontas, mas o meio dele pode apontar para cima, para baixo ou para o lado: assim cada um mostra aos linfócitos T uma face própria.'
@@ -37,7 +37,7 @@ stats:
 tour:
   a-display-stand:
     title: Um expositor
-    text: O MHC de classe I fica na superfície de quase todas as células do seu corpo. Uma longa cadeia pesada se dobra formando em cima a {groove|fenda de ligação ao peptídeo} e embaixo o {alpha3}, que numa célula viva continua até a membrana; este modelo para logo antes dela. Uma pequena parceira, a {b2m}, se encaixa ao lado do α3, sob a fenda.
+    text: O MHC de classe I fica na superfície de quase todas as células do seu corpo. Uma longa cadeia pesada se dobra formando em cima a {groove|fenda de ligação ao peptídeo} e embaixo o {alpha3}, que numa célula viva continua até a membrana; este modelo para logo antes dela. Uma pequena parceira, a {b2m}, se encaixa ao lado do α3, sob a fenda. A fenda fica no topo, voltada para fora da célula, onde um linfócito T que passe pode lê-la.
     predict:
       question: Células saudáveis, sem infecção, também têm MHC de classe I. O que ele segura nelas?
       options:
@@ -48,7 +48,15 @@ tour:
       reveal: Pedaços das próprias proteínas da célula. Dentro de cada célula, parte de cada proteína é cortada em peptídeos curtos, que são carregados no MHC de classe I; sem um peptídeo, a molécula é instável. Os linfócitos T normalmente ignoram esses peptídeos próprios. Quando um vírus toma conta de uma célula, peptídeos virais aparecem entre eles, como o deste modelo, e um linfócito T que reconheça um deles pode matar a célula infectada.
   a-peptide-in-the-groove:
     title: Um peptídeo na fenda
-    text: 'De cima: duas longas hélices margeiam a {groove}, que tem uma folha β como assoalho. Nela fica um {peptide} de nove aminoácidos, cortado de uma proteína do vírus HTLV-1. Bolsos em cada ponta da fenda prendem as duas pontas do peptídeo e algumas de suas cadeias laterais, chamadas âncoras.'
+    text: 'De cima: duas longas hélices margeiam a {groove}, que tem uma folha β como assoalho. Nela fica um {peptide} de nove aminoácidos, cortado de uma proteína do vírus HTLV-1. Bolsos em cada ponta da fenda prendem as duas pontas do peptídeo e algumas de suas cadeias laterais, chamadas âncoras. Como ela segura principalmente as pontas, uma mesma fenda pode abrigar muitos peptídeos diferentes, e assim uma célula pode mostrar pedaços de muitas das suas proteínas.'
   held-by-both-ends:
     title: Preso pelas duas pontas
     text: 'Cortado no meio da fenda: o {peptide} fica entre as duas hélices da {groove|fenda}, sobre o assoalho de folha. Suas pontas ficam encaixadas em bolsos, mas o meio sobe em direção ao topo, onde pode ser visto de fora. O receptor de um linfócito T lê esse meio exposto junto com o topo das duas hélices.'
+why:
+  lead:
+    text: Quase todas as células do seu corpo mostram o que estão fabricando por dentro. O MHC de classe I leva pedaços curtos das proteínas da célula até a superfície, onde os linfócitos T citotóxicos os inspecionam. Uma célula infectada por um vírus, ou uma célula de câncer que fabrica proteínas defeituosas, também mostra pedaços delas, e assim pode ser encontrada e destruída.
+  points:
+    transplants:
+      text: Nas pessoas, essas moléculas se chamam HLA. Os seus genes são a parte mais variável do genoma humano, com mais de 25.000 versões conhecidas; por isso, antes de um transplante, busca-se a compatibilidade de HLA entre doador e paciente.
+    hiding:
+      text: 'Alguns vírus bloqueiam essa exibição, e muitos cânceres a perdem, então os linfócitos T não conseguem vê-los. Experimentos em camundongos apontaram uma reserva: as células NK (natural killer) atacam células que mostram MHC de classe I de menos.'

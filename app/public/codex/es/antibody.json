@@ -9,7 +9,7 @@
  "id": "antibody",
  "number": 230,
  "title": "Anticuerpo",
- "subtitle": "Una proteína en forma de Y que atrapa a un microbio y lo marca para su destrucción",
+ "subtitle": "La proteína que fabrica tu cuerpo para atrapar un microbio y marcarlo para su destrucción",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cuando un microbio entra en tu cuerpo, tu sistema inmunitario fabrica anticuerpos que encajan con él. Los anticuerpos se pegan al microbio. Pueden impedir que un virus o una toxina hagan daño, y marcan el microbio para que los glóbulos blancos y otras defensas lo eliminen.",
+   "facts": [
+    "antibody_effector_functions"
+   ]
+  },
+  "points": [
+   {
+    "id": "memory",
+    "text": "Después de una infección o una vacuna, los anticuerpos contra ese microbio permanecen en tu sangre durante años. Los anticuerpos contra el sarampión tardarían, según las estimaciones, 200 años o más en reducirse a la mitad; los del tétanos se reducen a la mitad en unos 11.",
+    "facts": [
+     "antibody_lasting_immunity"
+    ]
+   },
+   {
+    "id": "variety",
+    "text": "Tu cuerpo puede fabricar, según las estimaciones, un billón o más de anticuerpos distintos, así que en principio puede responder a casi cualquier microbio, incluso a uno que nunca ha visto.",
+    "facts": [
+     "antibody_repertoire_size"
+    ]
+   },
+   {
+    "id": "from-mother",
+    "text": "Antes de nacer, un bebé recibe de su madre, a través de la placenta, anticuerpos IgG, del tipo que se ve aquí. Protegen al recién nacido mientras sus propias defensas de anticuerpos aún son débiles.",
+    "facts": [
+     "antibody_placental_transfer"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este anticuerpo es asimétrico: su tallo está inclinado respecto a sus brazos, y los dos brazos se doblan con ángulos de codo que difieren en 16°.",
   "fact": "antibody_asymmetry"
@@ -145,6 +175,38 @@
     "doi": "10.1021/bi962514+",
     "pmid": 9048542
    }
+  },
+  "antibody_effector_functions": {
+   "statement": "Los anticuerpos defienden frente a los microbios reconociendo microorganismos o células infectadas: pueden neutralizar directamente un patógeno o una toxina y, al implicar al resto del sistema inmunitario, impulsan la captación y eliminación de bacterias, virus, hongos y parásitos.",
+   "source": {
+    "citation": "Lu LL, Suscovich TJ, Fortune SM, Alter G (2018) Beyond binding: antibody effector functions in infectious diseases. Nat Rev Immunol 18:46–61.",
+    "doi": "10.1038/nri.2017.106",
+    "pmid": 29063907
+   }
+  },
+  "antibody_lasting_immunity": {
+   "statement": "Seguidos durante hasta 26 años, los niveles de anticuerpos contra virus fueron muy estables, con semividas estimadas de más de 200 años para el sarampión y las paperas; los anticuerpos contra el tétanos y la difteria disminuyeron más rápido, con semividas de unos 11 y 19 años.",
+   "source": {
+    "citation": "Amanna IJ, Carlson NE, Slifka MK (2007) Duration of humoral immunity to common viral and vaccine antigens. N Engl J Med 357:1903–1915.",
+    "doi": "10.1056/NEJMoa066092",
+    "pmid": 17989383
+   }
+  },
+  "antibody_placental_transfer": {
+   "statement": "La IgG es la única clase de anticuerpo que atraviesa la placenta humana en cantidades significativas; la IgG de la madre protege al lactante mientras su propia respuesta de anticuerpos aún es ineficaz.",
+   "source": {
+    "citation": "Palmeira P, Quinello C, Silveira-Lessa AL, Zago CA, Carneiro-Sampaio M (2012) IgG placental transfer in healthy and pathological pregnancies. Clin Dev Immunol 2012:985646.",
+    "doi": "10.1155/2012/985646",
+    "pmid": 22235228
+   }
+  },
+  "antibody_repertoire_size": {
+   "statement": "Se estima que el repertorio humano de anticuerpos vírgenes contiene al menos 10¹² anticuerpos únicos, lo que en principio permite a una persona generar una respuesta de anticuerpos frente a cualquier molécula extraña.",
+   "source": {
+    "citation": "Briney B, Inderbitzin A, Joyce C, Burton DR (2019) Commonality despite exceptional diversity in the baseline human antibody repertoire. Nature 566:393–397.",
+    "doi": "10.1038/s41586-019-0879-y",
+    "pmid": 30664748
+   }
   }
  },
  "default_view": "front",
@@ -164,14 +226,14 @@
    "view": "front",
    "lod": 0,
    "title": "Dos brazos y un tallo",
-   "text": "Un anticuerpo tiene forma de Y. Cada brazo, llamado Fab, es una {light-chains|cadena ligera} unida a la mitad superior de una {heavy-chains|cadena pesada}. Las mitades inferiores de las dos cadenas pesadas se emparejan y forman el tallo, el {fc|Fc}. En total son cuatro cadenas, dos pesadas y dos ligeras, unidas por puentes disulfuro."
+   "text": "Un anticuerpo tiene forma de Y. Cada brazo, llamado Fab, es una {light-chains|cadena ligera} unida a la mitad superior de una {heavy-chains|cadena pesada}. Las mitades inferiores de las dos cadenas pesadas se emparejan y forman el tallo, el {fc|Fc}. En total son cuatro cadenas, dos pesadas y dos ligeras, unidas por puentes disulfuro. Los brazos atrapan el blanco; el tallo es la parte que lee el resto del sistema inmunitario."
   },
   {
    "id": "tips-that-fit",
    "view": "front",
    "lod": 0,
    "title": "Puntas que encajan con un blanco",
-   "text": "Al final de cada brazo, seis {antigen-loops|bucles}, tres de cada cadena, forman un sitio de unión. Estos bucles cambian de un anticuerpo a otro, así que cada anticuerpo encaja con una forma concreta, su antígeno. Las dos puntas de un mismo anticuerpo son idénticas, de modo que puede sujetar dos copias de su antígeno a la vez.",
+   "text": "Al final de cada brazo, seis {antigen-loops|bucles}, tres de cada cadena, forman un sitio de unión. Estos bucles cambian de un anticuerpo a otro, así que cada anticuerpo encaja con una forma concreta, su antígeno. Las dos puntas de un mismo anticuerpo son idénticas, de modo que puede sujetar dos copias de su antígeno a la vez. Cambiar solo estos bucles es lo que permite a un mismo cuerpo fabricar anticuerpos para tantos microbios distintos.",
    "predict": {
     "question": "Un anticuerpo se ha enganchado a una bacteria. ¿Qué pasa después?",
     "options": [

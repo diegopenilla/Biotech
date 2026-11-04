@@ -9,7 +9,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "Komplementfaktor C3",
- "subtitle": "Ein Blutprotein, das nach einem Schnitt an Erregern haften bleibt und sie markiert",
+ "subtitle": "Ein Blutprotein, das an Erregern haften bleibt und sie markiert, damit sie gefressen werden",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Dein Blut ist auf Erreger vorbereitet, noch bevor du ihnen je begegnet bist. C3, eines seiner häufigsten Proteine, wartet dort ausgeschaltet. Erkennt das Komplementsystem einen Erreger, wird C3 geschnitten, haftet an der Oberfläche des Erregers und markiert ihn, damit weiße Blutkörperchen ihn packen und verschlingen.",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "Jedes C3, das haftet, hilft, weiteres einzuschalten: Es verbindet sich mit einem anderen Protein zu einem Enzym, das weiteres C3 schneidet, sodass sich die Markierungen auf dem Erreger schnell häufen.",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "Weltweit sind nur etwa 40 Menschen bekannt, die ganz ohne C3 geboren wurden. Sie bekommen leichter bakterielle Infektionen, besonders als kleine Kinder.",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Bei der seltenen Krankheit PNH zerstört das Komplementsystem die eigenen roten Blutkörperchen. In einer Studie brauchten 35 von 41 Patienten, die Pegcetacoplan erhielten, ein Medikament, das C3 blockiert, keine Bluttransfusionen mehr.",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dieses eine Protein faltet sich zu dreizehn Domänen und verbirgt in seinem Inneren eine reaktive chemische Bindung, doppelt vor Wasser geschützt.",
   "fact": "c3_thirteen_domains"
@@ -128,6 +158,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "Auf einer Oberfläche abgelagertes C3b verbindet sich mit Faktor B zu einer Konvertase (C3bBb), die weiteres C3 zu C3b spaltet: eine Verstärkungsschleife, die C3b auf dem Ziel anhäuft.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "Ein vollständiger C3-Mangel ist selten: Bis 2016 waren weltweit etwa 40 Fälle beschrieben. Er geht mit einer erhöhten Anfälligkeit für bakterielle Infektionen in der frühen Kindheit einher, und manche Patienten entwickeln zudem Nieren- oder lupusähnliche Erkrankungen.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "Bei der paroxysmalen nächtlichen Hämoglobinurie (PNH) zerstört das Komplementsystem die roten Blutkörperchen des Patienten. In einer Phase-3-Studie mit Patienten, die unter Eculizumab weiterhin anämisch waren, brauchten 35 von 41 Patienten (85 %) unter Pegcetacoplan, einem gegen C3 gerichteten Peptid, keine Transfusionen mehr, gegenüber 6 von 39 (15 %) unter Eculizumab.",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "Das Komplementsystem muss sofort auf Erreger reagieren, schon beim ersten Kontakt, und dabei die körpereigenen Zellen verschonen. C3, mit etwa 1,2 mg/mL eines der häufigsten Proteine im Blutplasma, ist der Punkt, an dem die Aktivierungswege zusammenlaufen; einmal geschnitten, bindet C3b kovalent an die nahe Oberfläche und markiert sie für Fresszellen.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "Natives menschliches Komplement-C3 (1641 Reste) faltet sich zu dreizehn Domänen, und ein doppelter Mechanismus verhindert die Hydrolyse seiner Thioestergruppe, die für die kovalente Anheftung von aktiviertem C3 an Zieloberflächen unerlässlich ist.",
    "source": {
@@ -158,14 +220,14 @@
    "view": "front",
    "lod": 0,
    "title": "Wartend im Blut",
-   "text": "C3 ist ein großes Protein, das ausgeschaltet durch dein Blut treibt. Seine beiden Ketten, die {beta-chain} und die {alpha-chain}, falten sich zu dreizehn Domänen. Auf einer Seite sitzt die {ted|Thioesterdomäne}, die eine reaktive Bindung in sich verbirgt. C3 ist das Protein, in dem alle Wege des Komplementsystems zusammenlaufen."
+   "text": "C3 ist ein großes Protein, das ausgeschaltet durch dein Blut treibt. Seine beiden Ketten, die {beta-chain} und die {alpha-chain}, falten sich zu dreizehn Domänen. Auf einer Seite sitzt die {ted|Thioesterdomäne}, die eine reaktive Bindung in sich verbirgt. C3 ist das Protein, in dem alle Wege des Komplementsystems zusammenlaufen. Ausgeschaltet kann es im Blut warten, ohne irgendwo haften zu bleiben."
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "Ein Schnitt schaltet es an",
-   "text": "Wird das Komplementsystem ausgelöst, schneidet ein Enzym das kleine Stück {c3a} von der α-Kette ab. C3a treibt davon und hilft, eine Entzündung anzufachen, die Schwellung und Rötung rund um eine Infektion. Der Rest, nun C3b genannt, ändert seine Form: Seine α-Kette ordnet sich um, und die {ted|Thioesterdomäne} schwenkt nach außen."
+   "text": "Wird das Komplementsystem ausgelöst, schneidet ein Enzym das kleine Stück {c3a} von der α-Kette ab. C3a treibt davon und hilft, eine Entzündung anzufachen, die Schwellung und Rötung rund um eine Infektion. Der Rest, nun C3b genannt, ändert seine Form: Seine α-Kette ordnet sich um, und die {ted|Thioesterdomäne} schwenkt nach außen, bereit, die Oberfläche zu packen, an der C3 geschnitten wurde."
   },
   {
    "id": "a-hidden-bond",

@@ -9,7 +9,7 @@
  "id": "antibody",
  "number": 230,
  "title": "Antikörper",
- "subtitle": "Ein Y-förmiges Protein, das einen Krankheitserreger packt und ihn zur Zerstörung markiert",
+ "subtitle": "Das Protein, das dein Körper herstellt, um einen Erreger zu packen und zur Zerstörung zu markieren",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Gelangt ein Erreger in deinen Körper, stellt dein Immunsystem Antikörper her, die zu ihm passen. Die Antikörper haften am Erreger. Sie können verhindern, dass ein Virus oder ein Gift Schaden anrichtet, und sie markieren den Erreger, damit weiße Blutkörperchen und andere Abwehrkräfte ihn beseitigen.",
+   "facts": [
+    "antibody_effector_functions"
+   ]
+  },
+  "points": [
+   {
+    "id": "memory",
+    "text": "Nach einer Infektion oder Impfung bleiben Antikörper gegen diesen Erreger jahrelang in deinem Blut. Bei Masern-Antikörpern würde es schätzungsweise 200 Jahre oder länger dauern, bis sie sich halbieren; Tetanus-Antikörper halbieren sich in etwa 11 Jahren.",
+    "facts": [
+     "antibody_lasting_immunity"
+    ]
+   },
+   {
+    "id": "variety",
+    "text": "Dein Körper kann schätzungsweise eine Billion oder mehr verschiedene Antikörper herstellen. Im Prinzip kann er also auf fast jeden Erreger antworten, auch auf einen, dem er nie begegnet ist.",
+    "facts": [
+     "antibody_repertoire_size"
+    ]
+   },
+   {
+    "id": "from-mother",
+    "text": "Vor der Geburt erhält ein Baby über die Plazenta IgG-Antikörper von seiner Mutter, die Art, die hier gezeigt wird. Sie schützen das Neugeborene, solange seine eigene Antikörperabwehr noch schwach ist.",
+    "facts": [
+     "antibody_placental_transfer"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dieser Antikörper ist schief: Sein Stiel steht schräg zu den Armen, und die beiden Arme knicken in Ellbogenwinkeln ab, die sich um 16° unterscheiden.",
   "fact": "antibody_asymmetry"
@@ -145,6 +175,38 @@
     "doi": "10.1021/bi962514+",
     "pmid": 9048542
    }
+  },
+  "antibody_effector_functions": {
+   "statement": "Antikörper schützen vor Erregern, indem sie Mikroben oder infizierte Zellen erkennen: Sie können einen Erreger oder ein Toxin direkt neutralisieren und treiben, indem sie das übrige Immunsystem einbinden, die Aufnahme und Beseitigung von Bakterien, Viren, Pilzen und Parasiten an.",
+   "source": {
+    "citation": "Lu LL, Suscovich TJ, Fortune SM, Alter G (2018) Beyond binding: antibody effector functions in infectious diseases. Nat Rev Immunol 18:46–61.",
+    "doi": "10.1038/nri.2017.106",
+    "pmid": 29063907
+   }
+  },
+  "antibody_lasting_immunity": {
+   "statement": "Über bis zu 26 Jahre verfolgt, blieben die Antikörperspiegel gegen Viren sehr stabil, mit geschätzten Halbwertszeiten von mehr als 200 Jahren für Masern und Mumps; Antikörper gegen Tetanus und Diphtherie nahmen schneller ab, mit Halbwertszeiten von etwa 11 und 19 Jahren.",
+   "source": {
+    "citation": "Amanna IJ, Carlson NE, Slifka MK (2007) Duration of humoral immunity to common viral and vaccine antigens. N Engl J Med 357:1903–1915.",
+    "doi": "10.1056/NEJMoa066092",
+    "pmid": 17989383
+   }
+  },
+  "antibody_placental_transfer": {
+   "statement": "IgG ist die einzige Antikörperklasse, die in nennenswerter Menge die menschliche Plazenta passiert; das IgG der Mutter schützt den Säugling, solange seine eigene Antikörperantwort noch unzureichend ist.",
+   "source": {
+    "citation": "Palmeira P, Quinello C, Silveira-Lessa AL, Zago CA, Carneiro-Sampaio M (2012) IgG placental transfer in healthy and pathological pregnancies. Clin Dev Immunol 2012:985646.",
+    "doi": "10.1155/2012/985646",
+    "pmid": 22235228
+   }
+  },
+  "antibody_repertoire_size": {
+   "statement": "Das naive menschliche Antikörperrepertoire umfasst schätzungsweise mindestens 10¹² verschiedene Antikörper; im Prinzip kann ein Mensch damit gegen jedes fremde Molekül eine Antikörperantwort bilden.",
+   "source": {
+    "citation": "Briney B, Inderbitzin A, Joyce C, Burton DR (2019) Commonality despite exceptional diversity in the baseline human antibody repertoire. Nature 566:393–397.",
+    "doi": "10.1038/s41586-019-0879-y",
+    "pmid": 30664748
+   }
   }
  },
  "default_view": "front",
@@ -164,14 +226,14 @@
    "view": "front",
    "lod": 0,
    "title": "Zwei Arme und ein Stiel",
-   "text": "Ein Antikörper hat die Form eines Y. Jeder Arm, Fab genannt, besteht aus einer {light-chains|leichten Kette}, die mit der oberen Hälfte einer {heavy-chains|schweren Kette} gepaart ist. Die unteren Hälften beider schweren Ketten lagern sich zum Stiel zusammen, dem {fc|Fc-Teil}. Insgesamt sind es vier Ketten, zwei schwere und zwei leichte, verbunden durch Disulfidbrücken."
+   "text": "Ein Antikörper hat die Form eines Y. Jeder Arm, Fab genannt, besteht aus einer {light-chains|leichten Kette}, die mit der oberen Hälfte einer {heavy-chains|schweren Kette} gepaart ist. Die unteren Hälften beider schweren Ketten lagern sich zum Stiel zusammen, dem {fc|Fc-Teil}. Insgesamt sind es vier Ketten, zwei schwere und zwei leichte, verbunden durch Disulfidbrücken. Die Arme fangen das Ziel; den Stiel liest der Rest des Immunsystems."
   },
   {
    "id": "tips-that-fit",
    "view": "front",
    "lod": 0,
    "title": "Spitzen, die zu einem Ziel passen",
-   "text": "Am Ende jedes Arms bilden sechs {antigen-loops|Schleifen}, drei von jeder Kette, eine Bindestelle. Diese Schleifen sind von Antikörper zu Antikörper verschieden, deshalb passt jeder Antikörper zu einer bestimmten Form, seinem Antigen. Die beiden Spitzen eines Antikörpers sind gleich, er kann also zwei Exemplare seines Antigens zugleich festhalten.",
+   "text": "Am Ende jedes Arms bilden sechs {antigen-loops|Schleifen}, drei von jeder Kette, eine Bindestelle. Diese Schleifen sind von Antikörper zu Antikörper verschieden, deshalb passt jeder Antikörper zu einer bestimmten Form, seinem Antigen. Die beiden Spitzen eines Antikörpers sind gleich, er kann also zwei Exemplare seines Antigens zugleich festhalten. Dass sich nur diese Schleifen ändern, macht es möglich, dass ein Körper Antikörper gegen so viele verschiedene Erreger herstellt.",
    "predict": {
     "question": "Ein Antikörper hat sich an ein Bakterium geheftet. Was passiert als Nächstes?",
     "options": [
