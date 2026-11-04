@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.proofreading.text",
+   "why.points.when-it-fails.text",
+   "why.points.antibiotic.text",
    "wonder.text",
    "types.translation.label",
    "types.nucleic-acid.label",
@@ -46,6 +50,11 @@
    "tour.trust.predict.options.3",
    "tour.trust.predict.reveal",
    "facts.glnrs_crystals_work.statement",
+   "facts.trna_synthetase_matching.statement",
+   "facts.trna_synthetase_mupirocin.statement",
+   "facts.trna_synthetase_proofreading.statement",
+   "facts.trna_synthetase_ribosome_trusts.statement",
+   "facts.trna_synthetase_sticky_mice.statement",
    "related.trna.title",
    "related.ribosome.title"
   ]
@@ -53,7 +62,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "⦃Ámíñóáçýl-ţŔÑÁ šýñţhéţášé~~~~~~~~~~⦄",
- "subtitle": "⦃Ţhé éñzýmé ţháţ lóádš éáçh ţŔÑÁ wíţh íţš ámíñó áçíd~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ ápplíéš ţhé géñéţíç çódé, lóádíñg éáçh ţŔÑÁ wíţh íţš ámíñó áçíd~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "translation",
@@ -64,7 +73,39 @@
    "label": "⦃Ñúçléíç áçíd~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Á ţŔÑÁ páíŕš wíţh á çódóñ, búţ íţ çáññóţ lóád íţš ówñ ámíñó áçíd. Ţháţ máţçh íš mádé bý éñzýméš çálléd ámíñóáçýl-ţŔÑÁ šýñţhéţášéš: éáçh óñé ŕéçógñíšéš íţš ówñ ţŔÑÁš áñd áţţáçhéš ţhé ŕíghţ ámíñó áçíd. Ţhé ŕíbóšómé ţŕúšţš wháţ íţ íš gívéñ, šó ţhíš íš whéŕé ţhé géñéţíç çódé íš ŕéállý ápplíéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "⦃Šómé ámíñó áçídš lóók álmóšţ álíké. Ţhé šýñţhéţášé fóŕ íšóléúçíñé šóméţíméš píçkš úp ţhé šímíláŕ válíñé bý míšţáké, ţhéñ bŕéákš íţ dówñ íñšţéád óf lóádíñg íţ: á pŕóófŕéádíñg šţép.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "⦃Whéñ pŕóófŕéádíñg fáílš, íţ šhówš. Míçé whóšé šýñţhéţášé fóŕ áláñíñé pŕóófŕéádš póóŕlý búíld wŕóñg ámíñó áçídš íñţó pŕóţéíñš; míšfóldéd pŕóţéíñš pílé úp íñ ţhéíŕ bŕáíñ çéllš, ţhé çéllš díé, áñd ţhé míçé wálk úñšţéádílý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "⦃Múpíŕóçíñ, áñ áñţíbíóţíç úšéd óñ ţhé škíñ áñd íñšídé ţhé ñóšé, blóçkš ţhé báçţéŕíál šýñţhéţášé fóŕ íšóléúçíñé, šó ţhé báçţéŕíá šţóp mákíñg pŕóţéíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Çŕýšţálš óf ţhíš éñzýmé áñd íţš ţŔÑÁ šţíll wóŕk: šóákéd íñ glúţámíñé, ţhéý šplíţ ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "glnrs_crystals_work"
@@ -168,6 +209,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "⦃Ámíñóáçýl-ţŔÑÁ šýñţhéţášéš máţçh éáçh ámíñó áçíd wíţh ţhé ţŔÑÁš ţháţ çáŕŕý ţhé çóŕŕéšpóñdíñg áñţíçódóñ, bý áţţáçhíñg íţ díŕéçţlý; íñ šévéŕál çášéš pŕóófŕéádíñg áñd édíţíñg áŕé álšó éššéñţíál. Ţhíš šţép déţéŕmíñéš hów ţhé géñéţíç çódé íš íñţéŕpŕéţéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "⦃Múpíŕóçíñ (pšéúdómóñíç áçíd) íñhíbíţš báçţéŕíál pŕóţéíñ šýñţhéšíš bý bíñdíñg íšóléúçýl-ţŔÑÁ šýñţhéţášé; íţ íš pŕéšçŕíbéd ágáíñšţ Šţáphýlóçóççúš áúŕéúš škíñ íñféçţíóñš áñd ţó çléáŕ MŔŠÁ fŕóm ţhé ñóšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "⦃É. çólí íšóléúçýl-ţŔÑÁ šýñţhéţášé álšó áçţíváţéš válíñé, búţ whéñ íţš ţŔÑÁ íš áddéd ţhé bóúñd válýl-ádéñýláţé íš bŕókéñ dówñ (hýdŕólýšéd) íñšţéád óf béíñg páššéd óñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "⦃Çýšţéíñé áţţáçhéd ţó íţš ţŔÑÁ wáš çhémíçállý çóñvéŕţéd ţó áláñíñé; ţhé pŕóţéíñ-mákíñg šýšţém ţhéñ púţ áláñíñé whéŕé çýšţéíñé bélóñgéd, šhówíñg ţháţ ţhé çódóñ íš ŕéád bý ţhé ţŔÑÁ, ñóţ bý ţhé ámíñó áçíd íţ çáŕŕíéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "⦃Ţhé móúšé 'šţíçký' múţáţíóñ wéákéñš ţhé pŕóófŕéádíñg (édíţíñg) dómáíñ óf áláñýl-ţŔÑÁ šýñţhéţášé; ţhé ŕéšúlţíñg lów lévélš óf wŕóñglý lóádéd ţŔÑÁš çáúšé míšfóldéd pŕóţéíñš ţó búíld úp íñ ñéúŕóñš, wíţh lóšš óf çéŕébélláŕ Púŕkíñjé çéllš áñd áţáxíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -191,7 +272,7 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Áñ éñzýmé álóñg ţhé L~~~~~~~~~⦄",
-   "text": "⦃Ţhíš šýñţhéţášé lóádš ţŔÑÁš wíţh ţhé ámíñó áçíd glúţámíñé. Íţ líéš álóñg ţhé íñšídé óf ţhé L-šhápéd {trna}: íţš {anticodon-binding-domain} hóldš ţhé {anticodon} áţ ţhé bóţţóm, áñd íţš {catalytic-domain} hóldš ţhé {cca-end} áţ ţhé ţóp, móŕé ţháñ 5 ñm áwáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhíš šýñţhéţášé lóádš ţŔÑÁš wíţh ţhé ámíñó áçíd glúţámíñé. Íţ líéš álóñg ţhé íñšídé óf ţhé L-šhápéd {trna}: íţš {anticodon-binding-domain} hóldš ţhé {anticodon} áţ ţhé bóţţóm, áñd íţš {catalytic-domain} hóldš ţhé {cca-end} áţ ţhé ţóp, móŕé ţháñ 5 ñm áwáý. Gŕíppíñg bóţh éñdš léţš íţ çhéçk ţháţ íţ háš ţhé ŕíghţ ţŔÑÁ béfóŕé lóádíñg íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "reading-the-anticodon",

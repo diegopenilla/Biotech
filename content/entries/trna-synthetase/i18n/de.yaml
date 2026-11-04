@@ -1,5 +1,5 @@
 title: Aminoacyl-tRNA-Synthetase
-subtitle: Das Enzym, das jede tRNA mit ihrer Aminosäure belädt
+subtitle: Das Enzym, das den genetischen Code anwendet und jede tRNA mit ihrer Aminosäure belädt
 habitat: Cytoplasma · diese aus dem Bakterium E. coli
 wonder:
   text: 'Kristalle dieses Enzyms mit seiner tRNA arbeiten weiter: In Glutamin getaucht, spalten sie ATP.'
@@ -42,7 +42,7 @@ stats:
 tour:
   along-the-l:
     title: Ein Enzym entlang des L
-    text: 'Diese Synthetase belädt tRNAs mit der Aminosäure Glutamin. Sie liegt an der Innenseite der L-förmigen {trna|tRNA}: Ihre {anticodon-binding-domain} hält unten das {anticodon}, ihre {catalytic-domain} oben das {cca-end}, mehr als 5 nm entfernt.'
+    text: 'Diese Synthetase belädt tRNAs mit der Aminosäure Glutamin. Sie liegt an der Innenseite der L-förmigen {trna|tRNA}: Ihre {anticodon-binding-domain} hält unten das {anticodon}, ihre {catalytic-domain} oben das {cca-end}, mehr als 5 nm entfernt. Weil es beide Enden hält, kann es prüfen, ob es die richtige tRNA hat, bevor es sie belädt.'
   reading-the-anticodon:
     title: Das Anticodon lesen
     text: Das Enzym paart sich nicht mit dem Anticodon, wie es ein Codon täte. Es spreizt die drei Basen des {anticodon|Anticodons}, C, U und G, auseinander und steckt jede in eine eigene Tasche der {anticodon-binding-domain|Anticodon-bindenden Domäne}. Zusammen mit weiteren Kontakten am Akzeptorstamm erkennt es so die tRNAs für Glutamin unter allen anderen in der Zelle.
@@ -60,3 +60,13 @@ tour:
       - Sie selbst gegen Glutamin austauschen
       - Die Herstellung des Proteins abbrechen
       reveal: 'Sie einbauen. Das Ribosom prüft, ob sich das Anticodon mit dem Codon paart, nicht, welche Aminosäure die tRNA trägt. Ein klassisches Experiment von 1962 zeigte das: Eine tRNA für Cystein, deren Aminosäure chemisch in Alanin umgewandelt worden war, setzte Alanin dort ein, wo Cystein hingehörte. Der genetische Code wird also hier angewendet, von den Synthetasen.'
+why:
+  lead:
+    text: 'Eine tRNA paart sich mit einem Codon, kann sich aber nicht selbst mit ihrer Aminosäure beladen. Das übernehmen Enzyme namens Aminoacyl-tRNA-Synthetasen: Jede erkennt ihre eigenen tRNAs und hängt die richtige Aminosäure an. Das Ribosom vertraut dem, was es bekommt; hier wird der genetische Code also wirklich angewendet.'
+  points:
+    proofreading:
+      text: 'Manche Aminosäuren sehen sich sehr ähnlich. Die Synthetase für Isoleucin greift manchmal versehentlich das ähnliche Valin, baut es dann aber ab, statt es zu laden: ein Korrekturschritt.'
+    when-it-fails:
+      text: Wenn die Korrektur versagt, merkt man es. Mäuse, deren Synthetase für Alanin schlecht korrigiert, bauen falsche Aminosäuren in Proteine ein; falsch gefaltete Proteine häufen sich in ihren Gehirnzellen, die Zellen sterben, und die Mäuse laufen unsicher.
+    antibiotic:
+      text: Mupirocin, ein Antibiotikum für die Haut und das Naseninnere, blockiert die bakterielle Synthetase für Isoleucin, sodass die Bakterien keine Proteine mehr herstellen.

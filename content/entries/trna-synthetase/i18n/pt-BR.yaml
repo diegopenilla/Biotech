@@ -1,5 +1,5 @@
 title: Aminoacil-RNAt sintetase
-subtitle: A enzima que carrega cada RNAt com seu aminoácido
+subtitle: A enzima que aplica o código genético, carregando cada RNAt com o seu aminoácido
 habitat: Citoplasma · esta, da bactéria E. coli
 wonder:
   text: 'Os cristais desta enzima com seu RNAt continuam funcionando: mergulhados em glutamina, eles quebram ATP.'
@@ -42,7 +42,7 @@ stats:
 tour:
   along-the-l:
     title: Uma enzima ao longo do L
-    text: 'Esta sintetase carrega RNAt com o aminoácido glutamina. Ela se estende pelo lado de dentro do L formado pelo {trna}: seu {anticodon-binding-domain} segura o {anticodon} embaixo, e seu {catalytic-domain} segura a {cca-end} em cima, a mais de 5 nm de distância.'
+    text: 'Esta sintetase carrega RNAt com o aminoácido glutamina. Ela se estende pelo lado de dentro do L formado pelo {trna}: seu {anticodon-binding-domain} segura o {anticodon} embaixo, e seu {catalytic-domain} segura a {cca-end} em cima, a mais de 5 nm de distância. Segurar as duas pontas permite que ela confira se tem o RNAt certo antes de carregá-lo.'
   reading-the-anticodon:
     title: Lendo o anticódon
     text: A enzima não pareia com o anticódon como um códon faria. Ela afasta as três bases do {anticodon}, C, U e G, e encaixa cada uma em seu próprio bolso no {anticodon-binding-domain}. Com outros contatos no braço aceptor, é assim que ela distingue os RNAt da glutamina de todos os outros da célula.
@@ -60,3 +60,13 @@ tour:
       - Trocaria o aminoácido por glutamina ele mesmo
       - Pararia de fazer a proteína
       reveal: 'Colocaria na proteína. O ribossomo confere se o anticódon pareia com o códon, não qual aminoácido o RNAt carrega. Um experimento clássico de 1962 mostrou isso: um RNAt da cisteína cujo aminoácido tinha sido transformado quimicamente em alanina colocou alanina onde deveria haver cisteína. O código genético é aplicado de verdade aqui, pelas sintetases.'
+why:
+  lead:
+    text: 'Um RNAt pareia com um códon, mas não consegue carregar o próprio aminoácido. Essa correspondência é feita por enzimas chamadas aminoacil-RNAt sintetases: cada uma reconhece os seus RNAt e liga a eles o aminoácido certo. O ribossomo confia no que recebe, então é aqui que o código genético é realmente aplicado.'
+  points:
+    proofreading:
+      text: 'Alguns aminoácidos são quase iguais. A sintetase da isoleucina às vezes pega por engano a valina, muito parecida, e depois a destrói em vez de carregá-la: uma etapa de revisão.'
+    when-it-fails:
+      text: Quando a revisão falha, dá para ver. Camundongos cuja sintetase da alanina revisa mal colocam aminoácidos errados nas proteínas; proteínas mal dobradas se acumulam nas células do cérebro, essas células morrem e os camundongos andam cambaleando.
+    antibiotic:
+      text: A mupirocina, um antibiótico usado na pele e dentro do nariz, bloqueia a sintetase bacteriana da isoleucina, e assim as bactérias param de fazer proteínas.

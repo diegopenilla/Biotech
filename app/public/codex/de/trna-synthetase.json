@@ -9,7 +9,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "Aminoacyl-tRNA-Synthetase",
- "subtitle": "Das Enzym, das jede tRNA mit ihrer Aminosäure belädt",
+ "subtitle": "Das Enzym, das den genetischen Code anwendet und jede tRNA mit ihrer Aminosäure belädt",
  "types": [
   {
    "id": "translation",
@@ -20,7 +20,39 @@
    "label": "Nukleinsäure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Eine tRNA paart sich mit einem Codon, kann sich aber nicht selbst mit ihrer Aminosäure beladen. Das übernehmen Enzyme namens Aminoacyl-tRNA-Synthetasen: Jede erkennt ihre eigenen tRNAs und hängt die richtige Aminosäure an. Das Ribosom vertraut dem, was es bekommt; hier wird der genetische Code also wirklich angewendet.",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "Manche Aminosäuren sehen sich sehr ähnlich. Die Synthetase für Isoleucin greift manchmal versehentlich das ähnliche Valin, baut es dann aber ab, statt es zu laden: ein Korrekturschritt.",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "Wenn die Korrektur versagt, merkt man es. Mäuse, deren Synthetase für Alanin schlecht korrigiert, bauen falsche Aminosäuren in Proteine ein; falsch gefaltete Proteine häufen sich in ihren Gehirnzellen, die Zellen sterben, und die Mäuse laufen unsicher.",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "Mupirocin, ein Antibiotikum für die Haut und das Naseninnere, blockiert die bakterielle Synthetase für Isoleucin, sodass die Bakterien keine Proteine mehr herstellen.",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Kristalle dieses Enzyms mit seiner tRNA arbeiten weiter: In Glutamin getaucht, spalten sie ATP.",
   "fact": "glnrs_crystals_work"
@@ -124,6 +156,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "Aminoacyl-tRNA-Synthetasen ordnen jede Aminosäure den tRNAs mit dem passenden Anticodon zu, indem sie sie direkt anhängen; in mehreren Fällen sind zusätzlich Korrekturlesen und Editing unerlässlich. Dieser Schritt bestimmt, wie der genetische Code übersetzt wird.",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "Mupirocin (Pseudomonsäure) hemmt die bakterielle Proteinsynthese, indem es an die Isoleucyl-tRNA-Synthetase bindet; es wird gegen Hautinfektionen mit Staphylococcus aureus verschrieben und um MRSA aus der Nase zu entfernen.",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "Die Isoleucyl-tRNA-Synthetase von E. coli aktiviert auch Valin; gibt man aber ihre tRNA hinzu, wird das gebundene Valyl-Adenylat abgebaut (hydrolysiert), statt übertragen zu werden.",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "An seine tRNA gebundenes Cystein wurde chemisch in Alanin umgewandelt; das proteinbildende System baute daraufhin Alanin dort ein, wo Cystein hingehörte. Das zeigte, dass das Codon von der tRNA gelesen wird, nicht von der Aminosäure, die sie trägt.",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "Die Mausmutation „sticky“ schwächt die Korrekturdomäne (Editing-Domäne) der Alanyl-tRNA-Synthetase; die daraus folgenden geringen Mengen falsch beladener tRNAs führen dazu, dass sich falsch gefaltete Proteine in Nervenzellen anhäufen, mit Verlust von Purkinje-Zellen im Kleinhirn und Ataxie.",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -147,7 +219,7 @@
    "view": "front",
    "lod": 0,
    "title": "Ein Enzym entlang des L",
-   "text": "Diese Synthetase belädt tRNAs mit der Aminosäure Glutamin. Sie liegt an der Innenseite der L-förmigen {trna|tRNA}: Ihre {anticodon-binding-domain} hält unten das {anticodon}, ihre {catalytic-domain} oben das {cca-end}, mehr als 5 nm entfernt."
+   "text": "Diese Synthetase belädt tRNAs mit der Aminosäure Glutamin. Sie liegt an der Innenseite der L-förmigen {trna|tRNA}: Ihre {anticodon-binding-domain} hält unten das {anticodon}, ihre {catalytic-domain} oben das {cca-end}, mehr als 5 nm entfernt. Weil es beide Enden hält, kann es prüfen, ob es die richtige tRNA hat, bevor es sie belädt."
   },
   {
    "id": "reading-the-anticodon",

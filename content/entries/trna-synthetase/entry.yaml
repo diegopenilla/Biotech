@@ -3,7 +3,36 @@
 
 id: trna-synthetase
 title: "Aminoacyl-tRNA synthetase"
-subtitle: "The enzyme that loads each tRNA with its amino acid"
+subtitle: "The enzyme that applies the genetic code, loading each tRNA with its amino acid"
+why:
+  lead:
+    text: >-
+      A tRNA pairs with a codon, but it cannot load its own amino acid. That
+      match is made by enzymes called aminoacyl-tRNA synthetases: each one
+      recognises its own tRNAs and attaches the right amino acid. The ribosome
+      trusts what it is given, so this is where the genetic code is really
+      applied.
+    facts: [trna_synthetase_matching, trna_synthetase_ribosome_trusts]
+  points:
+    - id: proofreading
+      text: >-
+        Some amino acids look almost alike. The synthetase for isoleucine
+        sometimes picks up the similar valine by mistake, then breaks it down
+        instead of loading it: a proofreading step.
+      facts: [trna_synthetase_proofreading, trna_synthetase_matching]
+    - id: when-it-fails
+      text: >-
+        When proofreading fails, it shows. Mice whose synthetase for alanine
+        proofreads poorly build wrong amino acids into proteins; misfolded
+        proteins pile up in their brain cells, the cells die, and the mice
+        walk unsteadily.
+      facts: [trna_synthetase_sticky_mice]
+    - id: antibiotic
+      text: >-
+        Mupirocin, an antibiotic used on the skin and inside the nose, blocks
+        the bacterial synthetase for isoleucine, so the bacteria stop making
+        proteins.
+      facts: [trna_synthetase_mupirocin]
 types: [translation, nucleic-acid]
 wonder:
   text: "Crystals of this enzyme and its tRNA still work: soaked in glutamine, they split ATP."
@@ -37,7 +66,8 @@ tour:
       This synthetase loads tRNAs with the amino acid glutamine. It lies along
       the inside of the L-shaped {trna}: its {anticodon-binding-domain} holds
       the {anticodon} at the bottom, and its {catalytic-domain} holds the
-      {cca-end} at the top, more than 5 nm away.
+      {cca-end} at the top, more than 5 nm away. Gripping both ends lets it
+      check that it has the right tRNA before loading it.
   - id: reading-the-anticodon
     view: back
     lod: 0

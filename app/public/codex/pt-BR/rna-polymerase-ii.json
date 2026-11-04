@@ -9,7 +9,7 @@
  "id": "rna-polymerase-ii",
  "number": 54,
  "title": "RNA polimerase II",
- "subtitle": "A enzima que copia genes em RNA mensageiro",
+ "subtitle": "A enzima que copia os seus genes em mensagens para fazer proteínas",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Transcrição"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Um gene não consegue construir uma proteína direto do DNA. Primeiro, a RNA polimerase II o copia em RNA mensageiro (RNAm), uma cópia de trabalho que os ribossomos conseguem ler. Nas suas células, e em toda célula com núcleo, ela produz o RNAm de cada gene que codifica uma proteína.",
+   "facts": [
+    "rna_polymerase_ii_mrna"
+   ]
+  },
+  "points": [
+   {
+    "id": "death-cap",
+    "text": "O cogumelo chapéu-da-morte contém α-amanitina, um veneno que bloqueia essa enzima. Sem RNAm novo, as células ficam sem proteínas e morrem; o fígado é o mais atingido. Esse cogumelo causa a maioria das intoxicações fatais por cogumelos.",
+    "facts": [
+     "rna_polymerase_ii_amanitin",
+     "rna_polymerase_ii_death_cap"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roger Kornberg ganhou o Prêmio Nobel de Química de 2006 por seus estudos sobre como as células com núcleo copiam seus genes. Sua equipe também flagrou essa enzima com a α-amanitina ligada, mostrando onde o veneno se encaixa.",
+    "facts": [
+     "rna_polymerase_ii_nobel_2006",
+     "rna_polymerase_ii_amanitin_structure"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "A enzima de vaca mostrada aqui difere da sua em apenas sete dos seus aminoácidos.",
   "fact": "polymerase_ii_bovine_human"
@@ -167,6 +192,45 @@
     "doi": "10.1038/nature16482",
     "pmid": 26789250
    }
+  },
+  "rna_polymerase_ii_amanitin": {
+   "statement": "A α-amanitina, uma toxina do cogumelo Amanita phalloides, inibe fortemente a RNA polimerase II (de ouriço-do-mar, fígado de rato e timo de bezerro), mas não as polimerases I e III.",
+   "source": {
+    "citation": "Lindell TJ, Weinberg F, Morris PW, Roeder RG, Rutter WJ (1970) Specific inhibition of nuclear RNA polymerase II by α-amanitin. Science 170:447–449.",
+    "doi": "10.1126/science.170.3956.447",
+    "pmid": 4918258
+   }
+  },
+  "rna_polymerase_ii_amanitin_structure": {
+   "statement": "O grupo de Kornberg determinou a estrutura por raios X da RNA polimerase II com α-amanitina ligada, que mostra a provável base da sua inibição.",
+   "source": {
+    "citation": "Bushnell DA, Cramer P, Kornberg RD (2002) Structural basis of transcription: α-amanitin–RNA polymerase II cocrystal at 2.8 Å resolution. Proc Natl Acad Sci USA 99:1218–1222.",
+    "doi": "10.1073/pnas.251664698",
+    "pmid": 11805306
+   }
+  },
+  "rna_polymerase_ii_death_cap": {
+   "statement": "O chapéu-da-morte, Amanita phalloides, está envolvido na maioria das intoxicações humanas fatais por cogumelos no mundo. Sua α-amanitina inibe a RNA polimerase II, causando falta de proteínas e morte celular; o fígado é o principal órgão afetado.",
+   "source": {
+    "citation": "Garcia J, Costa VM, Carvalho A, Baptista P, de Pinho PG, de Lourdes Bastos M, Carvalho F (2015) Amanita phalloides poisoning: mechanisms of toxicity and treatment. Food Chem Toxicol 86:41–55.",
+    "doi": "10.1016/j.fct.2015.09.008",
+    "pmid": 26375431
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "A RNA polimerase II produz o RNA mensageiro ao transcrever os genes codificadores de proteínas de todas as células eucarióticas.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "rna_polymerase_ii_nobel_2006": {
+   "statement": "O Prêmio Nobel de Química de 2006 foi concedido a Roger D. Kornberg por seus estudos da base molecular da transcrição em eucariotos.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2006. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2006/summary/"
+   }
   }
  },
  "default_view": "front",
@@ -190,7 +254,7 @@
    "view": "front",
    "lod": 0,
    "title": "Doze subunidades",
-   "text": "As duas maiores das suas doze subunidades, a {rpb1} e a {rpb2}, formam uma fenda profunda entre elas. A {stalk} se projeta para um lado, e as {small-subunits} mantêm a base unida."
+   "text": "As duas maiores das suas doze subunidades, a {rpb1} e a {rpb2}, formam uma fenda profunda entre elas. A {stalk} se projeta para um lado, e as {small-subunits} mantêm a base unida. É nessa fenda que o DNA de um gene fica preso enquanto é copiado."
   },
   {
    "id": "dna-in-the-cleft",
@@ -204,7 +268,7 @@
    "view": "cutaway",
    "lod": 0,
    "title": "Lendo a fita molde",
-   "text": "Cortada ao longo do DNA: a dupla hélice entra pela esquerda e se abre numa bolha. A {template-strand} faz uma curva fechada para dentro do sítio ativo, onde o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna}. O RNA fica pareado com a fita molde por cerca de nove bases e depois se solta; atrás da enzima, o DNA volta a se fechar.",
+   "text": "Cortada ao longo do DNA: a dupla hélice entra pela esquerda e se abre numa bolha. A {template-strand} faz uma curva fechada para dentro do sítio ativo, onde o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna}. O RNA fica pareado com a fita molde por cerca de nove bases e depois se solta como uma fita única, o começo de um novo RNAm; atrás da enzima, o DNA volta a se fechar.",
    "predict": {
     "question": "Qual fita de DNA a RNA polimerase lê para construir o RNA?",
     "options": [

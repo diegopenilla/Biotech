@@ -9,7 +9,7 @@
  "id": "rna-polymerase-ii",
  "number": 54,
  "title": "RNA-Polymerase II",
- "subtitle": "Das Enzym, das Gene in mRNA umschreibt",
+ "subtitle": "Das Enzym, das deine Gene in Botschaften für den Bau von Proteinen kopiert",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Transkription"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Ein Gen kann kein Protein direkt aus der DNA bauen. Zuerst kopiert die RNA-Polymerase II es in Boten-RNA (mRNA), eine Arbeitskopie, die Ribosomen lesen können. In deinen Zellen und in jeder anderen Zelle mit Zellkern stellt sie die mRNA für jedes Gen her, das ein Protein codiert.",
+   "facts": [
+    "rna_polymerase_ii_mrna"
+   ]
+  },
+  "points": [
+   {
+    "id": "death-cap",
+    "text": "Der Grüne Knollenblätterpilz enthält α-Amanitin, ein Gift, das dieses Enzym blockiert. Ohne neue mRNA fehlen den Zellen Proteine, und sie sterben; am stärksten trifft es die Leber. Dieser Pilz verursacht die meisten tödlichen Pilzvergiftungen.",
+    "facts": [
+     "rna_polymerase_ii_amanitin",
+     "rna_polymerase_ii_death_cap"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roger Kornberg erhielt den Nobelpreis für Chemie 2006 für seine Studien darüber, wie Zellen mit Zellkern ihre Gene kopieren. Sein Team hielt dieses Enzym auch mit gebundenem α-Amanitin fest und zeigte, wo das Gift sitzt.",
+    "facts": [
+     "rna_polymerase_ii_nobel_2006",
+     "rna_polymerase_ii_amanitin_structure"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Das hier gezeigte Rinderenzym unterscheidet sich von deinem nur in sieben seiner Aminosäuren.",
   "fact": "polymerase_ii_bovine_human"
@@ -167,6 +192,45 @@
     "doi": "10.1038/nature16482",
     "pmid": 26789250
    }
+  },
+  "rna_polymerase_ii_amanitin": {
+   "statement": "α-Amanitin, ein Gift aus dem Pilz Amanita phalloides, hemmt die RNA-Polymerase II (aus Seeigel, Rattenleber und Kalbsthymus) stark, die Polymerasen I und III dagegen nicht.",
+   "source": {
+    "citation": "Lindell TJ, Weinberg F, Morris PW, Roeder RG, Rutter WJ (1970) Specific inhibition of nuclear RNA polymerase II by α-amanitin. Science 170:447–449.",
+    "doi": "10.1126/science.170.3956.447",
+    "pmid": 4918258
+   }
+  },
+  "rna_polymerase_ii_amanitin_structure": {
+   "statement": "Kornbergs Gruppe bestimmte die Röntgenstruktur der RNA-Polymerase II mit gebundenem α-Amanitin, die die wahrscheinliche Grundlage der Hemmung zeigt.",
+   "source": {
+    "citation": "Bushnell DA, Cramer P, Kornberg RD (2002) Structural basis of transcription: α-amanitin–RNA polymerase II cocrystal at 2.8 Å resolution. Proc Natl Acad Sci USA 99:1218–1222.",
+    "doi": "10.1073/pnas.251664698",
+    "pmid": 11805306
+   }
+  },
+  "rna_polymerase_ii_death_cap": {
+   "statement": "Der Grüne Knollenblätterpilz, Amanita phalloides, ist weltweit an den meisten tödlichen Pilzvergiftungen beim Menschen beteiligt. Sein α-Amanitin hemmt die RNA-Polymerase II, was zu Proteinmangel und Zelltod führt; am stärksten geschädigt wird die Leber.",
+   "source": {
+    "citation": "Garcia J, Costa VM, Carvalho A, Baptista P, de Pinho PG, de Lourdes Bastos M, Carvalho F (2015) Amanita phalloides poisoning: mechanisms of toxicity and treatment. Food Chem Toxicol 86:41–55.",
+    "doi": "10.1016/j.fct.2015.09.008",
+    "pmid": 26375431
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "Die RNA-Polymerase II stellt Boten-RNA her, wenn sie die proteincodierenden Gene aller eukaryotischen Zellen transkribiert.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "rna_polymerase_ii_nobel_2006": {
+   "statement": "Der Nobelpreis für Chemie 2006 ging an Roger D. Kornberg für seine Studien zu den molekularen Grundlagen der Transkription bei Eukaryoten.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2006. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2006/summary/"
+   }
   }
  },
  "default_view": "front",
@@ -190,7 +254,7 @@
    "view": "front",
    "lod": 0,
    "title": "Zwölf Untereinheiten",
-   "text": "Die beiden größten ihrer zwölf Untereinheiten, die {rpb1} und die {rpb2}, bilden zwischen sich einen tiefen Spalt. Der {stalk} ragt zur Seite heraus, und die {small-subunits|kleineren Untereinheiten} halten die Basis zusammen."
+   "text": "Die beiden größten ihrer zwölf Untereinheiten, die {rpb1} und die {rpb2}, bilden zwischen sich einen tiefen Spalt. Der {stalk} ragt zur Seite heraus, und die {small-subunits|kleineren Untereinheiten} halten die Basis zusammen. In dieser Spalte wird die DNA eines Gens festgehalten, während sie kopiert wird."
   },
   {
    "id": "dna-in-the-cleft",
@@ -204,7 +268,7 @@
    "view": "cutaway",
    "lod": 0,
    "title": "Den Matrizenstrang ablesen",
-   "text": "Entlang der DNA aufgeschnitten: Die Doppelhelix tritt links ein und öffnet sich zu einer Blase. Der {template-strand} biegt scharf ins aktive Zentrum ab, wo das {magnesium} hilft, jedes neue Nukleotid an das {rna} zu hängen. Die RNA bleibt etwa neun Basen lang mit der Matrize gepaart und löst sich dann ab; hinter dem Enzym schließt sich die DNA wieder.",
+   "text": "Entlang der DNA aufgeschnitten: Die Doppelhelix tritt links ein und öffnet sich zu einer Blase. Der {template-strand} biegt scharf ins aktive Zentrum ab, wo das {magnesium} hilft, jedes neue Nukleotid an das {rna} zu hängen. Die RNA bleibt etwa neun Basen lang mit der Matrize gepaart und löst sich dann als einzelner Strang ab, der Anfang einer neuen mRNA; hinter dem Enzym schließt sich die DNA wieder.",
    "predict": {
     "question": "Welchen DNA-Strang liest die RNA-Polymerase, um die RNA zu bauen?",
     "options": [

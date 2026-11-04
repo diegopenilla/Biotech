@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.wobble.text",
+   "why.points.disease.text",
    "wonder.text",
    "types.nucleic-acid.label",
    "types.translation.label",
@@ -43,7 +46,10 @@
    "tour.two-ends.text",
    "tour.one-long-helix.title",
    "tour.one-long-helix.text",
+   "facts.trna_adapter.statement",
    "facts.trna_first_rna_structure.statement",
+   "facts.trna_melas.statement",
+   "facts.trna_wobble.statement",
    "related.trna-synthetase.title",
    "related.ribosome.title",
    "related.rna-polymerase-ii.title"
@@ -52,7 +58,7 @@
  "id": "trna",
  "number": 58,
  "title": "⦃Ţŕáñšféŕ ŔÑÁ~~~~~⦄",
- "subtitle": "⦃Ţhé ádápţéŕ ţháţ máţçhéš éáçh çódóñ ţó íţš ámíñó áçíd~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé ádápţéŕ ţháţ ŕéádš ţhé géñéţíç çódé, óñé çódóñ áţ á ţímé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "nucleic-acid",
@@ -63,7 +69,31 @@
    "label": "⦃Ţŕáñšláţíóñ~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Géñéš áŕé wŕíţţéñ íñ léţţéŕš ţháţ áŕé ŕéád ţhŕéé áţ á ţímé; pŕóţéíñš áŕé çháíñš óf ámíñó áçídš. Á ţhŕéé-léţţéŕ çódóñ lóókš ñóţhíñg líké áñ ámíñó áçíd, šó çéllš ñééd áñ ádápţéŕ: ţŕáñšféŕ ŔÑÁ. Éáçh ţŔÑÁ çáŕŕíéš áñ ámíñó áçíd áţ óñé éñd áñd, áţ ţhé óţhéŕ, ţhŕéé léţţéŕš ţháţ páíŕ wíţh á máţçhíñg çódóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "trna_adapter",
+    "trna_wobble"
+   ]
+  },
+  "points": [
+   {
+    "id": "wobble",
+    "text": "⦃Ţhéŕé áŕé 61 çódóñš fóŕ 20 ámíñó áçídš, búţ çéllš hávé féwéŕ kíñdš óf ţŔÑÁ. Íñ 1966 Çŕíçk pŕópóšéd whý: ţhé ţhíŕd léţţéŕ çáñ páíŕ lóóšélý, šó óñé ţŔÑÁ ŕéádš móŕé ţháñ óñé çódóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "trna_wobble"
+    ]
+   },
+   {
+    "id": "disease",
+    "text": "⦃Óñé çháñgéd léţţéŕ íñ á ţŔÑÁ çáñ çáúšé díšéášé. Móšţ péóplé wíţh MÉLÁŠ, whíçh háŕmš ţhé bŕáíñ áñd múšçléš, çáŕŕý áñ Á-ţó-G çháñgé íñ ţhé {d-arm|D lóóp} óf á míţóçhóñdŕíál ţŔÑÁ fóŕ léúçíñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "trna_melas"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš véŕý ţŔÑÁ, fŕóm ýéášţ, wáš ţhé fíŕšţ ŔÑÁ whóšé 3D šhápé wáš wóŕkéd óúţ áţóm bý áţóm, íñ 1974.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "trna_first_rna_structure"
@@ -182,11 +212,35 @@
   }
  ],
  "facts": {
+  "trna_adapter": {
+   "statement": "⦃Hóágláñd, Záméçñík áñd çólléágúéš fóúñd ţháţ ámíñó áçídš áŕé fíŕšţ áţţáçhéd ţó á šmáll šólúblé ŔÑÁ (ñów çálléd ţŕáñšféŕ ŔÑÁ), whíçh ţhéñ páššéš ţhém óñ ţó pŕóţéíñ šýñţhéšíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hoagland MB, Stephenson ML, Scott JF, Hecht LI, Zamecnik PC (1958) A soluble ribonucleic acid intermediate in protein synthesis. J Biol Chem 231:241–257.",
+    "doi": "10.1016/S0021-9258(19)77302-5",
+    "pmid": 13538965
+   }
+  },
   "trna_first_rna_structure": {
    "statement": "⦃Ýéášţ phéñýláláñíñé ţŔÑÁ wáš ţhé fíŕšţ ŔÑÁ whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd íñ áţómíç déţáíl (1974): áñ L-šhápéd móléçúlé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
     "doi": "10.1126/science.185.4149.435"
+   }
+  },
+  "trna_melas": {
+   "statement": "⦃Áñ Á-ţó-G çháñgé áţ póšíţíóñ 3243 óf míţóçhóñdŕíál DÑÁ, íñ ţhé díhýdŕóúŕídíñé (D) lóóp óf ţhé ţŔÑÁ fóŕ léúçíñé (ÚÚŔ), wáš fóúñd íñ 26 óf 31 páţíéñţš wíţh MÉLÁŠ, á míţóçhóñdŕíál díšéášé óf bŕáíñ áñd múšçlé, áñd íñ ñóñé óf 50 çóñţŕólš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Goto Y, Nonaka I, Horai S (1990) A mutation in the tRNALeu(UUR) gene associated with the MELAS subgroup of mitochondrial encephalomyopathies. Nature 348:651–653.",
+    "doi": "10.1038/348651a0",
+    "pmid": 2102678
+   }
+  },
+  "trna_wobble": {
+   "statement": "⦃Ţhé géñéţíç çódé háš 61 ţŕípléţ çódóñš fóŕ 20 ámíñó áçídš. Íñ 1966 Çŕíçk pŕópóšéd ţháţ ţhé çéll'š límíţéd ñúmbéŕ óf ţŔÑÁš ŕéád íţ bý ŕéçógñíšíñg móŕé ţháñ óñé çódóñ éáçh, wíţh lóóšé ('wóbblé') páíŕíñg áţ ţhé ţhíŕd bášé páíŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Agris PF, Vendeix FAP, Graham WD (2007) tRNA's wobble decoding of the genome: 40 years of modification. J Mol Biol 366:1–13.",
+    "doi": "10.1016/j.jmb.2006.11.046",
+    "pmid": 17187822
    }
   }
  },
@@ -217,7 +271,7 @@
      "⦃Á çlóšéd ŕíñg~~~~~~⦄"
     ],
     "answer": 1,
-    "reveal": "⦃Áñ L. Ţhé çlóvéŕléáf íš á máp óf whíçh bášéš páíŕ. Íñ 3D ţhé áççépţóŕ šţém šţáçkš óñ ţhé Ţ áŕm ţó máké óñé báŕ óf ţhé L, ţhé D áŕm šţáçkš óñ ţhé áñţíçódóñ áŕm ţó máké ţhé óţhéŕ, áñd ţhé D áñd Ţ lóópš lóçk ţógéţhéŕ áţ ţhé çóŕñéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "reveal": "⦃Áñ L. Ţhé çlóvéŕléáf íš á máp óf whíçh bášéš páíŕ. Íñ 3D ţhé áççépţóŕ šţém šţáçkš óñ ţhé Ţ áŕm ţó máké óñé báŕ óf ţhé L, ţhé D áŕm šţáçkš óñ ţhé áñţíçódóñ áŕm ţó máké ţhé óţhéŕ, áñd ţhé D áñd Ţ lóópš lóçk ţógéţhéŕ áţ ţhé çóŕñéŕ. Ţhé L íš wháţ hóldš ţhé ţwó wóŕkíñg éñdš fáŕ ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "key": "c0856ae224d1"
    }
   },
@@ -233,7 +287,7 @@
    "view": "down-the-top-arm",
    "lod": 0,
    "title": "⦃Óñé lóñg hélíx~~~~~~⦄",
-   "text": "⦃Lóókíñg dówñ ţhé ţóp báŕ fŕóm ţhé {cca-end}: ţhé {acceptor-stem} áñd ţhé {t-arm} šţáçk éñd ţó éñd íñţó óñé çóñţíñúóúš dóúblé hélíx, wíţh ţhé {anticodon-arm} háñgíñg bélów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Lóókíñg dówñ ţhé ţóp báŕ fŕóm ţhé {cca-end}: ţhé {acceptor-stem} áñd ţhé {t-arm} šţáçk éñd ţó éñd íñţó óñé çóñţíñúóúš dóúblé hélíx, wíţh ţhé {anticodon-arm} háñgíñg bélów. Ţhíš šţíff báŕ kéépš ţhé ámíñó áçíd áţ á fíxéd díšţáñçé fŕóm ţhé áñţíçódóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

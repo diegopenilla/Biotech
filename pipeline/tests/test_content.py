@@ -129,4 +129,4 @@ def test_index_counts_known_values():
     counts = {e["id"]: e.get("counts") for e in compile_index()["entries"]}
     # ATP synthase: 11 parts, of which nucleotides, lipids and ions carry no label.
     assert counts["atp-synthase"] == {"parts": 8, "stops": 3, "checks": 1}
-    assert counts["ribosome"] == {"parts": 6, "stops": 1, "checks": 0}
+    assert counts["ribosome"] == {"parts": 6, "stops": 2, "checks": 1}

@@ -3,7 +3,28 @@
 
 id: rna-polymerase-ii
 title: "RNA polymerase II"
-subtitle: "The enzyme that copies genes into messenger RNA"
+subtitle: "The enzyme that copies your genes into messages for making proteins"
+why:
+  lead:
+    text: >-
+      A gene cannot build a protein straight from DNA. First RNA polymerase
+      II copies it into messenger RNA (mRNA), a working copy that ribosomes
+      can read. In your cells, and in every cell with a nucleus, it makes the
+      mRNA for every gene that codes for a protein.
+    facts: [rna_polymerase_ii_mrna]
+  points:
+    - id: death-cap
+      text: >-
+        The death cap mushroom contains α-amanitin, a poison that blocks this
+        enzyme. Without new mRNA, cells run short of proteins and die; the
+        liver is hit hardest. Death caps cause most fatal mushroom poisonings.
+      facts: [rna_polymerase_ii_amanitin, rna_polymerase_ii_death_cap]
+    - id: nobel
+      text: >-
+        Roger Kornberg won the 2006 Nobel Prize in Chemistry for his studies of
+        how cells with a nucleus copy their genes. His team also caught this
+        enzyme with α-amanitin bound, showing where the poison sits.
+      facts: [rna_polymerase_ii_nobel_2006, rna_polymerase_ii_amanitin_structure]
 types: [molecular-machine, transcription]
 wonder:
   text: "The cow enzyme shown here differs from yours in only seven of its amino acids."
@@ -40,7 +61,8 @@ tour:
     text: >-
       The two biggest of its twelve subunits, {rpb1} and {rpb2}, form a deep
       cleft between them. The {stalk} sticks out to one side, and the
-      {small-subunits} hold the base together.
+      {small-subunits} hold the base together. The cleft is where a gene's DNA
+      is held while it is copied.
   - id: dna-in-the-cleft
     view: top
     lod: 0
@@ -58,7 +80,8 @@ tour:
       into a bubble. The {template-strand} turns sharply into the active
       site, where the {magnesium} helps join each new nucleotide to the {rna}.
       The RNA stays paired with the template for about nine bases, then peels
-      away, and behind the enzyme the DNA closes up again.
+      away as a single strand, the start of a new mRNA, and behind the enzyme
+      the DNA closes up again.
     predict:
       question: "Which DNA strand does RNA polymerase read to build the RNA?"
       options:

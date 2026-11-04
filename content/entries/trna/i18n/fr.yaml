@@ -1,5 +1,5 @@
 title: ARN de transfert
-subtitle: L’adaptateur qui associe chaque codon à son acide aminé
+subtitle: L’adaptateur qui lit le code génétique, un codon à la fois
 habitat: Cytoplasme · toutes les cellules vivantes
 wonder:
   text: Cet ARNt de levure est le premier ARN dont la forme en 3D a été établie atome par atome, en 1974.
@@ -51,10 +51,18 @@ tour:
       - Un L
       - Un bâtonnet droit
       - Un anneau fermé
-      reveal: Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin.
+      reveal: Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin. C’est ce L qui tient les deux bouts actifs loin l’un de l’autre.
   two-ends:
     title: Deux extrémités clés
     text: 'En bas, l’{anticodon} s’apparie à un codon de l’ARNm. Au bout de la barre du haut, l’{cca-end} porte l’acide aminé. Le L les tient à environ 7 nm l’un de l’autre : un seul ARNt va ainsi de la petite sous-unité du ribosome, où les codons sont lus, à la grande sous-unité, où se forment les liaisons peptidiques.'
   one-long-helix:
     title: Une longue hélice
-    text: 'Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous.'
+    text: 'Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous. Cette barre rigide maintient l’acide aminé à une distance fixe de l’anticodon.'
+why:
+  lead:
+    text: 'Les gènes sont écrits en lettres lues trois par trois ; les protéines sont des chaînes d’acides aminés. Un codon de trois lettres ne ressemble en rien à un acide aminé : les cellules ont donc besoin d’un adaptateur, l’ARN de transfert. Chaque ARNt porte un acide aminé à un bout et, à l’autre, trois lettres qui s’apparient au codon correspondant.'
+  points:
+    wobble:
+      text: 'Il y a 61 codons pour 20 acides aminés, mais les cellules ont moins de sortes d’ARNt. En 1966, Crick a proposé pourquoi : la troisième lettre peut s’apparier de façon lâche, si bien qu’un ARNt lit plus d’un codon.'
+    disease:
+      text: Une seule lettre changée dans un ARNt peut causer une maladie. La plupart des personnes atteintes du MELAS, qui touche le cerveau et les muscles, portent un changement de A en G dans la {d-arm|boucle D} d’un ARNt mitochondrial de la leucine.

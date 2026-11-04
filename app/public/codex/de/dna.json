@@ -9,14 +9,45 @@
  "id": "dna",
  "number": 50,
  "title": "DNA-Doppelhelix",
- "subtitle": "Zwei gepaarte Stränge, die die Erbinformation speichern",
+ "subtitle": "Die Bauanleitung für dich, kopiert in fast jede deiner Zellen",
  "types": [
   {
    "id": "nucleic-acid",
    "label": "Nukleinsäure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Die DNA enthält die Anleitung, nach der dein Körper gebaut wird und funktioniert, geschrieben mit vier chemischen Buchstaben: A, T, G und C. Ein Satz davon ist etwa 3 Milliarden Buchstaben lang, und fast jede Zelle deines Körpers trägt zwei Sätze, einen von jedem Elternteil.",
+   "facts": [
+    "dna_human_genome"
+   ]
+  },
+  "points": [
+   {
+    "id": "copying",
+    "text": "Die beiden Stränge passen Buchstabe für Buchstabe zusammen: A paart sich mit T, G mit C. 1953 bemerkten Watson und Crick, dass diese Paarung nahelegt, wie DNA kopiert wird: Jeder Strang dient als Vorlage für einen neuen Partner.",
+    "facts": [
+     "dna_copying_mechanism"
+    ]
+   },
+   {
+    "id": "new-changes",
+    "text": "Das Kopieren ist genau, aber nicht perfekt: Zwischen Eltern und Kind ändert sich etwa einer von 80 Millionen Buchstaben. Eine Studie an 1548 Isländern fand etwa 70 neue Veränderungen pro Person, mehr bei älteren Vätern.",
+    "facts": [
+     "dna_mutation_rate",
+     "dna_new_mutations"
+    ]
+   },
+   {
+    "id": "red-cells",
+    "text": "Nicht jede Zelle behält eine Kopie. Wenn deine roten Blutkörperchen reifen, stoßen sie ihren Zellkern samt DNA aus. Das schafft mehr Platz für Hämoglobin, das Protein, das Sauerstoff transportiert.",
+    "facts": [
+     "dna_red_cells_no_nucleus"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "An diesem DNA-Stück sah man 1980 zum ersten Mal eine volle Windung der Doppelhelix Atom für Atom.",
   "fact": "dna_first_turn"
@@ -81,11 +112,51 @@
   }
  ],
  "facts": {
+  "dna_copying_mechanism": {
+   "statement": "Watson und Crick bemerkten, dass die spezifische Basenpaarung in ihrem Modell (Adenin mit Thymin, Guanin mit Cytosin) sofort einen möglichen Kopiermechanismus für das Erbmaterial nahelegt.",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  },
   "dna_first_turn": {
    "statement": "Das Dodecamer CGCGAATTCGCG lieferte die erste Kristallstruktur einer vollständigen Windung von B-DNA, der Form der DNA in Zellen (1980).",
    "source": {
     "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
     "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_human_genome": {
+   "statement": "Die vollständige Sequenz eines menschlichen Genoms des Telomere-to-Telomere-Konsortiums, T2T-CHM13, ist 3,055 Milliarden Basenpaare lang.",
+   "source": {
+    "citation": "Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, Altemose N, Uralsky L, Gershman A, et al. (2022) The complete sequence of a human genome. Science 376:44–53.",
+    "doi": "10.1126/science.abj6987",
+    "pmid": 35357919
+   }
+  },
+  "dna_mutation_rate": {
+   "statement": "Die Sequenzierung ganzer Genome von 78 isländischen Eltern-Kind-Trios ergab eine mittlere Rate neuer (De-novo-)Mutationen von 1,20 × 10⁻⁸ pro Nukleotid und Generation; sie steigt mit jedem zusätzlichen Lebensjahr des Vaters um etwa zwei Mutationen.",
+   "source": {
+    "citation": "Kong A, Frigge ML, Masson G, Besenbacher S, Sulem P, Magnusson G, Gudjonsson SA, Sigurdsson A, Jonasdottir A, Jonasdottir A, et al. (2012) Rate of de novo mutations and the importance of father's age to disease risk. Nature 488:471–475.",
+    "doi": "10.1038/nature11396",
+    "pmid": 22914163
+   }
+  },
+  "dna_new_mutations": {
+   "statement": "Die Sequenzierung von 1548 Isländern und ihren Eltern fand 108.778 De-novo-Mutationen, etwa 70 pro Person; die Zahl vom Vater steigt um 1,51 pro Lebensjahr, die von der Mutter um 0,37.",
+   "source": {
+    "citation": "Jónsson H, Sulem P, Kehr B, Kristmundsdottir S, Zink F, Hjartarson E, Hardarson MT, Hjorleifsson KE, Eggertsson HP, Gudjonsson SA, et al. (2017) Parental influence on human germline de novo mutations in 1,548 trios from Iceland. Nature 549:519–522.",
+    "doi": "10.1038/nature24018",
+    "pmid": 28959963
+   }
+  },
+  "dna_red_cells_no_nucleus": {
+   "statement": "Bei Säugetieren stoßen reifende rote Blutkörperchen ihren Zellkern aus (Entkernung). Das ermöglicht mehr Hämoglobin im Blut und gibt den roten Blutkörperchen ihre biegsame, beidseitig eingedellte Form.",
+   "source": {
+    "citation": "Ji P, Murata-Hori M, Lodish HF (2011) Formation of mammalian erythrocytes: chromatin condensation and enucleation. Trends Cell Biol 21:409–415.",
+    "doi": "10.1016/j.tcb.2011.04.003",
+    "pmid": 21592797
    }
   },
   "dna_two_strands": {
@@ -121,7 +192,7 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei Stränge, eine Helix",
-   "text": "{strand-1} und {strand-2} winden sich um dieselbe Achse zu einer rechtsgängigen Doppelhelix und laufen in entgegengesetzte Richtungen. Ihre Zucker-Phosphat-Rückgrate bilden die Außenseite; die Lücken dazwischen sind die große und die kleine Furche, in denen Proteine die Sequenz lesen können."
+   "text": "{strand-1} und {strand-2} winden sich um dieselbe Achse zu einer rechtsgängigen Doppelhelix und laufen in entgegengesetzte Richtungen. Ihre Zucker-Phosphat-Rückgrate bilden die Außenseite; die Lücken dazwischen sind die große und die kleine Furche, in denen Proteine die Sequenz lesen können, ohne die Helix zu öffnen."
   },
   {
    "id": "inside-the-helix",
@@ -138,7 +209,7 @@
      "Sie ragen aus den Furchen heraus"
     ],
     "answer": 1,
-    "reveal": "In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre.",
+    "reveal": "In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre. Weil jede Base nur einen möglichen Partner hat, trägt jeder der beiden Stränge alles, was nötig ist, um den anderen neu aufzubauen.",
     "key": "ae3031c4be9f"
    }
   },
@@ -147,7 +218,7 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Eine volle Windung",
-   "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine."
+   "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine. Jedes Paar ist ein Buchstabe des Codes, also windet sich ein Satz deiner DNA durch etwa 300 Millionen solcher Windungen."
   }
  ]
 }

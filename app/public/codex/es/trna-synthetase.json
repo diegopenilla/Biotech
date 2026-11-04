@@ -9,7 +9,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "Aminoacil-ARNt sintetasa",
- "subtitle": "La enzima que carga cada ARNt con su aminoácido",
+ "subtitle": "La enzima que aplica el código genético: carga cada ARNt con su aminoácido",
  "types": [
   {
    "id": "translation",
@@ -20,7 +20,39 @@
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Un ARNt se empareja con un codón, pero no puede cargar su propio aminoácido. De esa correspondencia se encargan unas enzimas llamadas aminoacil-ARNt sintetasas: cada una reconoce sus propios ARNt y les une el aminoácido correcto. El ribosoma se fía de lo que recibe, así que es aquí donde de verdad se aplica el código genético.",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "Algunos aminoácidos se parecen mucho. La sintetasa de la isoleucina a veces toma por error la valina, muy parecida, y luego la destruye en lugar de cargarla: es un paso de corrección.",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "Cuando la corrección falla, se nota. Los ratones cuya sintetasa de la alanina corrige mal colocan aminoácidos equivocados en sus proteínas; las proteínas mal plegadas se acumulan en las células de su cerebro, esas células mueren y los ratones caminan con torpeza.",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "La mupirocina, un antibiótico que se aplica en la piel y dentro de la nariz, bloquea la sintetasa bacteriana de la isoleucina, así que las bacterias dejan de fabricar proteínas.",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Los cristales de esta enzima con su ARNt siguen funcionando: sumergidos en glutamina, descomponen ATP.",
   "fact": "glnrs_crystals_work"
@@ -124,6 +156,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "Las aminoacil-ARNt sintetasas emparejan cada aminoácido con los ARNt que llevan el anticodón correspondiente, uniéndolo directamente; en varios casos también son esenciales la corrección y la edición. Este paso determina cómo se interpreta el código genético.",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "La mupirocina (ácido pseudomónico) inhibe la síntesis de proteínas bacteriana al unirse a la isoleucil-ARNt sintetasa; se receta contra infecciones de la piel por Staphylococcus aureus y para eliminar el SARM de la nariz.",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "La isoleucil-ARNt sintetasa de E. coli también activa la valina, pero al añadir su ARNt el valil-adenilato unido se rompe (se hidroliza) en lugar de transferirse.",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "La cisteína unida a su ARNt se transformó químicamente en alanina; el sistema que fabrica proteínas colocó entonces alanina donde correspondía cisteína, lo que mostró que el codón lo lee el ARNt, no el aminoácido que lleva.",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "La mutación «sticky» del ratón debilita el dominio de corrección (edición) de la alanil-ARNt sintetasa; los bajos niveles de ARNt mal cargados que resultan hacen que se acumulen proteínas mal plegadas en las neuronas, con pérdida de células de Purkinje del cerebelo y ataxia.",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -147,7 +219,7 @@
    "view": "front",
    "lod": 0,
    "title": "Una enzima a lo largo de la L",
-   "text": "Esta sintetasa carga los ARNt con el aminoácido glutamina. Se extiende por el interior de la L que forma el {trna}: su {anticodon-binding-domain} sujeta el {anticodon} abajo, y su {catalytic-domain} sujeta el {cca-end} arriba, a más de 5 nm."
+   "text": "Esta sintetasa carga los ARNt con el aminoácido glutamina. Se extiende por el interior de la L que forma el {trna}: su {anticodon-binding-domain} sujeta el {anticodon} abajo, y su {catalytic-domain} sujeta el {cca-end} arriba, a más de 5 nm. Sujetar los dos extremos le permite comprobar que tiene el ARNt correcto antes de cargarlo."
   },
   {
    "id": "reading-the-anticodon",

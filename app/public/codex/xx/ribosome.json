@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.antibiotics.text",
+   "why.points.nobel.text",
+   "wonder.text",
    "types.molecular-machine.label",
    "types.translation.label",
    "variants.ecoli.label",
@@ -30,6 +34,20 @@
    "stats.trna_count.label",
    "tour.two-subunits.title",
    "tour.two-subunits.text",
+   "tour.in-the-gap.title",
+   "tour.in-the-gap.text",
+   "tour.in-the-gap.predict.question",
+   "tour.in-the-gap.predict.options.0",
+   "tour.in-the-gap.predict.options.1",
+   "tour.in-the-gap.predict.options.2",
+   "tour.in-the-gap.predict.options.3",
+   "tour.in-the-gap.predict.reveal",
+   "facts.ribosome_antibiotic_target.statement",
+   "facts.ribosome_decoding.statement",
+   "facts.ribosome_makes_proteins.statement",
+   "facts.ribosome_nobel_2009.statement",
+   "facts.ribosome_paromomycin.statement",
+   "facts.ribosome_waters_ions.statement",
    "related.trna.title",
    "related.rna-polymerase-ii.title",
    "related.atp-synthase.title"
@@ -38,7 +56,7 @@
  "id": "ribosome",
  "number": 60,
  "title": "⦃Ŕíbóšómé~~~~⦄",
- "subtitle": "⦃Ţhé máçhíñé ţháţ ŕéádš mŔÑÁ áñd búíldš pŕóţéíñš~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé máçhíñé ţháţ ŕéádš mŔÑÁ áñd búíldš évéŕý pŕóţéíñ íñ ţhé çéll~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -49,8 +67,36 @@
    "label": "⦃Ţŕáñšláţíóñ~~~~~⦄"
   }
  ],
- "why": null,
- "wonder": null,
+ "why": {
+  "lead": {
+   "text": "⦃Évéŕý pŕóţéíñ íñ ýóúŕ çéllš íš búílţ bý ŕíbóšóméš. Á ŕíbóšómé ŕéádš áñ mŔÑÁ ţhŕéé léţţéŕš áţ á ţímé, çhéçkš ţháţ éáçh ţŔÑÁ bŕóúghţ íñ máţçhéš ţhé çódóñ, áñd áddš íţš ámíñó áçíd ţó á gŕówíñg çháíñ, whíçh ţhéñ fóldš íñţó á pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "ribosome_makes_proteins",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "antibiotics",
+    "text": "⦃Ţhé ŕíbóšómé íš óñé óf ţhé máíñ ţáŕgéţš óf áñţíbíóţíçš: máñý jám ţhé báçţéŕíál ŕíbóšómé šó ţháţ géŕmš çáññóţ máké pŕóţéíñš. Ţhíš módél çáŕŕíéš óñé, {paromomycin}, áţ ţhé šíţé whéŕé çódóñš áŕé çhéçkéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "ribosome_antibiotic_target",
+     "ribosome_paromomycin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Véñkáţŕámáñ Ŕámákŕíšhñáñ, Ţhómáš Šţéíţz áñd Ádá Ýóñáţh šháŕéd ţhé 2009 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ wóŕkíñg óúţ ţhé ŕíbóšómé'š šţŕúçţúŕé áñd hów íţ wóŕkš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "ribosome_nobel_2009"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "⦃Ţhé máp béhíñd ţhíš módél íš šháŕp éñóúgh ţó šhów ţhóúšáñdš óf wáţéŕ móléçúléš áñd méţál íóñš ţháţ hélp hóld ţhé ŕíbóšómé ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "fact": "ribosome_waters_ions"
+ },
  "habitat": "⦃Çýţóplášm · évéŕý lívíñg çéll~~~~~~~~~~~~⦄",
  "zoom_trail": [],
  "related": [
@@ -186,7 +232,55 @@
    "measure": "trna_count"
   }
  ],
- "facts": {},
+ "facts": {
+  "ribosome_antibiotic_target": {
+   "statement": "⦃Ţhé ŕíbóšómé íš óñé óf ţhé máíñ áñţíbíóţíç ţáŕgéţš íñ ţhé báçţéŕíál çéll; máñý ñáţúŕál áñd šémí-šýñţhéţíç áñţíbíóţíçš blóçk báçţéŕíál pŕóţéíñ šýñţhéšíš bý bíñdíñg íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wilson DN (2014) Ribosome-targeting antibiotics and mechanisms of bacterial resistance. Nat Rev Microbiol 12:35–48.",
+    "doi": "10.1038/nrmicro3155",
+    "pmid": 24336183
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "⦃Ţhé šmáll (30Š) šúbúñíţ ŕéjéçţš ámíñóáçýl-ţŔÑÁš ţháţ dó ñóţ máţçh ţhé mŔÑÁ çódóñ (déçódíñg), áñd wíţh ţhé láŕgé šúbúñíţ móvéš ţhé ţŔÑÁš áñd mŔÑÁ óñ bý éxáçţlý óñé çódóñ áţ á ţímé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "ribosome_makes_proteins": {
+   "statement": "⦃Íñšídé çéllš, pŕóţéíñš áŕé mádé bý ŕíbóšóméš. Ţhíš 2.0 Å çŕýó-ÉM šţŕúçţúŕé óf ţhé É. çólí 70Š ŕíbóšómé šhówš íţš Á-šíţé áñd P-šíţé ţŔÑÁš, ţhé mŔÑÁ áñd ţhé áñţíbíóţíç páŕómómýçíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_nobel_2009": {
+   "statement": "⦃Ţhé 2009 Ñóbél Pŕízé íñ Çhémíšţŕý wáš áwáŕdéd jóíñţlý ţó Véñkáţŕámáñ Ŕámákŕíšhñáñ, Ţhómáš Á. Šţéíţz áñd Ádá É. Ýóñáţh fóŕ šţúdíéš óf ţhé šţŕúçţúŕé áñd fúñçţíóñ óf ţhé ŕíbóšómé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2009. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2009/summary/"
+   }
+  },
+  "ribosome_paromomycin": {
+   "statement": "⦃Páŕómómýçíñ, áñ áñţíbíóţíç úšéd ţó ţŕéáţ páŕášíţíç íñféçţíóñš, bíñdš ţhé É. çólí ŕíbóšómé ñéáŕ ţhé šíţé whéŕé ţhé géñéţíç çódé íš ŕéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_waters_ions": {
+   "statement": "⦃Ţhé 2.0 Å máp óf ţhé É. çólí ŕíbóšómé ŕévéálš ţhóúšáñdš óf wáţéŕ móléçúléš áñd méţál íóñš ţháţ hélp hóld ţhé ŕíbóšómé ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  }
+ },
  "default_view": "side",
  "views": [
   {
@@ -204,7 +298,26 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó šúbúñíţš, móšţlý ŔÑÁ~~~~~~~~~~⦄",
-   "text": "⦃Ţhé šmáll šúbúñíţ, búílţ áŕóúñd {rrna-16s}, ŕéádš ţhé {mrna}. Ţhé láŕgé šúbúñíţ, búílţ áŕóúñd {rrna-23s-5s}, jóíñš ámíñó áçídš délívéŕéd bý {trnas}. Pŕóţéíñš šúçh áš {proteins-50s} šíţ móšţlý óñ ţhé óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhé šmáll šúbúñíţ, búílţ áŕóúñd {rrna-16s}, ŕéádš ţhé {mrna}. Ţhé láŕgé šúbúñíţ, búílţ áŕóúñd {rrna-23s-5s}, jóíñš ámíñó áçídš délívéŕéd bý {trnas}. Pŕóţéíñš šúçh áš {proteins-50s} šíţ móšţlý óñ ţhé óúţšídé. Ŕéádíñg áñd búíldíñg bóţh háppéñ íñ ţhé gáp béţwééñ ţhé ţwó šúbúñíţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "in-the-gap",
+   "view": "trna-slice",
+   "lod": 0,
+   "title": "⦃Whéŕé çódóñš mééţ ámíñó áçídš~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé gáp béţwééñ ţhé šúbúñíţš, ţhé çúţ çŕóššéš ţhé {trnas} whéŕé ţhéý šíţ šídé bý šídé. Óñé éñd óf éáçh páíŕš wíţh ţhé mŔÑÁ íñ ţhé šmáll šúbúñíţ; ţhé óţhéŕ ŕéáçhéš íñţó ţhé láŕgé šúbúñíţ, whéŕé ámíñó áçídš áŕé jóíñéd. Ţhé áñţíbíóţíç {paromomycin} šíţš ñéáŕbý, whéŕé çódóñš áŕé çhéçkéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Íñ ţhé láŕgé šúbúñíţ, wháţ jóíñš éáçh ñéw ámíñó áçíd óñţó ţhé gŕówíñg pŕóţéíñ çháíñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Á pŕóţéíñ éñzýmé~~~~~~~⦄",
+     "⦃Ţhé ŕíbóšómé'š ŔÑÁ~~~~~~~~⦄",
+     "⦃Ţhé ţŔÑÁ, óñ íţš ówñ~~~~~~~~⦄",
+     "⦃Ţhé mŔÑÁ~~~~⦄"
+    ],
+    "answer": 1,
+    "reveal": "⦃Ţhé ŕíbóšómé'š ŔÑÁ. Óñlý ŕŔÑÁ ŕéáçhéš ţhé špóţ whéŕé ţhé ñéw bóñd fóŕmš; ñó ŕíbóšómál pŕóţéíñ çóméš çlóšé éñóúgh ţó ţáké páŕţ. Šó ţhé ŕíbóšómé íš á ŕíbózýmé: áñ éñzýmé mádé óf ŔÑÁ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "key": "d8f8c26146fb"
+   }
   }
  ]
 }

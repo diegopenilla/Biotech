@@ -1,5 +1,5 @@
 title: Transfer-RNA
-subtitle: Der Adapter, der jedem Codon seine Aminosäure zuordnet
+subtitle: Der Adapter, der den genetischen Code liest, ein Codon nach dem anderen
 habitat: Cytoplasma · jede lebende Zelle
 wonder:
   text: Genau diese tRNA aus Hefe war 1974 die erste RNA, deren 3D-Form Atom für Atom aufgeklärt wurde.
@@ -51,10 +51,18 @@ tour:
       - Ein L
       - Ein gerader Stab
       - Ein geschlossener Ring
-      reveal: Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander.
+      reveal: Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander. Erst das L hält die beiden arbeitenden Enden weit auseinander.
   two-ends:
     title: Zwei wichtige Enden
     text: Unten paart sich das {anticodon} mit einem Codon der mRNA. Am Ende des oberen Balkens trägt das {cca-end} die Aminosäure. Das L hält beide etwa 7 nm auseinander, so reicht eine einzige tRNA von der kleinen Untereinheit des Ribosoms, wo Codons gelesen werden, bis zur großen Untereinheit, wo Peptidbindungen entstehen.
   one-long-helix:
     title: Eine lange Helix
-    text: 'Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}.'
+    text: 'Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}. Dieser steife Balken hält die Aminosäure in festem Abstand zum Anticodon.'
+why:
+  lead:
+    text: 'Gene sind in Buchstaben geschrieben, die in Dreiergruppen gelesen werden; Proteine sind Ketten aus Aminosäuren. Ein Codon aus drei Buchstaben sieht einer Aminosäure überhaupt nicht ähnlich, also brauchen Zellen einen Adapter: die Transfer-RNA. Jede tRNA trägt an einem Ende eine Aminosäure und am anderen drei Buchstaben, die sich mit dem passenden Codon paaren.'
+  points:
+    wobble:
+      text: 'Es gibt 61 Codons für 20 Aminosäuren, aber Zellen haben weniger Sorten von tRNA. 1966 schlug Crick eine Erklärung vor: Der dritte Buchstabe kann locker paaren, sodass eine tRNA mehr als ein Codon liest.'
+    disease:
+      text: Ein einziger veränderter Buchstabe in einer tRNA kann krank machen. Die meisten Menschen mit MELAS, das Gehirn und Muskeln schädigt, tragen einen Austausch von A zu G in der {d-arm|D-Schleife} einer mitochondrialen tRNA für Leucin.

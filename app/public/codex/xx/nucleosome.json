@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.reading.text",
+   "why.points.tags.text",
+   "why.points.medicine.text",
    "types.chromatin.label",
    "variants.xenopus.label",
    "views.face.label",
@@ -38,7 +42,12 @@
    "tour.what-holds-it.predict.options.2",
    "tour.what-holds-it.predict.options.3",
    "tour.what-holds-it.predict.reveal",
+   "facts.nucleosome_chromatin_obstacle.statement",
+   "facts.nucleosome_histone_code.statement",
    "facts.nucleosome_histones.statement",
+   "facts.nucleosome_repeating_unit.statement",
+   "facts.nucleosome_two_metres.statement",
+   "facts.nucleosome_vorinostat.statement",
    "related.dna.title",
    "related.rna-polymerase-ii.title"
   ]
@@ -46,14 +55,45 @@
  "id": "nucleosome",
  "number": 52,
  "title": "⦃Ñúçléóšómé~~~~⦄",
- "subtitle": "⦃DÑÁ wŕáppéd áŕóúñd á špóól óf híšţóñé pŕóţéíñš~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé špóól ţháţ páçkš ýóúŕ DÑÁ áñd hélpš déçídé whíçh géñéš áŕé ŕéád~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "chromatin",
    "label": "⦃Çhŕómáţíñ~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Šţŕéţçhéd éñd ţó éñd, ţhé DÑÁ íñ óñé óf ýóúŕ çéllš wóúld bé ñéáŕlý 2 méţŕéš lóñg, ýéţ íţ fíţš íñ á ñúçléúš ábóúţ 10 míçŕóméţŕéš áçŕóšš. Ţhé fíŕšţ šţép íñ páçkíñg íţ íš ţhé ñúçléóšómé: ţhé DÑÁ wíñdš áŕóúñd á špóól óf híšţóñé pŕóţéíñš, ágáíñ áñd ágáíñ, álóñg íţš whólé léñgţh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "nucleosome_two_metres",
+    "nucleosome_repeating_unit"
+   ]
+  },
+  "points": [
+   {
+    "id": "reading",
+    "text": "⦃Páçkíñg çóméš áţ á pŕíçé: DÑÁ wóúñd óñ á špóól íš háŕd ţó ŕéád. Ţó šwíţçh á géñé óñ, çéllš lóóšéñ, šlídé óŕ ŕémóvé ñúçléóšóméš šó ţháţ ŔÑÁ pólýméŕášé ÍÍ çáñ çópý íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "nucleosome_chromatin_obstacle"
+    ]
+   },
+   {
+    "id": "tags",
+    "text": "⦃Çéllš álšó púţ šmáll çhémíçál ţágš óñ ţhé híšţóñé ţáílš. Dífféŕéñţ páţţéŕñš óf ţágš hélp kéép á šţŕéţçh óf DÑÁ ópéñ áñd áçţívé, óŕ çlóšéd áñd šíléñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "nucleosome_histone_code"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "⦃Šómé çáñçéŕ dŕúgš áçţ óñ ţhéšé ţágš. Vóŕíñóšţáţ, áppŕóvéd íñ ţhé Úñíţéd Šţáţéš íñ 2006 fóŕ á lýmphómá ţháţ áfféçţš ţhé škíñ, blóçkš éñzýméš ţháţ šţŕíp áçéţýl ţágš óff híšţóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "nucleosome_vorinostat"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "⦃Çéll ñúçléúš · pláñţš, áñímálš áñd fúñgí~~~~~~~~~~~~~~~~⦄",
  "zoom_trail": [],
@@ -157,6 +197,22 @@
   }
  ],
  "facts": {
+  "nucleosome_chromatin_obstacle": {
+   "statement": "⦃Çhŕómáţíñ íš áñ óbšţáçlé ţó évéŕý šţép óf ţŕáñšçŕípţíóñ bý ŔÑÁ pólýméŕášé ÍÍ; çéllš ŕégúláţé íţ bý módífýíñg híšţóñéš, ŕémódéllíñg çhŕómáţíñ, šwáppíñg íñ híšţóñé váŕíáñţš áñd évíçţíñg híšţóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Li B, Carey M, Workman JL (2007) The role of chromatin during transcription. Cell 128:707–719.",
+    "doi": "10.1016/j.cell.2007.01.015",
+    "pmid": 17320508
+   }
+  },
+  "nucleosome_histone_code": {
+   "statement": "⦃Çhémíçál módífíçáţíóñš óf híšţóñé ţáílš ŕégúláţé áççéšš ţó ţhé DÑÁ béñéáţh; çómbíñáţíóñš óf ţhém hélp šwíţçh çhŕómáţíñ béţwééñ ţŕáñšçŕípţíóñállý áçţívé áñd šíléñţ šţáţéš (ţhé 'híšţóñé çódé').~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Jenuwein T, Allis CD (2001) Translating the histone code. Science 293:1074–1080.",
+    "doi": "10.1126/science.1063127",
+    "pmid": 11498575
+   }
+  },
   "nucleosome_histones": {
    "value": 8,
    "unit": "count",
@@ -166,6 +222,30 @@
     "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
     "doi": "10.1038/38444",
     "pmid": 9305837
+   }
+  },
+  "nucleosome_repeating_unit": {
+   "statement": "⦃Kóŕñbéŕg pŕópóšéd íñ 1974 ţháţ çhŕómáţíñ íš búílţ fŕóm á ŕépéáţíñg úñíţ óf híšţóñéš áñd DÑÁ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kornberg RD (1974) Chromatin structure: a repeating unit of histones and DNA. Science 184:868–871.",
+    "doi": "10.1126/science.184.4139.868",
+    "pmid": 4825889
+   }
+  },
+  "nucleosome_two_metres": {
+   "statement": "⦃Çhŕómáţíñ çómpáçţš ţhé ñéáŕlý 2-méţŕé-lóñg húmáñ géñómé íñţó á çéll ñúçléúš ŕóúghlý 10 µm áçŕóšš; íţš ŕépéáţíñg úñíţ, ţhé ñúçléóšómé, múšţ bé díšpláçéd áñd ŕéáššémbléd ţó gívé áççéšš ţó ţhé DÑÁ fóŕ ţŕáñšçŕípţíóñ, ŕéplíçáţíóñ áñd ŕépáíŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Warren C, Shechter D (2017) Fly fishing for histones: catch and release by histone chaperone intrinsically disordered regions and acidic stretches. J Mol Biol 429:2401–2426.",
+    "doi": "10.1016/j.jmb.2017.06.005",
+    "pmid": 28610839
+   }
+  },
+  "nucleosome_vorinostat": {
+   "statement": "⦃Óñ 6 Óçţóbéŕ 2006 ţhé ÚŠ Fóód áñd Dŕúg Ádmíñíšţŕáţíóñ áppŕóvéd vóŕíñóšţáţ, á híšţóñé déáçéţýlášé íñhíbíţóŕ, fóŕ ţhé škíñ máñíféšţáţíóñš óf çúţáñéóúš Ţ-çéll lýmphómá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Mann BS, Johnson JR, Cohen MH, Justice R, Pazdur R (2007) FDA approval summary: vorinostat for treatment of advanced primary cutaneous T-cell lymphoma. Oncologist 12:1247–1252.",
+    "doi": "10.1634/theoncologist.12-10-1247",
+    "pmid": 17962618
    }
   }
  },
@@ -190,7 +270,7 @@
    "view": "face",
    "lod": 0,
    "title": "⦃Á špóól óf éíghţ pŕóţéíñš~~~~~~~~~~⦄",
-   "text": "⦃Ţhé {dna} wŕápš áŕóúñd á špóól óf éíghţ híšţóñéš: ţwó éáçh óf {h3}, {h4}, {h2a} áñd {h2b}. Šééñ fáçé óñ, íţ çíŕçléš ţhé špóól íñ á léfţ-háñdéd çóíl.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhé {dna} wŕápš áŕóúñd á špóól óf éíghţ híšţóñéš: ţwó éáçh óf {h3}, {h4}, {h2a} áñd {h2b}. Šééñ fáçé óñ, íţ çíŕçléš ţhé špóól íñ á léfţ-háñdéd çóíl. Špóól áfţéŕ špóól álóñg íţš léñgţh, ţhé DÑÁ béçóméš á šţŕíñg óf béádš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "two-coils",
@@ -204,7 +284,7 @@
    "view": "dyad-slice",
    "lod": 0,
    "title": "⦃Wháţ hóldš íţ ţógéţhéŕ?~~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {dna} íš çúţ óñçé áţ ţhé ţóp áñd ţwíçé áţ ţhé bóţţóm, whéŕé íţš ţwó çóílš líé šídé bý šídé áŕóúñd ţhé híšţóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {dna} íš çúţ óñçé áţ ţhé ţóp áñd ţwíçé áţ ţhé bóţţóm, whéŕé íţš ţwó çóílš líé šídé bý šídé áŕóúñd ţhé híšţóñéš. Wŕáppéd ţhíš ţíghţlý, ţhé DÑÁ íš háŕdéŕ fóŕ géñé-ŕéádíñg éñzýméš ţó ŕéáçh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Wháţ hóldš ţhé DÑÁ óñţó ţhé híšţóñé špóól?~~~~~~~~~~~~~~~~~⦄",
     "options": [
