@@ -9,7 +9,7 @@
  "id": "chaperonin",
  "number": 102,
  "title": "Chaperonin",
- "subtitle": "Ein Fass mit Deckel, in dem sich neue Proteine geschützt falten",
+ "subtitle": "Eine Kammer, in der sich die neuen Proteine eines Bakteriums falten, ohne zu verklumpen",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Ein neues Protein ist nur eine Kette, bis es sich in seine Arbeitsform faltet. In E.-coli-Bakterien können sich etwa 85 Proteinarten, einige davon lebenswichtig, nur mit Hilfe von GroEL falten. GroEL schließt jeweils eine Kette in eine Kammer ein, die GroES verschließt, und dort faltet sich die Kette, ohne zu verklumpen.",
+   "facts": [
+    "chaperonin_ecoli_substrates",
+    "chaperonin_folding_cage"
+   ]
+  },
+  "points": [
+   {
+    "id": "heat-shock",
+    "text": "Hitze bringt Proteine aus der Form. Wird es plötzlich heiß, bilden Zellen mehr Hitzeschockproteine, die ungefaltete Ketten auffangen, bevor sie verklumpen. GroEL ist eines davon, und E. coli braucht es, um bei 42 °C zu wachsen.",
+    "facts": [
+     "chaperonin_heat_shock",
+     "groe_essential"
+    ]
+   },
+   {
+    "id": "your-mitochondria",
+    "text": "Deine Mitochondrien haben ihr eigenes GroEL, Hsp60 genannt, so ähnlich, dass menschliches Hsp60 in E. coli die Arbeit von GroEL übernehmen kann. Eine kleine Veränderung darin verursacht eine seltene erbliche Nervenkrankheit, die hereditäre spastische Spinalparalyse.",
+    "facts": [
+     "chaperonin_human_hsp60"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ohne diese Maschine können E.-coli-Bakterien nicht wachsen, bei keiner Temperatur.",
   "fact": "groe_essential"
@@ -131,8 +156,40 @@
   }
  ],
  "facts": {
+  "chaperonin_ecoli_substrates": {
+   "statement": "Etwa 250 verschiedene Proteine von E. coli treten mit GroEL in Kontakt; etwa 85 davon, darunter 13 lebenswichtige Proteine, erreichen ihren gefalteten Zustand nur mit GroEL und GroES.",
+   "source": {
+    "citation": "Kerner MJ, Naylor DJ, Ishihama Y, Maier T, Chang HC, Stines AP, Georgopoulos C, Frishman D, Hayer-Hartl M, Mann M, Hartl FU (2005) Proteome-wide analysis of chaperonin-dependent protein folding in Escherichia coli. Cell 122:209–220.",
+    "doi": "10.1016/j.cell.2005.05.028",
+    "pmid": 16051146
+   }
+  },
+  "chaperonin_folding_cage": {
+   "statement": "GroEL bindet eine nicht native Proteinkette über wasserabweisende Reste; bindet dann GroES, wird die Kette in eine vergrößerte Kammer eingeschlossen, in der sie sich falten kann, ohne zu verklumpen, in Zyklen, die von der ATPase-Aktivität von GroEL angetrieben werden.",
+   "source": {
+    "citation": "Hayer-Hartl M, Bracher A, Hartl FU (2016) The GroEL–GroES chaperonin machine: a nano-cage for protein folding. Trends Biochem Sci 41:62–76.",
+    "doi": "10.1016/j.tibs.2015.07.009",
+    "pmid": 26422689
+   }
+  },
+  "chaperonin_heat_shock": {
+   "statement": "Plötzliche Temperaturanstiege schädigen Strukturen der Zelle; Zellen reagieren darauf, indem sie Hitzeschockproteine bilden. Die am stärksten konservierten davon sind Chaperone, die das Verklumpen von Proteinen verhindern und ihnen helfen, ihre Arbeitsform zu erreichen.",
+   "source": {
+    "citation": "Richter K, Haslbeck M, Buchner J (2010) The heat shock response: life on the verge of death. Mol Cell 40:253–266.",
+    "doi": "10.1016/j.molcel.2010.10.006",
+    "pmid": 20965420
+   }
+  },
+  "chaperonin_human_hsp60": {
+   "statement": "Menschliches mitochondriales Hsp60 kann zusammen mit seinem Partner Hsp10 GroEL und GroES in E. coli ersetzen; die Mutation V72I in Hsp60, die das nicht kann, verursacht eine erbliche Form der spastischen Spinalparalyse (SPG13).",
+   "source": {
+    "citation": "Hansen JJ, Dürr A, Cournu-Rebeix I, Georgopoulos C, Ang D, Nielsen MN, Davoine CS, Brice A, Fontaine B, Gregersen N, Bross P (2002) Hereditary spastic paraplegia SPG13 is associated with a mutation in the gene encoding the mitochondrial chaperonin Hsp60. Am J Hum Genet 70:1328–1332.",
+    "doi": "10.1086/339935",
+    "pmid": 11898127
+   }
+  },
   "groe_essential": {
-   "statement": "Die Gene groES und groEL von Escherichia coli sind für das Wachstum der Bakterien bei allen Temperaturen unverzichtbar, nicht nur beim Hitzeschock.",
+   "statement": "Die Gene groES und groEL von Escherichia coli gehören zu den Hitzeschockgenen und sind für das Wachstum bei hoher Temperatur (42 °C) nötig; sie sind auch bei allen getesteten niedrigeren Temperaturen (17 bis 30 °C) für das Wachstum unverzichtbar.",
    "source": {
     "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
     "doi": "10.1128/jb.171.3.1379-1385.1989",
@@ -172,7 +229,7 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei Ringe und ein Deckel",
-   "text": "GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP."
+   "text": "GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP, das jedes Öffnen und Schließen des Deckels taktet."
   },
   {
    "id": "folding-chamber",
@@ -198,7 +255,7 @@
    "view": "halves",
    "lod": 0,
    "title": "Der offene Ring",
-   "text": "Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet."
+   "text": "Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet. So arbeitet die Maschine einen steten Strom neuer Ketten ab."
   }
  ]
 }

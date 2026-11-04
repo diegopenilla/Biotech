@@ -9,14 +9,48 @@
  "id": "amyloid-fibril",
  "number": 103,
  "title": "Fibrilla amiloide",
- "subtitle": "Proteínas mal plegadas apiladas en una fibra, como en la enfermedad de Alzheimer",
+ "subtitle": "La fibra mal plegada que se acumula en el cerebro en la enfermedad de Alzheimer",
  "types": [
   {
    "id": "protein-structure",
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La enfermedad de Alzheimer causa unos dos de cada tres casos de demencia, la pérdida lenta de la memoria y del pensamiento en la edad avanzada. En el cerebro de una persona con alzhéimer, una pequeña proteína llamada β-amiloide se apila en fibras como esta. Se amontonan en placas entre las neuronas, junto a ovillos de otra proteína, la tau.",
+   "facts": [
+    "amyloid_app_protective",
+    "amyloid_alzheimer_plaques"
+   ]
+  },
+  "points": [
+   {
+    "id": "genes",
+    "text": "Ciertos cambios raros en la APP, la proteína de la que se corta el Aβ, causan un alzhéimer que se hereda en familias, y un cambio que reduce el Aβ protege contra él. Por eso muchos científicos creen que el Aβ impulsa la enfermedad.",
+    "facts": [
+     "amyloid_app_mutation",
+     "amyloid_app_protective",
+     "amyloid_hypothesis"
+    ]
+   },
+   {
+    "id": "still-debated",
+    "text": "El amiloide se acumula durante décadas antes de que falle la memoria: a los 90 años, unas 4 de cada 10 personas con memoria normal lo tienen. Cómo daña a las neuronas, y qué más falla, sigue en debate.",
+    "facts": [
+     "amyloid_without_dementia",
+     "amyloid_alzheimer_plaques"
+    ]
+   },
+   {
+    "id": "medicines",
+    "text": "Ya existen anticuerpos que eliminan el amiloide del cerebro. En un gran ensayo, el lecanemab frenó el deterioro solo de forma moderada en 18 meses, y cerca de 1 de cada 8 pacientes tuvo hinchazón o líquido en el cerebro en las imágenes.",
+    "facts": [
+     "amyloid_lecanemab"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Proteínas que no se parecen en nada, en enfermedades muy distintas, se apilan todas en este mismo núcleo β cruzado.",
   "fact": "amyloid_common_core"
@@ -94,12 +128,60 @@
   }
  ],
  "facts": {
+  "amyloid_alzheimer_plaques": {
+   "statement": "La enfermedad de Alzheimer se define biológicamente por placas que contienen β-amiloide y ovillos que contienen tau, y es una causa frecuente de pérdida de memoria y de pensamiento en la mediana edad y la vejez. Su biología se entiende como una interacción compleja en la que tanto el Aβ como la tau desempeñan un papel, y aún faltan tratamientos que cambien sustancialmente su curso.",
+   "source": {
+    "citation": "Knopman DS, Amieva H, Petersen RC, Chételat G, Holtzman DM, Hyman BT, Nixon RA, Jones DT (2021) Alzheimer disease. Nat Rev Dis Primers 7:33.",
+    "doi": "10.1038/s41572-021-00269-y",
+    "pmid": 33986301
+   }
+  },
+  "amyloid_app_mutation": {
+   "statement": "En familias con alzhéimer de inicio temprano, una mutación puntual en el gen de la proteína precursora del amiloide (APP), cerca del final de la secuencia del β-amiloide, se heredaba junto con la enfermedad.",
+   "source": {
+    "citation": "Goate A, Chartier-Harlin MC, Mullan M, Brown J, Crawford F, Fidani L, Giuffra L, Haynes A, Irving N, James L, Mant R, Newton P, Rooke K, Roques P, Talbot C, Pericak-Vance M, Roses A, Williamson R, Rossor M, Owen M, Hardy J (1991) Segregation of a missense mutation in the amyloid precursor protein gene with familial Alzheimer's disease. Nature 349:704–706.",
+    "doi": "10.1038/349704a0",
+    "pmid": 1671712
+   }
+  },
+  "amyloid_app_protective": {
+   "statement": "Cerca de dos tercios de la demencia en personas mayores de 60 años se deben a la enfermedad de Alzheimer. Una mutación rara de la APP hallada en islandeses (A673T), que reduce en un 40 % aproximadamente la formación de β-amiloide en el laboratorio, protege contra la enfermedad de Alzheimer.",
+   "source": {
+    "citation": "Jonsson T, Atwal JK, Steinberg S, Snaedal J, Jonsson PV, Bjornsson S, Stefansson H, Sulem P, Gudbjartsson D, Maloney J, Hoyte K, Gustafson A, Liu Y, Lu Y, Bhangale T, Graham RR, Huttenlocher J, Bjornsdottir G, Andreassen OA, Jönsson EG, Palotie A, Behrens TW, Magnusson OT, Kong A, Thorsteinsdottir U, Watts RJ, Stefansson K (2012) A mutation in APP protects against Alzheimer's disease and age-related cognitive decline. Nature 488:96–99.",
+    "doi": "10.1038/nature11283",
+    "pmid": 22801501
+   }
+  },
   "amyloid_common_core": {
    "statement": "Seis fibrillas amiloides distintas extraídas de tejidos y dos hechas en el laboratorio dieron patrones de difracción de rayos X parecidos: láminas β paralelas al eje de la fibra, con sus hebras perpendiculares a él. Las fibrillas amiloides comparten este núcleo, sea cual sea la proteína de la que están hechas.",
    "source": {
     "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
     "doi": "10.1006/jmbi.1997.1348",
     "pmid": 9356260
+   }
+  },
+  "amyloid_hypothesis": {
+   "statement": "Según la hipótesis del amiloide, la acumulación de β-amiloide en el cerebro es el principal motor de la enfermedad de Alzheimer, y el resto del proceso, incluidos los ovillos de tau, se deriva de ella.",
+   "source": {
+    "citation": "Hardy J, Selkoe DJ (2002) The amyloid hypothesis of Alzheimer's disease: progress and problems on the road to therapeutics. Science 297:353–356.",
+    "doi": "10.1126/science.1072994",
+    "pmid": 12130773
+   }
+  },
+  "amyloid_lecanemab": {
+   "statement": "En un ensayo de 18 meses en alzhéimer temprano, el anticuerpo lecanemab eliminó amiloide del cerebro y produjo un deterioro moderadamente menor que el placebo, pero el 12,6 % de los pacientes presentó hinchazón o líquido en el cerebro en las imágenes (ARIA-E).",
+   "source": {
+    "citation": "van Dyck CH, Swanson CJ, Aisen P, Bateman RJ, Chen C, Gee M, Kanekiyo M, Li D, Reyderman L, Cohen S, Froelich L, Katayama S, Sabbagh M, Vellas B, Watson D, Dhadda S, Irizarry M, Kramer LD, Iwatsubo T (2023) Lecanemab in early Alzheimer's disease. N Engl J Med 388:9–21.",
+    "doi": "10.1056/NEJMoa2212948",
+    "pmid": 36449413
+   }
+  },
+  "amyloid_without_dementia": {
+   "statement": "Entre las personas con memoria y pensamiento normales, la proporción con amiloide en el cerebro pasó de cerca del 10 % a los 50 años a cerca del 44 % a los 90, lo que sugiere de 20 a 30 años entre la acumulación de amiloide y la demencia.",
+   "source": {
+    "citation": "Jansen WJ, Ossenkoppele R, Knol DL, Tijms BM, Scheltens P, Verhey FRJ, Visser PJ, Amyloid Biomarker Study Group (2015) Prevalence of cerebral amyloid pathology in persons without dementia: a meta-analysis. JAMA 313:1924–1938.",
+    "doi": "10.1001/jama.2015.4668",
+    "pmid": 25988462
    }
   }
  },
@@ -143,14 +225,14 @@
    "view": "down-the-fibril",
    "lod": 0,
    "title": "Una U plana",
-   "text": "Mirando a lo largo de la fibrilla, cada molécula está tumbada y plegada en forma de U: la {strand-1}, un {turn} y luego la {strand-2}. Solo se dibujan los residuos 17 a 42: la primera parte de cada cadena se mueve demasiado para poder fijarla."
+   "text": "Mirando a lo largo de la fibrilla, cada molécula está tumbada y plegada en forma de U: la {strand-1}, un {turn} y luego la {strand-2}. Solo se dibujan los residuos 17 a 42: la primera parte de cada cadena se mueve demasiado para poder fijarla. Como cada U está tumbada, la siguiente molécula puede apilarse justo encima: así es como una fibrilla se alarga."
   },
   {
    "id": "cross-beta",
    "view": "ladder",
    "lod": 0,
    "title": "El núcleo β cruzado",
-   "text": "En un corte a lo largo de una lámina, las {strand-2|segundas hebras} de las cinco moléculas quedan una junto a otra como los peldaños de una escalera, a menos de medio nanómetro. Los puentes de hidrógeno unen cada hebra con la de arriba y la de abajo, así que las hebras forman dos láminas que recorren la fibrilla a lo largo, mientras cada hebra la cruza. Este es el núcleo β cruzado."
+   "text": "En un corte a lo largo de una lámina, las {strand-2|segundas hebras} de las cinco moléculas quedan una junto a otra como los peldaños de una escalera, a menos de medio nanómetro. Los puentes de hidrógeno unen cada hebra con la de arriba y la de abajo, así que las hebras forman dos láminas que recorren la fibrilla a lo largo, mientras cada hebra la cruza. Este es el núcleo β cruzado. Unido de esta manera, el núcleo es muy estable, así que las fibrillas son difíciles de deshacer."
   }
  ]
 }

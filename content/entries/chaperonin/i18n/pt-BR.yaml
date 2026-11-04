@@ -1,5 +1,5 @@
 title: Chaperonina
-subtitle: Um barril com tampa, onde as proteínas novas se dobram em segurança
+subtitle: Uma câmara onde as proteínas novas de uma bactéria se dobram sem grudar umas nas outras
 habitat: Dentro das bactérias E. coli · parentes trabalham nas suas mitocôndrias
 wonder:
   text: As bactérias E. coli não conseguem crescer sem esta máquina, em nenhuma temperatura.
@@ -42,7 +42,7 @@ stats:
 tour:
   two-rings:
     title: Dois anéis e uma tampa
-    text: 'O GroEL é formado por dois anéis de sete subunidades, empilhados costas com costas: o {cis-ring} e o {trans-ring}. Em cima fica a {groes}, um anel menor de sete que tampa um dos anéis. Cada subunidade do anel tampado segura uma molécula de {adp|ADP}: a máquina funciona com ATP.'
+    text: 'O GroEL é formado por dois anéis de sete subunidades, empilhados costas com costas: o {cis-ring} e o {trans-ring}. Em cima fica a {groes}, um anel menor de sete que tampa um dos anéis. Cada subunidade do anel tampado segura uma molécula de {adp|ADP}: a máquina funciona com ATP, que marca o ritmo de cada abertura e fechamento da tampa.'
   folding-chamber:
     title: A câmara de dobramento
     text: 'Cortada de través e vista de baixo, sem o anel trans: olhamos para cima, dentro do {cis-ring}, cujas sete subunidades cercam a câmara de dobramento sob a {groes}. Quando o GroES se liga, a parte de cima das subunidades sobe e gira, o que dobra o volume da câmara e a reveste de grupos que atraem água. Uma única cadeia de proteína desdobrada, fechada aqui, pode se dobrar longe de outras cadeias com as quais poderia se embolar.'
@@ -56,4 +56,12 @@ tour:
       reveal: 'Da própria sequência de aminoácidos da cadeia. Christian Anfinsen mostrou que uma proteína desdobrada pode se dobrar de novo sozinha num tubo de ensaio: a sequência contém a informação da sua forma final. O GroEL não molda a cadeia; ele oferece um lugar protegido para ela se dobrar, longe de outras cadeias desdobradas às quais poderia grudar.'
   the-open-ring:
     title: O anel aberto
-    text: 'Cortada ao meio: o {cis-ring} mantém a sua câmara fechada sob a tampa, enquanto o {trans-ring} embaixo está aberto. A sua borda interna tem regiões que repelem a água e agarram cadeias desdobradas, as mesmas que o anel cis escondeu quando o GroES se ligou. Os dois anéis se revezam: um dobra enquanto o outro espera a próxima cadeia.'
+    text: 'Cortada ao meio: o {cis-ring} mantém a sua câmara fechada sob a tampa, enquanto o {trans-ring} embaixo está aberto. A sua borda interna tem regiões que repelem a água e agarram cadeias desdobradas, as mesmas que o anel cis escondeu quando o GroES se ligou. Os dois anéis se revezam: um dobra enquanto o outro espera a próxima cadeia, e assim a máquina continua trabalhando num fluxo constante de cadeias novas.'
+why:
+  lead:
+    text: Uma proteína nova é só uma cadeia até se dobrar na sua forma de trabalho. Nas bactérias E. coli, cerca de 85 tipos de proteína, alguns deles essenciais, só conseguem se dobrar com a ajuda do GroEL. Ele fecha uma cadeia por vez numa câmara, tampada pelo GroES, onde a cadeia se dobra sem grudar em outras.
+  points:
+    heat-shock:
+      text: O calor tira as proteínas da sua forma. Quando a temperatura sobe de repente, as células fazem mais proteínas de choque térmico, que pegam as cadeias desdobradas antes que elas grudem. O GroEL é uma delas, e a E. coli precisa dele para crescer a 42 °C.
+    your-mitochondria:
+      text: As suas mitocôndrias têm o seu próprio GroEL, chamado Hsp60, tão parecido que a Hsp60 humana consegue fazer o trabalho do GroEL dentro da E. coli. Uma pequena mudança nela causa uma doença nervosa hereditária rara, a paraplegia espástica hereditária.

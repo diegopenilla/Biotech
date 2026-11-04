@@ -9,14 +9,48 @@
  "id": "amyloid-fibril",
  "number": 103,
  "title": "Fibrila amiloide",
- "subtitle": "Proteínas mal dobradas empilhadas numa fibra, como na doença de Alzheimer",
+ "subtitle": "A fibra mal dobrada que se acumula no cérebro na doença de Alzheimer",
  "types": [
   {
    "id": "protein-structure",
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A doença de Alzheimer causa cerca de dois em cada três casos de demência, a perda lenta da memória e do raciocínio na velhice. No cérebro de uma pessoa com Alzheimer, uma pequena proteína chamada beta-amiloide se empilha em fibras como esta. Elas se amontoam em placas entre os neurônios, ao lado de emaranhados de outra proteína, a tau.",
+   "facts": [
+    "amyloid_app_protective",
+    "amyloid_alzheimer_plaques"
+   ]
+  },
+  "points": [
+   {
+    "id": "genes",
+    "text": "Mudanças raras na APP, a proteína da qual o Aβ é cortado, causam um Alzheimer que passa de pais para filhos, e uma mudança que reduz o Aβ protege contra ele. Por isso muitos cientistas acham que o Aβ impulsiona a doença.",
+    "facts": [
+     "amyloid_app_mutation",
+     "amyloid_app_protective",
+     "amyloid_hypothesis"
+    ]
+   },
+   {
+    "id": "still-debated",
+    "text": "O amiloide se acumula por décadas antes de a memória falhar: aos 90 anos, cerca de 4 em cada 10 pessoas com memória normal o têm. Como ele danifica os neurônios, e o que mais dá errado, ainda está em debate.",
+    "facts": [
+     "amyloid_without_dementia",
+     "amyloid_alzheimer_plaques"
+    ]
+   },
+   {
+    "id": "medicines",
+    "text": "Já existem anticorpos que removem o amiloide do cérebro. Num grande estudo clínico, o lecanemabe freou o declínio apenas de forma moderada em 18 meses, e cerca de 1 em cada 8 pacientes teve inchaço ou líquido no cérebro nos exames de imagem.",
+    "facts": [
+     "amyloid_lecanemab"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Proteínas que não têm nada a ver umas com as outras, em doenças muito diferentes, se empilham todas neste mesmo núcleo beta cruzado.",
   "fact": "amyloid_common_core"
@@ -94,12 +128,60 @@
   }
  ],
  "facts": {
+  "amyloid_alzheimer_plaques": {
+   "statement": "A doença de Alzheimer é definida biologicamente por placas que contêm beta-amiloide e emaranhados que contêm tau, e é uma causa comum de perda de memória e de raciocínio na meia-idade e na velhice. A sua biologia é vista como uma interação complexa em que o Aβ e a tau têm papéis, e ainda faltam tratamentos que mudem substancialmente o seu curso.",
+   "source": {
+    "citation": "Knopman DS, Amieva H, Petersen RC, Chételat G, Holtzman DM, Hyman BT, Nixon RA, Jones DT (2021) Alzheimer disease. Nat Rev Dis Primers 7:33.",
+    "doi": "10.1038/s41572-021-00269-y",
+    "pmid": 33986301
+   }
+  },
+  "amyloid_app_mutation": {
+   "statement": "Em famílias com Alzheimer de início precoce, uma mutação pontual no gene da proteína precursora do amiloide (APP), perto do fim da sequência do beta-amiloide, era herdada junto com a doença.",
+   "source": {
+    "citation": "Goate A, Chartier-Harlin MC, Mullan M, Brown J, Crawford F, Fidani L, Giuffra L, Haynes A, Irving N, James L, Mant R, Newton P, Rooke K, Roques P, Talbot C, Pericak-Vance M, Roses A, Williamson R, Rossor M, Owen M, Hardy J (1991) Segregation of a missense mutation in the amyloid precursor protein gene with familial Alzheimer's disease. Nature 349:704–706.",
+    "doi": "10.1038/349704a0",
+    "pmid": 1671712
+   }
+  },
+  "amyloid_app_protective": {
+   "statement": "Cerca de dois terços da demência em pessoas com mais de 60 anos se devem à doença de Alzheimer. Uma mutação rara da APP encontrada em islandeses (A673T), que reduz em cerca de 40% a formação de beta-amiloide em laboratório, protege contra a doença de Alzheimer.",
+   "source": {
+    "citation": "Jonsson T, Atwal JK, Steinberg S, Snaedal J, Jonsson PV, Bjornsson S, Stefansson H, Sulem P, Gudbjartsson D, Maloney J, Hoyte K, Gustafson A, Liu Y, Lu Y, Bhangale T, Graham RR, Huttenlocher J, Bjornsdottir G, Andreassen OA, Jönsson EG, Palotie A, Behrens TW, Magnusson OT, Kong A, Thorsteinsdottir U, Watts RJ, Stefansson K (2012) A mutation in APP protects against Alzheimer's disease and age-related cognitive decline. Nature 488:96–99.",
+    "doi": "10.1038/nature11283",
+    "pmid": 22801501
+   }
+  },
   "amyloid_common_core": {
    "statement": "Seis fibrilas amiloides diferentes extraídas de tecidos e duas feitas em laboratório deram padrões de difração de raios X parecidos: folhas β paralelas ao eixo da fibra, com as fitas perpendiculares a ele. As fibrilas amiloides compartilham esse núcleo, seja qual for a proteína de que são feitas.",
    "source": {
     "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
     "doi": "10.1006/jmbi.1997.1348",
     "pmid": 9356260
+   }
+  },
+  "amyloid_hypothesis": {
+   "statement": "Segundo a hipótese amiloide, o acúmulo de beta-amiloide no cérebro é o principal motor da doença de Alzheimer, e o resto do processo da doença, incluindo os emaranhados de tau, decorre dele.",
+   "source": {
+    "citation": "Hardy J, Selkoe DJ (2002) The amyloid hypothesis of Alzheimer's disease: progress and problems on the road to therapeutics. Science 297:353–356.",
+    "doi": "10.1126/science.1072994",
+    "pmid": 12130773
+   }
+  },
+  "amyloid_lecanemab": {
+   "statement": "Num estudo de 18 meses em Alzheimer inicial, o anticorpo lecanemabe removeu amiloide do cérebro e levou a um declínio moderadamente menor que o placebo, mas 12,6% dos pacientes tiveram inchaço ou líquido no cérebro nos exames (ARIA-E).",
+   "source": {
+    "citation": "van Dyck CH, Swanson CJ, Aisen P, Bateman RJ, Chen C, Gee M, Kanekiyo M, Li D, Reyderman L, Cohen S, Froelich L, Katayama S, Sabbagh M, Vellas B, Watson D, Dhadda S, Irizarry M, Kramer LD, Iwatsubo T (2023) Lecanemab in early Alzheimer's disease. N Engl J Med 388:9–21.",
+    "doi": "10.1056/NEJMoa2212948",
+    "pmid": 36449413
+   }
+  },
+  "amyloid_without_dementia": {
+   "statement": "Entre pessoas com memória e raciocínio normais, a parcela com amiloide no cérebro subiu de cerca de 10% aos 50 anos para cerca de 44% aos 90, o que sugere de 20 a 30 anos entre o acúmulo de amiloide e a demência.",
+   "source": {
+    "citation": "Jansen WJ, Ossenkoppele R, Knol DL, Tijms BM, Scheltens P, Verhey FRJ, Visser PJ, Amyloid Biomarker Study Group (2015) Prevalence of cerebral amyloid pathology in persons without dementia: a meta-analysis. JAMA 313:1924–1938.",
+    "doi": "10.1001/jama.2015.4668",
+    "pmid": 25988462
    }
   }
  },
@@ -143,14 +225,14 @@
    "view": "down-the-fibril",
    "lod": 0,
    "title": "Um U achatado",
-   "text": "Olhando ao longo da fibrila, cada molécula fica deitada, dobrada em forma de U: a {strand-1}, uma {turn} e depois a {strand-2}. Só os resíduos 17 a 42 aparecem: a primeira parte de cada cadeia se mexe demais para ser fixada."
+   "text": "Olhando ao longo da fibrila, cada molécula fica deitada, dobrada em forma de U: a {strand-1}, uma {turn} e depois a {strand-2}. Só os resíduos 17 a 42 aparecem: a primeira parte de cada cadeia se mexe demais para ser fixada. Como cada U fica deitado, a molécula seguinte pode se empilhar logo em cima: é assim que uma fibrila fica mais longa."
   },
   {
    "id": "cross-beta",
    "view": "ladder",
    "lod": 0,
    "title": "O núcleo beta cruzado",
-   "text": "Num corte ao longo de uma folha, as {strand-2|segundas fitas} das cinco moléculas ficam lado a lado como os degraus de uma escada, a menos de meio nanômetro uma da outra. Ligações de hidrogênio unem cada fita às de cima e de baixo, então as fitas formam duas folhas que percorrem a fibrila no comprimento, enquanto cada fita a atravessa. Este é o núcleo beta cruzado."
+   "text": "Num corte ao longo de uma folha, as {strand-2|segundas fitas} das cinco moléculas ficam lado a lado como os degraus de uma escada, a menos de meio nanômetro uma da outra. Ligações de hidrogênio unem cada fita às de cima e de baixo, então as fitas formam duas folhas que percorrem a fibrila no comprimento, enquanto cada fita a atravessa. Este é o núcleo beta cruzado. Unido desse jeito, o núcleo é muito estável, por isso as fibrilas são difíceis de desmanchar."
   }
  ]
 }

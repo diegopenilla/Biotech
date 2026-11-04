@@ -1,5 +1,5 @@
 title: Chaperonin
-subtitle: Ein Fass mit Deckel, in dem sich neue Proteine geschützt falten
+subtitle: Eine Kammer, in der sich die neuen Proteine eines Bakteriums falten, ohne zu verklumpen
 habitat: In E.-coli-Bakterien · Verwandte arbeiten in deinen Mitochondrien
 wonder:
   text: Ohne diese Maschine können E.-coli-Bakterien nicht wachsen, bei keiner Temperatur.
@@ -42,7 +42,7 @@ stats:
 tour:
   two-rings:
     title: Zwei Ringe und ein Deckel
-    text: 'GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP.'
+    text: 'GroEL besteht aus zwei Ringen aus je sieben Untereinheiten, Rücken an Rücken gestapelt: dem {cis-ring} und dem {trans-ring}. Obendrauf sitzt der {groes}, ein kleinerer Ring aus sieben Untereinheiten, der einen der Ringe wie ein Deckel verschließt. Jede Untereinheit des bedeckten Rings hält ein {adp|ADP}-Molekül: Die Maschine läuft mit ATP, das jedes Öffnen und Schließen des Deckels taktet.'
   folding-chamber:
     title: Die Faltungskammer
     text: 'Quer geschnitten und von unten gesehen, ohne den trans-Ring: Wir blicken hinauf in den {cis-ring}, dessen sieben Untereinheiten die Faltungskammer unter dem {groes} umgeben. Wenn GroES bindet, heben und drehen sich die oberen Teile der Untereinheiten; das verdoppelt das Volumen der Kammer und kleidet sie mit wasserliebenden Gruppen aus. Eine einzelne ungefaltete Proteinkette, die hier eingeschlossen ist, kann sich falten, fern von anderen Ketten, mit denen sie verklumpen könnte.'
@@ -56,4 +56,12 @@ tour:
       reveal: 'Aus der eigenen Aminosäuresequenz der Kette. Christian Anfinsen zeigte, dass sich ein entfaltetes Protein im Reagenzglas von selbst wieder falten kann: Die Sequenz enthält die Information für seine endgültige Form. GroEL formt die Kette nicht; es bietet ihr einen geschützten Ort zum Falten, fern von anderen ungefalteten Ketten, an denen sie haften bleiben könnte.'
   the-open-ring:
     title: Der offene Ring
-    text: 'Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet.'
+    text: 'Halbiert: Der {cis-ring} hält seine Kammer unter dem Deckel geschlossen, während der {trans-ring} darunter offen ist. Sein innerer Rand trägt wasserabweisende Stellen, die ungefaltete Ketten packen: dieselben, die der cis-Ring versteckt hat, als GroES band. Die beiden Ringe wechseln sich ab: Einer faltet, während der andere auf die nächste Kette wartet. So arbeitet die Maschine einen steten Strom neuer Ketten ab.'
+why:
+  lead:
+    text: Ein neues Protein ist nur eine Kette, bis es sich in seine Arbeitsform faltet. In E.-coli-Bakterien können sich etwa 85 Proteinarten, einige davon lebenswichtig, nur mit Hilfe von GroEL falten. GroEL schließt jeweils eine Kette in eine Kammer ein, die GroES verschließt, und dort faltet sich die Kette, ohne zu verklumpen.
+  points:
+    heat-shock:
+      text: Hitze bringt Proteine aus der Form. Wird es plötzlich heiß, bilden Zellen mehr Hitzeschockproteine, die ungefaltete Ketten auffangen, bevor sie verklumpen. GroEL ist eines davon, und E. coli braucht es, um bei 42 °C zu wachsen.
+    your-mitochondria:
+      text: Deine Mitochondrien haben ihr eigenes GroEL, Hsp60 genannt, so ähnlich, dass menschliches Hsp60 in E. coli die Arbeit von GroEL übernehmen kann. Eine kleine Veränderung darin verursacht eine seltene erbliche Nervenkrankheit, die hereditäre spastische Spinalparalyse.

@@ -9,14 +9,37 @@
  "id": "collagen",
  "number": 101,
  "title": "Collagen",
- "subtitle": "The rope-like protein of skin, tendons and bones",
+ "subtitle": "The protein that holds your skin, tendons and bones together",
  "types": [
   {
    "id": "protein-structure",
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Collagen is the strong, rope-like protein between your cells. It makes up about three-quarters of the dry weight of your skin, and its fibres run through your tendons, bones and cartilage, holding them together.",
+   "facts": [
+    "collagen_skin_tendon"
+   ]
+  },
+  "points": [
+   {
+    "id": "vitamin-c",
+    "text": "To build collagen, your cells need vitamin C, which helps turn prolines into hydroxyprolines that steady the triple helix. Scurvy, the disease of too little vitamin C, weakens connective tissue, and wounds heal badly.",
+    "facts": [
+     "collagen_vitamin_c"
+    ]
+   },
+   {
+    "id": "brittle-bones",
+    "text": "In about 85 of every 100 people with brittle bone disease (osteogenesis imperfecta), a change in a gene for collagen weakens the bones, so they break easily, sometimes even before birth.",
+    "facts": [
+     "collagen_brittle_bone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Collagen is the most common protein in animals: about a third of all the protein in your body.",
   "fact": "collagen_most_abundant"
@@ -125,8 +148,24 @@
   }
  ],
  "facts": {
+  "collagen_brittle_bone": {
+   "statement": "Osteogenesis imperfecta (brittle bone disease) causes bone fragility, often with fractures before birth or in early childhood; in about 85% of people it is caused by dominant mutations in the type I collagen genes COL1A1 and COL1A2.",
+   "source": {
+    "citation": "Marini JC, Forlino A, Bächinger HP, Bishop NJ, Byers PH, De Paepe A, Fassier F, Fratzl-Zelman N, Kozloff KM, Krakow D, Montpetit K, Semler O (2017) Osteogenesis imperfecta. Nat Rev Dis Primers 3:17052.",
+    "doi": "10.1038/nrdp.2017.52",
+    "pmid": 28820180
+   }
+  },
   "collagen_most_abundant": {
    "statement": "Collagen is the most abundant protein in animals; in humans it makes up one-third of the total protein.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_skin_tendon": {
+   "statement": "Collagen accounts for about three-quarters of the dry weight of human skin; its triple helices assemble into the fibres of tissues and bone, and type I collagen fibrils in tendon reach up to 1 cm long.",
    "source": {
     "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
     "doi": "10.1146/annurev.biochem.77.032207.120833",
@@ -142,6 +181,14 @@
     "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
     "doi": "10.1016/S0969-2126(01)00224-6",
     "pmid": 8535783
+   }
+  },
+  "collagen_vitamin_c": {
+   "statement": "Vitamin C (ascorbate) is required to hydroxylate the prolines of procollagen, and hydroxyproline stabilises the triple helix; vitamin C deficiency (scurvy) brings defective connective tissue, notably poor wound healing.",
+   "source": {
+    "citation": "Peterkofsky B (1991) Ascorbate requirement for hydroxylation and secretion of procollagen: relationship to inhibition of collagen synthesis in scurvy. Am J Clin Nutr 54:1135S–1140S.",
+    "doi": "10.1093/ajcn/54.6.1135s",
+    "pmid": 1720597
    }
   }
  },
@@ -166,14 +213,14 @@
    "view": "side",
    "lod": 0,
    "title": "Three chains, one rope",
-   "text": "Three chains, {chain-1}, {chain-2} and {chain-3}, wind around one another into a triple helix. This model is a short piece made in the lab: 30 amino acids per chain, about 9 nm long. A real collagen molecule is about 300 nm long, and many of them pack side by side into the fibres of skin, tendon and bone."
+   "text": "Three chains, {chain-1}, {chain-2} and {chain-3}, wind around one another into a triple helix. This model is a short piece made in the lab: 30 amino acids per chain, about 9 nm long. A real collagen molecule is about 300 nm long, and many of them pack side by side into the fibres of skin, tendon and bone. In a tendon, those fibres carry the pull of a muscle to its bone."
   },
   {
    "id": "glycine-in-the-middle",
    "view": "cross-section",
    "lod": 0,
    "title": "Glycine in the middle",
-   "text": "Sliced across the helix: the three chains crowd together at the centre, where there is room only for the smallest amino acid. That is why every third amino acid of each chain is a {glycines|glycine}, whose side chain is a single hydrogen atom. Hydrogen bonds from each glycine hold the next chain, while prolines and hydroxyprolines stay outside."
+   "text": "Sliced across the helix: the three chains crowd together at the centre, where there is room only for the smallest amino acid. That is why every third amino acid of each chain is a {glycines|glycine}, whose side chain is a single hydrogen atom. Hydrogen bonds from each glycine hold the next chain, while prolines and hydroxyprolines stay outside. Making hydroxyproline takes vitamin C, which is why too little of it weakens collagen."
   },
   {
    "id": "one-swap",

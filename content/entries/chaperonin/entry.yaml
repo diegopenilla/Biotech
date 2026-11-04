@@ -3,7 +3,28 @@
 
 id: chaperonin
 title: "Chaperonin"
-subtitle: "A barrel with a lid, where new proteins fold in safety"
+subtitle: "A chamber where a bacterium's new proteins fold without clumping"
+why:
+  lead:
+    text: >-
+      A new protein is only a chain until it folds into its working shape. In
+      E. coli bacteria, about 85 kinds of protein, some of them essential, can
+      fold only with help from GroEL. It shuts one chain at a time in a
+      chamber, capped by GroES, where the chain folds without clumping.
+    facts: [chaperonin_ecoli_substrates, chaperonin_folding_cage]
+  points:
+    - id: heat-shock
+      text: >-
+        Heat shakes proteins out of shape. When it suddenly gets hot, cells
+        make extra heat-shock proteins that catch unfolded chains before they
+        clump. GroEL is one; E. coli needs it to grow at 42 °C.
+      facts: [chaperonin_heat_shock, groe_essential]
+    - id: your-mitochondria
+      text: >-
+        Your mitochondria have their own GroEL, called Hsp60, so alike that
+        human Hsp60 can do GroEL's job inside E. coli. One small change in it
+        causes a rare inherited nerve disease, hereditary spastic paraplegia.
+      facts: [chaperonin_human_hsp60]
 types: [molecular-machine, protein-structure]
 wonder:
   text: "E. coli bacteria cannot grow without this machine, at any temperature."
@@ -38,7 +59,8 @@ tour:
       GroEL is two rings of seven subunits, stacked back to back: the
       {cis-ring} and the {trans-ring}. On top sits the {groes}, a smaller
       ring of seven that caps one ring like a lid. Each subunit of the capped
-      ring holds an {adp|ADP} molecule: the machine runs on ATP.
+      ring holds an {adp|ADP} molecule: the machine runs on ATP, which times each opening
+      and closing of the lid.
   - id: folding-chamber
     view: chamber
     lod: 0
@@ -73,4 +95,5 @@ tour:
       while the {trans-ring} below is open. Its inner rim carries
       water-fearing patches that grab unfolded chains, the same kind of
       patches that the cis ring hid away when GroES bound. The two rings take
-      turns, one folding while the other waits for the next chain.
+      turns, one folding while the other waits for the next chain, so the machine
+      keeps working through a stream of new chains.

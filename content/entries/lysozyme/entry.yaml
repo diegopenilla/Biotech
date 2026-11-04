@@ -3,7 +3,34 @@
 
 id: lysozyme
 title: "Lysozyme"
-subtitle: "An enzyme that cuts open the walls of bacteria"
+subtitle: "An enzyme in your tears and saliva that cuts open the walls of bacteria"
+why:
+  lead:
+    text: >-
+      Bacteria wrap themselves in a tough wall woven from chains of sugars.
+      Lysozyme, found in your tears and saliva and in milk, cuts those chains,
+      and with enough cuts the wall gives way and the bacterium bursts. It is
+      one of your body's first defences against germs.
+    facts: [lysozyme_body_defence]
+  points:
+    - id: fleming
+      text: >-
+        Alexander Fleming discovered lysozyme in 1922, seven years before he
+        discovered penicillin. Both kill bacteria, but lysozyme is made by our
+        own bodies, while penicillin comes from a mould.
+      facts: [lysozyme_fleming_discovery, lysozyme_fleming_penicillin]
+    - id: fighting-back
+      text: >-
+        Some bacteria fight back. Staphylococcus aureus, which often lives on
+        human skin, decorates the sugars of its wall with small acetyl groups,
+        and lysozyme can no longer cut them.
+      facts: [lysozyme_staph_resistance]
+    - id: misfolding
+      text: >-
+        Rare changes in the human lysozyme gene make the protein misfold. It
+        then stacks into amyloid fibres that build up in the inner organs, a
+        disease that runs in families.
+      facts: [lysozyme_amyloidosis]
 types: [protein-structure]
 wonder:
   text: "Lysozyme was the first enzyme whose 3D shape anyone ever saw, in 1965."
@@ -35,7 +62,7 @@ tour:
       Lysozyme is a single {chain} of 129 amino acids, folded into a compact
       shape with a deep cleft across its face. A bacterium's wall is woven
       from long chains of sugars, and one of these chains fits along the
-      cleft. At the bottom wait two acidic amino acids, {glu35} and {asp52}.
+      cleft, ready to be cut. At the bottom wait two acidic amino acids, {glu35} and {asp52}.
   - id: four-bridges
     view: bridges
     lod: 0
@@ -43,7 +70,8 @@ tour:
     text: >-
       Cut open, the fold shows its {cysteines} in yellow. Their sulfur atoms
       join in pairs, making four disulfide bridges: strong covalent links that
-      help the folded chain keep its shape.
+      help the folded chain keep its shape. Bridges like these are common in
+      proteins that work outside cells, as lysozyme does in tears and egg white.
     predict:
       question: "Cysteine 6, near the start of the chain, is bridged to another cysteine. Where along the chain is its partner?"
       options:

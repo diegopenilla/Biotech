@@ -9,14 +9,37 @@
  "id": "collagen",
  "number": 101,
  "title": "Kollagen",
- "subtitle": "Das seilartige Protein von Haut, Sehnen und Knochen",
+ "subtitle": "Das Protein, das deine Haut, Sehnen und Knochen zusammenhält",
  "types": [
   {
    "id": "protein-structure",
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Kollagen ist das feste, seilartige Protein zwischen deinen Zellen. Es macht etwa drei Viertel des Trockengewichts deiner Haut aus, und seine Fasern durchziehen deine Sehnen, Knochen und Knorpel und halten sie zusammen.",
+   "facts": [
+    "collagen_skin_tendon"
+   ]
+  },
+  "points": [
+   {
+    "id": "vitamin-c",
+    "text": "Um Kollagen zu bauen, brauchen deine Zellen Vitamin C. Es hilft, Proline in Hydroxyproline umzuwandeln, die die Tripelhelix stabilisieren. Bei Skorbut, der Krankheit durch Vitamin-C-Mangel, wird das Bindegewebe schwach, und Wunden heilen schlecht.",
+    "facts": [
+     "collagen_vitamin_c"
+    ]
+   },
+   {
+    "id": "brittle-bones",
+    "text": "Bei etwa 85 von 100 Menschen mit Glasknochenkrankheit (Osteogenesis imperfecta) schwächt eine Veränderung in einem Kollagen-Gen die Knochen, sodass sie leicht brechen, manchmal schon vor der Geburt.",
+    "facts": [
+     "collagen_brittle_bone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Kollagen ist das häufigste Protein der Tiere: etwa ein Drittel aller Proteine in deinem Körper.",
   "fact": "collagen_most_abundant"
@@ -125,8 +148,24 @@
   }
  ],
  "facts": {
+  "collagen_brittle_bone": {
+   "statement": "Osteogenesis imperfecta (Glasknochenkrankheit) macht Knochen brüchig, oft mit Brüchen schon vor der Geburt oder in der frühen Kindheit; bei etwa 85 % der Betroffenen wird sie durch dominante Mutationen in den Typ-I-Kollagen-Genen COL1A1 und COL1A2 verursacht.",
+   "source": {
+    "citation": "Marini JC, Forlino A, Bächinger HP, Bishop NJ, Byers PH, De Paepe A, Fassier F, Fratzl-Zelman N, Kozloff KM, Krakow D, Montpetit K, Semler O (2017) Osteogenesis imperfecta. Nat Rev Dis Primers 3:17052.",
+    "doi": "10.1038/nrdp.2017.52",
+    "pmid": 28820180
+   }
+  },
   "collagen_most_abundant": {
    "statement": "Kollagen ist das häufigste Protein der Tiere; beim Menschen macht es ein Drittel des gesamten Proteins aus.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_skin_tendon": {
+   "statement": "Kollagen macht etwa drei Viertel des Trockengewichts menschlicher Haut aus; seine Tripelhelices lagern sich zu den Fasern von Geweben und Knochen zusammen, und Fibrillen aus Typ-I-Kollagen in Sehnen werden bis zu 1 cm lang.",
    "source": {
     "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
     "doi": "10.1146/annurev.biochem.77.032207.120833",
@@ -142,6 +181,14 @@
     "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
     "doi": "10.1016/S0969-2126(01)00224-6",
     "pmid": 8535783
+   }
+  },
+  "collagen_vitamin_c": {
+   "statement": "Vitamin C (Ascorbat) wird gebraucht, um die Proline des Prokollagens zu hydroxylieren, und Hydroxyprolin stabilisiert die Tripelhelix; Vitamin-C-Mangel (Skorbut) führt zu fehlerhaftem Bindegewebe, vor allem zu schlechter Wundheilung.",
+   "source": {
+    "citation": "Peterkofsky B (1991) Ascorbate requirement for hydroxylation and secretion of procollagen: relationship to inhibition of collagen synthesis in scurvy. Am J Clin Nutr 54:1135S–1140S.",
+    "doi": "10.1093/ajcn/54.6.1135s",
+    "pmid": 1720597
    }
   }
  },
@@ -166,14 +213,14 @@
    "view": "side",
    "lod": 0,
    "title": "Drei Ketten, ein Seil",
-   "text": "Drei Ketten, {chain-1}, {chain-2} und {chain-3}, winden sich umeinander zu einer Tripelhelix. Dieses Modell ist ein kurzes Stück aus dem Labor: 30 Aminosäuren pro Kette, etwa 9 nm lang. Ein echtes Kollagenmolekül ist etwa 300 nm lang, und viele davon lagern sich Seite an Seite zu den Fasern von Haut, Sehnen und Knochen zusammen."
+   "text": "Drei Ketten, {chain-1}, {chain-2} und {chain-3}, winden sich umeinander zu einer Tripelhelix. Dieses Modell ist ein kurzes Stück aus dem Labor: 30 Aminosäuren pro Kette, etwa 9 nm lang. Ein echtes Kollagenmolekül ist etwa 300 nm lang, und viele davon lagern sich Seite an Seite zu den Fasern von Haut, Sehnen und Knochen zusammen. In einer Sehne übertragen diese Fasern den Zug eines Muskels auf seinen Knochen."
   },
   {
    "id": "glycine-in-the-middle",
    "view": "cross-section",
    "lod": 0,
    "title": "Glycin in der Mitte",
-   "text": "Quer durch die Helix geschnitten: Die drei Ketten drängen sich in der Mitte zusammen, wo nur die kleinste Aminosäure Platz hat. Deshalb ist jede dritte Aminosäure jeder Kette ein {glycines|Glycin}, dessen Seitenkette ein einziges Wasserstoffatom ist. Wasserstoffbrücken von jedem Glycin halten die Nachbarkette fest, während Proline und Hydroxyproline außen bleiben."
+   "text": "Quer durch die Helix geschnitten: Die drei Ketten drängen sich in der Mitte zusammen, wo nur die kleinste Aminosäure Platz hat. Deshalb ist jede dritte Aminosäure jeder Kette ein {glycines|Glycin}, dessen Seitenkette ein einziges Wasserstoffatom ist. Wasserstoffbrücken von jedem Glycin halten die Nachbarkette fest, während Proline und Hydroxyproline außen bleiben. Um Hydroxyprolin herzustellen, braucht der Körper Vitamin C; deshalb schwächt ein Mangel daran das Kollagen."
   },
   {
    "id": "one-swap",

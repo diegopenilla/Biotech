@@ -9,14 +9,45 @@
  "id": "lysozyme",
  "number": 100,
  "title": "Lysozyme",
- "subtitle": "Une enzyme qui perce la paroi des bactéries",
+ "subtitle": "Une enzyme de vos larmes et de votre salive qui perce la paroi des bactéries",
  "types": [
   {
    "id": "protein-structure",
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les bactéries s’entourent d’une paroi solide, tissée de chaînes de sucres. Le lysozyme, présent dans vos larmes, votre salive et dans le lait, coupe ces chaînes ; avec assez de coupures, la paroi cède et la bactérie éclate. C’est l’une des premières défenses de votre corps contre les microbes.",
+   "facts": [
+    "lysozyme_body_defence"
+   ]
+  },
+  "points": [
+   {
+    "id": "fleming",
+    "text": "Alexander Fleming a découvert le lysozyme en 1922, sept ans avant de découvrir la pénicilline. Tous deux tuent des bactéries, mais le lysozyme est fabriqué par notre propre corps, alors que la pénicilline vient d’une moisissure.",
+    "facts": [
+     "lysozyme_fleming_discovery",
+     "lysozyme_fleming_penicillin"
+    ]
+   },
+   {
+    "id": "fighting-back",
+    "text": "Certaines bactéries se défendent. Staphylococcus aureus, qui vit souvent sur la peau humaine, garnit les sucres de sa paroi de petits groupes acétyle, et le lysozyme ne peut plus les couper.",
+    "facts": [
+     "lysozyme_staph_resistance"
+    ]
+   },
+   {
+    "id": "misfolding",
+    "text": "De rares changements dans le gène du lysozyme humain font que la protéine se replie mal. Elle s’empile alors en fibres amyloïdes qui s’accumulent dans les organes internes : une maladie qui se transmet dans les familles.",
+    "facts": [
+     "lysozyme_amyloidosis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Le lysozyme est la première enzyme dont on a vu la forme en 3D, en 1965.",
   "fact": "lysozyme_first_enzyme_structure"
@@ -103,12 +134,50 @@
   }
  ],
  "facts": {
+  "lysozyme_amyloidosis": {
+   "statement": "Des mutations ponctuelles du gène du lysozyme humain (Ile56Thr, Asp67His) causent une amylose systémique héréditaire rare, dans laquelle le lysozyme variant forme des dépôts amyloïdes dans les organes internes.",
+   "source": {
+    "citation": "Pepys MB, Hawkins PN, Booth DR, Vigushin DM, Tennent GA, Soutar AK, Totty N, Nguyen O, Blake CCF, Terry CJ, Feest TG, Zalin AM, Hsuan JJ (1993) Human lysozyme gene mutations cause hereditary systemic amyloidosis. Nature 362:553–557.",
+    "doi": "10.1038/362553a0",
+    "pmid": 8464497
+   }
+  },
+  "lysozyme_body_defence": {
+   "statement": "Le lysozyme est un pilier de l’immunité innée. Chez les mammifères, il abonde dans les larmes, la salive, le lait et d’autres sécrétions ainsi qu’à la surface des muqueuses, et il tue les bactéries surtout en coupant le peptidoglycane de leur paroi.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
   "lysozyme_first_enzyme_structure": {
    "statement": "Le lysozyme du blanc d’œuf de poule est la première enzyme dont la structure tridimensionnelle a été déterminée par diffraction des rayons X (Blake et al., 1965, à 2 Å de résolution).",
    "source": {
-    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
     "doi": "10.1038/206757a0",
-    "pmid": 11518970
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_fleming_discovery": {
+   "statement": "En 1922, Alexander Fleming a décrit le lysozyme, une substance présente dans les tissus et les sécrétions qui dissout les bactéries.",
+   "source": {
+    "citation": "Fleming A (1922) On a remarkable bacteriolytic element found in tissues and secretions. Proc R Soc Lond B 93:306–317.",
+    "doi": "10.1098/rspb.1922.0023"
+   }
+  },
+  "lysozyme_fleming_penicillin": {
+   "statement": "En 1929, Fleming a rapporté qu’une moisissure du genre Penicillium produit une substance qui arrête et tue les bactéries, et l’a nommée pénicilline.",
+   "source": {
+    "citation": "Fleming A (1929) On the antibacterial action of cultures of a penicillium, with special reference to their use in the isolation of B. influenzae. Br J Exp Pathol 10:226–236.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/"
+   }
+  },
+  "lysozyme_staph_resistance": {
+   "statement": "Staphylococcus aureus, qui colonise la peau et les muqueuses humaines, résiste au lysozyme parce que l’enzyme OatA ajoute des groupes O-acétyle à l’acide muramique du peptidoglycane de sa paroi ; sans OatA, il devient sensible.",
+   "source": {
+    "citation": "Bera A, Herbert S, Jakob A, Vollmer W, Götz F (2005) Why are pathogenic staphylococci so lysozyme resistant? The peptidoglycan O-acetyltransferase OatA is the major determinant for lysozyme resistance of Staphylococcus aureus. Mol Microbiol 55:778–787.",
+    "doi": "10.1111/j.1365-2958.2004.04446.x",
+    "pmid": 15661003
    }
   }
  },
@@ -133,14 +202,14 @@
    "view": "front",
    "lod": 0,
    "title": "Une chaîne, une fente",
-   "text": "Le lysozyme est une seule {chain|chaîne} de 129 acides aminés, repliée en une forme compacte creusée d’une fente profonde. La paroi d’une bactérie est tissée de longues chaînes de sucres, et l’une d’elles se loge le long de la fente. Au fond attendent deux acides aminés acides, le {glu35} et l’{asp52}."
+   "text": "Le lysozyme est une seule {chain|chaîne} de 129 acides aminés, repliée en une forme compacte creusée d’une fente profonde. La paroi d’une bactérie est tissée de longues chaînes de sucres, et l’une d’elles se loge le long de la fente, prête à être coupée. Au fond attendent deux acides aminés acides, le {glu35} et l’{asp52}."
   },
   {
    "id": "four-bridges",
    "view": "bridges",
    "lod": 0,
    "title": "Quatre ponts",
-   "text": "Ouverte par une coupe, la protéine repliée montre ses {cysteines} en jaune. Leurs atomes de soufre s’unissent deux à deux et forment quatre ponts disulfure : des liaisons covalentes solides qui aident la chaîne repliée à garder sa forme.",
+   "text": "Ouverte par une coupe, la protéine repliée montre ses {cysteines} en jaune. Leurs atomes de soufre s’unissent deux à deux et forment quatre ponts disulfure : des liaisons covalentes solides qui aident la chaîne repliée à garder sa forme. Des ponts comme ceux-ci sont fréquents dans les protéines qui travaillent hors des cellules, comme le lysozyme dans les larmes et le blanc d’œuf.",
    "predict": {
     "question": "La cystéine 6, près du début de la chaîne, est reliée par un pont à une autre cystéine. Où se trouve sa partenaire le long de la chaîne ?",
     "options": [

@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.vitamin-c.text",
+   "why.points.brittle-bones.text",
    "wonder.text",
    "types.protein-structure.label",
    "variants.peptide.label",
@@ -41,8 +44,11 @@
    "tour.one-swap.predict.options.2",
    "tour.one-swap.predict.options.3",
    "tour.one-swap.predict.reveal",
+   "facts.collagen_brittle_bone.statement",
    "facts.collagen_most_abundant.statement",
+   "facts.collagen_skin_tendon.statement",
    "facts.collagen_triple_helix.statement",
+   "facts.collagen_vitamin_c.statement",
    "related.dna.title",
    "related.lysozyme.title",
    "related.amyloid-fibril.title"
@@ -51,14 +57,37 @@
  "id": "collagen",
  "number": 101,
  "title": "⦃Çóllágéñ~~~~⦄",
- "subtitle": "⦃Ţhé ŕópé-líké pŕóţéíñ óf škíñ, ţéñdóñš áñd bóñéš~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ hóldš ýóúŕ škíñ, ţéñdóñš áñd bóñéš ţógéţhéŕ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "protein-structure",
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Çóllágéñ íš ţhé šţŕóñg, ŕópé-líké pŕóţéíñ béţwééñ ýóúŕ çéllš. Íţ mákéš úp ábóúţ ţhŕéé-qúáŕţéŕš óf ţhé dŕý wéíghţ óf ýóúŕ škíñ, áñd íţš fíbŕéš ŕúñ ţhŕóúgh ýóúŕ ţéñdóñš, bóñéš áñd çáŕţílágé, hóldíñg ţhém ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "collagen_skin_tendon"
+   ]
+  },
+  "points": [
+   {
+    "id": "vitamin-c",
+    "text": "⦃Ţó búíld çóllágéñ, ýóúŕ çéllš ñééd víţámíñ Ç, whíçh hélpš ţúŕñ pŕólíñéš íñţó hýdŕóxýpŕólíñéš ţháţ šţéádý ţhé ţŕíplé hélíx. Šçúŕvý, ţhé díšéášé óf ţóó líţţlé víţámíñ Ç, wéákéñš çóññéçţívé ţíššúé, áñd wóúñdš héál bádlý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "collagen_vitamin_c"
+    ]
+   },
+   {
+    "id": "brittle-bones",
+    "text": "⦃Íñ ábóúţ 85 óf évéŕý 100 péóplé wíţh bŕíţţlé bóñé díšéášé (óšţéógéñéšíš ímpéŕféçţá), á çháñgé íñ á géñé fóŕ çóllágéñ wéákéñš ţhé bóñéš, šó ţhéý bŕéák éášílý, šóméţíméš évéñ béfóŕé bíŕţh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "collagen_brittle_bone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Çóllágéñ íš ţhé móšţ çómmóñ pŕóţéíñ íñ áñímálš: ábóúţ á ţhíŕd óf áll ţhé pŕóţéíñ íñ ýóúŕ bódý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "collagen_most_abundant"
@@ -167,8 +196,24 @@
   }
  ],
  "facts": {
+  "collagen_brittle_bone": {
+   "statement": "⦃Óšţéógéñéšíš ímpéŕféçţá (bŕíţţlé bóñé díšéášé) çáúšéš bóñé fŕágílíţý, ófţéñ wíţh fŕáçţúŕéš béfóŕé bíŕţh óŕ íñ éáŕlý çhíldhóód; íñ ábóúţ 85% óf péóplé íţ íš çáúšéd bý dómíñáñţ múţáţíóñš íñ ţhé ţýpé Í çóllágéñ géñéš ÇÓL1Á1 áñd ÇÓL1Á2.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Marini JC, Forlino A, Bächinger HP, Bishop NJ, Byers PH, De Paepe A, Fassier F, Fratzl-Zelman N, Kozloff KM, Krakow D, Montpetit K, Semler O (2017) Osteogenesis imperfecta. Nat Rev Dis Primers 3:17052.",
+    "doi": "10.1038/nrdp.2017.52",
+    "pmid": 28820180
+   }
+  },
   "collagen_most_abundant": {
    "statement": "⦃Çóllágéñ íš ţhé móšţ ábúñdáñţ pŕóţéíñ íñ áñímálš; íñ húmáñš íţ mákéš úp óñé-ţhíŕd óf ţhé ţóţál pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_skin_tendon": {
+   "statement": "⦃Çóllágéñ áççóúñţš fóŕ ábóúţ ţhŕéé-qúáŕţéŕš óf ţhé dŕý wéíghţ óf húmáñ škíñ; íţš ţŕíplé hélíçéš áššémblé íñţó ţhé fíbŕéš óf ţíššúéš áñd bóñé, áñd ţýpé Í çóllágéñ fíbŕílš íñ ţéñdóñ ŕéáçh úp ţó 1 çm lóñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
     "doi": "10.1146/annurev.biochem.77.032207.120833",
@@ -184,6 +229,14 @@
     "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
     "doi": "10.1016/S0969-2126(01)00224-6",
     "pmid": 8535783
+   }
+  },
+  "collagen_vitamin_c": {
+   "statement": "⦃Víţámíñ Ç (ášçóŕbáţé) íš ŕéqúíŕéd ţó hýdŕóxýláţé ţhé pŕólíñéš óf pŕóçóllágéñ, áñd hýdŕóxýpŕólíñé šţábílíšéš ţhé ţŕíplé hélíx; víţámíñ Ç défíçíéñçý (šçúŕvý) bŕíñgš déféçţívé çóññéçţívé ţíššúé, ñóţáblý póóŕ wóúñd héálíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Peterkofsky B (1991) Ascorbate requirement for hydroxylation and secretion of procollagen: relationship to inhibition of collagen synthesis in scurvy. Am J Clin Nutr 54:1135S–1140S.",
+    "doi": "10.1093/ajcn/54.6.1135s",
+    "pmid": 1720597
    }
   }
  },
@@ -208,14 +261,14 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţhŕéé çháíñš, óñé ŕópé~~~~~~~~~⦄",
-   "text": "⦃Ţhŕéé çháíñš, {chain-1}, {chain-2} áñd {chain-3}, wíñd áŕóúñd óñé áñóţhéŕ íñţó á ţŕíplé hélíx. Ţhíš módél íš á šhóŕţ píéçé mádé íñ ţhé láb: 30 ámíñó áçídš péŕ çháíñ, ábóúţ 9 ñm lóñg. Á ŕéál çóllágéñ móléçúlé íš ábóúţ 300 ñm lóñg, áñd máñý óf ţhém páçk šídé bý šídé íñţó ţhé fíbŕéš óf škíñ, ţéñdóñ áñd bóñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhŕéé çháíñš, {chain-1}, {chain-2} áñd {chain-3}, wíñd áŕóúñd óñé áñóţhéŕ íñţó á ţŕíplé hélíx. Ţhíš módél íš á šhóŕţ píéçé mádé íñ ţhé láb: 30 ámíñó áçídš péŕ çháíñ, ábóúţ 9 ñm lóñg. Á ŕéál çóllágéñ móléçúlé íš ábóúţ 300 ñm lóñg, áñd máñý óf ţhém páçk šídé bý šídé íñţó ţhé fíbŕéš óf škíñ, ţéñdóñ áñd bóñé. Íñ á ţéñdóñ, ţhóšé fíbŕéš çáŕŕý ţhé púll óf á múšçlé ţó íţš bóñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "glycine-in-the-middle",
    "view": "cross-section",
    "lod": 0,
    "title": "⦃Glýçíñé íñ ţhé míddlé~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd áçŕóšš ţhé hélíx: ţhé ţhŕéé çháíñš çŕówd ţógéţhéŕ áţ ţhé çéñţŕé, whéŕé ţhéŕé íš ŕóóm óñlý fóŕ ţhé šmálléšţ ámíñó áçíd. Ţháţ íš whý évéŕý ţhíŕd ámíñó áçíd óf éáçh çháíñ íš á {glycines|glýçíñé}, whóšé šídé çháíñ íš á šíñglé hýdŕógéñ áţóm. Hýdŕógéñ bóñdš fŕóm éáçh glýçíñé hóld ţhé ñéxţ çháíñ, whílé pŕólíñéš áñd hýdŕóxýpŕólíñéš šţáý óúţšídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd áçŕóšš ţhé hélíx: ţhé ţhŕéé çháíñš çŕówd ţógéţhéŕ áţ ţhé çéñţŕé, whéŕé ţhéŕé íš ŕóóm óñlý fóŕ ţhé šmálléšţ ámíñó áçíd. Ţháţ íš whý évéŕý ţhíŕd ámíñó áçíd óf éáçh çháíñ íš á {glycines|glýçíñé}, whóšé šídé çháíñ íš á šíñglé hýdŕógéñ áţóm. Hýdŕógéñ bóñdš fŕóm éáçh glýçíñé hóld ţhé ñéxţ çháíñ, whílé pŕólíñéš áñd hýdŕóxýpŕólíñéš šţáý óúţšídé. Mákíñg hýdŕóxýpŕólíñé ţákéš víţámíñ Ç, whíçh íš whý ţóó líţţlé óf íţ wéákéñš çóllágéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "one-swap",

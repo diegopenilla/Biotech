@@ -1,5 +1,5 @@
 title: Chaperonina
-subtitle: Un barril con tapa donde las proteínas nuevas se pliegan a salvo
+subtitle: Una cámara donde las proteínas nuevas de una bacteria se pliegan sin apelotonarse
 habitat: Dentro de las bacterias E. coli · otras parecidas trabajan en tus mitocondrias
 wonder:
   text: Las bacterias E. coli no pueden crecer sin esta máquina, a ninguna temperatura.
@@ -42,7 +42,7 @@ stats:
 tour:
   two-rings:
     title: Dos anillos y una tapa
-    text: 'GroEL consta de dos anillos de siete subunidades, apilados espalda con espalda: el {cis-ring} y el {trans-ring}. Encima está la {groes}, un anillo más pequeño de siete que tapa uno de los anillos. Cada subunidad del anillo tapado sujeta una molécula de {adp|ADP}: la máquina funciona con ATP.'
+    text: 'GroEL consta de dos anillos de siete subunidades, apilados espalda con espalda: el {cis-ring} y el {trans-ring}. Encima está la {groes}, un anillo más pequeño de siete que tapa uno de los anillos. Cada subunidad del anillo tapado sujeta una molécula de {adp|ADP}: la máquina funciona con ATP, que marca el ritmo de cada apertura y cierre de la tapa.'
   folding-chamber:
     title: La cámara de plegamiento
     text: 'Cortada de través y vista desde abajo, sin el anillo trans: miramos hacia arriba dentro del {cis-ring}, cuyas siete subunidades rodean la cámara de plegamiento bajo la {groes}. Cuando GroES se une, la parte superior de las subunidades se eleva y gira, lo que duplica el volumen de la cámara y la recubre de grupos que atraen el agua. Una sola cadena de proteína sin plegar, encerrada aquí, puede plegarse lejos de otras cadenas con las que podría apelotonarse.'
@@ -56,4 +56,12 @@ tour:
       reveal: 'De la propia secuencia de aminoácidos de la cadena. Christian Anfinsen demostró que una proteína desplegada puede volver a plegarse sola en un tubo de ensayo: la secuencia contiene la información de su forma final. GroEL no moldea la cadena; le ofrece un lugar protegido donde plegarse, lejos de otras cadenas sin plegar a las que podría pegarse.'
   the-open-ring:
     title: El anillo abierto
-    text: 'Cortada por la mitad: el {cis-ring} mantiene su cámara cerrada bajo la tapa, mientras que el {trans-ring} de abajo está abierto. Su borde interior tiene zonas que repelen el agua y atrapan cadenas sin plegar, las mismas que el anillo cis escondió al unirse GroES. Los dos anillos se turnan: uno pliega mientras el otro espera la siguiente cadena.'
+    text: 'Cortada por la mitad: el {cis-ring} mantiene su cámara cerrada bajo la tapa, mientras que el {trans-ring} de abajo está abierto. Su borde interior tiene zonas que repelen el agua y atrapan cadenas sin plegar, las mismas que el anillo cis escondió al unirse GroES. Los dos anillos se turnan: uno pliega mientras el otro espera la siguiente cadena, así que la máquina sigue trabajando con un flujo continuo de cadenas nuevas.'
+why:
+  lead:
+    text: Una proteína nueva es solo una cadena hasta que se pliega en su forma de trabajo. En las bacterias E. coli, unas 85 clases de proteínas, algunas de ellas esenciales, solo pueden plegarse con ayuda de GroEL. GroEL encierra una cadena cada vez en una cámara, tapada por GroES, donde la cadena se pliega sin apelotonarse.
+  points:
+    heat-shock:
+      text: El calor desbarata la forma de las proteínas. Cuando la temperatura sube de golpe, las células fabrican más proteínas de choque térmico, que atrapan las cadenas desplegadas antes de que se apelotonen. GroEL es una de ellas, y E. coli la necesita para crecer a 42 °C.
+    your-mitochondria:
+      text: Tus mitocondrias tienen su propia GroEL, llamada Hsp60, tan parecida que la Hsp60 humana puede hacer el trabajo de GroEL dentro de E. coli. Un pequeño cambio en ella causa una enfermedad nerviosa hereditaria y rara, la paraplejía espástica hereditaria.

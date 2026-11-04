@@ -9,7 +9,7 @@
  "id": "chaperonin",
  "number": 102,
  "title": "Chaperonina",
- "subtitle": "Un barril con tapa donde las proteínas nuevas se pliegan a salvo",
+ "subtitle": "Una cámara donde las proteínas nuevas de una bacteria se pliegan sin apelotonarse",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Una proteína nueva es solo una cadena hasta que se pliega en su forma de trabajo. En las bacterias E. coli, unas 85 clases de proteínas, algunas de ellas esenciales, solo pueden plegarse con ayuda de GroEL. GroEL encierra una cadena cada vez en una cámara, tapada por GroES, donde la cadena se pliega sin apelotonarse.",
+   "facts": [
+    "chaperonin_ecoli_substrates",
+    "chaperonin_folding_cage"
+   ]
+  },
+  "points": [
+   {
+    "id": "heat-shock",
+    "text": "El calor desbarata la forma de las proteínas. Cuando la temperatura sube de golpe, las células fabrican más proteínas de choque térmico, que atrapan las cadenas desplegadas antes de que se apelotonen. GroEL es una de ellas, y E. coli la necesita para crecer a 42 °C.",
+    "facts": [
+     "chaperonin_heat_shock",
+     "groe_essential"
+    ]
+   },
+   {
+    "id": "your-mitochondria",
+    "text": "Tus mitocondrias tienen su propia GroEL, llamada Hsp60, tan parecida que la Hsp60 humana puede hacer el trabajo de GroEL dentro de E. coli. Un pequeño cambio en ella causa una enfermedad nerviosa hereditaria y rara, la paraplejía espástica hereditaria.",
+    "facts": [
+     "chaperonin_human_hsp60"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Las bacterias E. coli no pueden crecer sin esta máquina, a ninguna temperatura.",
   "fact": "groe_essential"
@@ -131,8 +156,40 @@
   }
  ],
  "facts": {
+  "chaperonin_ecoli_substrates": {
+   "statement": "Unas 250 proteínas distintas de E. coli interactúan con GroEL; unas 85 de ellas, entre ellas 13 proteínas esenciales, solo alcanzan su forma plegada con GroEL y GroES.",
+   "source": {
+    "citation": "Kerner MJ, Naylor DJ, Ishihama Y, Maier T, Chang HC, Stines AP, Georgopoulos C, Frishman D, Hayer-Hartl M, Mann M, Hartl FU (2005) Proteome-wide analysis of chaperonin-dependent protein folding in Escherichia coli. Cell 122:209–220.",
+    "doi": "10.1016/j.cell.2005.05.028",
+    "pmid": 16051146
+   }
+  },
+  "chaperonin_folding_cage": {
+   "statement": "GroEL se une a una cadena de proteína no nativa mediante residuos que repelen el agua; después, la unión de GroES encierra la cadena en una cámara agrandada donde puede plegarse sin apelotonarse, en ciclos impulsados por la actividad ATPasa de GroEL.",
+   "source": {
+    "citation": "Hayer-Hartl M, Bracher A, Hartl FU (2016) The GroEL–GroES chaperonin machine: a nano-cage for protein folding. Trends Biochem Sci 41:62–76.",
+    "doi": "10.1016/j.tibs.2015.07.009",
+    "pmid": 26422689
+   }
+  },
+  "chaperonin_heat_shock": {
+   "statement": "Las subidas bruscas de temperatura dañan las estructuras celulares; las células responden fabricando proteínas de choque térmico, las más conservadas de las cuales son chaperonas que impiden que las proteínas se apelotonen y las ayudan a alcanzar su forma de trabajo.",
+   "source": {
+    "citation": "Richter K, Haslbeck M, Buchner J (2010) The heat shock response: life on the verge of death. Mol Cell 40:253–266.",
+    "doi": "10.1016/j.molcel.2010.10.006",
+    "pmid": 20965420
+   }
+  },
+  "chaperonin_human_hsp60": {
+   "statement": "La Hsp60 mitocondrial humana, con su compañera Hsp10, puede sustituir a GroEL y GroES en E. coli; la mutación V72I de la Hsp60, que no puede hacerlo, causa una forma hereditaria de paraplejía espástica (SPG13).",
+   "source": {
+    "citation": "Hansen JJ, Dürr A, Cournu-Rebeix I, Georgopoulos C, Ang D, Nielsen MN, Davoine CS, Brice A, Fontaine B, Gregersen N, Bross P (2002) Hereditary spastic paraplegia SPG13 is associated with a mutation in the gene encoding the mitochondrial chaperonin Hsp60. Am J Hum Genet 70:1328–1332.",
+    "doi": "10.1086/339935",
+    "pmid": 11898127
+   }
+  },
   "groe_essential": {
-   "statement": "Los genes groES y groEL de Escherichia coli son esenciales para el crecimiento de la bacteria a todas las temperaturas, no solo durante el choque térmico.",
+   "statement": "Los genes groES y groEL de Escherichia coli pertenecen a los genes de choque térmico y son necesarios para crecer a temperatura alta (42 °C); también son esenciales para crecer a todas las temperaturas más bajas estudiadas (de 17 a 30 °C).",
    "source": {
     "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
     "doi": "10.1128/jb.171.3.1379-1385.1989",
@@ -172,7 +229,7 @@
    "view": "side",
    "lod": 0,
    "title": "Dos anillos y una tapa",
-   "text": "GroEL consta de dos anillos de siete subunidades, apilados espalda con espalda: el {cis-ring} y el {trans-ring}. Encima está la {groes}, un anillo más pequeño de siete que tapa uno de los anillos. Cada subunidad del anillo tapado sujeta una molécula de {adp|ADP}: la máquina funciona con ATP."
+   "text": "GroEL consta de dos anillos de siete subunidades, apilados espalda con espalda: el {cis-ring} y el {trans-ring}. Encima está la {groes}, un anillo más pequeño de siete que tapa uno de los anillos. Cada subunidad del anillo tapado sujeta una molécula de {adp|ADP}: la máquina funciona con ATP, que marca el ritmo de cada apertura y cierre de la tapa."
   },
   {
    "id": "folding-chamber",
@@ -198,7 +255,7 @@
    "view": "halves",
    "lod": 0,
    "title": "El anillo abierto",
-   "text": "Cortada por la mitad: el {cis-ring} mantiene su cámara cerrada bajo la tapa, mientras que el {trans-ring} de abajo está abierto. Su borde interior tiene zonas que repelen el agua y atrapan cadenas sin plegar, las mismas que el anillo cis escondió al unirse GroES. Los dos anillos se turnan: uno pliega mientras el otro espera la siguiente cadena."
+   "text": "Cortada por la mitad: el {cis-ring} mantiene su cámara cerrada bajo la tapa, mientras que el {trans-ring} de abajo está abierto. Su borde interior tiene zonas que repelen el agua y atrapan cadenas sin plegar, las mismas que el anillo cis escondió al unirse GroES. Los dos anillos se turnan: uno pliega mientras el otro espera la siguiente cadena, así que la máquina sigue trabajando con un flujo continuo de cadenas nuevas."
   }
  ]
 }

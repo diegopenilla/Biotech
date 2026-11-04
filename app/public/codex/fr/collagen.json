@@ -9,14 +9,37 @@
  "id": "collagen",
  "number": 101,
  "title": "Collagène",
- "subtitle": "La protéine en forme de corde de la peau, des tendons et des os",
+ "subtitle": "La protéine qui tient ensemble votre peau, vos tendons et vos os",
  "types": [
   {
    "id": "protein-structure",
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Le collagène est la protéine solide, en forme de corde, qui se trouve entre vos cellules. Il forme environ les trois quarts du poids sec de votre peau, et ses fibres parcourent vos tendons, vos os et vos cartilages, qu’elles tiennent ensemble.",
+   "facts": [
+    "collagen_skin_tendon"
+   ]
+  },
+  "points": [
+   {
+    "id": "vitamin-c",
+    "text": "Pour fabriquer du collagène, vos cellules ont besoin de vitamine C, qui aide à transformer des prolines en hydroxyprolines, lesquelles stabilisent la triple hélice. Le scorbut, la maladie du manque de vitamine C, affaiblit le tissu conjonctif, et les plaies cicatrisent mal.",
+    "facts": [
+     "collagen_vitamin_c"
+    ]
+   },
+   {
+    "id": "brittle-bones",
+    "text": "Chez environ 85 personnes sur 100 atteintes de la maladie des os de verre (ostéogenèse imparfaite), un changement dans un gène du collagène fragilise les os, qui se cassent facilement, parfois même avant la naissance.",
+    "facts": [
+     "collagen_brittle_bone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Le collagène est la protéine la plus courante chez les animaux : environ un tiers de toutes les protéines de votre corps.",
   "fact": "collagen_most_abundant"
@@ -125,8 +148,24 @@
   }
  ],
  "facts": {
+  "collagen_brittle_bone": {
+   "statement": "L’ostéogenèse imparfaite (maladie des os de verre) rend les os fragiles, souvent avec des fractures avant la naissance ou dans la petite enfance ; chez environ 85 % des personnes, elle est due à des mutations dominantes des gènes du collagène de type I, COL1A1 et COL1A2.",
+   "source": {
+    "citation": "Marini JC, Forlino A, Bächinger HP, Bishop NJ, Byers PH, De Paepe A, Fassier F, Fratzl-Zelman N, Kozloff KM, Krakow D, Montpetit K, Semler O (2017) Osteogenesis imperfecta. Nat Rev Dis Primers 3:17052.",
+    "doi": "10.1038/nrdp.2017.52",
+    "pmid": 28820180
+   }
+  },
   "collagen_most_abundant": {
    "statement": "Le collagène est la protéine la plus abondante chez les animaux ; chez l’humain, il représente un tiers des protéines totales.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_skin_tendon": {
+   "statement": "Le collagène représente environ les trois quarts du poids sec de la peau humaine ; ses triples hélices s’assemblent en fibres dans les tissus et l’os, et les fibrilles de collagène de type I des tendons atteignent jusqu’à 1 cm de long.",
    "source": {
     "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
     "doi": "10.1146/annurev.biochem.77.032207.120833",
@@ -142,6 +181,14 @@
     "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
     "doi": "10.1016/S0969-2126(01)00224-6",
     "pmid": 8535783
+   }
+  },
+  "collagen_vitamin_c": {
+   "statement": "La vitamine C (ascorbate) est nécessaire pour hydroxyler les prolines du procollagène, et l’hydroxyproline stabilise la triple hélice ; le manque de vitamine C (scorbut) entraîne un tissu conjonctif défectueux, notamment une mauvaise cicatrisation des plaies.",
+   "source": {
+    "citation": "Peterkofsky B (1991) Ascorbate requirement for hydroxylation and secretion of procollagen: relationship to inhibition of collagen synthesis in scurvy. Am J Clin Nutr 54:1135S–1140S.",
+    "doi": "10.1093/ajcn/54.6.1135s",
+    "pmid": 1720597
    }
   }
  },
@@ -166,14 +213,14 @@
    "view": "side",
    "lod": 0,
    "title": "Trois chaînes, une corde",
-   "text": "Trois chaînes, la {chain-1}, la {chain-2} et la {chain-3}, s’enroulent les unes autour des autres en une triple hélice. Ce modèle est un court morceau fabriqué en laboratoire : 30 acides aminés par chaîne et environ 9 nm de long. Une vraie molécule de collagène mesure environ 300 nm, et beaucoup d’entre elles s’alignent côte à côte dans les fibres de la peau, des tendons et des os."
+   "text": "Trois chaînes, la {chain-1}, la {chain-2} et la {chain-3}, s’enroulent les unes autour des autres en une triple hélice. Ce modèle est un court morceau fabriqué en laboratoire : 30 acides aminés par chaîne et environ 9 nm de long. Une vraie molécule de collagène mesure environ 300 nm, et beaucoup d’entre elles s’alignent côte à côte dans les fibres de la peau, des tendons et des os. Dans un tendon, ces fibres transmettent la traction d’un muscle jusqu’à son os."
   },
   {
    "id": "glycine-in-the-middle",
    "view": "cross-section",
    "lod": 0,
    "title": "La glycine au centre",
-   "text": "Coupées en travers de l’hélice, les trois chaînes se serrent au centre, où seul le plus petit acide aminé a sa place. Voilà pourquoi un acide aminé sur trois dans chaque chaîne est une {glycines|glycine}, dont la chaîne latérale est un seul atome d’hydrogène. Les liaisons hydrogène de chaque glycine retiennent la chaîne voisine, tandis que les prolines et les hydroxyprolines restent à l’extérieur."
+   "text": "Coupées en travers de l’hélice, les trois chaînes se serrent au centre, où seul le plus petit acide aminé a sa place. Voilà pourquoi un acide aminé sur trois dans chaque chaîne est une {glycines|glycine}, dont la chaîne latérale est un seul atome d’hydrogène. Les liaisons hydrogène de chaque glycine retiennent la chaîne voisine, tandis que les prolines et les hydroxyprolines restent à l’extérieur. Fabriquer de l’hydroxyproline demande de la vitamine C : c’est pourquoi un manque de vitamine C affaiblit le collagène."
   },
   {
    "id": "one-swap",
