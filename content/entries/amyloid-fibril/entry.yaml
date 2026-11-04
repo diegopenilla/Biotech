@@ -3,7 +3,35 @@
 
 id: amyloid-fibril
 title: "Amyloid fibril"
-subtitle: "Misfolded proteins stacked into a fibre, as in Alzheimer's disease"
+subtitle: "The misfolded fibre that builds up in the brain in Alzheimer's disease"
+why:
+  lead:
+    text: >-
+      Alzheimer's disease causes about two in three cases of dementia, the
+      slow loss of memory and thinking in later life. In the brain of a person
+      with Alzheimer's, a small protein called amyloid-β stacks into fibres
+      like this one. They pile up in plaques between nerve cells, alongside
+      tangles of another protein, tau.
+    facts: [amyloid_app_protective, amyloid_alzheimer_plaques]
+  points:
+    - id: genes
+      text: >-
+        Rare changes in APP, the protein Aβ is cut from, cause Alzheimer's that
+        runs in families, and one change that lowers Aβ protects against it.
+        That is why many scientists think Aβ drives the disease.
+      facts: [amyloid_app_mutation, amyloid_app_protective, amyloid_hypothesis]
+    - id: still-debated
+      text: >-
+        Amyloid builds up for decades before memory fails: at 90, about 4 in
+        10 people with normal memory have it. How it harms nerve cells, and
+        what else goes wrong, is still debated.
+      facts: [amyloid_without_dementia, amyloid_alzheimer_plaques]
+    - id: medicines
+      text: >-
+        Antibodies that clear amyloid from the brain now exist. In a large
+        trial, lecanemab slowed decline only moderately over 18 months, and
+        about 1 in 8 patients had brain swelling or fluid on scans.
+      facts: [amyloid_lecanemab]
 types: [protein-structure]
 wonder:
   text: "Unrelated proteins, in very different diseases, all stack into this same cross-β core."
@@ -56,7 +84,9 @@ tour:
     text: >-
       Looking down the fibril, each molecule lies flat, folded into a U:
       {strand-1}, a {turn}, then {strand-2}. Only residues 17 to 42 are
-      drawn: the first part of each chain is too floppy to pin down.
+      drawn: the first part of each chain is too floppy to pin down. Because each U
+      lies flat, the next molecule can stack right on top: that is how a
+      fibril grows longer.
   - id: cross-beta
     view: ladder
     lod: 0
@@ -66,4 +96,5 @@ tour:
       molecules lie side by side like the rungs of a ladder, less than half a
       nanometre apart. Hydrogen bonds join each strand to the ones above and
       below, so the strands build two sheets that run the length of the
-      fibril, while each strand crosses it. This is the cross-β core.
+      fibril, while each strand crosses it. This is the cross-β core. Held
+      together this way, it is very stable, so fibrils are hard to break down.

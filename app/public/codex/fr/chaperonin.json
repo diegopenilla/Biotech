@@ -9,7 +9,7 @@
  "id": "chaperonin",
  "number": 102,
  "title": "Chaperonine",
- "subtitle": "Un tonneau à couvercle, où les nouvelles protéines se replient à l’abri",
+ "subtitle": "Une chambre où les nouvelles protéines d’une bactérie se replient sans s’agglutiner",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Une protéine neuve n’est qu’une chaîne tant qu’elle ne s’est pas repliée dans sa forme de travail. Chez la bactérie E. coli, environ 85 sortes de protéines, dont certaines indispensables, ne peuvent se replier qu’avec l’aide de GroEL. GroEL enferme une chaîne à la fois dans une chambre, coiffée par GroES, où la chaîne se replie sans s’agglutiner.",
+   "facts": [
+    "chaperonin_ecoli_substrates",
+    "chaperonin_folding_cage"
+   ]
+  },
+  "points": [
+   {
+    "id": "heat-shock",
+    "text": "La chaleur déforme les protéines. Quand la température monte brusquement, les cellules fabriquent davantage de protéines de choc thermique, qui attrapent les chaînes dépliées avant qu’elles ne s’agglutinent. GroEL en fait partie, et E. coli en a besoin pour se multiplier à 42 °C.",
+    "facts": [
+     "chaperonin_heat_shock",
+     "groe_essential"
+    ]
+   },
+   {
+    "id": "your-mitochondria",
+    "text": "Vos mitochondries ont leur propre GroEL, appelée Hsp60, si semblable que la Hsp60 humaine peut faire le travail de GroEL dans E. coli. Un petit changement dans cette protéine cause une maladie nerveuse héréditaire rare, la paraplégie spastique héréditaire.",
+    "facts": [
+     "chaperonin_human_hsp60"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Les bactéries E. coli ne peuvent pas se multiplier sans cette machine, à aucune température.",
   "fact": "groe_essential"
@@ -131,8 +156,40 @@
   }
  ],
  "facts": {
+  "chaperonin_ecoli_substrates": {
+   "statement": "Environ 250 protéines différentes d’E. coli interagissent avec GroEL ; environ 85 d’entre elles, dont 13 protéines indispensables, n’atteignent leur forme repliée qu’avec GroEL et GroES.",
+   "source": {
+    "citation": "Kerner MJ, Naylor DJ, Ishihama Y, Maier T, Chang HC, Stines AP, Georgopoulos C, Frishman D, Hayer-Hartl M, Mann M, Hartl FU (2005) Proteome-wide analysis of chaperonin-dependent protein folding in Escherichia coli. Cell 122:209–220.",
+    "doi": "10.1016/j.cell.2005.05.028",
+    "pmid": 16051146
+   }
+  },
+  "chaperonin_folding_cage": {
+   "statement": "GroEL fixe une chaîne protéique non native par des résidus qui repoussent l’eau ; la fixation de GroES enferme ensuite la chaîne dans une chambre agrandie où elle peut se replier sans s’agglutiner, par cycles entraînés par l’activité ATPase de GroEL.",
+   "source": {
+    "citation": "Hayer-Hartl M, Bracher A, Hartl FU (2016) The GroEL–GroES chaperonin machine: a nano-cage for protein folding. Trends Biochem Sci 41:62–76.",
+    "doi": "10.1016/j.tibs.2015.07.009",
+    "pmid": 26422689
+   }
+  },
+  "chaperonin_heat_shock": {
+   "statement": "Les hausses brutales de température endommagent les structures cellulaires ; les cellules réagissent en fabriquant des protéines de choc thermique, dont les plus conservées sont des chaperons qui empêchent les protéines de s’agglutiner et les aident à prendre leur forme de travail.",
+   "source": {
+    "citation": "Richter K, Haslbeck M, Buchner J (2010) The heat shock response: life on the verge of death. Mol Cell 40:253–266.",
+    "doi": "10.1016/j.molcel.2010.10.006",
+    "pmid": 20965420
+   }
+  },
+  "chaperonin_human_hsp60": {
+   "statement": "La Hsp60 mitochondriale humaine, avec sa partenaire Hsp10, peut remplacer GroEL et GroES chez E. coli ; la mutation V72I de la Hsp60, qui en est incapable, cause une forme héréditaire de paraplégie spastique (SPG13).",
+   "source": {
+    "citation": "Hansen JJ, Dürr A, Cournu-Rebeix I, Georgopoulos C, Ang D, Nielsen MN, Davoine CS, Brice A, Fontaine B, Gregersen N, Bross P (2002) Hereditary spastic paraplegia SPG13 is associated with a mutation in the gene encoding the mitochondrial chaperonin Hsp60. Am J Hum Genet 70:1328–1332.",
+    "doi": "10.1086/339935",
+    "pmid": 11898127
+   }
+  },
   "groe_essential": {
-   "statement": "Les gènes groES et groEL d’Escherichia coli sont indispensables à la croissance de la bactérie à toutes les températures, et pas seulement lors d’un choc thermique.",
+   "statement": "Les gènes groES et groEL d’Escherichia coli font partie des gènes de choc thermique et sont nécessaires à la croissance à haute température (42 °C) ; ils sont aussi indispensables à la croissance à toutes les températures plus basses testées (de 17 à 30 °C).",
    "source": {
     "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
     "doi": "10.1128/jb.171.3.1379-1385.1989",
@@ -172,7 +229,7 @@
    "view": "side",
    "lod": 0,
    "title": "Deux anneaux et un couvercle",
-   "text": "GroEL est formée de deux anneaux de sept sous-unités, empilés dos à dos : l’{cis-ring} et l’{trans-ring}. Au-dessus se trouve le {groes}, un anneau plus petit de sept qui coiffe l’un des anneaux. Chaque sous-unité de l’anneau coiffé tient un {adp|ADP} : la machine fonctionne à l’ATP."
+   "text": "GroEL est formée de deux anneaux de sept sous-unités, empilés dos à dos : l’{cis-ring} et l’{trans-ring}. Au-dessus se trouve le {groes}, un anneau plus petit de sept qui coiffe l’un des anneaux. Chaque sous-unité de l’anneau coiffé tient un {adp|ADP} : la machine fonctionne à l’ATP, qui rythme chaque ouverture et chaque fermeture du couvercle."
   },
   {
    "id": "folding-chamber",
@@ -198,7 +255,7 @@
    "view": "halves",
    "lod": 0,
    "title": "L’anneau ouvert",
-   "text": "Coupée en deux : l’{cis-ring} garde sa chambre fermée sous le couvercle, tandis que l’{trans-ring}, en dessous, est ouvert. Son bord intérieur porte des zones qui repoussent l’eau et agrippent les chaînes dépliées, les mêmes que l’anneau cis a cachées quand GroES s’est fixé. Les deux anneaux se relaient : l’un replie pendant que l’autre attend la chaîne suivante."
+   "text": "Coupée en deux : l’{cis-ring} garde sa chambre fermée sous le couvercle, tandis que l’{trans-ring}, en dessous, est ouvert. Son bord intérieur porte des zones qui repoussent l’eau et agrippent les chaînes dépliées, les mêmes que l’anneau cis a cachées quand GroES s’est fixé. Les deux anneaux se relaient : l’un replie pendant que l’autre attend la chaîne suivante, si bien que la machine traite sans arrêt un flot de nouvelles chaînes."
   }
  ]
 }

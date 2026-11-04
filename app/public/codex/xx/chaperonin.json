@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.heat-shock.text",
+   "why.points.your-mitochondria.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.protein-structure.label",
@@ -42,6 +45,10 @@
    "tour.folding-chamber.predict.reveal",
    "tour.the-open-ring.title",
    "tour.the-open-ring.text",
+   "facts.chaperonin_ecoli_substrates.statement",
+   "facts.chaperonin_folding_cage.statement",
+   "facts.chaperonin_heat_shock.statement",
+   "facts.chaperonin_human_hsp60.statement",
    "facts.groe_essential.statement",
    "facts.groel_two_rings.statement",
    "related.ribosome.title",
@@ -53,7 +60,7 @@
  "id": "chaperonin",
  "number": 102,
  "title": "⦃Çhápéŕóñíñ~~~~⦄",
- "subtitle": "⦃Á báŕŕél wíţh á líd, whéŕé ñéw pŕóţéíñš fóld íñ šáféţý~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Á çhámbéŕ whéŕé á báçţéŕíúm'š ñéw pŕóţéíñš fóld wíţhóúţ çlúmpíñg~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -64,7 +71,32 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Á ñéw pŕóţéíñ íš óñlý á çháíñ úñţíl íţ fóldš íñţó íţš wóŕkíñg šhápé. Íñ É. çólí báçţéŕíá, ábóúţ 85 kíñdš óf pŕóţéíñ, šómé óf ţhém éššéñţíál, çáñ fóld óñlý wíţh hélp fŕóm GŕóÉL. Íţ šhúţš óñé çháíñ áţ á ţímé íñ á çhámbéŕ, çáppéd bý GŕóÉŠ, whéŕé ţhé çháíñ fóldš wíţhóúţ çlúmpíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "chaperonin_ecoli_substrates",
+    "chaperonin_folding_cage"
+   ]
+  },
+  "points": [
+   {
+    "id": "heat-shock",
+    "text": "⦃Héáţ šhákéš pŕóţéíñš óúţ óf šhápé. Whéñ íţ šúddéñlý géţš hóţ, çéllš máké éxţŕá héáţ-šhóçk pŕóţéíñš ţháţ çáţçh úñfóldéd çháíñš béfóŕé ţhéý çlúmp. GŕóÉL íš óñé; É. çólí ñéédš íţ ţó gŕów áţ 42 °Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "chaperonin_heat_shock",
+     "groe_essential"
+    ]
+   },
+   {
+    "id": "your-mitochondria",
+    "text": "⦃Ýóúŕ míţóçhóñdŕíá hávé ţhéíŕ ówñ GŕóÉL, çálléd Hšp60, šó álíké ţháţ húmáñ Hšp60 çáñ dó GŕóÉL'š jób íñšídé É. çólí. Óñé šmáll çháñgé íñ íţ çáúšéš á ŕáŕé íñhéŕíţéd ñéŕvé díšéášé, héŕédíţáŕý špášţíç páŕáplégíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "chaperonin_human_hsp60"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃É. çólí báçţéŕíá çáññóţ gŕów wíţhóúţ ţhíš máçhíñé, áţ áñý ţémpéŕáţúŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "groe_essential"
@@ -175,8 +207,40 @@
   }
  ],
  "facts": {
+  "chaperonin_ecoli_substrates": {
+   "statement": "⦃Ábóúţ 250 dífféŕéñţ É. çólí pŕóţéíñš íñţéŕáçţ wíţh GŕóÉL; ábóúţ 85 óf ţhém, íñçlúdíñg 13 éššéñţíál pŕóţéíñš, çáñ ŕéáçh ţhéíŕ fóldéd šţáţé óñlý wíţh GŕóÉL áñd GŕóÉŠ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kerner MJ, Naylor DJ, Ishihama Y, Maier T, Chang HC, Stines AP, Georgopoulos C, Frishman D, Hayer-Hartl M, Mann M, Hartl FU (2005) Proteome-wide analysis of chaperonin-dependent protein folding in Escherichia coli. Cell 122:209–220.",
+    "doi": "10.1016/j.cell.2005.05.028",
+    "pmid": 16051146
+   }
+  },
+  "chaperonin_folding_cage": {
+   "statement": "⦃GŕóÉL bíñdš á ñóñ-ñáţívé pŕóţéíñ çháíñ ţhŕóúgh wáţéŕ-féáŕíñg ŕéšídúéš; GŕóÉŠ bíñdíñg ţhéñ šhúţš ţhé çháíñ íñţó áñ éñláŕgéd çhámbéŕ whéŕé íţ çáñ fóld wíţhóúţ çlúmpíñg, íñ çýçléš dŕívéñ bý GŕóÉL'š ÁŢPášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hayer-Hartl M, Bracher A, Hartl FU (2016) The GroEL–GroES chaperonin machine: a nano-cage for protein folding. Trends Biochem Sci 41:62–76.",
+    "doi": "10.1016/j.tibs.2015.07.009",
+    "pmid": 26422689
+   }
+  },
+  "chaperonin_heat_shock": {
+   "statement": "⦃Šúddéñ ŕíšéš íñ ţémpéŕáţúŕé dámágé çéllúláŕ šţŕúçţúŕéš; çéllš ŕéšpóñd bý mákíñg héáţ-šhóçk pŕóţéíñš, ţhé móšţ çóñšéŕvéd óf whíçh áŕé çhápéŕóñéš ţháţ šţóp pŕóţéíñš çlúmpíñg áñd hélp ţhém ŕéáçh ţhéíŕ wóŕkíñg šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Richter K, Haslbeck M, Buchner J (2010) The heat shock response: life on the verge of death. Mol Cell 40:253–266.",
+    "doi": "10.1016/j.molcel.2010.10.006",
+    "pmid": 20965420
+   }
+  },
+  "chaperonin_human_hsp60": {
+   "statement": "⦃Húmáñ míţóçhóñdŕíál Hšp60, wíţh íţš páŕţñéŕ Hšp10, çáñ ŕépláçé GŕóÉL áñd GŕóÉŠ íñ É. çólí; ţhé V72Í múţáţíóñ íñ Hšp60, whíçh çáññóţ, çáúšéš áñ íñhéŕíţéd fóŕm óf héŕédíţáŕý špášţíç páŕáplégíá (ŠPG13).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hansen JJ, Dürr A, Cournu-Rebeix I, Georgopoulos C, Ang D, Nielsen MN, Davoine CS, Brice A, Fontaine B, Gregersen N, Bross P (2002) Hereditary spastic paraplegia SPG13 is associated with a mutation in the gene encoding the mitochondrial chaperonin Hsp60. Am J Hum Genet 70:1328–1332.",
+    "doi": "10.1086/339935",
+    "pmid": 11898127
+   }
+  },
   "groe_essential": {
-   "statement": "⦃Ţhé gŕóÉŠ áñd gŕóÉL géñéš óf Éšçhéŕíçhíá çólí áŕé éššéñţíál fóŕ báçţéŕíál gŕówţh áţ áll ţémpéŕáţúŕéš, ñóţ óñlý dúŕíñg héáţ šhóçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "statement": "⦃Ţhé gŕóÉŠ áñd gŕóÉL géñéš óf Éšçhéŕíçhíá çólí bélóñg ţó ţhé héáţ-šhóçk géñéš áñd áŕé ñéédéd fóŕ gŕówţh áţ hígh ţémpéŕáţúŕé (42 °Ç); ţhéý áŕé álšó éššéñţíál fóŕ gŕówţh áţ áll lówéŕ ţémpéŕáţúŕéš ţéšţéd (17 ţó 30 °Ç).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
     "doi": "10.1128/jb.171.3.1379-1385.1989",
@@ -216,7 +280,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó ŕíñgš áñd á líd~~~~~~~~⦄",
-   "text": "⦃GŕóÉL íš ţwó ŕíñgš óf šévéñ šúbúñíţš, šţáçkéd báçk ţó báçk: ţhé {cis-ring} áñd ţhé {trans-ring}. Óñ ţóp šíţš ţhé {groes}, á šmálléŕ ŕíñg óf šévéñ ţháţ çápš óñé ŕíñg líké á líd. Éáçh šúbúñíţ óf ţhé çáppéd ŕíñg hóldš áñ {adp|ÁDP} móléçúlé: ţhé máçhíñé ŕúñš óñ ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃GŕóÉL íš ţwó ŕíñgš óf šévéñ šúbúñíţš, šţáçkéd báçk ţó báçk: ţhé {cis-ring} áñd ţhé {trans-ring}. Óñ ţóp šíţš ţhé {groes}, á šmálléŕ ŕíñg óf šévéñ ţháţ çápš óñé ŕíñg líké á líd. Éáçh šúbúñíţ óf ţhé çáppéd ŕíñg hóldš áñ {adp|ÁDP} móléçúlé: ţhé máçhíñé ŕúñš óñ ÁŢP, whíçh ţíméš éáçh ópéñíñg áñd çlóšíñg óf ţhé líd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "folding-chamber",
@@ -242,7 +306,7 @@
    "view": "halves",
    "lod": 0,
    "title": "⦃Ţhé ópéñ ŕíñg~~~~~~⦄",
-   "text": "⦃Çúţ íñ hálf: ţhé {cis-ring} hóldš íţš çhámbéŕ çlóšéd úñdéŕ ţhé líd, whílé ţhé {trans-ring} bélów íš ópéñ. Íţš íññéŕ ŕím çáŕŕíéš wáţéŕ-féáŕíñg páţçhéš ţháţ gŕáb úñfóldéd çháíñš, ţhé šámé kíñd óf páţçhéš ţháţ ţhé çíš ŕíñg híd áwáý whéñ GŕóÉŠ bóúñd. Ţhé ţwó ŕíñgš ţáké ţúŕñš, óñé fóldíñg whílé ţhé óţhéŕ wáíţš fóŕ ţhé ñéxţ çháíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ íñ hálf: ţhé {cis-ring} hóldš íţš çhámbéŕ çlóšéd úñdéŕ ţhé líd, whílé ţhé {trans-ring} bélów íš ópéñ. Íţš íññéŕ ŕím çáŕŕíéš wáţéŕ-féáŕíñg páţçhéš ţháţ gŕáb úñfóldéd çháíñš, ţhé šámé kíñd óf páţçhéš ţháţ ţhé çíš ŕíñg híd áwáý whéñ GŕóÉŠ bóúñd. Ţhé ţwó ŕíñgš ţáké ţúŕñš, óñé fóldíñg whílé ţhé óţhéŕ wáíţš fóŕ ţhé ñéxţ çháíñ, šó ţhé máçhíñé kéépš wóŕkíñg ţhŕóúgh á šţŕéám óf ñéw çháíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

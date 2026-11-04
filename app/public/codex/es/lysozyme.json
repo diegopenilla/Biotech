@@ -9,14 +9,45 @@
  "id": "lysozyme",
  "number": 100,
  "title": "Lisozima",
- "subtitle": "Una enzima que corta la pared de las bacterias",
+ "subtitle": "Una enzima de tus lágrimas y tu saliva que abre la pared de las bacterias",
  "types": [
   {
    "id": "protein-structure",
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Las bacterias se envuelven en una pared resistente tejida con cadenas de azúcares. La lisozima, presente en tus lágrimas, en tu saliva y en la leche, corta esas cadenas, y con suficientes cortes la pared cede y la bacteria revienta. Es una de las primeras defensas de tu cuerpo contra los gérmenes.",
+   "facts": [
+    "lysozyme_body_defence"
+   ]
+  },
+  "points": [
+   {
+    "id": "fleming",
+    "text": "Alexander Fleming descubrió la lisozima en 1922, siete años antes de descubrir la penicilina. Las dos matan bacterias, pero la lisozima la fabrica nuestro propio cuerpo, mientras que la penicilina viene de un moho.",
+    "facts": [
+     "lysozyme_fleming_discovery",
+     "lysozyme_fleming_penicillin"
+    ]
+   },
+   {
+    "id": "fighting-back",
+    "text": "Algunas bacterias se defienden. Staphylococcus aureus, que suele vivir en la piel humana, decora los azúcares de su pared con pequeños grupos acetilo, y la lisozima ya no puede cortarlos.",
+    "facts": [
+     "lysozyme_staph_resistance"
+    ]
+   },
+   {
+    "id": "misfolding",
+    "text": "Algunos cambios raros en el gen de la lisozima humana hacen que la proteína se pliegue mal. Entonces se apila en fibras amiloides que se acumulan en los órganos internos: una enfermedad que se hereda en las familias.",
+    "facts": [
+     "lysozyme_amyloidosis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La lisozima fue la primera enzima cuya forma en 3D se pudo ver, en 1965.",
   "fact": "lysozyme_first_enzyme_structure"
@@ -103,12 +134,50 @@
   }
  ],
  "facts": {
+  "lysozyme_amyloidosis": {
+   "statement": "Mutaciones puntuales en el gen de la lisozima humana (Ile56Thr, Asp67His) causan una amiloidosis sistémica hereditaria rara, en la que la lisozima variante forma depósitos de amiloide en los órganos internos.",
+   "source": {
+    "citation": "Pepys MB, Hawkins PN, Booth DR, Vigushin DM, Tennent GA, Soutar AK, Totty N, Nguyen O, Blake CCF, Terry CJ, Feest TG, Zalin AM, Hsuan JJ (1993) Human lysozyme gene mutations cause hereditary systemic amyloidosis. Nature 362:553–557.",
+    "doi": "10.1038/362553a0",
+    "pmid": 8464497
+   }
+  },
+  "lysozyme_body_defence": {
+   "statement": "La lisozima es un pilar de la inmunidad innata. En los mamíferos abunda en las lágrimas, la saliva, la leche y otras secreciones y en las superficies mucosas, y mata bacterias sobre todo cortando el peptidoglucano de su pared celular.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
   "lysozyme_first_enzyme_structure": {
    "statement": "La lisozima de clara de huevo de gallina fue la primera enzima cuya estructura tridimensional se determinó por difracción de rayos X (Blake y colaboradores, 1965, a 2 Å de resolución).",
    "source": {
-    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
     "doi": "10.1038/206757a0",
-    "pmid": 11518970
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_fleming_discovery": {
+   "statement": "En 1922 Alexander Fleming describió la lisozima, una sustancia presente en tejidos y secreciones que disuelve bacterias.",
+   "source": {
+    "citation": "Fleming A (1922) On a remarkable bacteriolytic element found in tissues and secretions. Proc R Soc Lond B 93:306–317.",
+    "doi": "10.1098/rspb.1922.0023"
+   }
+  },
+  "lysozyme_fleming_penicillin": {
+   "statement": "En 1929 Fleming informó de que un moho Penicillium produce una sustancia que detiene y mata bacterias, y la llamó penicilina.",
+   "source": {
+    "citation": "Fleming A (1929) On the antibacterial action of cultures of a penicillium, with special reference to their use in the isolation of B. influenzae. Br J Exp Pathol 10:226–236.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/"
+   }
+  },
+  "lysozyme_staph_resistance": {
+   "statement": "Staphylococcus aureus, que coloniza la piel y las mucosas humanas, resiste a la lisozima porque la enzima OatA añade grupos O-acetilo al ácido murámico del peptidoglucano de su pared; sin OatA se vuelve sensible.",
+   "source": {
+    "citation": "Bera A, Herbert S, Jakob A, Vollmer W, Götz F (2005) Why are pathogenic staphylococci so lysozyme resistant? The peptidoglycan O-acetyltransferase OatA is the major determinant for lysozyme resistance of Staphylococcus aureus. Mol Microbiol 55:778–787.",
+    "doi": "10.1111/j.1365-2958.2004.04446.x",
+    "pmid": 15661003
    }
   }
  },
@@ -133,14 +202,14 @@
    "view": "front",
    "lod": 0,
    "title": "Una cadena, una hendidura",
-   "text": "La lisozima es una sola {chain} de 129 aminoácidos, plegada en una forma compacta con una hendidura profunda que le atraviesa la cara. La pared de una bacteria está tejida con largas cadenas de azúcares, y una de esas cadenas encaja a lo largo de la hendidura. En el fondo esperan dos aminoácidos ácidos, el {glu35} y el {asp52}."
+   "text": "La lisozima es una sola {chain} de 129 aminoácidos, plegada en una forma compacta con una hendidura profunda que le atraviesa la cara. La pared de una bacteria está tejida con largas cadenas de azúcares, y una de esas cadenas encaja a lo largo de la hendidura, lista para ser cortada. En el fondo esperan dos aminoácidos ácidos, el {glu35} y el {asp52}."
   },
   {
    "id": "four-bridges",
    "view": "bridges",
    "lod": 0,
    "title": "Cuatro puentes",
-   "text": "Abierta por un corte, la proteína plegada muestra sus {cysteines} en amarillo. Sus átomos de azufre se unen por parejas y forman cuatro puentes disulfuro: enlaces covalentes fuertes que ayudan a la cadena plegada a conservar su forma.",
+   "text": "Abierta por un corte, la proteína plegada muestra sus {cysteines} en amarillo. Sus átomos de azufre se unen por parejas y forman cuatro puentes disulfuro: enlaces covalentes fuertes que ayudan a la cadena plegada a conservar su forma. Puentes como estos son comunes en las proteínas que trabajan fuera de las células, como hace la lisozima en las lágrimas y en la clara de huevo.",
    "predict": {
     "question": "La cisteína 6, cerca del principio de la cadena, está unida por un puente a otra cisteína. ¿En qué lugar de la cadena está su pareja?",
     "options": [

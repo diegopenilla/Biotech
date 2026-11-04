@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.genes.text",
+   "why.points.still-debated.text",
+   "why.points.medicines.text",
    "wonder.text",
    "types.protein-structure.label",
    "variants.human.label",
@@ -34,7 +38,13 @@
    "tour.a-flat-u.text",
    "tour.cross-beta.title",
    "tour.cross-beta.text",
+   "facts.amyloid_alzheimer_plaques.statement",
+   "facts.amyloid_app_mutation.statement",
+   "facts.amyloid_app_protective.statement",
    "facts.amyloid_common_core.statement",
+   "facts.amyloid_hypothesis.statement",
+   "facts.amyloid_lecanemab.statement",
+   "facts.amyloid_without_dementia.statement",
    "related.chaperonin.title",
    "related.collagen.title",
    "related.lysozyme.title"
@@ -43,14 +53,48 @@
  "id": "amyloid-fibril",
  "number": 103,
  "title": "⦃Ámýlóíd fíbŕíl~~~~~~⦄",
- "subtitle": "⦃Míšfóldéd pŕóţéíñš šţáçkéd íñţó á fíbŕé, áš íñ Álzhéíméŕ'š díšéášé~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé míšfóldéd fíbŕé ţháţ búíldš úp íñ ţhé bŕáíñ íñ Álzhéíméŕ'š díšéášé~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "protein-structure",
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Álzhéíméŕ'š díšéášé çáúšéš ábóúţ ţwó íñ ţhŕéé çášéš óf déméñţíá, ţhé šlów lóšš óf mémóŕý áñd ţhíñkíñg íñ láţéŕ lífé. Íñ ţhé bŕáíñ óf á péŕšóñ wíţh Álzhéíméŕ'š, á šmáll pŕóţéíñ çálléd ámýlóíd-β šţáçkš íñţó fíbŕéš líké ţhíš óñé. Ţhéý pílé úp íñ pláqúéš béţwééñ ñéŕvé çéllš, álóñgšídé ţáñgléš óf áñóţhéŕ pŕóţéíñ, ţáú.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "amyloid_app_protective",
+    "amyloid_alzheimer_plaques"
+   ]
+  },
+  "points": [
+   {
+    "id": "genes",
+    "text": "⦃Ŕáŕé çháñgéš íñ ÁPP, ţhé pŕóţéíñ Áβ íš çúţ fŕóm, çáúšé Álzhéíméŕ'š ţháţ ŕúñš íñ fámílíéš, áñd óñé çháñgé ţháţ lówéŕš Áβ pŕóţéçţš ágáíñšţ íţ. Ţháţ íš whý máñý šçíéñţíšţš ţhíñk Áβ dŕívéš ţhé díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "amyloid_app_mutation",
+     "amyloid_app_protective",
+     "amyloid_hypothesis"
+    ]
+   },
+   {
+    "id": "still-debated",
+    "text": "⦃Ámýlóíd búíldš úp fóŕ déçádéš béfóŕé mémóŕý fáílš: áţ 90, ábóúţ 4 íñ 10 péóplé wíţh ñóŕmál mémóŕý hávé íţ. Hów íţ háŕmš ñéŕvé çéllš, áñd wháţ élšé góéš wŕóñg, íš šţíll débáţéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "amyloid_without_dementia",
+     "amyloid_alzheimer_plaques"
+    ]
+   },
+   {
+    "id": "medicines",
+    "text": "⦃Áñţíbódíéš ţháţ çléáŕ ámýlóíd fŕóm ţhé bŕáíñ ñów éxíšţ. Íñ á láŕgé ţŕíál, léçáñémáb šlówéd déçlíñé óñlý módéŕáţélý óvéŕ 18 móñţhš, áñd ábóúţ 1 íñ 8 páţíéñţš hád bŕáíñ šwéllíñg óŕ flúíd óñ šçáñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "amyloid_lecanemab"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Úñŕéláţéd pŕóţéíñš, íñ véŕý dífféŕéñţ díšéášéš, áll šţáçk íñţó ţhíš šámé çŕóšš-β çóŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "amyloid_common_core"
@@ -128,12 +172,60 @@
   }
  ],
  "facts": {
+  "amyloid_alzheimer_plaques": {
+   "statement": "⦃Álzhéíméŕ díšéášé íš défíñéd bíólógíçállý bý pláqúéš çóñţáíñíñg β-ámýlóíd áñd ţáñgléš çóñţáíñíñg ţáú, áñd íš á çómmóñ çáúšé óf mémóŕý áñd ţhíñkíñg lóšš íñ míddlé áñd láţé lífé. Íţš bíólógý íš šééñ áš á çómpléx íñţéŕpláý íñ whíçh Áβ áñd ţáú bóţh pláý ŕóléš, áñd ţŕéáţméñţš ţháţ šúbšţáñţíállý çháñgé íţš çóúŕšé áŕé šţíll láçkíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Knopman DS, Amieva H, Petersen RC, Chételat G, Holtzman DM, Hyman BT, Nixon RA, Jones DT (2021) Alzheimer disease. Nat Rev Dis Primers 7:33.",
+    "doi": "10.1038/s41572-021-00269-y",
+    "pmid": 33986301
+   }
+  },
+  "amyloid_app_mutation": {
+   "statement": "⦃Íñ fámílíéš wíţh éáŕlý-óñšéţ Álzhéíméŕ'š díšéášé, á póíñţ múţáţíóñ íñ ţhé ámýlóíd pŕéçúŕšóŕ pŕóţéíñ (ÁPP) géñé, ñéáŕ ţhé éñd óf ţhé β-ámýlóíd šéqúéñçé, wáš íñhéŕíţéd ţógéţhéŕ wíţh ţhé díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Goate A, Chartier-Harlin MC, Mullan M, Brown J, Crawford F, Fidani L, Giuffra L, Haynes A, Irving N, James L, Mant R, Newton P, Rooke K, Roques P, Talbot C, Pericak-Vance M, Roses A, Williamson R, Rossor M, Owen M, Hardy J (1991) Segregation of a missense mutation in the amyloid precursor protein gene with familial Alzheimer's disease. Nature 349:704–706.",
+    "doi": "10.1038/349704a0",
+    "pmid": 1671712
+   }
+  },
+  "amyloid_app_protective": {
+   "statement": "⦃Ábóúţ ţwó-ţhíŕdš óf déméñţíá íñ péóplé óvéŕ 60 íš dúé ţó Álzhéíméŕ'š díšéášé. Á ŕáŕé ÁPP múţáţíóñ fóúñd íñ Íçéláñdéŕš (Á673Ţ), whíçh çúţš ţhé fóŕmáţíóñ óf ámýlóíd-β bý ábóúţ 40% íñ ţhé láb, pŕóţéçţš ágáíñšţ Álzhéíméŕ'š díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Jonsson T, Atwal JK, Steinberg S, Snaedal J, Jonsson PV, Bjornsson S, Stefansson H, Sulem P, Gudbjartsson D, Maloney J, Hoyte K, Gustafson A, Liu Y, Lu Y, Bhangale T, Graham RR, Huttenlocher J, Bjornsdottir G, Andreassen OA, Jönsson EG, Palotie A, Behrens TW, Magnusson OT, Kong A, Thorsteinsdottir U, Watts RJ, Stefansson K (2012) A mutation in APP protects against Alzheimer's disease and age-related cognitive decline. Nature 488:96–99.",
+    "doi": "10.1038/nature11283",
+    "pmid": 22801501
+   }
+  },
   "amyloid_common_core": {
    "statement": "⦃Šíx dífféŕéñţ ámýlóíd fíbŕílš éxţŕáçţéd fŕóm ţíššúé áñd ţwó mádé íñ ţhé láb gávé šímíláŕ X-ŕáý fíbŕé páţţéŕñš: β-šhééţš páŕállél ţó ţhé fíbŕé áxíš, wíţh ţhéíŕ šţŕáñdš péŕpéñdíçúláŕ ţó íţ. Ámýlóíd fíbŕílš šháŕé ţhíš çóŕé, wháţévéŕ pŕóţéíñ ţhéý áŕé mádé fŕóm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
     "doi": "10.1006/jmbi.1997.1348",
     "pmid": 9356260
+   }
+  },
+  "amyloid_hypothesis": {
+   "statement": "⦃Áççóŕdíñg ţó ţhé ámýlóíd hýpóţhéšíš, ţhé búíld-úp óf ámýlóíd-β íñ ţhé bŕáíñ íš ţhé máíñ dŕívéŕ óf Álzhéíméŕ'š díšéášé, áñd ţhé ŕéšţ óf ţhé díšéášé pŕóçéšš, íñçlúdíñg ţáú ţáñgléš, fóllówš fŕóm íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hardy J, Selkoe DJ (2002) The amyloid hypothesis of Alzheimer's disease: progress and problems on the road to therapeutics. Science 297:353–356.",
+    "doi": "10.1126/science.1072994",
+    "pmid": 12130773
+   }
+  },
+  "amyloid_lecanemab": {
+   "statement": "⦃Íñ áñ 18-móñţh ţŕíál íñ éáŕlý Álzhéíméŕ'š díšéášé, ţhé áñţíbódý léçáñémáb çléáŕéd ámýlóíd fŕóm ţhé bŕáíñ áñd léd ţó módéŕáţélý léšš déçlíñé ţháñ pláçébó, búţ 12.6% óf páţíéñţš hád bŕáíñ šwéllíñg óŕ flúíd óñ šçáñš (ÁŔÍÁ-É).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "van Dyck CH, Swanson CJ, Aisen P, Bateman RJ, Chen C, Gee M, Kanekiyo M, Li D, Reyderman L, Cohen S, Froelich L, Katayama S, Sabbagh M, Vellas B, Watson D, Dhadda S, Irizarry M, Kramer LD, Iwatsubo T (2023) Lecanemab in early Alzheimer's disease. N Engl J Med 388:9–21.",
+    "doi": "10.1056/NEJMoa2212948",
+    "pmid": 36449413
+   }
+  },
+  "amyloid_without_dementia": {
+   "statement": "⦃Íñ péóplé wíţh ñóŕmál mémóŕý áñd ţhíñkíñg, ţhé šháŕé wíţh ámýlóíd íñ ţhé bŕáíñ ŕóšé fŕóm ábóúţ 10% áţ ágé 50 ţó ábóúţ 44% áţ ágé 90, šúggéšţíñg 20 ţó 30 ýéáŕš béţwééñ ámýlóíd búíld-úp áñd déméñţíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Jansen WJ, Ossenkoppele R, Knol DL, Tijms BM, Scheltens P, Verhey FRJ, Visser PJ, Amyloid Biomarker Study Group (2015) Prevalence of cerebral amyloid pathology in persons without dementia: a meta-analysis. JAMA 313:1924–1938.",
+    "doi": "10.1001/jama.2015.4668",
+    "pmid": 25988462
    }
   }
  },
@@ -177,14 +269,14 @@
    "view": "down-the-fibril",
    "lod": 0,
    "title": "⦃Á fláţ Ú~~~~⦄",
-   "text": "⦃Lóókíñg dówñ ţhé fíbŕíl, éáçh móléçúlé líéš fláţ, fóldéd íñţó á Ú: {strand-1}, á {turn}, ţhéñ {strand-2}. Óñlý ŕéšídúéš 17 ţó 42 áŕé dŕáwñ: ţhé fíŕšţ páŕţ óf éáçh çháíñ íš ţóó flóppý ţó píñ dówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Lóókíñg dówñ ţhé fíbŕíl, éáçh móléçúlé líéš fláţ, fóldéd íñţó á Ú: {strand-1}, á {turn}, ţhéñ {strand-2}. Óñlý ŕéšídúéš 17 ţó 42 áŕé dŕáwñ: ţhé fíŕšţ páŕţ óf éáçh çháíñ íš ţóó flóppý ţó píñ dówñ. Béçáúšé éáçh Ú líéš fláţ, ţhé ñéxţ móléçúlé çáñ šţáçk ŕíghţ óñ ţóp: ţháţ íš hów á fíbŕíl gŕówš lóñgéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "cross-beta",
    "view": "ladder",
    "lod": 0,
    "title": "⦃Ţhé çŕóšš-β çóŕé~~~~~~~⦄",
-   "text": "⦃Šlíçéd álóñg á šhééţ: ţhé {strand-2|šéçóñd šţŕáñdš} óf ţhé fívé móléçúléš líé šídé bý šídé líké ţhé ŕúñgš óf á láddéŕ, léšš ţháñ hálf á ñáñóméţŕé ápáŕţ. Hýdŕógéñ bóñdš jóíñ éáçh šţŕáñd ţó ţhé óñéš ábóvé áñd bélów, šó ţhé šţŕáñdš búíld ţwó šhééţš ţháţ ŕúñ ţhé léñgţh óf ţhé fíbŕíl, whílé éáçh šţŕáñd çŕóššéš íţ. Ţhíš íš ţhé çŕóšš-β çóŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd álóñg á šhééţ: ţhé {strand-2|šéçóñd šţŕáñdš} óf ţhé fívé móléçúléš líé šídé bý šídé líké ţhé ŕúñgš óf á láddéŕ, léšš ţháñ hálf á ñáñóméţŕé ápáŕţ. Hýdŕógéñ bóñdš jóíñ éáçh šţŕáñd ţó ţhé óñéš ábóvé áñd bélów, šó ţhé šţŕáñdš búíld ţwó šhééţš ţháţ ŕúñ ţhé léñgţh óf ţhé fíbŕíl, whílé éáçh šţŕáñd çŕóššéš íţ. Ţhíš íš ţhé çŕóšš-β çóŕé. Héld ţógéţhéŕ ţhíš wáý, íţ íš véŕý šţáblé, šó fíbŕílš áŕé háŕd ţó bŕéák dówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

@@ -9,14 +9,45 @@
  "id": "lysozyme",
  "number": 100,
  "title": "Lysozym",
- "subtitle": "Ein Enzym, das die Wand von Bakterien aufschneidet",
+ "subtitle": "Ein Enzym in deinen Tränen und deinem Speichel, das die Wand von Bakterien aufschneidet",
  "types": [
   {
    "id": "protein-structure",
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bakterien hüllen sich in eine feste Wand, die aus Zuckerketten gewoben ist. Lysozym, das in deinen Tränen, deinem Speichel und in Milch vorkommt, schneidet diese Ketten. Nach genug Schnitten gibt die Wand nach und das Bakterium platzt. Lysozym gehört zu den ersten Abwehrlinien deines Körpers gegen Keime.",
+   "facts": [
+    "lysozyme_body_defence"
+   ]
+  },
+  "points": [
+   {
+    "id": "fleming",
+    "text": "Alexander Fleming entdeckte Lysozym 1922, sieben Jahre bevor er das Penicillin entdeckte. Beide töten Bakterien, aber Lysozym stellt unser eigener Körper her, während Penicillin aus einem Schimmelpilz stammt.",
+    "facts": [
+     "lysozyme_fleming_discovery",
+     "lysozyme_fleming_penicillin"
+    ]
+   },
+   {
+    "id": "fighting-back",
+    "text": "Manche Bakterien wehren sich. Das Bakterium Staphylococcus aureus, das oft auf der Haut von Menschen lebt, versieht die Zucker seiner Wand mit kleinen Acetylgruppen, und Lysozym kann sie dann nicht mehr schneiden.",
+    "facts": [
+     "lysozyme_staph_resistance"
+    ]
+   },
+   {
+    "id": "misfolding",
+    "text": "Seltene Veränderungen im Gen für menschliches Lysozym führen dazu, dass sich das Protein falsch faltet. Es stapelt sich dann zu Amyloidfasern, die sich in den inneren Organen ablagern: eine Krankheit, die in Familien vererbt wird.",
+    "facts": [
+     "lysozyme_amyloidosis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Lysozym war 1965 das erste Enzym, dessen 3D-Form überhaupt jemand gesehen hat.",
   "fact": "lysozyme_first_enzyme_structure"
@@ -103,12 +134,50 @@
   }
  ],
  "facts": {
+  "lysozyme_amyloidosis": {
+   "statement": "Punktmutationen im Gen für menschliches Lysozym (Ile56Thr, Asp67His) verursachen eine seltene erbliche systemische Amyloidose, bei der das veränderte Lysozym Amyloidablagerungen in den inneren Organen bildet.",
+   "source": {
+    "citation": "Pepys MB, Hawkins PN, Booth DR, Vigushin DM, Tennent GA, Soutar AK, Totty N, Nguyen O, Blake CCF, Terry CJ, Feest TG, Zalin AM, Hsuan JJ (1993) Human lysozyme gene mutations cause hereditary systemic amyloidosis. Nature 362:553–557.",
+    "doi": "10.1038/362553a0",
+    "pmid": 8464497
+   }
+  },
+  "lysozyme_body_defence": {
+   "statement": "Lysozym ist ein Grundpfeiler der angeborenen Immunität. Bei Säugetieren kommt es reichlich in Tränen, Speichel, Milch und anderen Sekreten sowie auf Schleimhäuten vor, und es tötet Bakterien vor allem, indem es das Peptidoglycan ihrer Zellwand spaltet.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
   "lysozyme_first_enzyme_structure": {
    "statement": "Hühnereiweiß-Lysozym war das erste Enzym, dessen dreidimensionale Struktur durch Röntgenbeugung bestimmt wurde (Blake et al. 1965, mit 2 Å Auflösung).",
    "source": {
-    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
     "doi": "10.1038/206757a0",
-    "pmid": 11518970
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_fleming_discovery": {
+   "statement": "1922 beschrieb Alexander Fleming Lysozym, einen in Geweben und Sekreten vorkommenden Stoff, der Bakterien auflöst.",
+   "source": {
+    "citation": "Fleming A (1922) On a remarkable bacteriolytic element found in tissues and secretions. Proc R Soc Lond B 93:306–317.",
+    "doi": "10.1098/rspb.1922.0023"
+   }
+  },
+  "lysozyme_fleming_penicillin": {
+   "statement": "1929 berichtete Fleming, dass ein Penicillium-Schimmelpilz einen Stoff bildet, der Bakterien hemmt und tötet, und nannte ihn Penicillin.",
+   "source": {
+    "citation": "Fleming A (1929) On the antibacterial action of cultures of a penicillium, with special reference to their use in the isolation of B. influenzae. Br J Exp Pathol 10:226–236.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/"
+   }
+  },
+  "lysozyme_staph_resistance": {
+   "statement": "Das Bakterium Staphylococcus aureus, das Haut und Schleimhäute des Menschen besiedelt, widersteht Lysozym, weil das Enzym OatA O-Acetylgruppen an die Muraminsäure des Peptidoglycans seiner Zellwand hängt; ohne OatA wird es empfindlich.",
+   "source": {
+    "citation": "Bera A, Herbert S, Jakob A, Vollmer W, Götz F (2005) Why are pathogenic staphylococci so lysozyme resistant? The peptidoglycan O-acetyltransferase OatA is the major determinant for lysozyme resistance of Staphylococcus aureus. Mol Microbiol 55:778–787.",
+    "doi": "10.1111/j.1365-2958.2004.04446.x",
+    "pmid": 15661003
    }
   }
  },
@@ -133,14 +202,14 @@
    "view": "front",
    "lod": 0,
    "title": "Eine Kette, ein Spalt",
-   "text": "Lysozym besteht aus einer einzigen {chain} aus 129 Aminosäuren, gefaltet zu einer kompakten Form mit einem tiefen Spalt quer über die Vorderseite. Die Wand eines Bakteriums ist aus langen Zuckerketten gewoben, und eine solche Kette passt längs in den Spalt. Am Grund warten zwei saure Aminosäuren: {glu35} und {asp52}."
+   "text": "Lysozym besteht aus einer einzigen {chain} aus 129 Aminosäuren, gefaltet zu einer kompakten Form mit einem tiefen Spalt quer über die Vorderseite. Die Wand eines Bakteriums ist aus langen Zuckerketten gewoben, und eine solche Kette passt längs in den Spalt, wo sie geschnitten wird. Am Grund warten zwei saure Aminosäuren: {glu35} und {asp52}."
   },
   {
    "id": "four-bridges",
    "view": "bridges",
    "lod": 0,
    "title": "Vier Brücken",
-   "text": "Aufgeschnitten zeigt das gefaltete Protein seine {cysteines} in Gelb. Ihre Schwefelatome verbinden sich paarweise zu vier Disulfidbrücken: starken kovalenten Verknüpfungen, die der gefalteten Kette helfen, ihre Form zu behalten.",
+   "text": "Aufgeschnitten zeigt das gefaltete Protein seine {cysteines} in Gelb. Ihre Schwefelatome verbinden sich paarweise zu vier Disulfidbrücken: starken kovalenten Verknüpfungen, die der gefalteten Kette helfen, ihre Form zu behalten. Solche Brücken sind häufig bei Proteinen, die außerhalb von Zellen arbeiten, so wie Lysozym in Tränen und im Eiklar.",
    "predict": {
     "question": "Cystein 6, nahe am Anfang der Kette, ist über eine Brücke mit einem anderen Cystein verbunden. Wo in der Kette liegt sein Partner?",
     "options": [

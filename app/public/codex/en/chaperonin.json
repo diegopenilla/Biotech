@@ -9,7 +9,7 @@
  "id": "chaperonin",
  "number": 102,
  "title": "Chaperonin",
- "subtitle": "A barrel with a lid, where new proteins fold in safety",
+ "subtitle": "A chamber where a bacterium's new proteins fold without clumping",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A new protein is only a chain until it folds into its working shape. In E. coli bacteria, about 85 kinds of protein, some of them essential, can fold only with help from GroEL. It shuts one chain at a time in a chamber, capped by GroES, where the chain folds without clumping.",
+   "facts": [
+    "chaperonin_ecoli_substrates",
+    "chaperonin_folding_cage"
+   ]
+  },
+  "points": [
+   {
+    "id": "heat-shock",
+    "text": "Heat shakes proteins out of shape. When it suddenly gets hot, cells make extra heat-shock proteins that catch unfolded chains before they clump. GroEL is one; E. coli needs it to grow at 42 °C.",
+    "facts": [
+     "chaperonin_heat_shock",
+     "groe_essential"
+    ]
+   },
+   {
+    "id": "your-mitochondria",
+    "text": "Your mitochondria have their own GroEL, called Hsp60, so alike that human Hsp60 can do GroEL's job inside E. coli. One small change in it causes a rare inherited nerve disease, hereditary spastic paraplegia.",
+    "facts": [
+     "chaperonin_human_hsp60"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "E. coli bacteria cannot grow without this machine, at any temperature.",
   "fact": "groe_essential"
@@ -131,8 +156,40 @@
   }
  ],
  "facts": {
+  "chaperonin_ecoli_substrates": {
+   "statement": "About 250 different E. coli proteins interact with GroEL; about 85 of them, including 13 essential proteins, can reach their folded state only with GroEL and GroES.",
+   "source": {
+    "citation": "Kerner MJ, Naylor DJ, Ishihama Y, Maier T, Chang HC, Stines AP, Georgopoulos C, Frishman D, Hayer-Hartl M, Mann M, Hartl FU (2005) Proteome-wide analysis of chaperonin-dependent protein folding in Escherichia coli. Cell 122:209–220.",
+    "doi": "10.1016/j.cell.2005.05.028",
+    "pmid": 16051146
+   }
+  },
+  "chaperonin_folding_cage": {
+   "statement": "GroEL binds a non-native protein chain through water-fearing residues; GroES binding then shuts the chain into an enlarged chamber where it can fold without clumping, in cycles driven by GroEL's ATPase.",
+   "source": {
+    "citation": "Hayer-Hartl M, Bracher A, Hartl FU (2016) The GroEL–GroES chaperonin machine: a nano-cage for protein folding. Trends Biochem Sci 41:62–76.",
+    "doi": "10.1016/j.tibs.2015.07.009",
+    "pmid": 26422689
+   }
+  },
+  "chaperonin_heat_shock": {
+   "statement": "Sudden rises in temperature damage cellular structures; cells respond by making heat-shock proteins, the most conserved of which are chaperones that stop proteins clumping and help them reach their working shape.",
+   "source": {
+    "citation": "Richter K, Haslbeck M, Buchner J (2010) The heat shock response: life on the verge of death. Mol Cell 40:253–266.",
+    "doi": "10.1016/j.molcel.2010.10.006",
+    "pmid": 20965420
+   }
+  },
+  "chaperonin_human_hsp60": {
+   "statement": "Human mitochondrial Hsp60, with its partner Hsp10, can replace GroEL and GroES in E. coli; the V72I mutation in Hsp60, which cannot, causes an inherited form of hereditary spastic paraplegia (SPG13).",
+   "source": {
+    "citation": "Hansen JJ, Dürr A, Cournu-Rebeix I, Georgopoulos C, Ang D, Nielsen MN, Davoine CS, Brice A, Fontaine B, Gregersen N, Bross P (2002) Hereditary spastic paraplegia SPG13 is associated with a mutation in the gene encoding the mitochondrial chaperonin Hsp60. Am J Hum Genet 70:1328–1332.",
+    "doi": "10.1086/339935",
+    "pmid": 11898127
+   }
+  },
   "groe_essential": {
-   "statement": "The groES and groEL genes of Escherichia coli are essential for bacterial growth at all temperatures, not only during heat shock.",
+   "statement": "The groES and groEL genes of Escherichia coli belong to the heat-shock genes and are needed for growth at high temperature (42 °C); they are also essential for growth at all lower temperatures tested (17 to 30 °C).",
    "source": {
     "citation": "Fayet O, Ziegelhoffer T, Georgopoulos C (1989) The groES and groEL heat shock gene products of Escherichia coli are essential for bacterial growth at all temperatures. J Bacteriol 171:1379–1385.",
     "doi": "10.1128/jb.171.3.1379-1385.1989",
@@ -172,7 +229,7 @@
    "view": "side",
    "lod": 0,
    "title": "Two rings and a lid",
-   "text": "GroEL is two rings of seven subunits, stacked back to back: the {cis-ring} and the {trans-ring}. On top sits the {groes}, a smaller ring of seven that caps one ring like a lid. Each subunit of the capped ring holds an {adp|ADP} molecule: the machine runs on ATP."
+   "text": "GroEL is two rings of seven subunits, stacked back to back: the {cis-ring} and the {trans-ring}. On top sits the {groes}, a smaller ring of seven that caps one ring like a lid. Each subunit of the capped ring holds an {adp|ADP} molecule: the machine runs on ATP, which times each opening and closing of the lid."
   },
   {
    "id": "folding-chamber",
@@ -198,7 +255,7 @@
    "view": "halves",
    "lod": 0,
    "title": "The open ring",
-   "text": "Cut in half: the {cis-ring} holds its chamber closed under the lid, while the {trans-ring} below is open. Its inner rim carries water-fearing patches that grab unfolded chains, the same kind of patches that the cis ring hid away when GroES bound. The two rings take turns, one folding while the other waits for the next chain."
+   "text": "Cut in half: the {cis-ring} holds its chamber closed under the lid, while the {trans-ring} below is open. Its inner rim carries water-fearing patches that grab unfolded chains, the same kind of patches that the cis ring hid away when GroES bound. The two rings take turns, one folding while the other waits for the next chain, so the machine keeps working through a stream of new chains."
   }
  ]
 }

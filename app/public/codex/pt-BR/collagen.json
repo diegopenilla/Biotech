@@ -9,14 +9,37 @@
  "id": "collagen",
  "number": 101,
  "title": "Colágeno",
- "subtitle": "A proteína em forma de corda da pele, dos tendões e dos ossos",
+ "subtitle": "A proteína que mantém unidos a sua pele, os seus tendões e os seus ossos",
  "types": [
   {
    "id": "protein-structure",
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "O colágeno é a proteína forte, em forma de corda, que fica entre as suas células. Ele forma cerca de três quartos do peso seco da sua pele, e as suas fibras percorrem os seus tendões, ossos e cartilagens, mantendo-os unidos.",
+   "facts": [
+    "collagen_skin_tendon"
+   ]
+  },
+  "points": [
+   {
+    "id": "vitamin-c",
+    "text": "Para fazer colágeno, as suas células precisam de vitamina C, que ajuda a transformar prolinas em hidroxiprolinas, que firmam a tripla hélice. O escorbuto, a doença da falta de vitamina C, enfraquece o tecido conjuntivo, e as feridas cicatrizam mal.",
+    "facts": [
+     "collagen_vitamin_c"
+    ]
+   },
+   {
+    "id": "brittle-bones",
+    "text": "Em cerca de 85 de cada 100 pessoas com a doença dos ossos de vidro (osteogênese imperfeita), uma mudança num gene do colágeno enfraquece os ossos, que quebram com facilidade, às vezes até antes do nascimento.",
+    "facts": [
+     "collagen_brittle_bone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "O colágeno é a proteína mais comum dos animais: cerca de um terço de todas as proteínas do seu corpo.",
   "fact": "collagen_most_abundant"
@@ -125,8 +148,24 @@
   }
  ],
  "facts": {
+  "collagen_brittle_bone": {
+   "statement": "A osteogênese imperfeita (doença dos ossos de vidro) causa fragilidade óssea, muitas vezes com fraturas antes do nascimento ou no início da infância; em cerca de 85% das pessoas, ela é causada por mutações dominantes nos genes do colágeno tipo I, COL1A1 e COL1A2.",
+   "source": {
+    "citation": "Marini JC, Forlino A, Bächinger HP, Bishop NJ, Byers PH, De Paepe A, Fassier F, Fratzl-Zelman N, Kozloff KM, Krakow D, Montpetit K, Semler O (2017) Osteogenesis imperfecta. Nat Rev Dis Primers 3:17052.",
+    "doi": "10.1038/nrdp.2017.52",
+    "pmid": 28820180
+   }
+  },
   "collagen_most_abundant": {
    "statement": "O colágeno é a proteína mais abundante dos animais; nos seres humanos, corresponde a um terço das proteínas totais.",
+   "source": {
+    "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
+    "doi": "10.1146/annurev.biochem.77.032207.120833",
+    "pmid": 19344236
+   }
+  },
+  "collagen_skin_tendon": {
+   "statement": "O colágeno responde por cerca de três quartos do peso seco da pele humana; as suas triplas hélices se reúnem nas fibras dos tecidos e do osso, e as fibrilas de colágeno tipo I do tendão chegam a 1 cm de comprimento.",
    "source": {
     "citation": "Shoulders MD, Raines RT (2009) Collagen structure and stability. Annu Rev Biochem 78:929–958.",
     "doi": "10.1146/annurev.biochem.77.032207.120833",
@@ -142,6 +181,14 @@
     "citation": "Bella J, Brodsky B, Berman HM (1995) Hydration structure of a collagen peptide. Structure 3:893–906.",
     "doi": "10.1016/S0969-2126(01)00224-6",
     "pmid": 8535783
+   }
+  },
+  "collagen_vitamin_c": {
+   "statement": "A vitamina C (ascorbato) é necessária para hidroxilar as prolinas do procolágeno, e a hidroxiprolina estabiliza a tripla hélice; a falta de vitamina C (escorbuto) traz defeitos no tecido conjuntivo, sobretudo má cicatrização das feridas.",
+   "source": {
+    "citation": "Peterkofsky B (1991) Ascorbate requirement for hydroxylation and secretion of procollagen: relationship to inhibition of collagen synthesis in scurvy. Am J Clin Nutr 54:1135S–1140S.",
+    "doi": "10.1093/ajcn/54.6.1135s",
+    "pmid": 1720597
    }
   }
  },
@@ -166,14 +213,14 @@
    "view": "side",
    "lod": 0,
    "title": "Três cadeias, uma corda",
-   "text": "Três cadeias, a {chain-1}, a {chain-2} e a {chain-3}, se enrolam umas nas outras e formam uma tripla hélice. Este modelo é um pedaço curto feito em laboratório: 30 aminoácidos por cadeia e cerca de 9 nm de comprimento. Uma molécula de colágeno de verdade tem cerca de 300 nm, e muitas delas se juntam lado a lado nas fibras da pele, dos tendões e dos ossos."
+   "text": "Três cadeias, a {chain-1}, a {chain-2} e a {chain-3}, se enrolam umas nas outras e formam uma tripla hélice. Este modelo é um pedaço curto feito em laboratório: 30 aminoácidos por cadeia e cerca de 9 nm de comprimento. Uma molécula de colágeno de verdade tem cerca de 300 nm, e muitas delas se juntam lado a lado nas fibras da pele, dos tendões e dos ossos. Num tendão, essas fibras levam o puxão de um músculo até o seu osso."
   },
   {
    "id": "glycine-in-the-middle",
    "view": "cross-section",
    "lod": 0,
    "title": "Glicina no meio",
-   "text": "Num corte transversal da hélice, as três cadeias se apertam no centro, onde só cabe o menor aminoácido. Por isso, um a cada três aminoácidos de cada cadeia é uma {glycines|glicina}, cuja cadeia lateral é um só átomo de hidrogênio. As ligações de hidrogênio de cada glicina seguram a cadeia vizinha, enquanto as prolinas e as hidroxiprolinas ficam do lado de fora."
+   "text": "Num corte transversal da hélice, as três cadeias se apertam no centro, onde só cabe o menor aminoácido. Por isso, um a cada três aminoácidos de cada cadeia é uma {glycines|glicina}, cuja cadeia lateral é um só átomo de hidrogênio. As ligações de hidrogênio de cada glicina seguram a cadeia vizinha, enquanto as prolinas e as hidroxiprolinas ficam do lado de fora. Fazer hidroxiprolina exige vitamina C; por isso, a falta dela enfraquece o colágeno."
   },
   {
    "id": "one-swap",

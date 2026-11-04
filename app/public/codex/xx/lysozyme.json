@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.fleming.text",
+   "why.points.fighting-back.text",
+   "why.points.misfolding.text",
    "wonder.text",
    "types.protein-structure.label",
    "variants.hen.label",
@@ -38,7 +42,12 @@
    "tour.four-bridges.predict.reveal",
    "tour.the-cut.title",
    "tour.the-cut.text",
+   "facts.lysozyme_amyloidosis.statement",
+   "facts.lysozyme_body_defence.statement",
    "facts.lysozyme_first_enzyme_structure.statement",
+   "facts.lysozyme_fleming_discovery.statement",
+   "facts.lysozyme_fleming_penicillin.statement",
+   "facts.lysozyme_staph_resistance.statement",
    "related.myoglobin.title",
    "related.chaperonin.title",
    "related.chymotrypsin.title"
@@ -47,14 +56,45 @@
  "id": "lysozyme",
  "number": 100,
  "title": "⦃Lýšózýmé~~~~⦄",
- "subtitle": "⦃Áñ éñzýmé ţháţ çúţš ópéñ ţhé wállš óf báçţéŕíá~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Áñ éñzýmé íñ ýóúŕ ţéáŕš áñd šálívá ţháţ çúţš ópéñ ţhé wállš óf báçţéŕíá~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "protein-structure",
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Báçţéŕíá wŕáp ţhémšélvéš íñ á ţóúgh wáll wóvéñ fŕóm çháíñš óf šúgáŕš. Lýšózýmé, fóúñd íñ ýóúŕ ţéáŕš áñd šálívá áñd íñ mílk, çúţš ţhóšé çháíñš, áñd wíţh éñóúgh çúţš ţhé wáll gívéš wáý áñd ţhé báçţéŕíúm búŕšţš. Íţ íš óñé óf ýóúŕ bódý'š fíŕšţ déféñçéš ágáíñšţ géŕmš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "lysozyme_body_defence"
+   ]
+  },
+  "points": [
+   {
+    "id": "fleming",
+    "text": "⦃Áléxáñdéŕ Flémíñg díšçóvéŕéd lýšózýmé íñ 1922, šévéñ ýéáŕš béfóŕé hé díšçóvéŕéd péñíçíllíñ. Bóţh kíll báçţéŕíá, búţ lýšózýmé íš mádé bý óúŕ ówñ bódíéš, whílé péñíçíllíñ çóméš fŕóm á móúld.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "lysozyme_fleming_discovery",
+     "lysozyme_fleming_penicillin"
+    ]
+   },
+   {
+    "id": "fighting-back",
+    "text": "⦃Šómé báçţéŕíá fíghţ báçk. Šţáphýlóçóççúš áúŕéúš, whíçh ófţéñ lívéš óñ húmáñ škíñ, déçóŕáţéš ţhé šúgáŕš óf íţš wáll wíţh šmáll áçéţýl gŕóúpš, áñd lýšózýmé çáñ ñó lóñgéŕ çúţ ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "lysozyme_staph_resistance"
+    ]
+   },
+   {
+    "id": "misfolding",
+    "text": "⦃Ŕáŕé çháñgéš íñ ţhé húmáñ lýšózýmé géñé máké ţhé pŕóţéíñ míšfóld. Íţ ţhéñ šţáçkš íñţó ámýlóíd fíbŕéš ţháţ búíld úp íñ ţhé íññéŕ óŕgáñš, á díšéášé ţháţ ŕúñš íñ fámílíéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "lysozyme_amyloidosis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Lýšózýmé wáš ţhé fíŕšţ éñzýmé whóšé 3D šhápé áñýóñé évéŕ šáw, íñ 1965.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "lysozyme_first_enzyme_structure"
@@ -141,12 +181,50 @@
   }
  ],
  "facts": {
+  "lysozyme_amyloidosis": {
+   "statement": "⦃Póíñţ múţáţíóñš íñ ţhé húmáñ lýšózýmé géñé (Ílé56Ţhŕ, Ášp67Híš) çáúšé á ŕáŕé íñhéŕíţéd šýšţémíç ámýlóídóšíš, íñ whíçh váŕíáñţ lýšózýmé fóŕmš ámýlóíd dépóšíţš íñ ţhé íñţéŕñál óŕgáñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Pepys MB, Hawkins PN, Booth DR, Vigushin DM, Tennent GA, Soutar AK, Totty N, Nguyen O, Blake CCF, Terry CJ, Feest TG, Zalin AM, Hsuan JJ (1993) Human lysozyme gene mutations cause hereditary systemic amyloidosis. Nature 362:553–557.",
+    "doi": "10.1038/362553a0",
+    "pmid": 8464497
+   }
+  },
+  "lysozyme_body_defence": {
+   "statement": "⦃Lýšózýmé íš á çóŕñéŕšţóñé óf íññáţé ímmúñíţý. Íñ mámmálš íţ íš ábúñdáñţ íñ ţéáŕš, šálívá, mílk áñd óţhéŕ šéçŕéţíóñš áñd áţ múçóšál šúŕfáçéš, áñd íţ kíllš báçţéŕíá máíñlý bý çúţţíñg ţhé pépţídóglýçáñ óf ţhéíŕ çéll wállš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
   "lysozyme_first_enzyme_structure": {
    "statement": "⦃Héñ égg-whíţé lýšózýmé wáš ţhé fíŕšţ éñzýmé whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd bý X-ŕáý díffŕáçţíóñ (Bláké éţ ál. 1965, áţ 2 Å ŕéšólúţíóñ).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
-    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761; Vocadlo DJ, Davies GJ, Laine R, Withers SG (2001) Catalysis by hen egg-white lysozyme proceeds via a covalent intermediate. Nature 412:835–838.",
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
     "doi": "10.1038/206757a0",
-    "pmid": 11518970
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_fleming_discovery": {
+   "statement": "⦃Íñ 1922 Áléxáñdéŕ Flémíñg déšçŕíbéd lýšózýmé, á šúbšţáñçé fóúñd íñ ţíššúéš áñd šéçŕéţíóñš ţháţ díššólvéš báçţéŕíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Fleming A (1922) On a remarkable bacteriolytic element found in tissues and secretions. Proc R Soc Lond B 93:306–317.",
+    "doi": "10.1098/rspb.1922.0023"
+   }
+  },
+  "lysozyme_fleming_penicillin": {
+   "statement": "⦃Íñ 1929 Flémíñg ŕépóŕţéd ţháţ á Péñíçíllíúm móúld mákéš á šúbšţáñçé ţháţ šţópš áñd kíllš báçţéŕíá, áñd ñáméd íţ péñíçíllíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Fleming A (1929) On the antibacterial action of cultures of a penicillium, with special reference to their use in the isolation of B. influenzae. Br J Exp Pathol 10:226–236.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/"
+   }
+  },
+  "lysozyme_staph_resistance": {
+   "statement": "⦃Šţáphýlóçóççúš áúŕéúš, whíçh çólóñíšéš húmáñ škíñ áñd múçóšá, ŕéšíšţš lýšózýmé béçáúšé ţhé éñzýmé ÓáţÁ áddš Ó-áçéţýl gŕóúpš ţó ţhé múŕámíç áçíd óf íţš çéll-wáll pépţídóglýçáñ; wíţhóúţ ÓáţÁ íţ béçóméš šéñšíţívé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bera A, Herbert S, Jakob A, Vollmer W, Götz F (2005) Why are pathogenic staphylococci so lysozyme resistant? The peptidoglycan O-acetyltransferase OatA is the major determinant for lysozyme resistance of Staphylococcus aureus. Mol Microbiol 55:778–787.",
+    "doi": "10.1111/j.1365-2958.2004.04446.x",
+    "pmid": 15661003
    }
   }
  },
@@ -171,14 +249,14 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Óñé çháíñ, óñé çléfţ~~~~~~~~⦄",
-   "text": "⦃Lýšózýmé íš á šíñglé {chain} óf 129 ámíñó áçídš, fóldéd íñţó á çómpáçţ šhápé wíţh á déép çléfţ áçŕóšš íţš fáçé. Á báçţéŕíúm'š wáll íš wóvéñ fŕóm lóñg çháíñš óf šúgáŕš, áñd óñé óf ţhéšé çháíñš fíţš álóñg ţhé çléfţ. Áţ ţhé bóţţóm wáíţ ţwó áçídíç ámíñó áçídš, {glu35} áñd {asp52}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Lýšózýmé íš á šíñglé {chain} óf 129 ámíñó áçídš, fóldéd íñţó á çómpáçţ šhápé wíţh á déép çléfţ áçŕóšš íţš fáçé. Á báçţéŕíúm'š wáll íš wóvéñ fŕóm lóñg çháíñš óf šúgáŕš, áñd óñé óf ţhéšé çháíñš fíţš álóñg ţhé çléfţ, ŕéádý ţó bé çúţ. Áţ ţhé bóţţóm wáíţ ţwó áçídíç ámíñó áçídš, {glu35} áñd {asp52}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "four-bridges",
    "view": "bridges",
    "lod": 0,
    "title": "⦃Fóúŕ bŕídgéš~~~~~⦄",
-   "text": "⦃Çúţ ópéñ, ţhé fóld šhówš íţš {cysteines} íñ ýéllów. Ţhéíŕ šúlfúŕ áţómš jóíñ íñ páíŕš, mákíñg fóúŕ díšúlfídé bŕídgéš: šţŕóñg çóváléñţ líñkš ţháţ hélp ţhé fóldéd çháíñ kéép íţš šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Çúţ ópéñ, ţhé fóld šhówš íţš {cysteines} íñ ýéllów. Ţhéíŕ šúlfúŕ áţómš jóíñ íñ páíŕš, mákíñg fóúŕ díšúlfídé bŕídgéš: šţŕóñg çóváléñţ líñkš ţháţ hélp ţhé fóldéd çháíñ kéép íţš šhápé. Bŕídgéš líké ţhéšé áŕé çómmóñ íñ pŕóţéíñš ţháţ wóŕk óúţšídé çéllš, áš lýšózýmé dóéš íñ ţéáŕš áñd égg whíţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Çýšţéíñé 6, ñéáŕ ţhé šţáŕţ óf ţhé çháíñ, íš bŕídgéd ţó áñóţhéŕ çýšţéíñé. Whéŕé álóñg ţhé çháíñ íš íţš páŕţñéŕ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

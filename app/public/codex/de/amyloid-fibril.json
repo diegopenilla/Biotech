@@ -9,14 +9,48 @@
  "id": "amyloid-fibril",
  "number": 103,
  "title": "Amyloidfibrille",
- "subtitle": "Fehlgefaltete Proteine, zu einer Faser gestapelt, wie bei der Alzheimer-Krankheit",
+ "subtitle": "Die fehlgefaltete Faser, die sich bei der Alzheimer-Krankheit im Gehirn ablagert",
  "types": [
   {
    "id": "protein-structure",
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Die Alzheimer-Krankheit verursacht etwa zwei von drei Demenzfällen, also den langsamen Verlust von Gedächtnis und Denkvermögen im Alter. Im Gehirn eines Menschen mit Alzheimer stapelt sich ein kleines Protein namens Amyloid-β zu Fasern wie dieser. Sie häufen sich in Plaques zwischen den Nervenzellen, neben Knäueln aus einem anderen Protein, Tau.",
+   "facts": [
+    "amyloid_app_protective",
+    "amyloid_alzheimer_plaques"
+   ]
+  },
+  "points": [
+   {
+    "id": "genes",
+    "text": "Seltene Veränderungen in APP, dem Protein, aus dem Aβ herausgeschnitten wird, verursachen Alzheimer, das in Familien vererbt wird, und eine Veränderung, die Aβ senkt, schützt davor. Deshalb halten viele Forschende Aβ für den Antrieb der Krankheit.",
+    "facts": [
+     "amyloid_app_mutation",
+     "amyloid_app_protective",
+     "amyloid_hypothesis"
+    ]
+   },
+   {
+    "id": "still-debated",
+    "text": "Amyloid lagert sich über Jahrzehnte ab, bevor das Gedächtnis nachlässt: Mit 90 haben es etwa 4 von 10 Menschen mit normalem Gedächtnis. Wie es Nervenzellen schadet und was sonst noch schiefgeht, ist weiter umstritten.",
+    "facts": [
+     "amyloid_without_dementia",
+     "amyloid_alzheimer_plaques"
+    ]
+   },
+   {
+    "id": "medicines",
+    "text": "Inzwischen gibt es Antikörper, die Amyloid aus dem Gehirn entfernen. In einer großen Studie bremste Lecanemab den Abbau über 18 Monate nur mäßig, und bei etwa 1 von 8 Patienten zeigten Aufnahmen eine Schwellung oder Flüssigkeit im Gehirn.",
+    "facts": [
+     "amyloid_lecanemab"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Völlig unverwandte Proteine stapeln sich bei ganz verschiedenen Krankheiten alle zu demselben Cross-β-Kern.",
   "fact": "amyloid_common_core"
@@ -94,12 +128,60 @@
   }
  ],
  "facts": {
+  "amyloid_alzheimer_plaques": {
+   "statement": "Die Alzheimer-Krankheit ist biologisch durch Plaques mit Amyloid-β und Neurofibrillenbündel mit Tau definiert und ist eine häufige Ursache für den Verlust von Gedächtnis und Denkvermögen im mittleren und späten Leben. Ihre Biologie wird als komplexes Zusammenspiel gesehen, in dem Aβ und Tau beide eine Rolle spielen, und Behandlungen, die ihren Verlauf wesentlich ändern, fehlen noch.",
+   "source": {
+    "citation": "Knopman DS, Amieva H, Petersen RC, Chételat G, Holtzman DM, Hyman BT, Nixon RA, Jones DT (2021) Alzheimer disease. Nat Rev Dis Primers 7:33.",
+    "doi": "10.1038/s41572-021-00269-y",
+    "pmid": 33986301
+   }
+  },
+  "amyloid_app_mutation": {
+   "statement": "In Familien mit früh beginnender Alzheimer-Krankheit wurde eine Punktmutation im Gen des Amyloid-Vorläuferproteins (APP), nahe dem Ende der Amyloid-β-Sequenz, zusammen mit der Krankheit vererbt.",
+   "source": {
+    "citation": "Goate A, Chartier-Harlin MC, Mullan M, Brown J, Crawford F, Fidani L, Giuffra L, Haynes A, Irving N, James L, Mant R, Newton P, Rooke K, Roques P, Talbot C, Pericak-Vance M, Roses A, Williamson R, Rossor M, Owen M, Hardy J (1991) Segregation of a missense mutation in the amyloid precursor protein gene with familial Alzheimer's disease. Nature 349:704–706.",
+    "doi": "10.1038/349704a0",
+    "pmid": 1671712
+   }
+  },
+  "amyloid_app_protective": {
+   "statement": "Etwa zwei Drittel der Demenzen bei Menschen über 60 gehen auf die Alzheimer-Krankheit zurück. Eine seltene APP-Mutation, die bei Isländern gefunden wurde (A673T) und die Bildung von Amyloid-β im Labor um etwa 40 % senkt, schützt vor der Alzheimer-Krankheit.",
+   "source": {
+    "citation": "Jonsson T, Atwal JK, Steinberg S, Snaedal J, Jonsson PV, Bjornsson S, Stefansson H, Sulem P, Gudbjartsson D, Maloney J, Hoyte K, Gustafson A, Liu Y, Lu Y, Bhangale T, Graham RR, Huttenlocher J, Bjornsdottir G, Andreassen OA, Jönsson EG, Palotie A, Behrens TW, Magnusson OT, Kong A, Thorsteinsdottir U, Watts RJ, Stefansson K (2012) A mutation in APP protects against Alzheimer's disease and age-related cognitive decline. Nature 488:96–99.",
+    "doi": "10.1038/nature11283",
+    "pmid": 22801501
+   }
+  },
   "amyloid_common_core": {
    "statement": "Sechs verschiedene Amyloidfibrillen aus Gewebe und zwei im Labor hergestellte ergaben ähnliche Röntgen-Faserbeugungsbilder: β-Faltblätter parallel zur Faserachse, ihre Stränge senkrecht dazu. Amyloidfibrillen teilen diesen Kern, ganz gleich, aus welchem Protein sie bestehen.",
    "source": {
     "citation": "Sunde M, Serpell LC, Bartlam M, Fraser PE, Pepys MB, Blake CCF (1997) Common core structure of amyloid fibrils by synchrotron X-ray diffraction. J Mol Biol 273:729–739.",
     "doi": "10.1006/jmbi.1997.1348",
     "pmid": 9356260
+   }
+  },
+  "amyloid_hypothesis": {
+   "statement": "Nach der Amyloid-Hypothese ist die Ablagerung von Amyloid-β im Gehirn der wichtigste Antrieb der Alzheimer-Krankheit, und der Rest des Krankheitsgeschehens, einschließlich der Tau-Neurofibrillenbündel, folgt daraus.",
+   "source": {
+    "citation": "Hardy J, Selkoe DJ (2002) The amyloid hypothesis of Alzheimer's disease: progress and problems on the road to therapeutics. Science 297:353–356.",
+    "doi": "10.1126/science.1072994",
+    "pmid": 12130773
+   }
+  },
+  "amyloid_lecanemab": {
+   "statement": "In einer 18-monatigen Studie bei früher Alzheimer-Krankheit entfernte der Antikörper Lecanemab Amyloid aus dem Gehirn und führte zu einem mäßig geringeren Abbau als ein Placebo, aber bei 12,6 % der Patienten zeigten Aufnahmen eine Schwellung oder Flüssigkeit im Gehirn (ARIA-E).",
+   "source": {
+    "citation": "van Dyck CH, Swanson CJ, Aisen P, Bateman RJ, Chen C, Gee M, Kanekiyo M, Li D, Reyderman L, Cohen S, Froelich L, Katayama S, Sabbagh M, Vellas B, Watson D, Dhadda S, Irizarry M, Kramer LD, Iwatsubo T (2023) Lecanemab in early Alzheimer's disease. N Engl J Med 388:9–21.",
+    "doi": "10.1056/NEJMoa2212948",
+    "pmid": 36449413
+   }
+  },
+  "amyloid_without_dementia": {
+   "statement": "Bei Menschen mit normalem Gedächtnis und Denkvermögen stieg der Anteil mit Amyloid im Gehirn von etwa 10 % mit 50 Jahren auf etwa 44 % mit 90 Jahren; das deutet auf 20 bis 30 Jahre zwischen der Amyloidablagerung und der Demenz hin.",
+   "source": {
+    "citation": "Jansen WJ, Ossenkoppele R, Knol DL, Tijms BM, Scheltens P, Verhey FRJ, Visser PJ, Amyloid Biomarker Study Group (2015) Prevalence of cerebral amyloid pathology in persons without dementia: a meta-analysis. JAMA 313:1924–1938.",
+    "doi": "10.1001/jama.2015.4668",
+    "pmid": 25988462
    }
   }
  },
@@ -143,14 +225,14 @@
    "view": "down-the-fibril",
    "lod": 0,
    "title": "Ein flaches U",
-   "text": "Entlang der Fibrille gesehen, liegt jedes Molekül flach, zu einem U gefaltet: {strand-1}, eine {turn}, dann {strand-2}. Nur die Reste 17 bis 42 sind gezeichnet: Der Anfang jeder Kette ist zu beweglich, um ihn festzulegen."
+   "text": "Entlang der Fibrille gesehen, liegt jedes Molekül flach, zu einem U gefaltet: {strand-1}, eine {turn}, dann {strand-2}. Nur die Reste 17 bis 42 sind gezeichnet: Der Anfang jeder Kette ist zu beweglich, um ihn festzulegen. Weil jedes U flach liegt, kann sich das nächste Molekül genau darauf stapeln: So wird eine Fibrille länger."
   },
   {
    "id": "cross-beta",
    "view": "ladder",
    "lod": 0,
    "title": "Der Cross-β-Kern",
-   "text": "Entlang eines Faltblatts geschnitten: Die {strand-2|zweiten Stränge} der fünf Moleküle liegen nebeneinander wie die Sprossen einer Leiter, weniger als einen halben Nanometer voneinander entfernt. Wasserstoffbrücken verbinden jeden Strang mit den Strängen darüber und darunter; so bilden die Stränge zwei Faltblätter, die längs durch die ganze Fibrille laufen, während jeder Strang sie quer kreuzt. Das ist der Cross-β-Kern."
+   "text": "Entlang eines Faltblatts geschnitten: Die {strand-2|zweiten Stränge} der fünf Moleküle liegen nebeneinander wie die Sprossen einer Leiter, weniger als einen halben Nanometer voneinander entfernt. Wasserstoffbrücken verbinden jeden Strang mit den Strängen darüber und darunter; so bilden die Stränge zwei Faltblätter, die längs durch die ganze Fibrille laufen, während jeder Strang sie quer kreuzt. Das ist der Cross-β-Kern. So zusammengehalten ist der Kern sehr stabil, deshalb lassen sich Fibrillen kaum abbauen."
   }
  ]
 }
