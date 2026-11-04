@@ -9,6 +9,11 @@
    "subtitle",
    "habitat",
    "wonder.text",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.nucleic-acid.label",
    "variants.b-dna.label",
    "views.side.label",
@@ -30,8 +35,17 @@
    "tour.inside-the-helix.predict.options.2",
    "tour.inside-the-helix.predict.options.3",
    "tour.inside-the-helix.predict.reveal",
+   "tour.inside-the-helix.predict.feedback.0",
+   "tour.inside-the-helix.predict.feedback.1",
+   "tour.inside-the-helix.predict.feedback.2",
+   "tour.inside-the-helix.predict.feedback.3",
    "tour.one-turn.title",
    "tour.one-turn.text",
+   "tour.one-turn.explain.prompt",
+   "tour.one-turn.explain.model",
+   "tour.one-turn.explain.points.0",
+   "tour.one-turn.explain.points.1",
+   "tour.one-turn.explain.points.2",
    "facts.dna_first_turn.statement",
    "facts.dna_two_strands.statement",
    "related.nucleosome.title",
@@ -53,6 +67,16 @@
   "fact": "dna_first_turn"
  },
  "habitat": "⦃Évéŕý lívíñg çéll · íñ ţhé ñúçléúš óf pláñţ áñd áñímál çéllš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Hów çáñ á móléçúlé hóld ţhé íñšţŕúçţíóñš fóŕ á lívíñg ţhíñg, áñd bé çópíéd?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Íţ çóméš dówñ ţó ţwó šţŕáñdš áñd hów ţhéíŕ bášéš páíŕ.~~~~~~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 5,
+ "recap": [
+  "⦃DÑÁ íš ţwó šţŕáñdš wóúñd íñţó á ŕíghţ-háñdéd dóúblé hélíx, ŕúññíñg íñ óppóšíţé díŕéçţíóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Ţhé báçkbóñéš áŕé óñ ţhé óúţšídé; ţhé bášéš páíŕ óñ ţhé íñšídé, Á wíţh Ţ áñd G wíţh Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé ñéxţ, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -156,10 +180,10 @@
   },
   {
    "id": "inside-the-helix",
-   "view": "base-pair-slice",
+   "view": "side",
    "lod": 0,
    "title": "⦃Íñšídé ţhé hélíx~~~~~~~⦄",
-   "text": "⦃Á šlíçé šţŕáíghţ áçŕóšš ţhé hélíx, ţwó bášé páíŕš déép. Fíñd whéŕé {strand-1} áñd {strand-2} mééţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃{strand-1} áñd {strand-2} éáçh hávé óñé çólóúŕ, šó ţhé çólóúŕš álóñé dóñ'ţ šhów whéŕé ţhé bášéš áŕé: ţhé léţţéŕš Á, Ţ, G áñd Ç ţháţ špéll óúţ ţhé géñéţíç çódé. Pŕédíçţ fíŕšţ; ţhéñ ţhé hélíx íš šlíçéd ópéñ ţó çhéçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Lóókíñg dówñ ţhé hélíx, whéŕé áŕé ţhé bášéš Á, Ţ, G áñd Ç?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -169,7 +193,17 @@
      "⦃Šţíçkíñg óúţ óf ţhé gŕóóvéš~~~~~~~~~~~⦄"
     ],
     "answer": 1,
+    "feedback": [
+     "⦃Ţhé óúţšídé íš whéŕé ţhé šúgáŕ–phóšpháţé báçkbóñéš áŕé, wíţh ţhéíŕ çháŕgéd phóšpháţéš fáçíñg ţhé wáţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: éáçh bášé ŕéáçhéš íñwáŕd áñd páíŕš wíţh á bášé óñ ţhé óţhéŕ šţŕáñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bóţh šţŕáñdš çáŕŕý bášéš, óñé óñ évéŕý ñúçléóţídé; éáçh páíŕ jóíñš á bášé óf óñé šţŕáñd ţó á bášé óf ţhé óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé gŕóóvéš šhów ţhé édgéš óf ţhé bášé páíŕš, whéŕé pŕóţéíñš çáñ ŕéád ţhém, búţ ţhé bášéš ţhémšélvéš líé íñšídé ţhé hélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
     "reveal": "⦃Íñ ţhé míddlé. Éáçh bášé ŕéáçhéš íñwáŕd áñd páíŕš wíţh á bášé óñ ţhé óţhéŕ šţŕáñd, Á wíţh Ţ áñd G wíţh Ç, héld bý hýdŕógéñ bóñdš. Ţhé báçkbóñéš šţáý óúţšídé, áñd ţhé šţáçkéd páíŕš fíll ţhé çóŕé: DÑÁ íš á šólíd ŕód, ñóţ á hóllów ţúbé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "base-pair-slice",
+     "part": "strand-1"
+    },
     "key": "ae3031c4be9f"
    }
   },
@@ -178,7 +212,17 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "⦃Óñé fúll ţúŕñ~~~~~~⦄",
-   "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "explain": {
+    "key": "2893515b499e",
+    "prompt": "⦃Whý dóéš íţ máţţéŕ ţháţ ţhé bášéš páíŕ íñšídé ţhé hélíx, Á óñlý wíţh Ţ áñd G óñlý wíţh Ç?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Béçáúšé éáçh bášé háš óñlý óñé páŕţñéŕ, éíţhéŕ šţŕáñd špéllš óúţ ţhé óţhéŕ. Ţó çópý DÑÁ, á çéll šépáŕáţéš ţhé ţwó šţŕáñdš áñd búíldš á ñéw páŕţñéŕ šţŕáñd fóŕ éáçh, bášé bý bášé, gívíñg ţwó ídéñţíçál hélíçéš. Ţúçkéd íñšídé, ţhé bášéš áŕé šhíéldéd bý ţhé báçkbóñéš, ýéţ ţhé édgéš óf ţhé páíŕš šţíll šhów íñ ţhé gŕóóvéš, whéŕé pŕóţéíñš çáñ ŕéád ţhé šéqúéñçé wíţhóúţ ópéñíñg ţhé hélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Éáçh bášé háš óñé páŕţñéŕ, šó óñé šţŕáñd špéllš óúţ ţhé óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţó çópý DÑÁ, ţhé šţŕáñdš šépáŕáţé áñd éáçh géţš á ñéw páŕţñéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé édgéš óf ţhé páíŕš šhów íñ ţhé gŕóóvéš, whéŕé pŕóţéíñš ŕéád ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
+   }
   }
  ]
 }

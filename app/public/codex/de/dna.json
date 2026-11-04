@@ -21,6 +21,16 @@
   "fact": "dna_first_turn"
  },
  "habitat": "Jede lebende Zelle · im Zellkern von Pflanzen- und Tierzellen",
+ "hook": {
+  "question": "Wie kann ein Molekül die Bauanleitung eines Lebewesens enthalten und dabei kopiert werden?",
+  "text": "Es kommt auf zwei Stränge an und darauf, wie sich ihre Basen paaren."
+ },
+ "minutes": 5,
+ "recap": [
+  "DNA besteht aus zwei Strängen, die zu einer rechtsgängigen Doppelhelix gewunden sind und in entgegengesetzte Richtungen laufen.",
+  "Die Rückgrate liegen außen; innen paaren sich die Basen, A mit T und G mit C.",
+  "Jedes Paar ist um etwa 36° gegen das nächste verdreht, daher ergeben etwa zehn Paare eine volle Windung."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -124,10 +134,10 @@
   },
   {
    "id": "inside-the-helix",
-   "view": "base-pair-slice",
+   "view": "side",
    "lod": 0,
    "title": "Im Inneren der Helix",
-   "text": "Ein Schnitt quer durch die Helix, zwei Basenpaare dick. Finde die Stelle, an der sich {strand-1} und {strand-2} treffen.",
+   "text": "{strand-1} und {strand-2} haben jeweils nur eine Farbe, deshalb zeigen die Farben allein nicht, wo die Basen liegen: die Buchstaben A, T, G und C, in denen der genetische Code geschrieben ist. Sag zuerst voraus; dann wird die Helix zum Nachprüfen aufgeschnitten.",
    "predict": {
     "question": "Wenn du entlang der Helix schaust: Wo liegen die Basen A, T, G und C?",
     "options": [
@@ -137,7 +147,17 @@
      "Sie ragen aus den Furchen heraus"
     ],
     "answer": 1,
+    "feedback": [
+     "Außen liegen die Zucker-Phosphat-Rückgrate, deren geladene Phosphate zum Wasser zeigen.",
+     "Ja: Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs.",
+     "Beide Stränge tragen Basen, eine an jedem Nukleotid; jedes Paar verbindet eine Base des einen Strangs mit einer des anderen.",
+     "In den Furchen sind die Kanten der Basenpaare zu sehen, wo Proteine sie lesen können, doch die Basen selbst liegen im Inneren der Helix."
+    ],
     "reveal": "In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre.",
+    "observe": {
+     "view": "base-pair-slice",
+     "part": "strand-1"
+    },
     "key": "ae3031c4be9f"
    }
   },
@@ -146,7 +166,17 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Eine volle Windung",
-   "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine."
+   "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine.",
+   "explain": {
+    "key": "2893515b499e",
+    "prompt": "Warum ist es wichtig, dass sich die Basen im Inneren der Helix paaren, A nur mit T und G nur mit C?",
+    "model": "Weil jede Base nur einen Partner hat, legt jeder Strang den anderen fest. Um DNA zu kopieren, trennt die Zelle die beiden Stränge und baut zu jedem Base für Base einen neuen Partnerstrang, sodass zwei gleiche Helices entstehen. Im Inneren sind die Basen von den Rückgraten geschützt, doch die Kanten der Paare zeigen sich in den Furchen, wo Proteine die Sequenz lesen können, ohne die Helix zu öffnen.",
+    "points": [
+     "Jede Base hat einen Partner, also legt ein Strang den anderen fest.",
+     "Beim Kopieren trennen sich die Stränge, und jeder bekommt einen neuen Partner.",
+     "Die Kanten der Paare zeigen sich in den Furchen, wo Proteine sie lesen."
+    ]
+   }
   }
  ]
 }

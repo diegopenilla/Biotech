@@ -44,6 +44,8 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
       view: view ?? undefined,
       lod: params.lod ?? fromHash.lod,
       stop: params.stop ?? fromHash.stop,
+      // ?stop= opens that stop; the hash may hold the lesson's beginning or recap instead.
+      phase: params.stop !== null ? "tour" : fromHash.phase,
       cam: params.view ? null : (fromHash.cam ?? null),
       // A cut faces the camera it was made from, so it goes wherever that camera goes.
       cut: params.view ? null : (fromHash.cut ?? null),

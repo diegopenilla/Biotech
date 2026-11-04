@@ -22,6 +22,16 @@
  ],
  "wonder": null,
  "habitat": "Glóbulos rojos · cerca de un tercio del peso de cada célula",
+ "hook": {
+  "question": "¿Por qué tu sangre toma oxígeno en los pulmones pero lo suelta en los músculos?",
+  "text": "Una sola proteína hace las dos cosas, cambiando de forma."
+ },
+ "minutes": 6,
+ "recap": [
+  "La hemoglobina tiene cuatro cadenas de globina, dos {alpha|α} y dos {beta|β}, y cada una sostiene un {heme|grupo hemo}.",
+  "Cada hierro del hemo une un O₂, así que una hemoglobina lleva hasta cuatro.",
+  "Al unir oxígeno pasa del estado T al estado R, así que sus grupos hemo se llenan y se vacían juntos."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -161,13 +171,6 @@
    "text": "Dos {alpha} y dos {beta} se pliegan casi igual, un parecido de familia llamado plegamiento de globina. Cada cadena sostiene un {heme|grupo hemo}: un anillo plano con un átomo de hierro en el centro, donde se une una molécula de oxígeno."
   },
   {
-   "id": "t-to-r",
-   "view": "side",
-   "lod": 0,
-   "title": "El oxígeno cambia su forma",
-   "text": "Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R."
-  },
-  {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
@@ -182,8 +185,36 @@
      "8"
     ],
     "answer": 2,
+    "feedback": [
+     "Con una quedarían vacíos tres de los cuatro grupos hemo, y cada grupo hemo puede sostener su propio O₂.",
+     "Las cuatro cadenas, tanto α como β, sostienen un grupo hemo, y cada grupo hemo puede unir un O₂.",
+     "Sí: un O₂ en el hierro de cada uno de los cuatro grupos hemo.",
+     "Ocho exigirían dos O₂ en cada grupo hemo, pero cada hierro solo tiene sitio para uno."
+    ],
     "reveal": "Cuatro, una por cada hierro del hemo. Cada O₂ que se une facilita la unión del siguiente (cooperatividad), así que la hemoglobina se llena en los pulmones y se vacía en los tejidos, donde escasea el oxígeno.",
+    "observe": {
+     "variant": "oxy",
+     "view": "top",
+     "part": "heme"
+    },
     "key": "0a461bacc85b"
+   }
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "El oxígeno cambia su forma",
+   "text": "Cambia entre las dos formas de arriba. Cuando se une el {oxygen}, cada hierro se desplaza al plano de su {heme|anillo hemo} y un par α–β gira unos 15° respecto al otro: es el paso del estado T al estado R.",
+   "explain": {
+    "key": "a51c49180569",
+    "prompt": "Con tus palabras: ¿por qué la hemoglobina toma oxígeno en los pulmones pero lo cede en los músculos?",
+    "model": "La hemoglobina alterna entre dos formas. Sin oxígeno está en el estado T, que retiene el O₂ con poca fuerza. Cada O₂ que se une inclina la molécula entera hacia el estado R, que lo retiene con fuerza, así que los demás grupos hemo se llenan con más facilidad. En los pulmones, donde abunda el oxígeno, se llena. En un músculo que trabaja, donde escasea, perder un O₂ la inclina de vuelta hacia el estado T, y los demás le siguen.",
+    "points": [
+     "Dos formas: el estado T retiene el oxígeno con poca fuerza; el estado R, con mucha.",
+     "Cada O₂ que se une facilita la unión del siguiente (cooperatividad).",
+     "Mucho oxígeno la llena; poco oxígeno deja que se vacíe."
+    ]
    }
   }
  ]

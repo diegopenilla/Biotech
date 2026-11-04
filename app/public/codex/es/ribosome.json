@@ -22,6 +22,16 @@
  ],
  "wonder": null,
  "habitat": "Citoplasma · todas las células vivas",
+ "hook": {
+  "question": "¿Cómo convierte una célula un mensaje escrito en ARN en una proteína?",
+  "text": "Conoce la máquina que lee el mensaje y une los aminoácidos."
+ },
+ "minutes": 4,
+ "recap": [
+  "El ribosoma tiene dos subunidades: la pequeña lee el {mrna|ARNm}, la grande une los aminoácidos.",
+  "Los {trnas|ARNt} traen los aminoácidos y emparejan sus anticodones con los codones.",
+  "Su ARNr, y no sus proteínas, forma cada enlace peptídico: el ribosoma es una ribozima."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -175,6 +185,45 @@
    "lod": 0,
    "title": "Dos subunidades, sobre todo ARN",
    "text": "La subunidad pequeña, construida en torno al {rrna-16s}, lee el {mrna}. La subunidad grande, construida en torno al {rrna-23s-5s}, une los aminoácidos que traen los {trnas}. Las proteínas, como {proteins-50s|las de la subunidad grande}, quedan sobre todo en el exterior."
+  },
+  {
+   "id": "who-joins-them",
+   "view": "side",
+   "lod": 0,
+   "title": "¿Quién une los aminoácidos?",
+   "text": "Cada uno de los {trnas} trae un aminoácido, y la subunidad grande lo une a la cadena de proteína que crece. El ribosoma está hecho de ARN y de proteínas, como las {proteins-30s}. ¿Cuál de los dos hace la unión?",
+   "predict": {
+    "question": "¿Qué parte del ribosoma une un aminoácido con el siguiente?",
+    "options": [
+     "Sus proteínas",
+     "Su ARN",
+     "Los propios ARNt",
+     "El ARNm"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Es una suposición razonable: la mayoría de las enzimas son proteínas. Pero aquí el sitio donde se forma el enlace está hecho de ARN.",
+     "Sí: el enlace se forma en un bolsillo del {rrna-23s-5s|ARNr} de la subunidad grande.",
+     "Los ARNt traen los aminoácidos y los mantienen en su sitio, pero el enlace se forma en un sitio hecho por el ARN del ribosoma.",
+     "El ARNm es el mensaje que se lee, en la subunidad pequeña; los enlaces se forman en la subunidad grande."
+    ],
+    "reveal": "Su ARN. El sitio donde se forman los enlaces peptídicos está rodeado por el ARNr de la subunidad grande, así que el ribosoma es una ribozima: una enzima hecha de ARN. Sus proteínas están sobre todo en el exterior, donde ayudan a mantener la forma del ARN.",
+    "observe": {
+     "view": "trna-slice",
+     "part": "rrna-23s-5s"
+    },
+    "key": "6825322a3dd8"
+   },
+   "explain": {
+    "key": "5e4f944a9bff",
+    "prompt": "Explica por qué al ribosoma se le llama ribozima y por qué eso interesa tanto a los biólogos.",
+    "model": "Una ribozima es una enzima hecha de ARN. En el ribosoma, el sitio que une los aminoácidos está construido con {rrna-23s-5s|ARNr}, no con proteína. Todas las proteínas de una célula las fabrican los ribosomas, así que la máquina que fabrica proteínas funciona, a su vez, gracias al ARN. Eso apoya la idea de que el ARN hacía química antes de que existieran las proteínas: el mundo de ARN.",
+    "points": [
+     "Una ribozima es una enzima hecha de ARN.",
+     "El ARNr del ribosoma, y no sus proteínas, forma cada enlace peptídico.",
+     "Apoya la idea de un antiguo mundo de ARN, anterior a las proteínas."
+    ]
+   }
   }
  ]
 }

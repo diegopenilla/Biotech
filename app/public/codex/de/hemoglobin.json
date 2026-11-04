@@ -22,6 +22,16 @@
  ],
  "wonder": null,
  "habitat": "Rote Blutkörperchen · etwa ein Drittel des Gewichts jeder Zelle",
+ "hook": {
+  "question": "Warum nimmt dein Blut in der Lunge Sauerstoff auf, gibt ihn aber in den Muskeln wieder ab?",
+  "text": "Ein einziges Protein erledigt beides, indem es seine Form ändert."
+ },
+ "minutes": 6,
+ "recap": [
+  "Hämoglobin besteht aus vier Globinketten, zwei {alpha|α-Ketten} und zwei {beta|β-Ketten}, die jeweils eine {heme|Hämgruppe} tragen.",
+  "Jedes Häm-Eisen bindet ein O₂, also trägt ein Hämoglobin bis zu vier.",
+  "Bindet es Sauerstoff, wechselt es vom T- in den R-Zustand, sodass sich seine Hämgruppen gemeinsam beladen und entladen."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -161,13 +171,6 @@
    "text": "Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet."
   },
   {
-   "id": "t-to-r",
-   "view": "side",
-   "lod": 0,
-   "title": "Sauerstoff verändert seine Form",
-   "text": "Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand."
-  },
-  {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
@@ -182,8 +185,36 @@
      "8"
     ],
     "answer": 2,
+    "feedback": [
+     "Bei einem blieben drei der vier Hämgruppen leer, dabei kann jede Hämgruppe ihr eigenes O₂ halten.",
+     "Alle vier Ketten, α wie β, tragen eine Hämgruppe, und jede Hämgruppe kann ein O₂ binden.",
+     "Ja: ein O₂ am Eisen jeder der vier Hämgruppen.",
+     "Acht würden zwei O₂ pro Hämgruppe erfordern, doch jedes Eisen hat nur für eines Platz."
+    ],
     "reveal": "Vier, eines pro Häm-Eisen. Jedes gebundene O₂ erleichtert die Bindung des nächsten (Kooperativität). So belädt sich Hämoglobin in der Lunge und gibt den Sauerstoff im Gewebe ab, wo er knapp ist.",
+    "observe": {
+     "variant": "oxy",
+     "view": "top",
+     "part": "heme"
+    },
     "key": "0a461bacc85b"
+   }
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "Sauerstoff verändert seine Form",
+   "text": "Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand.",
+   "explain": {
+    "key": "a51c49180569",
+    "prompt": "In deinen Worten: Warum nimmt Hämoglobin in der Lunge Sauerstoff auf, gibt ihn aber in den Muskeln ab?",
+    "model": "Hämoglobin wechselt zwischen zwei Formen. Ohne Sauerstoff ist es im T-Zustand, der O₂ nur locker hält. Jedes gebundene O₂ kippt das ganze Molekül in Richtung R-Zustand, der O₂ fest hält, sodass sich die anderen Hämgruppen leichter beladen. In der Lunge, wo viel Sauerstoff ist, füllt es sich. Im arbeitenden Muskel, wo Sauerstoff knapp ist, kippt es nach dem Verlust eines O₂ zurück in Richtung T-Zustand, und die anderen folgen.",
+    "points": [
+     "Zwei Formen: Der T-Zustand hält Sauerstoff locker, der R-Zustand fest.",
+     "Jedes gebundene O₂ erleichtert die Bindung des nächsten (Kooperativität).",
+     "Viel Sauerstoff füllt es; wenig Sauerstoff lässt es sich leeren."
+    ]
    }
   }
  ]

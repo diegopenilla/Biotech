@@ -75,6 +75,12 @@ def entry_units(doc: dict) -> Iterator[Unit]:
             yield k, doc, k
     if doc.get("wonder"):
         yield "wonder.text", doc["wonder"], "text"
+    if doc.get("hook"):
+        for k in ("question", "text"):
+            if _str(doc["hook"], k):
+                yield f"hook.{k}", doc["hook"], k
+    for i in range(len(doc.get("recap") or [])):
+        yield f"recap.{i}", doc["recap"], i
     for group, keys in (("types", ("label",)), ("variants", ("label",)), ("views", ("label",)),
                         ("parts", ("name", "short", "note")), ("stats", ("label", "unit_label"))):
         for item in doc[group]:
@@ -90,6 +96,14 @@ def entry_units(doc: dict) -> Iterator[Unit]:
             for i in range(len(pr["options"])):
                 yield f"tour.{stop['id']}.predict.options.{i}", pr["options"], i
             yield f"tour.{stop['id']}.predict.reveal", pr, "reveal"
+            for i in range(len(pr.get("feedback") or [])):
+                yield f"tour.{stop['id']}.predict.feedback.{i}", pr["feedback"], i
+        ex = stop.get("explain")
+        if ex:
+            yield f"tour.{stop['id']}.explain.prompt", ex, "prompt"
+            yield f"tour.{stop['id']}.explain.model", ex, "model"
+            for i in range(len(ex["points"])):
+                yield f"tour.{stop['id']}.explain.points.{i}", ex["points"], i
     for fid, fact in doc["facts"].items():
         yield from _fact_units(f"facts.{fid}", fact)
     for group in ("zoom_trail", "related"):
@@ -101,6 +115,8 @@ def index_units(doc: dict) -> Iterator[Unit]:
     """Every translatable string of a compiled codex index."""
     for e in doc["entries"]:
         yield f"entries.{e['id']}.title", e, "title"
+        if _str(e, "hook"):
+            yield f"entries.{e['id']}.hook", e, "hook"
     for u in doc["units"]:
         yield f"units.{u['id']}.title", u, "title"
     for c in doc["chapters"]:
@@ -186,6 +202,10 @@ def _entry_source(eid: str) -> dict[str, str]:
     tree: dict[str, Any] = {k: e[k] for k in ("title", "subtitle", "habitat") if isinstance(e.get(k), str)}
     if e.get("wonder"):
         tree["wonder"] = {"text": e["wonder"]["text"]}
+    if e.get("hook"):
+        tree["hook"] = {k: e["hook"][k] for k in ("question", "text") if isinstance(e["hook"].get(k), str)}
+    if e.get("recap"):
+        tree["recap"] = list(e["recap"])
     tree["variants"] = {vid: {"label": v["label"]} for vid, v in e.get("variants", {}).items()}
     tree["views"] = {v["id"]: {"label": v["label"]} for v in rec.views}
     tree["parts"] = {pid: {k: p[k] for k in ("name", "short", "note") if isinstance(p.get(k), str)}
@@ -198,6 +218,11 @@ def _entry_source(eid: str) -> dict[str, str]:
         if stop.get("predict"):
             pr = stop["predict"]
             t["predict"] = {"question": pr["question"], "options": list(pr["options"]), "reveal": pr["reveal"]}
+            if pr.get("feedback"):
+                t["predict"]["feedback"] = list(pr["feedback"])
+        if stop.get("explain"):
+            ex = stop["explain"]
+            t["explain"] = {"prompt": ex["prompt"], "model": ex["model"], "points": list(ex["points"])}
         tree["tour"][stop["id"]] = t
     out: dict[str, str] = {}
     _flatten("", tree, out)
@@ -238,6 +263,8 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
         if head in ("zoom_trail", "related"):
             return f"codex:entries.{rest.rsplit('.', 1)[0]}"
         return f"entry/{doc_id}:{path}"
+    if head == "entries" and rest.endswith(".hook"):
+        return f"entry/{rest.rsplit('.', 1)[0]}:hook.question"  # an entry's hook, translated with its page
     if head == "chapters" and rest.endswith(".summary"):
         return f"codex:summaries.{rest.rsplit('.', 1)[0]}"  # before the generic case, which drops the field
     if head in ("entries", "chapters", "units"):
@@ -309,7 +336,7 @@ STOP_WORDS = ("TODO", "TBD")
 
 # Lists of text whose items must be translated all together or not at all, by the end of their
 # path ("tour.<stop>.predict.options" ends in "predict.options"; a top-level "recap" is itself).
-LIST_UNITS = {"predict.options"}
+LIST_UNITS = {"predict.options", "predict.feedback", "explain.points", "recap"}
 
 
 def _list_item() -> re.Pattern:

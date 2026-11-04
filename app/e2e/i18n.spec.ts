@@ -262,7 +262,7 @@ test("bilingual mode: a second language's names beside the first, turned on and 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?entry=atp-synthase");
   await page.evaluate(() => localStorage.clear());
-  await openView(page, "entry=atp-synthase&lang=en", [], true);
+  await openView(page, "entry=atp-synthase&lang=en&stop=0", [], true);
   const button = page.locator(".lang-button");
   const panel = page.locator(".lang-panel");
   await button.click();

@@ -71,6 +71,12 @@ export const CheckIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const CrossIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+  </Icon>
+);
+
 /** Colour key: swatches with lines of text. */
 export const KeyIcon = (p: IconProps) => (
   <Icon {...p}>

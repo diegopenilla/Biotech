@@ -20,12 +20,15 @@ The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.
 
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
-**Store:** view state (variant, view, lod, cam, `cut`), `look`, stop, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
+**Store:** view state (variant, view, lod, cam, `cut`), `look`, stop, `phase` (`begin | tour | recap`), `observing`, `resume`, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
+- **The lesson:** `lessonSteps(entry)` is Begin (only with a `hook`) → each stop → Recap; `stepIndex(s)` is where the learner is. `goToStep(k)`, `nextStep()`, `prevStep()` walk it. Opening with no `?stop=` and no hash stop starts at Begin; the hash carries `at=begin|recap` while there. Reaching the recap sets `done[entry]` (first day kept) and `last` (the last stop).
+- `observe()` flies to the current stop's `predict.observe` (variant, view, lod) and selects its part; `observing` makes `baseline()` (Reset) return there instead of the stop's own view. Going to a stop clears it.
 - `cut: [nx, ny, nz, w] | null` (`render/cut.ts`): spheres with `dot(xyz, n) > w` are removed, n pointing at the camera. Reset and tour stops clear it; `setView` keeps it (re-aimed, below).
 - `look: "shaded" | "illustration"`: a preference, so Reset and tour stops leave it alone.
 - `select(part)` records a discovery and, for a labelled part, starts a journal card.
 - `goToStop(i)` and opening an entry mark the stop visited and record it as `last`.
-- `answer()` records the first answer to a stop's question, keyed by `predict.key`, a hash of the English (question + options + answer; pinned in `pipeline/tests/test_content.py`).
+- `answer(stop, key, choice, correct, conf)` records the first answer to a stop's question (with `conf` and `tries: 1`), keyed by `predict.key`, a hash of the English (question + options + answer; pinned in `pipeline/tests/test_content.py`).
+- `explain(stop, key, grade)` records a self-grade (0 missed, 1 partly, 2 got it), keyed by `explain.key` (a hash of the English prompt). What the learner typed is never stored.
 - `grade()` moves a card between Leitner boxes. Intervals: 0, 1, 3, 7, 21 days.
 
 **Progress:** `codex:v2` in localStorage, `{ v: 2, ...slices }`:
@@ -35,9 +38,10 @@ The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.
 | `discovered` | `{ [entry]: partId[] }` | `select` (any part, labelled or not) |
 | `visited` | `{ [entry]: stopId[] }` | opening an entry, `goToStop` |
 | `answers` | `{ [entry]: { [stopId]: { key, choice, correct, day, conf?, picks?, tries? } } }` | `answer` |
+| `explained` | `{ [entry]: { [stopId]: { key, grade, day } } }` (grade 0–2) | `explain` |
 | `cards` | `{ "part:<entry>:<part>" \| "predict:<entry>:<stop>": { box, due } }` | `select` (labelled parts), `answer`, `grade` |
-| `done` | `{ [entry]: day }`: the day the entry's recap was first reached | nothing yet (the lesson arc) |
-| `last` | `{ entry, stop, day }`: where the learner was last (stop id) | opening an entry, `goToStop` |
+| `done` | `{ [entry]: day }`: the day the entry's recap was first reached | reaching the recap (`goToStep`) |
+| `last` | `{ entry, stop, day }`: where the learner was last (stop id) | opening an entry, `goToStop`, the recap (last stop) |
 | `settings` | `{ second?, level?: "plain" \| "standard" \| "deep", coach? }` | `setSecondLanguage` (level and coach: nothing yet) |
 
 Days are UTC days since 1970 (`today()`). `choice` stays an integer: checks that aren't one choice store `choice: -1` and their picks in `picks`. `conf` is the confidence given (0 guessing, 1 fairly sure, 2 certain).
@@ -78,8 +82,15 @@ Otherwise:
 
 `Ledger.tsx` contains, top to bottom:
 - **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills, wonder, habitat.
-- **TourRibbon:** dots.
-- **Narrative:** the stop's text through `LiveText` + MarginQuestion. `LiveText.tsx` turns `{part}` / `{part|words}` into live-word buttons (lit with the part, click frames it); use it for any page text that may name parts.
+- **Lesson** (`Lesson.tsx`, `section.lesson[data-phase]`):
+  - **StepBar** (`nav.step-bar`, `button[data-step=k]`, `aria-current="step"`; Begin and Recap are diamonds, stops dots) and "2 of 5". Always shown, even for a one-stop entry.
+  - **Begin** (`.begin`): "The question", the hook (h2), its line, "about 6 min · 3 steps · 2 checks", the Begin button (`data-action=begin`, the one primary action) and, when the learner was further on before, "Continue at step N" (`data-action=resume`).
+  - **A stop** (`.narrative`): title, text through `LiveText`, its checks (`Checks.tsx`), then Back / Next (`.step-nav`, `data-action=back|next`; Next is the filled primary action once the stop's question is answered, "Finish" before the recap). The `n` / `p` keys do the same, except in inputs, dialogs, with modifiers or while reviewing. A new step focuses its heading.
+  - **Recap** (`.recap`): an ink stamp (`.stamp`, pressed in; static under reduced motion or `?motion=0`), "What you now know" and the recap lines, "Your surprise" (a wrong answer given fairly sure or certain), "Come back on <weekday> to keep it" (the entry's next due card, else tomorrow), the next entry in reading order with its hook (`a.recap-next[data-entry]`), and "Go through it again".
+  - `LiveText.tsx` turns `{part}` / `{part|words}` into live-word buttons (lit with the part, click frames it); hook lines, feedback, reveals, model answers, points and recap lines all go through it.
+- **Checks** (`Checks.tsx`, `aside.check`):
+  - **PredictCheck** (`.check.predict`): options (`button[data-option]`, `aria-pressed`); a pick shows "How sure are you?" (`.confidence button[data-conf=0|1|2]`), which locks the answer. Then, in a `role=status` region, the verdict as icon + words (`.verdict.right|.wrong`, never colour alone; "you were sure" for a confident miss), "You said: …", that option's `feedback`, the reveal, and the model flies to `observe`. "Show it on the model" (`data-action=observe`) flies there again. A question answered before opens locked.
+  - **ExplainCheck** (`.check.explain`): the prompt, a textarea that lives only in component state, "Show the model answer", the model answer and key points, and "How did yours compare?" (`.grade button[data-grade]`).
 - **StatsLedger.**
 - **PartsList:** found count, reset, alt names.
 - **FieldJournal** (`Journal.tsx`): due cards, review, completion slip, save/load progress.
@@ -118,6 +129,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98), whole and with an arbitrary cut; role colours; outlines |
 | `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`), each entry in Illustration (`*-illustration`), cuts (`*-cut`); phone layout with and without the cut (`phone`, `phone-cut`); emulated VR |
 | `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
+| `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
 | `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers` |
 | `schema.spec.ts` | the JSON Schema export is fresh |

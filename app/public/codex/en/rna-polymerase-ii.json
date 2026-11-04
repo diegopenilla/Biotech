@@ -25,6 +25,16 @@
   "fact": "polymerase_ii_bovine_human"
  },
  "habitat": "Cell nucleus · plants, animals and fungi",
+ "hook": {
+  "question": "How does a cell copy one gene out of its DNA?",
+  "text": "A machine of twelve subunits reads the DNA and writes RNA."
+ },
+ "minutes": 6,
+ "recap": [
+  "RNA polymerase II has twelve subunits; the two largest, {rpb1|Rpb1} and {rpb2|Rpb2}, form the cleft that holds the DNA.",
+  "It reads the {template-strand} and builds an {rna|RNA} that pairs with it.",
+  "In the active site, a {magnesium|magnesium ion} helps join on each new nucleotide."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -200,10 +210,10 @@
   },
   {
    "id": "reading-the-template",
-   "view": "cutaway",
+   "view": "front",
    "lod": 0,
-   "title": "Reading the template",
-   "text": "Sliced along the DNA: the double helix enters on the left and opens into a bubble. The {template-strand} turns sharply into the active site, where the {magnesium} helps join each new nucleotide to the {rna}. The RNA stays paired with the template for about nine bases, then peels away, and behind the enzyme the DNA closes up again.",
+   "title": "Which strand is read?",
+   "text": "Inside the enzyme, the DNA double helix opens into a bubble. In the active site, the {magnesium} helps join each new nucleotide to the growing {rna}, and behind the enzyme the DNA closes up again. Only one of the two DNA strands guides the RNA.",
    "predict": {
     "question": "Which DNA strand does RNA polymerase read to build the RNA?",
     "options": [
@@ -213,8 +223,28 @@
      "Whichever strand is on top"
     ],
     "answer": 1,
+    "feedback": [
+     "Only one strand is read at a gene: the RNA is built to pair with it, while the other strand is held aside in the bubble.",
+     "Yes. Sliced open, the {template-strand} turns sharply into the active site, and the new RNA stays paired with it for about nine bases before peeling away.",
+     "Its sequence matches the RNA's, which is why it is called the coding strand, but it is not the one read: the RNA pairs with the other strand.",
+     "DNA has no top in the cell. Which strand is read depends on which way the gene runs, and it differs from one gene to another."
+    ],
     "reveal": "The template strand. The RNA is built to pair with it, so the new RNA has the same sequence as the non-template strand, with U where the DNA has T. That is why the non-template strand is also called the coding strand.",
+    "observe": {
+     "view": "cutaway",
+     "part": "template-strand"
+    },
     "key": "8748848161b2"
+   },
+   "explain": {
+    "key": "da690cffc235",
+    "prompt": "Explain how the RNA ends up with the same sequence as the coding strand.",
+    "model": "The polymerase builds the RNA by pairing each new nucleotide with a base of the {template-strand}: A with U, T with A, G with C and C with G. The {nontemplate-strand|coding strand} is also paired with the template, so the RNA and the coding strand are both complementary to it, and so match each other, with U in the RNA where the DNA has T.",
+    "points": [
+     "Each new nucleotide pairs with a base of the template strand.",
+     "The coding strand is also complementary to the template.",
+     "So the RNA matches the coding strand, with U in place of T."
+    ]
    }
   }
  ]

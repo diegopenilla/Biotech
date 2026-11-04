@@ -88,7 +88,7 @@ test("where the learner was last: the stop a page opens on, then every stop gone
   await openView(page, "entry=atp-synthase", [], true);
   const tour = await storeState<string[]>(page, "s.entry.tour.map((t) => t.id)");
   expect((await progress(page)).last).toEqual({ entry: "atp-synthase", stop: tour[0], day });
-  await page.locator(".tour-ribbon button").nth(2).click();
+  await page.locator(".step-bar button[data-step='3']").click(); // Begin, then stops 1 to 3
   await expect.poll(async () => (await progress(page)).last).toEqual({ entry: "atp-synthase", stop: tour[2], day });
 
   await openView(page, "entry=dna&stop=1", [], true);
@@ -163,13 +163,14 @@ test("the first answer to a question is kept; finishing the tour gives a slip th
   await page.evaluate(() => localStorage.clear());
   await openView(page, "entry=atp-synthase", [], true);
   await expect(page.locator(".slip")).toHaveCount(0);
-  for (const i of [1, 2]) await page.locator(".tour-ribbon button").nth(i).click();
-  await page.locator(".margin-question .options button").nth(1).click(); // the right answer
-  await page.locator(".margin-question .options button").nth(0).click(); // changing one's mind doesn't count
+  for (const k of [2, 3]) await page.locator(`.step-bar button[data-step="${k}"]`).click(); // stops 2 and 3
+  await page.locator(".check.predict .options button").nth(1).click(); // the right answer
+  await page.locator(".confidence button[data-conf='1']").click(); // fairly sure: locked in
+  await page.locator(".check.predict .options button").nth(0).click({ force: true }); // changing one's mind is no longer possible
   expect((await progress(page)).answers["atp-synthase"]["count-the-ring"].correct).toBe(true);
 
   await openView(page, "entry=atp-synthase&stop=2", [], true);
-  await expect(page.locator(".margin-question .options button").nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".check.predict .options button").nth(1)).toHaveAttribute("aria-pressed", "true");
   const code = (await page.locator(".slip code").textContent())!;
   expect(decodeSlip(code)).toMatchObject({ entry: 47, stops: 3, visited: 3, questions: 1, right: 1 });
 

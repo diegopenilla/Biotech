@@ -58,8 +58,8 @@ tour:
     title: ADN en la hendidura
     text: 'Desde arriba: el ADN está en la hendidura entre {rpb1|Rpb1} y {rpb2|Rpb2}. Una pinza móvil, formada sobre todo por Rpb1, se ha cerrado sobre él, lo que ayuda a la enzima a no soltarse del ADN a lo largo de todo un gen.'
   reading-the-template:
-    title: Leer la cadena molde
-    text: 'Cortada a lo largo del ADN: la doble hélice entra por la izquierda y se abre en una burbuja. La {template-strand} gira bruscamente hacia el sitio activo, donde el {magnesium} ayuda a unir cada nucleótido nuevo al {rna}. El ARN sigue emparejado con la cadena molde durante unas nueve bases y luego se separa; detrás de la enzima, el ADN vuelve a cerrarse.'
+    title: ¿Qué cadena se lee?
+    text: Dentro de la enzima, la doble hélice de ADN se abre en una burbuja. En el sitio activo, el {magnesium} ayuda a unir cada nucleótido nuevo al {rna} que crece, y detrás de la enzima el ADN vuelve a cerrarse. Solo una de las dos cadenas de ADN guía al ARN.
     predict:
       question: ¿Qué cadena de ADN lee la ARN polimerasa para construir el ARN?
       options:
@@ -68,3 +68,22 @@ tour:
       - La cadena no molde (codificante)
       - La cadena que quede arriba
       reveal: La cadena molde. El ARN se construye emparejado con ella, así que el ARN nuevo tiene la misma secuencia que la cadena no molde, con U donde el ADN tiene T. Por eso a la cadena no molde también se la llama cadena codificante.
+      feedback:
+      - 'En un gen solo se lee una cadena: el ARN se construye emparejado con ella, mientras la otra cadena queda apartada en la burbuja.'
+      - Sí. Al abrirla con un corte, la {template-strand} gira bruscamente hacia el sitio activo, y el ARN nuevo sigue emparejado con ella durante unas nueve bases antes de separarse.
+      - 'Su secuencia coincide con la del ARN, por eso se llama cadena codificante, pero no es la que se lee: el ARN se empareja con la otra cadena.'
+      - En la célula, el ADN no tiene un arriba. Qué cadena se lee depende del sentido del gen, y cambia de un gen a otro.
+    explain:
+      prompt: Explica cómo acaba el ARN con la misma secuencia que la cadena codificante.
+      model: 'La polimerasa construye el ARN emparejando cada nucleótido nuevo con una base de la {template-strand}: A con U, T con A, G con C y C con G. La {nontemplate-strand} también está emparejada con la cadena molde, así que el ARN y la cadena codificante son complementarios de ella y, por tanto, iguales entre sí, con U en el ARN donde el ADN tiene T.'
+      points:
+      - Cada nucleótido nuevo se empareja con una base de la cadena molde.
+      - La cadena codificante también es complementaria de la molde.
+      - Así que el ARN coincide con la cadena codificante, con U en lugar de T.
+hook:
+  question: ¿Cómo copia una célula un gen de su ADN?
+  text: Una máquina de doce subunidades lee el ADN y escribe ARN.
+recap:
+- La ARN polimerasa II tiene doce subunidades; las dos mayores, {rpb1|Rpb1} y {rpb2|Rpb2}, forman la hendidura que sostiene el ADN.
+- Lee la {template-strand} y construye un {rna|ARN} que se empareja con ella.
+- En el sitio activo, un {magnesium|ion magnesio} ayuda a unir cada nucleótido nuevo.
