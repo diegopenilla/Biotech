@@ -18,7 +18,9 @@ test("a stat backed by a single cited value shows that value, its unit and its s
   await openView(page, "entry=hemoglobin");
   const row = page.locator(".stats tr", { hasText: "Heme groups" });
   await expect(row.locator("td.value")).toHaveText("4 per tetramer");
-  await expect(row.locator("td.lit a")).toHaveAttribute("href", "https://doi.org/10.1016/0022-2836(84)90472-8");
+  // Its note leads to the paper in the page's source list.
+  const ref = (await row.locator("td.lit a.note").getAttribute("href"))!;
+  await expect(page.locator(`${ref} a[href^='https://doi.org/']`)).toHaveAttribute("href", "https://doi.org/10.1016/0022-2836(84)90472-8");
   await expect(page.locator(".stats td.value", { hasText: /^—$/ })).toHaveCount(0);
 });
 
@@ -30,18 +32,22 @@ test("every stat of every page shows a number", async ({ page }) => {
   }
 });
 
-/** The structure paper link under the page: a DOI, else PubMed, else none (the PDB link is the source). */
+/** The structure, source 1 of every page: its PDB entry, then its paper's DOI, else PubMed, else none. */
 test("the structure paper links to its DOI or PubMed id, never to doi.org/?", async ({ page }) => {
   const hrefs = () =>
-    page.locator("footer.sources > a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    page.locator("#ref-1 a[target='_blank']").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
 
   await openView(page, "entry=hemoglobin");
-  expect(await hrefs()).toEqual(["https://www.rcsb.org/structure/4HHB", "https://doi.org/10.1016/0022-2836(84)90472-8"]);
+  expect(await hrefs()).toEqual([
+    "https://www.rcsb.org/structure/4HHB",
+    "https://doi.org/10.1016/0022-2836(84)90472-8",
+    "https://pubmed.ncbi.nlm.nih.gov/6726807/",
+  ]);
 
   // 1HVR's mmCIF has no DOI: its pack carries the primary citation's PubMed id instead.
   await openView(page, "entry=hiv-protease");
   expect(await hrefs()).toEqual(["https://www.rcsb.org/structure/1HVR", "https://pubmed.ncbi.nlm.nih.gov/8278812/"]);
-  await expect(page.locator("footer.sources > a").nth(1)).toHaveText("PubMed");
+  await expect(page.locator("#ref-1 a[target='_blank']").nth(1)).toHaveText("PubMed 8278812");
 
   // A pack with neither (or an old "?" DOI) draws no paper link: the PDB link is the source.
   await page.route(/\/packs\/hiv-protease\/[^/]+\/meta\.json/, async (route) => {
