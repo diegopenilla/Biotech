@@ -3,7 +3,33 @@
 
 id: potassium-channel
 title: "Potassium channel"
-subtitle: "A pore that lets potassium ions through, but not sodium"
+subtitle: "A bacterial potassium pore built like the ones that carry your nerve signals"
+why:
+  lead:
+    text: >-
+      Every nerve signal is carried mainly by sodium and potassium ions moving
+      through channels in nerve cell membranes. This channel comes from Streptomyces
+      lividans, a soil bacterium, but its pore is built like the potassium channels
+      in your body. In 1998 it became the first ion channel seen in atomic detail.
+    facts: [kcsa_nerve_signals, kcsa_k_not_na]
+  points:
+    - id: potassium-not-sodium
+      text: >-
+        Sodium ions are smaller than potassium ions, yet this pore keeps sodium
+        out. Its oxygen atoms sit where water would sit around a potassium ion, so
+        potassium slips through and sodium does not fit.
+      facts: [kcsa_k_not_na, kcsa_mimics_water]
+    - id: heartbeat
+      text: >-
+        Your heart needs potassium channels too. Faults in one, HERG, cause an
+        inherited rhythm disorder that can kill suddenly. Many common medicines
+        block it by accident, a major hurdle in making safe new drugs.
+      facts: [kcsa_herg_long_qt, kcsa_herg_drugs]
+    - id: nobel
+      text: >-
+        Roderick MacKinnon, who worked out this structure, shared the 2003 Nobel
+        Prize in Chemistry for showing how ion channels work.
+      facts: [kcsa_nobel]
 types: [membrane, transport]
 wonder:
   text: "Its filter takes a K⁺ ion out of water, passes it through and hands it back to water in about ten nanoseconds."
@@ -38,7 +64,7 @@ tour:
       those in your nerve cells. Four identical chains, {subunit} drawn darker than
       the {other-subunits}, lean together like an upside-down cone around a single
       pore, with the outside of the cell at the top. Somewhere inside, the pore must
-      tell potassium from sodium.
+      tell potassium from sodium, the two ions that carry nerve signals.
     predict:
       question: "A sodium ion (Na⁺) is smaller than a potassium ion (K⁺). Which one gets through this channel more easily?"
       options:
@@ -59,7 +85,8 @@ tour:
     text: >-
       Seen from outside the cell, each chain gives one stretch of the
       {selectivity-filter}, and the four stretches meet at the centre to form the
-      narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}.
+      narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}. Every
+      ion must pass this ring, so this is where the channel decides what gets through.
   - id: inside-the-filter
     view: pore-slice
     lod: 0
@@ -68,7 +95,8 @@ tour:
       Cut through the pore, with the front chain removed. The {selectivity-filter}
       is only 12 Å long, lined by the backbone oxygens of each chain. {potassium|K⁺ ions}
       file through it two at a time, with a water molecule between them, each
-      pushing the one ahead.
+      pushing the one ahead. That push keeps the line moving, so the filter can be
+      both choosy and fast.
   - id: the-gate
     view: pore-slice
     lod: 0
@@ -77,4 +105,5 @@ tour:
       Below the filter, the pore widens into a water-filled cavity in the middle of the
       membrane. At its inner end the four inner helices cross: the {gate}. In this
       structure it is shut, too narrow for an ion in its coat of water. Signals open
-      gates like this one, letting K⁺ flow out of the cell.
+      gates like this one, letting K⁺ flow out of the cell. In your nerve cells, that
+      outflow of K⁺ helps end each signal and reset the cell for the next.

@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.potassium-not-sodium.text",
+   "why.points.heartbeat.text",
+   "why.points.nobel.text",
    "wonder.text",
    "types.membrane.label",
    "types.transport.label",
@@ -45,6 +49,12 @@
    "tour.the-gate.text",
    "facts.kcsa_conduction_time.statement",
    "facts.kcsa_four_subunits.statement",
+   "facts.kcsa_herg_drugs.statement",
+   "facts.kcsa_herg_long_qt.statement",
+   "facts.kcsa_k_not_na.statement",
+   "facts.kcsa_mimics_water.statement",
+   "facts.kcsa_nerve_signals.statement",
+   "facts.kcsa_nobel.statement",
    "related.sodium-potassium-pump.title",
    "related.aquaporin.title",
    "related.sodium-channel.title"
@@ -53,7 +63,7 @@
  "id": "potassium-channel",
  "number": 111,
  "title": "⦃Póţáššíúm çháññél~~~~~~~⦄",
- "subtitle": "⦃Á póŕé ţháţ léţš póţáššíúm íóñš ţhŕóúgh, búţ ñóţ šódíúm~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Á báçţéŕíál póţáššíúm póŕé búílţ líké ţhé óñéš ţháţ çáŕŕý ýóúŕ ñéŕvé šígñálš~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "membrane",
@@ -64,7 +74,40 @@
    "label": "⦃Ţŕáñšpóŕţ~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Évéŕý ñéŕvé šígñál íš çáŕŕíéd máíñlý bý šódíúm áñd póţáššíúm íóñš móvíñg ţhŕóúgh çháññélš íñ ñéŕvé çéll mémbŕáñéš. Ţhíš çháññél çóméš fŕóm Šţŕépţómýçéš lívídáñš, á šóíl báçţéŕíúm, búţ íţš póŕé íš búílţ líké ţhé póţáššíúm çháññélš íñ ýóúŕ bódý. Íñ 1998 íţ béçámé ţhé fíŕšţ íóñ çháññél šééñ íñ áţómíç déţáíl.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "kcsa_nerve_signals",
+    "kcsa_k_not_na"
+   ]
+  },
+  "points": [
+   {
+    "id": "potassium-not-sodium",
+    "text": "⦃Šódíúm íóñš áŕé šmálléŕ ţháñ póţáššíúm íóñš, ýéţ ţhíš póŕé kéépš šódíúm óúţ. Íţš óxýgéñ áţómš šíţ whéŕé wáţéŕ wóúld šíţ áŕóúñd á póţáššíúm íóñ, šó póţáššíúm šlípš ţhŕóúgh áñd šódíúm dóéš ñóţ fíţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "kcsa_k_not_na",
+     "kcsa_mimics_water"
+    ]
+   },
+   {
+    "id": "heartbeat",
+    "text": "⦃Ýóúŕ héáŕţ ñéédš póţáššíúm çháññélš ţóó. Fáúlţš íñ óñé, HÉŔG, çáúšé áñ íñhéŕíţéd ŕhýţhm díšóŕdéŕ ţháţ çáñ kíll šúddéñlý. Máñý çómmóñ médíçíñéš blóçk íţ bý áççídéñţ, á májóŕ húŕdlé íñ mákíñg šáfé ñéw dŕúgš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "kcsa_herg_long_qt",
+     "kcsa_herg_drugs"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Ŕódéŕíçk MáçKíññóñ, whó wóŕkéd óúţ ţhíš šţŕúçţúŕé, šháŕéd ţhé 2003 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ šhówíñg hów íóñ çháññélš wóŕk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "kcsa_nobel"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Íţš fílţéŕ ţákéš á K⁺ íóñ óúţ óf wáţéŕ, páššéš íţ ţhŕóúgh áñd háñdš íţ báçk ţó wáţéŕ íñ ábóúţ ţéñ ñáñóšéçóñdš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "kcsa_conduction_time"
@@ -191,6 +234,52 @@
     "doi": "10.1126/science.280.5360.69",
     "pmid": 9525859
    }
+  },
+  "kcsa_herg_drugs": {
+   "statement": "⦃Lóñg QŢ šýñdŕómé íš móŕé ófţéñ áçqúíŕéd ţháñ íñhéŕíţéd, móšţ ófţéñ béçáúšé çómmóñlý úšéd médíçíñéš blóçk ţhé héáŕţ'š HÉŔG póţáššíúm çháññélš; ţhíš šídé éfféçţ íš á májóŕ húŕdlé íñ dévélópíñg ñéw, šáfé dŕúgš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Mitcheson JS, Chen J, Lin M, Culberson C, Sanguinetti MC (2000) A structural basis for drug-induced long QT syndrome. Proc Natl Acad Sci U S A 97:12329–12333.",
+    "doi": "10.1073/pnas.210244497",
+    "pmid": 11005845
+   }
+  },
+  "kcsa_herg_long_qt": {
+   "statement": "⦃Múţáţíóñš íñ HÉŔG, á póţáššíúm çháññél géñé šţŕóñglý éxpŕéššéd íñ ţhé héáŕţ, çáúšé óñé fóŕm óf íñhéŕíţéd lóñg QŢ šýñdŕómé, á héáŕţ-ŕhýţhm díšóŕdéŕ ţháţ çáñ çáúšé šúddéñ déáţh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Curran ME, Splawski I, Timothy KW, Vincent GM, Green ED, Keating MT (1995) A molecular basis for cardiac arrhythmia: HERG mutations cause long QT syndrome. Cell 80:795–803.",
+    "doi": "10.1016/0092-8674(95)90358-5",
+    "pmid": 7889573
+   }
+  },
+  "kcsa_k_not_na": {
+   "statement": "⦃Ţhé KçšÁ šéléçţívíţý fílţéŕ íš héld ópéñ bý ţhé šţŕúçţúŕé áŕóúñd íţ áţ á wídţh ţháţ bíñdš K⁺ íóñš búţ ñóţ ţhé šmálléŕ Ñá⁺ íóñš; KçšÁ'š šéqúéñçé ŕéšémbléš áll kñówñ K⁺ çháññélš, móšţ óf áll íñ ţhé póŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  },
+  "kcsa_mimics_water": {
+   "statement": "⦃Çáŕbóñýl óxýgéñ áţómš íñ ţhé KçšÁ šéléçţívíţý fílţéŕ šúŕŕóúñd éáçh K⁺ bíñdíñg šíţé íñ ñéáŕlý ţhé šámé áŕŕáñgéméñţ áš ţhé wáţéŕ móléçúléš áŕóúñd á K⁺ íóñ íñ šólúţíóñ, áš íf ţó mímíç íţš wáţéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R (2001) Chemistry of ion coordination and hydration revealed by a K+ channel-Fab complex at 2.0 Å resolution. Nature 414:43–48.",
+    "doi": "10.1038/35102009",
+    "pmid": 11689936
+   }
+  },
+  "kcsa_nerve_signals": {
+   "statement": "⦃Ñéŕvé šígñálš áŕé páššéd álóñg ñéŕvé çéllš máíñlý bý šódíúm áñd póţáššíúm íóñš móvíñg ţhŕóúgh íóñ çháññélš. Íñ 1998 ţhé KçšÁ çháññél óf ţhé báçţéŕíúm Šţŕépţómýçéš lívídáñš béçámé ţhé fíŕšţ íóñ çháññél whóšé šţŕúçţúŕé wáš šééñ áţ hígh ŕéšólúţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "kcsa_nobel": {
+   "statement": "⦃Ŕódéŕíçk MáçKíññóñ šháŕéd ţhé 2003 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ šţŕúçţúŕál áñd méçháñíšţíç šţúdíéš óf íóñ çháññélš, áfţéŕ déţéŕmíñíñg ţhé šţŕúçţúŕé óf á póţáššíúm çháññél íñ 1998.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
   }
  },
  "default_view": "side",
@@ -214,7 +303,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Fóúŕ šúbúñíţš, óñé póŕé~~~~~~~~~~⦄",
-   "text": "⦃Ţhíš póţáššíúm çháññél çóméš fŕóm á šóíl báçţéŕíúm, áñd íţš póŕé íš múçh líké ţhóšé íñ ýóúŕ ñéŕvé çéllš. Fóúŕ ídéñţíçál çháíñš, {subunit} dŕáwñ dáŕkéŕ ţháñ ţhé {other-subunits}, léáñ ţógéţhéŕ líké áñ úpšídé-dówñ çóñé áŕóúñd á šíñglé póŕé, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Šóméwhéŕé íñšídé, ţhé póŕé múšţ ţéll póţáššíúm fŕóm šódíúm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Ţhíš póţáššíúm çháññél çóméš fŕóm á šóíl báçţéŕíúm, áñd íţš póŕé íš múçh líké ţhóšé íñ ýóúŕ ñéŕvé çéllš. Fóúŕ ídéñţíçál çháíñš, {subunit} dŕáwñ dáŕkéŕ ţháñ ţhé {other-subunits}, léáñ ţógéţhéŕ líké áñ úpšídé-dówñ çóñé áŕóúñd á šíñglé póŕé, wíţh ţhé óúţšídé óf ţhé çéll áţ ţhé ţóp. Šóméwhéŕé íñšídé, ţhé póŕé múšţ ţéll póţáššíúm fŕóm šódíúm, ţhé ţwó íóñš ţháţ çáŕŕý ñéŕvé šígñálš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Á šódíúm íóñ (Ñá⁺) íš šmálléŕ ţháñ á póţáššíúm íóñ (K⁺). Whíçh óñé géţš ţhŕóúgh ţhíš çháññél móŕé éášílý?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -233,21 +322,21 @@
    "view": "top",
    "lod": 0,
    "title": "⦃Lóókíñg dówñ ţhé póŕé~~~~~~~~~⦄",
-   "text": "⦃Šééñ fŕóm óúţšídé ţhé çéll, éáçh çháíñ gívéš óñé šţŕéţçh óf ţhé {selectivity-filter}, áñd ţhé fóúŕ šţŕéţçhéš mééţ áţ ţhé çéñţŕé ţó fóŕm ţhé ñáŕŕówéšţ páŕţ óf ţhé póŕé. Déép íñ ţhé míddlé šíţš á {potassium|K⁺ íóñ}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šééñ fŕóm óúţšídé ţhé çéll, éáçh çháíñ gívéš óñé šţŕéţçh óf ţhé {selectivity-filter}, áñd ţhé fóúŕ šţŕéţçhéš mééţ áţ ţhé çéñţŕé ţó fóŕm ţhé ñáŕŕówéšţ páŕţ óf ţhé póŕé. Déép íñ ţhé míddlé šíţš á {potassium|K⁺ íóñ}. Évéŕý íóñ múšţ pášš ţhíš ŕíñg, šó ţhíš íš whéŕé ţhé çháññél déçídéš wháţ géţš ţhŕóúgh.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "inside-the-filter",
    "view": "pore-slice",
    "lod": 0,
    "title": "⦃Íñšídé ţhé fílţéŕ~~~~~~~⦄",
-   "text": "⦃Çúţ ţhŕóúgh ţhé póŕé, wíţh ţhé fŕóñţ çháíñ ŕémóvéd. Ţhé {selectivity-filter} íš óñlý 12 Å lóñg, líñéd bý ţhé báçkbóñé óxýgéñš óf éáçh çháíñ. {potassium|K⁺ íóñš} fílé ţhŕóúgh íţ ţwó áţ á ţímé, wíţh á wáţéŕ móléçúlé béţwééñ ţhém, éáçh púšhíñg ţhé óñé áhéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ ţhŕóúgh ţhé póŕé, wíţh ţhé fŕóñţ çháíñ ŕémóvéd. Ţhé {selectivity-filter} íš óñlý 12 Å lóñg, líñéd bý ţhé báçkbóñé óxýgéñš óf éáçh çháíñ. {potassium|K⁺ íóñš} fílé ţhŕóúgh íţ ţwó áţ á ţímé, wíţh á wáţéŕ móléçúlé béţwééñ ţhém, éáçh púšhíñg ţhé óñé áhéád. Ţháţ púšh kéépš ţhé líñé móvíñg, šó ţhé fílţéŕ çáñ bé bóţh çhóóšý áñd fášţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "the-gate",
    "view": "pore-slice",
    "lod": 0,
    "title": "⦃Á çávíţý áñd á gáţé~~~~~~~~⦄",
-   "text": "⦃Bélów ţhé fílţéŕ, ţhé póŕé wídéñš íñţó á wáţéŕ-fílléd çávíţý íñ ţhé míddlé óf ţhé mémbŕáñé. Áţ íţš íññéŕ éñd ţhé fóúŕ íññéŕ hélíçéš çŕóšš: ţhé {gate}. Íñ ţhíš šţŕúçţúŕé íţ íš šhúţ, ţóó ñáŕŕów fóŕ áñ íóñ íñ íţš çóáţ óf wáţéŕ. Šígñálš ópéñ gáţéš líké ţhíš óñé, léţţíñg K⁺ flów óúţ óf ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Bélów ţhé fílţéŕ, ţhé póŕé wídéñš íñţó á wáţéŕ-fílléd çávíţý íñ ţhé míddlé óf ţhé mémbŕáñé. Áţ íţš íññéŕ éñd ţhé fóúŕ íññéŕ hélíçéš çŕóšš: ţhé {gate}. Íñ ţhíš šţŕúçţúŕé íţ íš šhúţ, ţóó ñáŕŕów fóŕ áñ íóñ íñ íţš çóáţ óf wáţéŕ. Šígñálš ópéñ gáţéš líké ţhíš óñé, léţţíñg K⁺ flów óúţ óf ţhé çéll. Íñ ýóúŕ ñéŕvé çéllš, ţháţ óúţflów óf K⁺ hélpš éñd éáçh šígñál áñd ŕéšéţ ţhé çéll fóŕ ţhé ñéxţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

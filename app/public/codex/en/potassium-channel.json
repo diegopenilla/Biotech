@@ -9,7 +9,7 @@
  "id": "potassium-channel",
  "number": 111,
  "title": "Potassium channel",
- "subtitle": "A pore that lets potassium ions through, but not sodium",
+ "subtitle": "A bacterial potassium pore built like the ones that carry your nerve signals",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Every nerve signal is carried mainly by sodium and potassium ions moving through channels in nerve cell membranes. This channel comes from Streptomyces lividans, a soil bacterium, but its pore is built like the potassium channels in your body. In 1998 it became the first ion channel seen in atomic detail.",
+   "facts": [
+    "kcsa_nerve_signals",
+    "kcsa_k_not_na"
+   ]
+  },
+  "points": [
+   {
+    "id": "potassium-not-sodium",
+    "text": "Sodium ions are smaller than potassium ions, yet this pore keeps sodium out. Its oxygen atoms sit where water would sit around a potassium ion, so potassium slips through and sodium does not fit.",
+    "facts": [
+     "kcsa_k_not_na",
+     "kcsa_mimics_water"
+    ]
+   },
+   {
+    "id": "heartbeat",
+    "text": "Your heart needs potassium channels too. Faults in one, HERG, cause an inherited rhythm disorder that can kill suddenly. Many common medicines block it by accident, a major hurdle in making safe new drugs.",
+    "facts": [
+     "kcsa_herg_long_qt",
+     "kcsa_herg_drugs"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roderick MacKinnon, who worked out this structure, shared the 2003 Nobel Prize in Chemistry for showing how ion channels work.",
+    "facts": [
+     "kcsa_nobel"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Its filter takes a K⁺ ion out of water, passes it through and hands it back to water in about ten nanoseconds.",
   "fact": "kcsa_conduction_time"
@@ -147,6 +180,52 @@
     "doi": "10.1126/science.280.5360.69",
     "pmid": 9525859
    }
+  },
+  "kcsa_herg_drugs": {
+   "statement": "Long QT syndrome is more often acquired than inherited, most often because commonly used medicines block the heart's HERG potassium channels; this side effect is a major hurdle in developing new, safe drugs.",
+   "source": {
+    "citation": "Mitcheson JS, Chen J, Lin M, Culberson C, Sanguinetti MC (2000) A structural basis for drug-induced long QT syndrome. Proc Natl Acad Sci U S A 97:12329–12333.",
+    "doi": "10.1073/pnas.210244497",
+    "pmid": 11005845
+   }
+  },
+  "kcsa_herg_long_qt": {
+   "statement": "Mutations in HERG, a potassium channel gene strongly expressed in the heart, cause one form of inherited long QT syndrome, a heart-rhythm disorder that can cause sudden death.",
+   "source": {
+    "citation": "Curran ME, Splawski I, Timothy KW, Vincent GM, Green ED, Keating MT (1995) A molecular basis for cardiac arrhythmia: HERG mutations cause long QT syndrome. Cell 80:795–803.",
+    "doi": "10.1016/0092-8674(95)90358-5",
+    "pmid": 7889573
+   }
+  },
+  "kcsa_k_not_na": {
+   "statement": "The KcsA selectivity filter is held open by the structure around it at a width that binds K⁺ ions but not the smaller Na⁺ ions; KcsA's sequence resembles all known K⁺ channels, most of all in the pore.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  },
+  "kcsa_mimics_water": {
+   "statement": "Carbonyl oxygen atoms in the KcsA selectivity filter surround each K⁺ binding site in nearly the same arrangement as the water molecules around a K⁺ ion in solution, as if to mimic its water.",
+   "source": {
+    "citation": "Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R (2001) Chemistry of ion coordination and hydration revealed by a K+ channel-Fab complex at 2.0 Å resolution. Nature 414:43–48.",
+    "doi": "10.1038/35102009",
+    "pmid": 11689936
+   }
+  },
+  "kcsa_nerve_signals": {
+   "statement": "Nerve signals are passed along nerve cells mainly by sodium and potassium ions moving through ion channels. In 1998 the KcsA channel of the bacterium Streptomyces lividans became the first ion channel whose structure was seen at high resolution.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "kcsa_nobel": {
+   "statement": "Roderick MacKinnon shared the 2003 Nobel Prize in Chemistry for structural and mechanistic studies of ion channels, after determining the structure of a potassium channel in 1998.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
   }
  },
  "default_view": "side",
@@ -170,7 +249,7 @@
    "view": "side",
    "lod": 0,
    "title": "Four subunits, one pore",
-   "text": "This potassium channel comes from a soil bacterium, and its pore is much like those in your nerve cells. Four identical chains, {subunit} drawn darker than the {other-subunits}, lean together like an upside-down cone around a single pore, with the outside of the cell at the top. Somewhere inside, the pore must tell potassium from sodium.",
+   "text": "This potassium channel comes from a soil bacterium, and its pore is much like those in your nerve cells. Four identical chains, {subunit} drawn darker than the {other-subunits}, lean together like an upside-down cone around a single pore, with the outside of the cell at the top. Somewhere inside, the pore must tell potassium from sodium, the two ions that carry nerve signals.",
    "predict": {
     "question": "A sodium ion (Na⁺) is smaller than a potassium ion (K⁺). Which one gets through this channel more easily?",
     "options": [
@@ -189,21 +268,21 @@
    "view": "top",
    "lod": 0,
    "title": "Looking down the pore",
-   "text": "Seen from outside the cell, each chain gives one stretch of the {selectivity-filter}, and the four stretches meet at the centre to form the narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}."
+   "text": "Seen from outside the cell, each chain gives one stretch of the {selectivity-filter}, and the four stretches meet at the centre to form the narrowest part of the pore. Deep in the middle sits a {potassium|K⁺ ion}. Every ion must pass this ring, so this is where the channel decides what gets through."
   },
   {
    "id": "inside-the-filter",
    "view": "pore-slice",
    "lod": 0,
    "title": "Inside the filter",
-   "text": "Cut through the pore, with the front chain removed. The {selectivity-filter} is only 12 Å long, lined by the backbone oxygens of each chain. {potassium|K⁺ ions} file through it two at a time, with a water molecule between them, each pushing the one ahead."
+   "text": "Cut through the pore, with the front chain removed. The {selectivity-filter} is only 12 Å long, lined by the backbone oxygens of each chain. {potassium|K⁺ ions} file through it two at a time, with a water molecule between them, each pushing the one ahead. That push keeps the line moving, so the filter can be both choosy and fast."
   },
   {
    "id": "the-gate",
    "view": "pore-slice",
    "lod": 0,
    "title": "A cavity and a gate",
-   "text": "Below the filter, the pore widens into a water-filled cavity in the middle of the membrane. At its inner end the four inner helices cross: the {gate}. In this structure it is shut, too narrow for an ion in its coat of water. Signals open gates like this one, letting K⁺ flow out of the cell."
+   "text": "Below the filter, the pore widens into a water-filled cavity in the middle of the membrane. At its inner end the four inner helices cross: the {gate}. In this structure it is shut, too narrow for an ion in its coat of water. Signals open gates like this one, letting K⁺ flow out of the cell. In your nerve cells, that outflow of K⁺ helps end each signal and reset the cell for the next."
   }
  ]
 }

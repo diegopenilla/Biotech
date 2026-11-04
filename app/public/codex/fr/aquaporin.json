@@ -9,7 +9,7 @@
  "id": "aquaporin",
  "number": 110,
  "title": "Aquaporine",
- "subtitle": "Le canal à eau des globules rouges et des reins",
+ "subtitle": "Le canal à eau qui laisse l’eau traverser en vitesse les membranes de vos cellules",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,38 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Seule, l’eau ne traverse que lentement la membrane grasse qui entoure une cellule. Vos globules rouges et les cellules de vos reins ont besoin qu’elle passe bien plus vite : ils garnissent donc leurs membranes d’aquaporine-1, un canal qui laisse passer l’eau mais arrête le reste.",
+   "facts": [
+    "aquaporin_water_channel"
+   ]
+  },
+  "points": [
+   {
+    "id": "discovery",
+    "text": "Les scientifiques soupçonnaient l’existence de canaux à eau dès le milieu du XIXe siècle, mais le premier n’a été trouvé que vers 1990 : l’aquaporine-1, dans les globules rouges. Peter Agre a partagé le prix Nobel de chimie 2003 pour cette découverte.",
+    "facts": [
+     "aquaporin_nobel",
+     "aquaporin_water_channel"
+    ]
+   },
+   {
+    "id": "kidney-disease",
+    "text": "Une proche parente, l’aquaporine-2, récupère l’eau dans les tubes collecteurs du rein quand l’hormone vasopressine le demande. Les personnes nées avec une aquaporine-2 défectueuse ne peuvent pas concentrer leur urine : c’est le diabète insipide néphrogénique.",
+    "facts": [
+     "aquaporin_aqp2_diabetes_insipidus"
+    ]
+   },
+   {
+    "id": "without-it",
+    "text": "Quelques personnes naissent sans aquaporine-1 fonctionnelle. Leurs globules rouges laissent passer l’eau lentement, et pourtant elles semblaient en bonne santé, ce qui a amené les scientifiques à se demander à quel point le corps en a vraiment besoin.",
+    "facts": [
+     "aquaporin_null_humans"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Vos reins filtrent chaque jour environ 170 litres de liquide à partir de votre sang. L’aquaporine-1 aide à récupérer environ 70 % de cette eau.",
   "fact": "aquaporin_kidney_water"
@@ -142,11 +173,42 @@
   }
  ],
  "facts": {
+  "aquaporin_aqp2_diabetes_insipidus": {
+   "statement": "L’hormone vasopressine concentre l’urine en faisant insérer par le rein des canaux à eau d’aquaporine-2 dans ses tubes collecteurs ; un patient atteint de diabète insipide néphrogénique, dont les reins ne peuvent pas concentrer l’urine, portait deux copies défectueuses du gène de l’aquaporine-2.",
+   "source": {
+    "citation": "Deen PM, Verdijk MA, Knoers NV, Wieringa B, Monnens LA, van Os CH, van Oost BA (1994) Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration of urine. Science 264:92–95.",
+    "doi": "10.1126/science.8140421",
+    "pmid": 8140421
+   }
+  },
   "aquaporin_kidney_water": {
    "statement": "Les reins filtrent environ 170 litres d’urine primitive à partir du sang toutes les 24 heures ; dans la première partie des tubules rénaux, environ 70 % de son eau retourne dans le sang par l’aquaporine-1.",
    "source": {
     "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
     "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "aquaporin_nobel": {
+   "statement": "On soupçonnait l’existence de canaux à eau dans les membranes cellulaires dès le milieu du XIXe siècle, mais le premier n’a été identifié qu’après que Peter Agre a isolé l’aquaporine en 1988 ; il a partagé le prix Nobel de chimie 2003 pour la découverte des canaux à eau.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
+  },
+  "aquaporin_null_humans": {
+   "statement": "Trois personnes rares sans aquaporine-1 fonctionnelle avaient des globules rouges qui laissaient passer l’eau lentement, mais aucune ne présentait de maladie apparente, ce qui a soulevé la question de savoir à quel point le corps en dépend.",
+   "source": {
+    "citation": "Preston GM, Smith BL, Zeidel ML, Moulds JJ, Agre P (1994) Mutations in aquaporin-1 in phenotypically normal humans without functional CHIP water channels. Science 265:1585–1587.",
+    "doi": "10.1126/science.7521540",
+    "pmid": 7521540
+   }
+  },
+  "aquaporin_water_channel": {
+   "statement": "L’eau traverse rapidement les membranes des globules rouges et des tubules rénaux par des canaux sélectifs pour l’eau ; des ovocytes de grenouille dotés de la protéine CHIP28 des globules rouges, aujourd’hui appelée aquaporine-1, absorbaient l’eau bien plus vite : c’est donc un canal à eau.",
+   "source": {
+    "citation": "Preston GM, Carroll TP, Guggino WB, Agre P (1992) Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein. Science 256:385–387.",
+    "doi": "10.1126/science.256.5055.385",
+    "pmid": 1373524
    }
   }
  },
@@ -171,28 +233,28 @@
    "view": "side",
    "lod": 0,
    "title": "Quatre chaînes dans la membrane",
-   "text": "L’aquaporine-1 traverse la membrane des globules rouges et des cellules du rein, l’extérieur de la cellule en haut. Quatre chaînes identiques se tiennent côte à côte : {subunit} est dessinée plus foncée que les {other-subunits}. Les deux extrémités de chaque chaîne, les {tails}, restent dans la cellule."
+   "text": "L’aquaporine-1 traverse la membrane des globules rouges et des cellules du rein, l’extérieur de la cellule en haut. Quatre chaînes identiques se tiennent côte à côte : {subunit} est dessinée plus foncée que les {other-subunits}. Les deux extrémités de chaque chaîne, les {tails}, restent dans la cellule. En traversant ainsi la membrane, elle offre à l’eau un passage à travers la couche grasse."
   },
   {
    "id": "four-pores",
    "view": "four-pores",
    "lod": 0,
    "title": "Quatre pores, pas un seul",
-   "text": "Coupée au milieu de la membrane et vue de l’extérieur de la cellule : chaque chaîne a son propre pore étroit, bordé là où se rejoignent ses deux {npa-motifs}. Chaque chaîne est un canal à eau complet : une aquaporine, ce sont quatre canaux côte à côte."
+   "text": "Coupée au milieu de la membrane et vue de l’extérieur de la cellule : chaque chaîne a son propre pore étroit, bordé là où se rejoignent ses deux {npa-motifs}. Chaque chaîne est un canal à eau complet : une aquaporine, ce sont quatre canaux côte à côte, soit quatre fois plus de passages pour l’eau sur le même bout de membrane."
   },
   {
    "id": "single-file",
    "view": "pore-slice",
    "lod": 0,
    "title": "En file indienne",
-   "text": "Coupe le long de deux des pores. Chacun se resserre au {selectivity-filter} jusqu’à environ 3 Å, à peine plus qu’une molécule d’eau : l’eau passe donc en file indienne. Plus loin, les {npa-motifs} se rejoignent au milieu de la membrane. Ce passage étroit, soigneusement bordé, laisse passer l’eau, mais pas les ions, pas même les protons (H⁺)."
+   "text": "Coupe le long de deux des pores. Chacun se resserre au {selectivity-filter} jusqu’à environ 3 Å, à peine plus qu’une molécule d’eau : l’eau passe donc en file indienne. Plus loin, les {npa-motifs} se rejoignent au milieu de la membrane. Ce passage étroit, soigneusement bordé, laisse passer l’eau, mais pas les ions, pas même les protons (H⁺). Bloquer les protons compte : les cellules stockent de l’énergie dans la différence de protons de part et d’autre de leurs membranes."
   },
   {
    "id": "why-a-channel",
    "view": "side",
    "lod": 0,
    "title": "Pourquoi un canal à eau ?",
-   "text": "Les molécules d’eau peuvent traverser seules une bicouche lipidique nue. Alors pourquoi les globules rouges et les cellules du rein garnissent-ils leurs membranes d’aquaporine-1, avec un pore dans chaque {subunit|sous-unité} ?",
+   "text": "Les molécules d’eau peuvent traverser seules une bicouche lipidique nue. Alors pourquoi les globules rouges et les cellules du rein, qui doivent faire passer beaucoup d’eau, garnissent-ils leurs membranes d’aquaporine-1, avec un pore dans chaque {subunit|sous-unité} ?",
    "predict": {
     "question": "L’eau peut traverser lentement, seule, une bicouche lipidique nue. Que change l’aquaporine ?",
     "options": [

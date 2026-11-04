@@ -9,7 +9,7 @@
  "id": "cftr",
  "number": 113,
  "title": "CFTR-Chloridkanal",
- "subtitle": "Der Chloridkanal, dessen Ausfall Mukoviszidose verursacht",
+ "subtitle": "Der Kanal, der den Schleim in deiner Lunge feucht genug hält, damit er abtransportiert wird",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Die Zellen, die deine Atemwege auskleiden, lassen über CFTR Chlorid- und Hydrogencarbonationen hinaus, und das hält den Schleim in deiner Lunge feucht genug, um abtransportiert zu werden. Sind beide Kopien des CFTR-Gens defekt, wird der Schleim zu zäh, und die Lunge erleidet eine Infektion nach der anderen: Das ist Mukoviszidose.",
+   "facts": [
+    "cftr_mucus_disease"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Medikamente, die direkt an CFTR ansetzen, verändern die Krankheit. In Studien verbesserten Ivacaftor, das einen defekten Kanal ankurbelt, und eine Dreierkombination für Menschen mit ΔF508 die Atmung und senkten akute Verschlechterungen der Lunge um mehr als die Hälfte.",
+    "facts": [
+     "cftr_ivacaftor",
+     "cftr_triple_therapy"
+    ]
+   },
+   {
+    "id": "salty-sweat",
+    "text": "Menschen mit Mukoviszidose haben zu viel Chlorid im Schweiß, deshalb hilft ein Schweißtest bei der Diagnose. Die neuen Medikamente senken dieses Chlorid, ein Zeichen, dass CFTR besser arbeitet.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_ivacaftor"
+    ]
+   },
+   {
+    "id": "how-common",
+    "text": "Mukoviszidose betrifft weltweit mindestens 100.000 Menschen, und fast 90 % von ihnen tragen mindestens eine Kopie von ΔF508, dem Defekt, der am Ende des Rundgangs gezeigt wird.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_triple_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "In der Studie von 1989, die sein Gen fand, fehlte bei etwa 70 % der Mukoviszidose-Mutationen dieselbe einzelne Aminosäure.",
   "fact": "cftr_delta_f508"
@@ -144,6 +177,22 @@
     "pmid": 2570460
    }
   },
+  "cftr_ivacaftor": {
+   "statement": "Bei Menschen mit Mukoviszidose und der Mutation G551D verbesserte der CFTR-Potentiator Ivacaftor die Lungenfunktion innerhalb von zwei Wochen, senkte akute Verschlechterungen der Lunge um 55 % und verringerte über 48 Wochen das Schweißchlorid, ein Maß für die CFTR-Aktivität.",
+   "source": {
+    "citation": "Ramsey BW, Davies J, McElvaney NG, Tullis E, Bell SC, Dřevínek P, Griese M, McKone EF, Wainwright CE, Konstan MW, Moss R, Ratjen F, Sermet-Gaudelus I, Rowe SM, Dong Q, Rodriguez S, Yen K, Ordoñez C, Elborn JS (2011) A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. N Engl J Med 365:1663–1672.",
+    "doi": "10.1056/NEJMoa1105185",
+    "pmid": 22047557
+   }
+  },
+  "cftr_mucus_disease": {
+   "statement": "CFTR ist ein Ionenkanal von Epithelzellen, der normalerweise Chlorid und Hydrogencarbonat transportiert; Mutationen in seinem Gen beeinträchtigen die Befeuchtung und den Abtransport des Schleims und verursachen Mukoviszidose, eine autosomal-rezessive Krankheit mit chronischer Lungeninfektion und -entzündung. Sie betrifft weltweit mindestens 100.000 Menschen und wird durch Neugeborenen-Screening, erhöhtes Schweißchlorid oder CFTR-Mutationen diagnostiziert.",
+   "source": {
+    "citation": "Shteinberg M, Haq IJ, Polineni D, Davies JC (2021) Cystic fibrosis. Lancet 397:2195–2211.",
+    "doi": "10.1016/S0140-6736(20)32542-3",
+    "pmid": 34090606
+   }
+  },
   "cftr_r_helix": {
    "value": 1,
    "unit": "count",
@@ -153,6 +202,14 @@
     "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
     "doi": "10.1016/j.cell.2017.02.024",
     "pmid": 28340353
+   }
+  },
+  "cftr_triple_therapy": {
+   "statement": "Fast 90 % der Menschen mit Mukoviszidose tragen mindestens ein CFTR-Gen mit Phe508del (ΔF508); bei Menschen mit einer solchen Kopie und einer zweiten Minimalfunktionsmutation verbesserte Elexacaftor-Tezacaftor-Ivacaftor im Vergleich zu Placebo die Lungenfunktion, senkte akute Verschlechterungen der Lunge um 63 % und verringerte das Schweißchlorid.",
+   "source": {
+    "citation": "Middleton PG, Mall MA, Dřevínek P, Lands LC, McKone EF, Polineni D, Ramsey BW, Taylor-Cousar JL, Tullis E, Vermeulen F, Marigowda G, McKee CM, Moskowitz SM, Nair N, Savage J, Simard C, Tian S, Waltz D, Xuan F, Rowe SM, Jain R (2019) Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 381:1809–1819.",
+    "doi": "10.1056/NEJMoa1908639",
+    "pmid": 31697873
    }
   }
  },
@@ -181,7 +238,7 @@
    "view": "side",
    "lod": 0,
    "title": "Gebaut wie eine Pumpe",
-   "text": "CFTR sitzt in der äußeren Membran der Zellen, die Atemwege und Darm auskleiden, die Außenseite der Zelle oben. Zwei Membrandomänen, {tmd1} und {tmd2}, bilden eine Pore für Chloridionen. Darunter hängen {nbd1} und {nbd2}, die ATP binden, wie bei seinen Verwandten, den ABC-Transportern: Pumpen, die mit ATP Stoffe gegen ihr Gefälle befördern.",
+   "text": "CFTR sitzt in der äußeren Membran der Zellen, die Atemwege und Darm auskleiden, die Außenseite der Zelle oben. Zwei Membrandomänen, {tmd1} und {tmd2}, bilden eine Pore für Chloridionen: den Weg aus der Zelle für das Chlorid, das den Schleim der Atemwege feucht hält. Darunter hängen {nbd1} und {nbd2}, die ATP binden, wie bei seinen Verwandten, den ABC-Transportern: Pumpen, die mit ATP Stoffe gegen ihr Gefälle befördern.",
    "predict": {
     "question": "CFTR bindet und spaltet ATP, wie eine Pumpe. Was macht es mit Chloridionen?",
     "options": [
@@ -200,21 +257,21 @@
    "view": "from-inside",
    "lod": 0,
    "title": "Zwei ATP-Stellen, getrennt",
-   "text": "Von innerhalb der Zelle gesehen. Diese Struktur hat kein ATP, und {nbd1} und {nbd2} liegen getrennt. Bindet ATP, schließen sich die beiden Domänen wie eine Zange darum, und diese Bewegung wird nach oben weitergegeben und öffnet das Tor in der Membran."
+   "text": "Von innerhalb der Zelle gesehen. Diese Struktur hat kein ATP, und {nbd1} und {nbd2} liegen getrennt. Bindet ATP, schließen sich die beiden Domänen wie eine Zange darum, und diese Bewegung wird nach oben weitergegeben und öffnet das Tor in der Membran. Diese ATP-Zange ist der Schalter, der den Chloridstrom an- und abschaltet."
   },
   {
    "id": "plugged",
    "view": "pore-slice",
    "lod": 0,
    "title": "Ein Pfropfen in der Pore",
-   "text": "Längs durch die Pore geschnitten. Ohne angehängte Phosphatgruppen sitzt eine Helix der {r-domain} im inneren Eingang der Pore, zwischen {tmd1|Domäne 1} und {tmd2|Domäne 2}, und der Kanal bleibt geschlossen. Eine Kinase (PKA) hängt Phosphate an die R-Domäne und macht so den Weg frei, damit ATP den Kanal öffnen kann."
+   "text": "Längs durch die Pore geschnitten. Ohne angehängte Phosphatgruppen sitzt eine Helix der {r-domain} im inneren Eingang der Pore, zwischen {tmd1|Domäne 1} und {tmd2|Domäne 2}, und der Kanal bleibt geschlossen. Eine Kinase (PKA) hängt Phosphate an die R-Domäne und macht so den Weg frei, damit ATP den Kanal öffnen kann. So öffnet sich der Kanal nur, wenn Signale im Zellinneren es verlangen."
   },
   {
    "id": "one-amino-acid",
    "view": "phe508-slice",
    "lod": 0,
    "title": "Eine fehlende Aminosäure",
-   "text": "{phe508} liegt an der Oberfläche der {nbd1}, wo es eine Schleife der {tmd2} berührt. Fehlt nur diese eine Aminosäure (ΔF508), ist das die häufigste Ursache der Mukoviszidose: Das Protein faltet sich schlecht, und die Zelle baut das meiste davon ab, bevor es die Membran erreicht, sodass zu wenig Chlorid hinausgelangt."
+   "text": "{phe508} liegt an der Oberfläche der {nbd1}, wo es eine Schleife der {tmd2} berührt. Fehlt nur diese eine Aminosäure (ΔF508), ist das die häufigste Ursache der Mukoviszidose: Das Protein faltet sich schlecht, und die Zelle baut das meiste davon ab, bevor es die Membran erreicht, sodass zu wenig Chlorid hinausgelangt. Die neuesten Medikamente zielen genau auf dieses fehlerhafte Protein."
   }
  ]
 }

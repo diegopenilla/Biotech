@@ -1,5 +1,5 @@
 title: Canal de potasio
-subtitle: Un poro que deja pasar los iones de potasio, pero no los de sodio
+subtitle: Un poro bacteriano de potasio construido como los que transmiten tus señales nerviosas
 habitat: Membrana celular de Streptomyces lividans, una bacteria del suelo
 wonder:
   text: Su filtro saca un ion K⁺ del agua, lo hace pasar y lo devuelve al agua en unos diez nanosegundos.
@@ -40,7 +40,7 @@ stats:
 tour:
   four-subunits:
     title: Cuatro subunidades, un poro
-    text: Este canal de potasio viene de una bacteria del suelo, y su poro se parece mucho a los de tus neuronas. Cuatro cadenas idénticas, {subunit} más oscura que las {other-subunits}, se inclinan juntas como un cono invertido alrededor de un único poro, con el exterior de la célula arriba. En algún lugar de su interior, el poro tiene que distinguir el potasio del sodio.
+    text: Este canal de potasio viene de una bacteria del suelo, y su poro se parece mucho a los de tus neuronas. Cuatro cadenas idénticas, {subunit} más oscura que las {other-subunits}, se inclinan juntas como un cono invertido alrededor de un único poro, con el exterior de la célula arriba. En algún lugar de su interior, el poro tiene que distinguir el potasio del sodio, los dos iones que transmiten las señales nerviosas.
     predict:
       question: Un ion de sodio (Na⁺) es más pequeño que un ion de potasio (K⁺). ¿Cuál de los dos atraviesa este canal con más facilidad?
       options:
@@ -51,10 +51,20 @@ tour:
       reveal: 'K⁺. El filtro se mantiene abierto con la anchura justa: sus átomos de oxígeno ocupan el lugar del agua que rodea a un ion K⁺, así que el K⁺ puede dejar atrás su agua y colarse. El Na⁺, más pequeño, no encaja bien entre esos oxígenos y se queda en el agua de fuera.'
   down-the-pore:
     title: Mirando por el poro
-    text: Visto desde fuera de la célula, cada cadena aporta un tramo del {selectivity-filter}, y los cuatro tramos se juntan en el centro para formar la parte más estrecha del poro. En lo más hondo del centro hay un {potassium|ion K⁺}.
+    text: Visto desde fuera de la célula, cada cadena aporta un tramo del {selectivity-filter}, y los cuatro tramos se juntan en el centro para formar la parte más estrecha del poro. En lo más hondo del centro hay un {potassium|ion K⁺}. Todo ion tiene que pasar por este anillo, así que aquí es donde el canal decide qué pasa.
   inside-the-filter:
     title: Dentro del filtro
-    text: Corte a través del poro, sin la cadena de delante. El {selectivity-filter} mide solo 12 Å de largo y lo revisten los oxígenos del esqueleto de cada cadena. Los {potassium|iones K⁺} lo atraviesan de dos en dos, con una molécula de agua entre ellos, y cada uno empuja al de delante.
+    text: Corte a través del poro, sin la cadena de delante. El {selectivity-filter} mide solo 12 Å de largo y lo revisten los oxígenos del esqueleto de cada cadena. Los {potassium|iones K⁺} lo atraviesan de dos en dos, con una molécula de agua entre ellos, y cada uno empuja al de delante. Ese empuje mantiene la fila en movimiento, y por eso el filtro puede ser a la vez selectivo y rápido.
   the-gate:
     title: Una cavidad y una compuerta
-    text: 'Bajo el filtro, el poro se ensancha en una cavidad llena de agua en el centro de la membrana. En su extremo interior se cruzan las cuatro hélices internas: la {gate}. En esta estructura está cerrada, demasiado estrecha para un ion con su envoltura de agua. Distintas señales abren compuertas como esta y dejan salir el K⁺ de la célula.'
+    text: 'Bajo el filtro, el poro se ensancha en una cavidad llena de agua en el centro de la membrana. En su extremo interior se cruzan las cuatro hélices internas: la {gate}. En esta estructura está cerrada, demasiado estrecha para un ion con su envoltura de agua. Distintas señales abren compuertas como esta y dejan salir el K⁺ de la célula. En tus neuronas, esa salida de K⁺ ayuda a terminar cada señal y a preparar la célula para la siguiente.'
+why:
+  lead:
+    text: Cada señal nerviosa la transportan sobre todo iones de sodio y potasio que pasan por canales de la membrana de las neuronas. Este canal viene de Streptomyces lividans, una bacteria del suelo, pero su poro está construido como los canales de potasio de tu cuerpo. En 1998 se convirtió en el primer canal iónico visto con detalle atómico.
+  points:
+    potassium-not-sodium:
+      text: Los iones de sodio son más pequeños que los de potasio, y aun así este poro deja fuera el sodio. Sus átomos de oxígeno se colocan donde estaría el agua alrededor de un ion de potasio, así que el potasio pasa y el sodio no encaja.
+    heartbeat:
+      text: Tu corazón también necesita canales de potasio. Los fallos en uno de ellos, HERG, causan un trastorno hereditario del ritmo cardíaco que puede matar de forma súbita. Muchos medicamentos comunes lo bloquean sin querer, un gran obstáculo para crear fármacos nuevos y seguros.
+    nobel:
+      text: Roderick MacKinnon, que resolvió esta estructura, compartió el Premio Nobel de Química de 2003 por mostrar cómo funcionan los canales iónicos.

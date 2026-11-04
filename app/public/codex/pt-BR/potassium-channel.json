@@ -9,7 +9,7 @@
  "id": "potassium-channel",
  "number": 111,
  "title": "Canal de potássio",
- "subtitle": "Um poro que deixa passar íons de potássio, mas não de sódio",
+ "subtitle": "Um poro bacteriano de potássio construído como os que transmitem seus sinais nervosos",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cada sinal nervoso é levado principalmente por íons de sódio e potássio que passam por canais na membrana dos neurônios. Este canal vem de Streptomyces lividans, uma bactéria do solo, mas seu poro é construído como os canais de potássio do seu corpo. Em 1998, ele se tornou o primeiro canal iônico visto em detalhe atômico.",
+   "facts": [
+    "kcsa_nerve_signals",
+    "kcsa_k_not_na"
+   ]
+  },
+  "points": [
+   {
+    "id": "potassium-not-sodium",
+    "text": "Os íons de sódio são menores que os de potássio, mas este poro deixa o sódio de fora. Seus átomos de oxigênio ficam onde a água ficaria em volta de um íon de potássio; assim, o potássio passa e o sódio não se encaixa.",
+    "facts": [
+     "kcsa_k_not_na",
+     "kcsa_mimics_water"
+    ]
+   },
+   {
+    "id": "heartbeat",
+    "text": "Seu coração também precisa de canais de potássio. Defeitos em um deles, o HERG, causam um distúrbio hereditário do ritmo cardíaco que pode matar de repente. Muitos remédios comuns o bloqueiam por acidente, um grande obstáculo para criar medicamentos novos e seguros.",
+    "facts": [
+     "kcsa_herg_long_qt",
+     "kcsa_herg_drugs"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roderick MacKinnon, que desvendou esta estrutura, dividiu o Prêmio Nobel de Química de 2003 por mostrar como os canais iônicos funcionam.",
+    "facts": [
+     "kcsa_nobel"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Seu filtro tira um íon K⁺ da água, o faz atravessar e o devolve à água em cerca de dez nanossegundos.",
   "fact": "kcsa_conduction_time"
@@ -147,6 +180,52 @@
     "doi": "10.1126/science.280.5360.69",
     "pmid": 9525859
    }
+  },
+  "kcsa_herg_drugs": {
+   "statement": "A síndrome do QT longo é mais frequentemente adquirida do que hereditária, na maioria das vezes porque remédios de uso comum bloqueiam os canais de potássio HERG do coração; esse efeito colateral é um grande obstáculo para desenvolver medicamentos novos e seguros.",
+   "source": {
+    "citation": "Mitcheson JS, Chen J, Lin M, Culberson C, Sanguinetti MC (2000) A structural basis for drug-induced long QT syndrome. Proc Natl Acad Sci U S A 97:12329–12333.",
+    "doi": "10.1073/pnas.210244497",
+    "pmid": 11005845
+   }
+  },
+  "kcsa_herg_long_qt": {
+   "statement": "Mutações no HERG, um gene de canal de potássio muito expresso no coração, causam uma forma da síndrome do QT longo hereditária, um distúrbio do ritmo cardíaco que pode causar morte súbita.",
+   "source": {
+    "citation": "Curran ME, Splawski I, Timothy KW, Vincent GM, Green ED, Keating MT (1995) A molecular basis for cardiac arrhythmia: HERG mutations cause long QT syndrome. Cell 80:795–803.",
+    "doi": "10.1016/0092-8674(95)90358-5",
+    "pmid": 7889573
+   }
+  },
+  "kcsa_k_not_na": {
+   "statement": "A estrutura ao redor mantém o filtro de seletividade do KcsA aberto numa largura que liga íons K⁺, mas não os íons Na⁺, menores; a sequência do KcsA se parece com a de todos os canais de K⁺ conhecidos, sobretudo no poro.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  },
+  "kcsa_mimics_water": {
+   "statement": "Os átomos de oxigênio carbonílico do filtro de seletividade do KcsA cercam cada sítio de ligação de K⁺ quase no mesmo arranjo das moléculas de água em volta de um íon K⁺ em solução, como se imitassem a sua água.",
+   "source": {
+    "citation": "Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R (2001) Chemistry of ion coordination and hydration revealed by a K+ channel-Fab complex at 2.0 Å resolution. Nature 414:43–48.",
+    "doi": "10.1038/35102009",
+    "pmid": 11689936
+   }
+  },
+  "kcsa_nerve_signals": {
+   "statement": "Os sinais nervosos percorrem os neurônios principalmente graças a íons de sódio e potássio que passam por canais iônicos. Em 1998, o canal KcsA da bactéria Streptomyces lividans foi o primeiro canal iônico cuja estrutura foi vista em alta resolução.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "kcsa_nobel": {
+   "statement": "Roderick MacKinnon dividiu o Prêmio Nobel de Química de 2003 por estudos estruturais e mecanísticos dos canais iônicos, depois de determinar a estrutura de um canal de potássio em 1998.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
   }
  },
  "default_view": "side",
@@ -170,7 +249,7 @@
    "view": "side",
    "lod": 0,
    "title": "Quatro subunidades, um poro",
-   "text": "Este canal de potássio vem de uma bactéria do solo, e seu poro é muito parecido com os dos seus neurônios. Quatro cadeias idênticas, {subunit} mais escura que as {other-subunits}, inclinam-se juntas como um cone invertido em volta de um único poro, com o lado de fora da célula no alto. Em algum lugar lá dentro, o poro precisa distinguir o potássio do sódio.",
+   "text": "Este canal de potássio vem de uma bactéria do solo, e seu poro é muito parecido com os dos seus neurônios. Quatro cadeias idênticas, {subunit} mais escura que as {other-subunits}, inclinam-se juntas como um cone invertido em volta de um único poro, com o lado de fora da célula no alto. Em algum lugar lá dentro, o poro precisa distinguir o potássio do sódio, os dois íons que transmitem os sinais nervosos.",
    "predict": {
     "question": "Um íon de sódio (Na⁺) é menor que um íon de potássio (K⁺). Qual deles atravessa este canal com mais facilidade?",
     "options": [
@@ -189,21 +268,21 @@
    "view": "top",
    "lod": 0,
    "title": "Olhando pelo poro",
-   "text": "Visto de fora da célula, cada cadeia contribui com um trecho do {selectivity-filter}, e os quatro trechos se juntam no centro para formar a parte mais estreita do poro. Lá no fundo, no centro, há um {potassium|íon K⁺}."
+   "text": "Visto de fora da célula, cada cadeia contribui com um trecho do {selectivity-filter}, e os quatro trechos se juntam no centro para formar a parte mais estreita do poro. Lá no fundo, no centro, há um {potassium|íon K⁺}. Todo íon precisa passar por este anel; por isso é aqui que o canal decide o que passa."
   },
   {
    "id": "inside-the-filter",
    "view": "pore-slice",
    "lod": 0,
    "title": "Dentro do filtro",
-   "text": "Corte através do poro, sem a cadeia da frente. O {selectivity-filter} tem só 12 Å de comprimento e é revestido pelos oxigênios da cadeia principal de cada cadeia. Os {potassium|íons K⁺} passam por ele dois de cada vez, com uma molécula de água entre eles, e cada um empurra o da frente."
+   "text": "Corte através do poro, sem a cadeia da frente. O {selectivity-filter} tem só 12 Å de comprimento e é revestido pelos oxigênios da cadeia principal de cada cadeia. Os {potassium|íons K⁺} passam por ele dois de cada vez, com uma molécula de água entre eles, e cada um empurra o da frente. Esse empurrão mantém a fila andando, e por isso o filtro consegue ser ao mesmo tempo seletivo e rápido."
   },
   {
    "id": "the-gate",
    "view": "pore-slice",
    "lod": 0,
    "title": "Uma cavidade e uma comporta",
-   "text": "Abaixo do filtro, o poro se alarga numa cavidade cheia de água no meio da membrana. Na extremidade interna, as quatro hélices internas se cruzam: é a {gate}. Nesta estrutura ela está fechada, estreita demais para um íon com seu envoltório de água. Sinais abrem comportas como esta, deixando o K⁺ sair da célula."
+   "text": "Abaixo do filtro, o poro se alarga numa cavidade cheia de água no meio da membrana. Na extremidade interna, as quatro hélices internas se cruzam: é a {gate}. Nesta estrutura ela está fechada, estreita demais para um íon com seu envoltório de água. Sinais abrem comportas como esta, deixando o K⁺ sair da célula. Nos seus neurônios, essa saída de K⁺ ajuda a encerrar cada sinal e a preparar a célula para o próximo."
   }
  ]
 }

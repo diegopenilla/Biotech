@@ -9,7 +9,7 @@
  "id": "cftr",
  "number": 113,
  "title": "Canal chlorure CFTR",
- "subtitle": "Le canal chlorure dont la défaillance cause la mucoviscidose",
+ "subtitle": "Le canal qui garde le mucus de vos poumons assez humide pour être évacué",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les cellules qui tapissent vos voies respiratoires laissent sortir des ions chlorure et bicarbonate par le CFTR, ce qui garde le mucus de vos poumons assez humide pour être évacué. Quand les deux copies du gène CFTR sont défectueuses, le mucus devient trop épais et les poumons subissent infection sur infection : c’est la mucoviscidose.",
+   "facts": [
+    "cftr_mucus_disease"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Des médicaments qui visent le CFTR lui-même changent la maladie. Dans des essais cliniques, l’ivacaftor, qui stimule un canal défectueux, et une association de trois médicaments pour les personnes porteuses de ΔF508 ont amélioré la respiration et réduit de plus de moitié les poussées pulmonaires.",
+    "facts": [
+     "cftr_ivacaftor",
+     "cftr_triple_therapy"
+    ]
+   },
+   {
+    "id": "salty-sweat",
+    "text": "Les personnes atteintes de mucoviscidose ont trop de chlorure dans leur sueur : le test de la sueur aide donc à la diagnostiquer. Les nouveaux médicaments abaissent ce chlorure, signe que le CFTR fonctionne mieux.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_ivacaftor"
+    ]
+   },
+   {
+    "id": "how-common",
+    "text": "La mucoviscidose touche au moins 100 000 personnes dans le monde, et près de 90 % d’entre elles portent au moins une copie de ΔF508, le défaut montré à la fin de la visite.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_triple_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dans l’étude de 1989 qui a découvert son gène, environ 70 % des mutations de la mucoviscidose retiraient un seul et même acide aminé.",
   "fact": "cftr_delta_f508"
@@ -144,6 +177,22 @@
     "pmid": 2570460
    }
   },
+  "cftr_ivacaftor": {
+   "statement": "Chez des personnes atteintes de mucoviscidose porteuses de la mutation G551D, le potentiateur du CFTR ivacaftor a amélioré la fonction pulmonaire en deux semaines, réduit de 55 % les poussées pulmonaires et abaissé le chlorure de la sueur, une mesure de l’activité du CFTR, sur 48 semaines.",
+   "source": {
+    "citation": "Ramsey BW, Davies J, McElvaney NG, Tullis E, Bell SC, Dřevínek P, Griese M, McKone EF, Wainwright CE, Konstan MW, Moss R, Ratjen F, Sermet-Gaudelus I, Rowe SM, Dong Q, Rodriguez S, Yen K, Ordoñez C, Elborn JS (2011) A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. N Engl J Med 365:1663–1672.",
+    "doi": "10.1056/NEJMoa1105185",
+    "pmid": 22047557
+   }
+  },
+  "cftr_mucus_disease": {
+   "statement": "Le CFTR est un canal ionique des cellules épithéliales qui transporte normalement le chlorure et le bicarbonate ; les mutations de son gène altèrent l’hydratation et l’évacuation du mucus et causent la mucoviscidose, une maladie autosomique récessive avec infection et inflammation pulmonaires chroniques. Elle touche au moins 100 000 personnes dans le monde et se diagnostique par le dépistage néonatal, un taux élevé de chlorure dans la sueur ou des mutations du CFTR.",
+   "source": {
+    "citation": "Shteinberg M, Haq IJ, Polineni D, Davies JC (2021) Cystic fibrosis. Lancet 397:2195–2211.",
+    "doi": "10.1016/S0140-6736(20)32542-3",
+    "pmid": 34090606
+   }
+  },
   "cftr_r_helix": {
    "value": 1,
    "unit": "count",
@@ -153,6 +202,14 @@
     "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
     "doi": "10.1016/j.cell.2017.02.024",
     "pmid": 28340353
+   }
+  },
+  "cftr_triple_therapy": {
+   "statement": "Près de 90 % des personnes atteintes de mucoviscidose portent au moins un gène CFTR Phe508del (ΔF508) ; chez celles qui ont une telle copie et une seconde mutation à fonction minimale, l’association élexacaftor-tézacaftor-ivacaftor a amélioré la fonction pulmonaire, réduit de 63 % les poussées pulmonaires et abaissé le chlorure de la sueur par rapport au placebo.",
+   "source": {
+    "citation": "Middleton PG, Mall MA, Dřevínek P, Lands LC, McKone EF, Polineni D, Ramsey BW, Taylor-Cousar JL, Tullis E, Vermeulen F, Marigowda G, McKee CM, Moskowitz SM, Nair N, Savage J, Simard C, Tian S, Waltz D, Xuan F, Rowe SM, Jain R (2019) Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 381:1809–1819.",
+    "doi": "10.1056/NEJMoa1908639",
+    "pmid": 31697873
    }
   }
  },
@@ -181,7 +238,7 @@
    "view": "side",
    "lod": 0,
    "title": "Construit comme une pompe",
-   "text": "Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.",
+   "text": "Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure : la sortie de la cellule pour le chlorure qui garde humide le mucus des voies respiratoires. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.",
    "predict": {
     "question": "Le CFTR fixe et coupe l’ATP, comme une pompe. Que fait-il des ions chlorure ?",
     "options": [
@@ -200,21 +257,21 @@
    "view": "from-inside",
    "lod": 0,
    "title": "Deux sites de l’ATP, écartés",
-   "text": "Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane."
+   "text": "Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane. Cette pince à ATP est l’interrupteur qui ouvre et coupe le passage du chlorure."
   },
   {
    "id": "plugged",
    "view": "pore-slice",
    "lod": 0,
    "title": "Un bouchon dans le pore",
-   "text": "Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal."
+   "text": "Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal. Ainsi, le canal ne s’ouvre que lorsque des signaux à l’intérieur de la cellule le demandent."
   },
   {
    "id": "one-amino-acid",
    "view": "phe508-slice",
    "lod": 0,
    "title": "Un acide aminé en moins",
-   "text": "{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort."
+   "text": "{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort. Les médicaments les plus récents visent précisément cette protéine défectueuse."
   }
  ]
 }

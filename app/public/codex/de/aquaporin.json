@@ -9,7 +9,7 @@
  "id": "aquaporin",
  "number": 110,
  "title": "Aquaporin",
- "subtitle": "Der Wasserkanal der roten Blutkörperchen und der Nieren",
+ "subtitle": "Der Wasserkanal, der Wasser rasch durch die Membranen deiner Zellen strömen lässt",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,38 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Von selbst gelangt Wasser nur langsam durch die fettige Außenmembran einer Zelle. Deine roten Blutkörperchen und Nierenzellen brauchen es viel schneller, deshalb füllen sie ihre Membranen mit Aquaporin-1, einem Kanal, der Wasser durchlässt, anderes aber zurückhält.",
+   "facts": [
+    "aquaporin_water_channel"
+   ]
+  },
+  "points": [
+   {
+    "id": "discovery",
+    "text": "Wasserkanäle vermuteten Forscher schon Mitte des 19. Jahrhunderts, doch der erste wurde erst um 1990 gefunden: Aquaporin-1, in roten Blutkörperchen. Peter Agre erhielt dafür 2003 einen Anteil am Nobelpreis für Chemie.",
+    "facts": [
+     "aquaporin_nobel",
+     "aquaporin_water_channel"
+    ]
+   },
+   {
+    "id": "kidney-disease",
+    "text": "Ein naher Verwandter, Aquaporin-2, holt in den Sammelrohren der Niere Wasser zurück, wenn das Hormon Vasopressin es verlangt. Wer mit defektem Aquaporin-2 geboren wird, kann seinen Urin nicht konzentrieren: Das ist der nephrogene Diabetes insipidus.",
+    "facts": [
+     "aquaporin_aqp2_diabetes_insipidus"
+    ]
+   },
+   {
+    "id": "without-it",
+    "text": "Einige wenige Menschen kommen ohne funktionierendes Aquaporin-1 zur Welt. Ihre roten Blutkörperchen lassen Wasser nur langsam durch, doch sie wirkten gesund, und so fragten sich Forscher, wie sehr der Körper es wirklich braucht.",
+    "facts": [
+     "aquaporin_null_humans"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Deine Nieren filtern jeden Tag etwa 170 Liter Flüssigkeit aus deinem Blut. Aquaporin-1 hilft, etwa 70 % dieses Wassers zurückzuholen.",
   "fact": "aquaporin_kidney_water"
@@ -142,11 +173,42 @@
   }
  ],
  "facts": {
+  "aquaporin_aqp2_diabetes_insipidus": {
+   "statement": "Das Hormon Vasopressin konzentriert den Urin, indem es die Niere Aquaporin-2-Wasserkanäle in ihre Sammelrohre einbauen lässt; ein Patient mit nephrogenem Diabetes insipidus, dessen Nieren den Urin nicht konzentrieren können, trug zwei defekte Kopien des Aquaporin-2-Gens.",
+   "source": {
+    "citation": "Deen PM, Verdijk MA, Knoers NV, Wieringa B, Monnens LA, van Os CH, van Oost BA (1994) Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration of urine. Science 264:92–95.",
+    "doi": "10.1126/science.8140421",
+    "pmid": 8140421
+   }
+  },
   "aquaporin_kidney_water": {
    "statement": "Die Nieren filtern alle 24 Stunden etwa 170 Liter Primärharn aus dem Blut; im ersten Abschnitt der Nierentubuli gelangen etwa 70 % seines Wassers über Aquaporin-1 zurück ins Blut.",
    "source": {
     "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
     "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "aquaporin_nobel": {
+   "statement": "Wasserkanäle in Zellmembranen wurden schon Mitte des 19. Jahrhunderts vermutet, doch der erste wurde erst identifiziert, nachdem Peter Agre 1988 Aquaporin isoliert hatte; er erhielt 2003 einen Anteil am Nobelpreis für Chemie für die Entdeckung der Wasserkanäle.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
+  },
+  "aquaporin_null_humans": {
+   "statement": "Drei seltene Menschen ohne funktionierendes Aquaporin-1 hatten rote Blutkörperchen, die Wasser nur langsam durchließen, doch keiner von ihnen zeigte eine erkennbare Krankheit; das warf die Frage auf, wie sehr der Körper darauf angewiesen ist.",
+   "source": {
+    "citation": "Preston GM, Smith BL, Zeidel ML, Moulds JJ, Agre P (1994) Mutations in aquaporin-1 in phenotypically normal humans without functional CHIP water channels. Science 265:1585–1587.",
+    "doi": "10.1126/science.7521540",
+    "pmid": 7521540
+   }
+  },
+  "aquaporin_water_channel": {
+   "statement": "Wasser durchquert die Membranen roter Blutkörperchen und der Nierenkanälchen rasch durch wasserselektive Kanäle; Froscheizellen, die das Protein CHIP28 roter Blutkörperchen erhielten, heute Aquaporin-1 genannt, nahmen viel schneller Wasser auf: Es ist also ein Wasserkanal.",
+   "source": {
+    "citation": "Preston GM, Carroll TP, Guggino WB, Agre P (1992) Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein. Science 256:385–387.",
+    "doi": "10.1126/science.256.5055.385",
+    "pmid": 1373524
    }
   }
  },
@@ -171,28 +233,28 @@
    "view": "side",
    "lod": 0,
    "title": "Vier Ketten in der Membran",
-   "text": "Aquaporin-1 durchquert die Membran roter Blutkörperchen und der Nierenzellen, die Außenseite der Zelle oben. Vier gleiche Ketten stehen Seite an Seite: {subunit|Eine Untereinheit} ist dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}. Beide Enden jeder Kette, die {tails}, bleiben in der Zelle."
+   "text": "Aquaporin-1 durchquert die Membran roter Blutkörperchen und der Nierenzellen, die Außenseite der Zelle oben. Vier gleiche Ketten stehen Seite an Seite: {subunit|Eine Untereinheit} ist dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}. Beide Enden jeder Kette, die {tails}, bleiben in der Zelle. So quer durch die Membran gespannt, bietet es dem Wasser einen Weg durch die Fettschicht."
   },
   {
    "id": "four-pores",
    "view": "four-pores",
    "lod": 0,
    "title": "Vier Poren, nicht eine",
-   "text": "Durch die Membranmitte geschnitten und von außerhalb der Zelle gesehen: Jede Kette hat ihre eigene enge Pore, ausgekleidet dort, wo sich ihre beiden {npa-motifs} treffen. Jede Kette ist ein vollständiger Wasserkanal; ein Aquaporin besteht also aus vier Kanälen nebeneinander."
+   "text": "Durch die Membranmitte geschnitten und von außerhalb der Zelle gesehen: Jede Kette hat ihre eigene enge Pore, ausgekleidet dort, wo sich ihre beiden {npa-motifs} treffen. Jede Kette ist ein vollständiger Wasserkanal; ein Aquaporin besteht also aus vier Kanälen nebeneinander, viermal so viele Wege für Wasser auf demselben Stück Membran."
   },
   {
    "id": "single-file",
    "view": "pore-slice",
    "lod": 0,
    "title": "Im Gänsemarsch",
-   "text": "Längs durch zwei der Poren geschnitten. Jede verengt sich am {selectivity-filter} auf etwa 3 Å, kaum weiter als ein Wassermolekül, und so zieht das Wasser im Gänsemarsch hindurch. Weiter innen treffen sich die {npa-motifs} in der Mitte der Membran. Dieser enge, sorgfältig ausgekleidete Weg lässt Wasser durch, aber keine Ionen, nicht einmal Protonen (H⁺)."
+   "text": "Längs durch zwei der Poren geschnitten. Jede verengt sich am {selectivity-filter} auf etwa 3 Å, kaum weiter als ein Wassermolekül, und so zieht das Wasser im Gänsemarsch hindurch. Weiter innen treffen sich die {npa-motifs} in der Mitte der Membran. Dieser enge, sorgfältig ausgekleidete Weg lässt Wasser durch, aber keine Ionen, nicht einmal Protonen (H⁺). Dass Protonen draußen bleiben, ist wichtig: Zellen speichern Energie im Protonenunterschied zwischen den beiden Seiten ihrer Membranen."
   },
   {
    "id": "why-a-channel",
    "view": "side",
    "lod": 0,
    "title": "Wozu ein Wasserkanal?",
-   "text": "Wassermoleküle können von selbst durch eine reine Lipiddoppelschicht schlüpfen. Warum füllen rote Blutkörperchen und Nierenzellen ihre Membranen dann mit Aquaporin-1, mit einer Pore in jeder {subunit|Untereinheit}?",
+   "text": "Wassermoleküle können von selbst durch eine reine Lipiddoppelschicht schlüpfen. Warum füllen rote Blutkörperchen und Nierenzellen, die viel Wasser bewegen müssen, ihre Membranen dann mit Aquaporin-1, mit einer Pore in jeder {subunit|Untereinheit}?",
    "predict": {
     "question": "Wasser kann von selbst langsam durch eine reine Lipiddoppelschicht gelangen. Was ändert Aquaporin daran?",
     "options": [

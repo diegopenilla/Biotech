@@ -9,7 +9,7 @@
  "id": "aquaporin",
  "number": 110,
  "title": "Aquaporina",
- "subtitle": "O canal de água das hemácias e dos rins",
+ "subtitle": "O canal de água que deixa a água atravessar depressa as membranas das suas células",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,38 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Sozinha, a água atravessa só devagar a membrana gordurosa que envolve uma célula. Suas hemácias e as células dos seus rins precisam que ela se mova muito mais rápido, por isso enchem suas membranas de aquaporina-1, um canal que deixa passar a água, mas barra outras substâncias.",
+   "facts": [
+    "aquaporin_water_channel"
+   ]
+  },
+  "points": [
+   {
+    "id": "discovery",
+    "text": "Os cientistas suspeitavam da existência de canais de água desde meados do século XIX, mas o primeiro só foi encontrado por volta de 1990: a aquaporina-1, nas hemácias. Peter Agre dividiu o Prêmio Nobel de Química de 2003 por essa descoberta.",
+    "facts": [
+     "aquaporin_nobel",
+     "aquaporin_water_channel"
+    ]
+   },
+   {
+    "id": "kidney-disease",
+    "text": "Uma parente próxima, a aquaporina-2, recupera água nos ductos coletores do rim quando o hormônio vasopressina pede. Pessoas que nascem com a aquaporina-2 defeituosa não conseguem concentrar a urina: é o diabetes insípido nefrogênico.",
+    "facts": [
+     "aquaporin_aqp2_diabetes_insipidus"
+    ]
+   },
+   {
+    "id": "without-it",
+    "text": "Algumas poucas pessoas nascem sem aquaporina-1 funcional. Suas hemácias deixam a água passar devagar, mas elas pareciam saudáveis, o que fez os cientistas se perguntarem quanto o corpo realmente precisa dela.",
+    "facts": [
+     "aquaporin_null_humans"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Seus rins filtram cerca de 170 litros de líquido do seu sangue todos os dias. A aquaporina-1 ajuda a devolver cerca de 70% dessa água.",
   "fact": "aquaporin_kidney_water"
@@ -142,11 +173,42 @@
   }
  ],
  "facts": {
+  "aquaporin_aqp2_diabetes_insipidus": {
+   "statement": "O hormônio vasopressina concentra a urina fazendo o rim inserir canais de água de aquaporina-2 nos seus ductos coletores; um paciente com diabetes insípido nefrogênico, cujos rins não conseguem concentrar a urina, tinha duas cópias defeituosas do gene da aquaporina-2.",
+   "source": {
+    "citation": "Deen PM, Verdijk MA, Knoers NV, Wieringa B, Monnens LA, van Os CH, van Oost BA (1994) Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration of urine. Science 264:92–95.",
+    "doi": "10.1126/science.8140421",
+    "pmid": 8140421
+   }
+  },
   "aquaporin_kidney_water": {
    "statement": "Os rins filtram cerca de 170 litros de urina primária do sangue a cada 24 horas; no primeiro trecho dos túbulos renais, cerca de 70% da sua água volta ao sangue pela aquaporina-1.",
    "source": {
     "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
     "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "aquaporin_nobel": {
+   "statement": "Já em meados do século XIX se suspeitava de canais de água nas membranas celulares, mas o primeiro só foi identificado depois que Peter Agre isolou a aquaporina em 1988; ele dividiu o Prêmio Nobel de Química de 2003 pela descoberta dos canais de água.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
+  },
+  "aquaporin_null_humans": {
+   "statement": "Três pessoas raras sem aquaporina-1 funcional tinham hemácias que deixavam a água passar devagar, mas nenhuma apresentava doença aparente, o que levantou dúvidas sobre o quanto o corpo depende dela.",
+   "source": {
+    "citation": "Preston GM, Smith BL, Zeidel ML, Moulds JJ, Agre P (1994) Mutations in aquaporin-1 in phenotypically normal humans without functional CHIP water channels. Science 265:1585–1587.",
+    "doi": "10.1126/science.7521540",
+    "pmid": 7521540
+   }
+  },
+  "aquaporin_water_channel": {
+   "statement": "A água atravessa rapidamente as membranas das hemácias e dos túbulos renais por canais seletivos para a água; oócitos de rã que receberam a proteína CHIP28 das hemácias, hoje chamada aquaporina-1, absorviam água muito mais depressa; portanto, ela é um canal de água.",
+   "source": {
+    "citation": "Preston GM, Carroll TP, Guggino WB, Agre P (1992) Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein. Science 256:385–387.",
+    "doi": "10.1126/science.256.5055.385",
+    "pmid": 1373524
    }
   }
  },
@@ -171,28 +233,28 @@
    "view": "side",
    "lod": 0,
    "title": "Quatro cadeias na membrana",
-   "text": "A aquaporina-1 atravessa a membrana das hemácias e das células do rim, com o lado de fora da célula no alto. Quatro cadeias idênticas ficam lado a lado: {subunit} aparece mais escura que as {other-subunits}. As duas extremidades de cada cadeia, as {tails}, ficam dentro da célula."
+   "text": "A aquaporina-1 atravessa a membrana das hemácias e das células do rim, com o lado de fora da célula no alto. Quatro cadeias idênticas ficam lado a lado: {subunit} aparece mais escura que as {other-subunits}. As duas extremidades de cada cadeia, as {tails}, ficam dentro da célula. Atravessando a membrana assim, ela abre para a água um caminho pela camada gordurosa."
   },
   {
    "id": "four-pores",
    "view": "four-pores",
    "lod": 0,
    "title": "Quatro poros, não um",
-   "text": "Cortada no meio da membrana e vista de fora da célula: cada cadeia tem seu próprio poro estreito, revestido onde seus dois {npa-motifs} se encontram. Cada cadeia é um canal de água completo; assim, uma aquaporina são quatro canais lado a lado."
+   "text": "Cortada no meio da membrana e vista de fora da célula: cada cadeia tem seu próprio poro estreito, revestido onde seus dois {npa-motifs} se encontram. Cada cadeia é um canal de água completo; assim, uma aquaporina são quatro canais lado a lado: quatro vezes mais caminhos para a água no mesmo pedaço de membrana."
   },
   {
    "id": "single-file",
    "view": "pore-slice",
    "lod": 0,
    "title": "Em fila indiana",
-   "text": "Corte ao longo de dois dos poros. Cada um se estreita no {selectivity-filter} até cerca de 3 Å, pouco mais largo que uma molécula de água, e por isso a água passa em fila indiana. Mais para dentro, os {npa-motifs} se encontram no meio da membrana. Esse caminho estreito e bem revestido deixa a água passar, mas não os íons, nem mesmo os prótons (H⁺)."
+   "text": "Corte ao longo de dois dos poros. Cada um se estreita no {selectivity-filter} até cerca de 3 Å, pouco mais largo que uma molécula de água, e por isso a água passa em fila indiana. Mais para dentro, os {npa-motifs} se encontram no meio da membrana. Esse caminho estreito e bem revestido deixa a água passar, mas não os íons, nem mesmo os prótons (H⁺). Barrar os prótons é importante: as células armazenam energia na diferença de prótons entre os dois lados de suas membranas."
   },
   {
    "id": "why-a-channel",
    "view": "side",
    "lod": 0,
    "title": "Por que um canal de água?",
-   "text": "Moléculas de água conseguem atravessar sozinhas uma bicamada lipídica pura. Então por que as hemácias e as células do rim enchem suas membranas de aquaporina-1, com um poro em cada {subunit|subunidade}?",
+   "text": "Moléculas de água conseguem atravessar sozinhas uma bicamada lipídica pura. Então por que as hemácias e as células do rim, que precisam mover muita água, enchem suas membranas de aquaporina-1, com um poro em cada {subunit|subunidade}?",
    "predict": {
     "question": "A água consegue atravessar devagar, sozinha, uma bicamada lipídica pura. O que a aquaporina muda?",
     "options": [

@@ -1,8 +1,8 @@
 title: Bomba sodio-potasio
-subtitle: La bomba impulsada por ATP que saca sodio de las células y mete potasio
+subtitle: La bomba que mantiene el sodio fuera de tus células y el potasio dentro
 habitat: Membrana externa (plasmática) de las células animales
 wonder:
-  text: En reposo, tu cuerpo gasta en esta bomba cerca de un tercio de todo el ATP que fabrica.
+  text: En reposo, entre una quinta y una cuarta parte de todo el ATP que fabrica tu cuerpo se va en esta bomba.
 variants:
   pig:
     label: Riñón de cerdo
@@ -55,7 +55,7 @@ stats:
 tour:
   many-parts:
     title: Una máquina, muchas piezas
-    text: 'La bomba sodio-potasio está en la membrana externa de las células animales, con el exterior de la célula arriba. Su gran subunidad α atraviesa la membrana con su {membrane-domain} y cuelga tres dominios hacia el interior de la célula: el {nucleotide-domain}, el {phosphorylation-domain} y el {actuator-domain}. La pequeña {beta} y la {gamma} se sitúan junto a sus hélices de membrana.'
+    text: 'La bomba sodio-potasio está en la membrana externa de las células animales, con el exterior de la célula arriba. Su gran subunidad α atraviesa la membrana con su {membrane-domain} y cuelga tres dominios hacia el interior de la célula: el {nucleotide-domain}, el {phosphorylation-domain} y el {actuator-domain}. La pequeña {beta} y la {gamma} se sitúan junto a sus hélices de membrana. Las partes de dentro de la célula se ocupan del ATP; el dominio de membrana mueve los iones.'
     predict:
       question: Un canal abierto comunica los dos lados de la membrana a la vez. ¿Y una bomba?
       options:
@@ -66,7 +66,17 @@ tour:
       reveal: Nunca a los dos a la vez. Una bomba tiene dos compuertas, y una siempre se cierra antes de que se abra la otra. Si las dos se abrieran juntas, los iones volverían a favor de sus gradientes y el trabajo de la bomba se perdería. En esta estructura las dos compuertas están cerradas, con dos sustitutos del K⁺ encerrados dentro.
   locked-in:
     title: Dos iones, encerrados
-    text: 'Corte por los sitios de los iones, en el centro de la membrana. Dos {potassium-sites|iones Rb⁺}, en lugar del K⁺, quedan sujetos entre las hélices de membrana con las dos compuertas cerradas: no hay ningún camino abierto hacia ningún lado. Este estado atrapado llega entre recoger el K⁺ fuera de la célula y soltarlo dentro.'
+    text: 'Corte por los sitios de los iones, en el centro de la membrana. Dos {potassium-sites|iones Rb⁺}, en lugar del K⁺, quedan sujetos entre las hélices de membrana con las dos compuertas cerradas: no hay ningún camino abierto hacia ningún lado. Este estado atrapado llega entre recoger el K⁺ fuera de la célula y soltarlo dentro. Sujetar los iones con las dos compuertas cerradas evita que se escapen de vuelta mientras la bomba cambia de forma.'
   three-out-two-in:
     title: Tres fuera, dos dentro
-    text: Cada ciclo gasta un ATP. El {nucleotide-domain} lo une, y su último fosfato pasa a un aspartato del {phosphorylation-domain}, donde en esta estructura hay un {phosphate-site}. La bomba cambia de forma, saca 3 Na⁺ y mete 2 K⁺, ambos en contra de sus gradientes, y el {actuator-domain} retira el fosfato para empezar de nuevo.
+    text: Cada ciclo gasta un ATP. El {nucleotide-domain} lo une, y su último fosfato pasa a un aspartato del {phosphorylation-domain}, donde en esta estructura hay un {phosphate-site}. La bomba cambia de forma, saca 3 Na⁺ y mete 2 K⁺, ambos en contra de sus gradientes, y el {actuator-domain} retira el fosfato para empezar de nuevo. Ciclo tras ciclo, así se construyen las diferencias de sodio y potasio que luego aprovechan los canales de la célula.
+why:
+  lead:
+    text: 'Cada una de tus células mantiene el sodio sobre todo fuera y el potasio dentro. Esta bomba crea esa diferencia: por cada ATP que gasta, saca tres iones de sodio y mete dos de potasio. Luego las células usan los dos gradientes para absorber azúcares y aminoácidos y, en los nervios, para disparar señales.'
+  points:
+    brain:
+      text: Cada señal nerviosa gasta un poco los gradientes, y la bomba los vuelve a levantar. En la sustancia gris del cerebro, se calcula que tres cuartas partes de la energía se van en estas bombas.
+    swelling:
+      text: Las células están llenas de moléculas que atraen agua. Al mantener el sodio fuera, la bomba impide que se hinchen de agua, un equilibrio que se explicó por primera vez en 1960.
+    foxglove:
+      text: La dedalera produce fármacos para el corazón, los digitálicos, que bloquean esta bomba; uno de ellos, la digoxina, aún se usa. Llevan siglos tratando enfermedades del corazón, aunque todavía se discute cómo ayudan exactamente.

@@ -5,7 +5,34 @@
 
 id: aquaporin
 title: "Aquaporin"
-subtitle: "The water channel of red blood cells and kidneys"
+subtitle: "The water channel that lets water rush through the membranes of your cells"
+why:
+  lead:
+    text: >-
+      Water crosses a cell's fatty outer membrane only slowly on its own. Your red
+      blood cells and kidney cells need it to move much faster, so they fill their
+      membranes with aquaporin-1, a channel that lets water through but keeps other
+      things out.
+    facts: [aquaporin_water_channel]
+  points:
+    - id: discovery
+      text: >-
+        Scientists suspected water channels in the mid-1800s, but the first one was
+        found only around 1990: aquaporin-1, in red blood cells. Peter Agre shared
+        the 2003 Nobel Prize in Chemistry for finding it.
+      facts: [aquaporin_nobel, aquaporin_water_channel]
+    - id: kidney-disease
+      text: >-
+        A close relative, aquaporin-2, saves water in the kidney's collecting ducts
+        when the hormone vasopressin calls for it. People born with a broken
+        aquaporin-2 cannot concentrate their urine: nephrogenic diabetes insipidus.
+      facts: [aquaporin_aqp2_diabetes_insipidus]
+    - id: without-it
+      text: >-
+        A few people are born with no working aquaporin-1. Their red blood cells
+        let water through slowly, yet they seemed healthy, which made scientists
+        ask how much the body really needs it.
+      facts: [aquaporin_null_humans]
 types: [membrane, transport]
 wonder:
   text: "Your kidneys filter about 170 litres of fluid from your blood every day. Aquaporin-1 helps bring about 70% of that water back."
@@ -41,7 +68,8 @@ tour:
       Aquaporin-1 crosses the membrane of red blood cells and kidney cells, with the
       outside of the cell at the top. Four identical chains stand side by side:
       {subunit} is drawn darker than the {other-subunits}. Both ends of each chain,
-      the {tails}, stay inside the cell.
+      the {tails}, stay inside the cell. Spanning the membrane like this, it gives
+      water a way across the fatty layer.
   - id: four-pores
     view: four-pores
     lod: 0
@@ -49,7 +77,8 @@ tour:
     text: >-
       Sliced through the middle of the membrane and seen from outside the cell: each
       chain has its own narrow pore, lined where its two {npa-motifs} meet. Every
-      chain is a complete water channel, so one aquaporin is four channels side by side.
+      chain is a complete water channel, so one aquaporin is four channels side by side,
+      four times the paths for water in the same patch of membrane.
   - id: single-file
     view: pore-slice
     lod: 0
@@ -59,13 +88,15 @@ tour:
       about 3 Å, barely wider than a water molecule, so water crosses in single file.
       Deeper in, the {npa-motifs} meet in the middle of the membrane. This narrow,
       carefully lined path lets water through, but not ions, not even protons (H⁺).
+      Keeping protons out matters: cells store energy in the difference in protons
+      across their membranes.
   - id: why-a-channel
     view: side
     lod: 0
     title: "Why a water channel?"
     text: >-
       Water molecules can slip through a bare lipid bilayer on their own. So why do
-      red blood cells and kidney cells fill their membranes with aquaporin-1, a pore
+      red blood cells and kidney cells, which must move large amounts of water, fill their membranes with aquaporin-1, a pore
       in every {subunit|subunit}?
     predict:
       question: "Water can slowly cross a bare lipid bilayer by itself. What does aquaporin change?"

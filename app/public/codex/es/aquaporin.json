@@ -9,7 +9,7 @@
  "id": "aquaporin",
  "number": 110,
  "title": "Acuaporina",
- "subtitle": "El canal de agua de los glóbulos rojos y los riñones",
+ "subtitle": "El canal de agua que deja pasar el agua a toda velocidad por las membranas de tus células",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,38 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Por sí sola, el agua cruza despacio la membrana grasa que envuelve una célula. Tus glóbulos rojos y las células de tus riñones necesitan que se mueva mucho más rápido, así que llenan sus membranas de acuaporina-1, un canal que deja pasar el agua pero no otras sustancias.",
+   "facts": [
+    "aquaporin_water_channel"
+   ]
+  },
+  "points": [
+   {
+    "id": "discovery",
+    "text": "Los científicos sospechaban que existían canales de agua desde mediados del siglo XIX, pero el primero no se encontró hasta alrededor de 1990: la acuaporina-1, en los glóbulos rojos. Peter Agre compartió el Premio Nobel de Química de 2003 por descubrirla.",
+    "facts": [
+     "aquaporin_nobel",
+     "aquaporin_water_channel"
+    ]
+   },
+   {
+    "id": "kidney-disease",
+    "text": "Una pariente cercana, la acuaporina-2, recupera agua en los túbulos colectores del riñón cuando la hormona vasopresina lo pide. Las personas que nacen con la acuaporina-2 defectuosa no pueden concentrar la orina: es la diabetes insípida nefrogénica.",
+    "facts": [
+     "aquaporin_aqp2_diabetes_insipidus"
+    ]
+   },
+   {
+    "id": "without-it",
+    "text": "Unas pocas personas nacen sin acuaporina-1 que funcione. Sus glóbulos rojos dejan pasar el agua despacio, pero parecían sanas, y eso llevó a los científicos a preguntarse cuánto la necesita en realidad el cuerpo.",
+    "facts": [
+     "aquaporin_null_humans"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Tus riñones filtran unos 170 litros de líquido de tu sangre cada día. La acuaporina-1 ayuda a devolver cerca del 70 % de esa agua.",
   "fact": "aquaporin_kidney_water"
@@ -142,11 +173,42 @@
   }
  ],
  "facts": {
+  "aquaporin_aqp2_diabetes_insipidus": {
+   "statement": "La hormona vasopresina concentra la orina haciendo que el riñón inserte canales de agua de acuaporina-2 en sus túbulos colectores; un paciente con diabetes insípida nefrogénica, cuyos riñones no pueden concentrar la orina, tenía dos copias defectuosas del gen de la acuaporina-2.",
+   "source": {
+    "citation": "Deen PM, Verdijk MA, Knoers NV, Wieringa B, Monnens LA, van Os CH, van Oost BA (1994) Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration of urine. Science 264:92–95.",
+    "doi": "10.1126/science.8140421",
+    "pmid": 8140421
+   }
+  },
   "aquaporin_kidney_water": {
    "statement": "Los riñones filtran unos 170 litros de orina primaria de la sangre cada 24 horas; en el primer tramo de los túbulos renales, cerca del 70 % de su agua vuelve a la sangre a través de la acuaporina-1.",
    "source": {
     "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
     "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "aquaporin_nobel": {
+   "statement": "Ya a mediados del siglo XIX se sospechaba que había canales de agua en las membranas celulares, pero el primero no se identificó hasta que Peter Agre aisló la acuaporina en 1988; compartió el Premio Nobel de Química de 2003 por el descubrimiento de los canales de agua.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
+  },
+  "aquaporin_null_humans": {
+   "statement": "Tres personas excepcionales sin acuaporina-1 funcional tenían glóbulos rojos que dejaban pasar el agua despacio, pero ninguna mostraba una enfermedad aparente, lo que planteó dudas sobre cuánto depende de ella el cuerpo.",
+   "source": {
+    "citation": "Preston GM, Smith BL, Zeidel ML, Moulds JJ, Agre P (1994) Mutations in aquaporin-1 in phenotypically normal humans without functional CHIP water channels. Science 265:1585–1587.",
+    "doi": "10.1126/science.7521540",
+    "pmid": 7521540
+   }
+  },
+  "aquaporin_water_channel": {
+   "statement": "El agua cruza rápidamente las membranas de los glóbulos rojos y de los túbulos renales por canales selectivos para el agua; los ovocitos de rana que recibieron la proteína de glóbulo rojo CHIP28, hoy llamada acuaporina-1, absorbían agua mucho más deprisa, así que es un canal de agua.",
+   "source": {
+    "citation": "Preston GM, Carroll TP, Guggino WB, Agre P (1992) Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein. Science 256:385–387.",
+    "doi": "10.1126/science.256.5055.385",
+    "pmid": 1373524
    }
   }
  },
@@ -171,28 +233,28 @@
    "view": "side",
    "lod": 0,
    "title": "Cuatro cadenas en la membrana",
-   "text": "La acuaporina-1 atraviesa la membrana de los glóbulos rojos y de las células del riñón, con el exterior de la célula arriba. Cuatro cadenas idénticas se alinean lado a lado: {subunit} se dibuja más oscura que las {other-subunits}. Los dos extremos de cada cadena, las {tails}, quedan dentro de la célula."
+   "text": "La acuaporina-1 atraviesa la membrana de los glóbulos rojos y de las células del riñón, con el exterior de la célula arriba. Cuatro cadenas idénticas se alinean lado a lado: {subunit} se dibuja más oscura que las {other-subunits}. Los dos extremos de cada cadena, las {tails}, quedan dentro de la célula. Al atravesar así la membrana, le abre al agua un camino a través de la capa grasa."
   },
   {
    "id": "four-pores",
    "view": "four-pores",
    "lod": 0,
    "title": "Cuatro poros, no uno",
-   "text": "Cortada por la mitad de la membrana y vista desde fuera de la célula: cada cadena tiene su propio poro estrecho, revestido donde se encuentran sus dos {npa-motifs}. Cada cadena es un canal de agua completo, así que una acuaporina son cuatro canales lado a lado."
+   "text": "Cortada por la mitad de la membrana y vista desde fuera de la célula: cada cadena tiene su propio poro estrecho, revestido donde se encuentran sus dos {npa-motifs}. Cada cadena es un canal de agua completo, así que una acuaporina son cuatro canales lado a lado: cuatro veces más caminos para el agua en el mismo trozo de membrana."
   },
   {
    "id": "single-file",
    "view": "pore-slice",
    "lod": 0,
    "title": "En fila india",
-   "text": "Corte a lo largo de dos de los poros. Cada uno se estrecha en el {selectivity-filter} hasta unos 3 Å, apenas más ancho que una molécula de agua, así que el agua pasa en fila india. Más adentro, los {npa-motifs} se encuentran en el centro de la membrana. Este camino estrecho y bien revestido deja pasar el agua, pero no los iones, ni siquiera los protones (H⁺)."
+   "text": "Corte a lo largo de dos de los poros. Cada uno se estrecha en el {selectivity-filter} hasta unos 3 Å, apenas más ancho que una molécula de agua, así que el agua pasa en fila india. Más adentro, los {npa-motifs} se encuentran en el centro de la membrana. Este camino estrecho y bien revestido deja pasar el agua, pero no los iones, ni siquiera los protones (H⁺). Dejar fuera los protones importa: las células guardan energía en la diferencia de protones a ambos lados de sus membranas."
   },
   {
    "id": "why-a-channel",
    "view": "side",
    "lod": 0,
    "title": "¿Por qué un canal de agua?",
-   "text": "Las moléculas de agua pueden atravesar por sí solas una bicapa lipídica desnuda. Entonces, ¿por qué los glóbulos rojos y las células del riñón llenan sus membranas de acuaporina-1, con un poro en cada {subunit|subunidad}?",
+   "text": "Las moléculas de agua pueden atravesar por sí solas una bicapa lipídica desnuda. Entonces, ¿por qué los glóbulos rojos y las células del riñón, que tienen que mover mucha agua, llenan sus membranas de acuaporina-1, con un poro en cada {subunit|subunidad}?",
    "predict": {
     "question": "El agua puede atravesar lentamente por sí sola una bicapa lipídica desnuda. ¿Qué cambia la acuaporina?",
     "options": [

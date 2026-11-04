@@ -9,7 +9,7 @@
  "id": "potassium-channel",
  "number": 111,
  "title": "Canal potassique",
- "subtitle": "Un pore qui laisse passer les ions potassium, mais pas le sodium",
+ "subtitle": "Un pore à potassium bactérien bâti comme ceux qui transmettent vos signaux nerveux",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Chaque signal nerveux est porté surtout par des ions sodium et potassium qui traversent des canaux de la membrane des neurones. Ce canal vient de Streptomyces lividans, une bactérie du sol, mais son pore est bâti comme les canaux potassiques de votre corps. En 1998, il est devenu le premier canal ionique vu dans le détail de ses atomes.",
+   "facts": [
+    "kcsa_nerve_signals",
+    "kcsa_k_not_na"
+   ]
+  },
+  "points": [
+   {
+    "id": "potassium-not-sodium",
+    "text": "Les ions sodium sont plus petits que les ions potassium, et pourtant ce pore laisse le sodium dehors. Ses atomes d’oxygène se placent là où l’eau entourerait un ion potassium : le potassium s’y glisse, le sodium n’y trouve pas sa place.",
+    "facts": [
+     "kcsa_k_not_na",
+     "kcsa_mimics_water"
+    ]
+   },
+   {
+    "id": "heartbeat",
+    "text": "Votre cœur a lui aussi besoin de canaux potassiques. Des défauts de l’un d’eux, HERG, causent un trouble héréditaire du rythme cardiaque qui peut tuer subitement. Beaucoup de médicaments courants le bloquent par accident, un obstacle majeur pour mettre au point de nouveaux médicaments sûrs.",
+    "facts": [
+     "kcsa_herg_long_qt",
+     "kcsa_herg_drugs"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roderick MacKinnon, qui a résolu cette structure, a partagé le prix Nobel de chimie 2003 pour avoir montré comment fonctionnent les canaux ioniques.",
+    "facts": [
+     "kcsa_nobel"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Son filtre sort un ion K⁺ de l’eau, le fait passer et le rend à l’eau en une dizaine de nanosecondes.",
   "fact": "kcsa_conduction_time"
@@ -147,6 +180,52 @@
     "doi": "10.1126/science.280.5360.69",
     "pmid": 9525859
    }
+  },
+  "kcsa_herg_drugs": {
+   "statement": "Le syndrome du QT long est plus souvent acquis qu’héréditaire, le plus souvent parce que des médicaments courants bloquent les canaux potassiques HERG du cœur ; cet effet indésirable est un obstacle majeur au développement de nouveaux médicaments sûrs.",
+   "source": {
+    "citation": "Mitcheson JS, Chen J, Lin M, Culberson C, Sanguinetti MC (2000) A structural basis for drug-induced long QT syndrome. Proc Natl Acad Sci U S A 97:12329–12333.",
+    "doi": "10.1073/pnas.210244497",
+    "pmid": 11005845
+   }
+  },
+  "kcsa_herg_long_qt": {
+   "statement": "Des mutations de HERG, un gène de canal potassique fortement exprimé dans le cœur, causent une forme de syndrome du QT long héréditaire, un trouble du rythme cardiaque qui peut provoquer une mort subite.",
+   "source": {
+    "citation": "Curran ME, Splawski I, Timothy KW, Vincent GM, Green ED, Keating MT (1995) A molecular basis for cardiac arrhythmia: HERG mutations cause long QT syndrome. Cell 80:795–803.",
+    "doi": "10.1016/0092-8674(95)90358-5",
+    "pmid": 7889573
+   }
+  },
+  "kcsa_k_not_na": {
+   "statement": "La structure qui l’entoure maintient le filtre de sélectivité de KcsA ouvert à une largeur qui fixe les ions K⁺ mais pas les ions Na⁺, plus petits ; la séquence de KcsA ressemble à celle de tous les canaux K⁺ connus, surtout dans le pore.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  },
+  "kcsa_mimics_water": {
+   "statement": "Les atomes d’oxygène des carbonyles du filtre de sélectivité de KcsA entourent chaque site de fixation du K⁺ presque selon la même disposition que les molécules d’eau autour d’un ion K⁺ en solution, comme pour imiter son eau.",
+   "source": {
+    "citation": "Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R (2001) Chemistry of ion coordination and hydration revealed by a K+ channel-Fab complex at 2.0 Å resolution. Nature 414:43–48.",
+    "doi": "10.1038/35102009",
+    "pmid": 11689936
+   }
+  },
+  "kcsa_nerve_signals": {
+   "statement": "Les signaux nerveux se propagent le long des neurones surtout grâce à des ions sodium et potassium qui traversent des canaux ioniques. En 1998, le canal KcsA de la bactérie Streptomyces lividans a été le premier canal ionique dont la structure a été vue à haute résolution.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "kcsa_nobel": {
+   "statement": "Roderick MacKinnon a partagé le prix Nobel de chimie 2003 pour ses études structurales et mécanistiques des canaux ioniques, après avoir déterminé en 1998 la structure d’un canal potassique.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
   }
  },
  "default_view": "side",
@@ -170,7 +249,7 @@
    "view": "side",
    "lod": 0,
    "title": "Quatre sous-unités, un seul pore",
-   "text": "Ce canal potassique vient d’une bactérie du sol, et son pore ressemble beaucoup à ceux de vos neurones. Quatre chaînes identiques, {subunit} plus foncée que les {other-subunits}, s’inclinent ensemble comme un cône renversé autour d’un pore unique, l’extérieur de la cellule en haut. Quelque part à l’intérieur, le pore doit distinguer le potassium du sodium.",
+   "text": "Ce canal potassique vient d’une bactérie du sol, et son pore ressemble beaucoup à ceux de vos neurones. Quatre chaînes identiques, {subunit} plus foncée que les {other-subunits}, s’inclinent ensemble comme un cône renversé autour d’un pore unique, l’extérieur de la cellule en haut. Quelque part à l’intérieur, le pore doit distinguer le potassium du sodium, les deux ions qui portent les signaux nerveux.",
    "predict": {
     "question": "Un ion sodium (Na⁺) est plus petit qu’un ion potassium (K⁺). Lequel traverse ce canal le plus facilement ?",
     "options": [
@@ -189,21 +268,21 @@
    "view": "top",
    "lod": 0,
    "title": "Le regard plongé dans le pore",
-   "text": "Vu de l’extérieur de la cellule, chaque chaîne fournit un segment du {selectivity-filter}, et les quatre segments se rejoignent au centre pour former la partie la plus étroite du pore. Tout au fond, au centre, se trouve un {potassium|ion K⁺}."
+   "text": "Vu de l’extérieur de la cellule, chaque chaîne fournit un segment du {selectivity-filter}, et les quatre segments se rejoignent au centre pour former la partie la plus étroite du pore. Tout au fond, au centre, se trouve un {potassium|ion K⁺}. Chaque ion doit franchir cet anneau : c’est donc ici que le canal décide de ce qui passe."
   },
   {
    "id": "inside-the-filter",
    "view": "pore-slice",
    "lod": 0,
    "title": "Dans le filtre",
-   "text": "Coupe à travers le pore, sans la chaîne de devant. Le {selectivity-filter} ne mesure que 12 Å de long et il est tapissé par les oxygènes du squelette de chaque chaîne. Les {potassium|ions K⁺} y défilent deux par deux, séparés par une molécule d’eau, chacun poussant celui qui le précède."
+   "text": "Coupe à travers le pore, sans la chaîne de devant. Le {selectivity-filter} ne mesure que 12 Å de long et il est tapissé par les oxygènes du squelette de chaque chaîne. Les {potassium|ions K⁺} y défilent deux par deux, séparés par une molécule d’eau, chacun poussant celui qui le précède. Cette poussée fait avancer la file : le filtre peut ainsi être à la fois sélectif et rapide."
   },
   {
    "id": "the-gate",
    "view": "pore-slice",
    "lod": 0,
    "title": "Une cavité et une porte",
-   "text": "Sous le filtre, le pore s’élargit en une cavité remplie d’eau, au milieu de la membrane. À son extrémité interne, les quatre hélices internes se croisent : c’est la {gate}. Dans cette structure, elle est fermée, trop étroite pour un ion entouré de son manteau d’eau. Des signaux ouvrent des portes comme celle-ci et laissent le K⁺ sortir de la cellule."
+   "text": "Sous le filtre, le pore s’élargit en une cavité remplie d’eau, au milieu de la membrane. À son extrémité interne, les quatre hélices internes se croisent : c’est la {gate}. Dans cette structure, elle est fermée, trop étroite pour un ion entouré de son manteau d’eau. Des signaux ouvrent des portes comme celle-ci et laissent le K⁺ sortir de la cellule. Dans vos neurones, cette sortie de K⁺ aide à terminer chaque signal et à préparer la cellule pour le suivant."
   }
  ]
 }

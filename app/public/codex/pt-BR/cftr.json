@@ -9,7 +9,7 @@
  "id": "cftr",
  "number": 113,
  "title": "Canal de cloreto CFTR",
- "subtitle": "O canal de cloreto cuja falha causa a fibrose cística",
+ "subtitle": "O canal que mantém o muco dos seus pulmões úmido o bastante para ser eliminado",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "As células que revestem suas vias aéreas deixam sair íons cloreto e bicarbonato pelo CFTR, e isso mantém o muco dos seus pulmões úmido o bastante para ser eliminado. Quando as duas cópias do gene CFTR têm defeito, o muco fica espesso demais e os pulmões sofrem uma infecção atrás da outra: isso é a fibrose cística.",
+   "facts": [
+    "cftr_mucus_disease"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Remédios voltados para o próprio CFTR estão mudando a doença. Em ensaios clínicos, o ivacaftor, que estimula um canal defeituoso, e uma combinação de três medicamentos para pessoas com ΔF508 melhoraram a respiração e reduziram as crises pulmonares em mais da metade.",
+    "facts": [
+     "cftr_ivacaftor",
+     "cftr_triple_therapy"
+    ]
+   },
+   {
+    "id": "salty-sweat",
+    "text": "Pessoas com fibrose cística têm cloreto demais no suor, por isso o teste do suor ajuda a diagnosticá-la. Os novos remédios baixam esse cloreto, sinal de que o CFTR está funcionando melhor.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_ivacaftor"
+    ]
+   },
+   {
+    "id": "how-common",
+    "text": "A fibrose cística afeta pelo menos 100 mil pessoas no mundo, e quase 90% delas têm pelo menos uma cópia de ΔF508, o defeito mostrado no fim do percurso.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_triple_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "No estudo de 1989 que encontrou o seu gene, cerca de 70% das mutações da fibrose cística removiam um mesmo aminoácido.",
   "fact": "cftr_delta_f508"
@@ -144,6 +177,22 @@
     "pmid": 2570460
    }
   },
+  "cftr_ivacaftor": {
+   "statement": "Em pessoas com fibrose cística e a mutação G551D, o potencializador do CFTR ivacaftor melhorou a função pulmonar em duas semanas, reduziu em 55% as crises pulmonares e baixou o cloreto do suor, uma medida da atividade do CFTR, ao longo de 48 semanas.",
+   "source": {
+    "citation": "Ramsey BW, Davies J, McElvaney NG, Tullis E, Bell SC, Dřevínek P, Griese M, McKone EF, Wainwright CE, Konstan MW, Moss R, Ratjen F, Sermet-Gaudelus I, Rowe SM, Dong Q, Rodriguez S, Yen K, Ordoñez C, Elborn JS (2011) A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. N Engl J Med 365:1663–1672.",
+    "doi": "10.1056/NEJMoa1105185",
+    "pmid": 22047557
+   }
+  },
+  "cftr_mucus_disease": {
+   "statement": "O CFTR é um canal iônico das células epiteliais que normalmente transporta cloreto e bicarbonato; mutações no seu gene prejudicam a hidratação e a eliminação do muco e causam a fibrose cística, uma doença autossômica recessiva com infecção e inflamação pulmonares crônicas. Ela afeta pelo menos 100 mil pessoas no mundo e é diagnosticada pela triagem neonatal, pelo cloreto elevado no suor ou por mutações do CFTR.",
+   "source": {
+    "citation": "Shteinberg M, Haq IJ, Polineni D, Davies JC (2021) Cystic fibrosis. Lancet 397:2195–2211.",
+    "doi": "10.1016/S0140-6736(20)32542-3",
+    "pmid": 34090606
+   }
+  },
   "cftr_r_helix": {
    "value": 1,
    "unit": "count",
@@ -153,6 +202,14 @@
     "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
     "doi": "10.1016/j.cell.2017.02.024",
     "pmid": 28340353
+   }
+  },
+  "cftr_triple_therapy": {
+   "statement": "Quase 90% das pessoas com fibrose cística têm pelo menos um gene CFTR com Phe508del (ΔF508); naquelas com uma cópia assim e uma segunda mutação de função mínima, elexacaftor-tezacaftor-ivacaftor melhorou a função pulmonar, reduziu em 63% as crises pulmonares e baixou o cloreto do suor em comparação com o placebo.",
+   "source": {
+    "citation": "Middleton PG, Mall MA, Dřevínek P, Lands LC, McKone EF, Polineni D, Ramsey BW, Taylor-Cousar JL, Tullis E, Vermeulen F, Marigowda G, McKee CM, Moskowitz SM, Nair N, Savage J, Simard C, Tian S, Waltz D, Xuan F, Rowe SM, Jain R (2019) Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 381:1809–1819.",
+    "doi": "10.1056/NEJMoa1908639",
+    "pmid": 31697873
    }
   }
  },
@@ -181,7 +238,7 @@
    "view": "side",
    "lod": 0,
    "title": "Construído como uma bomba",
-   "text": "O CFTR fica na membrana externa das células que revestem as vias aéreas e o intestino, com o lado de fora da célula no alto. Dois domínios de membrana, o {tmd1} e o {tmd2}, formam um poro para íons cloreto. Abaixo deles ficam pendurados o {nbd1} e o {nbd2}, que ligam ATP, como nos seus parentes, os transportadores ABC: bombas que usam ATP para mover substâncias contra o gradiente.",
+   "text": "O CFTR fica na membrana externa das células que revestem as vias aéreas e o intestino, com o lado de fora da célula no alto. Dois domínios de membrana, o {tmd1} e o {tmd2}, formam um poro para íons cloreto: a saída da célula para o cloreto que mantém úmido o muco das vias aéreas. Abaixo deles ficam pendurados o {nbd1} e o {nbd2}, que ligam ATP, como nos seus parentes, os transportadores ABC: bombas que usam ATP para mover substâncias contra o gradiente.",
    "predict": {
     "question": "O CFTR liga e quebra ATP, como uma bomba. O que ele faz com os íons cloreto?",
     "options": [
@@ -200,21 +257,21 @@
    "view": "from-inside",
    "lod": 0,
    "title": "Dois sítios de ATP, separados",
-   "text": "Visto de dentro da célula. Esta estrutura não tem ATP, e o {nbd1} e o {nbd2} estão separados. Quando o ATP se liga, os dois domínios se fecham em volta dele como uma pinça, e esse movimento é transmitido para cima e abre a comporta na membrana."
+   "text": "Visto de dentro da célula. Esta estrutura não tem ATP, e o {nbd1} e o {nbd2} estão separados. Quando o ATP se liga, os dois domínios se fecham em volta dele como uma pinça, e esse movimento é transmitido para cima e abre a comporta na membrana. Essa pinça de ATP é o interruptor que liga e desliga a passagem do cloreto."
   },
   {
    "id": "plugged",
    "view": "pore-slice",
    "lod": 0,
    "title": "Uma rolha no poro",
-   "text": "Corte ao longo do poro. Sem grupos fosfato adicionados, uma hélice do {r-domain} fica na entrada interna do poro, entre o {tmd1|domínio 1} e o {tmd2|domínio 2}, e o canal continua fechado. Uma quinase (a PKA) adiciona fosfatos ao domínio R, o que libera o caminho para o ATP abrir o canal."
+   "text": "Corte ao longo do poro. Sem grupos fosfato adicionados, uma hélice do {r-domain} fica na entrada interna do poro, entre o {tmd1|domínio 1} e o {tmd2|domínio 2}, e o canal continua fechado. Uma quinase (a PKA) adiciona fosfatos ao domínio R, o que libera o caminho para o ATP abrir o canal. Assim, o canal só se abre quando sinais de dentro da célula pedem."
   },
   {
    "id": "one-amino-acid",
    "view": "phe508-slice",
    "lod": 0,
    "title": "Um aminoácido a menos",
-   "text": "A {phe508} fica na superfície do {nbd1}, onde toca uma alça do {tmd2}. Remover só este aminoácido (ΔF508) é a causa mais comum da fibrose cística: a proteína se dobra mal, e a célula destrói a maior parte dela antes que chegue à membrana, então sai pouco cloreto."
+   "text": "A {phe508} fica na superfície do {nbd1}, onde toca uma alça do {tmd2}. Remover só este aminoácido (ΔF508) é a causa mais comum da fibrose cística: a proteína se dobra mal, e a célula destrói a maior parte dela antes que chegue à membrana, então sai pouco cloreto. Os remédios mais novos miram exatamente esta proteína defeituosa."
   }
  ]
 }

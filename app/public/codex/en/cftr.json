@@ -9,7 +9,7 @@
  "id": "cftr",
  "number": 113,
  "title": "CFTR chloride channel",
- "subtitle": "The chloride channel whose failure causes cystic fibrosis",
+ "subtitle": "The channel that keeps the mucus in your lungs wet enough to clear",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "The cells lining your airways let chloride and bicarbonate ions out through CFTR, and that keeps the mucus in your lungs wet enough to be cleared away. When both copies of the CFTR gene are faulty, the mucus turns too thick and the lungs suffer infection after infection: this is cystic fibrosis.",
+   "facts": [
+    "cftr_mucus_disease"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Medicines aimed at CFTR itself are changing the disease. In trials, ivacaftor, which boosts a faulty channel, and a three-drug mix for people with ΔF508 improved breathing and cut lung flare-ups by over half.",
+    "facts": [
+     "cftr_ivacaftor",
+     "cftr_triple_therapy"
+    ]
+   },
+   {
+    "id": "salty-sweat",
+    "text": "People with cystic fibrosis have too much chloride in their sweat, so a sweat test helps diagnose it. The new medicines lower that chloride, a sign that CFTR is working better.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_ivacaftor"
+    ]
+   },
+   {
+    "id": "how-common",
+    "text": "Cystic fibrosis affects at least 100,000 people worldwide, and nearly 90% of them carry at least one copy of ΔF508, the fault shown at the end of the tour.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_triple_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "In the 1989 study that found its gene, about 70% of cystic fibrosis mutations removed the same single amino acid.",
   "fact": "cftr_delta_f508"
@@ -144,6 +177,22 @@
     "pmid": 2570460
    }
   },
+  "cftr_ivacaftor": {
+   "statement": "In people with cystic fibrosis and the G551D mutation, the CFTR potentiator ivacaftor improved lung function within two weeks, cut lung flare-ups by 55% and lowered sweat chloride, a measure of CFTR activity, over 48 weeks.",
+   "source": {
+    "citation": "Ramsey BW, Davies J, McElvaney NG, Tullis E, Bell SC, Dřevínek P, Griese M, McKone EF, Wainwright CE, Konstan MW, Moss R, Ratjen F, Sermet-Gaudelus I, Rowe SM, Dong Q, Rodriguez S, Yen K, Ordoñez C, Elborn JS (2011) A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. N Engl J Med 365:1663–1672.",
+    "doi": "10.1056/NEJMoa1105185",
+    "pmid": 22047557
+   }
+  },
+  "cftr_mucus_disease": {
+   "statement": "CFTR is an ion channel of epithelial cells that normally transports chloride and bicarbonate; mutations in its gene impair mucus hydration and clearance, causing cystic fibrosis, an autosomal recessive disease with chronic lung infection and inflammation. It affects at least 100,000 people worldwide and is diagnosed by newborn screening, raised sweat chloride or CFTR mutations.",
+   "source": {
+    "citation": "Shteinberg M, Haq IJ, Polineni D, Davies JC (2021) Cystic fibrosis. Lancet 397:2195–2211.",
+    "doi": "10.1016/S0140-6736(20)32542-3",
+    "pmid": 34090606
+   }
+  },
   "cftr_r_helix": {
    "value": 1,
    "unit": "count",
@@ -153,6 +202,14 @@
     "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
     "doi": "10.1016/j.cell.2017.02.024",
     "pmid": 28340353
+   }
+  },
+  "cftr_triple_therapy": {
+   "statement": "Nearly 90% of people with cystic fibrosis carry at least one Phe508del (ΔF508) CFTR gene; in those with one such copy and a second, minimal-function mutation, elexacaftor–tezacaftor–ivacaftor raised lung function, cut lung flare-ups by 63% and lowered sweat chloride compared with placebo.",
+   "source": {
+    "citation": "Middleton PG, Mall MA, Dřevínek P, Lands LC, McKone EF, Polineni D, Ramsey BW, Taylor-Cousar JL, Tullis E, Vermeulen F, Marigowda G, McKee CM, Moskowitz SM, Nair N, Savage J, Simard C, Tian S, Waltz D, Xuan F, Rowe SM, Jain R (2019) Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 381:1809–1819.",
+    "doi": "10.1056/NEJMoa1908639",
+    "pmid": 31697873
    }
   }
  },
@@ -181,7 +238,7 @@
    "view": "side",
    "lod": 0,
    "title": "Built like a pump",
-   "text": "CFTR sits in the outer membrane of cells lining the airways and gut, with the outside of the cell at the top. Two membrane domains, {tmd1} and {tmd2}, form a pore for chloride ions. Below them hang {nbd1} and {nbd2}, which bind ATP, as in its relatives, the ABC transporters: pumps that use ATP to move things uphill.",
+   "text": "CFTR sits in the outer membrane of cells lining the airways and gut, with the outside of the cell at the top. Two membrane domains, {tmd1} and {tmd2}, form a pore for chloride ions: the way out of the cell for the chloride that keeps airway mucus wet. Below them hang {nbd1} and {nbd2}, which bind ATP, as in its relatives, the ABC transporters: pumps that use ATP to move things uphill.",
    "predict": {
     "question": "CFTR binds and splits ATP, like a pump. What does it do with chloride ions?",
     "options": [
@@ -200,21 +257,21 @@
    "view": "from-inside",
    "lod": 0,
    "title": "Two ATP sites, apart",
-   "text": "Seen from inside the cell. This structure has no ATP, and {nbd1} and {nbd2} sit apart. When ATP binds, the two domains clamp together around it, and that motion is passed up to open the gate in the membrane."
+   "text": "Seen from inside the cell. This structure has no ATP, and {nbd1} and {nbd2} sit apart. When ATP binds, the two domains clamp together around it, and that motion is passed up to open the gate in the membrane. This ATP clamp is the switch that turns chloride flow on and off."
   },
   {
    "id": "plugged",
    "view": "pore-slice",
    "lod": 0,
    "title": "A plug in the pore",
-   "text": "Cut down through the pore. With no phosphate groups added, a helix of the {r-domain} sits in the pore's inner entrance, between {tmd1|domain 1} and {tmd2|domain 2}, and the channel stays shut. A kinase (PKA) adds phosphates to the R domain, which frees the way for ATP to open the channel."
+   "text": "Cut down through the pore. With no phosphate groups added, a helix of the {r-domain} sits in the pore's inner entrance, between {tmd1|domain 1} and {tmd2|domain 2}, and the channel stays shut. A kinase (PKA) adds phosphates to the R domain, which frees the way for ATP to open the channel. So the channel opens only when signals inside the cell call for it."
   },
   {
    "id": "one-amino-acid",
    "view": "phe508-slice",
    "lod": 0,
    "title": "One missing amino acid",
-   "text": "{phe508} sits on the surface of {nbd1}, where it touches a loop of {tmd2}. Deleting just this one amino acid (ΔF508) is the most common cause of cystic fibrosis: the protein folds badly, and the cell destroys most of it before it reaches the membrane, so too little chloride gets out."
+   "text": "{phe508} sits on the surface of {nbd1}, where it touches a loop of {tmd2}. Deleting just this one amino acid (ΔF508) is the most common cause of cystic fibrosis: the protein folds badly, and the cell destroys most of it before it reaches the membrane, so too little chloride gets out. The newest medicines are aimed at exactly this faulty protein."
   }
  ]
 }

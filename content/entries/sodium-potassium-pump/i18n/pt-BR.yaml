@@ -1,8 +1,8 @@
 title: Bomba de sódio e potássio
-subtitle: A bomba movida a ATP que tira sódio das células e põe potássio para dentro
+subtitle: A bomba que mantém o sódio fora das suas células e o potássio dentro
 habitat: Membrana externa (plasmática) das células animais
 wonder:
-  text: Em repouso, seu corpo gasta com esta bomba cerca de um terço de todo o ATP que produz.
+  text: Em repouso, entre um quinto e um quarto de todo o ATP que seu corpo produz vai para esta bomba.
 variants:
   pig:
     label: Rim de porco
@@ -55,7 +55,7 @@ stats:
 tour:
   many-parts:
     title: Uma máquina, muitas peças
-    text: 'A bomba de sódio e potássio fica na membrana externa das células animais, com o lado de fora da célula no alto. Sua grande subunidade α atravessa a membrana com seu {membrane-domain} e pendura três domínios para dentro da célula: o {nucleotide-domain}, o {phosphorylation-domain} e o {actuator-domain}. A pequena {beta} e a {gamma} ficam ao lado das suas hélices de membrana.'
+    text: 'A bomba de sódio e potássio fica na membrana externa das células animais, com o lado de fora da célula no alto. Sua grande subunidade α atravessa a membrana com seu {membrane-domain} e pendura três domínios para dentro da célula: o {nucleotide-domain}, o {phosphorylation-domain} e o {actuator-domain}. A pequena {beta} e a {gamma} ficam ao lado das suas hélices de membrana. As partes dentro da célula cuidam do ATP; o domínio de membrana move os íons.'
     predict:
       question: Um canal aberto liga os dois lados da membrana ao mesmo tempo. E uma bomba?
       options:
@@ -66,7 +66,17 @@ tour:
       reveal: Nunca para os dois ao mesmo tempo. Uma bomba tem duas comportas, e uma sempre se fecha antes de a outra abrir. Se as duas se abrissem juntas, os íons voltariam a favor de seus gradientes e o trabalho da bomba se perderia. Nesta estrutura as duas comportas estão fechadas, com dois substitutos do K⁺ presos lá dentro.
   locked-in:
     title: Dois íons, presos
-    text: 'Corte pelos sítios dos íons, no meio da membrana. Dois {potassium-sites|íons Rb⁺}, no lugar do K⁺, ficam presos entre as hélices de membrana com as duas comportas fechadas: não há caminho aberto para nenhum dos lados. Esse estado aprisionado fica entre pegar o K⁺ do lado de fora da célula e soltá-lo do lado de dentro.'
+    text: 'Corte pelos sítios dos íons, no meio da membrana. Dois {potassium-sites|íons Rb⁺}, no lugar do K⁺, ficam presos entre as hélices de membrana com as duas comportas fechadas: não há caminho aberto para nenhum dos lados. Esse estado aprisionado fica entre pegar o K⁺ do lado de fora da célula e soltá-lo do lado de dentro. Segurar os íons com as duas comportas fechadas impede que eles vazem de volta enquanto a bomba muda de forma.'
   three-out-two-in:
     title: Três para fora, dois para dentro
-    text: Cada ciclo gasta um ATP. O {nucleotide-domain} se liga a ele, e seu último fosfato passa para um aspartato no {phosphorylation-domain}, onde, nesta estrutura, há um {phosphate-site}. A bomba muda de forma, leva 3 Na⁺ para fora e 2 K⁺ para dentro, ambos contra seus gradientes, e o {actuator-domain} retira o fosfato para recomeçar.
+    text: Cada ciclo gasta um ATP. O {nucleotide-domain} se liga a ele, e seu último fosfato passa para um aspartato no {phosphorylation-domain}, onde, nesta estrutura, há um {phosphate-site}. A bomba muda de forma, leva 3 Na⁺ para fora e 2 K⁺ para dentro, ambos contra seus gradientes, e o {actuator-domain} retira o fosfato para recomeçar. Ciclo após ciclo, isso cria as diferenças de sódio e potássio que os canais da célula usam depois.
+why:
+  lead:
+    text: 'Cada uma das suas células mantém o sódio principalmente fora e o potássio dentro. Esta bomba cria essa diferença: para cada ATP que gasta, ela leva três íons de sódio para fora e dois de potássio para dentro. Depois, as células usam os dois gradientes para absorver açúcares e aminoácidos e, nos nervos, para disparar sinais.'
+  points:
+    brain:
+      text: Cada sinal nervoso desgasta um pouco os gradientes, e a bomba os reconstrói. Na substância cinzenta do cérebro, estima-se que três quartos da energia vão para essas bombas.
+    swelling:
+      text: As células estão cheias de moléculas que puxam água para dentro. Ao manter o sódio fora, a bomba impede que elas inchem de água, um equilíbrio explicado pela primeira vez em 1960.
+    foxglove:
+      text: A dedaleira produz remédios para o coração, os digitálicos, que bloqueiam esta bomba; a digoxina é um deles ainda em uso. Eles tratam doenças do coração há séculos, embora ainda se discuta como exatamente ajudam.
