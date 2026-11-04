@@ -9,7 +9,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "Restriction enzyme",
- "subtitle": "Molecular scissors that cut DNA at one six-letter sequence",
+ "subtitle": "A bacterium's defence that cuts virus DNA, now the scissors of gene cloning",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Nucleic acid"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bacteria are attacked by viruses that inject their own DNA into the cell. Restriction enzymes are one of their defences: each one cuts DNA wherever it finds one short sequence of letters. A partner enzyme marks that sequence in the bacterium's own DNA, so only the invader's DNA is cut.",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "In 1973, scientists cut two different rings of bacterial DNA with a restriction enzyme, joined the pieces into one ring and put it into E. coli, where it worked: the start of gene cloning.",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "Cutting and joining DNA this way, called recombinant DNA, let bacteria make human proteins. The first medicine made like this was human insulin, the hormone many people with diabetes inject.",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Werner Arber, Daniel Nathans and Hamilton Smith shared the 1978 Nobel Prize in Physiology or Medicine for discovering restriction enzymes and putting them to work in genetics.",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Before it cuts, EcoRV kinks its DNA by about 50°, right in the middle of the six-letter site.",
   "fact": "ecorv_dna_kink"
@@ -175,6 +208,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "Restriction–modification systems are found throughout bacteria and are often described as primitive immune systems that defend the cell against invading DNA; they may also have other roles in the cell.",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "Fragments of two different plasmids made by a restriction endonuclease were joined in the test tube; the new plasmids, put into E. coli, replicated and carried genetic properties of both parents.",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "Restriction enzymes were discovered because some bacteria restrict the growth of the viruses that infect them; each restriction–modification system pairs a DNA-cutting endonuclease with a methyltransferase that marks, and so protects, the host's own DNA. Type II restriction enzymes such as EcoRI gave rise to recombinant DNA technology.",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "Human insulin made by recombinant DNA technology was the first commercial health-care product from that technology.",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "Synthetic genes for the A and B chains of human insulin were cloned in a plasmid and expressed in E. coli; the purified chains were combined to give insulin.",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "The 1978 Nobel Prize in Physiology or Medicine was awarded jointly to Werner Arber, Daniel Nathans and Hamilton O. Smith for the discovery of restriction enzymes and their application to problems of molecular genetics.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -198,7 +278,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "A clamp for DNA",
-   "text": "Bacteria make restriction enzymes to chop up the DNA of viruses that invade them. EcoRV is built from two identical halves, {subunit-a} and {subunit-b}, which close around the double helix like two hands. It cuts only where it finds six letters in a row, GATATC: its {recognition-site}.",
+   "text": "EcoRV is built from two identical halves, {subunit-a} and {subunit-b}, which close around the double helix like two hands. It cuts only where it finds six letters in a row, GATATC: its {recognition-site}. That is what makes it useful in a lab: in any piece of DNA, the cuts fall at places you can predict from the sequence.",
    "predict": {
     "question": "To check for GATATC, does EcoRV have to pull the two DNA strands apart?",
     "options": [
@@ -217,14 +297,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "Reading without unzipping",
-   "text": "A thin slice across the middle of the site. Each subunit pushes its {recognition-loops|recognition loop} into the major groove, where it touches the bases of the {recognition-site}. GATATC is a palindrome: read from 5′ to 3′, both strands say the same, so each identical subunit reads one half."
+   "text": "A thin slice across the middle of the site. Each subunit pushes its {recognition-loops|recognition loop} into the major groove, where it touches the bases of the {recognition-site}. GATATC is a palindrome: read from 5′ to 3′, both strands say the same, so each identical subunit reads one half. On other DNA, EcoRV grips more loosely and the double helix stays straight; only at GATATC does it take hold fully."
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "Kinked, then cut",
-   "text": "Sliced along the DNA, you can see it bent: EcoRV kinks the double helix by about 50° in the middle of the {recognition-site}. The backbone of each strand then lies against the {cutting-residues}, which, with magnesium, cut both strands between T and A, leaving blunt ends. The bacterium tags its own GATATC sites with methyl groups, so only foreign DNA is cut."
+   "text": "Sliced along the DNA, you can see it bent: EcoRV kinks the double helix by about 50° in the middle of the {recognition-site}. The backbone of each strand then lies against the {cutting-residues}, which, with magnesium, cut both strands between T and A, leaving blunt ends. The bacterium tags its own GATATC sites with methyl groups, so only foreign DNA is cut. In the lab, blunt ends like these can be joined to other pieces of DNA to build new genes."
   }
  ]
 }

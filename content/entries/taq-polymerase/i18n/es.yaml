@@ -1,5 +1,5 @@
 title: Taq polimerasa
-subtitle: La copiadora de ADN resistente al calor que hace funcionar la PCR
+subtitle: La copiadora de ADN de una bacteria de fuentes termales, hoy el motor resistente al calor de la PCR
 habitat: Fuentes termales (Thermus aquaticus) · hoy, en tubos de PCR de todo el mundo
 wonder:
   text: La bacteria que fabrica esta enzima se descubrió en las fuentes termales del Parque Nacional de Yellowstone.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-hand-that-copies:
     title: Una mano que copia ADN
-    text: 'Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la nueva cadena se construye sobre la palma. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.'
+    text: 'Como otras ADN polimerasas, Taq tiene un dominio copiador con forma de mano derecha: una {palm}, unos {fingers} y un {thumb}. El ADN se aloja en la hendidura entre los dedos y el pulgar, y la hendidura lo mantiene firme mientras la nueva cadena se construye sobre la palma, letra a letra. Al lado hay otros dos dominios: un {nuclease-domain} y un {exo-domain|dominio que antes corregía errores}.'
     predict:
       question: En la PCR, el tubo se calienta a unos 95 °C en cada ciclo para separar las cadenas de ADN. ¿Qué le pasa a la Taq polimerasa?
       options:
@@ -61,7 +61,17 @@ tour:
       reveal: Sobrevive. Taq procede de una bacteria que vive en fuentes termales, y su plegamiento resiste los breves calentamientos, así que una sola dosis de enzima dura toda la reacción; copia el ADN más deprisa cerca de los 80 °C. Los primeros experimentos de PCR usaban una polimerasa de E. coli que el calor destruía, por lo que había que añadir enzima nueva después de cada calentamiento.
   inside-the-cleft:
     title: Dentro de la hendidura
-    text: 'Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega.'
+    text: 'Un corte a través de la hendidura: los dos {catalytic-aspartates} están sobre la {palm}, en el fondo del surco donde se une el ADN. Con dos iones de magnesio, unen cada nuevo nucleótido a la cadena que crece: aquí se añade cada letra de cada copia de PCR. El {thumb} rodea la nueva doble hélice y los {fingers} se cierran sobre cada nucleótido que llega.'
   no-proofreading:
     title: Sin corrección de errores
     text: De lado. El {exo-domain} tiene la forma del dominio que corrige errores en la polimerasa de E. coli, pero le faltan los aminoácidos que eliminan los fallos. Por eso Taq no puede corregir sus propios errores. Cuando las copias deben ser perfectas, los laboratorios suelen usar otras polimerasas resistentes al calor que sí corrigen.
+why:
+  lead:
+    text: 'La bacteria Thermus aquaticus vive en fuentes termales y crece hasta a 79 °C. Como toda célula, tiene que copiar su ADN, y esta polimerasa ayuda: retira los cortos cebadores de ARN que quedan en una de las cadenas nuevas y rellena los huecos con ADN. Funciona mejor a 80 °C.'
+  points:
+    pcr:
+      text: La PCR copia una y otra vez un tramo de ADN elegido. En cada ronda se calienta el ADN para separar sus cadenas, y la Taq resiste. Un tramo de un genoma humano se copió más de 10 millones de veces.
+    covid:
+      text: En enero de 2020 ya había una prueba de PCR para el virus que causa la COVID-19, diseñada antes de que los laboratorios tuvieran muestras del virus. Copia una parte de los genes del virus hasta que hay suficiente para detectarla.
+    nobel:
+      text: Kary Mullis compartió el Premio Nobel de Química de 1993 por inventar la PCR. La Taq, como el calor no la destruye, hizo el método mucho más sencillo.

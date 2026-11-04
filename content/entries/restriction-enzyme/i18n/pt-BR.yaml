@@ -1,5 +1,5 @@
 title: Enzima de restrição
-subtitle: Tesouras moleculares que cortam o DNA em uma única sequência de seis letras
+subtitle: Uma defesa das bactérias que corta o DNA dos vírus, hoje a tesoura da clonagem de genes
 habitat: Bactérias (E. coli) · hoje, uma ferramenta comum nos laboratórios de DNA
 wonder:
   text: Antes de cortar, a EcoRV dobra seu DNA em cerca de 50°, bem no meio do sítio de seis letras.
@@ -44,7 +44,7 @@ stats:
 tour:
   a-clamp-for-dna:
     title: Uma pinça para o DNA
-    text: 'As bactérias produzem enzimas de restrição para picotar o DNA dos vírus que as invadem. A EcoRV é formada por duas metades idênticas, a {subunit-a} e a {subunit-b}, que se fecham em torno da dupla hélice como duas mãos. Ela só corta onde encontra seis letras seguidas, GATATC: o seu {recognition-site}.'
+    text: 'A EcoRV é formada por duas metades idênticas, a {subunit-a} e a {subunit-b}, que se fecham em torno da dupla hélice como duas mãos. Ela só corta onde encontra seis letras seguidas, GATATC: o seu {recognition-site}. É isso que a torna útil no laboratório: em qualquer pedaço de DNA, os cortes caem em lugares que dá para prever a partir da sequência.'
     predict:
       question: Para procurar GATATC, a EcoRV precisa separar as duas fitas do DNA?
       options:
@@ -55,7 +55,17 @@ tour:
       reveal: Não. As bordas dos pares de bases ficam expostas nos sulcos do DNA. Uma alça curta de cada subunidade entra no sulco maior e faz ligações de hidrogênio com as bases de GATATC, enquanto as duas fitas continuam pareadas. Muitas proteínas que se ligam ao DNA o leem assim.
   reading-without-unzipping:
     title: Ler sem abrir
-    text: 'Um corte fino pelo meio do sítio. Cada subunidade enfia sua {recognition-loops|alça de reconhecimento} no sulco maior, onde ela toca as bases do {recognition-site}. GATATC é um palíndromo: lidas de 5′ para 3′, as duas fitas dizem o mesmo, então cada subunidade idêntica lê uma metade.'
+    text: 'Um corte fino pelo meio do sítio. Cada subunidade enfia sua {recognition-loops|alça de reconhecimento} no sulco maior, onde ela toca as bases do {recognition-site}. GATATC é um palíndromo: lidas de 5′ para 3′, as duas fitas dizem o mesmo, então cada subunidade idêntica lê uma metade. Em outro DNA, a EcoRV segura com menos força e a dupla hélice continua reta; só em GATATC ela se prende por completo.'
   kinked-then-cut:
     title: Dobrado, depois cortado
-    text: 'Num corte ao longo do DNA dá para ver a dobra: a EcoRV dobra a dupla hélice em cerca de 50° no meio do {recognition-site}. O esqueleto de cada fita fica então encostado nos {cutting-residues}, que, com magnésio, cortam as duas fitas entre o T e o A, deixando extremidades cegas. A bactéria marca seus próprios sítios GATATC com grupos metil, por isso só o DNA estranho é cortado.'
+    text: 'Num corte ao longo do DNA dá para ver a dobra: a EcoRV dobra a dupla hélice em cerca de 50° no meio do {recognition-site}. O esqueleto de cada fita fica então encostado nos {cutting-residues}, que, com magnésio, cortam as duas fitas entre o T e o A, deixando extremidades cegas. A bactéria marca seus próprios sítios GATATC com grupos metil, por isso só o DNA estranho é cortado. No laboratório, extremidades cegas como essas podem ser unidas a outros pedaços de DNA para construir novos genes.'
+why:
+  lead:
+    text: 'As bactérias são atacadas por vírus que injetam o próprio DNA na célula. As enzimas de restrição são uma de suas defesas: cada uma corta o DNA onde quer que encontre uma sequência curta de letras. Uma enzima parceira marca essa sequência no DNA da própria bactéria, por isso só o DNA do invasor é cortado.'
+  points:
+    cloning:
+      text: 'Em 1973, cientistas cortaram dois anéis diferentes de DNA bacteriano com uma enzima de restrição, juntaram os pedaços num só anel e o colocaram em E. coli, onde ele funcionou: o início da clonagem de genes.'
+    insulin:
+      text: Cortar e juntar DNA dessa forma, o chamado DNA recombinante, permitiu que bactérias produzissem proteínas humanas. O primeiro medicamento feito assim foi a insulina humana, o hormônio que muitas pessoas com diabetes injetam.
+    nobel:
+      text: Werner Arber, Daniel Nathans e Hamilton Smith dividiram o Prêmio Nobel de Fisiologia ou Medicina de 1978 por descobrir as enzimas de restrição e colocá-las para trabalhar na genética.

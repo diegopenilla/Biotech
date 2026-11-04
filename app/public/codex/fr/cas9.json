@@ -9,7 +9,7 @@
  "id": "cas9",
  "number": 192,
  "title": "Cas9",
- "subtitle": "Le coupeur d’ADN guidé par un ARN, au cœur de l’édition génétique CRISPR",
+ "subtitle": "Une arme des bactéries contre les virus, devenue l’outil d’édition des gènes derrière CRISPR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,38 @@
    "label": "Machine moléculaire"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les bactéries gardent une trace des virus qui les ont attaquées : de courts morceaux d’ADN viral stockés dans leur propre génome, dans une région appelée CRISPR. Cas9 porte une copie en ARN de l’un de ces morceaux et coupe tout ADN qui lui correspond ; ainsi, si le virus revient, son ADN est coupé.",
+   "facts": [
+    "cas9_virus_memory",
+    "cas9_two_nucleases"
+   ]
+  },
+  "points": [
+   {
+    "id": "editing",
+    "text": "En 2012, des scientifiques ont montré qu’un seul ARN guide conçu sur mesure peut envoyer Cas9 couper la séquence d’ADN de leur choix. Changez le guide, et Cas9 coupe ailleurs : un outil pour modifier les gènes.",
+    "facts": [
+     "cas9_two_nucleases"
+    ]
+   },
+   {
+    "id": "first-medicine",
+    "text": "En 2023, Casgevy est devenu le premier médicament autorisé fabriqué avec CRISPR, contre la drépanocytose et une maladie du sang apparentée. Dans son essai, 28 des 29 patients drépanocytaires n’ont eu aucune crise douloureuse grave pendant au moins un an.",
+    "facts": [
+     "cas9_casgevy_approval"
+    ]
+   },
+   {
+    "id": "fetal-hemoglobin",
+    "text": "Il ne répare pas la mutation de la drépanocytose. Cas9 coupe un interrupteur génétique dans les propres cellules souches sanguines du patient, pour que ses globules rouges fabriquent de nouveau de l’hémoglobine fœtale, celle produite avant la naissance.",
+    "facts": [
+     "cas9_casgevy_fetal_hemoglobin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Emmanuelle Charpentier et Jennifer Doudna ont reçu le prix Nobel de chimie 2020 pour avoir fait de Cas9 un outil d’édition des gènes.",
   "fact": "crispr_nobel_2020"
@@ -153,6 +184,21 @@
   }
  ],
  "facts": {
+  "cas9_casgevy_approval": {
+   "statement": "Le 16 novembre 2023, l’autorité de régulation du Royaume-Uni a autorisé Casgevy contre la drépanocytose et la β-thalassémie dépendante des transfusions chez les patients de 12 ans et plus : le premier médicament autorisé utilisant CRISPR. Dans l’analyse intermédiaire de l’essai sur la drépanocytose, 28 des 29 patients n’ont eu aucune crise douloureuse grave pendant au moins 12 mois.",
+   "source": {
+    "citation": "Medicines and Healthcare products Regulatory Agency (2023) MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia. GOV.UK press release.",
+    "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+   }
+  },
+  "cas9_casgevy_fetal_hemoglobin": {
+   "statement": "Les propres cellules souches sanguines des patients ont été éditées par CRISPR-Cas9 au niveau d’un amplificateur (enhancer) de BCL11A, un gène qui éteint l’hémoglobine fœtale dans les précurseurs des globules rouges ; une fois les cellules éditées réinjectées, l’hémoglobine fœtale a augmenté, et le patient drépanocytaire n’a plus eu de crises vaso-occlusives.",
+   "source": {
+    "citation": "Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, Foell J, de la Fuente J, Grupp S, Handgretinger R, Ho TW, Kattamis A, Kernytsky A, Lekstrom-Himes J, Li AM, Locatelli F, Mapara MY, de Montalembert M, Rondelli D, Sharma A, Sheth S, Soni S, Steinberg MH, Wall D, Yen A, Corbacioglu S (2021) CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. N Engl J Med 384:252–260.",
+    "doi": "10.1056/NEJMoa2031054",
+    "pmid": 33283989
+   }
+  },
   "cas9_complex": {
    "value": 3,
    "unit": "count",
@@ -162,6 +208,22 @@
     "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
     "doi": "10.1016/j.cell.2014.02.001",
     "pmid": 24529477
+   }
+  },
+  "cas9_two_nucleases": {
+   "statement": "Guidée par un ARN double, ou par un ARN guide unique conçu en laboratoire, Cas9 coupe les deux brins d’ADN à un site correspondant au guide : son domaine HNH coupe le brin complémentaire et son domaine de type RuvC le brin non complémentaire.",
+   "source": {
+    "citation": "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E (2012) A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science 337:816–821.",
+    "doi": "10.1126/science.1225829",
+    "pmid": 22745249
+   }
+  },
+  "cas9_virus_memory": {
+   "statement": "Après l’attaque d’un virus, les bactéries ont ajouté à leur locus CRISPR de nouveaux espaceurs tirés de l’ADN du virus ; avec les gènes cas, ces espaceurs conféraient une résistance à ce virus, et ajouter ou retirer des espaceurs changeait les virus auxquels la cellule résistait.",
+   "source": {
+    "citation": "Barrangou R, Fremaux C, Deveau H, Richards M, Boyaval P, Moineau S, Romero DA, Horvath P (2007) CRISPR provides acquired resistance against viruses in prokaryotes. Science 315:1709–1712.",
+    "doi": "10.1126/science.1138140",
+    "pmid": 17379808
    }
   },
   "crispr_nobel_2020": {
@@ -193,7 +255,7 @@
    "view": "front",
    "lod": 0,
    "title": "Deux lobes et un guide",
-   "text": "Cas9 est une seule grande protéine repliée en deux lobes. Le {rec-lobe} se trouve en haut ; le lobe nucléase, en dessous, porte deux domaines de coupure, la {ruvc} et la {hnh}, et un {pam-interacting}. Cas9 porte aussi un ARN guide, dont l’{rna-scaffold} dépasse de la protéine.",
+   "text": "Cas9 est une seule grande protéine repliée en deux lobes. Le {rec-lobe} se trouve en haut ; le lobe nucléase, en dessous, porte deux domaines de coupure, la {ruvc} et la {hnh}, et un {pam-interacting}. Cas9 porte aussi un ARN guide, dont l’{rna-scaffold} dépasse de la protéine. Le guide décide où Cas9 coupe ; la protéine fait la coupure.",
    "predict": {
     "question": "Parmi des milliards de lettres d’ADN, comment Cas9 trouve-t-elle le seul endroit qu’elle doit couper ?",
     "options": [
@@ -212,7 +274,7 @@
    "view": "duplex-slice",
    "lod": 0,
    "title": "Le guide rencontre la cible",
-   "text": "Coupe par le milieu : la {guide-sequence} et le {target-dna} forment une courte double hélice ARN–ADN d’environ 20 paires de bases, couchée dans un sillon entre les deux lobes. Le {rec-lobe} se referme dessus par le haut, et l’{rna-scaffold} maintient le guide en place."
+   "text": "Coupe par le milieu : la {guide-sequence} et le {target-dna} forment une courte double hélice ARN–ADN d’environ 20 paires de bases, couchée dans un sillon entre les deux lobes. Le {rec-lobe} se referme dessus par le haut, et l’{rna-scaffold} maintient le guide en place. Dans la bactérie, le guide est copié d’un morceau d’ADN viral mis en réserve ; au laboratoire, les scientifiques écrivent le leur."
   },
   {
    "id": "two-cuts",

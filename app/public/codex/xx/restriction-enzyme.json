@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.cloning.text",
+   "why.points.insulin.text",
+   "why.points.nobel.text",
    "wonder.text",
    "types.biotechnology.label",
    "types.nucleic-acid.label",
@@ -46,6 +50,12 @@
    "tour.kinked-then-cut.text",
    "facts.ecorv_dimer.statement",
    "facts.ecorv_dna_kink.statement",
+   "facts.restriction_enzyme_defence.statement",
+   "facts.restriction_enzyme_first_recombinant.statement",
+   "facts.restriction_enzyme_history.statement",
+   "facts.restriction_enzyme_human_insulin.statement",
+   "facts.restriction_enzyme_insulin_in_bacteria.statement",
+   "facts.restriction_enzyme_nobel_1978.statement",
    "related.dna.title",
    "related.dna-ligase.title",
    "related.cas9.title",
@@ -55,7 +65,7 @@
  "id": "restriction-enzyme",
  "number": 190,
  "title": "⦃Ŕéšţŕíçţíóñ éñzýmé~~~~~~~~⦄",
- "subtitle": "⦃Móléçúláŕ šçíššóŕš ţháţ çúţ DÑÁ áţ óñé šíx-léţţéŕ šéqúéñçé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Á báçţéŕíúm'š déféñçé ţháţ çúţš víŕúš DÑÁ, ñów ţhé šçíššóŕš óf géñé çlóñíñg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "biotechnology",
@@ -66,7 +76,40 @@
    "label": "⦃Ñúçléíç áçíd~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Báçţéŕíá áŕé áţţáçkéd bý víŕúšéš ţháţ íñjéçţ ţhéíŕ ówñ DÑÁ íñţó ţhé çéll. Ŕéšţŕíçţíóñ éñzýméš áŕé óñé óf ţhéíŕ déféñçéš: éáçh óñé çúţš DÑÁ whéŕévéŕ íţ fíñdš óñé šhóŕţ šéqúéñçé óf léţţéŕš. Á páŕţñéŕ éñzýmé máŕkš ţháţ šéqúéñçé íñ ţhé báçţéŕíúm'š ówñ DÑÁ, šó óñlý ţhé íñvádéŕ'š DÑÁ íš çúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "restriction_enzyme_defence",
+    "restriction_enzyme_history"
+   ]
+  },
+  "points": [
+   {
+    "id": "cloning",
+    "text": "⦃Íñ 1973, šçíéñţíšţš çúţ ţwó dífféŕéñţ ŕíñgš óf báçţéŕíál DÑÁ wíţh á ŕéšţŕíçţíóñ éñzýmé, jóíñéd ţhé píéçéš íñţó óñé ŕíñg áñd púţ íţ íñţó É. çólí, whéŕé íţ wóŕkéd: ţhé šţáŕţ óf géñé çlóñíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "restriction_enzyme_first_recombinant",
+     "restriction_enzyme_history"
+    ]
+   },
+   {
+    "id": "insulin",
+    "text": "⦃Çúţţíñg áñd jóíñíñg DÑÁ ţhíš wáý, çálléd ŕéçómbíñáñţ DÑÁ, léţ báçţéŕíá máké húmáñ pŕóţéíñš. Ţhé fíŕšţ médíçíñé mádé líké ţhíš wáš húmáñ íñšúlíñ, ţhé hóŕmóñé máñý péóplé wíţh díábéţéš íñjéçţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "restriction_enzyme_insulin_in_bacteria",
+     "restriction_enzyme_human_insulin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Wéŕñéŕ Áŕbéŕ, Dáñíél Ñáţháñš áñd Hámílţóñ Šmíţh šháŕéd ţhé 1978 Ñóbél Pŕízé íñ Phýšíólógý óŕ Médíçíñé fóŕ díšçóvéŕíñg ŕéšţŕíçţíóñ éñzýméš áñd púţţíñg ţhém ţó wóŕk íñ géñéţíçš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "restriction_enzyme_nobel_1978"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Béfóŕé íţ çúţš, ÉçóŔV kíñkš íţš DÑÁ bý ábóúţ 50°, ŕíghţ íñ ţhé míddlé óf ţhé šíx-léţţéŕ šíţé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "ecorv_dna_kink"
@@ -221,6 +264,53 @@
     "doi": "10.1002/j.1460-2075.1993.tb05826.x",
     "pmid": 8491171
    }
+  },
+  "restriction_enzyme_defence": {
+   "statement": "⦃Ŕéšţŕíçţíóñ–módífíçáţíóñ šýšţémš áŕé fóúñd ţhŕóúghóúţ báçţéŕíá áñd áŕé ófţéñ déšçŕíbéd áš pŕímíţívé ímmúñé šýšţémš ţháţ déféñd ţhé çéll ágáíñšţ íñvádíñg DÑÁ; ţhéý máý álšó hávé óţhéŕ ŕóléš íñ ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72.",
+    "doi": "10.1128/MMBR.00044-12",
+    "pmid": 23471617
+   }
+  },
+  "restriction_enzyme_first_recombinant": {
+   "statement": "⦃Fŕágméñţš óf ţwó dífféŕéñţ plášmídš mádé bý á ŕéšţŕíçţíóñ éñdóñúçléášé wéŕé jóíñéd íñ ţhé ţéšţ ţúbé; ţhé ñéw plášmídš, púţ íñţó É. çólí, ŕéplíçáţéd áñd çáŕŕíéd géñéţíç pŕópéŕţíéš óf bóţh páŕéñţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244.",
+    "doi": "10.1073/pnas.70.11.3240",
+    "pmid": 4594039
+   }
+  },
+  "restriction_enzyme_history": {
+   "statement": "⦃Ŕéšţŕíçţíóñ éñzýméš wéŕé díšçóvéŕéd béçáúšé šómé báçţéŕíá ŕéšţŕíçţ ţhé gŕówţh óf ţhé víŕúšéš ţháţ íñféçţ ţhém; éáçh ŕéšţŕíçţíóñ–módífíçáţíóñ šýšţém páíŕš á DÑÁ-çúţţíñg éñdóñúçléášé wíţh á méţhýlţŕáñšféŕášé ţháţ máŕkš, áñd šó pŕóţéçţš, ţhé hóšţ'š ówñ DÑÁ. Ţýpé ÍÍ ŕéšţŕíçţíóñ éñzýméš šúçh áš ÉçóŔÍ gávé ŕíšé ţó ŕéçómbíñáñţ DÑÁ ţéçhñólógý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19.",
+    "doi": "10.1093/nar/gkt990",
+    "pmid": 24141096
+   }
+  },
+  "restriction_enzyme_human_insulin": {
+   "statement": "⦃Húmáñ íñšúlíñ mádé bý ŕéçómbíñáñţ DÑÁ ţéçhñólógý wáš ţhé fíŕšţ çómméŕçíál héálţh-çáŕé pŕódúçţ fŕóm ţháţ ţéçhñólógý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637.",
+    "doi": "10.1126/science.6337396",
+    "pmid": 6337396
+   }
+  },
+  "restriction_enzyme_insulin_in_bacteria": {
+   "statement": "⦃Šýñţhéţíç géñéš fóŕ ţhé Á áñd B çháíñš óf húmáñ íñšúlíñ wéŕé çlóñéd íñ á plášmíd áñd éxpŕéššéd íñ É. çólí; ţhé púŕífíéd çháíñš wéŕé çómbíñéd ţó gívé íñšúlíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110.",
+    "doi": "10.1073/pnas.76.1.106",
+    "pmid": 85300
+   }
+  },
+  "restriction_enzyme_nobel_1978": {
+   "statement": "⦃Ţhé 1978 Ñóbél Pŕízé íñ Phýšíólógý óŕ Médíçíñé wáš áwáŕdéd jóíñţlý ţó Wéŕñéŕ Áŕbéŕ, Dáñíél Ñáţháñš áñd Hámílţóñ Ó. Šmíţh fóŕ ţhé díšçóvéŕý óf ŕéšţŕíçţíóñ éñzýméš áñd ţhéíŕ ápplíçáţíóñ ţó pŕóblémš óf móléçúláŕ géñéţíçš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+   }
   }
  },
  "default_view": "end-on",
@@ -244,7 +334,7 @@
    "view": "end-on",
    "lod": 0,
    "title": "⦃Á çlámp fóŕ DÑÁ~~~~~~⦄",
-   "text": "⦃Báçţéŕíá máké ŕéšţŕíçţíóñ éñzýméš ţó çhóp úp ţhé DÑÁ óf víŕúšéš ţháţ íñvádé ţhém. ÉçóŔV íš búílţ fŕóm ţwó ídéñţíçál hálvéš, {subunit-a} áñd {subunit-b}, whíçh çlóšé áŕóúñd ţhé dóúblé hélíx líké ţwó háñdš. Íţ çúţš óñlý whéŕé íţ fíñdš šíx léţţéŕš íñ á ŕów, GÁŢÁŢÇ: íţš {recognition-site}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃ÉçóŔV íš búílţ fŕóm ţwó ídéñţíçál hálvéš, {subunit-a} áñd {subunit-b}, whíçh çlóšé áŕóúñd ţhé dóúblé hélíx líké ţwó háñdš. Íţ çúţš óñlý whéŕé íţ fíñdš šíx léţţéŕš íñ á ŕów, GÁŢÁŢÇ: íţš {recognition-site}. Ţháţ íš wháţ mákéš íţ úšéfúl íñ á láb: íñ áñý píéçé óf DÑÁ, ţhé çúţš fáll áţ pláçéš ýóú çáñ pŕédíçţ fŕóm ţhé šéqúéñçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ţó çhéçk fóŕ GÁŢÁŢÇ, dóéš ÉçóŔV hávé ţó púll ţhé ţwó DÑÁ šţŕáñdš ápáŕţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -263,14 +353,14 @@
    "view": "site-slice",
    "lod": 0,
    "title": "⦃Ŕéádíñg wíţhóúţ úñzíppíñg~~~~~~~~~~⦄",
-   "text": "⦃Á ţhíñ šlíçé áçŕóšš ţhé míddlé óf ţhé šíţé. Éáçh šúbúñíţ púšhéš íţš {recognition-loops|ŕéçógñíţíóñ lóóp} íñţó ţhé májóŕ gŕóóvé, whéŕé íţ ţóúçhéš ţhé bášéš óf ţhé {recognition-site}. GÁŢÁŢÇ íš á pálíñdŕómé: ŕéád fŕóm 5′ ţó 3′, bóţh šţŕáñdš šáý ţhé šámé, šó éáçh ídéñţíçál šúbúñíţ ŕéádš óñé hálf.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Á ţhíñ šlíçé áçŕóšš ţhé míddlé óf ţhé šíţé. Éáçh šúbúñíţ púšhéš íţš {recognition-loops|ŕéçógñíţíóñ lóóp} íñţó ţhé májóŕ gŕóóvé, whéŕé íţ ţóúçhéš ţhé bášéš óf ţhé {recognition-site}. GÁŢÁŢÇ íš á pálíñdŕómé: ŕéád fŕóm 5′ ţó 3′, bóţh šţŕáñdš šáý ţhé šámé, šó éáçh ídéñţíçál šúbúñíţ ŕéádš óñé hálf. Óñ óţhéŕ DÑÁ, ÉçóŔV gŕípš móŕé lóóšélý áñd ţhé dóúblé hélíx šţáýš šţŕáíghţ; óñlý áţ GÁŢÁŢÇ dóéš íţ ţáké hóld fúllý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "kinked-then-cut",
    "view": "dna-slice",
    "lod": 0,
    "title": "⦃Kíñkéd, ţhéñ çúţ~~~~~~~⦄",
-   "text": "⦃Šlíçéd álóñg ţhé DÑÁ, ýóú çáñ šéé íţ béñţ: ÉçóŔV kíñkš ţhé dóúblé hélíx bý ábóúţ 50° íñ ţhé míddlé óf ţhé {recognition-site}. Ţhé báçkbóñé óf éáçh šţŕáñd ţhéñ líéš ágáíñšţ ţhé {cutting-residues}, whíçh, wíţh mágñéšíúm, çúţ bóţh šţŕáñdš béţwééñ Ţ áñd Á, léávíñg blúñţ éñdš. Ţhé báçţéŕíúm ţágš íţš ówñ GÁŢÁŢÇ šíţéš wíţh méţhýl gŕóúpš, šó óñlý fóŕéígñ DÑÁ íš çúţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd álóñg ţhé DÑÁ, ýóú çáñ šéé íţ béñţ: ÉçóŔV kíñkš ţhé dóúblé hélíx bý ábóúţ 50° íñ ţhé míddlé óf ţhé {recognition-site}. Ţhé báçkbóñé óf éáçh šţŕáñd ţhéñ líéš ágáíñšţ ţhé {cutting-residues}, whíçh, wíţh mágñéšíúm, çúţ bóţh šţŕáñdš béţwééñ Ţ áñd Á, léávíñg blúñţ éñdš. Ţhé báçţéŕíúm ţágš íţš ówñ GÁŢÁŢÇ šíţéš wíţh méţhýl gŕóúpš, šó óñlý fóŕéígñ DÑÁ íš çúţ. Íñ ţhé láb, blúñţ éñdš líké ţhéšé çáñ bé jóíñéd ţó óţhéŕ píéçéš óf DÑÁ ţó búíld ñéw géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

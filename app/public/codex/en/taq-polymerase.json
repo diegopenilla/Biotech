@@ -9,7 +9,7 @@
  "id": "taq-polymerase",
  "number": 191,
  "title": "Taq polymerase",
- "subtitle": "The heat-proof DNA copier that makes PCR work",
+ "subtitle": "A hot-spring bacterium's DNA copier, now the heat-proof engine of PCR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,40 @@
    "label": "Molecular machine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "The bacterium Thermus aquaticus lives in hot springs and grows at up to 79 °C. Like every cell, it must copy its DNA, and this polymerase helps: it clears away the short RNA starters left on one of the new strands and fills the gaps with DNA. It works best at 80 °C.",
+   "facts": [
+    "thermus_hot_springs",
+    "taq_polymerase_pol_i",
+    "taq_optimum_temperature"
+   ]
+  },
+  "points": [
+   {
+    "id": "pcr",
+    "text": "PCR copies one chosen stretch of DNA again and again. Each round heats the DNA to part its strands, and Taq survives. One stretch of a human genome was copied over 10 million times.",
+    "facts": [
+     "pcr_with_taq"
+    ]
+   },
+   {
+    "id": "covid",
+    "text": "A PCR test for the virus behind COVID-19 was ready in January 2020, designed before labs had any samples of the virus. It copies part of the virus's genes until there is enough to detect.",
+    "facts": [
+     "taq_polymerase_covid_test"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Kary Mullis shared the 1993 Nobel Prize in Chemistry for inventing PCR. Taq, because the heat does not destroy it, made the method much simpler.",
+    "facts": [
+     "taq_polymerase_pcr_nobel",
+     "pcr_with_taq"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "The bacterium that makes this enzyme was first found in the hot springs of Yellowstone National Park.",
   "fact": "thermus_hot_springs"
@@ -161,11 +194,52 @@
   }
  ],
  "facts": {
+  "pcr_with_taq": {
+   "statement": "Using the heat-stable DNA polymerase of Thermus aquaticus greatly simplified PCR and, by letting the copying run at higher temperatures, improved its specificity, yield, sensitivity and the length of the copies; sequences present once in the human genome were amplified more than 10 million times.",
+   "source": {
+    "citation": "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491.",
+    "doi": "10.1126/science.2448875",
+    "pmid": 2448875
+   }
+  },
   "taq_one_chain": {
    "value": 1,
    "unit": "count",
    "measure": "taq_chain_count",
    "statement": "Taq polymerase is one protein chain: an N-terminal 5′ nuclease domain (residues 1–290), an intervening domain that has lost the 3′–5′ exonuclease (proofreading) activity, and a C-terminal polymerase domain.",
+   "source": {
+    "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
+    "doi": "10.1038/376612a0",
+    "pmid": 7637814
+   }
+  },
+  "taq_optimum_temperature": {
+   "value": 80,
+   "unit": "celsius",
+   "statement": "The DNA polymerase purified from Thermus aquaticus works best at 80 °C.",
+   "source": {
+    "citation": "Chien A, Edgar DB, Trela JM (1976) Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. J Bacteriol 127:1550–1557.",
+    "doi": "10.1128/jb.127.3.1550-1557.1976",
+    "pmid": 8432
+   }
+  },
+  "taq_polymerase_covid_test": {
+   "statement": "In January 2020, before virus isolates were available, a real-time RT-PCR test for the new coronavirus (2019-nCoV) was designed from its close relatedness to SARS coronavirus using synthetic nucleic acids, and validated on clinical specimens.",
+   "source": {
+    "citation": "Corman VM, Landt O, Kaiser M, Molenkamp R, Meijer A, Chu DKW, Bleicker T, Brünink S, Schneider J, Schmidt ML, Mulders DGJC, Haagmans BL, van der Veer B, van den Brink S, Wijsman L, Goderski G, Romette JL, Ellis J, Zambon M, Peiris M, Goossens H, Reusken C, Koopmans MPG, Drosten C (2020) Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR. Euro Surveill 25:2000045.",
+    "doi": "10.2807/1560-7917.ES.2020.25.3.2000045",
+    "pmid": 31992387
+   }
+  },
+  "taq_polymerase_pcr_nobel": {
+   "statement": "Half of the 1993 Nobel Prize in Chemistry was awarded to Kary B. Mullis for his invention of the polymerase chain reaction (PCR) method.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 1993. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/1993/summary/"
+   }
+  },
+  "taq_polymerase_pol_i": {
+   "statement": "Taq polymerase is the Thermus aquaticus counterpart of E. coli DNA polymerase I; its 5′ nuclease domain is the part that removes the RNA primers (Okazaki RNA) during lagging-strand DNA replication.",
    "source": {
     "citation": "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616.",
     "doi": "10.1038/376612a0",
@@ -207,7 +281,7 @@
    "view": "hand",
    "lod": 0,
    "title": "A hand that copies DNA",
-   "text": "Like other DNA polymerases, Taq has a copying domain shaped like a right hand: a {palm}, {fingers} and a {thumb}. The DNA lies in the cleft between fingers and thumb, and the new strand is built on the palm. Two more domains sit alongside: a {nuclease-domain} and a {exo-domain|domain that once proofread}.",
+   "text": "Like other DNA polymerases, Taq has a copying domain shaped like a right hand: a {palm}, {fingers} and a {thumb}. The DNA lies in the cleft between fingers and thumb, which holds it steady while the new strand is built on the palm, one letter at a time. Two more domains sit alongside: a {nuclease-domain} and a {exo-domain|domain that once proofread}.",
    "predict": {
     "question": "In PCR, the tube is heated to about 95 °C in every cycle to pull the DNA strands apart. What happens to Taq polymerase?",
     "options": [
@@ -226,7 +300,7 @@
    "view": "active-site-slice",
    "lod": 0,
    "title": "Inside the cleft",
-   "text": "Sliced through the cleft: the two {catalytic-aspartates} sit on the {palm}, at the bottom of the groove where the DNA binds. With two magnesium ions, they join each new nucleotide to the growing strand. The {thumb} wraps around the new double helix, and the {fingers} close over each incoming nucleotide."
+   "text": "Sliced through the cleft: the two {catalytic-aspartates} sit on the {palm}, at the bottom of the groove where the DNA binds. With two magnesium ions, they join each new nucleotide to the growing strand: every letter of every PCR copy is added here. The {thumb} wraps around the new double helix, and the {fingers} close over each incoming nucleotide."
   },
   {
    "id": "no-proofreading",

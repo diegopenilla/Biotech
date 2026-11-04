@@ -50,7 +50,7 @@ facts:
       pmid: 8432
 
   pcr_with_taq:
-    statement: "Using the heat-stable DNA polymerase of Thermus aquaticus greatly simplified PCR and, by letting the copying run at higher temperatures, improved its specificity, yield, sensitivity and the length of the copies."
+    statement: "Using the heat-stable DNA polymerase of Thermus aquaticus greatly simplified PCR and, by letting the copying run at higher temperatures, improved its specificity, yield, sensitivity and the length of the copies; sequences present once in the human genome were amplified more than 10 million times."
     source:
       citation: "Saiki RK, Gelfand DH, Stoffel S, Scharf SJ, Higuchi R, Horn GT, Mullis KB, Erlich HA (1988) Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. Science 239:487–491."
       doi: "10.1126/science.2448875"
@@ -95,3 +95,105 @@ facts:
       citation: "Carter P, Presta L, Gorman CM, Ridgway JB, Henner D, Wong WL, Rowland AM, Kotts C, Carver ME, Shepard HM (1992) Humanization of an anti-p185HER2 antibody for human cancer therapy. PNAS 89:4285–4289."
       doi: "10.1073/pnas.89.10.4285"
       pmid: 1350088
+
+  # Why it matters: what each tool does in nature, and what people do with it.
+  restriction_enzyme_defence:
+    statement: "Restriction–modification systems are found throughout bacteria and are often described as primitive immune systems that defend the cell against invading DNA; they may also have other roles in the cell."
+    source:
+      citation: "Vasu K, Nagaraja V (2013) Diverse functions of restriction-modification systems in addition to cellular defense. Microbiol Mol Biol Rev 77:53–72."
+      doi: "10.1128/MMBR.00044-12"
+      pmid: 23471617
+
+  restriction_enzyme_history:
+    statement: "Restriction enzymes were discovered because some bacteria restrict the growth of the viruses that infect them; each restriction–modification system pairs a DNA-cutting endonuclease with a methyltransferase that marks, and so protects, the host's own DNA. Type II restriction enzymes such as EcoRI gave rise to recombinant DNA technology."
+    source:
+      citation: "Loenen WAM, Dryden DTF, Raleigh EA, Wilson GG, Murray NE (2014) Highlights of the DNA cutters: a short history of the restriction enzymes. Nucleic Acids Res 42:3–19."
+      doi: "10.1093/nar/gkt990"
+      pmid: 24141096
+
+  restriction_enzyme_first_recombinant:
+    statement: "Fragments of two different plasmids made by a restriction endonuclease were joined in the test tube; the new plasmids, put into E. coli, replicated and carried genetic properties of both parents."
+    source:
+      citation: "Cohen SN, Chang ACY, Boyer HW, Helling RB (1973) Construction of biologically functional bacterial plasmids in vitro. PNAS 70:3240–3244."
+      doi: "10.1073/pnas.70.11.3240"
+      pmid: 4594039
+
+  restriction_enzyme_insulin_in_bacteria:
+    statement: "Synthetic genes for the A and B chains of human insulin were cloned in a plasmid and expressed in E. coli; the purified chains were combined to give insulin."
+    source:
+      citation: "Goeddel DV, Kleid DG, Bolivar F, Heyneker HL, Yansura DG, Crea R, Hirose T, Kraszewski A, Itakura K, Riggs AD (1979) Expression in Escherichia coli of chemically synthesized genes for human insulin. PNAS 76:106–110."
+      doi: "10.1073/pnas.76.1.106"
+      pmid: 85300
+
+  restriction_enzyme_human_insulin:
+    statement: "Human insulin made by recombinant DNA technology was the first commercial health-care product from that technology."
+    source:
+      citation: "Johnson IS (1983) Human insulin from recombinant DNA technology. Science 219:632–637."
+      doi: "10.1126/science.6337396"
+      pmid: 6337396
+
+  restriction_enzyme_nobel_1978:
+    statement: "The 1978 Nobel Prize in Physiology or Medicine was awarded jointly to Werner Arber, Daniel Nathans and Hamilton O. Smith for the discovery of restriction enzymes and their application to problems of molecular genetics."
+    source:
+      citation: "The Nobel Prize in Physiology or Medicine 1978. NobelPrize.org, Nobel Prize Outreach."
+      url: "https://www.nobelprize.org/prizes/medicine/1978/summary/"
+
+  taq_polymerase_pol_i:
+    statement: "Taq polymerase is the Thermus aquaticus counterpart of E. coli DNA polymerase I; its 5′ nuclease domain is the part that removes the RNA primers (Okazaki RNA) during lagging-strand DNA replication."
+    source:
+      citation: "Kim Y, Eom SH, Wang J, Lee DS, Suh SW, Steitz TA (1995) Crystal structure of Thermus aquaticus DNA polymerase. Nature 376:612–616."
+      doi: "10.1038/376612a0"
+      pmid: 7637814
+
+  taq_polymerase_covid_test:
+    statement: "In January 2020, before virus isolates were available, a real-time RT-PCR test for the new coronavirus (2019-nCoV) was designed from its close relatedness to SARS coronavirus using synthetic nucleic acids, and validated on clinical specimens."
+    source:
+      citation: "Corman VM, Landt O, Kaiser M, Molenkamp R, Meijer A, Chu DKW, Bleicker T, Brünink S, Schneider J, Schmidt ML, Mulders DGJC, Haagmans BL, van der Veer B, van den Brink S, Wijsman L, Goderski G, Romette JL, Ellis J, Zambon M, Peiris M, Goossens H, Reusken C, Koopmans MPG, Drosten C (2020) Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR. Euro Surveill 25:2000045."
+      doi: "10.2807/1560-7917.ES.2020.25.3.2000045"
+      pmid: 31992387
+
+  taq_polymerase_pcr_nobel:
+    statement: "Half of the 1993 Nobel Prize in Chemistry was awarded to Kary B. Mullis for his invention of the polymerase chain reaction (PCR) method."
+    source:
+      citation: "The Nobel Prize in Chemistry 1993. NobelPrize.org, Nobel Prize Outreach."
+      url: "https://www.nobelprize.org/prizes/chemistry/1993/summary/"
+
+  cas9_virus_memory:
+    statement: "After a virus attack, bacteria added new spacers taken from the virus's DNA to their CRISPR locus; together with the cas genes, these spacers gave resistance to that virus, and adding or removing spacers changed which viruses the cell resisted."
+    source:
+      citation: "Barrangou R, Fremaux C, Deveau H, Richards M, Boyaval P, Moineau S, Romero DA, Horvath P (2007) CRISPR provides acquired resistance against viruses in prokaryotes. Science 315:1709–1712."
+      doi: "10.1126/science.1138140"
+      pmid: 17379808
+
+  cas9_casgevy_approval:
+    statement: "On 16 November 2023 the UK regulator authorised Casgevy for sickle-cell disease and transfusion-dependent β-thalassemia in patients aged 12 and over: the first licensed medicine that uses CRISPR. In the sickle-cell trial's interim analysis, 28 of 29 patients were free of severe pain crises for at least 12 months."
+    source:
+      citation: "Medicines and Healthcare products Regulatory Agency (2023) MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia. GOV.UK press release."
+      url: "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+
+  cas9_casgevy_fetal_hemoglobin:
+    statement: "Patients' own blood stem cells were edited with CRISPR-Cas9 at an enhancer of BCL11A, a gene that switches off fetal hemoglobin in red-cell precursors; after the edited cells were returned, fetal hemoglobin rose, and the patient with sickle-cell disease had no more vaso-occlusive crises."
+    source:
+      citation: "Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, Foell J, de la Fuente J, Grupp S, Handgretinger R, Ho TW, Kattamis A, Kernytsky A, Lekstrom-Himes J, Li AM, Locatelli F, Mapara MY, de Montalembert M, Rondelli D, Sharma A, Sheth S, Soni S, Steinberg MH, Wall D, Yen A, Corbacioglu S (2021) CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. N Engl J Med 384:252–260."
+      doi: "10.1056/NEJMoa2031054"
+      pmid: 33283989
+
+  antibody_drug_her2_share:
+    statement: "Of female breast cancers diagnosed in 2019–2023 in the SEER 21 registries (United States), about 13% were HER2-positive (9.3% hormone-receptor-positive/HER2-positive and 4.0% hormone-receptor-negative/HER2-positive); the subtype of 5.5% was unknown."
+    source:
+      citation: "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Female Breast Cancer Subtypes. SEER."
+      url: "https://seer.cancer.gov/statfacts/html/breast-subtypes.html"
+
+  antibody_drug_metastatic_trial:
+    statement: "HER2 is overexpressed in a large share of breast cancers and makes the tumours more aggressive. In women with metastatic breast cancer overexpressing HER2, adding trastuzumab to chemotherapy lengthened median survival from 20.3 to 25.1 months; the main side effect was weakening of the heart (cardiac dysfunction)."
+    source:
+      citation: "Slamon DJ, Leyland-Jones B, Shak S, Fuchs H, Paton V, Bajamonde A, Fleming T, Eiermann W, Wolter J, Pegram M, Baselga J, Norton L (2001) Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med 344:783–792."
+      doi: "10.1056/NEJM200103153441101"
+      pmid: 11248153
+
+  antibody_drug_adjuvant_trial:
+    statement: "In two combined trials of women with surgically removed HER2-positive breast cancer, adding a year of trastuzumab to chemotherapy roughly halved the rate of recurrence, second cancer or death (hazard ratio 0.48) and reduced the risk of death by 33%."
+    source:
+      citation: "Romond EH, Perez EA, Bryant J, Suman VJ, Geyer CE Jr, Davidson NE, Tan-Chiu E, Martino S, Paik S, Kaufman PA, Swain SM, Pisansky TM, Fehrenbacher L, Kutteh LA, Vogel VG, Visscher DW, Yothers G, Jenkins RB, Brown AM, Dakhil SR, Mamounas EP, Lingle WL, Klein PM, Ingle JN, Wolmark N (2005) Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med 353:1673–1684."
+      doi: "10.1056/NEJMoa052122"
+      pmid: 16236738

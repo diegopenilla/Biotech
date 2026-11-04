@@ -1,5 +1,5 @@
 title: Enzima de restricción
-subtitle: Tijeras moleculares que cortan el ADN en una sola secuencia de seis letras
+subtitle: Una defensa de las bacterias que corta el ADN de los virus, hoy las tijeras de la clonación de genes
 habitat: Bacterias (E. coli) · hoy, una herramienta habitual en los laboratorios de ADN
 wonder:
   text: Antes de cortar, EcoRV dobla su ADN unos 50°, justo en el centro del sitio de seis letras.
@@ -44,7 +44,7 @@ stats:
 tour:
   a-clamp-for-dna:
     title: Una pinza para el ADN
-    text: 'Las bacterias fabrican enzimas de restricción para trocear el ADN de los virus que las invaden. EcoRV está formada por dos mitades idénticas, la {subunit-a} y la {subunit-b}, que se cierran alrededor de la doble hélice como dos manos. Solo corta donde encuentra seis letras seguidas, GATATC: su {recognition-site}.'
+    text: 'EcoRV está formada por dos mitades idénticas, la {subunit-a} y la {subunit-b}, que se cierran alrededor de la doble hélice como dos manos. Solo corta donde encuentra seis letras seguidas, GATATC: su {recognition-site}. Eso es lo que la hace útil en un laboratorio: en cualquier trozo de ADN, los cortes caen en lugares que se pueden predecir a partir de la secuencia.'
     predict:
       question: Para buscar GATATC, ¿tiene EcoRV que separar las dos cadenas del ADN?
       options:
@@ -55,7 +55,17 @@ tour:
       reveal: No. Los bordes de los pares de bases quedan al descubierto en los surcos del ADN. Un bucle corto de cada subunidad entra en el surco mayor y forma puentes de hidrógeno con las bases de GATATC, mientras las dos cadenas siguen emparejadas. Muchas proteínas que se unen al ADN lo leen así.
   reading-without-unzipping:
     title: Leer sin abrir
-    text: 'Un corte fino por el centro del sitio. Cada subunidad mete su {recognition-loops|bucle de reconocimiento} en el surco mayor, donde toca las bases del {recognition-site}. GATATC es un palíndromo: leídas de 5′ a 3′, las dos cadenas dicen lo mismo, así que cada subunidad idéntica lee una mitad.'
+    text: 'Un corte fino por el centro del sitio. Cada subunidad mete su {recognition-loops|bucle de reconocimiento} en el surco mayor, donde toca las bases del {recognition-site}. GATATC es un palíndromo: leídas de 5′ a 3′, las dos cadenas dicen lo mismo, así que cada subunidad idéntica lee una mitad. En otro ADN, EcoRV lo sujeta con menos fuerza y la doble hélice sigue recta; solo en GATATC lo agarra del todo.'
   kinked-then-cut:
     title: Doblado y cortado
-    text: 'En un corte a lo largo del ADN se ve el codo: EcoRV dobla la doble hélice unos 50° en el centro del {recognition-site}. El esqueleto de cada cadena queda entonces junto a los {cutting-residues}, que, con magnesio, cortan las dos cadenas entre la T y la A y dejan extremos romos. La bacteria marca sus propios sitios GATATC con grupos metilo, así que solo se corta el ADN ajeno.'
+    text: 'En un corte a lo largo del ADN se ve el codo: EcoRV dobla la doble hélice unos 50° en el centro del {recognition-site}. El esqueleto de cada cadena queda entonces junto a los {cutting-residues}, que, con magnesio, cortan las dos cadenas entre la T y la A y dejan extremos romos. La bacteria marca sus propios sitios GATATC con grupos metilo, así que solo se corta el ADN ajeno. En el laboratorio, los extremos romos como estos pueden unirse a otros trozos de ADN para construir genes nuevos.'
+why:
+  lead:
+    text: 'Las bacterias sufren el ataque de virus que inyectan su propio ADN en la célula. Las enzimas de restricción son una de sus defensas: cada una corta el ADN allí donde encuentra una secuencia corta de letras. Una enzima compañera marca esa secuencia en el ADN de la propia bacteria, así que solo se corta el ADN del invasor.'
+  points:
+    cloning:
+      text: 'En 1973, unos científicos cortaron dos anillos distintos de ADN bacteriano con una enzima de restricción, unieron los trozos en un solo anillo y lo introdujeron en E. coli, donde funcionó: el comienzo de la clonación de genes.'
+    insulin:
+      text: Cortar y unir ADN de esta forma, lo que se llama ADN recombinante, permitió que las bacterias fabricaran proteínas humanas. El primer medicamento hecho así fue la insulina humana, la hormona que se inyectan muchas personas con diabetes.
+    nobel:
+      text: Werner Arber, Daniel Nathans y Hamilton Smith compartieron el Premio Nobel de Fisiología o Medicina de 1978 por descubrir las enzimas de restricción y ponerlas a trabajar en la genética.

@@ -9,7 +9,7 @@
  "id": "antibody-drug",
  "number": 193,
  "title": "Anticorps thérapeutique",
- "subtitle": "Trastuzumab (Herceptin) : un anticorps devenu médicament contre le cancer",
+ "subtitle": "Trastuzumab (Herceptin) : un anticorps devenu médicament contre le cancer du sein HER2 positif",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,39 @@
    "label": "Médecine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les anticorps servent de pinces au système immunitaire : chacun s’accroche à une seule cible. Le trastuzumab, vendu sous le nom d’Herceptin, est un anticorps conçu pour saisir HER2, un récepteur que certaines cellules de cancer du sein fabriquent en bien trop grande quantité. Ces tumeurs ont tendance à être plus agressives.",
+   "facts": [
+    "antibody_drug_metastatic_trial",
+    "trastuzumab_humanized"
+   ]
+  },
+  "points": [
+   {
+    "id": "who-it-helps",
+    "text": "Aux États-Unis, environ un cancer du sein sur sept est HER2 positif : ce sont les cancers pour lesquels le médicament est conçu.",
+    "facts": [
+     "antibody_drug_her2_share",
+     "antibody_drug_metastatic_trial"
+    ]
+   },
+   {
+    "id": "after-surgery",
+    "text": "Après la chirurgie d’un cancer HER2 positif, ajouter un an de trastuzumab à la chimiothérapie a réduit de moitié le risque que le cancer revienne (ou d’un nouveau cancer ou du décès) et d’un tiers le risque de décès.",
+    "facts": [
+     "antibody_drug_adjuvant_trial"
+    ]
+   },
+   {
+    "id": "spread",
+    "text": "Pour un cancer qui s’était propagé, l’ajouter à la chimiothérapie a allongé la survie médiane d’environ 20 à 25 mois. Il peut aussi affaiblir le cœur, ce que les médecins surveillent.",
+    "facts": [
+     "antibody_drug_metastatic_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Herceptin était au départ un anticorps de souris : les scientifiques ont gardé ses boucles de liaison et reconstruit presque tout le reste avec des pièces d’anticorps humains.",
   "fact": "trastuzumab_humanized"
@@ -148,6 +180,29 @@
   }
  ],
  "facts": {
+  "antibody_drug_adjuvant_trial": {
+   "statement": "Dans deux essais combinés chez des femmes opérées d’un cancer du sein HER2 positif, ajouter un an de trastuzumab à la chimiothérapie a réduit environ de moitié le taux de récidive, de second cancer ou de décès (rapport de risques 0,48) et diminué le risque de décès de 33 %.",
+   "source": {
+    "citation": "Romond EH, Perez EA, Bryant J, Suman VJ, Geyer CE Jr, Davidson NE, Tan-Chiu E, Martino S, Paik S, Kaufman PA, Swain SM, Pisansky TM, Fehrenbacher L, Kutteh LA, Vogel VG, Visscher DW, Yothers G, Jenkins RB, Brown AM, Dakhil SR, Mamounas EP, Lingle WL, Klein PM, Ingle JN, Wolmark N (2005) Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med 353:1673–1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": 16236738
+   }
+  },
+  "antibody_drug_her2_share": {
+   "statement": "Parmi les cancers du sein féminins diagnostiqués en 2019–2023 dans les registres SEER 21 (États-Unis), environ 13 % étaient HER2 positifs (9,3 % positifs pour les récepteurs hormonaux et HER2, 4,0 % négatifs pour les récepteurs hormonaux et HER2 positifs) ; le sous-type était inconnu pour 5,5 %.",
+   "source": {
+    "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Female Breast Cancer Subtypes. SEER.",
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html"
+   }
+  },
+  "antibody_drug_metastatic_trial": {
+   "statement": "HER2 est surexprimé dans une part importante des cancers du sein et rend les tumeurs plus agressives. Chez les femmes atteintes d’un cancer du sein métastatique surexprimant HER2, ajouter le trastuzumab à la chimiothérapie a allongé la survie médiane de 20,3 à 25,1 mois ; le principal effet indésirable était un affaiblissement du cœur (dysfonction cardiaque).",
+   "source": {
+    "citation": "Slamon DJ, Leyland-Jones B, Shak S, Fuchs H, Paton V, Bajamonde A, Fleming T, Eiermann W, Wolter J, Pegram M, Baselga J, Norton L (2001) Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med 344:783–792.",
+    "doi": "10.1056/NEJM200103153441101",
+    "pmid": 11248153
+   }
+  },
   "herceptin_fab_her2": {
    "value": 2,
    "unit": "count",
@@ -189,7 +244,7 @@
    "view": "end-of-arm",
    "lod": 0,
    "title": "Un bras du Y",
-   "text": "Un anticorps a la forme d’un Y. Voici un bras du Y, appelé Fab, formé d’une {light-chain} et d’une {heavy-chain}. Vu depuis le bout du bras, il cache sa pointe contre HER2, un récepteur dressé à la surface des cellules.",
+   "text": "Un anticorps a la forme d’un Y. Voici un bras du Y, appelé Fab, formé d’une {light-chain} et d’une {heavy-chain}. Vu depuis le bout du bras, il cache sa pointe contre HER2, un récepteur dressé à la surface des cellules. C’est à cette pointe que le médicament fait son travail : tenir HER2.",
    "predict": {
     "question": "Quelle partie de l’anticorps touche réellement HER2 ?",
     "options": [
@@ -208,7 +263,7 @@
    "view": "front",
    "lod": 0,
    "title": "Une prise près de la membrane",
-   "text": "De face : le {her2} s’élève depuis la surface de la cellule, qui se trouverait sous l’image. Le médicament saisit le {her2-domain-iv}, la partie la plus proche de la membrane. Dans certains cancers du sein, les cellules fabriquent beaucoup trop de HER2, ce qui contribue à leur croissance ; le médicament s’y accroche."
+   "text": "De face : le {her2} s’élève depuis la surface de la cellule, qui se trouverait sous l’image. Le médicament saisit le {her2-domain-iv}, la partie la plus proche de la membrane. Dans certains cancers du sein, les cellules fabriquent beaucoup trop de HER2, ce qui contribue à leur croissance ; le médicament s’y accroche. Au laboratoire, l’anticorps freine la croissance de ces cellules et aide les cellules immunitaires à les tuer."
   },
   {
    "id": "six-loops",

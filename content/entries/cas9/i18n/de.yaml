@@ -1,5 +1,5 @@
 title: Cas9
-subtitle: Der RNA-gesteuerte DNA-Schneider, mit dem CRISPR Gene verändert
+subtitle: Eine Waffe der Bakterien gegen Viren – heute der Gen-Editor hinter CRISPR
 habitat: Bakterien (Streptococcus pyogenes) · heute weltweit in Laboren für Genom-Editierung
 wonder:
   text: Emmanuelle Charpentier und Jennifer Doudna erhielten den Chemie-Nobelpreis 2020 dafür, dass sie Cas9 zu einem Werkzeug für die Genom-Editierung machten.
@@ -49,7 +49,7 @@ stats:
 tour:
   two-lobes-and-a-guide:
     title: Zwei Bereiche und eine Guide-RNA
-    text: Cas9 ist ein einziges großes Protein, gefaltet in zwei Bereiche. Oben sitzt der {rec-lobe}; der Nukleasebereich darunter trägt zwei Schneidedomänen, die {ruvc} und die {hnh}, sowie eine {pam-interacting}. Außerdem trägt Cas9 eine Guide-RNA, deren {rna-scaffold|Gerüst} aus dem Protein herausragt.
+    text: Cas9 ist ein einziges großes Protein, gefaltet in zwei Bereiche. Oben sitzt der {rec-lobe}; der Nukleasebereich darunter trägt zwei Schneidedomänen, die {ruvc} und die {hnh}, sowie eine {pam-interacting}. Außerdem trägt Cas9 eine Guide-RNA, deren {rna-scaffold|Gerüst} aus dem Protein herausragt. Die Guide-RNA bestimmt, wo Cas9 schneidet; das Protein übernimmt das Schneiden.
     predict:
       question: Wie findet Cas9 unter Milliarden DNA-Buchstaben die eine Stelle, die es schneiden soll?
       options:
@@ -60,7 +60,17 @@ tour:
       reveal: 'Mit seiner Guide-RNA. Eine 20 Buchstaben lange Guide-Sequenz paart Base für Base mit der Ziel-DNA; ändert man diese 20 Buchstaben, schneidet Cas9 ein anderes Gen. Das Protein prüft noch etwas selbst: Es schneidet nur neben einer kurzen Sequenz namens PAM (NGG), die die PAM-interagierende Domäne liest.'
   guide-meets-target:
     title: Guide trifft Ziel
-    text: 'Ein Schnitt durch die Mitte: Die {guide-sequence} und der {target-dna} bilden eine kurze RNA-DNA-Doppelhelix von etwa 20 Basenpaaren, die in einer Furche zwischen den beiden Bereichen liegt. Der {rec-lobe} schließt sich von oben darüber, und das {rna-scaffold} hält die Guide-Sequenz an ihrem Platz.'
+    text: 'Ein Schnitt durch die Mitte: Die {guide-sequence} und der {target-dna} bilden eine kurze RNA-DNA-Doppelhelix von etwa 20 Basenpaaren, die in einer Furche zwischen den beiden Bereichen liegt. Der {rec-lobe} schließt sich von oben darüber, und das {rna-scaffold} hält die Guide-Sequenz an ihrem Platz. Im Bakterium wird die Guide-RNA von einem gespeicherten Stück Virus-DNA abgeschrieben; im Labor schreiben Forschende ihre eigene.'
   two-cuts:
     title: Zwei Klingen, ein Bruch
     text: 'Die {hnh|HNH-Nuklease} schneidet den Zielstrang und die {ruvc|RuvC-Nuklease} den anderen DNA-Strang, der in diesem Kristall fehlt: Zusammen durchtrennen sie die Doppelhelix. Wenn die Zelle den Bruch repariert, kann sich das Gen verändern. Bei diesem Cas9-Protein wurden zwei schneidende Aminosäuren ausgetauscht (D10A, H840A), daher hielt es die DNA fest, ohne sie zu schneiden.'
+why:
+  lead:
+    text: 'Bakterien führen Buch über Viren, die sie angegriffen haben: kurze Stücke Virus-DNA, gespeichert im eigenen Genom, in einem Bereich namens CRISPR. Cas9 trägt eine RNA-Kopie eines solchen Stücks und schneidet jede DNA, die dazu passt. Kommt das Virus wieder, wird seine DNA zerschnitten.'
+  points:
+    editing:
+      text: '2012 zeigten Forschende, dass eine einzige entworfene Guide-RNA Cas9 zu einer DNA-Sequenz ihrer Wahl schicken kann. Tausche die Guide-RNA aus, und Cas9 schneidet woanders: ein Werkzeug, um Gene zu verändern.'
+    first-medicine:
+      text: 2023 wurde Casgevy das erste zugelassene Medikament, das mit CRISPR hergestellt wird, gegen die Sichelzellkrankheit und eine verwandte Blutkrankheit. In der Studie hatten 28 von 29 Sichelzell-Patienten mindestens ein Jahr lang keine schweren Schmerzkrisen.
+    fetal-hemoglobin:
+      text: Es repariert die Sichelzell-Mutation nicht. Cas9 schneidet einen Genschalter in den eigenen Blutstammzellen des Patienten, sodass seine roten Blutkörperchen wieder fetales Hämoglobin bilden, die Form, die vor der Geburt gebildet wird.

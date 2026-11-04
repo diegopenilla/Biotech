@@ -9,7 +9,7 @@
  "id": "cas9",
  "number": 192,
  "title": "Cas9",
- "subtitle": "El cortador de ADN guiado por ARN de la edición genética con CRISPR",
+ "subtitle": "Un arma de las bacterias contra los virus, hoy el editor de genes detrás de CRISPR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,38 @@
    "label": "Máquina molecular"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Las bacterias guardan un registro de los virus que las han atacado: trozos cortos de ADN viral almacenados en su propio genoma, en una región llamada CRISPR. Cas9 lleva una copia en ARN de uno de esos trozos y corta cualquier ADN que coincida con ella, así que, si el virus vuelve, su ADN queda cortado.",
+   "facts": [
+    "cas9_virus_memory",
+    "cas9_two_nucleases"
+   ]
+  },
+  "points": [
+   {
+    "id": "editing",
+    "text": "En 2012, unos científicos demostraron que un único ARN guía diseñado puede enviar a Cas9 a cortar la secuencia de ADN que ellos elijan. Si se cambia la guía, Cas9 corta en otro sitio: una herramienta para cambiar genes.",
+    "facts": [
+     "cas9_two_nucleases"
+    ]
+   },
+   {
+    "id": "first-medicine",
+    "text": "En 2023, Casgevy se convirtió en el primer medicamento aprobado hecho con CRISPR, para la anemia falciforme y otro trastorno de la sangre emparentado. En su ensayo, 28 de 29 pacientes con anemia falciforme no tuvieron crisis de dolor graves durante al menos un año.",
+    "facts": [
+     "cas9_casgevy_approval"
+    ]
+   },
+   {
+    "id": "fetal-hemoglobin",
+    "text": "No repara la mutación de la anemia falciforme. Cas9 corta un interruptor genético en las propias células madre de la sangre del paciente, para que sus glóbulos rojos vuelvan a fabricar hemoglobina fetal, la que se produce antes de nacer.",
+    "facts": [
+     "cas9_casgevy_fetal_hemoglobin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Emmanuelle Charpentier y Jennifer Doudna ganaron el Premio Nobel de Química 2020 por convertir Cas9 en una herramienta para editar genes.",
   "fact": "crispr_nobel_2020"
@@ -153,6 +184,21 @@
   }
  ],
  "facts": {
+  "cas9_casgevy_approval": {
+   "statement": "El 16 de noviembre de 2023, la agencia reguladora del Reino Unido autorizó Casgevy para la anemia falciforme y la β-talasemia dependiente de transfusiones en pacientes de 12 años o más: el primer medicamento autorizado que usa CRISPR. En el análisis intermedio del ensayo de anemia falciforme, 28 de 29 pacientes estuvieron libres de crisis de dolor graves durante al menos 12 meses.",
+   "source": {
+    "citation": "Medicines and Healthcare products Regulatory Agency (2023) MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia. GOV.UK press release.",
+    "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+   }
+  },
+  "cas9_casgevy_fetal_hemoglobin": {
+   "statement": "Se editaron con CRISPR-Cas9 las propias células madre sanguíneas de los pacientes en un potenciador de BCL11A, un gen que apaga la hemoglobina fetal en los precursores de los glóbulos rojos; tras devolverles las células editadas, la hemoglobina fetal aumentó y el paciente con anemia falciforme dejó de tener crisis vasooclusivas.",
+   "source": {
+    "citation": "Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, Foell J, de la Fuente J, Grupp S, Handgretinger R, Ho TW, Kattamis A, Kernytsky A, Lekstrom-Himes J, Li AM, Locatelli F, Mapara MY, de Montalembert M, Rondelli D, Sharma A, Sheth S, Soni S, Steinberg MH, Wall D, Yen A, Corbacioglu S (2021) CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. N Engl J Med 384:252–260.",
+    "doi": "10.1056/NEJMoa2031054",
+    "pmid": 33283989
+   }
+  },
   "cas9_complex": {
    "value": 3,
    "unit": "count",
@@ -162,6 +208,22 @@
     "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
     "doi": "10.1016/j.cell.2014.02.001",
     "pmid": 24529477
+   }
+  },
+  "cas9_two_nucleases": {
+   "statement": "Guiada por un ARN doble, o por un único ARN guía diseñado, Cas9 corta las dos cadenas del ADN en un sitio que coincide con la guía: su dominio HNH corta la cadena complementaria y su dominio similar a RuvC, la no complementaria.",
+   "source": {
+    "citation": "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E (2012) A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science 337:816–821.",
+    "doi": "10.1126/science.1225829",
+    "pmid": 22745249
+   }
+  },
+  "cas9_virus_memory": {
+   "statement": "Tras el ataque de un virus, las bacterias añadieron a su locus CRISPR nuevos espaciadores tomados del ADN del virus; junto con los genes cas, esos espaciadores daban resistencia a ese virus, y añadir o quitar espaciadores cambiaba los virus a los que resistía la célula.",
+   "source": {
+    "citation": "Barrangou R, Fremaux C, Deveau H, Richards M, Boyaval P, Moineau S, Romero DA, Horvath P (2007) CRISPR provides acquired resistance against viruses in prokaryotes. Science 315:1709–1712.",
+    "doi": "10.1126/science.1138140",
+    "pmid": 17379808
    }
   },
   "crispr_nobel_2020": {
@@ -193,7 +255,7 @@
    "view": "front",
    "lod": 0,
    "title": "Dos lóbulos y una guía",
-   "text": "Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína.",
+   "text": "Cas9 es una sola proteína grande plegada en dos lóbulos. El {rec-lobe} está arriba; el lóbulo nucleasa, debajo, lleva dos dominios de corte, la {ruvc} y la {hnh}, y un {pam-interacting}. Cas9 también lleva un ARN guía, cuyo {rna-scaffold} sobresale de la proteína. La guía decide dónde corta Cas9; la proteína hace el corte.",
    "predict": {
     "question": "Entre miles de millones de letras de ADN, ¿cómo encuentra Cas9 el único lugar que debe cortar?",
     "options": [
@@ -212,7 +274,7 @@
    "view": "duplex-slice",
    "lod": 0,
    "title": "La guía encuentra la diana",
-   "text": "Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio."
+   "text": "Un corte por el centro: la {guide-sequence} y la {target-dna} forman una doble hélice corta de ARN y ADN, de unos 20 pares de bases, que descansa en un surco entre los dos lóbulos. El {rec-lobe} se cierra sobre ella desde arriba, y el {rna-scaffold} mantiene la guía en su sitio. En la bacteria, la guía se copia de un trozo de ADN viral guardado; en el laboratorio, los científicos escriben la suya."
   },
   {
    "id": "two-cuts",

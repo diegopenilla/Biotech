@@ -9,7 +9,7 @@
  "id": "antibody-drug",
  "number": 193,
  "title": "Anticorpo terapêutico",
- "subtitle": "Trastuzumabe (Herceptin): um anticorpo transformado em remédio contra o câncer",
+ "subtitle": "Trastuzumabe (Herceptin): um anticorpo transformado em remédio contra o câncer de mama HER2-positivo",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,39 @@
    "label": "Medicina"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Os anticorpos são os agarradores do sistema imunológico: cada um se prende a um único alvo. O trastuzumabe, vendido como Herceptin, é um anticorpo feito para agarrar o HER2, um receptor que algumas células de câncer de mama produzem em excesso. Esses tumores tendem a crescer de forma mais agressiva.",
+   "facts": [
+    "antibody_drug_metastatic_trial",
+    "trastuzumab_humanized"
+   ]
+  },
+  "points": [
+   {
+    "id": "who-it-helps",
+    "text": "Cerca de um em cada sete cânceres de mama diagnosticados nos Estados Unidos é HER2-positivo: são os cânceres para os quais o remédio é feito.",
+    "facts": [
+     "antibody_drug_her2_share",
+     "antibody_drug_metastatic_trial"
+    ]
+   },
+   {
+    "id": "after-surgery",
+    "text": "Depois da cirurgia de um câncer HER2-positivo, acrescentar um ano de trastuzumabe à quimioterapia reduziu pela metade o risco de o câncer voltar (ou de um novo câncer ou morte) e diminuiu em um terço o risco de morte.",
+    "facts": [
+     "antibody_drug_adjuvant_trial"
+    ]
+   },
+   {
+    "id": "spread",
+    "text": "No câncer que já tinha se espalhado, acrescentá-lo à quimioterapia aumentou a sobrevida mediana de cerca de 20 para 25 meses. Ele também pode enfraquecer o coração, algo que os médicos acompanham.",
+    "facts": [
+     "antibody_drug_metastatic_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "O Herceptin começou como um anticorpo de camundongo: os cientistas mantiveram suas alças de ligação e reconstruíram quase todo o resto com peças de anticorpos humanos.",
   "fact": "trastuzumab_humanized"
@@ -148,6 +180,29 @@
   }
  ],
  "facts": {
+  "antibody_drug_adjuvant_trial": {
+   "statement": "Em dois estudos combinados com mulheres operadas de câncer de mama HER2-positivo, acrescentar um ano de trastuzumabe à quimioterapia reduziu aproximadamente pela metade a taxa de recidiva, segundo câncer ou morte (razão de risco 0,48) e reduziu o risco de morte em 33%.",
+   "source": {
+    "citation": "Romond EH, Perez EA, Bryant J, Suman VJ, Geyer CE Jr, Davidson NE, Tan-Chiu E, Martino S, Paik S, Kaufman PA, Swain SM, Pisansky TM, Fehrenbacher L, Kutteh LA, Vogel VG, Visscher DW, Yothers G, Jenkins RB, Brown AM, Dakhil SR, Mamounas EP, Lingle WL, Klein PM, Ingle JN, Wolmark N (2005) Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med 353:1673–1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": 16236738
+   }
+  },
+  "antibody_drug_her2_share": {
+   "statement": "Dos cânceres de mama femininos diagnosticados em 2019–2023 nos registros SEER 21 (Estados Unidos), cerca de 13% eram HER2-positivos (9,3% com receptor hormonal positivo e HER2 positivo e 4,0% com receptor hormonal negativo e HER2 positivo); em 5,5% o subtipo era desconhecido.",
+   "source": {
+    "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Female Breast Cancer Subtypes. SEER.",
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html"
+   }
+  },
+  "antibody_drug_metastatic_trial": {
+   "statement": "O HER2 é superexpresso numa parte importante dos cânceres de mama e torna os tumores mais agressivos. Em mulheres com câncer de mama metastático que superexpressava HER2, acrescentar trastuzumabe à quimioterapia aumentou a sobrevida mediana de 20,3 para 25,1 meses; o principal efeito adverso foi o enfraquecimento do coração (disfunção cardíaca).",
+   "source": {
+    "citation": "Slamon DJ, Leyland-Jones B, Shak S, Fuchs H, Paton V, Bajamonde A, Fleming T, Eiermann W, Wolter J, Pegram M, Baselga J, Norton L (2001) Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med 344:783–792.",
+    "doi": "10.1056/NEJM200103153441101",
+    "pmid": 11248153
+   }
+  },
   "herceptin_fab_her2": {
    "value": 2,
    "unit": "count",
@@ -189,7 +244,7 @@
    "view": "end-of-arm",
    "lod": 0,
    "title": "Um braço do Y",
-   "text": "Um anticorpo tem forma de Y. Este é um braço do Y, chamado Fab, formado por uma {light-chain} e uma {heavy-chain}. Visto da ponta do braço, ele esconde sua extremidade contra o HER2, um receptor que se ergue na superfície das células.",
+   "text": "Um anticorpo tem forma de Y. Este é um braço do Y, chamado Fab, formado por uma {light-chain} e uma {heavy-chain}. Visto da ponta do braço, ele esconde sua extremidade contra o HER2, um receptor que se ergue na superfície das células. Essa ponta é onde o remédio faz seu trabalho: segurar o HER2.",
    "predict": {
     "question": "Que parte do anticorpo realmente toca o HER2?",
     "options": [
@@ -208,7 +263,7 @@
    "view": "front",
    "lod": 0,
    "title": "Uma pegada perto da membrana",
-   "text": "De frente: o {her2} se ergue da superfície da célula, que ficaria abaixo da imagem. O remédio agarra o {her2-domain-iv}, a parte mais próxima da membrana. Em alguns cânceres de mama, as células produzem HER2 demais, o que ajuda a impulsionar seu crescimento; ali o remédio se prende a ele."
+   "text": "De frente: o {her2} se ergue da superfície da célula, que ficaria abaixo da imagem. O remédio agarra o {her2-domain-iv}, a parte mais próxima da membrana. Em alguns cânceres de mama, as células produzem HER2 demais, o que ajuda a impulsionar seu crescimento; ali o remédio se prende a ele. No laboratório, o anticorpo freia o crescimento dessas células e ajuda as células do sistema imunológico a matá-las."
   },
   {
    "id": "six-loops",

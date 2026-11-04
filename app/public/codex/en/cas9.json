@@ -9,7 +9,7 @@
  "id": "cas9",
  "number": 192,
  "title": "Cas9",
- "subtitle": "The RNA-guided DNA cutter behind CRISPR gene editing",
+ "subtitle": "A bacterial weapon against viruses, now the gene editor behind CRISPR",
  "types": [
   {
    "id": "biotechnology",
@@ -20,7 +20,38 @@
    "label": "Molecular machine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Bacteria keep a record of viruses that have attacked them: short pieces of virus DNA stored in their own genome, in a region called CRISPR. Cas9 carries an RNA copy of one piece and cuts any DNA that matches it, so a virus that returns has its DNA cut.",
+   "facts": [
+    "cas9_virus_memory",
+    "cas9_two_nucleases"
+   ]
+  },
+  "points": [
+   {
+    "id": "editing",
+    "text": "In 2012, scientists showed that one designed guide RNA can send Cas9 to cut a DNA sequence of their choosing. Change the guide and Cas9 cuts somewhere else: a tool for changing genes.",
+    "facts": [
+     "cas9_two_nucleases"
+    ]
+   },
+   {
+    "id": "first-medicine",
+    "text": "In 2023, Casgevy became the first approved medicine made with CRISPR, for sickle-cell disease and a related blood disorder. In its trial, 28 of 29 sickle-cell patients had no severe pain crises for at least a year.",
+    "facts": [
+     "cas9_casgevy_approval"
+    ]
+   },
+   {
+    "id": "fetal-hemoglobin",
+    "text": "It does not repair the sickle-cell mutation. Cas9 cuts a gene switch in the patient's own blood stem cells, so their red cells make fetal hemoglobin again, the kind made before birth.",
+    "facts": [
+     "cas9_casgevy_fetal_hemoglobin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for turning Cas9 into a tool for editing genes.",
   "fact": "crispr_nobel_2020"
@@ -153,6 +184,21 @@
   }
  ],
  "facts": {
+  "cas9_casgevy_approval": {
+   "statement": "On 16 November 2023 the UK regulator authorised Casgevy for sickle-cell disease and transfusion-dependent β-thalassemia in patients aged 12 and over: the first licensed medicine that uses CRISPR. In the sickle-cell trial's interim analysis, 28 of 29 patients were free of severe pain crises for at least 12 months.",
+   "source": {
+    "citation": "Medicines and Healthcare products Regulatory Agency (2023) MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia. GOV.UK press release.",
+    "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+   }
+  },
+  "cas9_casgevy_fetal_hemoglobin": {
+   "statement": "Patients' own blood stem cells were edited with CRISPR-Cas9 at an enhancer of BCL11A, a gene that switches off fetal hemoglobin in red-cell precursors; after the edited cells were returned, fetal hemoglobin rose, and the patient with sickle-cell disease had no more vaso-occlusive crises.",
+   "source": {
+    "citation": "Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, Foell J, de la Fuente J, Grupp S, Handgretinger R, Ho TW, Kattamis A, Kernytsky A, Lekstrom-Himes J, Li AM, Locatelli F, Mapara MY, de Montalembert M, Rondelli D, Sharma A, Sheth S, Soni S, Steinberg MH, Wall D, Yen A, Corbacioglu S (2021) CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. N Engl J Med 384:252–260.",
+    "doi": "10.1056/NEJMoa2031054",
+    "pmid": 33283989
+   }
+  },
   "cas9_complex": {
    "value": 3,
    "unit": "count",
@@ -162,6 +208,22 @@
     "citation": "Nishimasu H, Ran FA, Hsu PD, Konermann S, Shehata SI, Dohmae N, Ishitani R, Zhang F, Nureki O (2014) Crystal structure of Cas9 in complex with guide RNA and target DNA. Cell 156:935–949.",
     "doi": "10.1016/j.cell.2014.02.001",
     "pmid": 24529477
+   }
+  },
+  "cas9_two_nucleases": {
+   "statement": "Guided by a dual RNA, or by a single engineered guide RNA, Cas9 cuts both DNA strands at a site that matches the guide: its HNH domain cuts the complementary strand and its RuvC-like domain the non-complementary strand.",
+   "source": {
+    "citation": "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E (2012) A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science 337:816–821.",
+    "doi": "10.1126/science.1225829",
+    "pmid": 22745249
+   }
+  },
+  "cas9_virus_memory": {
+   "statement": "After a virus attack, bacteria added new spacers taken from the virus's DNA to their CRISPR locus; together with the cas genes, these spacers gave resistance to that virus, and adding or removing spacers changed which viruses the cell resisted.",
+   "source": {
+    "citation": "Barrangou R, Fremaux C, Deveau H, Richards M, Boyaval P, Moineau S, Romero DA, Horvath P (2007) CRISPR provides acquired resistance against viruses in prokaryotes. Science 315:1709–1712.",
+    "doi": "10.1126/science.1138140",
+    "pmid": 17379808
    }
   },
   "crispr_nobel_2020": {
@@ -193,7 +255,7 @@
    "view": "front",
    "lod": 0,
    "title": "Two lobes and a guide",
-   "text": "Cas9 is one large protein folded into two lobes. The {rec-lobe} sits on top; the nuclease lobe below carries two cutting domains, {ruvc} and {hnh}, and a {pam-interacting}. Cas9 also carries a guide RNA, whose {rna-scaffold} sticks out of the protein.",
+   "text": "Cas9 is one large protein folded into two lobes. The {rec-lobe} sits on top; the nuclease lobe below carries two cutting domains, {ruvc} and {hnh}, and a {pam-interacting}. Cas9 also carries a guide RNA, whose {rna-scaffold} sticks out of the protein. The guide decides where Cas9 cuts; the protein does the cutting.",
    "predict": {
     "question": "Out of billions of DNA letters, how does Cas9 find the one place it should cut?",
     "options": [
@@ -212,7 +274,7 @@
    "view": "duplex-slice",
    "lod": 0,
    "title": "Guide meets target",
-   "text": "Sliced through the middle: the {guide-sequence} and the {target-dna} form a short RNA–DNA double helix, about 20 base pairs long, lying in a groove between the two lobes. The {rec-lobe} closes over it from above, and the {rna-scaffold} anchors the guide in place."
+   "text": "Sliced through the middle: the {guide-sequence} and the {target-dna} form a short RNA–DNA double helix, about 20 base pairs long, lying in a groove between the two lobes. The {rec-lobe} closes over it from above, and the {rna-scaffold} anchors the guide in place. In the bacterium, the guide is copied from a stored piece of virus DNA; in the lab, scientists write their own."
   },
   {
    "id": "two-cuts",

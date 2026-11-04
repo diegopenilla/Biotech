@@ -1,5 +1,5 @@
 title: Taq polymérase
-subtitle: La copieuse d’ADN résistante à la chaleur qui fait marcher la PCR
+subtitle: La copieuse d’ADN d’une bactérie des sources chaudes, devenue le moteur résistant à la chaleur de la PCR
 habitat: Sources chaudes (Thermus aquaticus) · aujourd’hui dans les tubes de PCR du monde entier
 wonder:
   text: La bactérie qui fabrique cette enzyme a d’abord été trouvée dans les sources chaudes du parc national de Yellowstone.
@@ -50,7 +50,7 @@ stats:
 tour:
   a-hand-that-copies:
     title: Une main qui copie l’ADN
-    text: 'Comme d’autres ADN polymérases, Taq possède un domaine copieur en forme de main droite : une {palm}, des {fingers} et un {thumb}. L’ADN se loge dans la fente entre les doigts et le pouce, et le nouveau brin est construit sur la paume. Deux autres domaines se trouvent à côté : un {nuclease-domain} et un {exo-domain|domaine qui relisait autrefois}.'
+    text: 'Comme d’autres ADN polymérases, Taq possède un domaine copieur en forme de main droite : une {palm}, des {fingers} et un {thumb}. L’ADN se loge dans la fente entre les doigts et le pouce, et cette fente le maintient pendant que le nouveau brin est construit sur la paume, lettre après lettre. Deux autres domaines se trouvent à côté : un {nuclease-domain} et un {exo-domain|domaine qui relisait autrefois}.'
     predict:
       question: En PCR, le tube est chauffé à environ 95 °C à chaque cycle pour séparer les brins d’ADN. Qu’arrive-t-il à la Taq polymérase ?
       options:
@@ -61,7 +61,17 @@ tour:
       reveal: 'Elle survit. Taq vient d’une bactérie qui vit dans des sources chaudes, et son repliement résiste aux brefs chauffages : une seule dose d’enzyme suffit pour toute la réaction. Elle copie l’ADN le plus vite vers 80 °C. Les premières expériences de PCR utilisaient une polymérase d’E. coli que la chaleur détruisait, si bien qu’il fallait ajouter de l’enzyme neuve après chaque chauffage.'
   inside-the-cleft:
     title: Dans la fente
-    text: 'Coupe à travers la fente : les deux {catalytic-aspartates} reposent sur la {palm}, au fond du sillon où l’ADN se fixe. Avec deux ions magnésium, ils attachent chaque nouveau nucléotide au brin en croissance. Le {thumb} entoure la nouvelle double hélice, et les {fingers} se referment sur chaque nucléotide entrant.'
+    text: 'Coupe à travers la fente : les deux {catalytic-aspartates} reposent sur la {palm}, au fond du sillon où l’ADN se fixe. Avec deux ions magnésium, ils attachent chaque nouveau nucléotide au brin en croissance : chaque lettre de chaque copie de PCR est ajoutée ici. Le {thumb} entoure la nouvelle double hélice, et les {fingers} se referment sur chaque nucléotide entrant.'
   no-proofreading:
     title: Pas de relecture
     text: Vue de côté. Le {exo-domain} a la forme du domaine qui assure la relecture chez la polymérase d’E. coli, mais il lui manque les acides aminés qui coupent les erreurs. Taq ne peut donc pas corriger ses propres erreurs. Quand les copies doivent être parfaites, les laboratoires utilisent souvent d’autres polymérases résistantes à la chaleur, capables de relecture.
+why:
+  lead:
+    text: 'La bactérie Thermus aquaticus vit dans des sources chaudes et pousse jusqu’à 79 °C. Comme toute cellule, elle doit copier son ADN, et cette polymérase y contribue : elle retire les courtes amorces d’ARN laissées sur l’un des nouveaux brins et comble les trous avec de l’ADN. Elle fonctionne le mieux à 80 °C.'
+  points:
+    pcr:
+      text: La PCR copie encore et encore un tronçon d’ADN choisi. À chaque cycle, on chauffe l’ADN pour séparer ses brins, et Taq résiste. Un tronçon d’un génome humain a ainsi été copié plus de 10 millions de fois.
+    covid:
+      text: Un test PCR pour le virus de la COVID-19 était prêt en janvier 2020, conçu avant que les laboratoires n’aient le moindre échantillon du virus. Il copie une partie des gènes du virus jusqu’à en avoir assez pour la détecter.
+    nobel:
+      text: Kary Mullis a partagé le prix Nobel de chimie 1993 pour l’invention de la PCR. Taq, parce que la chaleur ne la détruit pas, a rendu la méthode beaucoup plus simple.

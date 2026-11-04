@@ -3,7 +3,35 @@
 
 id: restriction-enzyme
 title: "Restriction enzyme"
-subtitle: "Molecular scissors that cut DNA at one six-letter sequence"
+subtitle: "A bacterium's defence that cuts virus DNA, now the scissors of gene cloning"
+why:
+  lead:
+    text: >-
+      Bacteria are attacked by viruses that inject their own DNA into the
+      cell. Restriction enzymes are one of their defences: each one cuts DNA
+      wherever it finds one short sequence of letters. A partner enzyme marks
+      that sequence in the bacterium's own DNA, so only the invader's DNA is
+      cut.
+    facts: [restriction_enzyme_defence, restriction_enzyme_history]
+  points:
+    - id: cloning
+      text: >-
+        In 1973, scientists cut two different rings of bacterial DNA with a
+        restriction enzyme, joined the pieces into one ring and put it into
+        E. coli, where it worked: the start of gene cloning.
+      facts: [restriction_enzyme_first_recombinant, restriction_enzyme_history]
+    - id: insulin
+      text: >-
+        Cutting and joining DNA this way, called recombinant DNA, let bacteria
+        make human proteins. The first medicine made like this was human
+        insulin, the hormone many people with diabetes inject.
+      facts: [restriction_enzyme_insulin_in_bacteria, restriction_enzyme_human_insulin]
+    - id: nobel
+      text: >-
+        Werner Arber, Daniel Nathans and Hamilton Smith shared the 1978 Nobel
+        Prize in Physiology or Medicine for discovering restriction enzymes
+        and putting them to work in genetics.
+      facts: [restriction_enzyme_nobel_1978]
 types: [biotechnology, nucleic-acid]
 wonder:
   text: "Before it cuts, EcoRV kinks its DNA by about 50°, right in the middle of the six-letter site."
@@ -38,11 +66,11 @@ tour:
     lod: 0
     title: "A clamp for DNA"
     text: >-
-      Bacteria make restriction enzymes to chop up the DNA of viruses that
-      invade them. EcoRV is built from two identical halves, {subunit-a} and
-      {subunit-b}, which close around the double helix like two hands. It
-      cuts only where it finds six letters in a row, GATATC: its
-      {recognition-site}.
+      EcoRV is built from two identical halves, {subunit-a} and {subunit-b},
+      which close around the double helix like two hands. It cuts only where
+      it finds six letters in a row, GATATC: its {recognition-site}. That is
+      what makes it useful in a lab: in any piece of DNA, the cuts fall at
+      places you can predict from the sequence.
     predict:
       question: "To check for GATATC, does EcoRV have to pull the two DNA strands apart?"
       options:
@@ -65,7 +93,9 @@ tour:
       {recognition-loops|recognition loop} into the major groove, where it
       touches the bases of the {recognition-site}. GATATC is a palindrome:
       read from 5′ to 3′, both strands say the same, so each identical
-      subunit reads one half.
+      subunit reads one half. On other DNA, EcoRV grips more loosely and
+      the double helix stays straight; only at GATATC does it take hold
+      fully.
   - id: kinked-then-cut
     view: dna-slice
     lod: 0
@@ -76,4 +106,5 @@ tour:
       each strand then lies against the {cutting-residues}, which, with
       magnesium, cut both strands between T and A, leaving blunt ends. The
       bacterium tags its own GATATC sites with methyl groups, so only foreign
-      DNA is cut.
+      DNA is cut. In the lab, blunt ends like these can be joined to other
+      pieces of DNA to build new genes.
