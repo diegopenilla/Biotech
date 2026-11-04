@@ -1,8 +1,8 @@
 title: Pompe sodium-potassium
-subtitle: La pompe alimentée par l’ATP qui fait sortir le sodium des cellules et entrer le potassium
+subtitle: La pompe qui garde le sodium hors de vos cellules et le potassium à l’intérieur
 habitat: Membrane externe (plasmique) des cellules animales
 wonder:
-  text: Au repos, votre corps consacre à cette pompe environ un tiers de tout l’ATP qu’il fabrique.
+  text: Au repos, entre un cinquième et un quart de tout l’ATP que fabrique votre corps va à cette pompe.
 variants:
   pig:
     label: Rein de porc
@@ -55,7 +55,7 @@ stats:
 tour:
   many-parts:
     title: Une machine, de nombreuses pièces
-    text: 'La pompe sodium-potassium se trouve dans la membrane externe des cellules animales, l’extérieur de la cellule en haut. Sa grande sous-unité α traverse la membrane avec son {membrane-domain} et laisse pendre trois domaines dans la cellule : le {nucleotide-domain}, le {phosphorylation-domain} et le {actuator-domain}. La petite {beta} et la {gamma} se placent à côté de ses hélices membranaires.'
+    text: 'La pompe sodium-potassium se trouve dans la membrane externe des cellules animales, l’extérieur de la cellule en haut. Sa grande sous-unité α traverse la membrane avec son {membrane-domain} et laisse pendre trois domaines dans la cellule : le {nucleotide-domain}, le {phosphorylation-domain} et le {actuator-domain}. La petite {beta} et la {gamma} se placent à côté de ses hélices membranaires. Les parties situées dans la cellule s’occupent de l’ATP ; le domaine membranaire déplace les ions.'
     predict:
       question: Un canal ouvert relie les deux côtés de la membrane en même temps. Et une pompe ?
       options:
@@ -66,7 +66,17 @@ tour:
       reveal: Jamais des deux côtés à la fois. Une pompe a deux portes, et l’une se ferme toujours avant que l’autre ne s’ouvre. Si les deux s’ouvraient ensemble, les ions reflueraient dans le sens de leurs gradients et le travail de la pompe serait perdu. Dans cette structure, les deux portes sont fermées, avec deux remplaçants du K⁺ enfermés à l’intérieur.
   locked-in:
     title: Deux ions, enfermés
-    text: 'Coupe au niveau des sites des ions, au milieu de la membrane. Deux {potassium-sites|ions Rb⁺}, à la place du K⁺, sont tenus entre les hélices membranaires, les deux portes fermées : aucun passage n’est ouvert, ni d’un côté ni de l’autre. Cet état piégé se situe entre la prise du K⁺ à l’extérieur de la cellule et sa libération à l’intérieur.'
+    text: 'Coupe au niveau des sites des ions, au milieu de la membrane. Deux {potassium-sites|ions Rb⁺}, à la place du K⁺, sont tenus entre les hélices membranaires, les deux portes fermées : aucun passage n’est ouvert, ni d’un côté ni de l’autre. Cet état piégé se situe entre la prise du K⁺ à l’extérieur de la cellule et sa libération à l’intérieur. Tenir les ions les deux portes fermées les empêche de refluer pendant que la pompe change de forme.'
   three-out-two-in:
     title: Trois dehors, deux dedans
-    text: Chaque cycle consomme un ATP. Le {nucleotide-domain} le fixe, et son dernier phosphate passe sur un aspartate du {phosphorylation-domain}, où se trouve, dans cette structure, un {phosphate-site}. La pompe change de forme, fait sortir 3 Na⁺ et entrer 2 K⁺, tous deux contre leur gradient, puis le {actuator-domain} retire le phosphate pour recommencer.
+    text: Chaque cycle consomme un ATP. Le {nucleotide-domain} le fixe, et son dernier phosphate passe sur un aspartate du {phosphorylation-domain}, où se trouve, dans cette structure, un {phosphate-site}. La pompe change de forme, fait sortir 3 Na⁺ et entrer 2 K⁺, tous deux contre leur gradient, puis le {actuator-domain} retire le phosphate pour recommencer. Cycle après cycle, la pompe bâtit ainsi les différences de sodium et de potassium dont les canaux de la cellule se servent ensuite.
+why:
+  lead:
+    text: 'Chacune de vos cellules garde le sodium surtout dehors et le potassium dedans. Cette pompe crée cette différence : pour chaque ATP qu’elle dépense, elle fait sortir trois ions sodium et entrer deux ions potassium. Les cellules se servent ensuite de ces deux gradients pour faire entrer des sucres et des acides aminés et, dans les nerfs, pour envoyer des signaux.'
+  points:
+    brain:
+      text: Chaque signal nerveux use un peu les gradients, et la pompe les reconstitue. Dans la substance grise du cerveau, on estime que les trois quarts de l’énergie partent dans ces pompes.
+    swelling:
+      text: Les cellules sont pleines de molécules qui attirent l’eau. En gardant le sodium dehors, la pompe les empêche de gonfler d’eau, un équilibre expliqué pour la première fois en 1960.
+    foxglove:
+      text: La digitale produit des médicaments pour le cœur, les digitaliques, qui bloquent cette pompe ; la digoxine, l’un d’entre eux, est toujours utilisée. Ils soignent des maladies du cœur depuis des siècles, même si l’on débat encore de la façon exacte dont ils agissent.

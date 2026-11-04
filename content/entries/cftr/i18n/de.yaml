@@ -1,5 +1,5 @@
 title: CFTR-Chloridkanal
-subtitle: Der Chloridkanal, dessen Ausfall Mukoviszidose verursacht
+subtitle: Der Kanal, der den Schleim in deiner Lunge feucht genug hält, damit er abtransportiert wird
 habitat: Äußere Membran der Zellen, die Atemwege, Darm und Drüsen auskleiden
 wonder:
   text: In der Studie von 1989, die sein Gen fand, fehlte bei etwa 70 % der Mukoviszidose-Mutationen dieselbe einzelne Aminosäure.
@@ -48,7 +48,7 @@ stats:
 tour:
   channel-or-pump:
     title: Gebaut wie eine Pumpe
-    text: 'CFTR sitzt in der äußeren Membran der Zellen, die Atemwege und Darm auskleiden, die Außenseite der Zelle oben. Zwei Membrandomänen, {tmd1} und {tmd2}, bilden eine Pore für Chloridionen. Darunter hängen {nbd1} und {nbd2}, die ATP binden, wie bei seinen Verwandten, den ABC-Transportern: Pumpen, die mit ATP Stoffe gegen ihr Gefälle befördern.'
+    text: 'CFTR sitzt in der äußeren Membran der Zellen, die Atemwege und Darm auskleiden, die Außenseite der Zelle oben. Zwei Membrandomänen, {tmd1} und {tmd2}, bilden eine Pore für Chloridionen: den Weg aus der Zelle für das Chlorid, das den Schleim der Atemwege feucht hält. Darunter hängen {nbd1} und {nbd2}, die ATP binden, wie bei seinen Verwandten, den ABC-Transportern: Pumpen, die mit ATP Stoffe gegen ihr Gefälle befördern.'
     predict:
       question: CFTR bindet und spaltet ATP, wie eine Pumpe. Was macht es mit Chloridionen?
       options:
@@ -59,10 +59,20 @@ tour:
       reveal: Es ist ein Kanal. Bei seinen Verwandten pumpen die von ATP angetriebenen Formänderungen Stoffe gegen ihr Gefälle; bei CFTR öffnen und schließen dieselben Änderungen ein Tor, und Chlorid fließt seinem elektrochemischen Gefälle folgend. Ein offener Kanal lässt Ionen viel schneller durch, als eine Pumpe sie bewegen kann.
   domains-apart:
     title: Zwei ATP-Stellen, getrennt
-    text: Von innerhalb der Zelle gesehen. Diese Struktur hat kein ATP, und {nbd1} und {nbd2} liegen getrennt. Bindet ATP, schließen sich die beiden Domänen wie eine Zange darum, und diese Bewegung wird nach oben weitergegeben und öffnet das Tor in der Membran.
+    text: Von innerhalb der Zelle gesehen. Diese Struktur hat kein ATP, und {nbd1} und {nbd2} liegen getrennt. Bindet ATP, schließen sich die beiden Domänen wie eine Zange darum, und diese Bewegung wird nach oben weitergegeben und öffnet das Tor in der Membran. Diese ATP-Zange ist der Schalter, der den Chloridstrom an- und abschaltet.
   plugged:
     title: Ein Pfropfen in der Pore
-    text: Längs durch die Pore geschnitten. Ohne angehängte Phosphatgruppen sitzt eine Helix der {r-domain} im inneren Eingang der Pore, zwischen {tmd1|Domäne 1} und {tmd2|Domäne 2}, und der Kanal bleibt geschlossen. Eine Kinase (PKA) hängt Phosphate an die R-Domäne und macht so den Weg frei, damit ATP den Kanal öffnen kann.
+    text: Längs durch die Pore geschnitten. Ohne angehängte Phosphatgruppen sitzt eine Helix der {r-domain} im inneren Eingang der Pore, zwischen {tmd1|Domäne 1} und {tmd2|Domäne 2}, und der Kanal bleibt geschlossen. Eine Kinase (PKA) hängt Phosphate an die R-Domäne und macht so den Weg frei, damit ATP den Kanal öffnen kann. So öffnet sich der Kanal nur, wenn Signale im Zellinneren es verlangen.
   one-amino-acid:
     title: Eine fehlende Aminosäure
-    text: '{phe508} liegt an der Oberfläche der {nbd1}, wo es eine Schleife der {tmd2} berührt. Fehlt nur diese eine Aminosäure (ΔF508), ist das die häufigste Ursache der Mukoviszidose: Das Protein faltet sich schlecht, und die Zelle baut das meiste davon ab, bevor es die Membran erreicht, sodass zu wenig Chlorid hinausgelangt.'
+    text: '{phe508} liegt an der Oberfläche der {nbd1}, wo es eine Schleife der {tmd2} berührt. Fehlt nur diese eine Aminosäure (ΔF508), ist das die häufigste Ursache der Mukoviszidose: Das Protein faltet sich schlecht, und die Zelle baut das meiste davon ab, bevor es die Membran erreicht, sodass zu wenig Chlorid hinausgelangt. Die neuesten Medikamente zielen genau auf dieses fehlerhafte Protein.'
+why:
+  lead:
+    text: 'Die Zellen, die deine Atemwege auskleiden, lassen über CFTR Chlorid- und Hydrogencarbonationen hinaus, und das hält den Schleim in deiner Lunge feucht genug, um abtransportiert zu werden. Sind beide Kopien des CFTR-Gens defekt, wird der Schleim zu zäh, und die Lunge erleidet eine Infektion nach der anderen: Das ist Mukoviszidose.'
+  points:
+    medicines:
+      text: Medikamente, die direkt an CFTR ansetzen, verändern die Krankheit. In Studien verbesserten Ivacaftor, das einen defekten Kanal ankurbelt, und eine Dreierkombination für Menschen mit ΔF508 die Atmung und senkten akute Verschlechterungen der Lunge um mehr als die Hälfte.
+    salty-sweat:
+      text: Menschen mit Mukoviszidose haben zu viel Chlorid im Schweiß, deshalb hilft ein Schweißtest bei der Diagnose. Die neuen Medikamente senken dieses Chlorid, ein Zeichen, dass CFTR besser arbeitet.
+    how-common:
+      text: Mukoviszidose betrifft weltweit mindestens 100.000 Menschen, und fast 90 % von ihnen tragen mindestens eine Kopie von ΔF508, dem Defekt, der am Ende des Rundgangs gezeigt wird.

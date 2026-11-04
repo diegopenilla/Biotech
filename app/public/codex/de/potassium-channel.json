@@ -9,7 +9,7 @@
  "id": "potassium-channel",
  "number": 111,
  "title": "Kaliumkanal",
- "subtitle": "Eine Pore, die Kaliumionen durchlässt, aber kein Natrium",
+ "subtitle": "Eine bakterielle Kaliumpore, gebaut wie jene, die deine Nervensignale tragen",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Jedes Nervensignal wird vor allem von Natrium- und Kaliumionen getragen, die durch Kanäle in der Membran von Nervenzellen strömen. Dieser Kanal stammt aus Streptomyces lividans, einem Bodenbakterium, doch seine Pore ist gebaut wie die Kaliumkanäle in deinem Körper. 1998 wurde er als erster Ionenkanal in atomarer Auflösung sichtbar.",
+   "facts": [
+    "kcsa_nerve_signals",
+    "kcsa_k_not_na"
+   ]
+  },
+  "points": [
+   {
+    "id": "potassium-not-sodium",
+    "text": "Natriumionen sind kleiner als Kaliumionen, und doch hält diese Pore Natrium draußen. Ihre Sauerstoffatome sitzen dort, wo sonst Wasser um ein Kaliumion säße: Kalium schlüpft hindurch, Natrium passt nicht hinein.",
+    "facts": [
+     "kcsa_k_not_na",
+     "kcsa_mimics_water"
+    ]
+   },
+   {
+    "id": "heartbeat",
+    "text": "Auch dein Herz braucht Kaliumkanäle. Defekte in einem davon, HERG, verursachen eine erbliche Herzrhythmusstörung, die zum plötzlichen Tod führen kann. Viele gängige Medikamente blockieren ihn versehentlich, eine große Hürde bei der Entwicklung sicherer neuer Arzneimittel.",
+    "facts": [
+     "kcsa_herg_long_qt",
+     "kcsa_herg_drugs"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roderick MacKinnon, der diese Struktur aufklärte, erhielt 2003 einen Anteil am Nobelpreis für Chemie dafür, dass er zeigte, wie Ionenkanäle funktionieren.",
+    "facts": [
+     "kcsa_nobel"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Sein Filter holt ein K⁺-Ion aus dem Wasser, schleust es hindurch und gibt es in etwa zehn Nanosekunden wieder ans Wasser ab.",
   "fact": "kcsa_conduction_time"
@@ -147,6 +180,52 @@
     "doi": "10.1126/science.280.5360.69",
     "pmid": 9525859
    }
+  },
+  "kcsa_herg_drugs": {
+   "statement": "Das Long-QT-Syndrom ist häufiger erworben als erblich, meist weil gängige Medikamente die HERG-Kaliumkanäle des Herzens blockieren; diese Nebenwirkung ist eine große Hürde bei der Entwicklung neuer, sicherer Arzneimittel.",
+   "source": {
+    "citation": "Mitcheson JS, Chen J, Lin M, Culberson C, Sanguinetti MC (2000) A structural basis for drug-induced long QT syndrome. Proc Natl Acad Sci U S A 97:12329–12333.",
+    "doi": "10.1073/pnas.210244497",
+    "pmid": 11005845
+   }
+  },
+  "kcsa_herg_long_qt": {
+   "statement": "Mutationen in HERG, einem im Herzen stark exprimierten Kaliumkanal-Gen, verursachen eine Form des erblichen Long-QT-Syndroms, einer Herzrhythmusstörung, die zum plötzlichen Herztod führen kann.",
+   "source": {
+    "citation": "Curran ME, Splawski I, Timothy KW, Vincent GM, Green ED, Keating MT (1995) A molecular basis for cardiac arrhythmia: HERG mutations cause long QT syndrome. Cell 80:795–803.",
+    "doi": "10.1016/0092-8674(95)90358-5",
+    "pmid": 7889573
+   }
+  },
+  "kcsa_k_not_na": {
+   "statement": "Der Selektivitätsfilter von KcsA wird von der umgebenden Struktur in einer Weite offen gehalten, die K⁺-Ionen bindet, aber nicht die kleineren Na⁺-Ionen; die Sequenz von KcsA ähnelt allen bekannten K⁺-Kanälen, am stärksten in der Pore.",
+   "source": {
+    "citation": "Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R (1998) The structure of the potassium channel: molecular basis of K+ conduction and selectivity. Science 280:69–77.",
+    "doi": "10.1126/science.280.5360.69",
+    "pmid": 9525859
+   }
+  },
+  "kcsa_mimics_water": {
+   "statement": "Carbonyl-Sauerstoffatome im Selektivitätsfilter von KcsA umgeben jede K⁺-Bindestelle in fast derselben Anordnung wie die Wassermoleküle ein K⁺-Ion in Lösung, als ahmten sie sein Wasser nach.",
+   "source": {
+    "citation": "Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R (2001) Chemistry of ion coordination and hydration revealed by a K+ channel-Fab complex at 2.0 Å resolution. Nature 414:43–48.",
+    "doi": "10.1038/35102009",
+    "pmid": 11689936
+   }
+  },
+  "kcsa_nerve_signals": {
+   "statement": "Nervensignale werden entlang der Nervenzellen vor allem von Natrium- und Kaliumionen weitergegeben, die durch Ionenkanäle strömen. 1998 war der KcsA-Kanal des Bakteriums Streptomyces lividans der erste Ionenkanal, dessen Struktur in hoher Auflösung zu sehen war.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "kcsa_nobel": {
+   "statement": "Roderick MacKinnon erhielt 2003 einen Anteil am Nobelpreis für Chemie für strukturelle und mechanistische Studien an Ionenkanälen, nachdem er 1998 die Struktur eines Kaliumkanals bestimmt hatte.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
   }
  },
  "default_view": "side",
@@ -170,7 +249,7 @@
    "view": "side",
    "lod": 0,
    "title": "Vier Untereinheiten, eine Pore",
-   "text": "Dieser Kaliumkanal stammt aus einem Bodenbakterium, und seine Pore ähnelt sehr denen in deinen Nervenzellen. Vier gleiche Ketten, {subunit} dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}, neigen sich wie ein umgedrehter Kegel um eine einzige Pore zusammen, die Außenseite der Zelle oben. Irgendwo im Inneren muss die Pore Kalium von Natrium unterscheiden.",
+   "text": "Dieser Kaliumkanal stammt aus einem Bodenbakterium, und seine Pore ähnelt sehr denen in deinen Nervenzellen. Vier gleiche Ketten, {subunit} dunkler gezeichnet als die {other-subunits|anderen Untereinheiten}, neigen sich wie ein umgedrehter Kegel um eine einzige Pore zusammen, die Außenseite der Zelle oben. Irgendwo im Inneren muss die Pore Kalium von Natrium unterscheiden, den beiden Ionen, die Nervensignale tragen.",
    "predict": {
     "question": "Ein Natriumion (Na⁺) ist kleiner als ein Kaliumion (K⁺). Welches kommt leichter durch diesen Kanal?",
     "options": [
@@ -189,21 +268,21 @@
    "view": "top",
    "lod": 0,
    "title": "Blick in die Pore",
-   "text": "Von außerhalb der Zelle gesehen trägt jede Kette ein Stück zum {selectivity-filter} bei, und die vier Stücke treffen sich in der Mitte und bilden die engste Stelle der Pore. Tief in der Mitte sitzt ein {potassium|K⁺-Ion}."
+   "text": "Von außerhalb der Zelle gesehen trägt jede Kette ein Stück zum {selectivity-filter} bei, und die vier Stücke treffen sich in der Mitte und bilden die engste Stelle der Pore. Tief in der Mitte sitzt ein {potassium|K⁺-Ion}. Jedes Ion muss durch diesen Ring, also entscheidet der Kanal hier, was hindurchkommt."
   },
   {
    "id": "inside-the-filter",
    "view": "pore-slice",
    "lod": 0,
    "title": "Im Filter",
-   "text": "Durch die Pore geschnitten, ohne die vordere Kette. Der {selectivity-filter} ist nur 12 Å lang und mit den Sauerstoffatomen des Rückgrats jeder Kette ausgekleidet. Die {potassium|K⁺-Ionen} ziehen zu zweit hindurch, mit einem Wassermolekül dazwischen, und jedes schiebt das vordere an."
+   "text": "Durch die Pore geschnitten, ohne die vordere Kette. Der {selectivity-filter} ist nur 12 Å lang und mit den Sauerstoffatomen des Rückgrats jeder Kette ausgekleidet. Die {potassium|K⁺-Ionen} ziehen zu zweit hindurch, mit einem Wassermolekül dazwischen, und jedes schiebt das vordere an. Dieses Schieben hält die Reihe in Bewegung, und so kann der Filter zugleich wählerisch und schnell sein."
   },
   {
    "id": "the-gate",
    "view": "pore-slice",
    "lod": 0,
    "title": "Ein Hohlraum und ein Tor",
-   "text": "Unter dem Filter weitet sich die Pore zu einem wassergefüllten Hohlraum in der Mitte der Membran. An seinem inneren Ende kreuzen sich die vier inneren Helices: das {gate}. In dieser Struktur ist es geschlossen, zu eng für ein Ion mit seiner Hülle aus Wasser. Signale öffnen solche Tore und lassen K⁺ aus der Zelle strömen."
+   "text": "Unter dem Filter weitet sich die Pore zu einem wassergefüllten Hohlraum in der Mitte der Membran. An seinem inneren Ende kreuzen sich die vier inneren Helices: das {gate}. In dieser Struktur ist es geschlossen, zu eng für ein Ion mit seiner Hülle aus Wasser. Signale öffnen solche Tore und lassen K⁺ aus der Zelle strömen. In deinen Nervenzellen hilft dieser K⁺-Ausstrom, jedes Signal zu beenden und die Zelle für das nächste bereit zu machen."
   }
  ]
 }

@@ -9,7 +9,7 @@
  "id": "sodium-potassium-pump",
  "number": 112,
  "title": "Sodium–potassium pump",
- "subtitle": "The ATP-powered pump that pushes sodium out of cells and potassium in",
+ "subtitle": "The pump that keeps sodium out of your cells and potassium in",
  "types": [
   {
    "id": "membrane",
@@ -24,9 +24,41 @@
    "label": "Molecular machine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Each of your cells keeps sodium mostly outside and potassium inside. This pump makes that difference: for each ATP it spends, it pushes three sodium ions out and two potassium ions in. Cells then use the two gradients to take in sugars and amino acids and, in nerves, to fire signals.",
+   "facts": [
+    "nak_occluded_ions",
+    "nak_gradients"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Each nerve signal runs down the gradients a little, and the pump builds them back up. In the grey matter of the brain, an estimated three-quarters of the energy goes to these pumps.",
+    "facts": [
+     "nak_gradients"
+    ]
+   },
+   {
+    "id": "swelling",
+    "text": "Cells are full of molecules that draw water in. By keeping sodium out, the pump stops them from swelling with water, a balance first explained in 1960.",
+    "facts": [
+     "nak_cell_volume"
+    ]
+   },
+   {
+    "id": "foxglove",
+    "text": "Foxglove plants make heart drugs, called digitalis, that block this pump; digoxin is one still in use. They have treated heart conditions for centuries, though exactly how they help is still debated.",
+    "facts": [
+     "nak_digitalis",
+     "nak_digoxin_binding"
+    ]
+   }
+  ]
+ },
  "wonder": {
-  "text": "At rest, your body spends about a third of all the ATP it makes on this pump.",
+  "text": "At rest, about a fifth to a quarter of all the ATP your body makes goes to this pump.",
   "fact": "nak_pump_atp_share"
  },
  "habitat": "Outer (plasma) membrane of animal cells",
@@ -182,6 +214,38 @@
   }
  ],
  "facts": {
+  "nak_cell_volume": {
+   "statement": "Molecules trapped inside animal cells draw water in by osmosis; the sodium pump prevents this osmotic catastrophe and keeps cell volume stable, as Tosteson and Hoffman showed in 1960 with the pump-leak mechanism.",
+   "source": {
+    "citation": "Kay AR, Blaustein MP (2019) Evolution of our understanding of cell volume regulation by the pump-leak mechanism. J Gen Physiol 151:407–416.",
+    "doi": "10.1085/jgp.201812274",
+    "pmid": 30782603
+   }
+  },
+  "nak_digitalis": {
+   "statement": "Cardiotonic steroids such as digitalis, from the foxglove plant, have been used to treat heart conditions for centuries, are still recommended for atrial fibrillation, and bind the Na,K-ATPase from outside the cell; exactly how they help the heart is still debated.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
+  "nak_digoxin_binding": {
+   "statement": "Cardiotonic steroids, digoxin among them, are specific and potent inhibitors of the Na⁺,K⁺-ATPase; crystal structures show them blocking the pump's ion pathway from the outside of the cell.",
+   "source": {
+    "citation": "Laursen M, Gregersen JL, Yatime L, Nissen P, Fedosova NU (2015) Structures and characterization of digoxin- and bufalin-bound Na+,K+-ATPase compared with the ouabain-bound complex. Proc Natl Acad Sci U S A 112:1755–1760.",
+    "doi": "10.1073/pnas.1422997112",
+    "pmid": 25624492
+   }
+  },
+  "nak_gradients": {
+   "statement": "Animal cells use the sodium and potassium gradients made by the Na,K-ATPase for many jobs, including moving sugars, amino acids and neurotransmitters; neurons rely on the pump to restore the gradients they use to fire action potentials, and in grey matter an estimated three-quarters of the energy is used by Na,K-ATPases.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
   "nak_occluded_ions": {
    "value": 2,
    "unit": "count",
@@ -194,10 +258,11 @@
    }
   },
   "nak_pump_atp_share": {
-   "statement": "At rest, the Na⁺,K⁺-ATPase uses up about a third of all the ATP the body makes.",
+   "statement": "In a resting mammal, of the oxygen use coupled to ATP synthesis, an estimated 19–28% goes to the Na⁺,K⁺-ATPase: roughly a fifth to a quarter of the ATP the body makes.",
    "source": {
-    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
-    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
    }
   },
   "nak_subunits": {
@@ -229,7 +294,7 @@
    "view": "side",
    "lod": 0,
    "title": "One machine, many parts",
-   "text": "The sodium–potassium pump sits in the outer membrane of animal cells, with the outside of the cell at the top. Its big α subunit crosses the membrane with its {membrane-domain} and hangs three domains into the cell: the {nucleotide-domain}, the {phosphorylation-domain} and the {actuator-domain}. The small {beta} and {gamma} sit beside its membrane helices.",
+   "text": "The sodium–potassium pump sits in the outer membrane of animal cells, with the outside of the cell at the top. Its big α subunit crosses the membrane with its {membrane-domain} and hangs three domains into the cell: the {nucleotide-domain}, the {phosphorylation-domain} and the {actuator-domain}. The small {beta} and {gamma} sit beside its membrane helices. The parts inside the cell handle the ATP; the membrane domain moves the ions.",
    "predict": {
     "question": "An open channel connects both sides of the membrane at once. What about a pump?",
     "options": [
@@ -248,14 +313,14 @@
    "view": "ion-slice",
    "lod": 0,
    "title": "Two ions, locked in",
-   "text": "Cut through the ion sites in the middle of the membrane. Two {potassium-sites|Rb⁺ ions}, standing in for K⁺, are held among the membrane helices with both gates shut: there is no open path to either side. This trapped state comes between picking K⁺ up outside the cell and letting it go inside."
+   "text": "Cut through the ion sites in the middle of the membrane. Two {potassium-sites|Rb⁺ ions}, standing in for K⁺, are held among the membrane helices with both gates shut: there is no open path to either side. This trapped state comes between picking K⁺ up outside the cell and letting it go inside. Holding the ions with both gates shut keeps them from leaking back while the pump changes shape."
   },
   {
    "id": "three-out-two-in",
    "view": "side",
    "lod": 0,
    "title": "Three out, two in",
-   "text": "Each cycle uses one ATP. The {nucleotide-domain} binds it, and its last phosphate is passed to an aspartate in the {phosphorylation-domain}, where a {phosphate-site} sits in this structure. The pump changes shape, carries 3 Na⁺ out and 2 K⁺ in, both against their gradients, and the {actuator-domain} removes the phosphate to start again."
+   "text": "Each cycle uses one ATP. The {nucleotide-domain} binds it, and its last phosphate is passed to an aspartate in the {phosphorylation-domain}, where a {phosphate-site} sits in this structure. The pump changes shape, carries 3 Na⁺ out and 2 K⁺ in, both against their gradients, and the {actuator-domain} removes the phosphate to start again. Cycle after cycle, this builds the sodium and potassium differences that the cell's channels later use."
   }
  ]
 }

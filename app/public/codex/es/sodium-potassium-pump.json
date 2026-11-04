@@ -9,7 +9,7 @@
  "id": "sodium-potassium-pump",
  "number": 112,
  "title": "Bomba sodio-potasio",
- "subtitle": "La bomba impulsada por ATP que saca sodio de las células y mete potasio",
+ "subtitle": "La bomba que mantiene el sodio fuera de tus células y el potasio dentro",
  "types": [
   {
    "id": "membrane",
@@ -24,9 +24,41 @@
    "label": "Máquina molecular"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cada una de tus células mantiene el sodio sobre todo fuera y el potasio dentro. Esta bomba crea esa diferencia: por cada ATP que gasta, saca tres iones de sodio y mete dos de potasio. Luego las células usan los dos gradientes para absorber azúcares y aminoácidos y, en los nervios, para disparar señales.",
+   "facts": [
+    "nak_occluded_ions",
+    "nak_gradients"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Cada señal nerviosa gasta un poco los gradientes, y la bomba los vuelve a levantar. En la sustancia gris del cerebro, se calcula que tres cuartas partes de la energía se van en estas bombas.",
+    "facts": [
+     "nak_gradients"
+    ]
+   },
+   {
+    "id": "swelling",
+    "text": "Las células están llenas de moléculas que atraen agua. Al mantener el sodio fuera, la bomba impide que se hinchen de agua, un equilibrio que se explicó por primera vez en 1960.",
+    "facts": [
+     "nak_cell_volume"
+    ]
+   },
+   {
+    "id": "foxglove",
+    "text": "La dedalera produce fármacos para el corazón, los digitálicos, que bloquean esta bomba; uno de ellos, la digoxina, aún se usa. Llevan siglos tratando enfermedades del corazón, aunque todavía se discute cómo ayudan exactamente.",
+    "facts": [
+     "nak_digitalis",
+     "nak_digoxin_binding"
+    ]
+   }
+  ]
+ },
  "wonder": {
-  "text": "En reposo, tu cuerpo gasta en esta bomba cerca de un tercio de todo el ATP que fabrica.",
+  "text": "En reposo, entre una quinta y una cuarta parte de todo el ATP que fabrica tu cuerpo se va en esta bomba.",
   "fact": "nak_pump_atp_share"
  },
  "habitat": "Membrana externa (plasmática) de las células animales",
@@ -182,6 +214,38 @@
   }
  ],
  "facts": {
+  "nak_cell_volume": {
+   "statement": "Las moléculas atrapadas dentro de las células animales atraen agua por ósmosis; la bomba de sodio evita esta catástrofe osmótica y mantiene estable el volumen celular, como mostraron Tosteson y Hoffman en 1960 con el mecanismo de bomba y fuga.",
+   "source": {
+    "citation": "Kay AR, Blaustein MP (2019) Evolution of our understanding of cell volume regulation by the pump-leak mechanism. J Gen Physiol 151:407–416.",
+    "doi": "10.1085/jgp.201812274",
+    "pmid": 30782603
+   }
+  },
+  "nak_digitalis": {
+   "statement": "Los esteroides cardiotónicos como los digitálicos, de la dedalera, se usan desde hace siglos para tratar enfermedades del corazón, aún se recomiendan para la fibrilación auricular y se unen a la Na,K-ATPasa desde fuera de la célula; todavía se discute cómo ayudan exactamente al corazón.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
+  "nak_digoxin_binding": {
+   "statement": "Los esteroides cardiotónicos, entre ellos la digoxina, son inhibidores específicos y potentes de la Na⁺,K⁺-ATPasa; las estructuras cristalinas muestran que bloquean la vía de los iones de la bomba desde fuera de la célula.",
+   "source": {
+    "citation": "Laursen M, Gregersen JL, Yatime L, Nissen P, Fedosova NU (2015) Structures and characterization of digoxin- and bufalin-bound Na+,K+-ATPase compared with the ouabain-bound complex. Proc Natl Acad Sci U S A 112:1755–1760.",
+    "doi": "10.1073/pnas.1422997112",
+    "pmid": 25624492
+   }
+  },
+  "nak_gradients": {
+   "statement": "Las células animales usan los gradientes de sodio y potasio que crea la Na,K-ATPasa para muchas tareas, como transportar azúcares, aminoácidos y neurotransmisores; las neuronas dependen de la bomba para restablecer los gradientes con los que disparan potenciales de acción, y en la sustancia gris se calcula que tres cuartas partes de la energía las consumen las Na,K-ATPasas.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
   "nak_occluded_ions": {
    "value": 2,
    "unit": "count",
@@ -194,10 +258,11 @@
    }
   },
   "nak_pump_atp_share": {
-   "statement": "En reposo, la Na⁺,K⁺-ATPasa consume cerca de un tercio de todo el ATP que fabrica el cuerpo.",
+   "statement": "En un mamífero en reposo, del consumo de oxígeno ligado a la síntesis de ATP, se calcula que un 19–28 % va a la Na⁺,K⁺-ATPasa: más o menos entre una quinta y una cuarta parte del ATP que fabrica el cuerpo.",
    "source": {
-    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
-    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
    }
   },
   "nak_subunits": {
@@ -229,7 +294,7 @@
    "view": "side",
    "lod": 0,
    "title": "Una máquina, muchas piezas",
-   "text": "La bomba sodio-potasio está en la membrana externa de las células animales, con el exterior de la célula arriba. Su gran subunidad α atraviesa la membrana con su {membrane-domain} y cuelga tres dominios hacia el interior de la célula: el {nucleotide-domain}, el {phosphorylation-domain} y el {actuator-domain}. La pequeña {beta} y la {gamma} se sitúan junto a sus hélices de membrana.",
+   "text": "La bomba sodio-potasio está en la membrana externa de las células animales, con el exterior de la célula arriba. Su gran subunidad α atraviesa la membrana con su {membrane-domain} y cuelga tres dominios hacia el interior de la célula: el {nucleotide-domain}, el {phosphorylation-domain} y el {actuator-domain}. La pequeña {beta} y la {gamma} se sitúan junto a sus hélices de membrana. Las partes de dentro de la célula se ocupan del ATP; el dominio de membrana mueve los iones.",
    "predict": {
     "question": "Un canal abierto comunica los dos lados de la membrana a la vez. ¿Y una bomba?",
     "options": [
@@ -248,14 +313,14 @@
    "view": "ion-slice",
    "lod": 0,
    "title": "Dos iones, encerrados",
-   "text": "Corte por los sitios de los iones, en el centro de la membrana. Dos {potassium-sites|iones Rb⁺}, en lugar del K⁺, quedan sujetos entre las hélices de membrana con las dos compuertas cerradas: no hay ningún camino abierto hacia ningún lado. Este estado atrapado llega entre recoger el K⁺ fuera de la célula y soltarlo dentro."
+   "text": "Corte por los sitios de los iones, en el centro de la membrana. Dos {potassium-sites|iones Rb⁺}, en lugar del K⁺, quedan sujetos entre las hélices de membrana con las dos compuertas cerradas: no hay ningún camino abierto hacia ningún lado. Este estado atrapado llega entre recoger el K⁺ fuera de la célula y soltarlo dentro. Sujetar los iones con las dos compuertas cerradas evita que se escapen de vuelta mientras la bomba cambia de forma."
   },
   {
    "id": "three-out-two-in",
    "view": "side",
    "lod": 0,
    "title": "Tres fuera, dos dentro",
-   "text": "Cada ciclo gasta un ATP. El {nucleotide-domain} lo une, y su último fosfato pasa a un aspartato del {phosphorylation-domain}, donde en esta estructura hay un {phosphate-site}. La bomba cambia de forma, saca 3 Na⁺ y mete 2 K⁺, ambos en contra de sus gradientes, y el {actuator-domain} retira el fosfato para empezar de nuevo."
+   "text": "Cada ciclo gasta un ATP. El {nucleotide-domain} lo une, y su último fosfato pasa a un aspartato del {phosphorylation-domain}, donde en esta estructura hay un {phosphate-site}. La bomba cambia de forma, saca 3 Na⁺ y mete 2 K⁺, ambos en contra de sus gradientes, y el {actuator-domain} retira el fosfato para empezar de nuevo. Ciclo tras ciclo, así se construyen las diferencias de sodio y potasio que luego aprovechan los canales de la célula."
   }
  ]
 }

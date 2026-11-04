@@ -1,5 +1,5 @@
 title: Canal chlorure CFTR
-subtitle: Le canal chlorure dont la défaillance cause la mucoviscidose
+subtitle: Le canal qui garde le mucus de vos poumons assez humide pour être évacué
 habitat: Membrane externe des cellules qui tapissent les voies respiratoires, l’intestin et les glandes
 wonder:
   text: Dans l’étude de 1989 qui a découvert son gène, environ 70 % des mutations de la mucoviscidose retiraient un seul et même acide aminé.
@@ -48,7 +48,7 @@ stats:
 tour:
   channel-or-pump:
     title: Construit comme une pompe
-    text: 'Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.'
+    text: 'Le CFTR se trouve dans la membrane externe des cellules qui tapissent les voies respiratoires et l’intestin, l’extérieur de la cellule en haut. Deux domaines membranaires, le {tmd1} et le {tmd2}, forment un pore pour les ions chlorure : la sortie de la cellule pour le chlorure qui garde humide le mucus des voies respiratoires. En dessous pendent le {nbd1} et le {nbd2}, qui fixent l’ATP, comme chez ses cousins, les transporteurs ABC : des pompes qui utilisent l’ATP pour déplacer des substances contre leur gradient.'
     predict:
       question: Le CFTR fixe et coupe l’ATP, comme une pompe. Que fait-il des ions chlorure ?
       options:
@@ -59,10 +59,20 @@ tour:
       reveal: C’est un canal. Chez ses cousins, les changements de forme entraînés par l’ATP pompent des substances contre leur gradient ; dans le CFTR, ces mêmes changements ouvrent et ferment une porte, et le chlorure s’écoule dans le sens de son gradient électrochimique. Un canal ouvert laisse passer les ions bien plus vite qu’une pompe ne peut les déplacer.
   domains-apart:
     title: Deux sites de l’ATP, écartés
-    text: Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane.
+    text: Vu de l’intérieur de la cellule. Cette structure n’a pas d’ATP, et le {nbd1} et le {nbd2} sont écartés. Quand l’ATP se fixe, les deux domaines se referment sur lui comme une pince, et ce mouvement, transmis vers le haut, ouvre la porte dans la membrane. Cette pince à ATP est l’interrupteur qui ouvre et coupe le passage du chlorure.
   plugged:
     title: Un bouchon dans le pore
-    text: Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal.
+    text: Coupe le long du pore. Sans groupes phosphate ajoutés, une hélice du {r-domain} se loge dans l’entrée intérieure du pore, entre le {tmd1|domaine 1} et le {tmd2|domaine 2}, et le canal reste fermé. Une kinase (la PKA) ajoute des phosphates au domaine R, ce qui libère le passage pour que l’ATP ouvre le canal. Ainsi, le canal ne s’ouvre que lorsque des signaux à l’intérieur de la cellule le demandent.
   one-amino-acid:
     title: Un acide aminé en moins
-    text: '{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort.'
+    text: '{phe508} se trouve à la surface du {nbd1}, là où elle touche une boucle du {tmd2}. Supprimer ce seul acide aminé (ΔF508) est la cause la plus fréquente de la mucoviscidose : la protéine se replie mal, et la cellule en détruit la plus grande partie avant qu’elle n’atteigne la membrane, si bien que trop peu de chlorure sort. Les médicaments les plus récents visent précisément cette protéine défectueuse.'
+why:
+  lead:
+    text: 'Les cellules qui tapissent vos voies respiratoires laissent sortir des ions chlorure et bicarbonate par le CFTR, ce qui garde le mucus de vos poumons assez humide pour être évacué. Quand les deux copies du gène CFTR sont défectueuses, le mucus devient trop épais et les poumons subissent infection sur infection : c’est la mucoviscidose.'
+  points:
+    medicines:
+      text: Des médicaments qui visent le CFTR lui-même changent la maladie. Dans des essais cliniques, l’ivacaftor, qui stimule un canal défectueux, et une association de trois médicaments pour les personnes porteuses de ΔF508 ont amélioré la respiration et réduit de plus de moitié les poussées pulmonaires.
+    salty-sweat:
+      text: 'Les personnes atteintes de mucoviscidose ont trop de chlorure dans leur sueur : le test de la sueur aide donc à la diagnostiquer. Les nouveaux médicaments abaissent ce chlorure, signe que le CFTR fonctionne mieux.'
+    how-common:
+      text: La mucoviscidose touche au moins 100 000 personnes dans le monde, et près de 90 % d’entre elles portent au moins une copie de ΔF508, le défaut montré à la fin de la visite.

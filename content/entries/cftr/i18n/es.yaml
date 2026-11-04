@@ -1,5 +1,5 @@
 title: Canal de cloruro CFTR
-subtitle: El canal de cloruro cuyo fallo causa la fibrosis quística
+subtitle: El canal que mantiene el moco de tus pulmones lo bastante húmedo para eliminarlo
 habitat: Membrana externa de las células que revisten las vías respiratorias, el intestino y las glándulas
 wonder:
   text: En el estudio de 1989 que encontró su gen, cerca del 70 % de las mutaciones de la fibrosis quística eliminaban un mismo aminoácido.
@@ -48,7 +48,7 @@ stats:
 tour:
   channel-or-pump:
     title: Construido como una bomba
-    text: 'El CFTR está en la membrana externa de las células que revisten las vías respiratorias y el intestino, con el exterior de la célula arriba. Dos dominios de membrana, el {tmd1} y el {tmd2}, forman un poro para los iones cloruro. Debajo cuelgan el {nbd1} y el {nbd2}, que unen ATP, como en sus parientes, los transportadores ABC: bombas que usan ATP para mover sustancias cuesta arriba.'
+    text: 'El CFTR está en la membrana externa de las células que revisten las vías respiratorias y el intestino, con el exterior de la célula arriba. Dos dominios de membrana, el {tmd1} y el {tmd2}, forman un poro para los iones cloruro: la salida de la célula para el cloruro que mantiene húmedo el moco de las vías respiratorias. Debajo cuelgan el {nbd1} y el {nbd2}, que unen ATP, como en sus parientes, los transportadores ABC: bombas que usan ATP para mover sustancias cuesta arriba.'
     predict:
       question: El CFTR une y rompe ATP, como una bomba. ¿Qué hace con los iones cloruro?
       options:
@@ -59,10 +59,20 @@ tour:
       reveal: Es un canal. En sus parientes, los cambios de forma impulsados por el ATP bombean sustancias cuesta arriba; en el CFTR, esos mismos cambios abren y cierran una compuerta, y el cloruro fluye a favor de su gradiente electroquímico. Un canal abierto deja pasar los iones mucho más rápido de lo que una bomba puede moverlos.
   domains-apart:
     title: Dos sitios de ATP, separados
-    text: Visto desde dentro de la célula. Esta estructura no tiene ATP, y el {nbd1} y el {nbd2} están separados. Cuando se une el ATP, los dos dominios se cierran a su alrededor como una pinza, y ese movimiento se transmite hacia arriba y abre la compuerta de la membrana.
+    text: Visto desde dentro de la célula. Esta estructura no tiene ATP, y el {nbd1} y el {nbd2} están separados. Cuando se une el ATP, los dos dominios se cierran a su alrededor como una pinza, y ese movimiento se transmite hacia arriba y abre la compuerta de la membrana. Esta pinza de ATP es el interruptor que enciende y apaga el paso del cloruro.
   plugged:
     title: Un tapón en el poro
-    text: Corte a lo largo del poro. Sin grupos fosfato añadidos, una hélice del {r-domain} se aloja en la entrada interior del poro, entre el {tmd1|dominio 1} y el {tmd2|dominio 2}, y el canal sigue cerrado. Una cinasa (la PKA) añade fosfatos al dominio R, lo que deja el camino libre para que el ATP abra el canal.
+    text: Corte a lo largo del poro. Sin grupos fosfato añadidos, una hélice del {r-domain} se aloja en la entrada interior del poro, entre el {tmd1|dominio 1} y el {tmd2|dominio 2}, y el canal sigue cerrado. Una cinasa (la PKA) añade fosfatos al dominio R, lo que deja el camino libre para que el ATP abra el canal. Así, el canal solo se abre cuando las señales del interior de la célula lo piden.
   one-amino-acid:
     title: Un aminoácido que falta
-    text: 'La {phe508} está en la superficie del {nbd1}, donde toca un bucle del {tmd2}. Eliminar solo este aminoácido (ΔF508) es la causa más frecuente de la fibrosis quística: la proteína se pliega mal y la célula destruye la mayor parte antes de que llegue a la membrana, así que sale muy poco cloruro.'
+    text: 'La {phe508} está en la superficie del {nbd1}, donde toca un bucle del {tmd2}. Eliminar solo este aminoácido (ΔF508) es la causa más frecuente de la fibrosis quística: la proteína se pliega mal y la célula destruye la mayor parte antes de que llegue a la membrana, así que sale muy poco cloruro. Los medicamentos más nuevos apuntan justo a esta proteína defectuosa.'
+why:
+  lead:
+    text: 'Las células que revisten tus vías respiratorias dejan salir iones cloruro y bicarbonato a través del CFTR, y eso mantiene el moco de tus pulmones lo bastante húmedo para poder eliminarlo. Cuando las dos copias del gen CFTR fallan, el moco se vuelve demasiado espeso y los pulmones sufren una infección tras otra: eso es la fibrosis quística.'
+  points:
+    medicines:
+      text: Los medicamentos dirigidos al propio CFTR están cambiando la enfermedad. En ensayos clínicos, el ivacaftor, que estimula un canal defectuoso, y una combinación de tres fármacos para personas con ΔF508 mejoraron la respiración y redujeron en más de la mitad las crisis pulmonares.
+    salty-sweat:
+      text: Las personas con fibrosis quística tienen demasiado cloruro en el sudor, así que la prueba del sudor ayuda a diagnosticarla. Los nuevos medicamentos bajan ese cloruro, señal de que el CFTR funciona mejor.
+    how-common:
+      text: La fibrosis quística afecta al menos a 100 000 personas en el mundo, y casi el 90 % de ellas tienen al menos una copia de ΔF508, el fallo que se ve al final del recorrido.

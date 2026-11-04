@@ -4,10 +4,37 @@
 
 id: sodium-potassium-pump
 title: "Sodium–potassium pump"
-subtitle: "The ATP-powered pump that pushes sodium out of cells and potassium in"
+subtitle: "The pump that keeps sodium out of your cells and potassium in"
+why:
+  lead:
+    text: >-
+      Each of your cells keeps sodium mostly outside and potassium inside. This
+      pump makes that difference: for each ATP it spends, it pushes three sodium
+      ions out and two potassium ions in. Cells then use the two gradients to take
+      in sugars and amino acids and, in nerves, to fire signals.
+    facts: [nak_occluded_ions, nak_gradients]
+  points:
+    - id: brain
+      text: >-
+        Each nerve signal runs down the gradients a little, and the pump builds
+        them back up. In the grey matter of the brain, an estimated three-quarters
+        of the energy goes to these pumps.
+      facts: [nak_gradients]
+    - id: swelling
+      text: >-
+        Cells are full of molecules that draw water in. By keeping sodium out, the
+        pump stops them from swelling with water, a balance first explained in
+        1960.
+      facts: [nak_cell_volume]
+    - id: foxglove
+      text: >-
+        Foxglove plants make heart drugs, called digitalis, that block this pump;
+        digoxin is one still in use. They have treated heart conditions for
+        centuries, though exactly how they help is still debated.
+      facts: [nak_digitalis, nak_digoxin_binding]
 types: [membrane, transport, molecular-machine]
 wonder:
-  text: "At rest, your body spends about a third of all the ATP it makes on this pump."
+  text: "At rest, about a fifth to a quarter of all the ATP your body makes goes to this pump."
   fact: nak_pump_atp_share
 habitat: "Outer (plasma) membrane of animal cells"
 zoom_trail: [cell]
@@ -45,7 +72,8 @@ tour:
       outside of the cell at the top. Its big α subunit crosses the membrane with its
       {membrane-domain} and hangs three domains into the cell: the {nucleotide-domain},
       the {phosphorylation-domain} and the {actuator-domain}. The small {beta} and
-      {gamma} sit beside its membrane helices.
+      {gamma} sit beside its membrane helices. The parts inside the cell handle the
+      ATP; the membrane domain moves the ions.
     predict:
       question: "An open channel connects both sides of the membrane at once. What about a pump?"
       options:
@@ -68,6 +96,8 @@ tour:
       {potassium-sites|Rb⁺ ions}, standing in for K⁺, are held among the membrane
       helices with both gates shut: there is no open path to either side. This trapped
       state comes between picking K⁺ up outside the cell and letting it go inside.
+      Holding the ions with both gates shut keeps them from leaking back while the
+      pump changes shape.
   - id: three-out-two-in
     view: side
     lod: 0
@@ -77,4 +107,5 @@ tour:
       is passed to an aspartate in the {phosphorylation-domain}, where a
       {phosphate-site} sits in this structure. The pump changes shape, carries 3 Na⁺
       out and 2 K⁺ in, both against their gradients, and the {actuator-domain} removes
-      the phosphate to start again.
+      the phosphate to start again. Cycle after cycle, this builds the sodium and
+      potassium differences that the cell's channels later use.

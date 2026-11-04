@@ -9,7 +9,7 @@
  "id": "sodium-potassium-pump",
  "number": 112,
  "title": "Natrium-Kalium-Pumpe",
- "subtitle": "Die ATP-getriebene Pumpe, die Natrium aus Zellen hinaus- und Kalium hineinbefördert",
+ "subtitle": "Die Pumpe, die Natrium aus deinen Zellen heraushält und Kalium darin",
  "types": [
   {
    "id": "membrane",
@@ -24,9 +24,41 @@
    "label": "Molekulare Maschine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Jede deiner Zellen hält Natrium vor allem draußen und Kalium drinnen. Diese Pumpe schafft den Unterschied: Für jedes ATP, das sie verbraucht, befördert sie drei Natriumionen hinaus und zwei Kaliumionen hinein. Die Zellen nutzen die beiden Gefälle dann, um Zucker und Aminosäuren aufzunehmen und, in Nerven, um Signale auszulösen.",
+   "facts": [
+    "nak_occluded_ions",
+    "nak_gradients"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Jedes Nervensignal baut die Gefälle ein wenig ab, und die Pumpe baut sie wieder auf. In der grauen Substanz des Gehirns fließen schätzungsweise drei Viertel der Energie in diese Pumpen.",
+    "facts": [
+     "nak_gradients"
+    ]
+   },
+   {
+    "id": "swelling",
+    "text": "Zellen sind voller Moleküle, die Wasser hineinziehen. Indem die Pumpe Natrium draußen hält, verhindert sie, dass die Zellen sich mit Wasser füllen und anschwellen, ein Gleichgewicht, das 1960 zum ersten Mal erklärt wurde.",
+    "facts": [
+     "nak_cell_volume"
+    ]
+   },
+   {
+    "id": "foxglove",
+    "text": "Der Fingerhut bildet Herzmittel, die Digitalis-Glykoside, die diese Pumpe blockieren; Digoxin ist eines davon und wird noch heute verwendet. Seit Jahrhunderten behandeln sie Herzleiden, doch wie genau sie helfen, ist noch umstritten.",
+    "facts": [
+     "nak_digitalis",
+     "nak_digoxin_binding"
+    ]
+   }
+  ]
+ },
  "wonder": {
-  "text": "In Ruhe verbraucht dein Körper etwa ein Drittel seines gesamten ATP für diese Pumpe.",
+  "text": "In Ruhe geht etwa ein Fünftel bis ein Viertel des gesamten ATP, das dein Körper bildet, an diese Pumpe.",
   "fact": "nak_pump_atp_share"
  },
  "habitat": "Äußere Membran (Plasmamembran) tierischer Zellen",
@@ -182,6 +214,38 @@
   }
  ],
  "facts": {
+  "nak_cell_volume": {
+   "statement": "In tierischen Zellen eingeschlossene Moleküle ziehen durch Osmose Wasser hinein; die Natriumpumpe verhindert diese osmotische Katastrophe und hält das Zellvolumen stabil, wie Tosteson und Hoffman 1960 mit dem Pump-Leck-Mechanismus zeigten.",
+   "source": {
+    "citation": "Kay AR, Blaustein MP (2019) Evolution of our understanding of cell volume regulation by the pump-leak mechanism. J Gen Physiol 151:407–416.",
+    "doi": "10.1085/jgp.201812274",
+    "pmid": 30782603
+   }
+  },
+  "nak_digitalis": {
+   "statement": "Herzwirksame Steroide wie Digitalis aus dem Fingerhut werden seit Jahrhunderten gegen Herzleiden eingesetzt, werden bei Vorhofflimmern noch heute empfohlen und binden von außerhalb der Zelle an die Na,K-ATPase; wie genau sie dem Herzen helfen, ist noch umstritten.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
+  "nak_digoxin_binding": {
+   "statement": "Herzwirksame Steroide, darunter Digoxin, sind spezifische und starke Hemmstoffe der Na⁺,K⁺-ATPase; Kristallstrukturen zeigen, wie sie den Ionenweg der Pumpe von außerhalb der Zelle blockieren.",
+   "source": {
+    "citation": "Laursen M, Gregersen JL, Yatime L, Nissen P, Fedosova NU (2015) Structures and characterization of digoxin- and bufalin-bound Na+,K+-ATPase compared with the ouabain-bound complex. Proc Natl Acad Sci U S A 112:1755–1760.",
+    "doi": "10.1073/pnas.1422997112",
+    "pmid": 25624492
+   }
+  },
+  "nak_gradients": {
+   "statement": "Tierische Zellen nutzen die von der Na,K-ATPase erzeugten Natrium- und Kaliumgradienten für viele Aufgaben, etwa um Zucker, Aminosäuren und Neurotransmitter zu befördern; Nervenzellen sind auf die Pumpe angewiesen, um die Gradienten wiederherzustellen, mit denen sie Aktionspotenziale auslösen, und in der grauen Substanz werden schätzungsweise drei Viertel der Energie von Na,K-ATPasen verbraucht.",
+   "source": {
+    "citation": "Clausen MV, Hilbers F, Poulsen H (2017) The structure and function of the Na,K-ATPase isoforms in health and disease. Front Physiol 8:371.",
+    "doi": "10.3389/fphys.2017.00371",
+    "pmid": 28634454
+   }
+  },
   "nak_occluded_ions": {
    "value": 2,
    "unit": "count",
@@ -194,10 +258,11 @@
    }
   },
   "nak_pump_atp_share": {
-   "statement": "In Ruhe verbraucht die Na⁺,K⁺-ATPase etwa ein Drittel des gesamten ATP, das der Körper bildet.",
+   "statement": "Bei einem ruhenden Säugetier gehen schätzungsweise 19–28 % des an die ATP-Synthese gekoppelten Sauerstoffverbrauchs an die Na⁺,K⁺-ATPase: grob ein Fünftel bis ein Viertel des ATP, das der Körper bildet.",
    "source": {
-    "citation": "The Royal Swedish Academy of Sciences (1997) The Nobel Prize in Chemistry 1997: press release. NobelPrize.org, Nobel Prize Outreach.",
-    "url": "https://www.nobelprize.org/prizes/chemistry/1997/press-release/"
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
    }
   },
   "nak_subunits": {
@@ -229,7 +294,7 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Maschine, viele Teile",
-   "text": "Die Natrium-Kalium-Pumpe sitzt in der äußeren Membran tierischer Zellen, die Außenseite der Zelle oben. Ihre große α-Untereinheit durchquert die Membran mit ihrer {membrane-domain} und lässt drei Domänen in die Zelle hängen: die {nucleotide-domain}, die {phosphorylation-domain} und die {actuator-domain}. Die kleine {beta} und die {gamma} liegen neben ihren Membranhelices.",
+   "text": "Die Natrium-Kalium-Pumpe sitzt in der äußeren Membran tierischer Zellen, die Außenseite der Zelle oben. Ihre große α-Untereinheit durchquert die Membran mit ihrer {membrane-domain} und lässt drei Domänen in die Zelle hängen: die {nucleotide-domain}, die {phosphorylation-domain} und die {actuator-domain}. Die kleine {beta} und die {gamma} liegen neben ihren Membranhelices. Die Teile im Zellinneren kümmern sich um das ATP; die Membrandomäne bewegt die Ionen.",
    "predict": {
     "question": "Ein offener Kanal verbindet beide Seiten der Membran gleichzeitig. Und eine Pumpe?",
     "options": [
@@ -248,14 +313,14 @@
    "view": "ion-slice",
    "lod": 0,
    "title": "Zwei Ionen, eingeschlossen",
-   "text": "Schnitt durch die Ionenbindestellen in der Mitte der Membran. Zwei {potassium-sites|Rb⁺-Ionen}, stellvertretend für K⁺, sitzen zwischen den Membranhelices fest, beide Tore geschlossen: Es gibt keinen offenen Weg zu irgendeiner Seite. Dieser eingeschlossene Zustand liegt zwischen der Aufnahme von K⁺ außerhalb der Zelle und seiner Abgabe im Inneren."
+   "text": "Schnitt durch die Ionenbindestellen in der Mitte der Membran. Zwei {potassium-sites|Rb⁺-Ionen}, stellvertretend für K⁺, sitzen zwischen den Membranhelices fest, beide Tore geschlossen: Es gibt keinen offenen Weg zu irgendeiner Seite. Dieser eingeschlossene Zustand liegt zwischen der Aufnahme von K⁺ außerhalb der Zelle und seiner Abgabe im Inneren. Weil beide Tore geschlossen bleiben, können die Ionen nicht zurückströmen, während die Pumpe ihre Form ändert."
   },
   {
    "id": "three-out-two-in",
    "view": "side",
    "lod": 0,
    "title": "Drei hinaus, zwei hinein",
-   "text": "Jeder Zyklus verbraucht ein ATP. Die {nucleotide-domain} bindet es, und sein letztes Phosphat geht auf ein Aspartat in der {phosphorylation-domain} über, wo in dieser Struktur ein {phosphate-site} sitzt. Die Pumpe ändert ihre Form, bringt 3 Na⁺ hinaus und 2 K⁺ hinein, beide gegen ihr Gefälle, und die {actuator-domain} entfernt das Phosphat, damit alles von vorn beginnt."
+   "text": "Jeder Zyklus verbraucht ein ATP. Die {nucleotide-domain} bindet es, und sein letztes Phosphat geht auf ein Aspartat in der {phosphorylation-domain} über, wo in dieser Struktur ein {phosphate-site} sitzt. Die Pumpe ändert ihre Form, bringt 3 Na⁺ hinaus und 2 K⁺ hinein, beide gegen ihr Gefälle, und die {actuator-domain} entfernt das Phosphat, damit alles von vorn beginnt. Zyklus um Zyklus entstehen so die Natrium- und Kaliumunterschiede, die die Kanäle der Zelle später nutzen."
   }
  ]
 }

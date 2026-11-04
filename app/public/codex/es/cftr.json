@@ -9,7 +9,7 @@
  "id": "cftr",
  "number": 113,
  "title": "Canal de cloruro CFTR",
- "subtitle": "El canal de cloruro cuyo fallo causa la fibrosis quística",
+ "subtitle": "El canal que mantiene el moco de tus pulmones lo bastante húmedo para eliminarlo",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,40 @@
    "label": "Transporte"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Las células que revisten tus vías respiratorias dejan salir iones cloruro y bicarbonato a través del CFTR, y eso mantiene el moco de tus pulmones lo bastante húmedo para poder eliminarlo. Cuando las dos copias del gen CFTR fallan, el moco se vuelve demasiado espeso y los pulmones sufren una infección tras otra: eso es la fibrosis quística.",
+   "facts": [
+    "cftr_mucus_disease"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Los medicamentos dirigidos al propio CFTR están cambiando la enfermedad. En ensayos clínicos, el ivacaftor, que estimula un canal defectuoso, y una combinación de tres fármacos para personas con ΔF508 mejoraron la respiración y redujeron en más de la mitad las crisis pulmonares.",
+    "facts": [
+     "cftr_ivacaftor",
+     "cftr_triple_therapy"
+    ]
+   },
+   {
+    "id": "salty-sweat",
+    "text": "Las personas con fibrosis quística tienen demasiado cloruro en el sudor, así que la prueba del sudor ayuda a diagnosticarla. Los nuevos medicamentos bajan ese cloruro, señal de que el CFTR funciona mejor.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_ivacaftor"
+    ]
+   },
+   {
+    "id": "how-common",
+    "text": "La fibrosis quística afecta al menos a 100 000 personas en el mundo, y casi el 90 % de ellas tienen al menos una copia de ΔF508, el fallo que se ve al final del recorrido.",
+    "facts": [
+     "cftr_mucus_disease",
+     "cftr_triple_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "En el estudio de 1989 que encontró su gen, cerca del 70 % de las mutaciones de la fibrosis quística eliminaban un mismo aminoácido.",
   "fact": "cftr_delta_f508"
@@ -144,6 +177,22 @@
     "pmid": 2570460
    }
   },
+  "cftr_ivacaftor": {
+   "statement": "En personas con fibrosis quística y la mutación G551D, el potenciador del CFTR ivacaftor mejoró la función pulmonar en dos semanas, redujo un 55 % las crisis pulmonares y bajó el cloruro del sudor, una medida de la actividad del CFTR, a lo largo de 48 semanas.",
+   "source": {
+    "citation": "Ramsey BW, Davies J, McElvaney NG, Tullis E, Bell SC, Dřevínek P, Griese M, McKone EF, Wainwright CE, Konstan MW, Moss R, Ratjen F, Sermet-Gaudelus I, Rowe SM, Dong Q, Rodriguez S, Yen K, Ordoñez C, Elborn JS (2011) A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. N Engl J Med 365:1663–1672.",
+    "doi": "10.1056/NEJMoa1105185",
+    "pmid": 22047557
+   }
+  },
+  "cftr_mucus_disease": {
+   "statement": "El CFTR es un canal iónico de las células epiteliales que normalmente transporta cloruro y bicarbonato; las mutaciones en su gen alteran la hidratación y la eliminación del moco y causan la fibrosis quística, una enfermedad autosómica recesiva con infección e inflamación pulmonares crónicas. Afecta al menos a 100 000 personas en el mundo y se diagnostica mediante cribado neonatal, cloruro elevado en el sudor o mutaciones del CFTR.",
+   "source": {
+    "citation": "Shteinberg M, Haq IJ, Polineni D, Davies JC (2021) Cystic fibrosis. Lancet 397:2195–2211.",
+    "doi": "10.1016/S0140-6736(20)32542-3",
+    "pmid": 34090606
+   }
+  },
   "cftr_r_helix": {
    "value": 1,
    "unit": "count",
@@ -153,6 +202,14 @@
     "citation": "Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J (2017) Molecular structure of the human CFTR ion channel. Cell 169:85–95.e8.",
     "doi": "10.1016/j.cell.2017.02.024",
     "pmid": 28340353
+   }
+  },
+  "cftr_triple_therapy": {
+   "statement": "Casi el 90 % de las personas con fibrosis quística tienen al menos un gen CFTR con Phe508del (ΔF508); en quienes tienen una copia así y una segunda mutación de función mínima, elexacaftor-tezacaftor-ivacaftor mejoró la función pulmonar, redujo un 63 % las crisis pulmonares y bajó el cloruro del sudor frente al placebo.",
+   "source": {
+    "citation": "Middleton PG, Mall MA, Dřevínek P, Lands LC, McKone EF, Polineni D, Ramsey BW, Taylor-Cousar JL, Tullis E, Vermeulen F, Marigowda G, McKee CM, Moskowitz SM, Nair N, Savage J, Simard C, Tian S, Waltz D, Xuan F, Rowe SM, Jain R (2019) Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 381:1809–1819.",
+    "doi": "10.1056/NEJMoa1908639",
+    "pmid": 31697873
    }
   }
  },
@@ -181,7 +238,7 @@
    "view": "side",
    "lod": 0,
    "title": "Construido como una bomba",
-   "text": "El CFTR está en la membrana externa de las células que revisten las vías respiratorias y el intestino, con el exterior de la célula arriba. Dos dominios de membrana, el {tmd1} y el {tmd2}, forman un poro para los iones cloruro. Debajo cuelgan el {nbd1} y el {nbd2}, que unen ATP, como en sus parientes, los transportadores ABC: bombas que usan ATP para mover sustancias cuesta arriba.",
+   "text": "El CFTR está en la membrana externa de las células que revisten las vías respiratorias y el intestino, con el exterior de la célula arriba. Dos dominios de membrana, el {tmd1} y el {tmd2}, forman un poro para los iones cloruro: la salida de la célula para el cloruro que mantiene húmedo el moco de las vías respiratorias. Debajo cuelgan el {nbd1} y el {nbd2}, que unen ATP, como en sus parientes, los transportadores ABC: bombas que usan ATP para mover sustancias cuesta arriba.",
    "predict": {
     "question": "El CFTR une y rompe ATP, como una bomba. ¿Qué hace con los iones cloruro?",
     "options": [
@@ -200,21 +257,21 @@
    "view": "from-inside",
    "lod": 0,
    "title": "Dos sitios de ATP, separados",
-   "text": "Visto desde dentro de la célula. Esta estructura no tiene ATP, y el {nbd1} y el {nbd2} están separados. Cuando se une el ATP, los dos dominios se cierran a su alrededor como una pinza, y ese movimiento se transmite hacia arriba y abre la compuerta de la membrana."
+   "text": "Visto desde dentro de la célula. Esta estructura no tiene ATP, y el {nbd1} y el {nbd2} están separados. Cuando se une el ATP, los dos dominios se cierran a su alrededor como una pinza, y ese movimiento se transmite hacia arriba y abre la compuerta de la membrana. Esta pinza de ATP es el interruptor que enciende y apaga el paso del cloruro."
   },
   {
    "id": "plugged",
    "view": "pore-slice",
    "lod": 0,
    "title": "Un tapón en el poro",
-   "text": "Corte a lo largo del poro. Sin grupos fosfato añadidos, una hélice del {r-domain} se aloja en la entrada interior del poro, entre el {tmd1|dominio 1} y el {tmd2|dominio 2}, y el canal sigue cerrado. Una cinasa (la PKA) añade fosfatos al dominio R, lo que deja el camino libre para que el ATP abra el canal."
+   "text": "Corte a lo largo del poro. Sin grupos fosfato añadidos, una hélice del {r-domain} se aloja en la entrada interior del poro, entre el {tmd1|dominio 1} y el {tmd2|dominio 2}, y el canal sigue cerrado. Una cinasa (la PKA) añade fosfatos al dominio R, lo que deja el camino libre para que el ATP abra el canal. Así, el canal solo se abre cuando las señales del interior de la célula lo piden."
   },
   {
    "id": "one-amino-acid",
    "view": "phe508-slice",
    "lod": 0,
    "title": "Un aminoácido que falta",
-   "text": "La {phe508} está en la superficie del {nbd1}, donde toca un bucle del {tmd2}. Eliminar solo este aminoácido (ΔF508) es la causa más frecuente de la fibrosis quística: la proteína se pliega mal y la célula destruye la mayor parte antes de que llegue a la membrana, así que sale muy poco cloruro."
+   "text": "La {phe508} está en la superficie del {nbd1}, donde toca un bucle del {tmd2}. Eliminar solo este aminoácido (ΔF508) es la causa más frecuente de la fibrosis quística: la proteína se pliega mal y la célula destruye la mayor parte antes de que llegue a la membrana, así que sale muy poco cloruro. Los medicamentos más nuevos apuntan justo a esta proteína defectuosa."
   }
  ]
 }

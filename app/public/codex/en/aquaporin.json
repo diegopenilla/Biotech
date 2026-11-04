@@ -9,7 +9,7 @@
  "id": "aquaporin",
  "number": 110,
  "title": "Aquaporin",
- "subtitle": "The water channel of red blood cells and kidneys",
+ "subtitle": "The water channel that lets water rush through the membranes of your cells",
  "types": [
   {
    "id": "membrane",
@@ -20,7 +20,38 @@
    "label": "Transport"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Water crosses a cell's fatty outer membrane only slowly on its own. Your red blood cells and kidney cells need it to move much faster, so they fill their membranes with aquaporin-1, a channel that lets water through but keeps other things out.",
+   "facts": [
+    "aquaporin_water_channel"
+   ]
+  },
+  "points": [
+   {
+    "id": "discovery",
+    "text": "Scientists suspected water channels in the mid-1800s, but the first one was found only around 1990: aquaporin-1, in red blood cells. Peter Agre shared the 2003 Nobel Prize in Chemistry for finding it.",
+    "facts": [
+     "aquaporin_nobel",
+     "aquaporin_water_channel"
+    ]
+   },
+   {
+    "id": "kidney-disease",
+    "text": "A close relative, aquaporin-2, saves water in the kidney's collecting ducts when the hormone vasopressin calls for it. People born with a broken aquaporin-2 cannot concentrate their urine: nephrogenic diabetes insipidus.",
+    "facts": [
+     "aquaporin_aqp2_diabetes_insipidus"
+    ]
+   },
+   {
+    "id": "without-it",
+    "text": "A few people are born with no working aquaporin-1. Their red blood cells let water through slowly, yet they seemed healthy, which made scientists ask how much the body really needs it.",
+    "facts": [
+     "aquaporin_null_humans"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Your kidneys filter about 170 litres of fluid from your blood every day. Aquaporin-1 helps bring about 70% of that water back.",
   "fact": "aquaporin_kidney_water"
@@ -142,11 +173,42 @@
   }
  ],
  "facts": {
+  "aquaporin_aqp2_diabetes_insipidus": {
+   "statement": "The hormone vasopressin concentrates urine by having the kidney insert aquaporin-2 water channels into its collecting ducts; a patient with nephrogenic diabetes insipidus, whose kidneys cannot concentrate urine, carried two broken copies of the aquaporin-2 gene.",
+   "source": {
+    "citation": "Deen PM, Verdijk MA, Knoers NV, Wieringa B, Monnens LA, van Os CH, van Oost BA (1994) Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration of urine. Science 264:92–95.",
+    "doi": "10.1126/science.8140421",
+    "pmid": 8140421
+   }
+  },
   "aquaporin_kidney_water": {
    "statement": "The kidneys filter about 170 litres of primary urine from the blood every 24 hours; in the first stretch of the kidney tubules, about 70% of its water is taken back into the blood through aquaporin-1.",
    "source": {
     "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: popular information. NobelPrize.org, Nobel Prize Outreach.",
     "url": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"
+   }
+  },
+  "aquaporin_nobel": {
+   "statement": "Water channels in cell membranes were suspected from the middle of the nineteenth century, but the first was identified only after Peter Agre isolated aquaporin in 1988; he shared the 2003 Nobel Prize in Chemistry for the discovery of water channels.",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2003) The Nobel Prize in Chemistry 2003: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2003/press-release/"
+   }
+  },
+  "aquaporin_null_humans": {
+   "statement": "Three rare people with no working aquaporin-1 had red cells that let water through slowly, yet none had any apparent illness, which raised questions about how much the body relies on it.",
+   "source": {
+    "citation": "Preston GM, Smith BL, Zeidel ML, Moulds JJ, Agre P (1994) Mutations in aquaporin-1 in phenotypically normal humans without functional CHIP water channels. Science 265:1585–1587.",
+    "doi": "10.1126/science.7521540",
+    "pmid": 7521540
+   }
+  },
+  "aquaporin_water_channel": {
+   "statement": "Water crosses the membranes of red blood cells and kidney tubules quickly through channels selective for water; frog eggs given the red-cell protein CHIP28, now called aquaporin-1, took up water much faster, so it is a water channel.",
+   "source": {
+    "citation": "Preston GM, Carroll TP, Guggino WB, Agre P (1992) Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein. Science 256:385–387.",
+    "doi": "10.1126/science.256.5055.385",
+    "pmid": 1373524
    }
   }
  },
@@ -171,28 +233,28 @@
    "view": "side",
    "lod": 0,
    "title": "Four chains in the membrane",
-   "text": "Aquaporin-1 crosses the membrane of red blood cells and kidney cells, with the outside of the cell at the top. Four identical chains stand side by side: {subunit} is drawn darker than the {other-subunits}. Both ends of each chain, the {tails}, stay inside the cell."
+   "text": "Aquaporin-1 crosses the membrane of red blood cells and kidney cells, with the outside of the cell at the top. Four identical chains stand side by side: {subunit} is drawn darker than the {other-subunits}. Both ends of each chain, the {tails}, stay inside the cell. Spanning the membrane like this, it gives water a way across the fatty layer."
   },
   {
    "id": "four-pores",
    "view": "four-pores",
    "lod": 0,
    "title": "Four pores, not one",
-   "text": "Sliced through the middle of the membrane and seen from outside the cell: each chain has its own narrow pore, lined where its two {npa-motifs} meet. Every chain is a complete water channel, so one aquaporin is four channels side by side."
+   "text": "Sliced through the middle of the membrane and seen from outside the cell: each chain has its own narrow pore, lined where its two {npa-motifs} meet. Every chain is a complete water channel, so one aquaporin is four channels side by side, four times the paths for water in the same patch of membrane."
   },
   {
    "id": "single-file",
    "view": "pore-slice",
    "lod": 0,
    "title": "Single file",
-   "text": "Cut down through two of the pores. Each narrows at the {selectivity-filter} to about 3 Å, barely wider than a water molecule, so water crosses in single file. Deeper in, the {npa-motifs} meet in the middle of the membrane. This narrow, carefully lined path lets water through, but not ions, not even protons (H⁺)."
+   "text": "Cut down through two of the pores. Each narrows at the {selectivity-filter} to about 3 Å, barely wider than a water molecule, so water crosses in single file. Deeper in, the {npa-motifs} meet in the middle of the membrane. This narrow, carefully lined path lets water through, but not ions, not even protons (H⁺). Keeping protons out matters: cells store energy in the difference in protons across their membranes."
   },
   {
    "id": "why-a-channel",
    "view": "side",
    "lod": 0,
    "title": "Why a water channel?",
-   "text": "Water molecules can slip through a bare lipid bilayer on their own. So why do red blood cells and kidney cells fill their membranes with aquaporin-1, a pore in every {subunit|subunit}?",
+   "text": "Water molecules can slip through a bare lipid bilayer on their own. So why do red blood cells and kidney cells, which must move large amounts of water, fill their membranes with aquaporin-1, a pore in every {subunit|subunit}?",
    "predict": {
     "question": "Water can slowly cross a bare lipid bilayer by itself. What does aquaporin change?",
     "options": [
