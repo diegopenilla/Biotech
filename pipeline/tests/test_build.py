@@ -20,7 +20,7 @@ from atlas_pipeline import ink
 from atlas_pipeline.build_molecule import build_variant
 from atlas_pipeline.compile import compile_entry, compile_index, expected_outputs
 from atlas_pipeline.content import (
-    APP_PUBLIC, ContentError, _check_sourced, available_entries, compiled_locales, entry_text, facts,
+    APP_PUBLIC, ContentError, _check_sourced, available_entries, compiled_locales, entry_text, facts, why_lines,
     palette_colors, recipe,
 )
 from atlas_pipeline.spk import FLAG_BURIED, SpherePack
@@ -239,3 +239,21 @@ def test_unsourced_fact_is_rejected():
         _check_sourced("x", {"value": 1, "source": {"citation": "TBD"}}, Path("facts.yaml"))
     with pytest.raises(ContentError):
         _check_sourced("x", {"value": 1}, Path("facts.yaml"))
+
+
+def test_why_lines_must_cite_facts():
+    lead = {"text": "What it is for.", "facts": ["f"]}
+    assert len(why_lines("x", {"lead": lead, "points": [{"id": "a", "text": "More.", "facts": ["g"]}]})) == 2
+    assert why_lines("x", None) == []
+    bad = [
+        {"points": []},                                                   # no lead
+        {"lead": {"text": "Uncited."}},                                    # a line without facts
+        {"lead": {"text": "Uncited.", "facts": []}},
+        {"lead": lead, "points": [{"text": "No id.", "facts": ["f"]}]},
+        {"lead": lead, "points": [{"id": "a", "text": "1", "facts": ["f"]}, {"id": "a", "text": "2", "facts": ["f"]}]},
+        {"lead": lead, "story": "an unknown key"},
+        {"lead": {**lead, "id": "lead"}},                                  # only points have ids
+    ]
+    for why in bad:
+        with pytest.raises(ContentError):
+            why_lines("x", why)

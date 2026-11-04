@@ -406,6 +406,11 @@ def entry_text(entry_id: str) -> dict:
     refs = [s["fact"] for s in e.get("stats", []) if "fact" in s]
     if e.get("wonder"):
         refs.append(e["wonder"]["fact"])
+    for line in why_lines(entry_id, e.get("why")):
+        refs.extend(line["facts"])
+        for pid in live.findall(line["text"]):
+            if pid not in parts:
+                raise ContentError(f"{entry_id}/entry.yaml: why line {line.get('id', 'lead')} links unknown part {{{pid}}}")
     for fid in refs:
         if fid not in known_facts:
             raise ContentError(f"{entry_id}/entry.yaml: unknown fact {fid}")
@@ -414,6 +419,40 @@ def entry_text(entry_id: str) -> dict:
         if "measure" in s and s["measure"] not in measures:
             raise ContentError(f"{entry_id}/entry.yaml: stat {s['label']} uses unknown measure {s['measure']}")
     return e
+
+
+WHY_KEYS = {"lead", "points"}
+WHY_LINE_KEYS = {"text", "facts"}
+
+
+def why_lines(entry_id: str, why: dict | None) -> list[dict]:
+    """The `why` block's lines (lead first, then the points), each checked for shape: every
+    line says something a reader may repeat, so every line cites at least one fact."""
+    if why is None:
+        return []
+    where = f"{entry_id}/entry.yaml: why"
+    if not isinstance(why, dict) or set(why) - WHY_KEYS or "lead" not in why:
+        raise ContentError(f"{where} needs a lead and may have points (keys: {sorted(WHY_KEYS)})")
+    lines = [why["lead"]]
+    ids = set()
+    for pt in why.get("points", []):
+        if not isinstance(pt, dict) or not isinstance(pt.get("id"), str):
+            raise ContentError(f"{where}: every point needs an id")
+        if pt["id"] in ids:
+            raise ContentError(f"{where}: two points share the id {pt['id']!r}")
+        ids.add(pt["id"])
+        lines.append(pt)
+    for i, line in enumerate(lines):
+        allowed = WHY_LINE_KEYS | ({"id"} if i else set())
+        name = "lead" if i == 0 else f"point {line['id']}"
+        if not isinstance(line, dict) or set(line) - allowed:
+            raise ContentError(f"{where} {name}: allowed keys are {sorted(allowed)}")
+        if not isinstance(line.get("text"), str) or not line["text"].strip():
+            raise ContentError(f"{where} {name} needs text")
+        f = line.get("facts")
+        if not isinstance(f, list) or not f or not all(isinstance(x, str) for x in f):
+            raise ContentError(f"{where} {name} must cite at least one fact (facts: [fact_id, ...])")
+    return lines
 
 
 GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}

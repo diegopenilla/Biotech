@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.diving.text",
+   "why.points.red-meat.text",
+   "why.points.injury.text",
    "wonder.text",
    "types.transport.label",
    "types.protein-structure.label",
@@ -42,15 +46,21 @@
    "tour.store-not-carrier.predict.options.2",
    "tour.store-not-carrier.predict.options.3",
    "tour.store-not-carrier.predict.reveal",
+   "facts.myoglobin_diving_mammals.statement",
    "facts.myoglobin_first_structure.statement",
    "facts.myoglobin_heme.statement",
+   "facts.myoglobin_knockout_mice.statement",
+   "facts.myoglobin_meat_colour.statement",
+   "facts.myoglobin_muscle_oxygen.statement",
+   "facts.myoglobin_rhabdomyolysis.statement",
+   "facts.myoglobin_sperm_whale_dives.statement",
    "related.hemoglobin.title"
   ]
  },
  "id": "myoglobin",
  "number": 22,
  "title": "⦃Mýóglóbíñ~~~~⦄",
- "subtitle": "⦃Ţhé pŕóţéíñ ţháţ šţóŕéš óxýgéñ íñ ýóúŕ múšçléš~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé pŕóţéíñ ţháţ kéépš óxýgéñ óñ háñd íñšídé ýóúŕ múšçléš~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "transport",
@@ -61,6 +71,39 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
+ "why": {
+  "lead": {
+   "text": "⦃Ýóúŕ múšçléš ŕúñ óñ ţhé óxýgéñ ýóú bŕéáţhé: ţhéý búŕñ íţ ţó máké ţhé éñéŕgý ţháţ móvéš ýóú. Blóód délívéŕš ţhé óxýgéñ. Íñšídé éáçh múšçlé çéll, mýóglóbíñ hóldš íţ áš íţ áŕŕívéš áñd hélpš íţ ŕéáçh ţhé míţóçhóñdŕíá, whéŕé íţ íš úšéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "diving",
+    "text": "⦃Dívíñg mámmálš páçk ţhéíŕ múšçléš wíţh máñý ţíméš móŕé mýóglóbíñ ţháñ láñd mámmálš. Ţháţ šţóŕé óf óxýgéñ çáŕŕíéš á špéŕm whálé, líké ţhé óñé ţhíš módél çóméš fŕóm, ţhŕóúgh húñţíñg dívéš óf ábóúţ 45 míñúţéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "myoglobin_diving_mammals",
+     "myoglobin_sperm_whale_dives"
+    ]
+   },
+   {
+    "id": "red-meat",
+    "text": "⦃Mýóglóbíñ íš ţhé máíñ ŕéášóñ méáţ íš ŕéd. Míçé bŕéd wíţhóúţ íţ hávé pálé héáŕţš, ýéţ ţhéý ŕúñ áñd bŕééd ñóŕmállý, šó šçíéñţíšţš áŕé šţíll wóŕkíñg óúţ éxáçţlý whéñ múšçléš dépéñd óñ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "myoglobin_meat_colour",
+     "myoglobin_knockout_mice"
+    ]
+   },
+   {
+    "id": "injury",
+    "text": "⦃Whéñ múšçlé íš bádlý çŕúšhéd óŕ bŕókéñ dówñ, mýóglóbíñ flóódš íñţó ţhé blóód, áñd ţháţ múçh óf íţ çáñ dámágé ţhé kídñéýš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "myoglobin_rhabdomyolysis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Mýóglóbíñ wáš ţhé fíŕšţ pŕóţéíñ whóšé 3D šhápé áñýóñé évéŕ šáw, íñ 1958.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "myoglobin_first_structure"
@@ -156,6 +199,14 @@
   }
  ],
  "facts": {
+  "myoglobin_diving_mammals": {
+   "statement": "⦃Múšçlé mýóglóbíñ íš máñý ţíméš móŕé çóñçéñţŕáţéd íñ máŕíñé mámmálš ţháñ íñ láñd mámmálš, áñd íñ ţóóţhéd wháléš íţ ŕíšéš wíţh máxímúm dívé ţímé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Noren SR, Williams TM (2000) Body size and skeletal muscle myoglobin of cetaceans: adaptations for maximizing dive duration. Comp Biochem Physiol A 126:181–191.",
+    "doi": "10.1016/S1095-6433(00)00182-3",
+    "pmid": 10936758
+   }
+  },
   "myoglobin_first_structure": {
    "statement": "⦃Špéŕm whálé mýóglóbíñ wáš ţhé fíŕšţ pŕóţéíñ whóšé ţhŕéé-díméñšíóñál šţŕúçţúŕé wáš déţéŕmíñéd, bý X-ŕáý áñálýšíš (1958).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -173,6 +224,46 @@
     "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
     "doi": "10.1016/0022-2836(80)90262-4",
     "pmid": 7463482
+   }
+  },
+  "myoglobin_knockout_mice": {
+   "statement": "⦃Míçé mádé wíţhóúţ mýóglóbíñ hávé pálé héáŕţš áñd múšçléš, ýéţ ţhéý bŕééd áñd éxéŕçíšé ñóŕmállý: mýóglóbíñ íš ñóţ éššéñţíál fóŕ á láñd mámmál áţ ŕéšţ óŕ áţ wóŕk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Garry DJ, Ordway GA, Lorenz JN, Radford NB, Chin ER, Grange RW, Bassel-Duby R, Williams RS (1998) Mice without myoglobin. Nature 395:905–908.",
+    "doi": "10.1038/27681",
+    "pmid": 9804424
+   }
+  },
+  "myoglobin_meat_colour": {
+   "statement": "⦃Mýóglóbíñ íš ţhé pŕóţéíñ máíñlý ŕéšpóñšíblé fóŕ ţhé çólóúŕ óf méáţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Suman SP, Joseph P (2013) Myoglobin chemistry and meat color. Annu Rev Food Sci Technol 4:79–99.",
+    "doi": "10.1146/annurev-food-030212-182623",
+    "pmid": 23190143
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "⦃Íñ ţhé héáŕţ áñd íñ múšçléš ţháţ wóŕk fóŕ lóñg péŕíódš, mýóglóbíñ bíñdš óxýgéñ íñšídé ţhé múšçlé çéll áñd špéédš íţš flów ţó ţhé míţóçhóñdŕíá, whéŕé íţ íš úšéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "myoglobin_rhabdomyolysis": {
+   "statement": "⦃Whéñ škéléţál múšçlé bŕéákš dówñ (ŕhábdómýólýšíš), mýóglóbíñ íš ŕéléášéd íñţó ţhé blóód áñd çáñ çáúšé áçúţé kídñéý íñjúŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bosch X, Poch E, Grau JM (2009) Rhabdomyolysis and acute kidney injury. N Engl J Med 361:62–72.",
+    "doi": "10.1056/NEJMra0801327",
+    "pmid": 19571284
+   }
+  },
+  "myoglobin_sperm_whale_dives": {
+   "statement": "⦃Ţággéd špéŕm wháléš mádé fóŕágíñg dívéš ţháţ lášţéd ábóúţ 45 míñúţéš óñ ávéŕágé, ţó dépţhš óf ŕóúghlý 650 ţó 1,000 méţŕéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watwood SL, Miller PJO, Johnson M, Madsen PT, Tyack PL (2006) Deep-diving foraging behaviour of sperm whales (Physeter macrocephalus). J Anim Ecol 75:814–825.",
+    "doi": "10.1111/j.1365-2656.2006.01101.x",
+    "pmid": 16689963
    }
   }
  },
@@ -193,21 +284,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Óñé çháíñ, óñé hémé~~~~~~~~⦄",
-   "text": "⦃Mýóglóbíñ íš á šíñglé {globin} wŕáppéd áŕóúñd óñé {heme}, whíçh šíţš íñ á póçkéţ ñéáŕ ţhé šúŕfáçé. Íţš éíghţ hélíçéš fóld ţhé šámé wáý áš éáçh óf hémóglóbíñ'š fóúŕ çháíñš: ţhé glóbíñ fóld.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Mýóglóbíñ íš á šíñglé {globin} wŕáppéd áŕóúñd óñé {heme}, whíçh šíţš íñ á póçkéţ ñéáŕ ţhé šúŕfáçé. Ţhé hémé'š íŕóñ íš ţhé óñlý pláçé óxýgéñ çáñ bíñd, šó éáçh móléçúlé hóldš óñé Ó₂ áţ á ţímé. Íţš éíghţ hélíçéš fóld ţhé šámé wáý áš éáçh óf hémóglóbíñ'š fóúŕ çháíñš: ţhé glóbíñ fóld.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "inside-the-pocket",
    "view": "heme-slice",
    "lod": 0,
    "title": "⦃Íñšídé ţhé póçkéţ~~~~~~~⦄",
-   "text": "⦃Šlíçéd ópéñ béšídé ţhé hémé: ţhé {proximal-histidine} hóldš ţhé íŕóñ fŕóm bélów, ţhé {oxygen} šíţš óñ ţóp óf íţ, áñd ţhé {distal-histidine} léáñš óvéŕ ţhé Ó₂ áñd hóldš íţ wíţh á hýdŕógéñ bóñd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ópéñ béšídé ţhé hémé: ţhé {proximal-histidine} hóldš ţhé íŕóñ fŕóm bélów, ţhé {oxygen} šíţš óñ ţóp óf íţ, áñd ţhé {distal-histidine} léáñš óvéŕ ţhé Ó₂ áñd hóldš íţ wíţh á hýdŕógéñ bóñd. Ţháţ éxţŕá gŕíp hélpš mýóglóbíñ kéép íţš óxýgéñ úñţíl ţhé çéll áŕóúñd íţ ŕúñš šhóŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "store-not-carrier",
    "view": "side",
    "lod": 0,
    "title": "⦃Á šţóŕé, ñóţ á çáŕŕíéŕ~~~~~~~~~⦄",
-   "text": "⦃Wíţh óñlý óñé {heme}, mýóglóbíñ háš ñó páŕţñéŕ çháíñš, šó ţhéŕé íš ñóñé óf ţhé ţéámwóŕk béţwééñ héméš ţháţ hémóglóbíñ háš. Hémóglóbíñ íñ ţhé blóód bŕíñgš óxýgéñ ţó ţhé múšçlé; mýóglóbíñ kéépš á šmáll šţóŕé óf íţ íñšídé ţhé múšçlé çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Wíţh óñlý óñé {heme}, mýóglóbíñ háš ñó páŕţñéŕ çháíñš, šó ţhéŕé íš ñóñé óf ţhé ţéámwóŕk béţwééñ héméš ţháţ hémóglóbíñ háš. Hémóglóbíñ íñ ţhé blóód bŕíñgš óxýgéñ ţó ţhé múšçlé; mýóglóbíñ kéépš á šmáll šţóŕé óf íţ íñšídé ţhé múšçlé çéllš áñd páššéš íţ óñ áš ţhé çéll úšéš íţ úp.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Íñšídé á háŕd-wóŕkíñg múšçlé, óxýgéñ íš šçáŕçé. Whíçh pŕóţéíñ hóldš óñ ţó íţš Ó₂ móŕé ţíghţlý ţhéŕé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

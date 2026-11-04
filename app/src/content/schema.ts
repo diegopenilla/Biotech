@@ -115,6 +115,16 @@ export const EntrySchema = z.strictObject({
   title: z.string(),
   subtitle: z.string().nullish(),
   types: z.array(z.strictObject({ id: z.string(), label: z.string() })),
+  /**
+   * What the molecule is for, before how it is built: a lead (where you meet it, the problem it
+   * solves) and a few points on why it matters. Every line cites facts, shown as numbered notes.
+   */
+  why: z
+    .strictObject({
+      lead: z.strictObject({ text: z.string(), facts: z.array(z.string()).min(1) }),
+      points: z.array(z.strictObject({ id: z.string(), text: z.string(), facts: z.array(z.string()).min(1) })),
+    })
+    .nullish(),
   wonder: z.strictObject({ text: z.string(), fact: z.string() }).nullish(),
   habitat: z.string().nullish(),
   zoom_trail: z.array(RegistryRef),

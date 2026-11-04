@@ -73,6 +73,10 @@ def entry_units(doc: dict) -> Iterator[Unit]:
     for k in ("title", "subtitle", "habitat"):
         if _str(doc, k):
             yield k, doc, k
+    if doc.get("why"):
+        yield "why.lead.text", doc["why"]["lead"], "text"
+        for pt in doc["why"]["points"]:
+            yield f"why.points.{pt['id']}.text", pt, "text"
     if doc.get("wonder"):
         yield "wonder.text", doc["wonder"], "text"
     for group, keys in (("types", ("label",)), ("variants", ("label",)), ("views", ("label",)),
@@ -184,6 +188,9 @@ def _entry_source(eid: str) -> dict[str, str]:
     e = content.entry_text(eid)
     rec = content.recipe(eid)
     tree: dict[str, Any] = {k: e[k] for k in ("title", "subtitle", "habitat") if isinstance(e.get(k), str)}
+    if e.get("why"):
+        tree["why"] = {"lead": {"text": e["why"]["lead"]["text"]},
+                       "points": {p["id"]: {"text": p["text"]} for p in e["why"].get("points", [])}}
     if e.get("wonder"):
         tree["wonder"] = {"text": e["wonder"]["text"]}
     tree["variants"] = {vid: {"label": v["label"]} for vid, v in e.get("variants", {}).items()}

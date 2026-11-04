@@ -30,7 +30,7 @@ from . import i18n
 from .i18n import PSEUDO, entry_units, index_units, pseudo_document
 from .content import (
     APP_PUBLIC, CONTENT, available_entries, codex, compiled_locales, entry_text, facts, locales, palette,
-    palette_colors, recipe, stat_id, types_vocab,
+    palette_colors, recipe, stat_id, types_vocab, why_lines,
 )
 
 CODEX_OUT = APP_PUBLIC / "codex"
@@ -71,6 +71,13 @@ def _stop(stop: dict) -> dict:
     return stop
 
 
+def _why(why: dict | None) -> dict | None:
+    if not why:
+        return None
+    return {"lead": {"text": why["lead"]["text"], "facts": list(why["lead"]["facts"])},
+            "points": [{"id": p["id"], "text": p["text"], "facts": list(p["facts"])} for p in why.get("points", [])]}
+
+
 def compile_entry(entry_id: str, packs_root: Path = OUT, lang: str | None = None) -> dict:
     return _localize(_source_entry(entry_id, packs_root), lang or locales()["source"], "entry", entry_units)
 
@@ -106,6 +113,8 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
     used_facts = {s["fact"] for s in text.get("stats", []) if "fact" in s}
     if text.get("wonder"):
         used_facts.add(text["wonder"]["fact"])
+    for line in why_lines(entry_id, text.get("why")):
+        used_facts.update(line["facts"])
     all_facts = facts()
     vocab = types_vocab()
 
@@ -118,6 +127,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "title": text["title"],
         "subtitle": text.get("subtitle"),
         "types": [{"id": t, "label": vocab[t]} for t in text.get("types", [])],
+        "why": _why(text.get("why")),
         "wonder": text.get("wonder"),
         "habitat": text.get("habitat"),
         "zoom_trail": [_registry_ref(e) for e in text.get("zoom_trail", [])],

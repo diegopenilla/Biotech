@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { Entry, Fact, TourStop } from "../content/schema";
+import { useEffect, useMemo, useState } from "react";
+import type { Entry, TourStop } from "../content/schema";
 import { t } from "../i18n";
 import { formatRange, quantity, formatNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
@@ -8,44 +8,72 @@ import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewSession } from "./Journal";
 import { LiveText } from "./LiveText";
+import { jumpTo, pageNotes, sourceHref, splitCitation, STRUCTURE_NOTE, type PageNotes } from "./sources";
 
 /** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const reviewing = store((s) => s.reviewing);
+  const notes = useMemo(() => pageNotes(entry), [entry]);
   if (reviewing) {
     // Reviewing hides every part name on the page: the question is which part is lit up.
     return (
       <div className="ledger">
-        <EntryHeader entry={entry} />
+        <EntryHeader store={store} notes={notes} reviewing />
         <ReviewSession store={store} molecule={molecule} />
       </div>
     );
   }
   return (
     <div className="ledger">
-      <EntryHeader entry={entry} />
+      <EntryHeader store={store} notes={notes} />
       <TourRibbon store={store} />
       <Narrative store={store} />
-      <StatsLedger entry={entry} molecule={molecule} />
+      <StatsLedger entry={entry} molecule={molecule} notes={notes} />
       <PartsList store={store} molecule={molecule} />
       <FieldJournal store={store} molecule={molecule} />
+      <References entry={entry} molecule={molecule} notes={notes} />
       <Sources entry={entry} molecule={molecule} />
     </div>
   );
 }
 
-function sourceHref(f: Fact): string | undefined {
-  const src = f.source ?? Object.values(f.by_organism ?? {})[0]?.source;
-  if (!src) return undefined;
-  if (src.doi) return `https://doi.org/${src.doi}`;
-  if (src.pmid) return `https://pubmed.ncbi.nlm.nih.gov/${src.pmid}/`;
-  return src.url;
+/** Numbered notes after a cited line: each jumps to its item in the source list. */
+function Notes({ ns, site, title }: { ns: number[]; site: string; title?: string }) {
+  if (!ns.length) return null;
+  return (
+    <sup className="notes">
+      {ns.map((n, i) => (
+        <span key={n}>
+          {i > 0 && ","}
+          <a
+            id={`note-${site}-${n}`}
+            className="note"
+            href={`#ref-${n}`}
+            data-cite
+            aria-label={t("cite.note", { n })}
+            title={title}
+            onClick={(e) => {
+              e.preventDefault();
+              jumpTo(`ref-${n}`);
+            }}
+          >
+            {n}
+          </a>
+        </span>
+      ))}
+    </sup>
+  );
 }
 
-function EntryHeader({ entry }: { entry: Entry }) {
+function statementsOf(entry: Entry, facts: readonly string[]): string {
+  return facts.map((f) => entry.facts[f]?.statement).filter(Boolean).join(" ");
+}
+
+function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: PageNotes; reviewing?: boolean }) {
+  const entry = store((s) => s.entry);
   const wonder = entry.wonder;
-  const wonderFact = wonder ? entry.facts[wonder.fact] : undefined;
+  const why = entry.why;
   return (
     <header className="entry-header">
       <div className="entry-number">{entryNumber(entry.number)}</div>
@@ -61,14 +89,32 @@ function EntryHeader({ entry }: { entry: Entry }) {
           <li key={t.id}>{t.label}</li>
         ))}
       </ul>
+      {/* Reviewing hides part names, and the why block's live words would give them away. */}
+      {why && !reviewing && (
+        <div className="why">
+          <p className="why-lead">
+            <LiveText store={store} text={why.lead.text} />
+            <Notes ns={notes.numbers(why.lead.facts)} site="why-lead" title={statementsOf(entry, why.lead.facts)} />
+          </p>
+          {why.points.length > 0 && (
+            <>
+              <h3>{t("why.label")}</h3>
+              <ul className="why-points">
+                {why.points.map((p) => (
+                  <li key={p.id}>
+                    <LiveText store={store} text={p.text} />
+                    <Notes ns={notes.numbers(p.facts)} site={`why-${p.id}`} title={statementsOf(entry, p.facts)} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
       {wonder && (
         <p className="wonder">
           {wonder.text}
-          {wonderFact && (
-            <a className="cite" data-cite href={sourceHref(wonderFact)} target="_blank" rel="noreferrer" title={wonderFact.source?.citation}>
-              {t("entry.source")}
-            </a>
-          )}
+          <Notes ns={notes.numbers([wonder.fact])} site="wonder" title={statementsOf(entry, [wonder.fact])} />
         </p>
       )}
       {entry.habitat && (
@@ -158,7 +204,7 @@ function formatValue(v: number, unit?: string): string {
   return formatNumber(v, Number.isInteger(v) ? 0 : 1);
 }
 
-function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
+function StatsLedger({ entry, molecule, notes }: { entry: Entry; molecule: Molecule | null; notes: PageNotes }) {
   if (!entry.stats.length) return null;
   const organism = molecule?.meta.source.organism;
   return (
@@ -181,15 +227,17 @@ function StatsLedger({ entry, molecule }: { entry: Entry; molecule: Molecule | n
                 </td>
                 <td className="lit">
                   {f && (
-                    <a href={sourceHref(f)} target="_blank" rel="noreferrer" title={f.statement}>
-                      {lit !== undefined && m ? t("stats.literature", { value: formatValue(lit, s.unit) }) : t("stats.source")}
+                    <>
+                      {lit !== undefined && m && t("stats.literature", { value: formatValue(lit, s.unit) })}
                       {ok === true && <span className="ok" aria-label={t("stats.matches")}> ✓</span>}
-                    </a>
+                      <Notes ns={notes.numbers([s.fact!])} site={`stat-${s.id}`} title={f.statement} />
+                    </>
                   )}
-                  {!f && m && molecule && (
-                    <a href={molecule.meta.source.url} target="_blank" rel="noreferrer" title={m.method} data-cite>
+                  {!f && m && (
+                    <>
                       {t("stats.model")}
-                    </a>
+                      <Notes ns={[STRUCTURE_NOTE]} site={`stat-${s.id}`} title={m.method} />
+                    </>
                   )}
                 </td>
               </tr>
@@ -272,22 +320,8 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
 
 function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
   if (!molecule) return null;
-  const s = molecule.meta.source;
   return (
     <footer className="sources">
-      <a href={s.url} target="_blank" rel="noreferrer">
-        {t("sources.pdb", { id: s.pdb_id })}
-      </a>{" "}
-      {/* Provenance is quoted as published, in English. */}
-      <span lang="en" translate="no">
-        · {s.method}
-        {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""} · {s.citation_title} ({s.journal}, {s.year})
-      </span>{" "}
-      ·{" "}
-      <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
-        {t("sources.doi")}
-      </a>{" "}
-      · <span lang="en" translate="no">{s.license}</span>
       <Provenance entry={entry} molecule={molecule} />
       {entry.related.length > 0 && (
         <div className="related">
@@ -313,7 +347,6 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
 function Provenance({ entry, molecule }: { entry: Entry; molecule: Molecule }) {
   const s = molecule.meta.source;
   const measured = entry.stats.filter((st) => st.measure && molecule.meta.measures[st.measure]);
-  const cited = Object.entries(entry.facts);
   return (
     <details className="provenance">
       <summary>{t("sources.how")}</summary>
@@ -347,21 +380,117 @@ function Provenance({ entry, molecule }: { entry: Entry; molecule: Molecule }) {
           </ul>
         </>
       )}
-      {cited.length > 0 && (
-        <>
-          <h4>{t("sources.howCited")}</h4>
-          <ul>
-            {cited.map(([id, f]) => (
-              <li key={id}>
-                {f.statement}{" "}
-                <a href={sourceHref(f)} target="_blank" rel="noreferrer" lang="en" translate="no">
-                  {(f.source ?? Object.values(f.by_organism ?? {})[0]?.source)?.citation.split(/\(\d{4}\)/)[0].trim()}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </details>
+  );
+}
+
+/** Where everything on the page comes from, numbered as the notes in the text. */
+function References({ entry, molecule, notes }: { entry: Entry; molecule: Molecule | null; notes: PageNotes }) {
+  const s = molecule?.meta.source;
+  const pdb = s?.pdb_id ?? entry.variants.find((v) => v.id === entry.default_variant)?.pdb ?? "";
+  return (
+    <section className="references" aria-label={t("sources.list")}>
+      <h3>{t("sources.list")}</h3>
+      <ol>
+        <li id={`ref-${STRUCTURE_NOTE}`} tabIndex={-1}>
+          <span className="ref-n">{STRUCTURE_NOTE}</span>
+          <span className="ref-body">
+            {s ? (
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {t("sources.pdb", { id: pdb })}
+              </a>
+            ) : (
+              t("sources.pdb", { id: pdb })
+            )}
+            {/* Provenance is quoted as published, in English. */}
+            {s && (
+              <span lang="en" translate="no">
+                {" "}
+                · {s.method}
+                {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""}. <span className="ref-title">{s.citation_title}</span>{" "}
+                <i>{s.journal}</i> ({s.year}).{" "}
+                <span className="ref-links">
+                  <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
+                    {doiLabel(s.doi)}
+                  </a>{" "}
+                  · {s.license}
+                </span>
+              </span>
+            )}
+          </span>
+          <BackLink n={STRUCTURE_NOTE} notes={notes} />
+        </li>
+        {notes.papers.map((p) => {
+          const c = splitCitation(p.source.citation);
+          return (
+            <li key={p.n} id={`ref-${p.n}`} tabIndex={-1} title={p.statements.join(" ")}>
+              <span className="ref-n">{p.n}</span>
+              <span className="ref-body" lang="en" translate="no">
+                {c ? (
+                  <>
+                    <span className="ref-authors">{c.authors}</span> ({c.year}). <span className="ref-title">{c.rest}</span>
+                  </>
+                ) : (
+                  p.source.citation
+                )}{" "}
+                <span className="ref-links">
+                  {p.source.doi && (
+                    <a href={`https://doi.org/${p.source.doi}`} target="_blank" rel="noreferrer">
+                      {doiLabel(p.source.doi)}
+                    </a>
+                  )}
+                  {p.source.doi && p.source.pmid && " · "}
+                  {p.source.pmid && (
+                    <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.source.pmid}/`} target="_blank" rel="noreferrer">
+                      {pmidLabel(p.source.pmid)}
+                    </a>
+                  )}
+                  {!p.source.doi && !p.source.pmid && p.source.url && (
+                    <a href={sourceHref(p.source)} target="_blank" rel="noreferrer">
+                      {hostOf(p.source.url)}
+                    </a>
+                  )}
+                </span>
+              </span>
+              <BackLink n={p.n} notes={notes} />
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+// Identifiers, not words: shown as published in every language.
+const doiLabel = (doi: string) => `doi.org/${doi}`;
+const pmidLabel = (pmid: number) => `PubMed ${pmid}`;
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/** Back to the first place in the text that cites this source. */
+function BackLink({ n, notes }: { n: number; notes: PageNotes }) {
+  const site = notes.sites.get(n)?.[0];
+  if (!site) return null;
+  const id = `note-${site}-${n}`;
+  return (
+    <a
+      className="ref-back"
+      translate="no"
+      href={`#${id}`}
+      aria-label={t("cite.back")}
+      title={t("cite.back")}
+      onClick={(e) => {
+        e.preventDefault();
+        jumpTo(id);
+      }}
+    >
+      ↩
+    </a>
   );
 }

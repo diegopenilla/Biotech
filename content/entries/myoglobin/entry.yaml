@@ -3,7 +3,33 @@
 
 id: myoglobin
 title: "Myoglobin"
-subtitle: "The protein that stores oxygen in your muscles"
+subtitle: "The protein that keeps oxygen on hand inside your muscles"
+why:
+  lead:
+    text: >-
+      Your muscles run on the oxygen you breathe: they burn it to make the
+      energy that moves you. Blood delivers the oxygen. Inside each muscle
+      cell, myoglobin holds it as it arrives and helps it reach the
+      mitochondria, where it is used.
+    facts: [myoglobin_muscle_oxygen]
+  points:
+    - id: diving
+      text: >-
+        Diving mammals pack their muscles with many times more myoglobin than
+        land mammals. That store of oxygen carries a sperm whale, like the one
+        this model comes from, through hunting dives of about 45 minutes.
+      facts: [myoglobin_diving_mammals, myoglobin_sperm_whale_dives]
+    - id: red-meat
+      text: >-
+        Myoglobin is the main reason meat is red. Mice bred without it have
+        pale hearts, yet they run and breed normally, so scientists are still
+        working out exactly when muscles depend on it.
+      facts: [myoglobin_meat_colour, myoglobin_knockout_mice]
+    - id: injury
+      text: >-
+        When muscle is badly crushed or broken down, myoglobin floods into the
+        blood, and that much of it can damage the kidneys.
+      facts: [myoglobin_rhabdomyolysis]
 types: [transport, protein-structure]
 wonder:
   text: "Myoglobin was the first protein whose 3D shape anyone ever saw, in 1958."
@@ -36,8 +62,9 @@ tour:
     title: "One chain, one heme"
     text: >-
       Myoglobin is a single {globin} wrapped around one {heme}, which sits in
-      a pocket near the surface. Its eight helices fold the same way as each
-      of hemoglobin's four chains: the globin fold.
+      a pocket near the surface. The heme's iron is the only place oxygen can
+      bind, so each molecule holds one O₂ at a time. Its eight helices fold the
+      same way as each of hemoglobin's four chains: the globin fold.
   - id: inside-the-pocket
     view: heme-slice
     lod: 0
@@ -45,7 +72,8 @@ tour:
     text: >-
       Sliced open beside the heme: the {proximal-histidine} holds the iron from
       below, the {oxygen} sits on top of it, and the {distal-histidine} leans
-      over the O₂ and holds it with a hydrogen bond.
+      over the O₂ and holds it with a hydrogen bond. That extra grip helps
+      myoglobin keep its oxygen until the cell around it runs short.
   - id: store-not-carrier
     view: side
     lod: 0
@@ -54,7 +82,7 @@ tour:
       With only one {heme}, myoglobin has no partner chains, so there is none
       of the teamwork between hemes that hemoglobin has. Hemoglobin in the
       blood brings oxygen to the muscle; myoglobin keeps a small store of it
-      inside the muscle cells.
+      inside the muscle cells and passes it on as the cell uses it up.
     predict:
       question: "Inside a hard-working muscle, oxygen is scarce. Which protein holds on to its O₂ more tightly there?"
       options:

@@ -9,7 +9,7 @@
  "id": "myoglobin",
  "number": 22,
  "title": "Myoglobin",
- "subtitle": "Das Protein, das in deinen Muskeln Sauerstoff speichert",
+ "subtitle": "Das Protein, das in deinen Muskeln Sauerstoff griffbereit hält",
  "types": [
   {
    "id": "transport",
@@ -20,6 +20,39 @@
    "label": "Proteinstruktur"
   }
  ],
+ "why": {
+  "lead": {
+   "text": "Deine Muskeln laufen mit dem Sauerstoff, den du einatmest: Sie verbrennen ihn, um die Energie zu gewinnen, die dich bewegt. Das Blut liefert den Sauerstoff. In jeder Muskelzelle hält Myoglobin ihn fest, sobald er ankommt, und hilft ihm, die Mitochondrien zu erreichen, wo er verbraucht wird.",
+   "facts": [
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "diving",
+    "text": "Tauchende Säugetiere packen ihre Muskeln mit einem Vielfachen an Myoglobin voll, verglichen mit Landsäugetieren. Dieser Sauerstoffvorrat trägt einen Pottwal, wie den, von dem dieses Modell stammt, durch Jagdtauchgänge von etwa 45 Minuten.",
+    "facts": [
+     "myoglobin_diving_mammals",
+     "myoglobin_sperm_whale_dives"
+    ]
+   },
+   {
+    "id": "red-meat",
+    "text": "Myoglobin ist der Hauptgrund, warum Fleisch rot ist. Mäuse, die ohne Myoglobin gezüchtet wurden, haben blasse Herzen, laufen und vermehren sich aber normal. Deshalb erforschen Wissenschaftler noch, wann genau Muskeln darauf angewiesen sind.",
+    "facts": [
+     "myoglobin_meat_colour",
+     "myoglobin_knockout_mice"
+    ]
+   },
+   {
+    "id": "injury",
+    "text": "Wenn Muskeln schwer gequetscht werden oder zerfallen, strömt Myoglobin ins Blut, und so viel davon kann die Nieren schädigen.",
+    "facts": [
+     "myoglobin_rhabdomyolysis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Myoglobin war 1958 das erste Protein, dessen 3D-Form überhaupt jemand gesehen hat.",
   "fact": "myoglobin_first_structure"
@@ -115,6 +148,14 @@
   }
  ],
  "facts": {
+  "myoglobin_diving_mammals": {
+   "statement": "Myoglobin ist im Muskel von Meeressäugern um ein Vielfaches höher konzentriert als bei Landsäugetieren, und bei Zahnwalen steigt es mit der maximalen Tauchdauer.",
+   "source": {
+    "citation": "Noren SR, Williams TM (2000) Body size and skeletal muscle myoglobin of cetaceans: adaptations for maximizing dive duration. Comp Biochem Physiol A 126:181–191.",
+    "doi": "10.1016/S1095-6433(00)00182-3",
+    "pmid": 10936758
+   }
+  },
   "myoglobin_first_structure": {
    "statement": "Pottwal-Myoglobin war das erste Protein, dessen dreidimensionale Struktur durch Röntgenstrukturanalyse bestimmt wurde (1958).",
    "source": {
@@ -132,6 +173,46 @@
     "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
     "doi": "10.1016/0022-2836(80)90262-4",
     "pmid": 7463482
+   }
+  },
+  "myoglobin_knockout_mice": {
+   "statement": "Mäuse ohne Myoglobin haben blasse Herzen und Muskeln, pflanzen sich aber normal fort und sind normal belastbar: Myoglobin ist für ein Landsäugetier weder in Ruhe noch bei Belastung unverzichtbar.",
+   "source": {
+    "citation": "Garry DJ, Ordway GA, Lorenz JN, Radford NB, Chin ER, Grange RW, Bassel-Duby R, Williams RS (1998) Mice without myoglobin. Nature 395:905–908.",
+    "doi": "10.1038/27681",
+    "pmid": 9804424
+   }
+  },
+  "myoglobin_meat_colour": {
+   "statement": "Myoglobin ist das Protein, das hauptsächlich für die Farbe von Fleisch verantwortlich ist.",
+   "source": {
+    "citation": "Suman SP, Joseph P (2013) Myoglobin chemistry and meat color. Annu Rev Food Sci Technol 4:79–99.",
+    "doi": "10.1146/annurev-food-030212-182623",
+    "pmid": 23190143
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Im Herzen und in Muskeln, die lange arbeiten, bindet Myoglobin Sauerstoff in der Muskelzelle und beschleunigt seinen Weg zu den Mitochondrien, wo er verbraucht wird.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "myoglobin_rhabdomyolysis": {
+   "statement": "Wenn Skelettmuskulatur zerfällt (Rhabdomyolyse), gelangt Myoglobin ins Blut und kann ein akutes Nierenversagen verursachen.",
+   "source": {
+    "citation": "Bosch X, Poch E, Grau JM (2009) Rhabdomyolysis and acute kidney injury. N Engl J Med 361:62–72.",
+    "doi": "10.1056/NEJMra0801327",
+    "pmid": 19571284
+   }
+  },
+  "myoglobin_sperm_whale_dives": {
+   "statement": "Mit Sendern markierte Pottwale unternahmen Jagdtauchgänge von durchschnittlich etwa 45 Minuten, in Tiefen von rund 650 bis 1000 Metern.",
+   "source": {
+    "citation": "Watwood SL, Miller PJO, Johnson M, Madsen PT, Tyack PL (2006) Deep-diving foraging behaviour of sperm whales (Physeter macrocephalus). J Anim Ecol 75:814–825.",
+    "doi": "10.1111/j.1365-2656.2006.01101.x",
+    "pmid": 16689963
    }
   }
  },
@@ -152,21 +233,21 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Kette, eine Hämgruppe",
-   "text": "Myoglobin besteht aus einer einzigen {globin}, die eine {heme} umschließt; diese liegt in einer Tasche nahe der Oberfläche. Seine acht Helices bilden dieselbe Faltung wie jede der vier Ketten des Hämoglobins: die Globinfaltung."
+   "text": "Myoglobin besteht aus einer einzigen {globin}, die eine {heme} umschließt; diese liegt in einer Tasche nahe der Oberfläche. Das Eisen des Häms ist die einzige Stelle, an die Sauerstoff binden kann, also trägt jedes Molekül immer nur ein O₂. Seine acht Helices bilden dieselbe Faltung wie jede der vier Ketten des Hämoglobins: die Globinfaltung."
   },
   {
    "id": "inside-the-pocket",
    "view": "heme-slice",
    "lod": 0,
    "title": "In der Tasche",
-   "text": "Neben dem Häm aufgeschnitten: Das {proximal-histidine|proximale Histidin} hält das Eisen von unten, ein {oxygen|O₂-Molekül} liegt darauf, und das {distal-histidine|distale Histidin} beugt sich über das O₂ und hält es mit einer Wasserstoffbrücke fest."
+   "text": "Neben dem Häm aufgeschnitten: Das {proximal-histidine|proximale Histidin} hält das Eisen von unten, ein {oxygen|O₂-Molekül} liegt darauf, und das {distal-histidine|distale Histidin} beugt sich über das O₂ und hält es mit einer Wasserstoffbrücke fest. Dieser zusätzliche Griff hilft Myoglobin, seinen Sauerstoff zu behalten, bis er in der Zelle knapp wird."
   },
   {
    "id": "store-not-carrier",
    "view": "side",
    "lod": 0,
    "title": "Ein Speicher, kein Transporter",
-   "text": "Mit nur einer {heme} hat Myoglobin keine Partnerketten: Ihm fehlt die Teamarbeit zwischen Hämgruppen, die das Hämoglobin auszeichnet. Hämoglobin im Blut bringt den Sauerstoff zum Muskel; Myoglobin hält in den Muskelzellen einen kleinen Vorrat davon bereit.",
+   "text": "Mit nur einer {heme} hat Myoglobin keine Partnerketten: Ihm fehlt die Teamarbeit zwischen Hämgruppen, die das Hämoglobin auszeichnet. Hämoglobin im Blut bringt den Sauerstoff zum Muskel; Myoglobin hält in den Muskelzellen einen kleinen Vorrat davon bereit und gibt ihn ab, während die Zelle ihn verbraucht.",
    "predict": {
     "question": "In einem hart arbeitenden Muskel ist Sauerstoff knapp. Welches Protein hält dort sein O₂ fester?",
     "options": [

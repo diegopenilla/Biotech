@@ -14,6 +14,7 @@ A free, multilingual, web-first (WebXR-ready) atlas of biology structures for st
 Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
 - [reference/app.md](reference/app.md): the React app (state, i18n, layout, tests).
+- [reference/writing-why.md](reference/writing-why.md): how a page says what the molecule is *for* (the cited `why` block), the voice, and how to research and verify sources.
 - [docs/TRANSLATING.md](../../../docs/TRANSLATING.md): the translation tooling in depth.
 - `README.md` and `docs/DECISION.md`: the original design record.
 
@@ -30,6 +31,8 @@ Read these before changing things:
   - Every stat and wonder line cites a real source with a DOI, PMID or URL, and the build refuses one without.
   - **Never invent a citation.** Prefer the structure's own primary citation, read from the mmCIF (`_citation`).
   - Tour text must be scientifically correct; when unsure, say less.
+  - **Lead with the job.** Every page opens with what the molecule does for a living thing (subtitle + `why` block, each line cited), then the structure as the how. No pitch: no hype words; the fact carries the surprise.
+  - Sources show as numbered notes in the text and a visible list at the bottom of the page (note 1 is the structure). Check citations with `python -m atlas_pipeline.sources check`.
 - **Don't reproduce copyrighted text:** Campbell, OpenStax (now NC), PDB-101 article text. Avoid KEGG and Allen Cell data (non-commercial terms).
 
 ## Repo map

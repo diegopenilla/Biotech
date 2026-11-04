@@ -502,11 +502,142 @@ a {
   color: var(--ink);
 }
 
-.cite {
-  margin-left: 6px;
+/* ---- why it matters: the job before the shape --------------------------------- */
+
+.why {
+  margin-top: 18px;
+}
+
+.why-lead {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.ledger .why h3 {
+  margin-top: 20px;
+}
+
+.why-points {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-points li {
+  position: relative;
+  margin: 0 0 9px;
+  padding-left: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.why-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  border-top: 1.5px solid var(--sanguine);
+}
+
+/* ---- numbered notes and the source list ---------------------------------------- */
+
+.notes {
+  margin-left: 2px;
   font-family: var(--sans);
+  font-size: 10.5px;
+  font-style: normal;
+  line-height: 0;
+  letter-spacing: 0;
+  color: var(--sepia);
+}
+
+.notes .note {
+  padding: 0 1px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-variant-numeric: lining-nums;
+}
+
+.notes .note:hover {
+  text-decoration: underline;
+}
+
+.wonder .notes {
   font-size: 11px;
-  vertical-align: super;
+}
+
+.references {
+  margin-top: 28px;
+}
+
+.references ol {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.references li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 0 6px;
+  margin: 0 -6px 2px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.references .ref-n {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--sepia);
+  font-variant-numeric: lining-nums;
+}
+
+.references .ref-authors {
+  color: var(--ink);
+}
+
+.references .ref-links {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.references .ref-links a {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.references .ref-back {
+  align-self: start;
+  padding: 0 2px;
+  text-decoration: none;
+  color: var(--sepia);
+}
+
+.references + .sources {
+  margin-top: 14px;
+}
+
+.flash {
+  animation: flash 1.6s ease-out;
+}
+
+@keyframes flash {
+  0%,
+  30% {
+    background: rgba(160, 65, 45, 0.14);
+  }
+  100% {
+    background: transparent;
+  }
 }
 
 .habitat {
@@ -2261,7 +2392,7 @@ a.entry-card:hover {
 /* ---- how do we know? ---------------------------------------------------------- */
 
 .provenance {
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .provenance summary {

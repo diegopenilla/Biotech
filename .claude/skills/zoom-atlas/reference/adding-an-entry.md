@@ -54,6 +54,7 @@ It checks the registry before writing anything. It refuses an id that is already
 
 - **Header:**
   - title, subtitle (one line on what it does), `types` (ids from `content/types.yaml`), habitat, related.
+  - A `why` block: a lead (where you meet it, what problem it solves) and 2–3 points on why it matters, every line citing facts. Write it first, following [writing-why.md](writing-why.md).
   - An optional `wonder` line, which must cite a fact.
 - **Parts:**
   - a `name` (what a student would say);

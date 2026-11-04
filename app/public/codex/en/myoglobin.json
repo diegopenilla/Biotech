@@ -9,7 +9,7 @@
  "id": "myoglobin",
  "number": 22,
  "title": "Myoglobin",
- "subtitle": "The protein that stores oxygen in your muscles",
+ "subtitle": "The protein that keeps oxygen on hand inside your muscles",
  "types": [
   {
    "id": "transport",
@@ -20,6 +20,39 @@
    "label": "Protein structure"
   }
  ],
+ "why": {
+  "lead": {
+   "text": "Your muscles run on the oxygen you breathe: they burn it to make the energy that moves you. Blood delivers the oxygen. Inside each muscle cell, myoglobin holds it as it arrives and helps it reach the mitochondria, where it is used.",
+   "facts": [
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "diving",
+    "text": "Diving mammals pack their muscles with many times more myoglobin than land mammals. That store of oxygen carries a sperm whale, like the one this model comes from, through hunting dives of about 45 minutes.",
+    "facts": [
+     "myoglobin_diving_mammals",
+     "myoglobin_sperm_whale_dives"
+    ]
+   },
+   {
+    "id": "red-meat",
+    "text": "Myoglobin is the main reason meat is red. Mice bred without it have pale hearts, yet they run and breed normally, so scientists are still working out exactly when muscles depend on it.",
+    "facts": [
+     "myoglobin_meat_colour",
+     "myoglobin_knockout_mice"
+    ]
+   },
+   {
+    "id": "injury",
+    "text": "When muscle is badly crushed or broken down, myoglobin floods into the blood, and that much of it can damage the kidneys.",
+    "facts": [
+     "myoglobin_rhabdomyolysis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Myoglobin was the first protein whose 3D shape anyone ever saw, in 1958.",
   "fact": "myoglobin_first_structure"
@@ -115,6 +148,14 @@
   }
  ],
  "facts": {
+  "myoglobin_diving_mammals": {
+   "statement": "Muscle myoglobin is many times more concentrated in marine mammals than in land mammals, and in toothed whales it rises with maximum dive time.",
+   "source": {
+    "citation": "Noren SR, Williams TM (2000) Body size and skeletal muscle myoglobin of cetaceans: adaptations for maximizing dive duration. Comp Biochem Physiol A 126:181–191.",
+    "doi": "10.1016/S1095-6433(00)00182-3",
+    "pmid": 10936758
+   }
+  },
   "myoglobin_first_structure": {
    "statement": "Sperm whale myoglobin was the first protein whose three-dimensional structure was determined, by X-ray analysis (1958).",
    "source": {
@@ -132,6 +173,46 @@
     "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
     "doi": "10.1016/0022-2836(80)90262-4",
     "pmid": 7463482
+   }
+  },
+  "myoglobin_knockout_mice": {
+   "statement": "Mice made without myoglobin have pale hearts and muscles, yet they breed and exercise normally: myoglobin is not essential for a land mammal at rest or at work.",
+   "source": {
+    "citation": "Garry DJ, Ordway GA, Lorenz JN, Radford NB, Chin ER, Grange RW, Bassel-Duby R, Williams RS (1998) Mice without myoglobin. Nature 395:905–908.",
+    "doi": "10.1038/27681",
+    "pmid": 9804424
+   }
+  },
+  "myoglobin_meat_colour": {
+   "statement": "Myoglobin is the protein mainly responsible for the colour of meat.",
+   "source": {
+    "citation": "Suman SP, Joseph P (2013) Myoglobin chemistry and meat color. Annu Rev Food Sci Technol 4:79–99.",
+    "doi": "10.1146/annurev-food-030212-182623",
+    "pmid": 23190143
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "In the heart and in muscles that work for long periods, myoglobin binds oxygen inside the muscle cell and speeds its flow to the mitochondria, where it is used.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "myoglobin_rhabdomyolysis": {
+   "statement": "When skeletal muscle breaks down (rhabdomyolysis), myoglobin is released into the blood and can cause acute kidney injury.",
+   "source": {
+    "citation": "Bosch X, Poch E, Grau JM (2009) Rhabdomyolysis and acute kidney injury. N Engl J Med 361:62–72.",
+    "doi": "10.1056/NEJMra0801327",
+    "pmid": 19571284
+   }
+  },
+  "myoglobin_sperm_whale_dives": {
+   "statement": "Tagged sperm whales made foraging dives that lasted about 45 minutes on average, to depths of roughly 650 to 1,000 metres.",
+   "source": {
+    "citation": "Watwood SL, Miller PJO, Johnson M, Madsen PT, Tyack PL (2006) Deep-diving foraging behaviour of sperm whales (Physeter macrocephalus). J Anim Ecol 75:814–825.",
+    "doi": "10.1111/j.1365-2656.2006.01101.x",
+    "pmid": 16689963
    }
   }
  },
@@ -152,21 +233,21 @@
    "view": "side",
    "lod": 0,
    "title": "One chain, one heme",
-   "text": "Myoglobin is a single {globin} wrapped around one {heme}, which sits in a pocket near the surface. Its eight helices fold the same way as each of hemoglobin's four chains: the globin fold."
+   "text": "Myoglobin is a single {globin} wrapped around one {heme}, which sits in a pocket near the surface. The heme's iron is the only place oxygen can bind, so each molecule holds one O₂ at a time. Its eight helices fold the same way as each of hemoglobin's four chains: the globin fold."
   },
   {
    "id": "inside-the-pocket",
    "view": "heme-slice",
    "lod": 0,
    "title": "Inside the pocket",
-   "text": "Sliced open beside the heme: the {proximal-histidine} holds the iron from below, the {oxygen} sits on top of it, and the {distal-histidine} leans over the O₂ and holds it with a hydrogen bond."
+   "text": "Sliced open beside the heme: the {proximal-histidine} holds the iron from below, the {oxygen} sits on top of it, and the {distal-histidine} leans over the O₂ and holds it with a hydrogen bond. That extra grip helps myoglobin keep its oxygen until the cell around it runs short."
   },
   {
    "id": "store-not-carrier",
    "view": "side",
    "lod": 0,
    "title": "A store, not a carrier",
-   "text": "With only one {heme}, myoglobin has no partner chains, so there is none of the teamwork between hemes that hemoglobin has. Hemoglobin in the blood brings oxygen to the muscle; myoglobin keeps a small store of it inside the muscle cells.",
+   "text": "With only one {heme}, myoglobin has no partner chains, so there is none of the teamwork between hemes that hemoglobin has. Hemoglobin in the blood brings oxygen to the muscle; myoglobin keeps a small store of it inside the muscle cells and passes it on as the cell uses it up.",
    "predict": {
     "question": "Inside a hard-working muscle, oxygen is scarce. Which protein holds on to its O₂ more tightly there?",
     "options": [

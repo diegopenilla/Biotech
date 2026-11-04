@@ -328,6 +328,28 @@ test("“How do we know?” names the experiment and every number's source", asy
   await drawer.locator("summary").click();
   await expect(drawer).toContainText("PDB 6ZQM");
   await expect(drawer).toContainText("electron microscopy");
-  await expect(drawer.locator("h4")).toHaveText(["The structure", "Measured on this model", "From published papers"]);
-  await expect(drawer.locator("ul").nth(1).locator("li")).toHaveCount(4); // the facts the page cites
+  await expect(drawer.locator("h4")).toHaveText(["The structure", "Measured on this model"]);
+  // The papers are not hidden in the drawer: they are the page's visible, numbered source list.
+  const refs = page.locator("section.references li");
+  await expect(refs.first()).toContainText("PDB 6ZQM");
+  expect(await refs.count()).toBeGreaterThan(1);
+});
+
+test("numbered notes jump to their source and back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openView(page, "entry=myoglobin");
+  const lead = page.locator(".why-lead");
+  await expect(lead).toContainText("oxygen");
+  // Every note in the text points at an item of the list, numbered in page order from 2 (1 is the structure).
+  const notes = page.locator("a.note");
+  const targets = await notes.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  for (const href of targets) await expect(page.locator(href!)).toHaveCount(1);
+  const first = lead.locator("a.note").first();
+  await expect(first).toHaveText("2");
+  await first.click();
+  await expect(page.locator("#ref-2")).toBeFocused();
+  await expect(page.locator("#ref-2")).toBeInViewport();
+  await expect(page.locator("#ref-2 a[href^='https://doi.org/']")).toBeVisible();
+  await page.locator("#ref-2 .ref-back").click();
+  await expect(first).toBeFocused();
 });

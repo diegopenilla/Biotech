@@ -9,7 +9,7 @@
  "id": "myoglobin",
  "number": 22,
  "title": "Myoglobine",
- "subtitle": "La protéine qui stocke l’oxygène dans vos muscles",
+ "subtitle": "La protéine qui garde de l’oxygène à portée de main dans vos muscles",
  "types": [
   {
    "id": "transport",
@@ -20,6 +20,39 @@
    "label": "Structure des protéines"
   }
  ],
+ "why": {
+  "lead": {
+   "text": "Vos muscles fonctionnent grâce à l’oxygène que vous respirez : ils le brûlent pour produire l’énergie qui vous fait bouger. Le sang apporte l’oxygène. Dans chaque cellule musculaire, la myoglobine le retient à son arrivée et l’aide à atteindre les mitochondries, où il est consommé.",
+   "facts": [
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "diving",
+    "text": "Les mammifères plongeurs ont dans leurs muscles plusieurs fois plus de myoglobine que les mammifères terrestres. Cette réserve d’oxygène permet à un cachalot, comme celui de ce modèle, de chasser en plongées d’environ 45 minutes.",
+    "facts": [
+     "myoglobin_diving_mammals",
+     "myoglobin_sperm_whale_dives"
+    ]
+   },
+   {
+    "id": "red-meat",
+    "text": "La myoglobine est la principale raison pour laquelle la viande est rouge. Des souris élevées sans elle ont un cœur pâle, mais courent et se reproduisent normalement{N}; les scientifiques cherchent donc encore à savoir quand, exactement, les muscles en dépendent.",
+    "facts": [
+     "myoglobin_meat_colour",
+     "myoglobin_knockout_mice"
+    ]
+   },
+   {
+    "id": "injury",
+    "text": "Quand un muscle est gravement écrasé ou se détruit, la myoglobine envahit le sang, et une telle quantité peut abîmer les reins.",
+    "facts": [
+     "myoglobin_rhabdomyolysis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La myoglobine est la première protéine dont on a vu la forme en 3D, en 1958.",
   "fact": "myoglobin_first_structure"
@@ -115,6 +148,14 @@
   }
  ],
  "facts": {
+  "myoglobin_diving_mammals": {
+   "statement": "La myoglobine musculaire est plusieurs fois plus concentrée chez les mammifères marins que chez les mammifères terrestres, et chez les cétacés à dents elle augmente avec la durée maximale de plongée.",
+   "source": {
+    "citation": "Noren SR, Williams TM (2000) Body size and skeletal muscle myoglobin of cetaceans: adaptations for maximizing dive duration. Comp Biochem Physiol A 126:181–191.",
+    "doi": "10.1016/S1095-6433(00)00182-3",
+    "pmid": 10936758
+   }
+  },
   "myoglobin_first_structure": {
    "statement": "La myoglobine de cachalot est la première protéine dont la structure tridimensionnelle a été déterminée, par analyse aux rayons X (1958).",
    "source": {
@@ -132,6 +173,46 @@
     "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
     "doi": "10.1016/0022-2836(80)90262-4",
     "pmid": 7463482
+   }
+  },
+  "myoglobin_knockout_mice": {
+   "statement": "Des souris dépourvues de myoglobine ont un cœur et des muscles pâles, mais se reproduisent et font de l’exercice normalement : la myoglobine n’est pas indispensable à un mammifère terrestre, ni au repos ni à l’effort.",
+   "source": {
+    "citation": "Garry DJ, Ordway GA, Lorenz JN, Radford NB, Chin ER, Grange RW, Bassel-Duby R, Williams RS (1998) Mice without myoglobin. Nature 395:905–908.",
+    "doi": "10.1038/27681",
+    "pmid": 9804424
+   }
+  },
+  "myoglobin_meat_colour": {
+   "statement": "La myoglobine est la principale protéine responsable de la couleur de la viande.",
+   "source": {
+    "citation": "Suman SP, Joseph P (2013) Myoglobin chemistry and meat color. Annu Rev Food Sci Technol 4:79–99.",
+    "doi": "10.1146/annurev-food-030212-182623",
+    "pmid": 23190143
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Dans le cœur et dans les muscles qui travaillent longtemps, la myoglobine fixe l’oxygène dans la cellule musculaire et accélère son passage vers les mitochondries, où il est consommé.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "myoglobin_rhabdomyolysis": {
+   "statement": "Quand le muscle squelettique se détruit (rhabdomyolyse), la myoglobine passe dans le sang et peut provoquer une insuffisance rénale aiguë.",
+   "source": {
+    "citation": "Bosch X, Poch E, Grau JM (2009) Rhabdomyolysis and acute kidney injury. N Engl J Med 361:62–72.",
+    "doi": "10.1056/NEJMra0801327",
+    "pmid": 19571284
+   }
+  },
+  "myoglobin_sperm_whale_dives": {
+   "statement": "Des cachalots équipés de balises ont effectué des plongées de chasse d’environ 45 minutes en moyenne, jusqu’à des profondeurs d’environ 650 à 1000 mètres.",
+   "source": {
+    "citation": "Watwood SL, Miller PJO, Johnson M, Madsen PT, Tyack PL (2006) Deep-diving foraging behaviour of sperm whales (Physeter macrocephalus). J Anim Ecol 75:814–825.",
+    "doi": "10.1111/j.1365-2656.2006.01101.x",
+    "pmid": 16689963
    }
   }
  },
@@ -152,21 +233,21 @@
    "view": "side",
    "lod": 0,
    "title": "Une chaîne, un hème",
-   "text": "La myoglobine est une seule {globin} enroulée autour d’un {heme}, logé dans une poche près de la surface. Ses huit hélices forment le même repliement que chacune des quatre chaînes de l’hémoglobine : le repliement globine."
+   "text": "La myoglobine est une seule {globin} enroulée autour d’un {heme}, logé dans une poche près de la surface. Le fer de l’hème est le seul endroit où l’oxygène peut se fixer, si bien que chaque molécule porte un seul O₂ à la fois. Ses huit hélices forment le même repliement que chacune des quatre chaînes de l’hémoglobine : le repliement globine."
   },
   {
    "id": "inside-the-pocket",
    "view": "heme-slice",
    "lod": 0,
    "title": "Dans la poche",
-   "text": "Ouverte par une coupe à côté de l’hème : l’{proximal-histidine} tient le fer par en dessous, l’{oxygen} est posé dessus, et l’{distal-histidine} se penche au-dessus de l’O₂ et le retient par une liaison hydrogène."
+   "text": "Ouverte par une coupe à côté de l’hème : l’{proximal-histidine} tient le fer par en dessous, l’{oxygen} est posé dessus, et l’{distal-histidine} se penche au-dessus de l’O₂ et le retient par une liaison hydrogène. Cette prise supplémentaire aide la myoglobine à garder son oxygène jusqu’à ce que la cellule autour vienne à en manquer."
   },
   {
    "id": "store-not-carrier",
    "view": "side",
    "lod": 0,
    "title": "Une réserve, pas un transporteur",
-   "text": "Avec un seul {heme}, la myoglobine n’a pas de chaînes partenaires : il lui manque le travail d’équipe entre hèmes de l’hémoglobine. L’hémoglobine du sang apporte l’oxygène au muscle ; la myoglobine en garde une petite réserve dans les cellules musculaires.",
+   "text": "Avec un seul {heme}, la myoglobine n’a pas de chaînes partenaires : il lui manque le travail d’équipe entre hèmes de l’hémoglobine. L’hémoglobine du sang apporte l’oxygène au muscle ; la myoglobine en garde une petite réserve dans les cellules musculaires et la cède à mesure que la cellule la consomme.",
    "predict": {
     "question": "Dans un muscle qui travaille dur, l’oxygène se fait rare. Quelle protéine y retient le plus fermement son O₂ ?",
     "options": [

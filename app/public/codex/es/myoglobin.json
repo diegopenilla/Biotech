@@ -9,7 +9,7 @@
  "id": "myoglobin",
  "number": 22,
  "title": "Mioglobina",
- "subtitle": "La proteína que almacena oxígeno en tus músculos",
+ "subtitle": "La proteína que mantiene oxígeno a mano dentro de tus músculos",
  "types": [
   {
    "id": "transport",
@@ -20,6 +20,39 @@
    "label": "Estructura de proteínas"
   }
  ],
+ "why": {
+  "lead": {
+   "text": "Tus músculos funcionan con el oxígeno que respiras: lo queman para producir la energía que te mueve. La sangre trae el oxígeno. Dentro de cada célula muscular, la mioglobina lo retiene al llegar y lo ayuda a alcanzar las mitocondrias, donde se consume.",
+   "facts": [
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "diving",
+    "text": "Los mamíferos buceadores llenan sus músculos con muchas veces más mioglobina que los mamíferos terrestres. Esa reserva de oxígeno sostiene a un cachalote, como el de este modelo, en inmersiones de caza de unos 45 minutos.",
+    "facts": [
+     "myoglobin_diving_mammals",
+     "myoglobin_sperm_whale_dives"
+    ]
+   },
+   {
+    "id": "red-meat",
+    "text": "La mioglobina es la razón principal de que la carne sea roja. Los ratones criados sin ella tienen el corazón pálido, pero corren y se reproducen con normalidad, así que los científicos aún investigan cuándo exactamente la necesitan los músculos.",
+    "facts": [
+     "myoglobin_meat_colour",
+     "myoglobin_knockout_mice"
+    ]
+   },
+   {
+    "id": "injury",
+    "text": "Cuando un músculo queda muy aplastado o se destruye, la mioglobina inunda la sangre, y tanta cantidad puede dañar los riñones.",
+    "facts": [
+     "myoglobin_rhabdomyolysis"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La mioglobina fue la primera proteína cuya forma en 3D se pudo ver, en 1958.",
   "fact": "myoglobin_first_structure"
@@ -115,6 +148,14 @@
   }
  ],
  "facts": {
+  "myoglobin_diving_mammals": {
+   "statement": "La mioglobina muscular está muchas veces más concentrada en los mamíferos marinos que en los terrestres, y en los cetáceos dentados aumenta con la duración máxima de inmersión.",
+   "source": {
+    "citation": "Noren SR, Williams TM (2000) Body size and skeletal muscle myoglobin of cetaceans: adaptations for maximizing dive duration. Comp Biochem Physiol A 126:181–191.",
+    "doi": "10.1016/S1095-6433(00)00182-3",
+    "pmid": 10936758
+   }
+  },
   "myoglobin_first_structure": {
    "statement": "La mioglobina de cachalote fue la primera proteína cuya estructura tridimensional se determinó, por análisis de rayos X (1958).",
    "source": {
@@ -132,6 +173,46 @@
     "citation": "Phillips SEV (1980) Structure and refinement of oxymyoglobin at 1.6 Å resolution. J Mol Biol 142:531–554.",
     "doi": "10.1016/0022-2836(80)90262-4",
     "pmid": 7463482
+   }
+  },
+  "myoglobin_knockout_mice": {
+   "statement": "Los ratones sin mioglobina tienen el corazón y los músculos pálidos, pero se reproducen y hacen ejercicio con normalidad: la mioglobina no es imprescindible para un mamífero terrestre, ni en reposo ni en actividad.",
+   "source": {
+    "citation": "Garry DJ, Ordway GA, Lorenz JN, Radford NB, Chin ER, Grange RW, Bassel-Duby R, Williams RS (1998) Mice without myoglobin. Nature 395:905–908.",
+    "doi": "10.1038/27681",
+    "pmid": 9804424
+   }
+  },
+  "myoglobin_meat_colour": {
+   "statement": "La mioglobina es la principal proteína responsable del color de la carne.",
+   "source": {
+    "citation": "Suman SP, Joseph P (2013) Myoglobin chemistry and meat color. Annu Rev Food Sci Technol 4:79–99.",
+    "doi": "10.1146/annurev-food-030212-182623",
+    "pmid": 23190143
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "En el corazón y en los músculos que trabajan durante mucho tiempo, la mioglobina une oxígeno dentro de la célula muscular y acelera su paso hacia las mitocondrias, donde se consume.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "myoglobin_rhabdomyolysis": {
+   "statement": "Cuando el músculo esquelético se destruye (rabdomiólisis), la mioglobina pasa a la sangre y puede causar una lesión renal aguda.",
+   "source": {
+    "citation": "Bosch X, Poch E, Grau JM (2009) Rhabdomyolysis and acute kidney injury. N Engl J Med 361:62–72.",
+    "doi": "10.1056/NEJMra0801327",
+    "pmid": 19571284
+   }
+  },
+  "myoglobin_sperm_whale_dives": {
+   "statement": "Cachalotes marcados con registradores hicieron inmersiones de caza de unos 45 minutos de media, hasta profundidades de unos 650 a 1000 metros.",
+   "source": {
+    "citation": "Watwood SL, Miller PJO, Johnson M, Madsen PT, Tyack PL (2006) Deep-diving foraging behaviour of sperm whales (Physeter macrocephalus). J Anim Ecol 75:814–825.",
+    "doi": "10.1111/j.1365-2656.2006.01101.x",
+    "pmid": 16689963
    }
   }
  },
@@ -152,21 +233,21 @@
    "view": "side",
    "lod": 0,
    "title": "Una cadena, un grupo hemo",
-   "text": "La mioglobina es una sola {globin} enrollada alrededor de un {heme}, que se aloja en un bolsillo cerca de la superficie. Sus ocho hélices forman el mismo plegamiento que cada una de las cuatro cadenas de la hemoglobina: el plegamiento de globina."
+   "text": "La mioglobina es una sola {globin} enrollada alrededor de un {heme}, que se aloja en un bolsillo cerca de la superficie. El hierro del hemo es el único sitio donde puede unirse el oxígeno, así que cada molécula lleva un solo O₂ a la vez. Sus ocho hélices forman el mismo plegamiento que cada una de las cuatro cadenas de la hemoglobina: el plegamiento de globina."
   },
   {
    "id": "inside-the-pocket",
    "view": "heme-slice",
    "lod": 0,
    "title": "Dentro del bolsillo",
-   "text": "Abierta por un corte junto al hemo: la {proximal-histidine} sostiene el hierro desde abajo, el {oxygen} se apoya encima y la {distal-histidine} se inclina sobre el O₂ y lo sujeta con un puente de hidrógeno."
+   "text": "Abierta por un corte junto al hemo: la {proximal-histidine} sostiene el hierro desde abajo, el {oxygen} se apoya encima y la {distal-histidine} se inclina sobre el O₂ y lo sujeta con un puente de hidrógeno. Ese agarre extra ayuda a la mioglobina a conservar su oxígeno hasta que a la célula que la rodea empieza a faltarle."
   },
   {
    "id": "store-not-carrier",
    "view": "side",
    "lod": 0,
    "title": "Un almacén, no un transportador",
-   "text": "Con un solo {heme}, la mioglobina no tiene cadenas compañeras: le falta el trabajo en equipo entre grupos hemo que tiene la hemoglobina. La hemoglobina de la sangre lleva el oxígeno hasta el músculo; la mioglobina guarda una pequeña reserva dentro de las células musculares.",
+   "text": "Con un solo {heme}, la mioglobina no tiene cadenas compañeras: le falta el trabajo en equipo entre grupos hemo que tiene la hemoglobina. La hemoglobina de la sangre lleva el oxígeno hasta el músculo; la mioglobina guarda una pequeña reserva dentro de las células musculares y la va cediendo a medida que la célula la gasta.",
    "predict": {
     "question": "Dentro de un músculo que trabaja duro, el oxígeno escasea. ¿Qué proteína retiene allí su O₂ con más fuerza?",
     "options": [
