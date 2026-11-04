@@ -5,7 +5,7 @@ c_ring_subunits:
 rotation_step:
   statement: F1 fait tourner la tige centrale par pas de 120°, un par ATP hydrolysé.
 rotation_rate:
-  statement: 'Vitesses maximales mesurées : environ 130 tours/s pour F1 isolé avec un ATP saturant (Yasuda 2001) et un maximum ajusté d’environ 350 tours/s pour l’enzyme FoF1 entière à 37 °C (Ueno 2005). Ce sont deux enzymes de Bacillus thermophiles mesurées avec des billes fixées, pas des moteurs à l’intérieur de cellules.'
+  statement: Avec un ATP saturant, le F1 isolé d’un Bacillus thermophile, entraîné par l’ATP et observé grâce à une bille fixée à son rotor, tourne à environ 130 tours par seconde ; ce n’est pas un moteur mesuré à l’intérieur d’une cellule.
 atp_turnover_per_day:
   statement: Un être humain utilise chaque jour à peu près son propre poids en ATP ; presque tout est régénéré par l’ATP synthase.
 human_hair_diameter:
@@ -190,3 +190,37 @@ myoglobin_knockout_mice:
   statement: 'Des souris dépourvues de myoglobine ont un cœur et des muscles pâles, mais se reproduisent et font de l’exercice normalement : la myoglobine n’est pas indispensable à un mammifère terrestre, ni au repos ni à l’effort.'
 myoglobin_rhabdomyolysis:
   statement: Quand le muscle squelettique se détruit (rhabdomyolyse), la myoglobine passe dans le sang et peut provoquer une insuffisance rénale aiguë.
+atp_synthase_atp_uses:
+  statement: Chez un mammifère au repos, de la consommation d’oxygène couplée à la synthèse d’ATP, environ 25–30 % paie la synthèse des protéines, 19–28 % la Na⁺,K⁺-ATPase, 4–8 % la Ca²⁺-ATPase et 2–8 % l’ATPase de l’actomyosine du muscle.
+atp_synthase_brain_signalling:
+  statement: Un bilan énergétique de la substance grise du cerveau de rongeur prédit que les potentiels d’action utilisent environ 47 % de l’énergie dépensée pour la signalisation excitatrice et les effets postsynaptiques du glutamate environ 34 % ; la signalisation consomme une grande part de l’énergie du cerveau.
+atp_synthase_bedaquiline:
+  statement: 'La bédaquiline, premier médicament autorisé depuis 40 ans pour traiter la tuberculose multirésistante, inhibe spécifiquement l’ATP synthase des mycobactéries : elle recouvre les sites de fixation des ions du rotor en anneau c et bloque l’enzyme.'
+complex_i_nadh_role:
+  statement: Dans les mitochondries, le complexe I prend des électrons au NADH produit par la dégradation des sucres (cycle de l'acide citrique) et des graisses (β-oxydation), les cède à l'ubiquinone et transporte des protons à travers la membrane interne, ce qui contribue à la force proton-motrice.
+complex_i_deficiency_common:
+  statement: Le déficit en complexe I est le déficit d'une seule enzyme le plus fréquent chez les patients atteints d'une maladie mitochondriale, et des mutations pathogènes ont été trouvées dans la plupart des 44 gènes de ses sous-unités structurales ; il n'existe pas encore de traitement curatif.
+complex_i_lhon:
+  statement: La neuropathie optique héréditaire de Leber, une maladie à transmission maternelle dans laquelle le nerf optique dégénère, est associée à une mutation d'une seule base dans le gène mitochondrial de la sous-unité 4 de la NADH déshydrogénase (ND4) du complexe I.
+complex_i_rotenone:
+  statement: L'inhibition chronique et systémique du complexe I par le pesticide roténone fait perdre aux rats des neurones dopaminergiques nigrostriés et les rend lents et rigides, ce qui reproduit des traits de la maladie de Parkinson, dans laquelle un défaut du complexe I a aussi été signalé.
+complex_iii_bc1_role:
+  statement: Le complexe cytochrome bc1 (complexe III) oxyde l'ubiquinol et réduit le cytochrome c ; par son cycle Q, il couple ce transfert d'électrons à la formation du gradient de protons qui entraîne la synthèse d'ATP.
+complex_iii_atovaquone:
+  statement: L'antipaludique atovaquone agit en inhibant le complexe cytochrome bc1 mitochondrial du parasite du paludisme, en se fixant sur son site d'oxydation de l'ubiquinol (site Qo) ; des mutations du complexe rendent les parasites résistants.
+complex_iii_strobilurins:
+  statement: Les strobilurines, inspirées de composés fongicides naturels et lancées pour la première fois en 1996, sont l'une des classes de fongicides agricoles les plus importantes ; elles comprennent l'azoxystrobine, le fongicide le plus vendu au monde en 2002.
+complex_iii_strobilurin_origin:
+  statement: Les fongicides de la famille des strobilurines ont été mis au point à partir de la strobilurine A, un composé antifongique produit par un champignon qui pousse sur les pommes de pin.
+complex_iii_azoxystrobin_site:
+  statement: Des structures cristallines du cytochrome bc1 bovin montrent le fongicide azoxystrobine fixé dans le site d'oxydation de l'ubiquinol (site Qo).
+cytochrome_c_two_jobs:
+  statement: Le cytochrome c est indispensable à la fois au transport des électrons dans les mitochondries et à la voie intrinsèque de l'apoptose, au cours de laquelle il est libéré des mitochondries.
+cytochrome_c_knockout_mice:
+  statement: Les embryons de souris sans cytochrome c meurent vers la mi-gestation ; leurs cellules ne poussent que dans des conditions qui compensent leur chaîne respiratoire défaillante, et elles résistent à l'apoptose déclenchée par les UV, le retrait du sérum ou la staurosporine, mais sont plus sensibles au TNFα.
+complex_iv_oxygen_to_water:
+  statement: La cytochrome c oxydase (complexe IV), présente dans toutes les mitochondries, réduit l'O₂ en eau et couple cette réaction au pompage de protons à travers la membrane, ce qui crée le gradient de protons qui fait fonctionner l'ATP synthase.
+complex_iv_mitochondrial_oxygen:
+  statement: Environ 90 % de la consommation d'oxygène d'un mammifère au repos est mitochondriale ; environ 80 % de celle-ci est couplée à la synthèse d'ATP et environ 20 % est découplée par la fuite de protons mitochondriale.
+complex_iv_gases:
+  statement: Le monoxyde de carbone, le monoxyde d'azote, le cyanure d'hydrogène et le sulfure d'hydrogène inhibent tous la consommation d'oxygène par la cytochrome oxydase, ce qui explique une grande part de leur toxicité lorsqu'ils pénètrent dans l'organisme ; on discute pour savoir si le monoxyde d'azote produit par l'organisme l'inhibe dans la vie normale, même si de bons arguments vont dans ce sens.

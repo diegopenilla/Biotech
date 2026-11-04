@@ -9,7 +9,7 @@
  "id": "complex-iv",
  "number": 45,
  "title": "Complexe IV",
- "subtitle": "La fin de la chaîne, où sert l'oxygène que tu respires",
+ "subtitle": "Là où l'oxygène que vous respirez est enfin utilisé, et transformé en eau",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,38 @@
    "label": "Énergie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "L'oxygène que vous respirez termine ici son voyage. L'hémoglobine le transporte dans votre sang et la myoglobine le relaie dans vos muscles. Dans les mitochondries, le complexe IV l'unit aux électrons de vos aliments, ce qui forme de l'eau, et utilise l'énergie libérée pour pomper des protons au profit de l'ATP synthase.",
+   "facts": [
+    "complex_iv_oxygen_to_water",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "oxygen-budget",
+    "text": "Environ 90 % de l'oxygène qu'utilise un mammifère au repos est consommé dans les mitochondries. Les quatre cinquièmes servent à fabriquer de l'ATP ; le reste est perdu par des protons qui refluent à travers la membrane.",
+    "facts": [
+     "complex_iv_mitochondrial_oxygen"
+    ]
+   },
+   {
+    "id": "poisons",
+    "text": "Le cyanure, le monoxyde de carbone et le sulfure d'hydrogène empêchent tous le complexe IV d'utiliser l'oxygène. Ce blocage explique en grande partie pourquoi il est si dangereux de respirer ces gaz.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   },
+   {
+    "id": "own-gas",
+    "text": "Votre corps produit de petites quantités de l'un de ces gaz, le monoxyde d'azote, comme signal. On discute encore pour savoir s'il ralentit normalement le complexe IV, même si de bons arguments vont dans ce sens.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Chaque O₂ est cassé entre un atome de fer et un atome de cuivre distants de moins d'un demi-nanomètre.",
   "fact": "complex_iv_fe_cub_distance"
@@ -204,6 +235,32 @@
     "pmid": 7652554
    }
   },
+  "complex_iv_gases": {
+   "statement": "Le monoxyde de carbone, le monoxyde d'azote, le cyanure d'hydrogène et le sulfure d'hydrogène inhibent tous la consommation d'oxygène par la cytochrome oxydase, ce qui explique une grande part de leur toxicité lorsqu'ils pénètrent dans l'organisme ; on discute pour savoir si le monoxyde d'azote produit par l'organisme l'inhibe dans la vie normale, même si de bons arguments vont dans ce sens.",
+   "source": {
+    "citation": "Cooper CE, Brown GC (2008) The inhibition of mitochondrial cytochrome oxidase by the gases carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide: chemical mechanism and physiological significance. J Bioenerg Biomembr 40:533–539.",
+    "doi": "10.1007/s10863-008-9166-6",
+    "pmid": 18839291
+   }
+  },
+  "complex_iv_mitochondrial_oxygen": {
+   "value": 90,
+   "unit": "percent",
+   "statement": "Environ 90 % de la consommation d'oxygène d'un mammifère au repos est mitochondriale ; environ 80 % de celle-ci est couplée à la synthèse d'ATP et environ 20 % est découplée par la fuite de protons mitochondriale.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "La cytochrome c oxydase (complexe IV), présente dans toutes les mitochondries, réduit l'O₂ en eau et couple cette réaction au pompage de protons à travers la membrane, ce qui crée le gradient de protons qui fait fonctionner l'ATP synthase.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "complex_iv_subunits": {
    "value": 13,
    "unit": "count",
@@ -214,6 +271,14 @@
     "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
     "doi": "10.1126/science.272.5265.1136",
     "pmid": 8638158
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Dans le cœur et dans les muscles qui travaillent longtemps, la myoglobine fixe l’oxygène dans la cellule musculaire et accélère son passage vers les mitochondries, où il est consommé.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
    }
   }
  },
@@ -238,21 +303,21 @@
    "view": "side",
    "lod": 0,
    "title": "Le dernier arrêt",
-   "text": "Le complexe IV termine la chaîne. Le cytochrome c s'arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}."
+   "text": "Le complexe IV termine la chaîne : c'est ici que l'oxygène que vous respirez est utilisé. Le cytochrome c s'arrime à la {subunit-ii}, du côté externe de la membrane, et cède un électron à la {cu-a|paire de cuivres CuA}. La {subunit-i}, le cœur, traverse la membrane, entourée de la {subunit-iii} et des {small-subunits}."
   },
   {
    "id": "metal-relay",
    "view": "site-slice",
    "lod": 0,
    "title": "Un relais de métaux",
-   "text": "Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l'{heme-a}, puis au duo formé par l'{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l'endroit où l'O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un."
+   "text": "Coupé à travers la sous-unité I : depuis le {cu-a|CuA}, chaque électron passe à l'{heme-a}, puis au duo formé par l'{heme-a3} et le {cu-b}. Ce duo, au fond de la membrane, est l'endroit où l'O₂ se fixe. Chaque O₂ a besoin de quatre électrons en tout, livrés un par un, et le fer et le cuivre le tiennent entre eux jusqu'à ce qu'il soit entièrement transformé en eau. Le cyanure et le monoxyde de carbone se fixent sur ce même duo : c'est ainsi qu'ils le bloquent."
   },
   {
    "id": "what-oxygen-becomes",
    "view": "membrane-slice",
    "lod": 0,
    "title": "Que devient l'oxygène ?",
-   "text": "Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l'autre côté.",
+   "text": "Coupé en travers de la membrane et vu depuis la matrice : la {subunit-i} est au centre, avec la {subunit-iii} à côté. De ce côté, le complexe IV capte des protons (H⁺), les uns pour sa chimie, les autres pour les pomper de l'autre côté, ce qui ajoute à la poussée qui fait tourner l'ATP synthase.",
    "predict": {
     "question": "Au site hème a3–CuB, une molécule d'O₂ reçoit quatre électrons. Que devient-elle ?",
     "options": [
@@ -262,7 +327,7 @@
      "Elle brûle et devient chaleur"
     ],
     "answer": 1,
-    "reveal": "Deux molécules d'eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L'oxygène ne brûle pas, et ce n'est pas de lui que vient le CO₂ que tu expires : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s'arrête.",
+    "reveal": "Deux molécules d'eau : O₂ + 4 électrons + 4 H⁺ → 2 H₂O. L'oxygène ne brûle pas, et ce n'est pas de lui que vient le CO₂ que vous expirez : ce CO₂ est produit plus tôt, à partir des aliments, surtout dans le cycle de Krebs. Sans O₂ au bout, toute la chaîne se bloque et s'arrête.",
     "key": "8839dbc764de"
    }
   }

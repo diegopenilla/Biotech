@@ -9,7 +9,7 @@
  "id": "complex-iii",
  "number": 43,
  "title": "Komplex III",
- "subtitle": "Die Mitte der Kette: vom Ubichinol zum Cytochrom c",
+ "subtitle": "Die Mitte der Kette, die Energie aus deiner Nahrung zum Sauerstoff bringt",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Komplex III ist die Mitte des Wegs von deiner Nahrung zum Sauerstoff, den du einatmest. Die Elektronen aus der Nahrung kommen auf Ubichinol an, einem kleinen Träger, den Komplex I belädt und der in der Membran umherwandert. Komplex III gibt sie an Cytochrom c weiter, den Pendler zu Komplex IV, und pumpt mit ihrer Energie weitere Protonen über die Membran.",
+   "facts": [
+    "complex_iii_bc1_role"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "Atovaquon, ein Medikament gegen Malaria, wirkt, indem es den Komplex III des Malariaerregers selbst lahmlegt. Schon wenige Veränderungen in diesem Komplex können den Erreger gegen das Mittel unempfindlich machen.",
+    "facts": [
+     "complex_iii_atovaquone"
+    ]
+   },
+   {
+    "id": "fungicides",
+    "text": "Einige der wichtigsten Pilzmittel in der Landwirtschaft blockieren Komplex III. Ihr Vorbild ist ein Stoff aus einem Pilz, der auf Kiefernzapfen wächst; eines davon, Azoxystrobin, wurde zum meistverkauften Pilzmittel der Welt.",
+    "facts": [
+     "complex_iii_strobilurins",
+     "complex_iii_strobilurin_origin",
+     "complex_iii_azoxystrobin_site"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Komplex III behält das abgeschnittene Adressetikett eines seiner eigenen Proteine, eingeklemmt zwischen seinen Core-Proteinen.",
   "fact": "complex_iii_presequence"
@@ -187,12 +212,52 @@
   }
  ],
  "facts": {
+  "complex_iii_atovaquone": {
+   "statement": "Das Malariamittel Atovaquon wirkt, indem es den mitochondrialen Cytochrom-bc1-Komplex des Malariaerregers hemmt und an dessen Ubichinol-Oxidationsstelle (Qo-Stelle) bindet; Mutationen im Komplex machen die Erreger resistent.",
+   "source": {
+    "citation": "Birth D, Kao WC, Hunte C (2014) Structural analysis of atovaquone-inhibited cytochrome bc1 complex reveals the molecular basis of antimalarial drug action. Nat Commun 5:4029.",
+    "doi": "10.1038/ncomms5029",
+    "pmid": 24893593
+   }
+  },
+  "complex_iii_azoxystrobin_site": {
+   "statement": "Kristallstrukturen des Cytochrom-bc1-Komplexes aus dem Rind zeigen das Fungizid Azoxystrobin gebunden in der Ubichinol-Oxidationsstelle (Qo-Stelle).",
+   "source": {
+    "citation": "Esser L, Quinn B, Li YF, Zhang M, Elberry M, Yu L, Yu CA, Xia D (2004) Crystallographic studies of quinol oxidation site inhibitors: a modified classification of inhibitors for the cytochrome bc1 complex. J Mol Biol 341:281–302.",
+    "doi": "10.1016/j.jmb.2004.05.065",
+    "pmid": 15312779
+   }
+  },
+  "complex_iii_bc1_role": {
+   "statement": "Der Cytochrom-bc1-Komplex (Komplex III) oxidiert Ubichinol und reduziert Cytochrom c; über seinen Q-Zyklus koppelt er diesen Elektronentransfer an den Aufbau des Protonengradienten, der die ATP-Synthese antreibt.",
+   "source": {
+    "citation": "Crofts AR (2004) The cytochrome bc1 complex: function in the context of structure. Annu Rev Physiol 66:689–733.",
+    "doi": "10.1146/annurev.physiol.66.032102.150251",
+    "pmid": 14977419
+   }
+  },
   "complex_iii_presequence": {
    "statement": "Die mitochondriale Zielsteuerungs-Präsequenz des Rieske-Proteins (Untereinheit 9) liegt zwischen den beiden Core-Untereinheiten auf der Matrixseite des bc1-Komplexes.",
    "source": {
     "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
     "doi": "10.1126/science.281.5373.64",
     "pmid": 9651245
+   }
+  },
+  "complex_iii_strobilurin_origin": {
+   "statement": "Die Strobilurin-Fungizide wurden aus Strobilurin A entwickelt, einem pilzhemmenden Stoff, den ein auf Kiefernzapfen wachsender Pilz bildet.",
+   "source": {
+    "citation": "Sauter H, Steglich W, Anke T (1999) Strobilurins: evolution of a new class of active substances. Angew Chem Int Ed 38:1328–1349.",
+    "doi": "10.1002/(SICI)1521-3773(19990517)38:10<1328::AID-ANIE1328>3.0.CO;2-1",
+    "pmid": 29711574
+   }
+  },
+  "complex_iii_strobilurins": {
+   "statement": "Die Strobilurine, angeregt von natürlichen pilzhemmenden Stoffen und 1996 erstmals auf den Markt gebracht, sind eine der wichtigsten Klassen landwirtschaftlicher Fungizide; zu ihnen gehört Azoxystrobin, 2002 das meistverkaufte Fungizid der Welt.",
+   "source": {
+    "citation": "Bartlett DW, Clough JM, Godwin JR, Hall AA, Hamer M, Parr-Dobrzanski B (2002) The strobilurin fungicides. Pest Manag Sci 58:649–662.",
+    "doi": "10.1002/ps.520",
+    "pmid": 12146165
    }
   },
   "complex_iii_subunits": {
@@ -229,21 +294,21 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei gleiche Hälften",
-   "text": "Komplex III besteht aus zwei gleichen Hälften. Die {core-proteins} ragen in die Matrix, {cytochrome-b} durchspannt die Membran, und {cytochrome-c1} und das {rieske} sitzen auf der Außenseite, wo Cytochrom c Elektronen abholt."
+   "text": "Komplex III besteht aus zwei gleichen Hälften. Die {core-proteins} ragen in die Matrix, {cytochrome-b} durchspannt die Membran, und {cytochrome-c1} und das {rieske} sitzen auf der Außenseite, wo Cytochrom c Elektronen abholt und zu Komplex IV weiterträgt."
   },
   {
    "id": "the-hemes",
    "view": "heme-slice",
    "lod": 0,
    "title": "Zwei Wege für zwei Elektronen",
-   "text": "Ubichinol, von Komplex I gebildet, bringt zwei Elektronen und gibt sie an zwei Stellen ab: Eines geht zum {fe-s} des {rieske|Rieske-Proteins} und weiter zum {heme-c1}; das andere sinkt durch die beiden {heme-b|b-Häme} zu einem weiteren Ubichinon. Diese Aufteilung, der Q-Zyklus, befördert zusätzliche Protonen über die Membran."
+   "text": "Ubichinol, von Komplex I gebildet, bringt zwei Elektronen und gibt sie an zwei Stellen ab: Eines geht zum {fe-s} des {rieske|Rieske-Proteins} und weiter zum {heme-c1}; das andere sinkt durch die beiden {heme-b|b-Häme} zu einem weiteren Ubichinon. Diese Aufteilung, der Q-Zyklus, befördert zusätzliche Protonen über die Membran, sodass jedes Elektronenpaar mehr zu dem Schub beiträgt, der die ATP-Synthase antreibt."
   },
   {
    "id": "the-ferry",
    "view": "from-below",
    "lod": 0,
    "title": "Vorsicht, Lücke",
-   "text": "Vom Intermembranraum aus gesehen: Neben den Köpfen der beiden {cytochrome-c1|Cytochrome c1} liegt der Kopf eines {rieske|Rieske-Proteins}. Jedes Rieske-Protein ist in einer Hälfte verankert, aber sein Kopf arbeitet mit der Ubichinol-Bindestelle der anderen Hälfte: Die beiden Hälften arbeiten zusammen.",
+   "text": "Vom Intermembranraum aus gesehen: Neben den Köpfen der beiden {cytochrome-c1|Cytochrome c1} liegt der Kopf eines {rieske|Rieske-Proteins}. Jedes Rieske-Protein ist in einer Hälfte verankert, aber sein Kopf arbeitet mit der Ubichinol-Bindestelle der anderen Hälfte: Die beiden Hälften arbeiten zusammen. In dieser Ubichinol-Bindestelle setzen sich auch das Malariamittel Atovaquon und die Strobilurin-Pilzmittel fest.",
    "predict": {
     "question": "Keine Position bringt den Rieske-Cluster zugleich nah genug an Ubichinol und an Häm c1 für eine schnelle Übergabe. Wie gelangen seine Elektronen hinüber?",
     "options": [

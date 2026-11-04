@@ -9,7 +9,7 @@
  "id": "cytochrome-c",
  "number": 44,
  "title": "Citocromo c",
- "subtitle": "La pequeña proteína que une el complejo III con el complejo IV",
+ "subtitle": "Un pequeño transbordador de electrones que también puede ordenar a una célula que se autodestruya",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,31 @@
    "label": "Energía"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Cerca del final del camino que va de tus alimentos al oxígeno que respiras, los electrones tienen que cruzar un hueco entre el complejo III y el complejo IV. El citocromo c los lleva al otro lado, uno por viaje. Tiene un segundo trabajo: en una célula muy dañada, se escapa de las mitocondrias y ayuda a poner en marcha la autodestrucción de la célula.",
+   "facts": [
+    "cytochrome_c_two_jobs",
+    "cytochrome_c_apoptosis"
+   ]
+  },
+  "points": [
+   {
+    "id": "self-destruct",
+    "text": "Las células fabricadas sin citocromo c son más difíciles de matar. Sobreviven a la luz ultravioleta y a otras agresiones que hacen que las células normales se autodestruyan, aunque una señal de muerte les afecta incluso más que a las células normales.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   },
+   {
+    "id": "cannot-do-without",
+    "text": "Los embriones de ratón sin citocromo c mueren a mitad de la gestación. Las células extraídas de ellos solo crecen en una placa en condiciones que compensan su cadena averiada.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Si se escapa de la mitocondria, esta misma proteína ayuda a ordenar a la célula que se autodestruya.",
   "fact": "cytochrome_c_apoptosis"
@@ -144,6 +168,22 @@
     "doi": "10.1016/S0092-8674(00)80085-9",
     "pmid": 8689682
    }
+  },
+  "cytochrome_c_knockout_mice": {
+   "statement": "Los embriones de ratón sin citocromo c mueren hacia la mitad de la gestación; sus células solo crecen en condiciones que compensan su cadena respiratoria averiada, y resisten la apoptosis desencadenada por luz UV, retirada de suero o estaurosporina, aunque son más sensibles al TNFα.",
+   "source": {
+    "citation": "Li K, Li Y, Shelton JM, Richardson JA, Spencer E, Chen ZJ, Wang X, Williams RS (2000) Cytochrome c deficiency causes embryonic lethality and attenuates stress-induced apoptosis. Cell 101:389–399.",
+    "doi": "10.1016/S0092-8674(00)80849-1",
+    "pmid": 10830166
+   }
+  },
+  "cytochrome_c_two_jobs": {
+   "statement": "El citocromo c es esencial tanto para el transporte de electrones en las mitocondrias como para la vía intrínseca de la apoptosis, en la que se libera de las mitocondrias.",
+   "source": {
+    "citation": "Hüttemann M, Pecina P, Rainbolt M, Sanderson TH, Kagan VE, Samavati L, Doan JW, Lee I (2011) The multiple functions of cytochrome c and their regulation in life and death decisions of the mammalian cell: from respiration to apoptosis. Mitochondrion 11:369–381.",
+    "doi": "10.1016/j.mito.2011.01.010",
+    "pmid": 21296189
+   }
   }
  },
  "default_view": "front",
@@ -167,7 +207,7 @@
    "view": "front",
    "lod": 0,
    "title": "Pequeño pero esencial",
-   "text": "El citocromo c es diminuto al lado de los complejos que conecta: una {protein} de 104 aminoácidos alrededor de un {heme}. Vive en el estrecho espacio entre las dos membranas mitocondriales, fuera de la membrana interna donde están los complejos III y IV.",
+   "text": "El citocromo c es diminuto al lado de los complejos que conecta: una {protein} de 104 aminoácidos alrededor de un {heme}. Vive en el estrecho espacio entre las dos membranas mitocondriales, fuera de la membrana interna donde están los complejos III y IV. Es el último transportador antes del oxígeno.",
    "predict": {
     "question": "¿Cómo lleva el citocromo c los electrones del complejo III al complejo IV?",
     "options": [
@@ -186,14 +226,14 @@
    "view": "heme-slice",
    "lod": 0,
    "title": "Un hierro sujeto por ambos lados",
-   "text": "Cortado a través del {heme}, visto de canto: la {his18} y la {met80} sujetan su hierro por ambos lados, así que el oxígeno no puede unirse ahí como en la hemoglobina. El hierro solo pasa de Fe³⁺ a Fe²⁺ y vuelve, tomando y devolviendo un electrón."
+   "text": "Cortado a través del {heme}, visto de canto: la {his18} y la {met80} sujetan su hierro por ambos lados, así que el oxígeno no puede unirse ahí como en la hemoglobina. Aquí el hierro transporta electrones, no oxígeno: solo pasa de Fe³⁺ a Fe²⁺ y vuelve, tomando y devolviendo un electrón."
   },
   {
    "id": "open-edge",
    "view": "top",
    "lod": 0,
    "title": "Un borde al descubierto",
-   "text": "Desde arriba, un borde del {heme} llega a la superficie de la {protein}. Por aquí el citocromo c toca a sus compañeros y el electrón salta de uno a otro."
+   "text": "Desde arriba, un borde del {heme} llega a la superficie de la {protein}. Por aquí el citocromo c toca a sus compañeros y el electrón salta de uno a otro. Como flota suelto entre las membranas en lugar de estar metido en una, también puede salir: en una célula que empieza a autodestruirse, el citocromo c se derrama hacia el resto de la célula."
   }
  ]
 }

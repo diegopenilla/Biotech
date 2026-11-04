@@ -9,7 +9,7 @@
  "id": "complex-iv",
  "number": 45,
  "title": "Komplex IV",
- "subtitle": "Das Ende der Kette, wo der Sauerstoff verbraucht wird, den du einatmest",
+ "subtitle": "Wo der Sauerstoff, den du einatmest, endlich verbraucht und zu Wasser wird",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,38 @@
    "label": "Energie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Der Sauerstoff, den du einatmest, beendet hier seine Reise. Hämoglobin trägt ihn in deinem Blut, und Myoglobin reicht ihn in deinen Muskeln weiter. In den Mitochondrien verbindet Komplex IV ihn mit den Elektronen aus deiner Nahrung zu Wasser und pumpt mit der frei werdenden Energie Protonen für die ATP-Synthase.",
+   "facts": [
+    "complex_iv_oxygen_to_water",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "oxygen-budget",
+    "text": "Etwa 90 % des Sauerstoffs, den ein ruhendes Säugetier aufnimmt, werden in den Mitochondrien verbraucht. Vier Fünftel davon dienen der ATP-Herstellung; der Rest geht verloren, weil Protonen durch die Membran zurücksickern.",
+    "facts": [
+     "complex_iv_mitochondrial_oxygen"
+    ]
+   },
+   {
+    "id": "poisons",
+    "text": "Cyanid, Kohlenmonoxid und Schwefelwasserstoff hindern Komplex IV alle daran, Sauerstoff zu verwenden. Diese Blockade erklärt zu einem großen Teil, warum es so gefährlich ist, diese Gase einzuatmen.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   },
+   {
+    "id": "own-gas",
+    "text": "Dein Körper stellt kleine Mengen eines dieser Gase, Stickstoffmonoxid, als Signal her. Ob es Komplex IV im Alltag bremst, ist noch umstritten, auch wenn einiges dafür spricht.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Jedes O₂ wird zwischen einem Eisen- und einem Kupferatom gespalten, die weniger als einen halben Nanometer voneinander entfernt sind.",
   "fact": "complex_iv_fe_cub_distance"
@@ -204,6 +235,32 @@
     "pmid": 7652554
    }
   },
+  "complex_iv_gases": {
+   "statement": "Kohlenmonoxid, Stickstoffmonoxid, Cyanwasserstoff und Schwefelwasserstoff hemmen alle den Sauerstoffverbrauch der Cytochrom-Oxidase, was einen großen Teil ihrer Giftigkeit erklärt, wenn sie in den Körper gelangen; ob das körpereigene Stickstoffmonoxid sie im normalen Leben hemmt, ist umstritten, doch einiges spricht dafür.",
+   "source": {
+    "citation": "Cooper CE, Brown GC (2008) The inhibition of mitochondrial cytochrome oxidase by the gases carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide: chemical mechanism and physiological significance. J Bioenerg Biomembr 40:533–539.",
+    "doi": "10.1007/s10863-008-9166-6",
+    "pmid": 18839291
+   }
+  },
+  "complex_iv_mitochondrial_oxygen": {
+   "value": 90,
+   "unit": "percent",
+   "statement": "Etwa 90 % des Sauerstoffverbrauchs eines ruhenden Säugetiers entfallen auf die Mitochondrien; davon sind etwa 80 % an die ATP-Synthese gekoppelt und etwa 20 % durch das mitochondriale Protonenleck entkoppelt.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "Die Cytochrom-c-Oxidase (Komplex IV), die in allen Mitochondrien vorkommt, reduziert O₂ zu Wasser und koppelt diese Reaktion an das Pumpen von Protonen über die Membran; so baut sie den Protonengradienten auf, der die ATP-Synthase antreibt.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "complex_iv_subunits": {
    "value": 13,
    "unit": "count",
@@ -214,6 +271,14 @@
     "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
     "doi": "10.1126/science.272.5265.1136",
     "pmid": 8638158
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "Im Herzen und in Muskeln, die lange arbeiten, bindet Myoglobin Sauerstoff in der Muskelzelle und beschleunigt seinen Weg zu den Mitochondrien, wo er verbraucht wird.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
    }
   }
  },
@@ -238,21 +303,21 @@
    "view": "side",
    "lod": 0,
    "title": "Die letzte Station",
-   "text": "Komplex IV beendet die Kette. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}."
+   "text": "Komplex IV beendet die Kette: Hier wird der Sauerstoff verbraucht, den du einatmest. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}."
   },
   {
    "id": "metal-relay",
    "view": "site-slice",
    "lod": 0,
    "title": "Eine Staffel aus Metallen",
-   "text": "Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen."
+   "text": "Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen, und Eisen und Kupfer halten es zwischen sich fest, bis es ganz zu Wasser geworden ist. Cyanid und Kohlenmonoxid binden an genau dieses Paar und blockieren es so."
   },
   {
    "id": "what-oxygen-becomes",
    "view": "membrane-slice",
    "lod": 0,
    "title": "Was wird aus dem Sauerstoff?",
-   "text": "Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen.",
+   "text": "Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen, was den Schub verstärkt, der die ATP-Synthase antreibt.",
    "predict": {
     "question": "An der Häm-a3–CuB-Stelle erhält ein O₂-Molekül vier Elektronen. Was wird daraus?",
     "options": [

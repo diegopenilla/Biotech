@@ -3,7 +3,35 @@
 
 id: complex-iv
 title: "Complex IV"
-subtitle: "The end of the chain, where the oxygen you breathe is used"
+subtitle: "Where the oxygen you breathe is finally used, and turned into water"
+why:
+  lead:
+    text: >-
+      The oxygen you breathe ends its journey here. Hemoglobin carries it in
+      your blood and myoglobin hands it on inside your muscles. In the
+      mitochondria, complex IV joins it to the electrons from your food,
+      making water, and uses the energy released to pump protons for ATP
+      synthase.
+    facts: [complex_iv_oxygen_to_water, myoglobin_muscle_oxygen]
+  points:
+    - id: oxygen-budget
+      text: >-
+        About 90% of the oxygen a resting mammal uses is consumed in
+        mitochondria. Four-fifths of that goes into making ATP; the rest is
+        lost to protons leaking back across the membrane.
+      facts: [complex_iv_mitochondrial_oxygen]
+    - id: poisons
+      text: >-
+        Cyanide, carbon monoxide and hydrogen sulfide all stop complex IV from
+        using oxygen. That block explains much of why these gases are so
+        dangerous to breathe in.
+      facts: [complex_iv_gases]
+    - id: own-gas
+      text: >-
+        Your body makes small amounts of one such gas, nitric oxide, as a
+        signal. Whether it normally slows complex IV down is still debated,
+        though the case for it is reasonable.
+      facts: [complex_iv_gases]
 types: [molecular-machine, membrane, energy]
 wonder:
   text: "Each O₂ is pulled apart between an iron atom and a copper atom less than half a nanometre apart."
@@ -41,7 +69,8 @@ tour:
     lod: 0
     title: "The last stop"
     text: >-
-      Complex IV ends the chain. Cytochrome c docks on {subunit-ii}, on the
+      Complex IV ends the chain: this is where the oxygen you breathe is
+      used. Cytochrome c docks on {subunit-ii}, on the
       outer side of the membrane, and hands one electron to the {cu-a|CuA
       copper pair}. {subunit-i}, the core, spans the membrane, with
       {subunit-iii} and {small-subunits} around it.
@@ -53,7 +82,9 @@ tour:
       Sliced through subunit I: from {cu-a|CuA} each electron goes to
       {heme-a}, then to the pair formed by {heme-a3} and {cu-b}. This pair,
       deep inside the membrane, is where O₂ binds. Each O₂ needs four
-      electrons in all, delivered one at a time.
+      electrons in all, delivered one at a time, and the iron and copper hold
+      it between them until it is fully turned into water. Cyanide and carbon
+      monoxide bind at this same pair, which is how they block it.
   - id: what-oxygen-becomes
     view: membrane-slice
     lod: 0
@@ -61,7 +92,8 @@ tour:
     text: >-
       Sliced across the membrane and seen from the matrix: {subunit-i} sits
       in the middle, with {subunit-iii} beside it. From this side, complex IV
-      takes up protons (H⁺), some for its chemistry and some to pump across.
+      takes up protons (H⁺), some for its chemistry and some to pump across,
+      adding to the push that drives ATP synthase.
     predict:
       question: "At the heme a3–CuB site, an O₂ molecule receives four electrons. What does it become?"
       options: ["Carbon dioxide (CO₂)", "Water (H₂O)", "ATP", "It is burned to heat"]

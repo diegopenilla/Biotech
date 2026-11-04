@@ -9,7 +9,7 @@
  "id": "complex-iii",
  "number": 43,
  "title": "Complex III",
- "subtitle": "The middle of the chain: from ubiquinol to cytochrome c",
+ "subtitle": "The middle of the chain that carries energy from your food to oxygen",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energy"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Complex III is the middle of the path from your food to the oxygen you breathe. Electrons from food arrive on ubiquinol, a small carrier that complex I loads and that drifts within the membrane. Complex III hands them to cytochrome c, the shuttle to complex IV, and uses their energy to pump more protons across the membrane.",
+   "facts": [
+    "complex_iii_bc1_role"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "Atovaquone, a medicine against malaria, works by jamming the malaria parasite's own complex III. A few changes in that complex can make the parasite resistant to the drug.",
+    "facts": [
+     "complex_iii_atovaquone"
+    ]
+   },
+   {
+    "id": "fungicides",
+    "text": "Some of the most important farm fungicides block complex III. They were modelled on a compound from a fungus that grows on pine cones; one of them, azoxystrobin, became the world's best-selling fungicide.",
+    "facts": [
+     "complex_iii_strobilurins",
+     "complex_iii_strobilurin_origin",
+     "complex_iii_azoxystrobin_site"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Complex III keeps the cut-off address label of one of its own proteins, wedged between its core proteins.",
   "fact": "complex_iii_presequence"
@@ -187,12 +212,52 @@
   }
  ],
  "facts": {
+  "complex_iii_atovaquone": {
+   "statement": "The antimalarial drug atovaquone works by inhibiting the malaria parasite's mitochondrial cytochrome bc1 complex, binding at its ubiquinol-oxidation (Qo) site; mutations in the complex make parasites resistant.",
+   "source": {
+    "citation": "Birth D, Kao WC, Hunte C (2014) Structural analysis of atovaquone-inhibited cytochrome bc1 complex reveals the molecular basis of antimalarial drug action. Nat Commun 5:4029.",
+    "doi": "10.1038/ncomms5029",
+    "pmid": 24893593
+   }
+  },
+  "complex_iii_azoxystrobin_site": {
+   "statement": "Crystal structures of bovine cytochrome bc1 show the fungicide azoxystrobin bound in the ubiquinol-oxidation (Qo) site.",
+   "source": {
+    "citation": "Esser L, Quinn B, Li YF, Zhang M, Elberry M, Yu L, Yu CA, Xia D (2004) Crystallographic studies of quinol oxidation site inhibitors: a modified classification of inhibitors for the cytochrome bc1 complex. J Mol Biol 341:281–302.",
+    "doi": "10.1016/j.jmb.2004.05.065",
+    "pmid": 15312779
+   }
+  },
+  "complex_iii_bc1_role": {
+   "statement": "The cytochrome bc1 complex (complex III) oxidizes ubiquinol and reduces cytochrome c; through its Q cycle it couples this electron transfer to building the proton gradient that drives ATP synthesis.",
+   "source": {
+    "citation": "Crofts AR (2004) The cytochrome bc1 complex: function in the context of structure. Annu Rev Physiol 66:689–733.",
+    "doi": "10.1146/annurev.physiol.66.032102.150251",
+    "pmid": 14977419
+   }
+  },
   "complex_iii_presequence": {
    "statement": "The mitochondrial targeting presequence of the Rieske protein (subunit 9) is lodged between the two core subunits at the matrix side of the bc1 complex.",
    "source": {
     "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
     "doi": "10.1126/science.281.5373.64",
     "pmid": 9651245
+   }
+  },
+  "complex_iii_strobilurin_origin": {
+   "statement": "The strobilurin fungicides were developed from strobilurin A, an antifungal compound made by a fungus that grows on pine cones.",
+   "source": {
+    "citation": "Sauter H, Steglich W, Anke T (1999) Strobilurins: evolution of a new class of active substances. Angew Chem Int Ed 38:1328–1349.",
+    "doi": "10.1002/(SICI)1521-3773(19990517)38:10<1328::AID-ANIE1328>3.0.CO;2-1",
+    "pmid": 29711574
+   }
+  },
+  "complex_iii_strobilurins": {
+   "statement": "The strobilurins, inspired by natural fungicidal compounds and first launched in 1996, are one of the most important classes of agricultural fungicide; they include azoxystrobin, the world's biggest-selling fungicide in 2002.",
+   "source": {
+    "citation": "Bartlett DW, Clough JM, Godwin JR, Hall AA, Hamer M, Parr-Dobrzanski B (2002) The strobilurin fungicides. Pest Manag Sci 58:649–662.",
+    "doi": "10.1002/ps.520",
+    "pmid": 12146165
    }
   },
   "complex_iii_subunits": {
@@ -229,21 +294,21 @@
    "view": "side",
    "lod": 0,
    "title": "Two identical halves",
-   "text": "Complex III is a pair of identical halves. The {core-proteins} bulge into the matrix, {cytochrome-b} spans the membrane, and {cytochrome-c1} and the {rieske} sit on the outer side, where cytochrome c comes to collect electrons."
+   "text": "Complex III is a pair of identical halves. The {core-proteins} bulge into the matrix, {cytochrome-b} spans the membrane, and {cytochrome-c1} and the {rieske} sit on the outer side, where cytochrome c comes to collect electrons and carry them on to complex IV."
   },
   {
    "id": "the-hemes",
    "view": "heme-slice",
    "lod": 0,
    "title": "Two paths for two electrons",
-   "text": "Ubiquinol, made by complex I, brings two electrons. It gives them up at two places: one goes to the {fe-s} of the {rieske} and on to {heme-c1}; the other drops through the two {heme-b|b hemes} to another ubiquinone. This split, the Q cycle, moves extra protons across."
+   "text": "Ubiquinol, made by complex I, brings two electrons. It gives them up at two places: one goes to the {fe-s} of the {rieske} and on to {heme-c1}; the other drops through the two {heme-b|b hemes} to another ubiquinone. This split, the Q cycle, moves extra protons across, so each pair of electrons adds more to the push that drives ATP synthase."
   },
   {
    "id": "the-ferry",
    "view": "from-below",
    "lod": 0,
    "title": "Mind the gap",
-   "text": "Seen from the intermembrane space: beside the two {cytochrome-c1|cytochrome c1} heads lies the head of a {rieske}. Each Rieske protein is anchored in one half, yet its head works with the ubiquinol site of the other half: the two halves work together.",
+   "text": "Seen from the intermembrane space: beside the two {cytochrome-c1|cytochrome c1} heads lies the head of a {rieske}. Each Rieske protein is anchored in one half, yet its head works with the ubiquinol site of the other half: the two halves work together. That ubiquinol site is also the pocket where the malaria drug atovaquone and the strobilurin fungicides lodge.",
    "predict": {
     "question": "No single spot puts the Rieske cluster close enough to both ubiquinol and heme c1 for a fast hand-off. How do its electrons get across?",
     "options": [

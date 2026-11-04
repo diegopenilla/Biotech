@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.oxygen-budget.text",
+   "why.points.poisons.text",
+   "why.points.own-gas.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.membrane.label",
@@ -52,7 +56,11 @@
    "tour.what-oxygen-becomes.predict.options.3",
    "tour.what-oxygen-becomes.predict.reveal",
    "facts.complex_iv_fe_cub_distance.statement",
+   "facts.complex_iv_gases.statement",
+   "facts.complex_iv_mitochondrial_oxygen.statement",
+   "facts.complex_iv_oxygen_to_water.statement",
    "facts.complex_iv_subunits.statement",
+   "facts.myoglobin_muscle_oxygen.statement",
    "zoom_trail.cell.title",
    "zoom_trail.mitochondrion.title",
    "zoom_trail.crista.title",
@@ -65,7 +73,7 @@
  "id": "complex-iv",
  "number": 45,
  "title": "⦃Çómpléx ÍV~~~~⦄",
- "subtitle": "⦃Ţhé éñd óf ţhé çháíñ, whéŕé ţhé óxýgéñ ýóú bŕéáţhé íš úšéd~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Whéŕé ţhé óxýgéñ ýóú bŕéáţhé íš fíñállý úšéd, áñd ţúŕñéd íñţó wáţéŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -80,7 +88,38 @@
    "label": "⦃Éñéŕgý~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ţhé óxýgéñ ýóú bŕéáţhé éñdš íţš jóúŕñéý héŕé. Hémóglóbíñ çáŕŕíéš íţ íñ ýóúŕ blóód áñd mýóglóbíñ háñdš íţ óñ íñšídé ýóúŕ múšçléš. Íñ ţhé míţóçhóñdŕíá, çómpléx ÍV jóíñš íţ ţó ţhé éléçţŕóñš fŕóm ýóúŕ fóód, mákíñg wáţéŕ, áñd úšéš ţhé éñéŕgý ŕéléášéd ţó púmp pŕóţóñš fóŕ ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "complex_iv_oxygen_to_water",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "oxygen-budget",
+    "text": "⦃Ábóúţ 90% óf ţhé óxýgéñ á ŕéšţíñg mámmál úšéš íš çóñšúméd íñ míţóçhóñdŕíá. Fóúŕ-fífţhš óf ţháţ góéš íñţó mákíñg ÁŢP; ţhé ŕéšţ íš lóšţ ţó pŕóţóñš léákíñg báçk áçŕóšš ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_iv_mitochondrial_oxygen"
+    ]
+   },
+   {
+    "id": "poisons",
+    "text": "⦃Çýáñídé, çáŕbóñ móñóxídé áñd hýdŕógéñ šúlfídé áll šţóp çómpléx ÍV fŕóm úšíñg óxýgéñ. Ţháţ blóçk éxpláíñš múçh óf whý ţhéšé gášéš áŕé šó dáñgéŕóúš ţó bŕéáţhé íñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   },
+   {
+    "id": "own-gas",
+    "text": "⦃Ýóúŕ bódý mákéš šmáll ámóúñţš óf óñé šúçh gáš, ñíţŕíç óxídé, áš á šígñál. Whéţhéŕ íţ ñóŕmállý šlówš çómpléx ÍV dówñ íš šţíll débáţéd, ţhóúgh ţhé çášé fóŕ íţ íš ŕéášóñáblé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Éáçh Ó₂ íš púlléd ápáŕţ béţwééñ áñ íŕóñ áţóm áñd á çóppéŕ áţóm léšš ţháñ hálf á ñáñóméţŕé ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "complex_iv_fe_cub_distance"
@@ -260,6 +299,32 @@
     "pmid": 7652554
    }
   },
+  "complex_iv_gases": {
+   "statement": "⦃Çáŕbóñ móñóxídé, ñíţŕíç óxídé, hýdŕógéñ çýáñídé áñd hýdŕógéñ šúlfídé áll íñhíbíţ óxýgéñ çóñšúmpţíóñ bý çýţóçhŕómé óxídášé, whíçh áççóúñţš fóŕ múçh óf ţhéíŕ ţóxíçíţý whéñ ţhéý éñţéŕ ţhé bódý; whéţhéŕ ţhé bódý'š ówñ ñíţŕíç óxídé íñhíbíţš íţ íñ ñóŕmál lífé íš débáţéd, ţhóúgh á ŕéášóñáblé çášé çáñ bé mádé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Cooper CE, Brown GC (2008) The inhibition of mitochondrial cytochrome oxidase by the gases carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide: chemical mechanism and physiological significance. J Bioenerg Biomembr 40:533–539.",
+    "doi": "10.1007/s10863-008-9166-6",
+    "pmid": 18839291
+   }
+  },
+  "complex_iv_mitochondrial_oxygen": {
+   "value": 90,
+   "unit": "percent",
+   "statement": "⦃Ábóúţ 90% óf á ŕéšţíñg mámmál'š óxýgéñ çóñšúmpţíóñ íš míţóçhóñdŕíál; ábóúţ 80% óf ţháţ íš çóúpléd ţó ÁŢP šýñţhéšíš áñd ábóúţ 20% íš úñçóúpléd bý ţhé míţóçhóñdŕíál pŕóţóñ léák.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "⦃Çýţóçhŕómé ç óxídášé (çómpléx ÍV), fóúñd íñ áll míţóçhóñdŕíá, ŕédúçéš Ó₂ ţó wáţéŕ áñd çóúpléš ţháţ ŕéáçţíóñ ţó púmpíñg pŕóţóñš áçŕóšš ţhé mémbŕáñé, búíldíñg ţhé pŕóţóñ gŕádíéñţ ţháţ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "complex_iv_subunits": {
    "value": 13,
    "unit": "count",
@@ -270,6 +335,14 @@
     "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
     "doi": "10.1126/science.272.5265.1136",
     "pmid": 8638158
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "⦃Íñ ţhé héáŕţ áñd íñ múšçléš ţháţ wóŕk fóŕ lóñg péŕíódš, mýóglóbíñ bíñdš óxýgéñ íñšídé ţhé múšçlé çéll áñd špéédš íţš flów ţó ţhé míţóçhóñdŕíá, whéŕé íţ íš úšéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
    }
   }
  },
@@ -294,21 +367,21 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţhé lášţ šţóp~~~~~~⦄",
-   "text": "⦃Çómpléx ÍV éñdš ţhé çháíñ. Çýţóçhŕómé ç dóçkš óñ {subunit-ii}, óñ ţhé óúţéŕ šídé óf ţhé mémbŕáñé, áñd háñdš óñé éléçţŕóñ ţó ţhé {cu-a|ÇúÁ çóppéŕ páíŕ}. {subunit-i}, ţhé çóŕé, špáñš ţhé mémbŕáñé, wíţh {subunit-iii} áñd {small-subunits} áŕóúñd íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çómpléx ÍV éñdš ţhé çháíñ: ţhíš íš whéŕé ţhé óxýgéñ ýóú bŕéáţhé íš úšéd. Çýţóçhŕómé ç dóçkš óñ {subunit-ii}, óñ ţhé óúţéŕ šídé óf ţhé mémbŕáñé, áñd háñdš óñé éléçţŕóñ ţó ţhé {cu-a|ÇúÁ çóppéŕ páíŕ}. {subunit-i}, ţhé çóŕé, špáñš ţhé mémbŕáñé, wíţh {subunit-iii} áñd {small-subunits} áŕóúñd íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "metal-relay",
    "view": "site-slice",
    "lod": 0,
    "title": "⦃Á ŕéláý óf méţálš~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh šúbúñíţ Í: fŕóm {cu-a|ÇúÁ} éáçh éléçţŕóñ góéš ţó {heme-a}, ţhéñ ţó ţhé páíŕ fóŕméd bý {heme-a3} áñd {cu-b}. Ţhíš páíŕ, déép íñšídé ţhé mémbŕáñé, íš whéŕé Ó₂ bíñdš. Éáçh Ó₂ ñéédš fóúŕ éléçţŕóñš íñ áll, délívéŕéd óñé áţ á ţímé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh šúbúñíţ Í: fŕóm {cu-a|ÇúÁ} éáçh éléçţŕóñ góéš ţó {heme-a}, ţhéñ ţó ţhé páíŕ fóŕméd bý {heme-a3} áñd {cu-b}. Ţhíš páíŕ, déép íñšídé ţhé mémbŕáñé, íš whéŕé Ó₂ bíñdš. Éáçh Ó₂ ñéédš fóúŕ éléçţŕóñš íñ áll, délívéŕéd óñé áţ á ţímé, áñd ţhé íŕóñ áñd çóppéŕ hóld íţ béţwééñ ţhém úñţíl íţ íš fúllý ţúŕñéd íñţó wáţéŕ. Çýáñídé áñd çáŕbóñ móñóxídé bíñd áţ ţhíš šámé páíŕ, whíçh íš hów ţhéý blóçk íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "what-oxygen-becomes",
    "view": "membrane-slice",
    "lod": 0,
    "title": "⦃Wháţ béçóméš óf ţhé óxýgéñ?~~~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd áçŕóšš ţhé mémbŕáñé áñd šééñ fŕóm ţhé máţŕíx: {subunit-i} šíţš íñ ţhé míddlé, wíţh {subunit-iii} béšídé íţ. Fŕóm ţhíš šídé, çómpléx ÍV ţákéš úp pŕóţóñš (H⁺), šómé fóŕ íţš çhémíšţŕý áñd šómé ţó púmp áçŕóšš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd áçŕóšš ţhé mémbŕáñé áñd šééñ fŕóm ţhé máţŕíx: {subunit-i} šíţš íñ ţhé míddlé, wíţh {subunit-iii} béšídé íţ. Fŕóm ţhíš šídé, çómpléx ÍV ţákéš úp pŕóţóñš (H⁺), šómé fóŕ íţš çhémíšţŕý áñd šómé ţó púmp áçŕóšš, áddíñg ţó ţhé púšh ţháţ dŕívéš ÁŢP šýñţhášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Áţ ţhé hémé á3–ÇúB šíţé, áñ Ó₂ móléçúlé ŕéçéívéš fóúŕ éléçţŕóñš. Wháţ dóéš íţ béçómé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

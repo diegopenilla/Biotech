@@ -9,7 +9,7 @@
  "id": "complex-iv",
  "number": 45,
  "title": "Complex IV",
- "subtitle": "The end of the chain, where the oxygen you breathe is used",
+ "subtitle": "Where the oxygen you breathe is finally used, and turned into water",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,38 @@
    "label": "Energy"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "The oxygen you breathe ends its journey here. Hemoglobin carries it in your blood and myoglobin hands it on inside your muscles. In the mitochondria, complex IV joins it to the electrons from your food, making water, and uses the energy released to pump protons for ATP synthase.",
+   "facts": [
+    "complex_iv_oxygen_to_water",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "oxygen-budget",
+    "text": "About 90% of the oxygen a resting mammal uses is consumed in mitochondria. Four-fifths of that goes into making ATP; the rest is lost to protons leaking back across the membrane.",
+    "facts": [
+     "complex_iv_mitochondrial_oxygen"
+    ]
+   },
+   {
+    "id": "poisons",
+    "text": "Cyanide, carbon monoxide and hydrogen sulfide all stop complex IV from using oxygen. That block explains much of why these gases are so dangerous to breathe in.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   },
+   {
+    "id": "own-gas",
+    "text": "Your body makes small amounts of one such gas, nitric oxide, as a signal. Whether it normally slows complex IV down is still debated, though the case for it is reasonable.",
+    "facts": [
+     "complex_iv_gases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Each O₂ is pulled apart between an iron atom and a copper atom less than half a nanometre apart.",
   "fact": "complex_iv_fe_cub_distance"
@@ -204,6 +235,32 @@
     "pmid": 7652554
    }
   },
+  "complex_iv_gases": {
+   "statement": "Carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide all inhibit oxygen consumption by cytochrome oxidase, which accounts for much of their toxicity when they enter the body; whether the body's own nitric oxide inhibits it in normal life is debated, though a reasonable case can be made.",
+   "source": {
+    "citation": "Cooper CE, Brown GC (2008) The inhibition of mitochondrial cytochrome oxidase by the gases carbon monoxide, nitric oxide, hydrogen cyanide and hydrogen sulfide: chemical mechanism and physiological significance. J Bioenerg Biomembr 40:533–539.",
+    "doi": "10.1007/s10863-008-9166-6",
+    "pmid": 18839291
+   }
+  },
+  "complex_iv_mitochondrial_oxygen": {
+   "value": 90,
+   "unit": "percent",
+   "statement": "About 90% of a resting mammal's oxygen consumption is mitochondrial; about 80% of that is coupled to ATP synthesis and about 20% is uncoupled by the mitochondrial proton leak.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "Cytochrome c oxidase (complex IV), found in all mitochondria, reduces O₂ to water and couples that reaction to pumping protons across the membrane, building the proton gradient that drives ATP synthase.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "complex_iv_subunits": {
    "value": 13,
    "unit": "count",
@@ -214,6 +271,14 @@
     "citation": "Tsukihara T, Aoyama H, Yamashita E, Tomizaki T, Yamaguchi H, Shinzawa-Itoh K, Nakashima R, Yaono R, Yoshikawa S (1996) The whole structure of the 13-subunit oxidized cytochrome c oxidase at 2.8 Å. Science 272:1136–1144.",
     "doi": "10.1126/science.272.5265.1136",
     "pmid": 8638158
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "In the heart and in muscles that work for long periods, myoglobin binds oxygen inside the muscle cell and speeds its flow to the mitochondria, where it is used.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
    }
   }
  },
@@ -238,21 +303,21 @@
    "view": "side",
    "lod": 0,
    "title": "The last stop",
-   "text": "Complex IV ends the chain. Cytochrome c docks on {subunit-ii}, on the outer side of the membrane, and hands one electron to the {cu-a|CuA copper pair}. {subunit-i}, the core, spans the membrane, with {subunit-iii} and {small-subunits} around it."
+   "text": "Complex IV ends the chain: this is where the oxygen you breathe is used. Cytochrome c docks on {subunit-ii}, on the outer side of the membrane, and hands one electron to the {cu-a|CuA copper pair}. {subunit-i}, the core, spans the membrane, with {subunit-iii} and {small-subunits} around it."
   },
   {
    "id": "metal-relay",
    "view": "site-slice",
    "lod": 0,
    "title": "A relay of metals",
-   "text": "Sliced through subunit I: from {cu-a|CuA} each electron goes to {heme-a}, then to the pair formed by {heme-a3} and {cu-b}. This pair, deep inside the membrane, is where O₂ binds. Each O₂ needs four electrons in all, delivered one at a time."
+   "text": "Sliced through subunit I: from {cu-a|CuA} each electron goes to {heme-a}, then to the pair formed by {heme-a3} and {cu-b}. This pair, deep inside the membrane, is where O₂ binds. Each O₂ needs four electrons in all, delivered one at a time, and the iron and copper hold it between them until it is fully turned into water. Cyanide and carbon monoxide bind at this same pair, which is how they block it."
   },
   {
    "id": "what-oxygen-becomes",
    "view": "membrane-slice",
    "lod": 0,
    "title": "What becomes of the oxygen?",
-   "text": "Sliced across the membrane and seen from the matrix: {subunit-i} sits in the middle, with {subunit-iii} beside it. From this side, complex IV takes up protons (H⁺), some for its chemistry and some to pump across.",
+   "text": "Sliced across the membrane and seen from the matrix: {subunit-i} sits in the middle, with {subunit-iii} beside it. From this side, complex IV takes up protons (H⁺), some for its chemistry and some to pump across, adding to the push that drives ATP synthase.",
    "predict": {
     "question": "At the heme a3–CuB site, an O₂ molecule receives four electrons. What does it become?",
     "options": [

@@ -9,7 +9,7 @@
  "id": "complex-iii",
  "number": 43,
  "title": "Complexe III",
- "subtitle": "Le milieu de la chaîne : de l'ubiquinol au cytochrome c",
+ "subtitle": "Le milieu de la chaîne qui mène l'énergie de vos aliments jusqu'à l'oxygène",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Énergie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Le complexe III est le milieu du chemin qui va de vos aliments à l'oxygène que vous respirez. Les électrons des aliments arrivent sur l'ubiquinol, un petit transporteur que le complexe I charge et qui se déplace dans la membrane. Le complexe III les passe au cytochrome c, la navette vers le complexe IV, et utilise leur énergie pour pomper davantage de protons à travers la membrane.",
+   "facts": [
+    "complex_iii_bc1_role"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "L'atovaquone, un médicament contre le paludisme, agit en bloquant le complexe III du parasite du paludisme lui-même. Quelques changements dans ce complexe peuvent rendre le parasite résistant au médicament.",
+    "facts": [
+     "complex_iii_atovaquone"
+    ]
+   },
+   {
+    "id": "fungicides",
+    "text": "Certains des fongicides agricoles les plus importants bloquent le complexe III. Ils ont été conçus d'après un composé produit par un champignon qui pousse sur les pommes de pin ; l'un d'eux, l'azoxystrobine, est devenu le fongicide le plus vendu au monde.",
+    "facts": [
+     "complex_iii_strobilurins",
+     "complex_iii_strobilurin_origin",
+     "complex_iii_azoxystrobin_site"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Le complexe III garde l'étiquette d'adresse découpée de l'une de ses propres protéines, coincée entre ses protéines centrales.",
   "fact": "complex_iii_presequence"
@@ -187,12 +212,52 @@
   }
  ],
  "facts": {
+  "complex_iii_atovaquone": {
+   "statement": "L'antipaludique atovaquone agit en inhibant le complexe cytochrome bc1 mitochondrial du parasite du paludisme, en se fixant sur son site d'oxydation de l'ubiquinol (site Qo) ; des mutations du complexe rendent les parasites résistants.",
+   "source": {
+    "citation": "Birth D, Kao WC, Hunte C (2014) Structural analysis of atovaquone-inhibited cytochrome bc1 complex reveals the molecular basis of antimalarial drug action. Nat Commun 5:4029.",
+    "doi": "10.1038/ncomms5029",
+    "pmid": 24893593
+   }
+  },
+  "complex_iii_azoxystrobin_site": {
+   "statement": "Des structures cristallines du cytochrome bc1 bovin montrent le fongicide azoxystrobine fixé dans le site d'oxydation de l'ubiquinol (site Qo).",
+   "source": {
+    "citation": "Esser L, Quinn B, Li YF, Zhang M, Elberry M, Yu L, Yu CA, Xia D (2004) Crystallographic studies of quinol oxidation site inhibitors: a modified classification of inhibitors for the cytochrome bc1 complex. J Mol Biol 341:281–302.",
+    "doi": "10.1016/j.jmb.2004.05.065",
+    "pmid": 15312779
+   }
+  },
+  "complex_iii_bc1_role": {
+   "statement": "Le complexe cytochrome bc1 (complexe III) oxyde l'ubiquinol et réduit le cytochrome c ; par son cycle Q, il couple ce transfert d'électrons à la formation du gradient de protons qui entraîne la synthèse d'ATP.",
+   "source": {
+    "citation": "Crofts AR (2004) The cytochrome bc1 complex: function in the context of structure. Annu Rev Physiol 66:689–733.",
+    "doi": "10.1146/annurev.physiol.66.032102.150251",
+    "pmid": 14977419
+   }
+  },
   "complex_iii_presequence": {
    "statement": "La préséquence d'adressage mitochondrial de la protéine de Rieske (sous-unité 9) est logée entre les deux sous-unités centrales, du côté matrice du complexe bc1.",
    "source": {
     "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
     "doi": "10.1126/science.281.5373.64",
     "pmid": 9651245
+   }
+  },
+  "complex_iii_strobilurin_origin": {
+   "statement": "Les fongicides de la famille des strobilurines ont été mis au point à partir de la strobilurine A, un composé antifongique produit par un champignon qui pousse sur les pommes de pin.",
+   "source": {
+    "citation": "Sauter H, Steglich W, Anke T (1999) Strobilurins: evolution of a new class of active substances. Angew Chem Int Ed 38:1328–1349.",
+    "doi": "10.1002/(SICI)1521-3773(19990517)38:10<1328::AID-ANIE1328>3.0.CO;2-1",
+    "pmid": 29711574
+   }
+  },
+  "complex_iii_strobilurins": {
+   "statement": "Les strobilurines, inspirées de composés fongicides naturels et lancées pour la première fois en 1996, sont l'une des classes de fongicides agricoles les plus importantes ; elles comprennent l'azoxystrobine, le fongicide le plus vendu au monde en 2002.",
+   "source": {
+    "citation": "Bartlett DW, Clough JM, Godwin JR, Hall AA, Hamer M, Parr-Dobrzanski B (2002) The strobilurin fungicides. Pest Manag Sci 58:649–662.",
+    "doi": "10.1002/ps.520",
+    "pmid": 12146165
    }
   },
   "complex_iii_subunits": {
@@ -229,21 +294,21 @@
    "view": "side",
    "lod": 0,
    "title": "Deux moitiés identiques",
-   "text": "Le complexe III est une paire de moitiés identiques. Les {core-proteins} dépassent dans la matrice, le {cytochrome-b} traverse la membrane, et le {cytochrome-c1} et la {rieske} se trouvent du côté externe, là où le cytochrome c vient chercher des électrons."
+   "text": "Le complexe III est une paire de moitiés identiques. Les {core-proteins} dépassent dans la matrice, le {cytochrome-b} traverse la membrane, et le {cytochrome-c1} et la {rieske} se trouvent du côté externe, là où le cytochrome c vient chercher des électrons pour les porter au complexe IV."
   },
   {
    "id": "the-hemes",
    "view": "heme-slice",
    "lod": 0,
    "title": "Deux chemins pour deux électrons",
-   "text": "L'ubiquinol, produit par le complexe I, apporte deux électrons et les cède à deux endroits : l'un va au {fe-s} de la {rieske} puis à l'{heme-c1} ; l'autre descend par les deux {heme-b|hèmes b} jusqu'à une autre ubiquinone. Ce partage, le cycle Q, fait passer des protons en plus à travers la membrane."
+   "text": "L'ubiquinol, produit par le complexe I, apporte deux électrons et les cède à deux endroits : l'un va au {fe-s} de la {rieske} puis à l'{heme-c1} ; l'autre descend par les deux {heme-b|hèmes b} jusqu'à une autre ubiquinone. Ce partage, le cycle Q, fait passer des protons en plus à travers la membrane : chaque paire d'électrons ajoute ainsi davantage à la poussée qui fait tourner l'ATP synthase."
   },
   {
    "id": "the-ferry",
    "view": "from-below",
    "lod": 0,
    "title": "Attention à l'écart",
-   "text": "Vu depuis l'espace intermembranaire : à côté des têtes des deux {cytochrome-c1|cytochromes c1} se trouve la tête d'une {rieske}. Chaque protéine de Rieske est ancrée dans une moitié, mais sa tête travaille avec le site de l'ubiquinol de l'autre moitié : les deux moitiés travaillent ensemble.",
+   "text": "Vu depuis l'espace intermembranaire : à côté des têtes des deux {cytochrome-c1|cytochromes c1} se trouve la tête d'une {rieske}. Chaque protéine de Rieske est ancrée dans une moitié, mais sa tête travaille avec le site de l'ubiquinol de l'autre moitié : les deux moitiés travaillent ensemble. Ce site de l'ubiquinol est aussi la poche où se logent l'atovaquone, le médicament contre le paludisme, et les fongicides de la famille des strobilurines.",
    "predict": {
     "question": "Aucune position ne place le centre de Rieske assez près à la fois de l'ubiquinol et de l'hème c1 pour un passage rapide. Comment ses électrons franchissent-ils l'écart ?",
     "options": [

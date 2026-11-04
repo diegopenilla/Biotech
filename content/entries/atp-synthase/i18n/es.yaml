@@ -62,13 +62,13 @@ stats:
 tour:
   meet-the-motor:
     title: Un motor rotatorio en la membrana interna
-    text: Los protones que atraviesan la {subunit-a} hacen girar el {c-ring} y el {central-stalk} unido a él. El {peripheral-stalk} mantiene quieta la cabeza, así que el tallo, al girar, deforma las {beta} y las obliga a fabricar ATP.
+    text: 'Los protones que atraviesan la {subunit-a} hacen girar el {c-ring} y el {central-stalk} unido a él. El {peripheral-stalk} mantiene quieta la cabeza, así que el tallo, al girar, deforma las {beta} y las obliga a fabricar ATP. Esos protones los bombearon los complejos I, III y IV con la energía de tus alimentos: aquí es donde esa energía se convierte en ATP.'
   three-catalytic-sites:
     title: Tres sitios catalíticos, a 120° entre sí
-    text: 'Cortada por la cabeza y vista desde la matriz: tres {alpha} y tres {beta} se alternan alrededor de la {central-stalk|punta del tallo}. Cada giro de 120° lleva una β distinta a la forma que libera ATP, así que una vuelta completa produce 3 ATP.'
+    text: 'Cortada por la cabeza y vista desde la matriz: tres {alpha} y tres {beta} se alternan alrededor de la {central-stalk|punta del tallo}. Cada giro de 120° lleva una β distinta a la forma que libera ATP, así que una vuelta completa produce 3 ATP. Los protones nunca llegan a la cabeza: lo que fabrica el ATP es el giro del tallo.'
   count-the-ring:
     title: Cuenta las subunidades c
-    text: 'Corte por la membrana: cada subunidad del {c-ring} lleva un protón por vuelta, que le entrega la {subunit-a}.'
+    text: 'Corte por la membrana: cada subunidad del {c-ring} lleva un protón por vuelta, que le entrega la {subunit-a}. El tamaño del anillo fija cuántos protones cuesta cada ATP.'
     predict:
       question: Las mitocondrias de vaca tienen 8 subunidades c y producen 3 ATP por vuelta. ¿Cuántos protones cuesta cada ATP?
       options:
@@ -77,3 +77,13 @@ tour:
       - '3'
       - '8'
       reveal: 8 protones ÷ 3 ATP ≈ 2,7 por ATP, el coste más bajo que se conoce para el motor en sí (introducir el ADP y el fosfato cuesta aproximadamente uno más). E. coli (10) y los cloroplastos (14) pagan más. Cambia de organismo para comparar.
+why:
+  lead:
+    text: 'Casi todo el trabajo de tus células se paga con ATP: fabricar proteínas, bombear iones, mover los músculos, enviar señales nerviosas. La ATP sintasa fabrica casi todo ese ATP. Es la última parada del camino que parte de los alimentos y el oxígeno: los protones que la cadena bombea hacia fuera vuelven a través de ella y la hacen girar, y cada vuelta produce ATP.'
+  points:
+    where-it-goes:
+      text: En reposo, alrededor de una cuarta parte de tu ATP se usa para fabricar proteínas, y entre una quinta y una cuarta parte para bombear sodio y potasio a través de las membranas celulares. Los músculos en reposo solo gastan un pequeño porcentaje.
+    brain:
+      text: Pensar también consume ATP. Según las estimaciones para el cerebro de roedores, de la energía que se gasta en señales, cerca de la mitad va a los impulsos nerviosos y un tercio a recibirlos en la siguiente neurona.
+    tuberculosis:
+      text: La bedaquilina, un medicamento contra la tuberculosis resistente a otros fármacos, atasca el {c-ring} de la ATP sintasa del propio microbio y detiene el motor. Fue el primer fármaco aprobado para esa tuberculosis en 40 años.

@@ -9,7 +9,7 @@
  "id": "cytochrome-c",
  "number": 44,
  "title": "Cytochrome c",
- "subtitle": "The small protein that links complex III to complex IV",
+ "subtitle": "A small electron shuttle that can also tell a cell to self-destruct",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,31 @@
    "label": "Energy"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Near the end of the path from your food to the oxygen you breathe, electrons must cross a gap between complex III and complex IV. Cytochrome c carries them across, one per trip. It has a second job: in a cell that is badly damaged, it escapes from the mitochondria and helps start the cell's self-destruction.",
+   "facts": [
+    "cytochrome_c_two_jobs",
+    "cytochrome_c_apoptosis"
+   ]
+  },
+  "points": [
+   {
+    "id": "self-destruct",
+    "text": "Cells made without cytochrome c are harder to kill. They survive ultraviolet light and other stresses that make normal cells destroy themselves, though one death signal works on them even better than on normal cells.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   },
+   {
+    "id": "cannot-do-without",
+    "text": "Mouse embryos without cytochrome c die halfway through pregnancy. Cells taken from them grow in a dish only in conditions that make up for their broken chain.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Leaked out of the mitochondrion, the same protein helps tell a cell to self-destruct.",
   "fact": "cytochrome_c_apoptosis"
@@ -144,6 +168,22 @@
     "doi": "10.1016/S0092-8674(00)80085-9",
     "pmid": 8689682
    }
+  },
+  "cytochrome_c_knockout_mice": {
+   "statement": "Mouse embryos without cytochrome c die by mid-gestation; cells from them grow only in conditions that make up for their broken respiratory chain, and they resist apoptosis triggered by UV light, serum withdrawal or staurosporine, though they are more sensitive to TNFα.",
+   "source": {
+    "citation": "Li K, Li Y, Shelton JM, Richardson JA, Spencer E, Chen ZJ, Wang X, Williams RS (2000) Cytochrome c deficiency causes embryonic lethality and attenuates stress-induced apoptosis. Cell 101:389–399.",
+    "doi": "10.1016/S0092-8674(00)80849-1",
+    "pmid": 10830166
+   }
+  },
+  "cytochrome_c_two_jobs": {
+   "statement": "Cytochrome c is essential both for electron transport in mitochondria and for the intrinsic pathway of apoptosis, in which it is released from the mitochondria.",
+   "source": {
+    "citation": "Hüttemann M, Pecina P, Rainbolt M, Sanderson TH, Kagan VE, Samavati L, Doan JW, Lee I (2011) The multiple functions of cytochrome c and their regulation in life and death decisions of the mammalian cell: from respiration to apoptosis. Mitochondrion 11:369–381.",
+    "doi": "10.1016/j.mito.2011.01.010",
+    "pmid": 21296189
+   }
   }
  },
  "default_view": "front",
@@ -167,7 +207,7 @@
    "view": "front",
    "lod": 0,
    "title": "Small but essential",
-   "text": "Cytochrome c is tiny next to the complexes it links: one {protein} of 104 amino acids around one {heme}. It lives in the narrow space between the two mitochondrial membranes, outside the inner membrane where complexes III and IV sit.",
+   "text": "Cytochrome c is tiny next to the complexes it links: one {protein} of 104 amino acids around one {heme}. It lives in the narrow space between the two mitochondrial membranes, outside the inner membrane where complexes III and IV sit. It is the last carrier before oxygen.",
    "predict": {
     "question": "How does cytochrome c get electrons from complex III to complex IV?",
     "options": [
@@ -186,14 +226,14 @@
    "view": "heme-slice",
    "lod": 0,
    "title": "An iron held on both sides",
-   "text": "Sliced across the {heme}, seen edge-on: {his18} and {met80} hold its iron from either side, so oxygen cannot bind there as it does in hemoglobin. The iron just switches between Fe³⁺ and Fe²⁺, taking and giving back one electron."
+   "text": "Sliced across the {heme}, seen edge-on: {his18} and {met80} hold its iron from either side, so oxygen cannot bind there as it does in hemoglobin. Here the iron carries electrons, not oxygen: it just switches between Fe³⁺ and Fe²⁺, taking and giving back one electron."
   },
   {
    "id": "open-edge",
    "view": "top",
    "lod": 0,
    "title": "One edge open",
-   "text": "From above, one edge of the {heme} reaches the surface of the {protein}. Here cytochrome c touches its partners, and the electron jumps across."
+   "text": "From above, one edge of the {heme} reaches the surface of the {protein}. Here cytochrome c touches its partners, and the electron jumps across. Because it floats loose between the membranes instead of sitting in one, it can also leave: in a cell starting to self-destruct, cytochrome c spills out into the rest of the cell."
   }
  ]
 }

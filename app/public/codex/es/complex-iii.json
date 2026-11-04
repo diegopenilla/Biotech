@@ -9,7 +9,7 @@
  "id": "complex-iii",
  "number": 43,
  "title": "Complejo III",
- "subtitle": "El centro de la cadena: del ubiquinol al citocromo c",
+ "subtitle": "El centro de la cadena que lleva la energía de tus alimentos hasta el oxígeno",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energía"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "El complejo III es el punto medio del camino que va de tus alimentos al oxígeno que respiras. Los electrones de los alimentos llegan en el ubiquinol, un pequeño transportador que carga el complejo I y que se desplaza dentro de la membrana. El complejo III se los pasa al citocromo c, el transbordador hacia el complejo IV, y usa su energía para bombear más protones a través de la membrana.",
+   "facts": [
+    "complex_iii_bc1_role"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "La atovacuona, un medicamento contra la malaria, actúa atascando el complejo III del propio parásito de la malaria. Unos pocos cambios en ese complejo pueden hacer que el parásito resista el fármaco.",
+    "facts": [
+     "complex_iii_atovaquone"
+    ]
+   },
+   {
+    "id": "fungicides",
+    "text": "Algunos de los fungicidas agrícolas más importantes bloquean el complejo III. Se diseñaron a partir de un compuesto de un hongo que crece en las piñas de los pinos; uno de ellos, la azoxistrobina, llegó a ser el fungicida más vendido del mundo.",
+    "facts": [
+     "complex_iii_strobilurins",
+     "complex_iii_strobilurin_origin",
+     "complex_iii_azoxystrobin_site"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "El complejo III guarda la etiqueta de dirección recortada de una de sus propias proteínas, encajada entre sus proteínas centrales.",
   "fact": "complex_iii_presequence"
@@ -187,12 +212,52 @@
   }
  ],
  "facts": {
+  "complex_iii_atovaquone": {
+   "statement": "El antipalúdico atovacuona actúa inhibiendo el complejo citocromo bc1 mitocondrial del parásito de la malaria y se une a su sitio de oxidación del ubiquinol (sitio Qo); las mutaciones en el complejo hacen resistentes a los parásitos.",
+   "source": {
+    "citation": "Birth D, Kao WC, Hunte C (2014) Structural analysis of atovaquone-inhibited cytochrome bc1 complex reveals the molecular basis of antimalarial drug action. Nat Commun 5:4029.",
+    "doi": "10.1038/ncomms5029",
+    "pmid": 24893593
+   }
+  },
+  "complex_iii_azoxystrobin_site": {
+   "statement": "Las estructuras cristalinas del citocromo bc1 bovino muestran el fungicida azoxistrobina unido en el sitio de oxidación del ubiquinol (sitio Qo).",
+   "source": {
+    "citation": "Esser L, Quinn B, Li YF, Zhang M, Elberry M, Yu L, Yu CA, Xia D (2004) Crystallographic studies of quinol oxidation site inhibitors: a modified classification of inhibitors for the cytochrome bc1 complex. J Mol Biol 341:281–302.",
+    "doi": "10.1016/j.jmb.2004.05.065",
+    "pmid": 15312779
+   }
+  },
+  "complex_iii_bc1_role": {
+   "statement": "El complejo citocromo bc1 (complejo III) oxida el ubiquinol y reduce el citocromo c; mediante su ciclo Q acopla esta transferencia de electrones a la formación del gradiente de protones que impulsa la síntesis de ATP.",
+   "source": {
+    "citation": "Crofts AR (2004) The cytochrome bc1 complex: function in the context of structure. Annu Rev Physiol 66:689–733.",
+    "doi": "10.1146/annurev.physiol.66.032102.150251",
+    "pmid": 14977419
+   }
+  },
   "complex_iii_presequence": {
    "statement": "La presecuencia de direccionamiento mitocondrial de la proteína de Rieske (subunidad 9) queda alojada entre las dos subunidades centrales, en el lado de la matriz del complejo bc1.",
    "source": {
     "citation": "Iwata S, Lee JW, Okada K, Lee JK, Iwata M, Rasmussen B, Link TA, Ramaswamy S, Jap BK (1998) Complete structure of the 11-subunit bovine mitochondrial cytochrome bc1 complex. Science 281:64–71.",
     "doi": "10.1126/science.281.5373.64",
     "pmid": 9651245
+   }
+  },
+  "complex_iii_strobilurin_origin": {
+   "statement": "Los fungicidas de tipo estrobilurina se desarrollaron a partir de la estrobilurina A, un compuesto antifúngico producido por un hongo que crece en las piñas de los pinos.",
+   "source": {
+    "citation": "Sauter H, Steglich W, Anke T (1999) Strobilurins: evolution of a new class of active substances. Angew Chem Int Ed 38:1328–1349.",
+    "doi": "10.1002/(SICI)1521-3773(19990517)38:10<1328::AID-ANIE1328>3.0.CO;2-1",
+    "pmid": 29711574
+   }
+  },
+  "complex_iii_strobilurins": {
+   "statement": "Las estrobilurinas, inspiradas en compuestos fungicidas naturales y lanzadas por primera vez en 1996, son una de las clases más importantes de fungicidas agrícolas; entre ellas está la azoxistrobina, el fungicida más vendido del mundo en 2002.",
+   "source": {
+    "citation": "Bartlett DW, Clough JM, Godwin JR, Hall AA, Hamer M, Parr-Dobrzanski B (2002) The strobilurin fungicides. Pest Manag Sci 58:649–662.",
+    "doi": "10.1002/ps.520",
+    "pmid": 12146165
    }
   },
   "complex_iii_subunits": {
@@ -229,21 +294,21 @@
    "view": "side",
    "lod": 0,
    "title": "Dos mitades idénticas",
-   "text": "El complejo III es un par de mitades idénticas. Las {core-proteins} sobresalen hacia la matriz, el {cytochrome-b} atraviesa la membrana, y el {cytochrome-c1} y la {rieske} están en el lado externo, adonde llega el citocromo c a recoger electrones."
+   "text": "El complejo III es un par de mitades idénticas. Las {core-proteins} sobresalen hacia la matriz, el {cytochrome-b} atraviesa la membrana, y el {cytochrome-c1} y la {rieske} están en el lado externo, adonde llega el citocromo c a recoger electrones para llevarlos al complejo IV."
   },
   {
    "id": "the-hemes",
    "view": "heme-slice",
    "lod": 0,
    "title": "Dos caminos para dos electrones",
-   "text": "El ubiquinol, producido por el complejo I, trae dos electrones y los cede en dos sitios: uno va al {fe-s} de la {rieske} y de ahí al {heme-c1}; el otro baja por los dos {heme-b|hemos b} hasta otra ubiquinona. Este reparto, el ciclo Q, bombea protones extra a través de la membrana."
+   "text": "El ubiquinol, producido por el complejo I, trae dos electrones y los cede en dos sitios: uno va al {fe-s} de la {rieske} y de ahí al {heme-c1}; el otro baja por los dos {heme-b|hemos b} hasta otra ubiquinona. Este reparto, el ciclo Q, bombea protones extra a través de la membrana, así que cada par de electrones aporta más al empuje que mueve la ATP sintasa."
   },
   {
    "id": "the-ferry",
    "view": "from-below",
    "lod": 0,
    "title": "Cuidado con el hueco",
-   "text": "Visto desde el espacio intermembrana: junto a las cabezas de los dos {cytochrome-c1|citocromos c1} está la cabeza de una {rieske}. Cada proteína de Rieske está anclada en una mitad, pero su cabeza trabaja con el sitio del ubiquinol de la otra mitad: las dos mitades trabajan juntas.",
+   "text": "Visto desde el espacio intermembrana: junto a las cabezas de los dos {cytochrome-c1|citocromos c1} está la cabeza de una {rieske}. Cada proteína de Rieske está anclada en una mitad, pero su cabeza trabaja con el sitio del ubiquinol de la otra mitad: las dos mitades trabajan juntas. Ese sitio del ubiquinol es también el bolsillo donde se alojan la atovacuona, el fármaco contra la malaria, y los fungicidas de tipo estrobilurina.",
    "predict": {
     "question": "Ninguna posición deja el centro de Rieske lo bastante cerca a la vez del ubiquinol y del hemo c1 para un traspaso rápido. ¿Cómo cruzan sus electrones?",
     "options": [

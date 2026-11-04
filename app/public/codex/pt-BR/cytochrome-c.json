@@ -9,7 +9,7 @@
  "id": "cytochrome-c",
  "number": 44,
  "title": "Citocromo c",
- "subtitle": "A pequena proteína que liga o complexo III ao complexo IV",
+ "subtitle": "Um pequeno transportador de elétrons que também pode mandar uma célula se autodestruir",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,31 @@
    "label": "Energia"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Perto do fim do caminho que vai dos seus alimentos até o oxigênio que você respira, os elétrons precisam atravessar um vão entre o complexo III e o complexo IV. O citocromo c os leva de um lado ao outro, um por viagem. Ele tem um segundo trabalho: numa célula muito danificada, ele escapa das mitocôndrias e ajuda a iniciar a autodestruição da célula.",
+   "facts": [
+    "cytochrome_c_two_jobs",
+    "cytochrome_c_apoptosis"
+   ]
+  },
+  "points": [
+   {
+    "id": "self-destruct",
+    "text": "Células produzidas sem citocromo c são mais difíceis de matar. Elas sobrevivem à luz ultravioleta e a outros estresses que fazem células normais se autodestruírem, embora um sinal de morte funcione nelas até melhor do que em células normais.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   },
+   {
+    "id": "cannot-do-without",
+    "text": "Embriões de camundongo sem citocromo c morrem na metade da gestação. As células tiradas deles só crescem numa placa em condições que compensam a sua cadeia defeituosa.",
+    "facts": [
+     "cytochrome_c_knockout_mice"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Se escapa da mitocôndria, essa mesma proteína ajuda a mandar a célula se autodestruir.",
   "fact": "cytochrome_c_apoptosis"
@@ -144,6 +168,22 @@
     "doi": "10.1016/S0092-8674(00)80085-9",
     "pmid": 8689682
    }
+  },
+  "cytochrome_c_knockout_mice": {
+   "statement": "Embriões de camundongo sem citocromo c morrem até a metade da gestação; suas células só crescem em condições que compensam a cadeia respiratória defeituosa, e resistem à apoptose desencadeada por luz UV, retirada de soro ou estaurosporina, embora sejam mais sensíveis ao TNFα.",
+   "source": {
+    "citation": "Li K, Li Y, Shelton JM, Richardson JA, Spencer E, Chen ZJ, Wang X, Williams RS (2000) Cytochrome c deficiency causes embryonic lethality and attenuates stress-induced apoptosis. Cell 101:389–399.",
+    "doi": "10.1016/S0092-8674(00)80849-1",
+    "pmid": 10830166
+   }
+  },
+  "cytochrome_c_two_jobs": {
+   "statement": "O citocromo c é essencial tanto para o transporte de elétrons nas mitocôndrias quanto para a via intrínseca da apoptose, na qual é liberado das mitocôndrias.",
+   "source": {
+    "citation": "Hüttemann M, Pecina P, Rainbolt M, Sanderson TH, Kagan VE, Samavati L, Doan JW, Lee I (2011) The multiple functions of cytochrome c and their regulation in life and death decisions of the mammalian cell: from respiration to apoptosis. Mitochondrion 11:369–381.",
+    "doi": "10.1016/j.mito.2011.01.010",
+    "pmid": 21296189
+   }
   }
  },
  "default_view": "front",
@@ -167,7 +207,7 @@
    "view": "front",
    "lod": 0,
    "title": "Pequeno, mas essencial",
-   "text": "O citocromo c é minúsculo perto dos complexos que conecta: uma {protein} de 104 aminoácidos em volta de um {heme}. Ele vive no espaço estreito entre as duas membranas mitocondriais, fora da membrana interna onde ficam os complexos III e IV.",
+   "text": "O citocromo c é minúsculo perto dos complexos que conecta: uma {protein} de 104 aminoácidos em volta de um {heme}. Ele vive no espaço estreito entre as duas membranas mitocondriais, fora da membrana interna onde ficam os complexos III e IV. É o último transportador antes do oxigênio.",
    "predict": {
     "question": "Como o citocromo c leva elétrons do complexo III ao complexo IV?",
     "options": [
@@ -186,14 +226,14 @@
    "view": "heme-slice",
    "lod": 0,
    "title": "Um ferro preso dos dois lados",
-   "text": "Cortado através do {heme}, visto de lado: a {his18} e a {met80} seguram seu ferro dos dois lados, então o oxigênio não pode se ligar ali como faz na hemoglobina. O ferro apenas alterna entre Fe³⁺ e Fe²⁺, recebendo e devolvendo um elétron."
+   "text": "Cortado através do {heme}, visto de lado: a {his18} e a {met80} seguram seu ferro dos dois lados, então o oxigênio não pode se ligar ali como faz na hemoglobina. Aqui o ferro carrega elétrons, não oxigênio: ele apenas alterna entre Fe³⁺ e Fe²⁺, recebendo e devolvendo um elétron."
   },
   {
    "id": "open-edge",
    "view": "top",
    "lod": 0,
    "title": "Uma borda exposta",
-   "text": "Vista de cima, uma borda do {heme} chega à superfície da {protein}. É por aqui que o citocromo c toca seus parceiros, e o elétron salta de um para o outro."
+   "text": "Vista de cima, uma borda do {heme} chega à superfície da {protein}. É por aqui que o citocromo c toca seus parceiros, e o elétron salta de um para o outro. Como ele flutua solto entre as membranas, em vez de ficar preso numa delas, também pode sair: numa célula que começa a se autodestruir, o citocromo c se espalha pelo resto da célula."
   }
  ]
 }

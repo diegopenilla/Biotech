@@ -9,7 +9,7 @@
  "id": "complex-i",
  "number": 42,
  "title": "Complex I",
- "subtitle": "The entrance to the electron transport chain, where NADH unloads",
+ "subtitle": "Where the energy from your food enters the chain that ends at oxygen",
  "types": [
   {
    "id": "molecular-machine",
@@ -24,7 +24,32 @@
    "label": "Energy"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Your cells break down the food you eat and load its energy onto a carrier called NADH. Complex I is the first stop on the path from there to the oxygen you breathe: it takes electrons from NADH, passes them along, and uses their energy to pump protons across a membrane, the push that later drives ATP synthase.",
+   "facts": [
+    "complex_i_nadh_role",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "disease",
+    "text": "Faults in complex I are the most common single-enzyme cause of inherited mitochondrial disease. One changed DNA letter in ND4, a gene that children inherit from their mother, makes the optic nerve waste away.",
+    "facts": [
+     "complex_i_deficiency_common",
+     "complex_i_lhon"
+    ]
+   },
+   {
+    "id": "rotenone",
+    "text": "The pesticide rotenone blocks complex I. Rats given it steadily lose the brain cells that Parkinson's disease destroys and become slow and stiff, one reason scientists look at complex I in Parkinson's.",
+    "facts": [
+     "complex_i_rotenone"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Of its 45 subunits, the 14 that do the chemistry are shared with bacteria.",
   "fact": "complex_i_core_subunits"
@@ -189,6 +214,38 @@
     "pmid": 27509854
    }
   },
+  "complex_i_deficiency_common": {
+   "statement": "Complex I deficiency is the most common single-enzyme deficiency in patients with a mitochondrial disorder, and disease-causing mutations have been found in most of the 44 genes for its structural subunits; there is no cure yet.",
+   "source": {
+    "citation": "Rodenburg RJ (2016) Mitochondrial complex I-linked disease. Biochim Biophys Acta 1857:938–945.",
+    "doi": "10.1016/j.bbabio.2016.02.012",
+    "pmid": 26906428
+   }
+  },
+  "complex_i_lhon": {
+   "statement": "Leber's hereditary optic neuropathy, a maternally inherited disease in which the optic nerve degenerates, is associated with a single-base mutation in the mitochondrial gene for NADH dehydrogenase subunit 4 (ND4) of complex I.",
+   "source": {
+    "citation": "Wallace DC, Singh G, Lott MT, Hodge JA, Schurr TG, Lezza AM, Elsas LJ, Nikoskelainen EK (1988) Mitochondrial DNA mutation associated with Leber's hereditary optic neuropathy. Science 242:1427–1430.",
+    "doi": "10.1126/science.3201231",
+    "pmid": 3201231
+   }
+  },
+  "complex_i_nadh_role": {
+   "statement": "In mitochondria, complex I takes electrons from the NADH made by the breakdown of sugars (the citric acid cycle) and fats (β-oxidation), passes them to ubiquinone, and moves protons across the inner membrane, adding to the proton-motive force.",
+   "source": {
+    "citation": "Hirst J (2013) Mitochondrial complex I. Annu Rev Biochem 82:551–575.",
+    "doi": "10.1146/annurev-biochem-070511-103700",
+    "pmid": 23527692
+   }
+  },
+  "complex_i_rotenone": {
+   "statement": "Chronic, systemic inhibition of complex I by the pesticide rotenone makes rats lose nigrostriatal dopamine neurons and become slow and rigid, reproducing features of Parkinson's disease, in which a complex I defect has also been reported.",
+   "source": {
+    "citation": "Betarbet R, Sherer TB, MacKenzie G, Garcia-Osuna M, Panov AV, Greenamyre JT (2000) Chronic systemic pesticide exposure reproduces features of Parkinson's disease. Nat Neurosci 3:1301–1306.",
+    "doi": "10.1038/81834",
+    "pmid": 11100151
+   }
+  },
   "complex_i_subunits": {
    "value": 45,
    "unit": "count",
@@ -199,6 +256,14 @@
     "citation": "Zhu J, Vinothkumar KR, Hirst J (2016) Structure of mammalian respiratory complex I. Nature 536:354–358.",
     "doi": "10.1038/nature19095",
     "pmid": 27509854
+   }
+  },
+  "complex_iv_oxygen_to_water": {
+   "statement": "Cytochrome c oxidase (complex IV), found in all mitochondria, reduces O₂ to water and couples that reaction to pumping protons across the membrane, building the proton gradient that drives ATP synthase.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
    }
   }
  },
@@ -223,21 +288,21 @@
    "view": "l-slice",
    "lod": 0,
    "title": "An L in the membrane",
-   "text": "Complex I is the first stop of the electron transport chain. Sliced through the middle, its {membrane-arm} lies flat in the inner membrane and its {matrix-arm} rises into the matrix: together they make an L."
+   "text": "Complex I is the first stop of the electron transport chain, the path that takes energy from your food to the oxygen you breathe. Sliced through the middle, its {membrane-arm} lies flat in the inner membrane and its {matrix-arm} rises into the matrix: together they make an L. The upright arm handles the electrons; the flat one moves protons."
   },
   {
    "id": "where-nadh-enters",
    "view": "arm-slice",
    "lod": 0,
-   "title": "Where NADH unloads",
-   "text": "Sliced open: at the far tip of the {matrix-arm}, NADH hands two electrons to a {fmn|flavin (FMN)}. A chain of {fe-s} then passes them on one at a time, down the arm to ubiquinone, which waits where the two arms meet."
+   "title": "Where the food's energy comes in",
+   "text": "Sliced open: at the far tip of the {matrix-arm}, NADH, the carrier loaded with energy from your food, hands two electrons to a {fmn|flavin (FMN)}. A chain of {fe-s} then passes them on one at a time, down the arm to ubiquinone, which waits where the two arms meet and will carry them on to complex III."
   },
   {
    "id": "what-crosses",
    "view": "l-slice",
    "lod": 0,
    "title": "A long arm with a job",
-   "text": "The {membrane-arm} stretches far beyond the corner of the L, where the electrons stop.",
+   "text": "The {membrane-arm} stretches far beyond the corner of the L, where the electrons stop. That long arm is how complex I stores the electrons' energy in a form the rest of the mitochondrion can use.",
    "predict": {
     "question": "The electrons end their trip on ubiquinone, near the corner of the L. What crosses the membrane through the long membrane arm?",
     "options": [
@@ -256,7 +321,7 @@
    "view": "side",
    "lod": 0,
    "title": "A core of 14, plus extras",
-   "text": "The {matrix-arm}, the {membrane-arm} and {nd1} are the 14 core subunits: bacteria have them too, and they do all the chemistry. In mammals, 31 {accessory|accessory subunits} wrap around this core; the jobs of many are still being worked out."
+   "text": "The {matrix-arm}, the {membrane-arm} and {nd1} are the 14 core subunits: bacteria have them too, and they do all the chemistry. In mammals, 31 {accessory|accessory subunits} wrap around this core; the jobs of many are still being worked out. Faults in most of these subunits, core or extra, have been found to cause disease in people."
   }
  ]
 }

@@ -5,7 +5,7 @@ c_ring_subunits:
 rotation_step:
   statement: F1 dreht den zentralen Stiel in 120°-Schritten, einen pro hydrolysiertem ATP.
 rotation_rate:
-  statement: 'Gemessene Höchstgeschwindigkeiten: etwa 130 Umdrehungen/s für isoliertes F1 bei sättigender ATP-Konzentration (Yasuda 2001) und ein angepasstes Maximum von etwa 350 Umdrehungen/s für das vollständige FoF1-Enzym bei 37 °C (Ueno 2005). Beide sind Enzyme thermophiler Bacillus-Arten, gemessen mit angehefteten Kügelchen, nicht Motoren in Zellen.'
+  statement: Bei sättigender ATP-Konzentration dreht sich isoliertes F1 aus einem thermophilen Bacillus, angetrieben von ATP und beobachtet über ein an seinem Rotor befestigtes Kügelchen, mit etwa 130 Umdrehungen pro Sekunde; das ist kein in einer Zelle gemessener Motor.
 atp_turnover_per_day:
   statement: Ein Mensch verbraucht pro Tag etwa sein eigenes Körpergewicht an ATP; fast alles davon regeneriert die ATP-Synthase.
 human_hair_diameter:
@@ -190,3 +190,37 @@ myoglobin_knockout_mice:
   statement: 'Mäuse ohne Myoglobin haben blasse Herzen und Muskeln, pflanzen sich aber normal fort und sind normal belastbar: Myoglobin ist für ein Landsäugetier weder in Ruhe noch bei Belastung unverzichtbar.'
 myoglobin_rhabdomyolysis:
   statement: Wenn Skelettmuskulatur zerfällt (Rhabdomyolyse), gelangt Myoglobin ins Blut und kann ein akutes Nierenversagen verursachen.
+atp_synthase_atp_uses:
+  statement: Bei einem ruhenden Säugetier entfallen vom an die ATP-Synthese gekoppelten Sauerstoffverbrauch etwa 25–30 % auf die Proteinsynthese, 19–28 % auf die Na⁺,K⁺-ATPase, 4–8 % auf die Ca²⁺-ATPase und 2–8 % auf die Aktomyosin-ATPase des Muskels.
+atp_synthase_brain_signalling:
+  statement: Eine Energiebilanz für die graue Substanz des Nagetiergehirns sagt voraus, dass Aktionspotenziale etwa 47 % der Energie für die erregende Signalübertragung verbrauchen und die postsynaptischen Wirkungen von Glutamat etwa 34 %; die Signalübertragung verbraucht einen großen Teil der Energie des Gehirns.
+atp_synthase_bedaquiline:
+  statement: 'Bedaquilin, das erste seit 40 Jahren zugelassene Medikament gegen multiresistente Tuberkulose, hemmt gezielt die ATP-Synthase der Mykobakterien: Es bedeckt die Ionenbindestellen des c-Ring-Rotors und bringt das Enzym zum Stillstand.'
+complex_i_nadh_role:
+  statement: In Mitochondrien nimmt Komplex I Elektronen vom NADH auf, das beim Abbau von Zuckern (Citratzyklus) und Fetten (β-Oxidation) entsteht, gibt sie an Ubichinon weiter und transportiert Protonen über die innere Membran; so trägt er zur protonenmotorischen Kraft bei.
+complex_i_deficiency_common:
+  statement: Ein Mangel an Komplex I ist der häufigste Einzelenzymdefekt bei Patienten mit einer Mitochondrienerkrankung, und krankheitsauslösende Mutationen wurden in den meisten der 44 Gene für seine Struktur-Untereinheiten gefunden; eine Heilung gibt es noch nicht.
+complex_i_lhon:
+  statement: Die Lebersche hereditäre Optikusneuropathie, eine mütterlich vererbte Krankheit, bei der der Sehnerv degeneriert, ist mit einer Einzelbasenmutation im mitochondrialen Gen für die NADH-Dehydrogenase-Untereinheit 4 (ND4) von Komplex I verbunden.
+complex_i_rotenone:
+  statement: Eine chronische, systemische Hemmung von Komplex I durch das Pestizid Rotenon lässt Ratten nigrostriatale Dopamin-Neuronen verlieren und langsam und steif werden; das bildet Merkmale der Parkinson-Krankheit nach, bei der ebenfalls ein Komplex-I-Defekt beschrieben wurde.
+complex_iii_bc1_role:
+  statement: Der Cytochrom-bc1-Komplex (Komplex III) oxidiert Ubichinol und reduziert Cytochrom c; über seinen Q-Zyklus koppelt er diesen Elektronentransfer an den Aufbau des Protonengradienten, der die ATP-Synthese antreibt.
+complex_iii_atovaquone:
+  statement: Das Malariamittel Atovaquon wirkt, indem es den mitochondrialen Cytochrom-bc1-Komplex des Malariaerregers hemmt und an dessen Ubichinol-Oxidationsstelle (Qo-Stelle) bindet; Mutationen im Komplex machen die Erreger resistent.
+complex_iii_strobilurins:
+  statement: Die Strobilurine, angeregt von natürlichen pilzhemmenden Stoffen und 1996 erstmals auf den Markt gebracht, sind eine der wichtigsten Klassen landwirtschaftlicher Fungizide; zu ihnen gehört Azoxystrobin, 2002 das meistverkaufte Fungizid der Welt.
+complex_iii_strobilurin_origin:
+  statement: Die Strobilurin-Fungizide wurden aus Strobilurin A entwickelt, einem pilzhemmenden Stoff, den ein auf Kiefernzapfen wachsender Pilz bildet.
+complex_iii_azoxystrobin_site:
+  statement: Kristallstrukturen des Cytochrom-bc1-Komplexes aus dem Rind zeigen das Fungizid Azoxystrobin gebunden in der Ubichinol-Oxidationsstelle (Qo-Stelle).
+cytochrome_c_two_jobs:
+  statement: Cytochrom c ist sowohl für den Elektronentransport in den Mitochondrien als auch für den intrinsischen Weg der Apoptose unverzichtbar, bei dem es aus den Mitochondrien freigesetzt wird.
+cytochrome_c_knockout_mice:
+  statement: Mausembryonen ohne Cytochrom c sterben bis zur Mitte der Trächtigkeit; ihre Zellen wachsen nur unter Bedingungen, die die defekte Atmungskette ausgleichen, und widerstehen einer Apoptose durch UV-Licht, Serumentzug oder Staurosporin, sind aber empfindlicher gegenüber TNFα.
+complex_iv_oxygen_to_water:
+  statement: Die Cytochrom-c-Oxidase (Komplex IV), die in allen Mitochondrien vorkommt, reduziert O₂ zu Wasser und koppelt diese Reaktion an das Pumpen von Protonen über die Membran; so baut sie den Protonengradienten auf, der die ATP-Synthase antreibt.
+complex_iv_mitochondrial_oxygen:
+  statement: Etwa 90 % des Sauerstoffverbrauchs eines ruhenden Säugetiers entfallen auf die Mitochondrien; davon sind etwa 80 % an die ATP-Synthese gekoppelt und etwa 20 % durch das mitochondriale Protonenleck entkoppelt.
+complex_iv_gases:
+  statement: Kohlenmonoxid, Stickstoffmonoxid, Cyanwasserstoff und Schwefelwasserstoff hemmen alle den Sauerstoffverbrauch der Cytochrom-Oxidase, was einen großen Teil ihrer Giftigkeit erklärt, wenn sie in den Körper gelangen; ob das körpereigene Stickstoffmonoxid sie im normalen Leben hemmt, ist umstritten, doch einiges spricht dafür.

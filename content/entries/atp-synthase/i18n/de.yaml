@@ -62,13 +62,13 @@ stats:
 tour:
   meet-the-motor:
     title: Ein Rotationsmotor in der inneren Membran
-    text: Protonen, die durch die {subunit-a} strömen, drehen den {c-ring} und den daran befestigten {central-stalk|zentralen Stiel}. Der {peripheral-stalk|periphere Stiel} hält den Kopf fest, sodass der sich drehende Stiel die {beta} verformt und sie dazu bringt, ATP herzustellen.
+    text: 'Protonen, die durch die {subunit-a} strömen, drehen den {c-ring} und den daran befestigten {central-stalk|zentralen Stiel}. Der {peripheral-stalk|periphere Stiel} hält den Kopf fest, sodass der sich drehende Stiel die {beta} verformt und sie dazu bringt, ATP herzustellen. Die Protonen haben die Komplexe I, III und IV mit der Energie aus deiner Nahrung hinausgepumpt: Hier wird diese Energie zu ATP.'
   three-catalytic-sites:
     title: Drei katalytische Zentren, je 120° versetzt
-    text: 'Durch den Kopf geschnitten und von der Matrix aus gesehen: Drei {alpha} und drei {beta} wechseln sich um die {central-stalk|Spitze des Stiels} ab. Jede 120°-Drehung bringt eine andere β-Untereinheit in die Form, die ATP freisetzt; eine volle Umdrehung liefert also 3 ATP.'
+    text: 'Durch den Kopf geschnitten und von der Matrix aus gesehen: Drei {alpha} und drei {beta} wechseln sich um die {central-stalk|Spitze des Stiels} ab. Jede 120°-Drehung bringt eine andere β-Untereinheit in die Form, die ATP freisetzt; eine volle Umdrehung liefert also 3 ATP. Die Protonen erreichen den Kopf nie: Das ATP entsteht durch die Drehung des Stiels.'
   count-the-ring:
     title: Zähle die c-Untereinheiten
-    text: 'Schnitt durch die Membran: Jede Untereinheit des {c-ring|c-Rings} trägt pro Umdrehung ein Proton, das ihr die {subunit-a} übergibt.'
+    text: 'Schnitt durch die Membran: Jede Untereinheit des {c-ring|c-Rings} trägt pro Umdrehung ein Proton, das ihr die {subunit-a} übergibt. Die Größe des Rings bestimmt, wie viele Protonen jedes ATP kostet.'
     predict:
       question: Mitochondrien vom Rind haben 8 c-Untereinheiten und stellen pro Umdrehung 3 ATP her. Wie viele Protonen kostet jedes ATP?
       options:
@@ -77,3 +77,13 @@ tour:
       - '3'
       - '8'
       reveal: 8 Protonen ÷ 3 ATP ≈ 2,7 pro ATP, die niedrigsten bekannten Kosten für den Motor selbst (ADP und Phosphat hineinzubringen kostet etwa ein weiteres). E. coli (10) und Chloroplasten (14) zahlen mehr. Wechsle den Organismus, um zu vergleichen.
+why:
+  lead:
+    text: 'Fast alle Arbeit deiner Zellen wird mit ATP bezahlt: Proteine bauen, Ionen pumpen, Muskeln bewegen, Nervensignale senden. Die ATP-Synthase stellt fast das ganze ATP her. Sie ist die letzte Station auf dem Weg, der bei Nahrung und Sauerstoff beginnt: Protonen, die die Kette hinausgepumpt hat, strömen durch sie zurück und drehen sie, und jede Umdrehung liefert ATP.'
+  points:
+    where-it-goes:
+      text: In Ruhe fließt etwa ein Viertel deines ATP in den Bau von Proteinen und ein Fünftel bis ein Viertel in das Pumpen von Natrium und Kalium durch die Zellmembranen. Ruhende Muskeln verbrauchen nur wenige Prozent.
+    brain:
+      text: Auch Denken kostet ATP. Schätzungen für Nagetiergehirne zufolge geht von der Energie, die für Signale anfällt, etwa die Hälfte in Nervenimpulse und ein Drittel in ihren Empfang an der nächsten Nervenzelle.
+    tuberculosis:
+      text: Bedaquilin, ein Medikament gegen Tuberkulose, die anderen Mitteln widersteht, verstopft den {c-ring} der ATP-Synthase des Erregers selbst und bringt den Motor zum Stehen. Es war das erste Medikament seit 40 Jahren, das für solche Tuberkulose zugelassen wurde.

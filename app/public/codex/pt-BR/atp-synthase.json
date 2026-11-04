@@ -24,7 +24,40 @@
    "label": "Energia"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quase todo o trabalho das suas células é pago com ATP: fabricar proteínas, bombear íons, mover os músculos, enviar sinais nervosos. A ATP sintase produz quase todo esse ATP. Ela é a última parada do caminho que começa nos alimentos e no oxigênio: os prótons que a cadeia bombeia para fora voltam através dela e a fazem girar, e cada volta produz ATP.",
+   "facts": [
+    "atp_synthase_atp_uses",
+    "atp_synthase_brain_signalling",
+    "atp_turnover_per_day",
+    "complex_iv_oxygen_to_water"
+   ]
+  },
+  "points": [
+   {
+    "id": "where-it-goes",
+    "text": "Em repouso, cerca de um quarto do seu ATP vai para a fabricação de proteínas, e de um quinto a um quarto para bombear sódio e potássio através das membranas das células. Os músculos em repouso gastam só uma pequena porcentagem.",
+    "facts": [
+     "atp_synthase_atp_uses"
+    ]
+   },
+   {
+    "id": "brain",
+    "text": "Pensar também gasta ATP. Estimativas para o cérebro de roedores indicam que, da energia gasta com sinais, cerca de metade vai para os impulsos nervosos e um terço para recebê-los no neurônio seguinte.",
+    "facts": [
+     "atp_synthase_brain_signalling"
+    ]
+   },
+   {
+    "id": "tuberculosis",
+    "text": "A bedaquilina, um remédio contra a tuberculose resistente a outros medicamentos, entope o {c-ring} da ATP sintase do próprio micróbio e trava o motor. Foi o primeiro medicamento aprovado para essa tuberculose em 40 anos.",
+    "facts": [
+     "atp_synthase_bedaquiline"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Juntas, as suas ATP sintases produzem por dia uma quantidade de ATP próxima do seu peso corporal.",
   "fact": "atp_turnover_per_day"
@@ -240,11 +273,36 @@
   }
  ],
  "facts": {
+  "atp_synthase_atp_uses": {
+   "statement": "Num mamífero em repouso, do consumo de oxigênio acoplado à síntese de ATP, cerca de 25–30% paga a síntese de proteínas, 19–28% a Na⁺,K⁺-ATPase, 4–8% a Ca²⁺-ATPase e 2–8% a ATPase de actomiosina do músculo.",
+   "source": {
+    "citation": "Rolfe DF, Brown GC (1997) Cellular energy utilization and molecular origin of standard metabolic rate in mammals. Physiol Rev 77:731–758.",
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "pmid": 9234964
+   }
+  },
+  "atp_synthase_bedaquiline": {
+   "statement": "A bedaquilina, o primeiro medicamento em 40 anos aprovado para tratar a tuberculose multirresistente, inibe especificamente a ATP sintase das micobactérias: cobre os sítios de ligação de íons do rotor do anel c e trava a enzima.",
+   "source": {
+    "citation": "Preiss L, Langer JD, Yildiz Ö, Eckhardt-Strelau L, Guillemont JE, Koul A, Meier T (2015) Structure of the mycobacterial ATP synthase Fo rotor ring in complex with the anti-TB drug bedaquiline. Sci Adv 1:e1500106.",
+    "doi": "10.1126/sciadv.1500106",
+    "pmid": 26601184
+   }
+  },
+  "atp_synthase_brain_signalling": {
+   "statement": "Um balanço energético da substância cinzenta do cérebro de roedores prevê que os potenciais de ação usam cerca de 47% da energia gasta na sinalização excitatória e os efeitos pós-sinápticos do glutamato cerca de 34%; a sinalização consome uma grande parte da energia do cérebro.",
+   "source": {
+    "citation": "Attwell D, Laughlin SB (2001) An energy budget for signaling in the grey matter of the brain. J Cereb Blood Flow Metab 21:1133–1145.",
+    "doi": "10.1097/00004647-200110000-00001",
+    "pmid": 11598490
+   }
+  },
   "atp_turnover_per_day": {
    "statement": "Uma pessoa usa por dia cerca do próprio peso corporal em ATP; quase todo ele é regenerado pela ATP sintase.",
    "source": {
     "citation": "Dimroth P, von Ballmoos C, Meier T (2006) Catalytic and mechanical cycles in F-ATP synthases. EMBO Rep 7:276–282.",
-    "doi": "10.1038/sj.embor.7400646"
+    "doi": "10.1038/sj.embor.7400646",
+    "pmid": 16607397
    }
   },
   "c_ring_subunits": {
@@ -275,6 +333,14 @@
     }
    }
   },
+  "complex_iv_oxygen_to_water": {
+   "statement": "A citocromo c oxidase (complexo IV), presente em todas as mitocôndrias, reduz o O₂ a água e acopla essa reação ao bombeamento de prótons através da membrana, formando o gradiente de prótons que impulsiona a ATP sintase.",
+   "source": {
+    "citation": "Wikström M, Krab K, Sharma V (2018) Oxygen activation and energy conservation by cytochrome c oxidase. Chem Rev 118:2469–2490.",
+    "doi": "10.1021/acs.chemrev.7b00664",
+    "pmid": 29350917
+   }
+  },
   "f1_diameter": {
    "value": 110,
    "unit": "angstrom",
@@ -287,16 +353,13 @@
    }
   },
   "rotation_rate": {
-   "range": [
-    130,
-    350
-   ],
+   "value": 130,
    "unit": "rotations per second",
-   "statement": "Velocidades máximas medidas: cerca de 130 voltas/s para o F1 isolado com ATP saturante (Yasuda 2001) e um máximo ajustado de cerca de 350 voltas/s para a enzima FoF1 completa a 37 °C (Ueno 2005). Ambas são enzimas de Bacillus termofílicos medidas com microesferas presas, não motores dentro de células.",
+   "statement": "Com ATP saturante, o F1 isolado de um Bacillus termofílico, movido por ATP e observado por meio de uma microesfera presa ao seu rotor, gira a cerca de 130 rotações por segundo; não é um motor medido dentro de uma célula.",
    "source": {
-    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904; Ueno H, Suzuki T, Kinosita K Jr, Yoshida M (2005) ATP-driven stepwise rotation of FoF1-ATP synthase. PNAS 102:1333–1338.",
+    "citation": "Yasuda R, Noji H, Yoshida M, Kinosita K Jr, Itoh H (2001) Resolution of distinct rotational substeps by submillisecond kinetic analysis of F1-ATPase. Nature 410:898–904.",
     "doi": "10.1038/35073513",
-    "pmid": 15668386
+    "pmid": 11309608
    }
   }
  },
@@ -321,21 +384,21 @@
    "view": "side",
    "lod": 0,
    "title": "Um motor rotativo na membrana interna",
-   "text": "Os prótons que atravessam a {subunit-a} fazem girar o {c-ring} e a {central-stalk} presa a ele. A {peripheral-stalk} mantém a cabeça parada; assim, a haste que gira deforma as {beta} e as faz produzir ATP."
+   "text": "Os prótons que atravessam a {subunit-a} fazem girar o {c-ring} e a {central-stalk} presa a ele. A {peripheral-stalk} mantém a cabeça parada; assim, a haste que gira deforma as {beta} e as faz produzir ATP. Esses prótons foram bombeados pelos complexos I, III e IV com a energia dos seus alimentos: é aqui que essa energia vira ATP."
   },
   {
    "id": "three-catalytic-sites",
    "view": "f1-slice",
    "lod": 0,
    "title": "Três sítios catalíticos, a 120° um do outro",
-   "text": "Cortada pela cabeça e vista a partir da matriz: três {alpha} e três {beta} se alternam ao redor da {central-stalk|ponta da haste}. Cada giro de 120° leva uma β diferente à forma que libera ATP; assim, uma volta completa produz 3 ATP."
+   "text": "Cortada pela cabeça e vista a partir da matriz: três {alpha} e três {beta} se alternam ao redor da {central-stalk|ponta da haste}. Cada giro de 120° leva uma β diferente à forma que libera ATP; assim, uma volta completa produz 3 ATP. Os prótons nunca chegam à cabeça: o que produz o ATP é o giro da haste."
   },
   {
    "id": "count-the-ring",
    "view": "membrane-slice",
    "lod": 0,
    "title": "Conte as subunidades c",
-   "text": "Corte pela membrana: cada subunidade do {c-ring} carrega um próton por volta, entregue pela {subunit-a}.",
+   "text": "Corte pela membrana: cada subunidade do {c-ring} carrega um próton por volta, entregue pela {subunit-a}. O tamanho do anel define quantos prótons custa cada ATP.",
    "predict": {
     "question": "As mitocôndrias de vaca têm 8 subunidades c e produzem 3 ATP por volta. Quantos prótons custa cada ATP?",
     "options": [

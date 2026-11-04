@@ -3,7 +3,30 @@
 
 id: cytochrome-c
 title: "Cytochrome c"
-subtitle: "The small protein that links complex III to complex IV"
+subtitle: "A small electron shuttle that can also tell a cell to self-destruct"
+why:
+  lead:
+    text: >-
+      Near the end of the path from your food to the oxygen you breathe,
+      electrons must cross a gap between complex III and complex IV.
+      Cytochrome c carries them across, one per trip. It has a second job: in
+      a cell that is badly damaged, it escapes from the mitochondria and helps
+      start the cell's self-destruction.
+    facts: [cytochrome_c_two_jobs, cytochrome_c_apoptosis]
+  points:
+    - id: self-destruct
+      text: >-
+        Cells made without cytochrome c are harder to kill. They survive
+        ultraviolet light and other stresses that make normal cells destroy
+        themselves, though one death signal works on them even better than on
+        normal cells.
+      facts: [cytochrome_c_knockout_mice]
+    - id: cannot-do-without
+      text: >-
+        Mouse embryos without cytochrome c die halfway through pregnancy.
+        Cells taken from them grow in a dish only in conditions that make up
+        for their broken chain.
+      facts: [cytochrome_c_knockout_mice]
 types: [transport, energy]
 wonder:
   text: "Leaked out of the mitochondrion, the same protein helps tell a cell to self-destruct."
@@ -37,7 +60,7 @@ tour:
       Cytochrome c is tiny next to the complexes it links: one {protein} of
       104 amino acids around one {heme}. It lives in the narrow space between
       the two mitochondrial membranes, outside the inner membrane where
-      complexes III and IV sit.
+      complexes III and IV sit. It is the last carrier before oxygen.
     predict:
       question: "How does cytochrome c get electrons from complex III to complex IV?"
       options: ["Through a protein wire joining the two complexes", "By moving between them, one electron per trip", "By passing them through the membrane lipids", "By turning them into ATP"]
@@ -53,8 +76,8 @@ tour:
     text: >-
       Sliced across the {heme}, seen edge-on: {his18} and {met80} hold its
       iron from either side, so oxygen cannot bind there as it does in
-      hemoglobin. The iron just switches between Fe³⁺ and Fe²⁺, taking and
-      giving back one electron.
+      hemoglobin. Here the iron carries electrons, not oxygen: it just
+      switches between Fe³⁺ and Fe²⁺, taking and giving back one electron.
   - id: open-edge
     view: top
     lod: 0
@@ -62,4 +85,6 @@ tour:
     text: >-
       From above, one edge of the {heme} reaches the surface of the
       {protein}. Here cytochrome c touches its partners, and the electron
-      jumps across.
+      jumps across. Because it floats loose between the membranes instead of
+      sitting in one, it can also leave: in a cell starting to self-destruct,
+      cytochrome c spills out into the rest of the cell.

@@ -1,5 +1,5 @@
 title: Cytochrome c
-subtitle: La petite protéine qui relie le complexe III au complexe IV
+subtitle: Une petite navette à électrons qui peut aussi ordonner à une cellule de s'autodétruire
 habitat: Espace intermembranaire des mitochondries
 wonder:
   text: Échappée de la mitochondrie, cette même protéine aide à ordonner à la cellule de s'autodétruire.
@@ -38,7 +38,7 @@ stats:
 tour:
   small-ferry:
     title: Petit mais essentiel
-    text: 'Le cytochrome c est minuscule à côté des complexes qu''il relie : une {protein} de 104 acides aminés autour d''un {heme}. Il vit dans l''étroit espace entre les deux membranes mitochondriales, à l''extérieur de la membrane interne où se trouvent les complexes III et IV.'
+    text: 'Le cytochrome c est minuscule à côté des complexes qu''il relie : une {protein} de 104 acides aminés autour d''un {heme}. Il vit dans l''étroit espace entre les deux membranes mitochondriales, à l''extérieur de la membrane interne où se trouvent les complexes III et IV. C''est le dernier transporteur avant l''oxygène.'
     predict:
       question: Comment le cytochrome c transporte-t-il des électrons du complexe III au complexe IV ?
       options:
@@ -49,7 +49,15 @@ tour:
       reveal: 'Il se déplace. Le cytochrome c s''arrime au complexe III pour prendre un électron, se détache, puis s''arrime au complexe IV pour le lui remettre. Un trajet, un électron : réduire une seule molécule d''O₂ en eau demande quatre trajets.'
   holding-the-iron:
     title: Un fer tenu des deux côtés
-    text: 'Coupé à travers l''{heme}, vu par la tranche : l''{his18} et la {met80} tiennent son fer de chaque côté, si bien que l''oxygène ne peut pas s''y fixer comme dans l''hémoglobine. Le fer passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron.'
+    text: 'Coupé à travers l''{heme}, vu par la tranche : l''{his18} et la {met80} tiennent son fer de chaque côté, si bien que l''oxygène ne peut pas s''y fixer comme dans l''hémoglobine. Ici, le fer transporte des électrons, pas de l''oxygène : il passe simplement de Fe³⁺ à Fe²⁺ et inversement, en prenant puis en rendant un électron.'
   open-edge:
     title: Un bord à découvert
-    text: Vu de dessus, un bord de l'{heme} affleure à la surface de la {protein}. C'est là que le cytochrome c touche ses partenaires, et que l'électron saute de l'un à l'autre.
+    text: 'Vu de dessus, un bord de l''{heme} affleure à la surface de la {protein}. C''est là que le cytochrome c touche ses partenaires, et que l''électron saute de l''un à l''autre. Comme il flotte librement entre les membranes au lieu d''être pris dans l''une d''elles, il peut aussi partir : dans une cellule qui commence à s''autodétruire, le cytochrome c se répand dans le reste de la cellule.'
+why:
+  lead:
+    text: 'Vers la fin du chemin qui va de vos aliments à l''oxygène que vous respirez, les électrons doivent franchir un espace entre le complexe III et le complexe IV. Le cytochrome c les fait traverser, un par voyage. Il a un second rôle : dans une cellule gravement endommagée, il s''échappe des mitochondries et aide à déclencher l''autodestruction de la cellule.'
+  points:
+    self-destruct:
+      text: Des cellules fabriquées sans cytochrome c sont plus difficiles à tuer. Elles survivent aux ultraviolets et à d'autres agressions qui poussent les cellules normales à s'autodétruire, même si un signal de mort agit sur elles encore mieux que sur des cellules normales.
+    cannot-do-without:
+      text: Des embryons de souris sans cytochrome c meurent à mi-gestation. Les cellules prélevées sur eux ne poussent en boîte que dans des conditions qui compensent leur chaîne en panne.

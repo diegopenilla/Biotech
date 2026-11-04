@@ -1,5 +1,5 @@
 title: Komplex IV
-subtitle: Das Ende der Kette, wo der Sauerstoff verbraucht wird, den du einatmest
+subtitle: Wo der Sauerstoff, den du einatmest, endlich verbraucht und zu Wasser wird
 habitat: Innere Mitochondrienmembran
 wonder:
   text: Jedes O₂ wird zwischen einem Eisen- und einem Kupferatom gespalten, die weniger als einen halben Nanometer voneinander entfernt sind.
@@ -55,13 +55,13 @@ stats:
 tour:
   the-last-stop:
     title: Die letzte Station
-    text: Komplex IV beendet die Kette. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}.
+    text: 'Komplex IV beendet die Kette: Hier wird der Sauerstoff verbraucht, den du einatmest. Cytochrom c dockt an {subunit-ii} an, auf der Außenseite der Membran, und gibt ein Elektron an das {cu-a|Kupferpaar CuA} ab. {subunit-i}, der Kern, durchspannt die Membran, umgeben von {subunit-iii} und den {small-subunits|kleinen Untereinheiten}.'
   metal-relay:
     title: Eine Staffel aus Metallen
-    text: 'Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen.'
+    text: 'Durch Untereinheit I geschnitten: Von {cu-a|CuA} geht jedes Elektron zu {heme-a}, dann zu dem Paar aus {heme-a3} und {cu-b}. Dieses Paar, tief in der Membran, ist die Stelle, an der O₂ bindet. Jedes O₂ braucht insgesamt vier Elektronen, die einzeln nacheinander eintreffen, und Eisen und Kupfer halten es zwischen sich fest, bis es ganz zu Wasser geworden ist. Cyanid und Kohlenmonoxid binden an genau dieses Paar und blockieren es so.'
   what-oxygen-becomes:
     title: Was wird aus dem Sauerstoff?
-    text: 'Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen.'
+    text: 'Quer durch die Membran geschnitten und von der Matrix aus gesehen: {subunit-i} liegt in der Mitte, {subunit-iii} daneben. Auf dieser Seite nimmt Komplex IV Protonen (H⁺) auf, einige für seine Chemie und einige, um sie auf die andere Seite zu pumpen, was den Schub verstärkt, der die ATP-Synthase antreibt.'
     predict:
       question: An der Häm-a3–CuB-Stelle erhält ein O₂-Molekül vier Elektronen. Was wird daraus?
       options:
@@ -70,3 +70,13 @@ tour:
       - ATP
       - Es verbrennt zu Wärme
       reveal: 'Zwei Wassermoleküle: O₂ + 4 Elektronen + 4 H⁺ → 2 H₂O. Der Sauerstoff wird nicht verbrannt, und aus ihm stammt auch nicht das CO₂, das du ausatmest: Dieses CO₂ entsteht früher aus der Nahrung, vor allem im Citratzyklus. Ohne O₂ am Ende staut sich die ganze Kette und kommt zum Stillstand.'
+why:
+  lead:
+    text: Der Sauerstoff, den du einatmest, beendet hier seine Reise. Hämoglobin trägt ihn in deinem Blut, und Myoglobin reicht ihn in deinen Muskeln weiter. In den Mitochondrien verbindet Komplex IV ihn mit den Elektronen aus deiner Nahrung zu Wasser und pumpt mit der frei werdenden Energie Protonen für die ATP-Synthase.
+  points:
+    oxygen-budget:
+      text: Etwa 90 % des Sauerstoffs, den ein ruhendes Säugetier aufnimmt, werden in den Mitochondrien verbraucht. Vier Fünftel davon dienen der ATP-Herstellung; der Rest geht verloren, weil Protonen durch die Membran zurücksickern.
+    poisons:
+      text: Cyanid, Kohlenmonoxid und Schwefelwasserstoff hindern Komplex IV alle daran, Sauerstoff zu verwenden. Diese Blockade erklärt zu einem großen Teil, warum es so gefährlich ist, diese Gase einzuatmen.
+    own-gas:
+      text: Dein Körper stellt kleine Mengen eines dieser Gase, Stickstoffmonoxid, als Signal her. Ob es Komplex IV im Alltag bremst, ist noch umstritten, auch wenn einiges dafür spricht.
