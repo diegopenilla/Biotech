@@ -4,8 +4,10 @@ and meta.json, all driven by content/entries/<entry>/recipe.yaml.
 Outputs to app/public/packs/<entry>/<variant>/:
     l0.spk       all heavy atoms (ProtOr united-atom radii; element radii otherwise)
     l1.spk       one bead per residue (centroid, volume-matched radius)
+    trace.bin    per polymer residue: guide atoms + deposited secondary structure (annotate.py)
+    chan.bin     per atom: element and residue class (annotate.py)
     ink/*.svg    vector studies for each view and orbit angle
-    meta.json    roles, parts (with label anchors), chains, views, measures, provenance
+    meta.json    roles, parts (with label anchors), chains (with units), views, measures, provenance
 """
 
 from __future__ import annotations
@@ -20,14 +22,15 @@ from pathlib import Path
 import biotite.structure as struc
 import biotite.structure.info as info
 import biotite.structure.io.pdbx as pdbx
+import biotite.structure.transform as struc_transform
 import numpy as np
 from scipy.spatial import cKDTree
 
-from . import ink
+from . import annotate, ink
 from .content import APP_PUBLIC, PART_OWN_KEYS, SOURCES, ContentError, palette, palette_colors, recipe
 from .frames import canonical_frame
 from .measures import generic, recipe_measures
-from .spk import FLAG_BURIED, FLAG_HETERO, FLAG_INTERFACE, SpherePack
+from .spk import FLAG_BURIED, FLAG_BURIED_UNIT, FLAG_HETERO, FLAG_INTERFACE, SpherePack
 from .views import resolve
 
 OUT = APP_PUBLIC / "packs"
@@ -72,6 +75,17 @@ def _clean(s) -> str:
     return str(s).strip().strip("'\"").strip()
 
 
+def primary_citation_ids(cit) -> dict:
+    """The structure paper's DOI and PubMed id (None when the mmCIF has "?"), never invented."""
+    def first(col: str):
+        if col not in cit:
+            return None
+        v = cit[col].as_array()[0]  # the primary citation is the first row, as for its title
+        return None if v is None or v is False or _clean(v) in ("", "?", ".") else _clean(v)
+    pmid = first("pdbx_database_id_PubMed")
+    return {"doi": first("pdbx_database_id_DOI"), "pmid": int(pmid) if pmid else None}
+
+
 def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     ent = block["entity"]
     ent_desc = dict(zip(ent["id"].as_array(), ent["pdbx_description"].as_array()))
@@ -104,6 +118,11 @@ def chains_from_block(block, rec, lineage: str) -> dict[str, Chain]:
     return chains
 
 
+# For elements biotite's single-atom table lacks (Hg, Cd, Ag, V, Cr, lanthanides, ...): the value
+# it gives the neighbouring transition metals (Cu, Co, Ni). A drawing radius, not a measurement.
+FALLBACK_VDW_RADIUS = 2.0
+
+
 def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
     radii = np.empty(atoms.array_length(), dtype=np.float32)
     for i, (res, name, element) in enumerate(zip(atoms.res_name, atoms.atom_name, atoms.element)):
@@ -111,7 +130,11 @@ def atom_radii(atoms: struc.AtomArray) -> np.ndarray:
             r = info.vdw_radius_protor(res, name)
         except KeyError:  # nucleotides, ions and atoms ProtOr has no class for
             r = None
-        radii[i] = r if r is not None else info.vdw_radius_single(element)
+        except ValueError:  # a heavy atom whose name reads as a hydrogen's (mercury "HG")
+            r = None
+        if r is None:
+            r = info.vdw_radius_single(element)
+        radii[i] = r if r is not None else FALLBACK_VDW_RADIUS
     return radii
 
 
@@ -130,8 +153,34 @@ def read_atoms(cif: pdbx.CIFFile, var, where: str) -> tuple[struc.AtomArray, np.
     known = pdbx.list_assemblies(cif)
     if var.assembly not in known:
         raise ContentError(f"{where}: assembly {var.assembly!r} is not in {var.pdb} (has {sorted(map(str, known))})")
-    atoms = pdbx.get_assembly(cif, assembly_id=var.assembly, **fields)
+    # biotite applies the symmetry operators with a BLAS matmul, whose last bits differ between
+    # platforms; swap in plain IEEE multiplies and adds while it builds the assembly.
+    saved = struc_transform._multi_matmul
+    struc_transform._multi_matmul = _exact_multi_matmul
+    try:
+        atoms = pdbx.get_assembly(cif, assembly_id=var.assembly, **fields)
+    finally:
+        struc_transform._multi_matmul = saved
     return atoms, atoms.sym_id.astype(np.int64)
+
+
+def _exact_multi_matmul(matrices: np.ndarray, vectors: np.ndarray) -> np.ndarray:
+    """(matrices @ vectors.mT).mT for (M, 3, 3) and (M, N, 3), one elementwise product at a time."""
+    m = np.asarray(matrices, dtype=np.float64)
+    v = np.asarray(vectors, dtype=np.float64)
+    out = np.empty(np.broadcast_shapes(v.shape, (m.shape[0], 1, 3)), dtype=np.float64)
+    for i in range(3):
+        out[..., i] = (v[..., 0] * m[:, i, 0, None] + v[..., 1] * m[:, i, 1, None]) + v[..., 2] * m[:, i, 2, None]
+    return out
+
+
+def to_frame(src: np.ndarray, origin: np.ndarray, rot: np.ndarray) -> np.ndarray:
+    """(src - origin) @ rot.T, one elementwise product at a time (the same bits on every platform)."""
+    d = np.asarray(src, dtype=np.float64) - origin
+    out = np.empty_like(d)
+    for i in range(3):
+        out[:, i] = (d[:, 0] * rot[i, 0] + d[:, 1] * rot[i, 1]) + d[:, 2] * rot[i, 2]
+    return out
 
 
 def assembly_info(block, assembly_id: str | None) -> dict | None:
@@ -261,6 +310,37 @@ def label_anchors(xyz: np.ndarray, sel: np.ndarray, exposed: np.ndarray, tree: c
     return out
 
 
+def piece_exposure(atoms: struc.AtomArray, radii: np.ndarray, part: np.ndarray, chain_idx: np.ndarray) -> np.ndarray:
+    """Solvent exposure of each atom within its own piece (its part ∩ its chain instance), as if
+    the piece stood alone: what an isolated or taken-apart piece shows."""
+    key = part.astype(np.int64) * 65536 + chain_idx.astype(np.int64)
+    exposed = np.ones(len(key), dtype=bool)
+    order = np.argsort(key, kind="stable")
+    bounds = np.flatnonzero(np.diff(key[order])) + 1
+    for idx in np.split(order, bounds):
+        if len(idx) < 2:
+            continue
+        idx = np.sort(idx)
+        sasa = struc.sasa(atoms[idx], vdw_radii=radii[idx], point_number=SASA_POINTS, ignore_ions=False)
+        exposed[idx] = np.nan_to_num(sasa, nan=0.0) > 0.0
+    return exposed
+
+
+def residue_chemistry(res_names: np.ndarray) -> tuple[list[str], list[str | None]]:
+    """Link type (L-PEPTIDE LINKING, RNA LINKING, ...) and parent one-letter code per residue, from the CCD."""
+    link, one = {}, {}
+    for r in set(res_names.tolist()):
+        try:
+            link[r] = info.link_type(r) or ""
+        except Exception:  # not in the CCD
+            link[r] = ""
+        try:
+            one[r] = info.one_letter_code(r)
+        except Exception:
+            one[r] = None
+    return [link[r] for r in res_names.tolist()], [one[r] for r in res_names.tolist()]
+
+
 def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     rec = recipe(entry_id)
     var = rec.variant(variant_id)
@@ -318,7 +398,10 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     src = atoms.coord.astype(np.float64)
     src_masks = {pid: part == k for k, pid in enumerate(part_ids)}
     origin, rot = canonical_frame(src, src_masks, chain_idx, rec.frame)
-    xyz = ((src - origin) @ rot.T).astype(np.float32)
+    # The frame comes from SVDs and float means, whose last bits differ between platforms; rounded
+    # as meta.json records it (origin to 0.001 Å, rotation to 1e-6), it is the same everywhere.
+    origin, rot = np.round(origin, 3), np.round(rot, 6)
+    xyz = to_frame(src, origin, rot).astype(np.float32)
     masks = src_masks
 
     # --- per-atom shading ---------------------------------------------------
@@ -331,8 +414,10 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     for i, nbrs in zip(exposed_idx, tree.query_ball_point(xyz[exposed], INTERFACE_CUTOFF)):
         if np.any(chain_idx[nbrs] != chain_idx[i]):
             interface[i] = True
+    exposed_piece = piece_exposure(atoms, radii, part, chain_idx)
     flags = (
         np.where(exposed, 0, FLAG_BURIED) | np.where(interface, FLAG_INTERFACE, 0) | np.where(hetero, FLAG_HETERO, 0)
+        | np.where(exposed_piece, 0, FLAG_BURIED_UNIT)
     ).astype(np.uint8)
 
     # Pack-local role table, in palette order for determinism.
@@ -355,6 +440,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         np.where(bead_exposed, 0, FLAG_BURIED)
         | np.where(np.logical_or.reduceat(interface, starts), FLAG_INTERFACE, 0)
         | np.where(hetero[starts], FLAG_HETERO, 0)
+        | np.where(np.logical_or.reduceat(exposed_piece, starts), 0, FLAG_BURIED_UNIT)
     ).astype(np.uint8)
     l1 = SpherePack(
         np.column_stack([bead_xyz, bead_r]).astype(np.float32),
@@ -364,6 +450,13 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         chain_idx[starts],
         part_u8[starts],
     )
+
+    # --- units, backbone trace, chemistry channels -------------------------------
+    unit = annotate.assign_units(atoms, chain_idx, [chains[c].polymer for c, _ in instances])
+    link, one_letter = residue_chemistry(atoms.res_name[starts])
+    trace, trace_method = annotate.build_trace(atoms, starts, ends, hetero, chain_idx, part_u8, role_idx, link, block)
+    chan = annotate.build_chan(atoms, starts, ends, hetero, link, one_letter)
+    elements_present = sorted(set(chan.element.tolist()) - {0})
 
     # --- parts ------------------------------------------------------------------
     parts_meta = []
@@ -426,7 +519,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "organism": var.organism,
             "method": _clean(block["exptl"]["method"].as_array()[0]).lower(),
             "resolution": resolution,
-            "doi": _clean(cit["pdbx_database_id_DOI"].as_array()[0]),
+            **primary_citation_ids(cit),
             "citation_title": _clean(cit["title"].as_array()[0]),
             "journal": _clean(cit["journal_abbrev"].as_array()[0]),
             "year": int(cit["year"].as_array()[0]),
@@ -445,8 +538,22 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             {"id": chains[c].auth_id, "label_id": c, "entity": chains[c].entity_id,
              "description": chains[c].description, "polymer": chains[c].polymer, "role": chains[c].role}
             | ({"copy": k} if var.assembly else {})
-            for c, k in instances
+            | {"unit": unit[i]}
+            for i, (c, k) in enumerate(instances)
         ],
+        "trace": {
+            "file": "trace.bin", "count": len(trace), "method": trace_method,
+            "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited "
+                      "struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' "
+                      "and base-ring atoms",
+        },
+        "chan": {
+            "file": "chan.bin", "count": len(chan),
+            "elements": [annotate.ELEMENTS[z - 1] for z in elements_present],
+            "classes": list(annotate.CLASSES),
+            "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the "
+                      "Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)",
+        },
         "lods": [
             {"level": 0, "file": "l0.spk", "count": len(l0), "method": "measured",
              "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, "
@@ -460,6 +567,7 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
             "exposed_atoms": int(exposed.sum()),
             "residues": int(len(starts)),
             "chains": len(instances),
+            "units": max(unit) + 1 if unit else 0,
         },
         "measures": measures,
         "views": views,
@@ -468,7 +576,8 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
 
     out_dir = out_root / entry_id / variant_id
     (out_dir / "ink").mkdir(parents=True, exist_ok=True)
-    blobs: dict[str, bytes] = {"l0.spk": l0.to_bytes(), "l1.spk": l1.to_bytes()}
+    blobs: dict[str, bytes] = {"l0.spk": l0.to_bytes(), "l1.spk": l1.to_bytes(),
+                               "trace.bin": trace.to_bytes(), "chan.bin": chan.to_bytes()}
     blobs |= {k: v.encode() for k, v in ink_files.items()}
     for stale in (out_dir / "ink").glob("*.svg"):
         if f"ink/{stale.name}" not in blobs:

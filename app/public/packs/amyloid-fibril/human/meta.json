@@ -36,6 +36,7 @@
   "method": "solution nmr",
   "resolution": null,
   "doi": "10.1073/pnas.0506723102",
+  "pmid": 16293696,
   "citation_title": "3D structure of Alzheimer's amyloid-{beta}(1-42) fibrils.",
   "journal": "Proc.Natl.Acad.Sci.Usa",
   "year": 2005,
@@ -82,7 +83,7 @@
     ],
     [
      16.36,
-     20.87,
+     20.86,
      6.95
     ]
    ],
@@ -96,7 +97,7 @@
      0.19
     ],
     [
-     -3.91,
+     -3.9,
      18.59,
      -6.34,
      0.01,
@@ -170,7 +171,7 @@
     [
      4.22,
      -2.13,
-     -3.9,
+     -3.91,
      -0.22,
      0.05,
      -0.97
@@ -201,7 +202,7 @@
    "atoms": 130,
    "residues": 20,
    "centroid": [
-    -0.0,
+    0.0,
     -15.5,
     -0.0
    ],
@@ -368,7 +369,7 @@
      0.93
     ],
     [
-     -13.18,
+     -13.17,
      -3.15,
      -0.78,
      -0.93,
@@ -410,7 +411,7 @@
     [
      -2.64,
      23.51,
-     4.87,
+     4.86,
      0.04,
      1.0,
      -0.07
@@ -424,7 +425,7 @@
      0.93
     ],
     [
-     -4.06,
+     -4.05,
      -12.09,
      8.9,
      -0.48,
@@ -458,7 +459,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 0
   },
   {
    "id": "B",
@@ -466,7 +468,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 1
   },
   {
    "id": "C",
@@ -474,7 +477,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 2
   },
   {
    "id": "D",
@@ -482,7 +486,8 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 3
   },
   {
    "id": "E",
@@ -490,9 +495,34 @@
    "entity": "1",
    "description": "Amyloid beta A4 protein",
    "polymer": true,
-   "role": "abeta_strand_1"
+   "role": "abeta_strand_1",
+   "unit": 4
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 130,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 900,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -513,7 +543,8 @@
   "heavy_atoms": 900,
   "exposed_atoms": 490,
   "residues": 130,
-  "chains": 5
+  "chains": 5,
+  "units": 5
  },
  "measures": {
   "height": {
@@ -552,7 +583,7 @@
    "id": "oblique",
    "kind": "elevation",
    "target": [
-    0.483,
+    0.484,
     0.944,
     -0.159
    ],
@@ -577,7 +608,7 @@
    "id": "down-the-fibril",
    "kind": "elevation",
    "target": [
-    0.037,
+    0.038,
     0.944,
     -0.074
    ],
@@ -604,7 +635,7 @@
    "target": [
     -1.973,
     0.323,
-    2.924
+    2.925
    ],
    "direction": [
     -0.451,
@@ -634,7 +665,7 @@
    "id": "orbit-0",
    "angle": 0.0,
    "target": [
-    0.08,
+    0.081,
     0.944,
     -0.0
    ],
@@ -659,7 +690,7 @@
    "id": "orbit-1",
    "angle": 45.0,
    "target": [
-    0.325,
+    0.326,
     0.944,
     -0.325
    ],
@@ -684,9 +715,9 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    0.0,
+    0.001,
     0.944,
-    0.102
+    0.101
    ],
    "direction": [
     1.0,
@@ -709,7 +740,7 @@
    "id": "orbit-3",
    "angle": 135.0,
    "target": [
-    0.352,
+    0.353,
     0.944,
     0.352
    ],
@@ -734,7 +765,7 @@
    "id": "orbit-4",
    "angle": 180.0,
    "target": [
-    0.08,
+    0.081,
     0.944,
     -0.0
    ],
@@ -759,7 +790,7 @@
    "id": "orbit-5",
    "angle": 225.0,
    "target": [
-    0.325,
+    0.326,
     0.944,
     -0.325
    ],
@@ -784,9 +815,9 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    0.0,
+    0.001,
     0.944,
-    0.102
+    0.101
    ],
    "direction": [
     -1.0,
@@ -809,7 +840,7 @@
    "id": "orbit-7",
    "angle": 315.0,
    "target": [
-    0.352,
+    0.353,
     0.944,
     0.352
    ],
@@ -832,6 +863,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "7916e0c6f1c7892011c3c0bfa725a4fdc2690c043da1245e3262aa7136b91c40",
   "ink/down-the-fibril.svg": "5db1f0e26868c5cce9017329622ed7e96198db7ab66a3ba9e04034da11c6c145",
   "ink/ladder.svg": "bae7fbc40d936f3890e35a5209dc9687d2a5e569de0d36f220a91834bb69c6a1",
   "ink/oblique.svg": "a97b9673e6e8ba6c5cc2d2e3501c4b7844b12e71df1bac1015c77fd45f62436a",
@@ -840,10 +872,11 @@
   "ink/orbit-2.svg": "57a0ea70030459f69d4e31933173de7e6b3ed8b88fa733e2489bd7399065ddae",
   "ink/orbit-3.svg": "26e296d40fba3e90d6a260ac006610a5faef9dcd10bf7d6b4146f7640fb1f934",
   "ink/orbit-4.svg": "d721529907a791b90151fb1c14dfcbd1546414f14de7babb30e866d315dc73db",
-  "ink/orbit-5.svg": "3ce695dff0140fcd8091a4a8b2bbe50efd3d36e77b6988e23a8de399618e2cbf",
+  "ink/orbit-5.svg": "84a2827490176f7192d055c329c67cf10c170624dff8f562b9d32c722a86bf7a",
   "ink/orbit-6.svg": "6e3eef23413969d9d29402b121543ebf9a6a660fcb770fac9d40756e32b0a4cb",
   "ink/orbit-7.svg": "f8ba98a303992e154bd726e87f46ec5592fabeeb7820c7fd14f39e3f439afba3",
-  "l0.spk": "2939f2d7b41e42d3915d3b4e84da56928b50ae365d2469dfdb80e34ccec856f0",
-  "l1.spk": "a865072e32edcccd8eac860911ade60c1fee55ae0e6cf29ffb3c7048e544d70e"
+  "l0.spk": "ab90bc6a47ad7112ee0b51758b7a661fd77bc27b376b9b9384a735d969418227",
+  "l1.spk": "9fae577d0ecdac2cd848522be85ed6f3ce0b68d6e190123c36b7ca4d014d221f",
+  "trace.bin": "cdae5513fc80bfc517d78a5fe6e3f46f67b7d99bea20f7d5fe558f7ae622d96c"
  }
 }

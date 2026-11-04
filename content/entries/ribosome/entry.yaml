@@ -29,6 +29,16 @@ wonder:
 habitat: "Cytoplasm · every living cell"
 related: [trna, rna-polymerase-ii, atp-synthase]
 
+# The lesson: its opening question, about how long it takes, and what the learner takes away.
+hook:
+  question: "How does a cell turn a message written in RNA into a protein?"
+  text: "Meet the machine that reads the message and links the amino acids."
+minutes: 4
+recap:
+  - "The ribosome has two subunits: the small one reads the {mrna|mRNA}, the large one joins amino acids."
+  - "{trnas|tRNAs} bring the amino acids, matching their anticodons to the codons."
+  - "Its rRNA, not its proteins, makes each peptide bond: the ribosome is a ribozyme."
+
 default_variant: ecoli
 variants:
   ecoli: { label: "E. coli 70S" }
@@ -59,25 +69,44 @@ tour:
       subunit, built around {rrna-23s-5s}, joins amino acids delivered by
       {trnas}. Proteins such as {proteins-50s} sit mostly on the outside.
       Reading and building both happen in the gap between the two subunits.
-  - id: in-the-gap
-    view: trna-slice
+  # Asked from the outside; the slice between the subunits (observe) shows the rRNA
+  # around the tRNAs' ends, where the bond forms.
+  - id: who-joins-them
+    view: side
     lod: 0
-    title: "Where codons meet amino acids"
+    title: "Who joins the amino acids?"
     text: >-
-      Sliced through the gap between the subunits, the cut crosses the
-      {trnas} where they sit side by side. One end of each pairs with the mRNA
-      in the small subunit; the other reaches into the large subunit, where
-      amino acids are joined. The antibiotic {paromomycin} sits nearby, where codons are
-      checked.
+      Each of the {trnas} brings one amino acid, and the large subunit links it
+      to the growing protein chain. The ribosome is built of RNA and of
+      proteins, such as the {proteins-30s}. Which of them does the joining?
     predict:
-      question: "In the large subunit, what joins each new amino acid onto the growing protein chain?"
+      question: "Which part of the ribosome joins one amino acid to the next?"
       options:
-        - "A protein enzyme"
-        - "The ribosome's RNA"
-        - "The tRNA, on its own"
+        - "Its proteins"
+        - "Its RNA"
+        - "The tRNAs themselves"
         - "The mRNA"
       answer: 1
+      feedback:
+        - "A fair guess: most enzymes are proteins. Here, though, the site where the bond forms is made of RNA."
+        - "Yes: the bond forms in a pocket of the large subunit's {rrna-23s-5s|rRNA}."
+        - "The tRNAs bring the amino acids and hold them in place, but the bond forms in a site made by the ribosome's RNA."
+        - "The mRNA is the message being read, in the small subunit; the bonds form in the large subunit."
       reveal: >-
-        The ribosome's RNA. Only rRNA reaches the spot where the new bond
-        forms; no ribosomal protein comes close enough to take part. So the
-        ribosome is a ribozyme: an enzyme made of RNA.
+        Its RNA. The site where peptide bonds form is lined by the large
+        subunit's rRNA, so the ribosome is a ribozyme: an enzyme made of RNA.
+        Its proteins sit mostly on the outside, where they help hold the RNA in
+        shape.
+      observe: { view: trna-slice, part: rrna-23s-5s }
+    explain:
+      prompt: "Explain why the ribosome is called a ribozyme, and why biologists find that so interesting."
+      model: >-
+        A ribozyme is an enzyme made of RNA. In the ribosome, the site that
+        joins amino acids is built from {rrna-23s-5s|rRNA}, not from protein.
+        Every protein in a cell is made by ribosomes, so the machine that makes
+        proteins is itself run by RNA. That supports the idea that RNA did
+        chemistry before proteins existed: the RNA world.
+      points:
+        - "A ribozyme is an enzyme made of RNA."
+        - "The ribosome's rRNA, not its proteins, forms each peptide bond."
+        - "It supports the idea of an early RNA world, before proteins."

@@ -31,7 +31,7 @@ tour:
     text: Le {strand-1} et le {strand-2} s’enroulent autour du même axe en une double hélice droite et vont en sens opposés. Leurs squelettes sucre-phosphate forment l’extérieur ; les espaces entre eux sont le grand et le petit sillon, où les protéines peuvent lire la séquence sans ouvrir l’hélice.
   inside-the-helix:
     title: À l’intérieur de l’hélice
-    text: Une coupe en travers de l’hélice, épaisse de deux paires de bases. Cherchez où le {strand-1} et le {strand-2} se rejoignent.
+    text: 'Le {strand-1} et le {strand-2} ont chacun une seule couleur : les couleurs ne montrent donc pas où se trouvent les bases, les lettres A, T, G et C qui écrivent le code génétique. Prédisez d’abord ; ensuite, l’hélice est coupée pour vérifier.'
     predict:
       question: En regardant le long de l’hélice, où se trouvent les bases A, T, G et C ?
       options:
@@ -39,10 +39,22 @@ tour:
       - Au centre, appariées d’un côté à l’autre de l’hélice
       - Toutes sur un seul brin
       - Elles dépassent des sillons
-      reveal: 'Au centre. Chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin, A avec T et G avec C, grâce à des liaisons hydrogène. Les squelettes restent à l’extérieur et les paires empilées remplissent le cœur : l’ADN est une tige pleine, pas un tube creux. Comme chaque base n’a qu’un seul partenaire possible, chacun des deux brins porte de quoi reconstruire l’autre.'
+      reveal: 'Au centre. Chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin, A avec T et G avec C, grâce à des liaisons hydrogène. Les squelettes restent à l’extérieur et les paires empilées remplissent le cœur : l’ADN est une tige pleine, pas un tube creux.'
+      feedback:
+      - À l’extérieur se trouvent les squelettes sucre-phosphate, avec leurs phosphates chargés tournés vers l’eau.
+      - 'Oui : chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin.'
+      - Les deux brins portent des bases, une par nucléotide ; chaque paire relie une base d’un brin à une base de l’autre.
+      - Les sillons laissent voir les bords des paires de bases, que les protéines peuvent lire, mais les bases elles-mêmes sont à l’intérieur de l’hélice.
   one-turn:
     title: Un tour complet
     text: 'Vues dans l’axe, les douze paires de bases s’empilent en rosace. Chaque paire est tournée d’environ 36° par rapport à celle du dessous : une dizaine de paires font donc un tour complet, et ces douze en font un peu plus d’un. Chaque paire est une lettre du code : un jeu de votre ADN fait ainsi environ 300 millions de tours comme celui-ci.'
+    explain:
+      prompt: Pourquoi est-ce important que les bases s’apparient à l’intérieur de l’hélice, A seulement avec T et G seulement avec C ?
+      model: Comme chaque base n’a qu’un partenaire, chacun des brins dicte l’autre. Pour copier l’ADN, la cellule sépare les deux brins et construit un nouveau brin partenaire pour chacun, base par base, ce qui donne deux hélices identiques. À l’intérieur, les bases sont protégées par les squelettes, mais les bords des paires restent visibles dans les sillons, où les protéines peuvent lire la séquence sans ouvrir l’hélice.
+      points:
+      - 'Chaque base a un partenaire : un brin dicte donc l’autre.'
+      - Pour copier l’ADN, les brins se séparent et chacun reçoit un nouveau partenaire.
+      - Les bords des paires apparaissent dans les sillons, où les protéines les lisent.
 why:
   lead:
     text: 'L’ADN contient les instructions pour construire et faire fonctionner votre corps, écrites avec quatre lettres chimiques : A, T, G et C. Un jeu complet compte environ 3 milliards de lettres, et presque toutes les cellules de votre corps en portent deux jeux, un de chaque parent.'
@@ -53,3 +65,10 @@ why:
       text: 'La copie est précise, mais pas parfaite : entre parent et enfant, environ une lettre sur 80 millions change. Une étude de 1 548 Islandais a trouvé environ 70 changements nouveaux par personne, d’autant plus que le père est âgé.'
     red-cells:
       text: Toutes les cellules ne gardent pas de copie. En mûrissant, vos globules rouges expulsent leur noyau, ADN compris, ce qui laisse plus de place à l’hémoglobine, la protéine qui transporte l’oxygène.
+hook:
+  question: Comment une molécule peut-elle contenir les instructions d’un être vivant, et être copiée ?
+  text: Tout tient à deux brins et à la façon dont leurs bases s’apparient.
+recap:
+- L’ADN, ce sont deux brins enroulés en une double hélice droite, qui vont en sens opposés.
+- Les squelettes sont à l’extérieur ; les bases s’apparient à l’intérieur, A avec T et G avec C.
+- 'Chaque paire est tournée d’environ 36° par rapport à la suivante : une dizaine de paires font donc un tour complet.'

@@ -32,6 +32,8 @@ function openStore(index: CodexIndex, entry: Entry, hash: HashState, q: ViewFlag
       view: view ?? undefined,
       lod: q.lod ?? fromHash.lod,
       stop: q.stop ?? fromHash.stop,
+      // ?stop= opens that stop; the hash may hold the lesson's beginning or recap instead.
+      phase: q.stop != null ? "tour" : fromHash.phase,
       cam: q.view ? null : (fromHash.cam ?? null),
       // A cut faces the camera it was made from, so it goes wherever that camera goes.
       cut: q.view ? null : (fromHash.cut ?? null),

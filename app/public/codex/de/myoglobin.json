@@ -58,6 +58,15 @@
   "fact": "myoglobin_first_structure"
  },
  "habitat": "Muskelzellen · Herz- und Skelettmuskel",
+ "hook": {
+  "question": "Das Blut bringt schon Sauerstoff zu deinen Muskeln. Warum halten sie einen eigenen Vorrat?"
+ },
+ "minutes": 5,
+ "recap": [
+  "Myoglobin ist eine einzige {globin|Globinkette}, gefaltet um eine {heme|Hämgruppe}.",
+  "In seiner Tasche hält das {proximal-histidine|proximale Histidin} das Eisen von unten, und das {distal-histidine|distale Histidin} stabilisiert das gebundene O₂.",
+  "Es hält Sauerstoff fester als Hämoglobin und speichert ihn deshalb im Muskel, statt ihn zu transportieren."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -257,8 +266,28 @@
      "Keines bindet O₂, wenn so wenig da ist"
     ],
     "answer": 1,
+    "feedback": [
+     "Vier Hämgruppen geben dem Hämoglobin mehr Platz für Sauerstoff, aber keinen festeren Griff: Wo Sauerstoff knapp ist, gibt es sein O₂ ab.",
+     "Ja. Wo Sauerstoff knapp ist, behält Myoglobin sein O₂, während Hämoglobin seines abgibt, sodass Sauerstoff aus dem Blut in den Muskel wandert.",
+     "Hielten beide es gleich fest, würde nichts den Sauerstoff vom Hämoglobin des Bluts zum Myoglobin des Muskels ziehen.",
+     "Myoglobin bindet Sauerstoff auch dann noch, wenn wenig da ist: Genau deshalb kann es als Speicher dienen."
+    ],
     "reveal": "Myoglobin. Wo Sauerstoff knapp ist, behält Myoglobin viel mehr O₂ als Hämoglobin, deshalb wandert der Sauerstoff aus dem Blut in den Muskel. Vier Hämgruppen geben dem Hämoglobin mehr Kapazität, aber keinen festeren Griff: Seine Hämgruppen arbeiten zusammen, damit es den Sauerstoff im Gewebe abgeben kann.",
+    "observe": {
+     "view": "heme-slice",
+     "part": "oxygen"
+    },
     "key": "08d690a9834a"
+   },
+   "explain": {
+    "key": "4c510d07a667",
+    "prompt": "Erkläre, warum Myoglobin mit nur einer Hämgruppe ein guter Speicher ist, aber ein schlechter Transporter wäre.",
+    "model": "Mit einer Hämgruppe und ohne Partnerketten hat Myoglobin keine Kooperativität: Es bindet O₂ fest und gibt es erst ab, wenn Sauerstoff sehr knapp ist. So hält es in der Muskelzelle einen Vorrat für den Moment bereit, in dem er am meisten gebraucht wird. Ein Transporter muss Sauerstoff in der Lunge aufnehmen und im Gewebe abgeben; die vier zusammenarbeitenden Hämgruppen des Hämoglobins lassen es Sauerstoff dort abgeben, wo er knapp wird, was der feste Griff des Myoglobins nicht erlauben würde.",
+    "points": [
+     "Eine Hämgruppe, keine Partnerketten: keine Kooperativität.",
+     "Ein fester Griff hält einen Sauerstoffvorrat in der Muskelzelle.",
+     "Ein Transporter muss ihn im Gewebe auch abgeben, und das ermöglicht die Teamarbeit des Hämoglobins."
+    ]
    }
   }
  ]

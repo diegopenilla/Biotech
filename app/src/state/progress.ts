@@ -8,6 +8,7 @@ import { z } from "zod";
  *   visited     tour stops seen, per entry
  *   answers     the first answer to each predict-then-reveal question, per entry and stop
  *   cards       field-journal review cards (Leitner boxes), "part:<entry>:<part>" / "predict:<entry>:<stop>"
+ *   explained   how the learner graded their own explanation (missed, partly, got it), per entry and stop
  *   done        the day each entry's recap was first reached, per entry
  *   last        where the learner was last: entry, tour stop id, day
  *   settings    the second language shown beside the first (bilingual mode), reading level, coach marks seen
@@ -41,6 +42,13 @@ const Answer = z.looseObject({
   /** Attempts made at the check. */
   tries: int.optional(),
 });
+/** A self-graded explanation. What the learner wrote is never stored: only how they graded it. */
+const Explained = z.looseObject({
+  key: z.string(),
+  /** 0 missed, 1 partly, 2 got it. */
+  grade: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  day: int,
+});
 const Card = z.looseObject({ box: int.min(0), due: int });
 const Last = z.looseObject({ entry: z.string(), stop: z.string(), day: int });
 const Settings = z.looseObject({
@@ -55,6 +63,7 @@ const SLICES = {
   discovered: byEntry(z.array(z.string())),
   visited: byEntry(z.array(z.string())),
   answers: byEntry(z.record(z.string(), Answer)),
+  explained: byEntry(z.record(z.string(), Explained)),
   cards: z.record(z.string(), Card),
   done: byEntry(int),
   last: Last,
@@ -63,6 +72,7 @@ const SLICES = {
 const known = (slice: string): slice is keyof typeof SLICES => Object.hasOwn(SLICES, slice);
 
 export type Answer = z.infer<typeof Answer>;
+export type Explained = z.infer<typeof Explained>;
 export type Card = z.infer<typeof Card>;
 export type Last = z.infer<typeof Last>;
 export type Settings = z.infer<typeof Settings>;
@@ -71,6 +81,7 @@ export interface Progress {
   discovered: Record<string, string[]>;
   visited: Record<string, string[]>;
   answers: Record<string, Record<string, Answer>>;
+  explained: Record<string, Record<string, Explained>>;
   cards: Record<string, Card>;
   done: Record<string, number>;
   last?: Last;
@@ -79,7 +90,9 @@ export interface Progress {
   [slice: string]: unknown;
 }
 
-export const emptyProgress = (): Progress => ({ discovered: {}, visited: {}, answers: {}, cards: {}, done: {}, settings: {} });
+export const emptyProgress = (): Progress => ({
+  discovered: {}, visited: {}, answers: {}, explained: {}, cards: {}, done: {}, settings: {},
+});
 
 /** Days since 1970 (UTC): review cards are due on a day, not at an instant. */
 export const today = () => Math.floor(Date.now() / 86_400_000);
@@ -182,6 +195,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   };
   const answers = { ...a.answers };
   for (const [entry, stops] of Object.entries(b.answers)) answers[entry] = { ...stops, ...(answers[entry] ?? {}) };
+  const explained = { ...a.explained };
+  for (const [entry, stops] of Object.entries(b.explained)) explained[entry] = { ...stops, ...(explained[entry] ?? {}) };
   const cards = { ...a.cards };
   for (const [id, card] of Object.entries(b.cards)) {
     const mine = cards[id];
@@ -197,6 +212,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     discovered: union(a.discovered, b.discovered),
     visited: union(a.visited, b.visited),
     answers,
+    explained,
     cards,
     done,
     ...(last ? { last } : {}),

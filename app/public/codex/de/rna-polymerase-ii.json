@@ -51,6 +51,16 @@
   "fact": "polymerase_ii_bovine_human"
  },
  "habitat": "Zellkern · Pflanzen, Tiere und Pilze",
+ "hook": {
+  "question": "Wie kopiert eine Zelle ein einzelnes Gen aus ihrer DNA?",
+  "text": "Eine Maschine aus zwölf Untereinheiten liest die DNA und schreibt RNA."
+ },
+ "minutes": 6,
+ "recap": [
+  "Die RNA-Polymerase II hat zwölf Untereinheiten; die beiden größten, {rpb1|Rpb1} und {rpb2|Rpb2}, bilden den Spalt, der die DNA hält.",
+  "Sie liest den {template-strand} und baut eine {rna|RNA}, die sich mit ihm paart.",
+  "Im aktiven Zentrum hilft ein {magnesium|Magnesium-Ion}, jedes neue Nukleotid anzuhängen."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -265,10 +275,10 @@
   },
   {
    "id": "reading-the-template",
-   "view": "cutaway",
+   "view": "front",
    "lod": 0,
-   "title": "Den Matrizenstrang ablesen",
-   "text": "Entlang der DNA aufgeschnitten: Die Doppelhelix tritt links ein und öffnet sich zu einer Blase. Der {template-strand} biegt scharf ins aktive Zentrum ab, wo das {magnesium} hilft, jedes neue Nukleotid an das {rna} zu hängen. Die RNA bleibt etwa neun Basen lang mit der Matrize gepaart und löst sich dann als einzelner Strang ab, der Anfang einer neuen mRNA; hinter dem Enzym schließt sich die DNA wieder.",
+   "title": "Welcher Strang wird gelesen?",
+   "text": "Im Enzym öffnet sich die DNA-Doppelhelix zu einer Blase. Im aktiven Zentrum hilft das {magnesium}, jedes neue Nukleotid an das wachsende {rna} zu hängen, und hinter dem Enzym schließt sich die DNA wieder. Nur einer der beiden DNA-Stränge gibt die RNA vor.",
    "predict": {
     "question": "Welchen DNA-Strang liest die RNA-Polymerase, um die RNA zu bauen?",
     "options": [
@@ -278,8 +288,28 @@
      "Den Strang, der gerade oben liegt"
     ],
     "answer": 1,
+    "feedback": [
+     "An einem Gen wird nur ein Strang gelesen: Die RNA wird passend zu ihm gebaut, während der andere Strang in der Blase beiseitegehalten wird.",
+     "Ja. Aufgeschnitten sieht man, wie der {template-strand} scharf ins aktive Zentrum abbiegt; die neue RNA bleibt etwa neun Basen lang mit ihm gepaart, bevor sie sich ablöst.",
+     "Seine Sequenz stimmt mit der der RNA überein, deshalb heißt er codierender Strang, aber er wird nicht gelesen: Die RNA paart sich mit dem anderen Strang.",
+     "In der Zelle hat DNA kein Oben. Welcher Strang gelesen wird, hängt davon ab, in welche Richtung das Gen läuft, und das ist von Gen zu Gen verschieden."
+    ],
     "reveal": "Den Matrizenstrang. Die RNA wird passend zu ihm gebaut, daher hat die neue RNA dieselbe Sequenz wie der Nicht-Matrizenstrang, mit U, wo die DNA T hat. Deshalb heißt der Nicht-Matrizenstrang auch codierender Strang.",
+    "observe": {
+     "view": "cutaway",
+     "part": "template-strand"
+    },
     "key": "8748848161b2"
+   },
+   "explain": {
+    "key": "da690cffc235",
+    "prompt": "Erkläre, wie die RNA zu derselben Sequenz kommt wie der codierende Strang.",
+    "model": "Die Polymerase baut die RNA, indem sie jedes neue Nukleotid mit einer Base des {template-strand|Matrizenstrangs} paart: A mit U, T mit A, G mit C und C mit G. Auch der {nontemplate-strand} ist mit dem Matrizenstrang gepaart, also sind RNA und codierender Strang beide zu ihm komplementär und stimmen deshalb miteinander überein, mit U in der RNA, wo die DNA T hat.",
+    "points": [
+     "Jedes neue Nukleotid paart sich mit einer Base des Matrizenstrangs.",
+     "Auch der codierende Strang ist komplementär zur Matrize.",
+     "Also stimmt die RNA mit dem codierenden Strang überein, mit U statt T."
+    ]
    }
   }
  ]

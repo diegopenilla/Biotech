@@ -39,7 +39,14 @@ tour:
     text: 'Duas {alpha} e duas {beta} se dobram quase do mesmo jeito, uma semelhança de família chamada dobra da globina. Cada cadeia abriga um {heme|grupo heme}: um anel plano com um átomo de ferro no centro, onde se liga uma molécula de oxigênio. Onde as cadeias se tocam, elas podem passar sinais umas às outras: é isso que permite que as quatro trabalhem em equipe.'
   t-to-r:
     title: O oxigênio muda a sua forma
-    text: 'Alterne entre as duas formas acima. Quando o {oxygen} se liga, cada ferro se move para o plano do seu {heme|anel heme} e um par α–β gira cerca de 15° em relação ao outro: é a passagem do estado T para o estado R. O estado T segura o oxigênio com pouca força e o estado R com muita, e passar de um para o outro é o que permite à hemoglobina se carregar nos pulmões e se descarregar nos tecidos.'
+    text: 'Alterne entre as duas formas acima. Quando o {oxygen} se liga, cada ferro se move para o plano do seu {heme|anel heme} e um par α–β gira cerca de 15° em relação ao outro: é a passagem do estado T para o estado R.'
+    explain:
+      prompt: 'Com suas palavras: por que a hemoglobina capta oxigênio nos pulmões, mas o cede nos músculos?'
+      model: A hemoglobina alterna entre duas formas. Sem oxigênio, ela está no estado T, que segura o O₂ com pouca força. Cada O₂ que se liga empurra a molécula inteira para o estado R, que segura o O₂ com força; assim, os outros hemes se enchem com mais facilidade. Nos pulmões, onde há muito oxigênio, ela se enche. No músculo em atividade, onde há pouco, perder um O₂ a empurra de volta para o estado T, e os outros vão atrás.
+      points:
+      - 'Duas formas: o estado T segura o oxigênio com pouca força; o estado R, com muita.'
+      - Cada O₂ que se liga facilita a ligação do próximo (cooperatividade).
+      - Muito oxigênio a enche; pouco oxigênio deixa que ela se esvazie.
   how-much-oxygen:
     title: Quanto oxigênio?
     text: Vistos de cima, os quatro {heme|hemes} ficam em bolsos perto da superfície, longe uns dos outros. Eles nunca se tocam, então a notícia de que um heme pegou um O₂ chega aos outros pelas cadeias de proteína.
@@ -51,6 +58,11 @@ tour:
       - '4'
       - '8'
       reveal: Quatro, uma por ferro do heme. Cada O₂ que se liga facilita a ligação do próximo (cooperatividade); assim, a hemoglobina se enche nos pulmões e se esvazia nos tecidos, onde há pouco oxigênio.
+      feedback:
+      - Com uma, três dos quatro hemes ficariam vazios, mas cada heme pode segurar o seu próprio O₂.
+      - As quatro cadeias, tanto α quanto β, abrigam um heme, e cada heme pode ligar um O₂.
+      - 'Sim: um O₂ no ferro de cada um dos quatro hemes.'
+      - Oito exigiriam dois O₂ em cada heme, mas cada ferro só tem lugar para um.
 why:
   lead:
     text: 'Cada respiração traz oxigênio para os seus pulmões, e o seu sangue o leva a todas as partes do corpo. Quem faz o transporte é a hemoglobina, dentro das hemácias: suas quatro cadeias trabalham em equipe, então ela se enche de oxigênio nos pulmões e o solta nos tecidos. Nos seus músculos, a mioglobina assume a partir daí.'
@@ -61,3 +73,10 @@ why:
       text: Antes de nascer, você produzia hemoglobina fetal, com cadeias γ no lugar das cadeias β. Logo após o nascimento, o corpo passa para a forma adulta; religar a hemoglobina fetal alivia a doença falciforme.
     anaemia:
       text: 'Em 2010, cerca de uma em cada três pessoas no mundo tinha anemia: pouca hemoglobina no sangue. A causa mais comum era a falta de ferro, o metal no centro de cada heme.'
+hook:
+  question: Por que o seu sangue capta oxigênio nos pulmões, mas o libera nos músculos?
+  text: Uma única proteína faz as duas coisas, mudando de forma.
+recap:
+- A hemoglobina tem quatro cadeias de globina, duas {alpha|α} e duas {beta|β}, e cada uma abriga um {heme|grupo heme}.
+- Cada ferro do heme liga um O₂; assim, uma hemoglobina transporta até quatro.
+- Ao ligar oxigênio, ela passa do estado T para o estado R; por isso, seus hemes se enchem e se esvaziam juntos.

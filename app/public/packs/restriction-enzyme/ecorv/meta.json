@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 2.0,
   "doi": "10.1021/bi00002a036",
+  "pmid": 7819264,
   "citation_title": "Mg2+ binding to the active site of EcoRV endonuclease: a crystallographic study of complexes with substrate and product DNA at 2 A resolution.",
   "journal": "Biochemistry",
   "year": 1995,
@@ -353,7 +354,7 @@
      -0.87
     ],
     [
-     9.65,
+     9.66,
      -9.55,
      6.78,
      0.43,
@@ -370,7 +371,7 @@
     ],
     [
      6.22,
-     -11.0,
+     -10.99,
      -0.34,
      0.42,
      -0.9,
@@ -515,7 +516,7 @@
     ],
     [
      -9.44,
-     2.74,
+     2.75,
      4.99,
      0.87,
      0.42,
@@ -747,7 +748,7 @@
     ],
     [
      5.68,
-     -20.63,
+     -20.62,
      7.94,
      -0.72,
      -0.67,
@@ -795,7 +796,7 @@
     ],
     [
      -0.26,
-     -19.09,
+     -19.08,
      8.32,
      -0.54,
      -0.83,
@@ -840,7 +841,7 @@
    "atoms": 246,
    "residues": 12,
    "centroid": [
-    -0.06,
+    -0.05,
     -6.84,
     -0.02
    ],
@@ -875,7 +876,7 @@
      0.76
     ],
     [
-     -6.42,
+     -6.41,
      -1.2,
      -9.44,
      -0.12,
@@ -901,7 +902,7 @@
     [
      -9.8,
      -2.15,
-     3.3,
+     3.29,
      0.54,
      0.83,
      0.13
@@ -983,7 +984,8 @@
    "entity": "1",
    "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 0
   },
   {
    "id": "D",
@@ -991,7 +993,8 @@
    "entity": "1",
    "description": "DNA (5'-D(*AP*AP*AP*GP*AP*TP*AP*TP*CP*TP*T)-3')",
    "polymer": true,
-   "role": "dna_strand"
+   "role": "dna_strand",
+   "unit": 1
   },
   {
    "id": "A",
@@ -999,7 +1002,8 @@
    "entity": "2",
    "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
    "polymer": true,
-   "role": "restriction_enzyme_subunit"
+   "role": "restriction_enzyme_subunit",
+   "unit": 2
   },
   {
    "id": "B",
@@ -1007,9 +1011,35 @@
    "entity": "2",
    "description": "PROTEIN (ECO RV (E.C.3.1.21.4))",
    "polymer": true,
-   "role": "restriction_enzyme_subunit"
+   "role": "restriction_enzyme_subunit",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 510,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4492,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -1030,7 +1060,8 @@
   "heavy_atoms": 4492,
   "exposed_atoms": 2111,
   "residues": 510,
-  "chains": 4
+  "chains": 4,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -1071,7 +1102,7 @@
    "target": [
     1.385,
     -0.084,
-    0.0
+    -0.0
    ],
    "direction": [
     0.0,
@@ -1096,7 +1127,7 @@
    "target": [
     -0.415,
     0.54,
-    -0.022
+    -0.023
    ],
    "direction": [
     0.0,
@@ -1116,7 +1147,7 @@
     0.0,
     0.0,
     1.0,
-    -0.022
+    -0.023
    ],
    "ink": "ink/site-slice.svg"
   },
@@ -1125,7 +1156,7 @@
    "kind": "slice",
    "target": [
     -0.055,
-    -0.372,
+    -0.371,
     -2.792
    ],
    "direction": [
@@ -1158,7 +1189,7 @@
    "target": [
     1.385,
     -0.084,
-    0.0
+    -0.0
    ],
    "direction": [
     0.0,
@@ -1181,9 +1212,9 @@
    "id": "orbit-1",
    "angle": 45.0,
    "target": [
-    0.039,
+    0.04,
     -0.084,
-    -0.039
+    -0.04
    ],
    "direction": [
     0.707,
@@ -1231,7 +1262,7 @@
    "id": "orbit-3",
    "angle": 135.0,
    "target": [
-    0.123,
+    0.124,
     -0.084,
     0.123
    ],
@@ -1258,7 +1289,7 @@
    "target": [
     1.385,
     -0.084,
-    0.0
+    -0.0
    ],
    "direction": [
     0.0,
@@ -1281,9 +1312,9 @@
    "id": "orbit-5",
    "angle": 225.0,
    "target": [
-    0.039,
+    0.04,
     -0.084,
-    -0.039
+    -0.04
    ],
    "direction": [
     -0.707,
@@ -1331,7 +1362,7 @@
    "id": "orbit-7",
    "angle": 315.0,
    "target": [
-    0.123,
+    0.124,
     -0.084,
     0.123
    ],
@@ -1354,18 +1385,20 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "1e15e5962d1768b54ca773cffba1ff703cae70313140c07125a98e4a55ef32b5",
   "ink/dna-slice.svg": "61c0c94d8a1898121334440ccc964b830b46199846f5e7ed3a33c2bada9899fe",
   "ink/end-on.svg": "f6999f4ef8606e3234c98bc0c06f1b292173956f113eba033eedc59f30a83883",
   "ink/orbit-0.svg": "14bc7ae34ad770911ce46906918069f6861ada33711d165fe3260f59472c62fe",
   "ink/orbit-1.svg": "f541fa1ec13855a8dc2f61dfaf193f17728b007c056842c2662b07e4435e23fc",
   "ink/orbit-2.svg": "448d20340e0fa24d32f50dd7dfb32c2d98f71a0030b2d264f599606e54d50b41",
-  "ink/orbit-3.svg": "c9f562a181410b60d30f6a0954e076c6bef8d197a51d926c160c2c036fe63fca",
+  "ink/orbit-3.svg": "e3fd6bbfd7d055373b66e8f838a6d33bd68a8058068a5dd65d24a5f14fc2effb",
   "ink/orbit-4.svg": "c378c4949192fcfd36ac82353bac3d6eeb6c1c14ab00f25d9a97a5c8b8df8368",
   "ink/orbit-5.svg": "6b0b8c084fe6259eb33492f1ac8380ef855ecf344fa8276d0da1caf40cdd55ae",
   "ink/orbit-6.svg": "c3b6a31ceb766ca414de8c7ecbe4344261bc0cc770d6098b0f0cb3b1cd5414d8",
   "ink/orbit-7.svg": "c52792bb2cf10e7258ca501d96fac53de8e0322bffbcc2efc87536b94142ed9e",
   "ink/site-slice.svg": "3d474231f89918f5056f43228b3ddcc6996524fed5f467668640d607781ad5fb",
-  "l0.spk": "d683faf60efc50441c90c3d9a3e9340d69a7a9bee65b778b2cc1dc7abf2945c1",
-  "l1.spk": "ab70e1c7812ad091c8aaf7a0de4d273fbd34916913c1cb58f7df3bc78f4321e3"
+  "l0.spk": "566e2bbeab544f12a7b5b2891a63aabe8c8b9f5dcbcb983ee1e87a5ad6b43144",
+  "l1.spk": "350f32d43a9996a6179af1b5fd1f484c568c1eb046628eb7d87e74bf1125905e",
+  "trace.bin": "0c835f9ff64dfa0c7de46a59184f0af6886871c629a74f9da1b1d909e743cdd0"
  }
 }

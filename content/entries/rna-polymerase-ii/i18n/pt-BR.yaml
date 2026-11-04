@@ -58,8 +58,8 @@ tour:
     title: DNA na fenda
     text: 'Vista de cima: o DNA fica na fenda entre {rpb1|Rpb1} e {rpb2|Rpb2}. Uma pinça móvel, formada principalmente por Rpb1, fechou-se sobre ele, o que ajuda a enzima a se manter no DNA ao longo de um gene inteiro.'
   reading-the-template:
-    title: Lendo a fita molde
-    text: 'Cortada ao longo do DNA: a dupla hélice entra pela esquerda e se abre numa bolha. A {template-strand} faz uma curva fechada para dentro do sítio ativo, onde o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna}. O RNA fica pareado com a fita molde por cerca de nove bases e depois se solta como uma fita única, o começo de um novo RNAm; atrás da enzima, o DNA volta a se fechar.'
+    title: Qual fita é lida?
+    text: Dentro da enzima, a dupla hélice de DNA se abre numa bolha. No sítio ativo, o {magnesium} ajuda a ligar cada nucleotídeo novo ao {rna} que cresce, e atrás da enzima o DNA volta a se fechar. Só uma das duas fitas de DNA guia o RNA.
     predict:
       question: Qual fita de DNA a RNA polimerase lê para construir o RNA?
       options:
@@ -68,6 +68,18 @@ tour:
       - A fita não molde (codificadora)
       - A fita que estiver por cima
       reveal: A fita molde. O RNA é construído pareando com ela, então o RNA novo tem a mesma sequência da fita não molde, com U onde o DNA tem T. Por isso a fita não molde também é chamada de fita codificadora.
+      feedback:
+      - 'Num gene, só uma fita é lida: o RNA é construído pareando com ela, enquanto a outra fita fica de lado na bolha.'
+      - Sim. Num corte, a {template-strand} faz uma curva fechada para dentro do sítio ativo, e o RNA novo fica pareado com ela por cerca de nove bases antes de se soltar.
+      - 'Sua sequência coincide com a do RNA, por isso ela se chama fita codificadora, mas não é a que é lida: o RNA se pareia com a outra fita.'
+      - Na célula, o DNA não tem um lado de cima. Qual fita é lida depende do sentido do gene, e isso muda de um gene para outro.
+    explain:
+      prompt: Explique como o RNA acaba tendo a mesma sequência da fita codificadora.
+      model: 'A polimerase constrói o RNA pareando cada nucleotídeo novo com uma base da {template-strand}: A com U, T com A, G com C e C com G. A {nontemplate-strand} também está pareada com a fita molde; assim, o RNA e a fita codificadora são ambos complementares a ela e, portanto, iguais entre si, com U no RNA onde o DNA tem T.'
+      points:
+      - Cada nucleotídeo novo se pareia com uma base da fita molde.
+      - A fita codificadora também é complementar à fita molde.
+      - Por isso, o RNA coincide com a fita codificadora, com U no lugar de T.
 why:
   lead:
     text: Um gene não consegue construir uma proteína direto do DNA. Primeiro, a RNA polimerase II o copia em RNA mensageiro (RNAm), uma cópia de trabalho que os ribossomos conseguem ler. Nas suas células, e em toda célula com núcleo, ela produz o RNAm de cada gene que codifica uma proteína.
@@ -76,3 +88,10 @@ why:
       text: O cogumelo chapéu-da-morte contém α-amanitina, um veneno que bloqueia essa enzima. Sem RNAm novo, as células ficam sem proteínas e morrem; o fígado é o mais atingido. Esse cogumelo causa a maioria das intoxicações fatais por cogumelos.
     nobel:
       text: Roger Kornberg ganhou o Prêmio Nobel de Química de 2006 por seus estudos sobre como as células com núcleo copiam seus genes. Sua equipe também flagrou essa enzima com a α-amanitina ligada, mostrando onde o veneno se encaixa.
+hook:
+  question: Como uma célula copia um gene do seu DNA?
+  text: Uma máquina de doze subunidades lê o DNA e escreve RNA.
+recap:
+- A RNA polimerase II tem doze subunidades; as duas maiores, {rpb1|Rpb1} e {rpb2|Rpb2}, formam a fenda que segura o DNA.
+- Ela lê a {template-strand} e constrói um {rna|RNA} que se pareia com ela.
+- No sítio ativo, um {magnesium|íon magnésio} ajuda a ligar cada nucleotídeo novo.

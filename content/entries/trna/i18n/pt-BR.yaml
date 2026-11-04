@@ -42,8 +42,8 @@ stats:
     label: Largura
 tour:
   not-a-cloverleaf:
-    title: Trevo ou L?
-    text: 'Uma única cadeia de 76 nucleotídeos se dobra sobre si mesma em quatro braços: o {acceptor-stem}, o {d-arm}, o {anticodon-arm} e o {t-arm}. Os livros didáticos costumam desenhá-los como um trevo achatado.'
+    title: Que forma tem?
+    text: 'Uma única cadeia de 76 nucleotídeos se dobra sobre si mesma em quatro braços: o {acceptor-stem}, o {d-arm}, o {anticodon-arm} e o {t-arm}. Os livros didáticos costumam desenhá-los como um trevo achatado. Aqui você vê a molécula real de ponta.'
     predict:
       question: Que forma tem um RNAt de verdade em três dimensões?
       options:
@@ -52,12 +52,24 @@ tour:
       - Um bastão reto
       - Um anel fechado
       reveal: Um L. O trevo é um mapa de quais bases se pareiam. Em 3D, o braço aceptor se empilha sobre o braço T e forma uma barra do L; o braço D se empilha sobre o braço do anticódon e forma a outra, e as alças D e T se encaixam no canto. É esse L que mantém bem afastadas as duas pontas de trabalho.
+      feedback:
+      - O trevo é um mapa achatado de quais bases se pareiam. Em 3D, os quatro braços se empilham de dois em dois.
+      - 'Sim: dois braços empilhados ponta com ponta formam cada barra do L.'
+      - De ponta, pode parecer um bastão. Vista de lado, aparecem as duas barras do L.
+      - As duas pontas da cadeia se encontram, sim, pareadas no braço aceptor, mas a molécula se dobra num L, não num anel.
   two-ends:
     title: Duas pontas-chave
     text: Embaixo, o {anticodon} pareia com um códon do RNAm. Na ponta da barra de cima, a {cca-end} carrega o aminoácido. O L os mantém a cerca de 7 nm de distância; assim, um único RNAt alcança da subunidade menor do ribossomo, onde os códons são lidos, até a subunidade maior, onde se formam as ligações peptídicas.
   one-long-helix:
     title: Uma hélice comprida
-    text: 'Olhando ao longo da barra de cima a partir da {cca-end}: o {acceptor-stem} e o {t-arm} se empilham ponta com ponta numa única dupla hélice contínua, com o {anticodon-arm} pendurado embaixo. Essa barra rígida mantém o aminoácido a uma distância fixa do anticódon.'
+    text: 'Olhando ao longo da barra de cima a partir da {cca-end}: o {acceptor-stem} e o {t-arm} se empilham ponta com ponta numa única dupla hélice contínua, com o {anticodon-arm} pendurado embaixo.'
+    explain:
+      prompt: Por que um RNAt precisa ter forma de L, com suas duas pontas bem afastadas?
+      model: Uma ponta, o {anticodon}, precisa parear com um códon do RNAm na subunidade menor do ribossomo. A outra, a {cca-end}, leva o aminoácido à subunidade maior, onde se formam as ligações peptídicas. O L mantém as duas pontas a cerca de 7 nm de distância; assim, um único RNAt alcança os dois lugares ao mesmo tempo.
+      points:
+      - O anticódon pareia com um códon do RNAm.
+      - A extremidade CCA carrega o aminoácido.
+      - O L cobre a distância entre os sítios das duas subunidades.
 why:
   lead:
     text: 'Os genes são escritos em letras lidas de três em três; as proteínas são cadeias de aminoácidos. Um códon de três letras não se parece em nada com um aminoácido, então as células precisam de um adaptador: o RNA transportador. Cada RNAt carrega um aminoácido numa ponta e, na outra, três letras que pareiam com o códon correspondente.'
@@ -66,3 +78,10 @@ why:
       text: 'Há 61 códons para 20 aminoácidos, mas as células têm menos tipos de RNAt. Em 1966, Crick propôs o motivo: a terceira letra pode parear de forma frouxa, então um RNAt lê mais de um códon.'
     disease:
       text: Uma única letra trocada num RNAt pode causar doença. A maioria das pessoas com MELAS, que afeta o cérebro e os músculos, tem uma troca de A por G na {d-arm|alça D} de um RNAt mitocondrial da leucina.
+hook:
+  question: Como uma célula sabe qual aminoácido corresponde a cada códon?
+  text: Um RNA pequeno, com duas pontas bem afastadas, faz essa correspondência.
+recap:
+- Um RNAt é uma única cadeia de 76 nucleotídeos dobrada em quatro braços.
+- Em 3D, os braços se empilham de dois em dois e formam um L, não um trevo achatado.
+- O {anticodon} lê o códon numa ponta; a {cca-end} carrega o aminoácido na outra.

@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 2.05,
   "doi": "10.1006/jmbi.1997.1253",
+  "pmid": 9325099,
   "citation_title": "The high resolution crystal structure of deoxyhemoglobin S.",
   "journal": "J.Mol.Biol.",
   "year": 1997,
@@ -105,7 +106,7 @@
     ],
     [
      1.37,
-     -45.71,
+     -45.7,
      -6.91,
      -0.4,
      -0.81,
@@ -442,7 +443,7 @@
    "centroid": [
     17.76,
     -5.37,
-    -2.1
+    -2.09
    ],
    "radius": 22.69,
    "aabb": [
@@ -501,7 +502,7 @@
     [
      36.03,
      -6.48,
-     -9.25,
+     -9.24,
      0.61,
      0.72,
      -0.33
@@ -567,7 +568,7 @@
     ],
     [
      18.35,
-     -32.81,
+     -32.8,
      14.04,
      0.33,
      0.11,
@@ -674,14 +675,14 @@
      -34.14
     ],
     [
-     17.89,
+     17.9,
      52.29,
      37.61
     ]
    ],
    "anchors": [
     [
-     12.04,
+     12.05,
      6.74,
      13.46,
      0.99,
@@ -835,7 +836,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 0
   },
   {
    "id": "B",
@@ -843,7 +845,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 1
   },
   {
    "id": "C",
@@ -851,7 +854,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 2
   },
   {
    "id": "D",
@@ -859,7 +863,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 3
   },
   {
    "id": "E",
@@ -867,7 +872,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 4
   },
   {
    "id": "F",
@@ -875,7 +881,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 5
   },
   {
    "id": "G",
@@ -883,7 +890,8 @@
    "entity": "1",
    "description": "HEMOGLOBIN S (DEOXY), ALPHA CHAIN",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 6
   },
   {
    "id": "H",
@@ -891,7 +899,8 @@
    "entity": "2",
    "description": "HEMOGLOBIN S (DEOXY), BETA CHAIN",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 7
   },
   {
    "id": "A",
@@ -899,7 +908,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 0
   },
   {
    "id": "B",
@@ -907,7 +917,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 1
   },
   {
    "id": "C",
@@ -915,7 +926,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 2
   },
   {
    "id": "D",
@@ -923,7 +935,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 3
   },
   {
    "id": "E",
@@ -931,7 +944,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 4
   },
   {
    "id": "F",
@@ -939,7 +953,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 5
   },
   {
    "id": "G",
@@ -947,7 +962,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 6
   },
   {
    "id": "H",
@@ -955,9 +971,35 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 7
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1148,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 9104,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -978,7 +1020,8 @@
   "heavy_atoms": 9104,
   "exposed_atoms": 4068,
   "residues": 1156,
-  "chains": 16
+  "chains": 16,
+  "units": 8
  },
  "measures": {
   "height": {
@@ -1024,7 +1067,7 @@
    "target": [
     1.687,
     0.905,
-    0.0
+    0.001
    ],
    "direction": [
     0.0,
@@ -1106,7 +1149,7 @@
    "target": [
     1.687,
     0.905,
-    0.0
+    0.001
    ],
    "direction": [
     0.0,
@@ -1129,7 +1172,7 @@
    "id": "orbit-1",
    "angle": 45.0,
    "target": [
-    0.52,
+    0.521,
     0.905,
     -0.52
    ],
@@ -1206,7 +1249,7 @@
    "target": [
     1.687,
     0.905,
-    0.0
+    0.001
    ],
    "direction": [
     0.0,
@@ -1229,7 +1272,7 @@
    "id": "orbit-5",
    "angle": 225.0,
    "target": [
-    0.52,
+    0.521,
     0.905,
     -0.52
    ],
@@ -1302,18 +1345,20 @@
   }
  ],
  "output_sha256": {
-  "ink/orbit-0.svg": "df8af2bcb2da95166b6dcc5e157ac0b28840c20435027a988de58f882e99b84e",
-  "ink/orbit-1.svg": "90e964ab5a1d230bf7ee94dff5cd7f5ea939b924aedd7811385a3148389f5e85",
+  "chan.bin": "3a5821016a0fadd8da6591dcd713fb8097122815098721cafbe098792ed581e3",
+  "ink/orbit-0.svg": "9e158895077dd039aa092c723e2fbab18171579b1df1e38427df34dcb4c879f2",
+  "ink/orbit-1.svg": "e0207a86bcc1a6eb1cd2c305e63d45a0a9b95cef06c0fdc7bb2e5c68bbe1e616",
   "ink/orbit-2.svg": "0b3d4bd4489db8f479d5095c35d025f6b40e1f960b34b155f22db4d07c01fe3b",
   "ink/orbit-3.svg": "f270ae5275d4cbf978c2a1531dabf90815d90a099e5616672e3c437c219a6533",
   "ink/orbit-4.svg": "d66fd882cbebf73dd561f030ec366c1a77f2d0a1eb5ab2c66c6d843236e16989",
   "ink/orbit-5.svg": "ea02cde0b1c9a12990b0424b5fc49b6716a6aa034c923d4e5d2384ce12a82a7b",
   "ink/orbit-6.svg": "439db58397fcd94167dc6f9d9a59f72466776e83f71ca8b5ca799f9616127e9e",
   "ink/orbit-7.svg": "c0c1d3ac524ffba13f4da3927bbe51f91d452451d5ec8d7aa13a86b4b417d6a6",
-  "ink/side.svg": "50d9294d1d5c8ea2d34e5a357f6baf6b53355afc5fb396c32cc83ef51e5dcde1",
+  "ink/side.svg": "eebd5b8fb208eb54c68ce621ad41bfee9dd4d9de965a1ddcfbca390b9b531ce5",
   "ink/slice.svg": "56df8baa4ec85ab0d31a5e5b7c1cea226fc465f78c6fd1a95784d794a37fa1ce",
   "ink/top.svg": "3e04403345242d063884ca95be5344903889065510c66f80188c4681d3b1d00e",
-  "l0.spk": "0fdd44ab8f784d9bf69548e79c8be63cc21b1bb61e3ac76c4c0a5a83e534131f",
-  "l1.spk": "d16d870d9fdea275e8c4a10c500af6c4ca17f582534c29bfdddfa345646b5873"
+  "l0.spk": "4a89f9483eae68ca6469f4cfabce9b482c84863d16b2b9968e8bc398138471f4",
+  "l1.spk": "ad9107e958f99b4c11619b52c20e2aab5c265954cf1c5889e7471468d1781e44",
+  "trace.bin": "48103d4b3e91cc505d9979611088e5c27b39718bd39ab22215de887bc1e11752"
  }
 }

@@ -63,6 +63,16 @@
   "fact": "atp_turnover_per_day"
  },
  "habitat": "Inner mitochondrial membrane · chloroplast thylakoids · bacterial plasma membrane",
+ "hook": {
+  "question": "How do your cells make their ATP, the fuel for almost everything they do?",
+  "text": "Much of it comes from a motor that spins."
+ },
+ "minutes": 6,
+ "recap": [
+  "ATP synthase is a rotary motor: protons flowing through it turn its {c-ring} and {central-stalk}.",
+  "The turning stalk drives the three {beta|β subunits} in turn, making 3 ATP per full turn.",
+  "In cow mitochondria each ATP costs 8/3 ≈ 2.7 protons; motors with larger rings pay more."
+ ],
  "zoom_trail": [
   {
    "id": "cell",
@@ -408,8 +418,28 @@
      "8"
     ],
     "answer": 1,
+    "feedback": [
+     "One proton turns the ring by only one c subunit, an eighth of a turn, and a whole turn makes 3 ATP.",
+     "Yes: one full turn takes 8 protons, one per c subunit, and makes 3 ATP.",
+     "3 is how many ATP one turn makes, not how many protons each ATP costs.",
+     "8 protons make one full turn, but that turn makes 3 ATP, not 1."
+    ],
     "reveal": "8 protons ÷ 3 ATP ≈ 2.7 per ATP, the lowest cost known for the motor itself (bringing ADP and phosphate in costs about one more). E. coli (10) and chloroplasts (14) pay more. Switch organisms to compare.",
+    "observe": {
+     "view": "membrane-slice",
+     "part": "c-ring"
+    },
     "key": "55708b915c6c"
+   },
+   "explain": {
+    "key": "fee89c12cfa0",
+    "prompt": "Explain how a flow of protons ends up as ATP.",
+    "model": "Protons pass through {subunit-a} and turn the {c-ring}, one c subunit per proton. The {central-stalk} turns with the ring, inside the head, which the {peripheral-stalk} holds still. As it turns, the stalk changes the shape of each {beta|β subunit} in turn, so that each one binds ADP and phosphate, makes ATP, then releases it.",
+    "points": [
+     "Protons flowing through turn the c-ring and the central stalk.",
+     "The head is held still while the stalk turns inside it.",
+     "The turning stalk reshapes each β subunit in turn: bind, make, release."
+    ]
    }
   }
  ]

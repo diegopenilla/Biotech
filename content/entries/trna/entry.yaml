@@ -33,6 +33,16 @@ wonder:
 habitat: "Cytoplasm · every living cell"
 related: [trna-synthetase, ribosome, rna-polymerase-ii]
 
+# The lesson: its opening question, about how long it takes, and what the learner takes away.
+hook:
+  question: "How does a cell know which amino acid each codon stands for?"
+  text: "A small RNA with two ends, far apart, does the matching."
+minutes: 5
+recap:
+  - "A tRNA is one chain of 76 nucleotides folded into four arms."
+  - "In 3D the arms stack in pairs into an L, not a flat cloverleaf."
+  - "The {anticodon} reads the codon at one end; the {cca-end} carries the amino acid at the other."
+
 default_variant: yeast-phe
 variants:
   yeast-phe: { label: "Yeast tRNA for phenylalanine" }
@@ -53,14 +63,16 @@ stats:
 
 default_view: side
 tour:
+  # Asked end-on, where the shape is hard to judge; the side view (observe) shows the L.
   - id: not-a-cloverleaf
-    view: side
+    view: down-the-top-arm
     lod: 0
-    title: "Cloverleaf or L?"
+    title: "What shape?"
     text: >-
       One chain of 76 nucleotides folds back on itself into four arms: the
       {acceptor-stem}, the {d-arm}, the {anticodon-arm} and the {t-arm}.
-      Textbooks often draw them as a flat cloverleaf.
+      Textbooks often draw them as a flat cloverleaf. Here you are looking at
+      the real molecule end-on.
     predict:
       question: "What shape does a real tRNA have in three dimensions?"
       options:
@@ -69,6 +81,12 @@ tour:
         - "A straight rod"
         - "A closed ring"
       answer: 1
+      feedback:
+        - "The cloverleaf is a flat map of which bases pair. In 3D, the four arms stack in pairs."
+        - "Yes: two arms stacked end to end make each bar of the L."
+        - "End-on it can look like a rod. Seen from the side, the two bars of the L appear."
+        - "The chain's two ends do meet, paired in the acceptor stem, but the molecule folds into an L, not a ring."
+      observe: { view: side }
       reveal: >-
         An L. The cloverleaf is a map of which bases pair. In 3D the acceptor
         stem stacks on the T arm to make one bar of the L, the D arm stacks on
@@ -92,5 +110,15 @@ tour:
     text: >-
       Looking down the top bar from the {cca-end}: the {acceptor-stem} and
       the {t-arm} stack end to end into one continuous double helix, with the
-      {anticodon-arm} hanging below. This stiff bar keeps the amino acid at a
-      fixed distance from the anticodon.
+      {anticodon-arm} hanging below.
+    explain:
+      prompt: "Why does a tRNA need to be an L, with its two ends far apart?"
+      model: >-
+        One end, the {anticodon}, must pair with a codon on the mRNA in the
+        ribosome's small subunit. The other, the {cca-end}, carries the amino
+        acid to the large subunit, where peptide bonds form. The L holds the two
+        ends about 7 nm apart, so one tRNA reaches both places at once.
+      points:
+        - "The anticodon pairs with a codon on the mRNA."
+        - "The CCA end carries the amino acid."
+        - "The L spans the distance between the two subunits' sites."

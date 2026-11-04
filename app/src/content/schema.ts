@@ -82,6 +82,14 @@ export const CodexIndexSchema = z.strictObject({
       counts: z
         .strictObject({ parts: z.number().int().min(0), stops: z.number().int().min(0), checks: z.number().int().min(0) })
         .optional(),
+      /** The default variant's pack directory, for drawing the entry outside its page (the line-up). */
+      pack: z.string().optional(),
+      /** Bounding radius of that pack in Å, from its canonical origin (true scale). */
+      radius: z.number().positive().optional(),
+      /** How many parts that pack colours (its meta.json `parts`). */
+      parts: z.number().int().min(0).optional(),
+      /** The entry's hook question (its lesson's opening), shown as "Next: …" at the end of the one before. */
+      hook: z.string().optional(),
     }),
   ),
   /** Units shaped like a biology course, in its order; each lists its chapters in reading order. */
@@ -97,14 +105,38 @@ export const CodexIndexSchema = z.strictObject({
 });
 export type CodexIndex = z.infer<typeof CodexIndexSchema>;
 
+/** Where the model goes once a question is answered: a view that shows the answer, with a part lit. */
+const Observe = z.strictObject({
+  view: z.string(),
+  lod: z.number().int().min(0).optional(),
+  variant: z.string().optional(),
+  part: z.string().optional(),
+});
+
 const Predict = z.strictObject({
+  /** The kind of check; only one choice so far (absent means "choice"). More kinds join this union. */
+  kind: z.enum(["choice"]).optional(),
   question: z.string(),
   options: z.array(z.string()).min(2),
   answer: z.number().int().min(0),
   reveal: z.string(),
+  /** Feedback on each option, in the options' order: why that answer is right, or what it misses. */
+  feedback: z.array(z.string()).optional(),
+  observe: Observe.optional(),
   /** Identifies the question in every language (a hash of its English): answers are stored by it. */
   key: z.string(),
 });
+export type Predict = z.infer<typeof Predict>;
+
+/** Explain in your own words, then compare with a model answer and grade yourself. */
+const Explain = z.strictObject({
+  /** Identifies the prompt in every language (a hash of its English): self-grades are stored by it. */
+  key: z.string(),
+  prompt: z.string(),
+  model: z.string(),
+  points: z.array(z.string()).min(1),
+});
+export type Explain = z.infer<typeof Explain>;
 
 export const EntrySchema = z.strictObject({
   schema: z.literal("atlas.entry/2"),
@@ -127,6 +159,12 @@ export const EntrySchema = z.strictObject({
     .nullish(),
   wonder: z.strictObject({ text: z.string(), fact: z.string() }).nullish(),
   habitat: z.string().nullish(),
+  /** The lesson's opening question, and a line under it. */
+  hook: z.strictObject({ question: z.string(), text: z.string().optional() }).optional(),
+  /** About how long the lesson takes, in minutes. */
+  minutes: z.number().int().min(1).optional(),
+  /** What the learner now knows: the lesson's closing lines. */
+  recap: z.array(z.string()).optional(),
   zoom_trail: z.array(RegistryRef),
   related: z.array(RegistryRef),
   default_variant: z.string(),
@@ -168,6 +206,7 @@ export const EntrySchema = z.strictObject({
       title: z.string(),
       text: z.string(),
       predict: Predict.optional(),
+      explain: Explain.optional(),
     }),
   ),
 });
@@ -197,7 +236,10 @@ export const MoleculeMetaSchema = z.object({
     organism: z.string(),
     method: z.string(),
     resolution: z.number().nullable(),
-    doi: z.string(),
+    /** The primary citation's DOI; null (or "?" in older packs) when the mmCIF has none. */
+    doi: z.string().nullable(),
+    /** The primary citation's PubMed id, when the mmCIF has one. */
+    pmid: z.number().int().nullable().optional(),
     citation_title: z.string(),
     journal: z.string(),
     year: z.number(),
@@ -224,6 +266,36 @@ export const MoleculeMetaSchema = z.object({
       anchors: z.array(z.array(z.number()).length(6)).optional(),
     }),
   ),
+  /** Chain instances, indexed by the spk `chain` column. */
+  chains: z.array(
+    z.object({
+      id: z.string(),
+      label_id: z.string(),
+      entity: z.string(),
+      description: z.string(),
+      polymer: z.boolean(),
+      role: z.string(),
+      /** Symmetry copy, in a biological assembly. */
+      copy: z.number().int().optional(),
+      /** The piece it moves with when taken apart: each polymer instance is a unit; ligands join their host. */
+      unit: z.number().int().min(0),
+    }),
+  ),
+  /** trace.bin (SPT1): per polymer residue, guide atoms into l0 and secondary structure. */
+  trace: z.object({
+    file: z.string(),
+    count: z.number().int().min(0),
+    method: z.enum(["deposited", "none"]),
+    detail: z.string(),
+  }),
+  /** chan.bin (SPC1): per l0 atom, atomic number and residue class (an index into `classes`, palette keys). */
+  chan: z.object({
+    file: z.string(),
+    count: z.number().int().min(0),
+    elements: z.array(z.string()),
+    classes: z.array(z.string()),
+    detail: z.string(),
+  }),
   lods: z.array(
     z.object({
       level: z.number().int(),

@@ -50,6 +50,16 @@
  },
  "wonder": null,
  "habitat": "Núcleo celular · plantas, animais e fungos",
+ "hook": {
+  "question": "Como uma célula guarda seu DNA tão comprido num núcleo minúsculo e ainda consegue lê-lo?",
+  "text": "O primeiro passo é um carretel."
+ },
+ "minutes": 5,
+ "recap": [
+  "Um nucleossomo é {dna|DNA} enrolado cerca de 1,7 vez em torno de um carretel de oito histonas.",
+  "O carretel tem duas cópias de cada: {h3|H3}, {h4|H4}, {h2a|H2A} e {h2b|H2B}.",
+  "As histonas, positivas, prendem o DNA, negativo, por muitos contatos fracos; assim, ele pode se desenrolar quando um gene é lido."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -248,8 +258,28 @@
      "Um nó dado no DNA"
     ],
     "answer": 1,
+    "feedback": [
+     "Ligações covalentes prenderiam o DNA no lugar, mas a célula precisa desenrolá-lo para ler seus genes.",
+     "Sim: histonas positivas, DNA negativo. Muitos contatos fracos somam uma pegada firme que ainda pode ser desfeita.",
+     "Pares de bases só se formam entre bases de ácidos nucleicos, e as histonas são proteínas. Elas tocam principalmente o esqueleto do DNA.",
+     "Não há nó nenhum: o DNA fica do lado de fora do carretel, preso por muitos contatos fracos."
+    ],
     "reveal": "Cargas opostas. As histonas são ricas em lisina e arginina, que têm carga positiva, e o esqueleto de fosfatos do DNA é negativo. Muitos contatos fracos, e não ligações covalentes, mantêm o carretel unido; assim, a célula pode afrouxar o DNA quando um gene precisa ser lido.",
+    "observe": {
+     "view": "face",
+     "part": "dna"
+    },
     "key": "4577dac9c90f"
+   },
+   "explain": {
+    "key": "38882533a5df",
+    "prompt": "Por que é útil que contatos fracos, e não ligações fortes, prendam o DNA ao carretel?",
+    "model": "O DNA bem enrolado nas histonas é difícil de ler para a célula. Como a pegada é feita de muitos contatos fracos, o DNA pode se desenrolar e voltar a se enrolar. As células ajustam essa pegada, por exemplo acrescentando marcas químicas às caudas das histonas, e isso ajuda a ligar e desligar genes.",
+    "points": [
+     "Muitos contatos fracos formam uma pegada que pode ser afrouxada.",
+     "O DNA desenrolado pode ser lido; o DNA bem enrolado é difícil de alcançar.",
+     "As marcas nas caudas das histonas ajudam a ligar e desligar genes."
+    ]
    }
   }
  ]

@@ -51,6 +51,16 @@
   "fact": "ribosome_waters_ions"
  },
  "habitat": "Cytoplasme · toutes les cellules vivantes",
+ "hook": {
+  "question": "Comment une cellule transforme-t-elle un message écrit en ARN en protéine ?",
+  "text": "Voici la machine qui lit le message et relie les acides aminés."
+ },
+ "minutes": 4,
+ "recap": [
+  "Le ribosome a deux sous-unités : la petite lit l’{mrna|ARNm}, la grande relie les acides aminés.",
+  "Les {trnas|ARNt} apportent les acides aminés en appariant leurs anticodons aux codons.",
+  "C’est son ARNr, et non ses protéines, qui forme chaque liaison peptidique : le ribosome est un ribozyme."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -254,22 +264,42 @@
    "text": "La petite sous-unité, bâtie autour de l’{rrna-16s}, lit l’{mrna}. La grande sous-unité, bâtie autour de l’{rrna-23s-5s}, assemble les acides aminés apportés par les {trnas}. Les protéines, comme {proteins-50s|celles de la grande sous-unité}, se trouvent surtout à l’extérieur. La lecture et la construction se font toutes deux dans l’espace entre les deux sous-unités."
   },
   {
-   "id": "in-the-gap",
-   "view": "trna-slice",
+   "id": "who-joins-them",
+   "view": "side",
    "lod": 0,
-   "title": "Là où les codons rencontrent les acides aminés",
-   "text": "Coupé dans l’espace entre les sous-unités, le plan traverse les {trnas}, placés côte à côte. Un bout de chacun s’apparie à l’ARNm dans la petite sous-unité ; l’autre atteint la grande sous-unité, où les acides aminés sont reliés. L’antibiotique {paromomycin} est tout près, là où les codons sont vérifiés.",
+   "title": "Qui relie les acides aminés ?",
+   "text": "Chacun des {trnas} apporte un acide aminé, et la grande sous-unité le relie à la chaîne protéique qui s’allonge. Le ribosome est fait d’ARN et de protéines, comme les {proteins-30s}. Lequel des deux fait la liaison ?",
    "predict": {
-    "question": "Dans la grande sous-unité, qu’est-ce qui relie chaque nouvel acide aminé à la chaîne protéique qui s’allonge ?",
+    "question": "Quelle partie du ribosome relie un acide aminé au suivant ?",
     "options": [
-     "Une enzyme faite de protéine",
-     "L’ARN du ribosome",
-     "L’ARNt, tout seul",
+     "Ses protéines",
+     "Son ARN",
+     "Les ARNt eux-mêmes",
      "L’ARNm"
     ],
     "answer": 1,
-    "reveal": "L’ARN du ribosome. Seul l’ARNr atteint l’endroit où la nouvelle liaison se forme ; aucune protéine ribosomique n’est assez proche pour y participer. Le ribosome est donc un ribozyme : une enzyme faite d’ARN.",
-    "key": "d8f8c26146fb"
+    "feedback": [
+     "C’est logique de le penser : la plupart des enzymes sont des protéines. Mais ici, le site où se forme la liaison est fait d’ARN.",
+     "Oui : la liaison se forme dans une poche de l’{rrna-23s-5s|ARNr} de la grande sous-unité.",
+     "Les ARNt apportent les acides aminés et les maintiennent en place, mais la liaison se forme dans un site fait par l’ARN du ribosome.",
+     "L’ARNm est le message lu, dans la petite sous-unité ; les liaisons se forment dans la grande sous-unité."
+    ],
+    "reveal": "Son ARN. Le site où se forment les liaisons peptidiques est tapissé par l’ARNr de la grande sous-unité : le ribosome est donc un ribozyme, une enzyme faite d’ARN. Ses protéines sont surtout à l’extérieur, où elles aident à maintenir la forme de l’ARN.",
+    "observe": {
+     "view": "trna-slice",
+     "part": "rrna-23s-5s"
+    },
+    "key": "6825322a3dd8"
+   },
+   "explain": {
+    "key": "5e4f944a9bff",
+    "prompt": "Expliquez pourquoi on dit que le ribosome est un ribozyme, et pourquoi cela intéresse tant les biologistes.",
+    "model": "Un ribozyme est une enzyme faite d’ARN. Dans le ribosome, le site qui relie les acides aminés est construit en {rrna-23s-5s|ARNr}, pas en protéine. Toutes les protéines d’une cellule sont fabriquées par des ribosomes : la machine qui fabrique les protéines fonctionne donc elle-même grâce à l’ARN. Cela appuie l’idée que l’ARN faisait de la chimie avant que les protéines n’existent : le monde à ARN.",
+    "points": [
+     "Un ribozyme est une enzyme faite d’ARN.",
+     "C’est l’ARNr du ribosome, et non ses protéines, qui forme chaque liaison peptidique.",
+     "Cela appuie l’idée d’un monde à ARN primitif, antérieur aux protéines."
+    ]
    }
   }
  ]

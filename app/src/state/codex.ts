@@ -26,10 +26,42 @@ export interface ViewState {
 export type Look = "shaded" | "illustration";
 export const LOOKS: readonly Look[] = ["shaded", "illustration"];
 
+/**
+ * Where the learner is in the entry's lesson: its opening (the hook; only when the entry has
+ * one), a tour stop, or the recap at the end.
+ */
+export type Phase = "begin" | "tour" | "recap";
+export const PHASES: readonly Phase[] = ["begin", "tour", "recap"];
+
+/** One step of the lesson, in order: Begin (when there is a hook), each stop, then Recap. */
+export type Step = { phase: "begin" } | { phase: "tour"; stop: number } | { phase: "recap" };
+
+export function lessonSteps(entry: Entry): Step[] {
+  return [
+    ...(entry.hook ? [{ phase: "begin" } as const] : []),
+    ...entry.tour.map((_, stop) => ({ phase: "tour", stop }) as const),
+    { phase: "recap" } as const,
+  ];
+}
+
+/** The index of the learner's step in `lessonSteps`. */
+export function stepIndex(s: Pick<CodexState, "entry" | "phase" | "stop">): number {
+  const steps = lessonSteps(s.entry);
+  if (s.phase === "begin" && s.entry.hook) return 0;
+  if (s.phase === "recap") return steps.length - 1;
+  return steps.findIndex((x) => x.phase === "tour" && x.stop === s.stop);
+}
+
 export interface CodexState extends ViewState {
   index: CodexIndex;
   entry: Entry;
   stop: number;
+  /** The lesson's opening, a tour stop (`stop`), or its recap. */
+  phase: Phase;
+  /** The model shows the stop's question's `observe` view (after answering), not the stop's own. */
+  observing: boolean;
+  /** Where the learner was last in this entry before this visit (to offer "continue"), if anywhere. */
+  resume: number | null;
   hovered: string | null;
   selected: string | null;
   /** Bumped when a part should be framed by the camera (e.g. a live word was clicked). */
@@ -58,6 +90,13 @@ export interface CodexState extends ViewState {
   setLook(l: Look): void;
   /** Go to a tour stop: marks it visited and records it as `last` in the progress. */
   goToStop(i: number): void;
+  /** Go to a step of the lesson (`lessonSteps`); reaching the recap marks the entry done. */
+  goToStep(k: number): void;
+  /** The next or previous step of the lesson (the `n` and `p` keys). */
+  nextStep(): void;
+  prevStep(): void;
+  /** Fly to the current stop's `observe` view (its question answered) and light its part. */
+  observe(): void;
   hover(part: string | null): void;
   select(part: string | null): void;
   /** Select a part, or clear the selection when that part is already selected. */
@@ -69,8 +108,13 @@ export interface CodexState extends ViewState {
   reset(): void;
   /** Forget this entry's discoveries, visits, answers, review cards and done day (here and in this device's storage). */
   resetProgress(): void;
-  /** Record the first answer to a tour stop's question (later answers don't replace it). */
-  answer(stop: string, key: string, choice: number, correct: boolean): void;
+  /**
+   * Record the first answer to a tour stop's question (later answers don't replace it), with how
+   * sure the learner said they were (0 guessing, 1 fairly sure, 2 certain).
+   */
+  answer(stop: string, key: string, choice: number, correct: boolean, conf?: 0 | 1 | 2): void;
+  /** Record how the learner graded their own explanation (0 missed, 1 partly, 2 got it); never what they wrote. */
+  explain(stop: string, key: string, grade: 0 | 1 | 2): void;
   /** Move a review card to its next box (right) or back to the first (wrong). */
   grade(card: string, correct: boolean): void;
   setReviewing(on: boolean): void;
@@ -83,14 +127,28 @@ export interface CodexState extends ViewState {
 
 export type CodexStore = ReturnType<typeof createCodexStore>;
 
-/** The framing a learner returns to with Reset: the current tour stop, default organism. */
-export function baseline(entry: Entry, stop: number): ViewState {
+/**
+ * The framing a learner returns to with Reset: the current tour stop, default organism; once
+ * the stop's question is answered and its `observe` view shown, that view; on the recap, the
+ * entry's own opening view.
+ */
+export function baseline(entry: Entry, stop: number, observing = false, phase: Phase = "tour"): ViewState {
+  if (phase === "recap") {
+    return { variant: entry.default_variant, view: entry.default_view, lod: 0, cam: null, cut: null };
+  }
   const s = entry.tour[stop];
-  return { variant: entry.default_variant, view: s?.view ?? entry.default_view, lod: s?.lod ?? 0, cam: null, cut: null };
+  const o = observing ? s?.predict?.observe : undefined;
+  return {
+    variant: o?.variant ?? entry.default_variant,
+    view: o?.view ?? s?.view ?? entry.default_view,
+    lod: o?.lod ?? s?.lod ?? 0,
+    cam: null,
+    cut: null,
+  };
 }
 
 export function isAtBaseline(s: CodexState): boolean {
-  const b = baseline(s.entry, s.stop);
+  const b = baseline(s.entry, s.stop, s.observing, s.phase);
   return s.variant === b.variant && s.view === b.view && s.lod === b.lod && s.cam === null && s.cut === null &&
     s.selected === null;
 }
@@ -98,12 +156,17 @@ export function isAtBaseline(s: CodexState): boolean {
 export function createCodexStore(
   index: CodexIndex,
   entry: Entry,
-  initial: Partial<ViewState & { stop: number; reviewing: boolean; look: Look }>,
+  initial: Partial<ViewState & { stop: number; phase: Phase; reviewing: boolean; look: Look }>,
   persist: boolean,
 ) {
   let nonce = 0;
   const stop = Math.min(Math.max(initial.stop ?? 0, 0), Math.max(entry.tour.length - 1, 0));
-  const base = baseline(entry, stop);
+  // Opening on no particular stop starts the lesson at its beginning (when it has one).
+  const phase: Phase = initial.phase === "recap" || (initial.phase === "begin" && entry.hook) ? initial.phase
+    : initial.phase === undefined && initial.stop === undefined && entry.hook ? "begin" : "tour";
+  const base = baseline(entry, stop, false, phase);
+  const before = readProgress(persist).last;
+  const lastStop = before?.entry === entry.id ? entry.tour.findIndex((s) => s.id === before.stop) : -1;
   // Arriving at a stop marks it visited and remembers it as where the learner was last.
   const visit = (p: Progress, i: number): Progress => {
     const id = entry.tour[i]?.id;
@@ -117,6 +180,9 @@ export function createCodexStore(
     index,
     entry,
     stop,
+    phase,
+    observing: false,
+    resume: phase === "begin" && lastStop > 0 ? lastStop : null,
     variant: initial.variant ?? base.variant,
     view: initial.view ?? base.view,
     lod: initial.lod ?? base.lod,
@@ -141,8 +207,33 @@ export function createCodexStore(
     setCut: (cut) => set({ cut }),
     setLook: (look) => set({ look }),
     goToStop: (i) => {
-      set({ stop: i, ...baseline(get().entry, i), selected: null });
+      set({ stop: i, phase: "tour", observing: false, ...baseline(get().entry, i), selected: null });
       commit((p) => visit(p, i));
+    },
+    goToStep: (k) => {
+      const step = lessonSteps(entry)[k];
+      if (!step) return;
+      if (step.phase === "tour") return get().goToStop(step.stop);
+      const { stop } = get();
+      set({ phase: step.phase, observing: false, ...baseline(entry, step.phase === "begin" ? 0 : stop, false, step.phase),
+            ...(step.phase === "begin" ? { stop: 0 } : {}), selected: null });
+      if (step.phase === "recap") {
+        // The end of the lesson: the entry is done (the first day counts) and where the learner was is its last stop.
+        commit((p) => ({
+          ...p,
+          done: { ...p.done, [entry.id]: p.done[entry.id] ?? today() },
+          last: { ...p.last, entry: entry.id, stop: entry.tour[entry.tour.length - 1]?.id ?? "", day: today() },
+        }));
+      }
+    },
+    nextStep: () => get().goToStep(stepIndex(get()) + 1),
+    prevStep: () => get().goToStep(stepIndex(get()) - 1),
+    observe: () => {
+      const s = get();
+      const o = s.phase === "tour" ? s.entry.tour[s.stop]?.predict?.observe : undefined;
+      if (!o) return;
+      set({ observing: true, ...baseline(s.entry, s.stop, true) });
+      if (o.part) get().select(o.part);
     },
     hover: (part) => {
       if (get().hovered !== part) set({ hovered: part });
@@ -172,7 +263,10 @@ export function createCodexStore(
     toggleKey: (open) => set((s) => ({ keyOpen: open ?? !s.keyOpen })),
     setOrbiting: (orbiting) => set({ orbiting }),
     turn: (az, el) => set({ nudge: { az, el, nonce: ++nonce } }),
-    reset: () => set({ ...baseline(get().entry, get().stop), selected: null, hovered: null }),
+    reset: () => {
+      const s = get();
+      set({ ...baseline(s.entry, s.stop, s.observing, s.phase), selected: null, hovered: null });
+    },
     resetProgress: () => {
       commit((p) => {
         const drop = <T,>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => k !== entry.id));
@@ -182,21 +276,32 @@ export function createCodexStore(
           discovered: drop(p.discovered),
           visited: drop(p.visited),
           answers: drop(p.answers),
+          explained: drop(p.explained),
           cards: Object.fromEntries(Object.entries(p.cards).filter(([id]) => !mine(id))),
           done: drop(p.done),
         };
       });
       set({ selected: null });
     },
-    answer: (stopId, key, choice, correct) =>
+    answer: (stopId, key, choice, correct, conf) =>
       commit((p) => {
         const mine = p.answers[entry.id] ?? {};
         if (mine[stopId]?.key === key) return p; // the first answer is the one that counts
         const id = predictCard(entry.id, stopId);
+        const answer = { key, choice, correct, day: today(), tries: 1, ...(conf === undefined ? {} : { conf }) };
         return {
           ...p,
-          answers: { ...p.answers, [entry.id]: { ...mine, [stopId]: { key, choice, correct, day: today() } } },
-          cards: { ...p.cards, [id]: { box: correct ? 1 : 0, due: today() + (correct ? INTERVALS[1] : 1) } },
+          answers: { ...p.answers, [entry.id]: { ...mine, [stopId]: answer } },
+          cards: { ...p.cards, [id]: { ...p.cards[id], box: correct ? 1 : 0, due: today() + (correct ? INTERVALS[1] : 1) } },
+        };
+      }),
+    explain: (stopId, key, grade) =>
+      commit((p) => {
+        const mine = p.explained[entry.id] ?? {};
+        // Grading again replaces the grade (the learner may think better of it); other fields stay.
+        return {
+          ...p,
+          explained: { ...p.explained, [entry.id]: { ...mine, [stopId]: { ...mine[stopId], key, grade, day: today() } } },
         };
       }),
     grade: (card, correct) =>
@@ -216,7 +321,11 @@ export function createCodexStore(
     };
   });
   // The page counts as visiting the stop it opens on, and becomes where the learner was last.
-  store.setState({ progress: commitProgress(persist, store.getState().progress, (p) => visit(p, stop)) });
+  // Opening on the lesson's Begin card keeps where the learner was in this entry, so it can offer to continue.
+  store.setState({
+    progress: commitProgress(persist, store.getState().progress, (p) =>
+      phase === "begin" && p.last?.entry === entry.id ? p : visit(p, stop)),
+  });
   // Another tab changed this device's progress: show it here too.
   if (persist) {
     window.addEventListener("storage", (e) => {

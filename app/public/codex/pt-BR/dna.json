@@ -53,6 +53,16 @@
   "fact": "dna_first_turn"
  },
  "habitat": "Todas as células vivas · no núcleo das células de plantas e animais",
+ "hook": {
+  "question": "Como uma molécula pode guardar as instruções de um ser vivo, e ainda ser copiada?",
+  "text": "Tudo depende de duas fitas e de como suas bases se pareiam."
+ },
+ "minutes": 5,
+ "recap": [
+  "O DNA são duas fitas enroladas numa dupla hélice dextrógira, que correm em sentidos opostos.",
+  "Os esqueletos ficam do lado de fora; as bases se pareiam do lado de dentro, A com T e G com C.",
+  "Cada par está girado cerca de 36° em relação ao seguinte; assim, uns dez pares fazem uma volta completa."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -196,10 +206,10 @@
   },
   {
    "id": "inside-the-helix",
-   "view": "base-pair-slice",
+   "view": "side",
    "lod": 0,
    "title": "Dentro da hélice",
-   "text": "Um corte transversal da hélice, com dois pares de bases de espessura. Procure onde a {strand-1} e a {strand-2} se encontram.",
+   "text": "A {strand-1} e a {strand-2} têm uma só cor cada uma; por isso, as cores sozinhas não mostram onde estão as bases: as letras A, T, G e C que escrevem o código genético. Primeiro faça sua previsão; depois a hélice é cortada para conferir.",
    "predict": {
     "question": "Olhando ao longo da hélice, onde ficam as bases A, T, G e C?",
     "options": [
@@ -209,7 +219,17 @@
      "Saindo pelos sulcos"
     ],
     "answer": 1,
-    "reveal": "No meio. Cada base aponta para dentro e se pareia com uma base da outra fita, A com T e G com C, unidas por ligações de hidrogênio. Os esqueletos ficam do lado de fora e os pares empilhados preenchem o centro: o DNA é um bastão maciço, não um tubo oco. Como cada base tem um só parceiro possível, qualquer uma das fitas carrega o necessário para reconstruir a outra.",
+    "feedback": [
+     "Do lado de fora ficam os esqueletos de açúcar e fosfato, com seus fosfatos carregados voltados para a água.",
+     "Sim: cada base aponta para dentro e se pareia com uma base da outra fita.",
+     "As duas fitas carregam bases, uma em cada nucleotídeo; cada par une uma base de uma fita a uma base da outra.",
+     "Os sulcos mostram as bordas dos pares de bases, onde proteínas podem lê-los, mas as próprias bases ficam dentro da hélice."
+    ],
+    "reveal": "No meio. Cada base aponta para dentro e se pareia com uma base da outra fita, A com T e G com C, unidas por ligações de hidrogênio. Os esqueletos ficam do lado de fora e os pares empilhados preenchem o centro: o DNA é um bastão maciço, não um tubo oco.",
+    "observe": {
+     "view": "base-pair-slice",
+     "part": "strand-1"
+    },
     "key": "ae3031c4be9f"
    }
   },
@@ -218,7 +238,17 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Uma volta completa",
-   "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma. Cada par é uma letra do código, então um conjunto do seu DNA dá cerca de 300 milhões de voltas como esta."
+   "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma. Cada par é uma letra do código, então um conjunto do seu DNA dá cerca de 300 milhões de voltas como esta.",
+   "explain": {
+    "key": "2893515b499e",
+    "prompt": "Por que é importante que as bases se pareiem dentro da hélice, A só com T e G só com C?",
+    "model": "Como cada base tem um só par, qualquer uma das fitas determina a outra. Para copiar o DNA, a célula separa as duas fitas e constrói uma nova fita parceira para cada uma, base por base, e obtém duas hélices idênticas. Do lado de dentro, as bases ficam protegidas pelos esqueletos, mas as bordas dos pares continuam aparecendo nos sulcos, onde proteínas podem ler a sequência sem abrir a hélice.",
+    "points": [
+     "Cada base tem um par; assim, uma fita determina a outra.",
+     "Para copiar o DNA, as fitas se separam e cada uma ganha uma nova parceira.",
+     "As bordas dos pares aparecem nos sulcos, onde proteínas as leem."
+    ]
+   }
   }
  ]
 }

@@ -77,6 +77,18 @@ tour:
       - '3'
       - '8'
       reveal: 8 Protonen ÷ 3 ATP ≈ 2,7 pro ATP, die niedrigsten bekannten Kosten für den Motor selbst (ADP und Phosphat hineinzubringen kostet etwa ein weiteres). E. coli (10) und Chloroplasten (14) zahlen mehr. Wechsle den Organismus, um zu vergleichen.
+      feedback:
+      - Ein Proton dreht den Ring nur um eine c-Untereinheit weiter, ein Achtel einer Umdrehung, und eine ganze Umdrehung liefert 3 ATP.
+      - 'Ja: Eine volle Umdrehung braucht 8 Protonen, eines pro c-Untereinheit, und liefert 3 ATP.'
+      - 3 ist die Zahl der ATP pro Umdrehung, nicht die Zahl der Protonen, die jedes ATP kostet.
+      - 8 Protonen ergeben eine volle Umdrehung, doch die liefert 3 ATP, nicht 1.
+    explain:
+      prompt: Erkläre, wie aus einem Protonenstrom ATP wird.
+      model: Protonen strömen durch die {subunit-a} und drehen den {c-ring}, eine c-Untereinheit pro Proton. Der {central-stalk|zentrale Stiel} dreht sich mit dem Ring im Inneren des Kopfes, den der {peripheral-stalk|periphere Stiel} festhält. Beim Drehen verändert der Stiel nacheinander die Form jeder {beta|β-Untereinheit}, sodass jede ADP und Phosphat bindet, ATP herstellt und es dann freisetzt.
+      points:
+      - Durchströmende Protonen drehen den c-Ring und den zentralen Stiel.
+      - Der Kopf wird festgehalten, während sich der Stiel darin dreht.
+      - 'Der sich drehende Stiel formt jede β-Untereinheit nacheinander um: binden, herstellen, freisetzen.'
 why:
   lead:
     text: 'Fast alle Arbeit deiner Zellen wird mit ATP bezahlt: Proteine bauen, Ionen pumpen, Muskeln bewegen, Nervensignale senden. Die ATP-Synthase stellt fast das ganze ATP her. Sie ist die letzte Station auf dem Weg, der bei Nahrung und Sauerstoff beginnt: Protonen, die die Kette hinausgepumpt hat, strömen durch sie zurück und drehen sie, und jede Umdrehung liefert ATP.'
@@ -87,3 +99,10 @@ why:
       text: Auch Denken kostet ATP. Schätzungen für Nagetiergehirne zufolge geht von der Energie, die für Signale anfällt, etwa die Hälfte in Nervenimpulse und ein Drittel in ihren Empfang an der nächsten Nervenzelle.
     tuberculosis:
       text: Bedaquilin, ein Medikament gegen Tuberkulose, die anderen Mitteln widersteht, verstopft den {c-ring} der ATP-Synthase des Erregers selbst und bringt den Motor zum Stehen. Es war das erste Medikament seit 40 Jahren, das für solche Tuberkulose zugelassen wurde.
+hook:
+  question: Wie stellen deine Zellen ihr ATP her, den Treibstoff für fast alles, was sie tun?
+  text: Ein Großteil davon stammt aus einem Motor, der sich dreht.
+recap:
+- 'Die ATP-Synthase ist ein Rotationsmotor: Protonen, die hindurchströmen, drehen ihren {c-ring} und ihren {central-stalk|zentralen Stiel}.'
+- Der sich drehende Stiel treibt die drei {beta|β-Untereinheiten} nacheinander an und liefert 3 ATP pro voller Umdrehung.
+- In Mitochondrien vom Rind kostet jedes ATP 8/3 ≈ 2,7 Protonen; Motoren mit größeren Ringen zahlen mehr.

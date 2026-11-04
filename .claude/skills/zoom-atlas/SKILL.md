@@ -15,6 +15,7 @@ Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
 - [reference/app.md](reference/app.md): the React app (state, i18n, layout, tests).
 - [reference/writing-why.md](reference/writing-why.md): how a page says what the molecule is *for* (the cited `why` block), the voice, and how to research and verify sources.
+- [reference/pack-format.md](reference/pack-format.md): the binary packs (spk flags, units, trace.bin, chan.bin) and the determinism rules.
 - [docs/TRANSLATING.md](../../../docs/TRANSLATING.md): the translation tooling in depth.
 - `README.md` and `docs/DECISION.md`: the original design record.
 
@@ -52,7 +53,7 @@ assets-src/pdb/          cached mmCIF files (CC0); CI has no network, so commit 
 pipeline/atlas_pipeline/ Python: fetch, new (scaffolder), build_molecule, compile, i18n, ink, views, measures
 app/                     Vite + React 19 + three.js/R3F + @react-three/xr + zustand + zod
   public/codex/<lang>/   compiled pages (committed; tests fail if stale)
-  public/packs/<e>/<v>/  sphere packs l0/l1 .spk, ink/*.svg, meta.json (committed, hash-checked)
+  public/packs/<e>/<v>/  l0/l1 .spk, trace.bin, chan.bin, ink/*.svg, meta.json (committed, hash-checked)
   src/                   no molecule-specific code allowed (a test greps for it)
 .claude/skills/zoom-atlas/ this skill
 ```
@@ -91,7 +92,7 @@ The app's URL flags:
   - After content changes, run `compile`. After recipe or pipeline changes, run `compile --build`.
   - `test_committed_packs_are_current` compares SHA-256 hashes.
   - `test_app_serves_exactly_the_compiled_outputs` forbids leftover files.
-- **The pipeline is bit-identical across platforms.** Don't put BLAS (`@`, `np.dot`, `np.linalg.norm`), libm transcendental functions or SIMD-sensitive maths into `ink.py` or the view basis. A pack built on macOS must match the Linux CI.
+- **The pipeline is bit-identical across platforms.** Don't put BLAS (`@`, `np.dot`, `np.linalg.norm`), libm transcendental functions or SIMD-sensitive maths into `ink.py`, the view basis or any new pack data (`annotate.py` works in integer milli-Å). A pack built on macOS must match the Linux CI.
 - **No molecule-specific code in `app/src/`.**
   - `e2e/codex.spec.ts` fails if any `src` file matches `/c[-_]ring|f1[-_ ]|\batp\b|synthase|ribosom|bovine|6zqm|7k00/i`.
   - That includes comments and the i18n catalogs.
@@ -126,6 +127,7 @@ The app's URL flags:
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
 
 - **M6 Catalog:** the whole map is planned in `content/codex.yaml`: 8 course-shaped units (Campbell's order, our titles), 21 story chapters, ~95 entries, each planned one with its `pdb:` (IDs checked on RCSB 2026-10-29). Build them chapter by chapter with `python -m atlas_pipeline.new --id <planned id>` and the steps in [reference/adding-an-entry.md](reference/adding-an-entry.md). **44 entries live (2026-10-30)**: Breath, Central Dogma, Folded to Fit, Enzymes at Work, Gates and Pumps, Signals, Tools of Biotech, Defenders, Powerhouse (molecules) and Tree of Life (except the flagellar motor) are complete. Next: Copying DNA, Gene Switches (proteasome 1RYP), Invaders, Light to Sugar, Tracks and Motors, One Cell Becomes Two, Messengers, Nerves and Senses, Molecular Fossils, Green Machinery, Earth's Chemists. Lessons from parallel chapter agents: measure names are global (facts are checked against every entry with that measure name), so use entry-specific names; palette ids and glossary concepts are global too, so check before adding one; merges that move a planned registry line can leave it twice in codex.yaml. **Why-first rewrite (2026-11-04):** all 44 live pages lead with a cited `why` block (the build now requires one); ~250 sources, checked with `atlas_pipeline.sources check`. Parallel chapter agents all append to `content/i18n/<lang>/{facts,lock}.yaml` and sometimes to the same `content/facts/*.yaml`: merge the i18n files key by key, and a facts file by keeping both appended blocks (never by re-dumping it, which drops its comments).
+- **Learning track (the plan's appendix):** L0 foundations and L1 the lesson arc are done (Begin → stops → Recap, checks with confidence, per-option feedback, observe, explain, recap; see [reference/adding-an-entry.md](reference/adding-an-entry.md) §4). The first eight entries (hemoglobin, myoglobin, DNA, nucleosome, RNA polymerase II, tRNA, ribosome, ATP synthase) have full lessons; the other 36 still need their hook, feedback, observe, explain and recap backfilled. Next: L2 tasks on the model.
 - **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
 - **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
 - **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.

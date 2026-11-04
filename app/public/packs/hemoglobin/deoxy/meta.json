@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 1.74,
   "doi": "10.1016/0022-2836(84)90472-8",
+  "pmid": 6726807,
   "citation_title": "The crystal structure of human deoxyhaemoglobin at 1.74 A resolution",
   "journal": "J.Mol.Biol.",
   "year": 1984,
@@ -102,7 +103,7 @@
      0.55
     ],
     [
-     15.65,
+     15.64,
      -24.46,
      -5.41,
      -0.01,
@@ -232,7 +233,7 @@
     ],
     [
      -18.33,
-     22.29,
+     22.28,
      -12.98,
      -0.18,
      0.43,
@@ -303,7 +304,7 @@
      -0.97
     ],
     [
-     22.36,
+     22.35,
      -10.43,
      -21.16,
      0.19,
@@ -505,7 +506,8 @@
    "entity": "1",
    "description": "Hemoglobin subunit alpha",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 0
   },
   {
    "id": "B",
@@ -513,7 +515,8 @@
    "entity": "2",
    "description": "Hemoglobin subunit beta",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 1
   },
   {
    "id": "C",
@@ -521,7 +524,8 @@
    "entity": "1",
    "description": "Hemoglobin subunit alpha",
    "polymer": true,
-   "role": "globin_alpha"
+   "role": "globin_alpha",
+   "unit": 2
   },
   {
    "id": "D",
@@ -529,7 +533,8 @@
    "entity": "2",
    "description": "Hemoglobin subunit beta",
    "polymer": true,
-   "role": "globin_beta"
+   "role": "globin_beta",
+   "unit": 3
   },
   {
    "id": "A",
@@ -537,7 +542,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 0
   },
   {
    "id": "B",
@@ -545,7 +551,8 @@
    "entity": "4",
    "description": "PHOSPHATE ION",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 1
   },
   {
    "id": "B",
@@ -553,7 +560,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 1
   },
   {
    "id": "C",
@@ -561,7 +569,8 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 2
   },
   {
    "id": "D",
@@ -569,7 +578,8 @@
    "entity": "4",
    "description": "PHOSPHATE ION",
    "polymer": false,
-   "role": "small_molecule"
+   "role": "small_molecule",
+   "unit": 3
   },
   {
    "id": "D",
@@ -577,9 +587,36 @@
    "entity": "3",
    "description": "PROTOPORPHYRIN IX CONTAINING FE",
    "polymer": false,
-   "role": "heme"
+   "role": "heme",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 574,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 4558,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -600,7 +637,8 @@
   "heavy_atoms": 4558,
   "exposed_atoms": 2104,
   "residues": 580,
-  "chains": 10
+  "chains": 10,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -644,9 +682,9 @@
    "id": "side",
    "kind": "elevation",
    "target": [
-    0.096,
+    0.095,
     -0.032,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -669,8 +707,8 @@
    "id": "top",
    "kind": "elevation",
    "target": [
-    0.096,
-    0.0,
+    0.095,
+    -0.0,
     -0.405
    ],
    "direction": [
@@ -696,9 +734,9 @@
    "id": "orbit-0",
    "angle": 0.0,
    "target": [
-    0.096,
+    0.095,
     -0.032,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -796,9 +834,9 @@
    "id": "orbit-4",
    "angle": 180.0,
    "target": [
-    0.096,
+    0.095,
     -0.032,
-    -0.0
+    0.0
    ],
    "direction": [
     0.0,
@@ -894,6 +932,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "a74e7059710e0e8376f18d9cf2009837cac15a104c08cc00ee6a3299a61affd1",
   "ink/orbit-0.svg": "5e34c3044779f5f03077633166c27b7d97c8732681e421945aba066a90e63194",
   "ink/orbit-1.svg": "ad0df4bd66215ad9f8f8fa55f0dea23ebb2dbcdf861fb7e6f538f518036e4842",
   "ink/orbit-2.svg": "ca56ce7ff1b515819f78965aeec06539c1fcac1d129d61c32f9f01bfd6a14e9a",
@@ -904,7 +943,8 @@
   "ink/orbit-7.svg": "b96c29f281af669f2a7cd455b13edcb425f322e3ac858af3ce2cfc99a6b05de9",
   "ink/side.svg": "a3dd21b96cc061e2c982eef8a1ba8da99bbfebb575d075ea4264f7ccd9afbca1",
   "ink/top.svg": "a712beae0ef432792547bb8e704134d8c3487f06ededa5584450706a187ea855",
-  "l0.spk": "54db930eaaa939eeadadd65db5c96e25be51b3bed5aeb333e33c96a1bc673acd",
-  "l1.spk": "9f537e4ecd881fd0336fc40187899e3ed83715b2e0c4db7cb809e4a0aa642607"
+  "l0.spk": "16e8b3817ae9b061c7ac1530a187d97c24e54173f30619547496855f7547b67e",
+  "l1.spk": "4405f3dc8229a08d820f086bef0322a7142f769bd9790a6ef535b57fde63a6dc",
+  "trace.bin": "f9a7aec0b1ffb420f3eabb1c690f93377c9ab0c9bc66ffeb9ae011a6a6387e2e"
  }
 }

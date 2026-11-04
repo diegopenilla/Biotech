@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 1.9,
   "doi": "10.1016/0022-2836(90)90200-6",
+  "pmid": 2166170,
   "citation_title": "High-resolution three-dimensional structure of horse heart cytochrome c.",
   "journal": "J.Mol.Biol.",
   "year": 1990,
@@ -125,7 +126,7 @@
      0.03
     ],
     [
-     -12.78,
+     -12.79,
      -5.89,
      -3.31,
      -0.79,
@@ -207,7 +208,7 @@
     ],
     [
      5.19,
-     7.63,
+     7.62,
      9.42
     ]
    ],
@@ -399,7 +400,8 @@
    "entity": "1",
    "description": "CYTOCHROME C",
    "polymer": true,
-   "role": "cytochrome_c"
+   "role": "cytochrome_c",
+   "unit": 0
   },
   {
    "id": "A",
@@ -407,9 +409,35 @@
    "entity": "2",
    "description": "HEME C",
    "polymer": false,
-   "role": "heme_c"
+   "role": "heme_c",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 104,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 869,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Fe"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -430,7 +458,8 @@
   "heavy_atoms": 869,
   "exposed_atoms": 419,
   "residues": 106,
-  "chains": 2
+  "chains": 2,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -469,7 +498,7 @@
    "id": "front",
    "kind": "elevation",
    "target": [
-    1.688,
+    1.687,
     -0.449,
     -0.207
    ],
@@ -495,7 +524,7 @@
    "kind": "slice",
    "target": [
     3.0,
-    0.088,
+    0.087,
     -1.071
    ],
    "direction": [
@@ -525,7 +554,7 @@
    "kind": "elevation",
    "target": [
     1.641,
-    0.0,
+    -0.0,
     -1.071
    ],
    "direction": [
@@ -576,7 +605,7 @@
    "id": "orbit-1",
    "angle": 45.0,
    "target": [
-    0.344,
+    0.343,
     -0.192,
     -0.344
    ],
@@ -601,7 +630,7 @@
    "id": "orbit-2",
    "angle": 90.0,
    "target": [
-    0.0,
+    -0.0,
     -0.192,
     -1.071
    ],
@@ -626,9 +655,9 @@
    "id": "orbit-3",
    "angle": 135.0,
    "target": [
-    0.282,
+    0.281,
     -0.192,
-    0.282
+    0.281
    ],
    "direction": [
     0.707,
@@ -676,7 +705,7 @@
    "id": "orbit-5",
    "angle": 225.0,
    "target": [
-    0.344,
+    0.343,
     -0.192,
     -0.344
    ],
@@ -701,7 +730,7 @@
    "id": "orbit-6",
    "angle": 270.0,
    "target": [
-    0.0,
+    -0.0,
     -0.192,
     -1.071
    ],
@@ -726,9 +755,9 @@
    "id": "orbit-7",
    "angle": 315.0,
    "target": [
-    0.282,
+    0.281,
     -0.192,
-    0.282
+    0.281
    ],
    "direction": [
     -0.707,
@@ -749,6 +778,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "09a9f8fe6d3d76fc615949139473d8f8a6954f6d486a5c381b4baaf17b5dd17b",
   "ink/front.svg": "4e9775f7e06c41eb39251d8336a87f0e9d150b53cf9968b54b3e870d81e2b9dc",
   "ink/heme-slice.svg": "6294e27e2e0082531f6df9f724133c028b8f7bc38b4e68e6808f34181f768e8a",
   "ink/orbit-0.svg": "9836393e482da8b01373b6c9eb178961a0d631cb02011c29132ca4e1c5aab1df",
@@ -756,11 +786,12 @@
   "ink/orbit-2.svg": "12145b6a1773eff9d5bbfca27e56b151eb5d5fa3d2af9f9670d1160f92947df4",
   "ink/orbit-3.svg": "3c0efea4ffdf0d939c3bc45e1313c0ab6208ccbd7caa8bd0c11e22b9ca273e2d",
   "ink/orbit-4.svg": "4470de3e8d526b9fd459b6622ff9676621a38d741353046a0a246ac4b001d653",
-  "ink/orbit-5.svg": "96ba15e03863e3633331d003f8a4c9ccab592ae214b152e3a357f67d6091e06e",
+  "ink/orbit-5.svg": "d73c243af1c04c218551f71d2cb18726cb30d2b9b906ea4be906e44e971d161a",
   "ink/orbit-6.svg": "8f1178bd976bc7b224538921894490c4cb14dc22f6be9b941456e71b5a432907",
   "ink/orbit-7.svg": "f819dabd1b63f3fc0c360c257a33cba0503897969315cf85987df8e57b81eca7",
   "ink/top.svg": "64ba52168516748c6cbd6618d14a195f983f0fc4a0dc2dbc07235776fc1a4d39",
-  "l0.spk": "2ff06ba7e3a4657fd694332a5c3d7c5fe771151ea983faa78664cef88f0f840e",
-  "l1.spk": "db6069c20171706ac4b114737f55ab942c4435f9a0621fa6cc70ceb3a15ceec9"
+  "l0.spk": "7c3162f1e88cc7c4cabafe0a82d990c7739320bba0c68cb0d678b7636fe66098",
+  "l1.spk": "6a66f0d87d8d1cbb555033db0c355c749ca602620fc030eea361791bebb4ee74",
+  "trace.bin": "6603fd49a3cd77c3fce1821046ba5aa34cb16c4af5fd074c4e8585907a98a4c2"
  }
 }

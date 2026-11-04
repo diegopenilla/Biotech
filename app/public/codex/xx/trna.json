@@ -12,6 +12,11 @@
    "why.points.wobble.text",
    "why.points.disease.text",
    "wonder.text",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.nucleic-acid.label",
    "types.translation.label",
    "variants.yeast-phe.label",
@@ -42,10 +47,19 @@
    "tour.not-a-cloverleaf.predict.options.2",
    "tour.not-a-cloverleaf.predict.options.3",
    "tour.not-a-cloverleaf.predict.reveal",
+   "tour.not-a-cloverleaf.predict.feedback.0",
+   "tour.not-a-cloverleaf.predict.feedback.1",
+   "tour.not-a-cloverleaf.predict.feedback.2",
+   "tour.not-a-cloverleaf.predict.feedback.3",
    "tour.two-ends.title",
    "tour.two-ends.text",
    "tour.one-long-helix.title",
    "tour.one-long-helix.text",
+   "tour.one-long-helix.explain.prompt",
+   "tour.one-long-helix.explain.model",
+   "tour.one-long-helix.explain.points.0",
+   "tour.one-long-helix.explain.points.1",
+   "tour.one-long-helix.explain.points.2",
    "facts.trna_adapter.statement",
    "facts.trna_first_rna_structure.statement",
    "facts.trna_melas.statement",
@@ -99,6 +113,16 @@
   "fact": "trna_first_rna_structure"
  },
  "habitat": "⦃Çýţóplášm · évéŕý lívíñg çéll~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Hów dóéš á çéll kñów whíçh ámíñó áçíd éáçh çódóñ šţáñdš fóŕ?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Á šmáll ŔÑÁ wíţh ţwó éñdš, fáŕ ápáŕţ, dóéš ţhé máţçhíñg.~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 5,
+ "recap": [
+  "⦃Á ţŔÑÁ íš óñé çháíñ óf 76 ñúçléóţídéš fóldéd íñţó fóúŕ áŕmš.~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Íñ 3D ţhé áŕmš šţáçk íñ páíŕš íñţó áñ L, ñóţ á fláţ çlóvéŕléáf.~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Ţhé {anticodon} ŕéádš ţhé çódóñ áţ óñé éñd; ţhé {cca-end} çáŕŕíéš ţhé ámíñó áçíd áţ ţhé óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -258,10 +282,10 @@
  "tour": [
   {
    "id": "not-a-cloverleaf",
-   "view": "side",
+   "view": "down-the-top-arm",
    "lod": 0,
-   "title": "⦃Çlóvéŕléáf óŕ L?~~~~~~~⦄",
-   "text": "⦃Óñé çháíñ óf 76 ñúçléóţídéš fóldš báçk óñ íţšélf íñţó fóúŕ áŕmš: ţhé {acceptor-stem}, ţhé {d-arm}, ţhé {anticodon-arm} áñd ţhé {t-arm}. Ţéxţbóókš ófţéñ dŕáw ţhém áš á fláţ çlóvéŕléáf.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "title": "⦃Wháţ šhápé?~~~~~⦄",
+   "text": "⦃Óñé çháíñ óf 76 ñúçléóţídéš fóldš báçk óñ íţšélf íñţó fóúŕ áŕmš: ţhé {acceptor-stem}, ţhé {d-arm}, ţhé {anticodon-arm} áñd ţhé {t-arm}. Ţéxţbóókš ófţéñ dŕáw ţhém áš á fláţ çlóvéŕléáf. Héŕé ýóú áŕé lóókíñg áţ ţhé ŕéál móléçúlé éñd-óñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Wháţ šhápé dóéš á ŕéál ţŔÑÁ hávé íñ ţhŕéé díméñšíóñš?~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -271,6 +295,15 @@
      "⦃Á çlóšéd ŕíñg~~~~~~⦄"
     ],
     "answer": 1,
+    "feedback": [
+     "⦃Ţhé çlóvéŕléáf íš á fláţ máp óf whíçh bášéš páíŕ. Íñ 3D, ţhé fóúŕ áŕmš šţáçk íñ páíŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: ţwó áŕmš šţáçkéd éñd ţó éñd máké éáçh báŕ óf ţhé L.~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Éñd-óñ íţ çáñ lóók líké á ŕód. Šééñ fŕóm ţhé šídé, ţhé ţwó báŕš óf ţhé L áppéáŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé çháíñ'š ţwó éñdš dó mééţ, páíŕéd íñ ţhé áççépţóŕ šţém, búţ ţhé móléçúlé fóldš íñţó áñ L, ñóţ á ŕíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "observe": {
+     "view": "side"
+    },
     "reveal": "⦃Áñ L. Ţhé çlóvéŕléáf íš á máp óf whíçh bášéš páíŕ. Íñ 3D ţhé áççépţóŕ šţém šţáçkš óñ ţhé Ţ áŕm ţó máké óñé báŕ óf ţhé L, ţhé D áŕm šţáçkš óñ ţhé áñţíçódóñ áŕm ţó máké ţhé óţhéŕ, áñd ţhé D áñd Ţ lóópš lóçk ţógéţhéŕ áţ ţhé çóŕñéŕ. Ţhé L íš wháţ hóldš ţhé ţwó wóŕkíñg éñdš fáŕ ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "key": "c0856ae224d1"
    }
@@ -287,7 +320,17 @@
    "view": "down-the-top-arm",
    "lod": 0,
    "title": "⦃Óñé lóñg hélíx~~~~~~⦄",
-   "text": "⦃Lóókíñg dówñ ţhé ţóp báŕ fŕóm ţhé {cca-end}: ţhé {acceptor-stem} áñd ţhé {t-arm} šţáçk éñd ţó éñd íñţó óñé çóñţíñúóúš dóúblé hélíx, wíţh ţhé {anticodon-arm} háñgíñg bélów. Ţhíš šţíff báŕ kéépš ţhé ámíñó áçíd áţ á fíxéd díšţáñçé fŕóm ţhé áñţíçódóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Lóókíñg dówñ ţhé ţóp báŕ fŕóm ţhé {cca-end}: ţhé {acceptor-stem} áñd ţhé {t-arm} šţáçk éñd ţó éñd íñţó óñé çóñţíñúóúš dóúblé hélíx, wíţh ţhé {anticodon-arm} háñgíñg bélów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "explain": {
+    "key": "c5ae8f359586",
+    "prompt": "⦃Whý dóéš á ţŔÑÁ ñééd ţó bé áñ L, wíţh íţš ţwó éñdš fáŕ ápáŕţ?~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Óñé éñd, ţhé {anticodon}, múšţ páíŕ wíţh á çódóñ óñ ţhé mŔÑÁ íñ ţhé ŕíbóšómé'š šmáll šúbúñíţ. Ţhé óţhéŕ, ţhé {cca-end}, çáŕŕíéš ţhé ámíñó áçíd ţó ţhé láŕgé šúbúñíţ, whéŕé pépţídé bóñdš fóŕm. Ţhé L hóldš ţhé ţwó éñdš ábóúţ 7 ñm ápáŕţ, šó óñé ţŔÑÁ ŕéáçhéš bóţh pláçéš áţ óñçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Ţhé áñţíçódóñ páíŕš wíţh á çódóñ óñ ţhé mŔÑÁ.~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ÇÇÁ éñd çáŕŕíéš ţhé ámíñó áçíd.~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé L špáñš ţhé díšţáñçé béţwééñ ţhé ţwó šúbúñíţš' šíţéš.~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
+   }
   }
  ]
 }

@@ -45,11 +45,25 @@ test("production headers forbid other origins and the referrer", async ({ reques
 test("exploring an entry contacts no other origin and stores only discoveries", async ({ page, context }) => {
   const { offsite, violations } = watch(page);
   const errors: string[] = [];
-  await openView(page, "entry=atp-synthase", errors, true);
+  await openView(page, "entry=atp-synthase&stop=0", errors, true);
 
   // Everything a learner can do on the page.
   await page.locator(".part[data-part='c-ring']").click();
   await page.locator(".live-word").first().click();
+  // The lesson: a prediction with its confidence, and an explanation typed in the learner's own
+  // words, which must never be stored or sent.
+  await page.locator(".step-bar button[data-step='3']").click();
+  await page.locator(".check.predict .options button").first().click();
+  await page.locator(".confidence button[data-conf='2']").click();
+  await page.locator(".explain-draft textarea").fill("my private explanation");
+  await page.locator(".explain-show").click();
+  await page.locator(".grade button[data-grade='1']").click();
+  await page.locator(".step-next[data-action='next']").click();
+  await expect(page.locator(".recap")).toBeVisible();
+  const stored = await page.evaluate(() => Object.values(localStorage).join("\n") + location.href);
+  expect(stored).not.toContain("my private explanation");
+  await page.locator("[data-action='again']").click();
+  await page.locator(".step-bar button[data-step='1']").click();
   await page.locator(".study").nth(2).click();
   await page.locator(".dock [data-action='key']").click();
   await page.locator(".dock [role='radio']").last().click(); // detail level / organism

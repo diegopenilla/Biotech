@@ -13,6 +13,11 @@
    "why.points.brain.text",
    "why.points.tuberculosis.text",
    "wonder.text",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.molecular-machine.label",
    "types.membrane.label",
    "types.energy.label",
@@ -59,6 +64,15 @@
    "tour.count-the-ring.predict.options.2",
    "tour.count-the-ring.predict.options.3",
    "tour.count-the-ring.predict.reveal",
+   "tour.count-the-ring.predict.feedback.0",
+   "tour.count-the-ring.predict.feedback.1",
+   "tour.count-the-ring.predict.feedback.2",
+   "tour.count-the-ring.predict.feedback.3",
+   "tour.count-the-ring.explain.prompt",
+   "tour.count-the-ring.explain.model",
+   "tour.count-the-ring.explain.points.0",
+   "tour.count-the-ring.explain.points.1",
+   "tour.count-the-ring.explain.points.2",
    "facts.atp_synthase_atp_uses.statement",
    "facts.atp_synthase_bedaquiline.statement",
    "facts.atp_synthase_brain_signalling.statement",
@@ -134,6 +148,16 @@
   "fact": "atp_turnover_per_day"
  },
  "habitat": "⦃Íññéŕ míţóçhóñdŕíál mémbŕáñé · çhlóŕóplášţ ţhýlákóídš · báçţéŕíál plášmá mémbŕáñé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Hów dó ýóúŕ çéllš máké ţhéíŕ ÁŢP, ţhé fúél fóŕ álmóšţ évéŕýţhíñg ţhéý dó?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Múçh óf íţ çóméš fŕóm á móţóŕ ţháţ špíñš.~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 6,
+ "recap": [
+  "⦃ÁŢP šýñţhášé íš á ŕóţáŕý móţóŕ: pŕóţóñš flówíñg ţhŕóúgh íţ ţúŕñ íţš {c-ring} áñd {central-stalk}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Ţhé ţúŕñíñg šţálk dŕívéš ţhé ţhŕéé {beta|β šúbúñíţš} íñ ţúŕñ, mákíñg 3 ÁŢP péŕ fúll ţúŕñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Íñ çów míţóçhóñdŕíá éáçh ÁŢP çóšţš 8/3 ≈ 2.7 pŕóţóñš; móţóŕš wíţh láŕgéŕ ŕíñgš páý móŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [
   {
    "id": "cell",
@@ -479,8 +503,28 @@
      "⦃8~⦄"
     ],
     "answer": 1,
+    "feedback": [
+     "⦃Óñé pŕóţóñ ţúŕñš ţhé ŕíñg bý óñlý óñé ç šúbúñíţ, áñ éíghţh óf á ţúŕñ, áñd á whólé ţúŕñ mákéš 3 ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: óñé fúll ţúŕñ ţákéš 8 pŕóţóñš, óñé péŕ ç šúbúñíţ, áñd mákéš 3 ÁŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃3 íš hów máñý ÁŢP óñé ţúŕñ mákéš, ñóţ hów máñý pŕóţóñš éáçh ÁŢP çóšţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃8 pŕóţóñš máké óñé fúll ţúŕñ, búţ ţháţ ţúŕñ mákéš 3 ÁŢP, ñóţ 1.~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
     "reveal": "⦃8 pŕóţóñš ÷ 3 ÁŢP ≈ 2.7 péŕ ÁŢP, ţhé lówéšţ çóšţ kñówñ fóŕ ţhé móţóŕ íţšélf (bŕíñgíñg ÁDP áñd phóšpháţé íñ çóšţš ábóúţ óñé móŕé). É. çólí (10) áñd çhlóŕóplášţš (14) páý móŕé. Šwíţçh óŕgáñíšmš ţó çómpáŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "membrane-slice",
+     "part": "c-ring"
+    },
     "key": "55708b915c6c"
+   },
+   "explain": {
+    "key": "fee89c12cfa0",
+    "prompt": "⦃Éxpláíñ hów á flów óf pŕóţóñš éñdš úp áš ÁŢP.~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Pŕóţóñš pášš ţhŕóúgh {subunit-a} áñd ţúŕñ ţhé {c-ring}, óñé ç šúbúñíţ péŕ pŕóţóñ. Ţhé {central-stalk} ţúŕñš wíţh ţhé ŕíñg, íñšídé ţhé héád, whíçh ţhé {peripheral-stalk} hóldš šţíll. Áš íţ ţúŕñš, ţhé šţálk çháñgéš ţhé šhápé óf éáçh {beta|β šúbúñíţ} íñ ţúŕñ, šó ţháţ éáçh óñé bíñdš ÁDP áñd phóšpháţé, mákéš ÁŢP, ţhéñ ŕéléášéš íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Pŕóţóñš flówíñg ţhŕóúgh ţúŕñ ţhé ç-ŕíñg áñd ţhé çéñţŕál šţálk.~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé héád íš héld šţíll whílé ţhé šţálk ţúŕñš íñšídé íţ.~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ţúŕñíñg šţálk ŕéšhápéš éáçh β šúbúñíţ íñ ţúŕñ: bíñd, máké, ŕéléášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
    }
   }
  ]

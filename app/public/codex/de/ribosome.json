@@ -51,6 +51,16 @@
   "fact": "ribosome_waters_ions"
  },
  "habitat": "Cytoplasma · jede lebende Zelle",
+ "hook": {
+  "question": "Wie macht eine Zelle aus einer in RNA geschriebenen Botschaft ein Protein?",
+  "text": "Hier ist die Maschine, die die Botschaft liest und die Aminosäuren verknüpft."
+ },
+ "minutes": 4,
+ "recap": [
+  "Das Ribosom hat zwei Untereinheiten: Die kleine liest die {mrna|mRNA}, die große verknüpft Aminosäuren.",
+  "{trnas|tRNAs} bringen die Aminosäuren und paaren ihre Anticodons mit den Codons.",
+  "Seine rRNA, nicht seine Proteine, knüpft jede Peptidbindung: Das Ribosom ist ein Ribozym."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -254,22 +264,42 @@
    "text": "Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen. Lesen und Bauen geschehen beide in der Lücke zwischen den beiden Untereinheiten."
   },
   {
-   "id": "in-the-gap",
-   "view": "trna-slice",
+   "id": "who-joins-them",
+   "view": "side",
    "lod": 0,
-   "title": "Wo Codons auf Aminosäuren treffen",
-   "text": "Durch die Lücke zwischen den Untereinheiten geschnitten, kreuzt die Schnittebene die {trnas}, die nebeneinander sitzen. Ein Ende jeder tRNA paart sich in der kleinen Untereinheit mit der mRNA; das andere reicht in die große Untereinheit, wo die Aminosäuren verknüpft werden. Das Antibiotikum {paromomycin} sitzt gleich daneben, wo Codons geprüft werden.",
+   "title": "Wer verknüpft die Aminosäuren?",
+   "text": "Jede der {trnas} bringt eine Aminosäure, und die große Untereinheit hängt sie an die wachsende Proteinkette. Das Ribosom besteht aus RNA und aus Proteinen, etwa den {proteins-30s|Proteinen der kleinen Untereinheit}. Wer von beiden knüpft die Bindung?",
    "predict": {
-    "question": "Was hängt in der großen Untereinheit jede neue Aminosäure an die wachsende Proteinkette?",
+    "question": "Welcher Teil des Ribosoms verknüpft eine Aminosäure mit der nächsten?",
     "options": [
-     "Ein Enzym aus Protein",
-     "Die RNA des Ribosoms",
-     "Die tRNA ganz allein",
+     "Seine Proteine",
+     "Seine RNA",
+     "Die tRNAs selbst",
      "Die mRNA"
     ],
     "answer": 1,
-    "reveal": "Die RNA des Ribosoms. Nur rRNA reicht an die Stelle, an der die neue Bindung entsteht; kein ribosomales Protein kommt nah genug heran, um mitzuwirken. Das Ribosom ist also ein Ribozym: ein Enzym aus RNA.",
-    "key": "d8f8c26146fb"
+    "feedback": [
+     "Naheliegend: Die meisten Enzyme sind Proteine. Hier aber besteht die Stelle, an der die Bindung entsteht, aus RNA.",
+     "Ja: Die Bindung entsteht in einer Tasche der {rrna-23s-5s|rRNA} der großen Untereinheit.",
+     "Die tRNAs bringen die Aminosäuren und halten sie in Position, doch die Bindung entsteht an einer Stelle, die die RNA des Ribosoms bildet.",
+     "Die mRNA ist die Botschaft, die in der kleinen Untereinheit gelesen wird; die Bindungen entstehen in der großen Untereinheit."
+    ],
+    "reveal": "Seine RNA. Die Stelle, an der Peptidbindungen entstehen, ist von der rRNA der großen Untereinheit ausgekleidet, daher ist das Ribosom ein Ribozym: ein Enzym aus RNA. Seine Proteine sitzen überwiegend außen und helfen dort, die RNA in Form zu halten.",
+    "observe": {
+     "view": "trna-slice",
+     "part": "rrna-23s-5s"
+    },
+    "key": "6825322a3dd8"
+   },
+   "explain": {
+    "key": "5e4f944a9bff",
+    "prompt": "Erkläre, warum man das Ribosom ein Ribozym nennt und warum das Biologen so interessiert.",
+    "model": "Ein Ribozym ist ein Enzym aus RNA. Im Ribosom besteht die Stelle, die Aminosäuren verknüpft, aus {rrna-23s-5s|rRNA}, nicht aus Protein. Alle Proteine einer Zelle werden von Ribosomen hergestellt, also wird die Maschine, die Proteine baut, selbst von RNA angetrieben. Das stützt die Idee, dass RNA Chemie betrieb, bevor es Proteine gab: die RNA-Welt.",
+    "points": [
+     "Ein Ribozym ist ein Enzym aus RNA.",
+     "Die rRNA des Ribosoms, nicht seine Proteine, knüpft jede Peptidbindung.",
+     "Das stützt die Idee einer frühen RNA-Welt vor den Proteinen."
+    ]
    }
   }
  ]

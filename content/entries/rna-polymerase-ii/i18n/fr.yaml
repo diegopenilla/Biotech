@@ -58,8 +58,8 @@ tour:
     title: L’ADN dans la fente
     text: 'Vu de dessus : l’ADN est couché dans la fente entre {rpb1|Rpb1} et {rpb2|Rpb2}. Une pince mobile, formée surtout par Rpb1, s’est refermée sur lui, ce qui aide l’enzyme à rester sur l’ADN tout le long d’un gène.'
   reading-the-template:
-    title: La lecture du brin matrice
-    text: 'Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache en un seul brin, le début d’un nouvel ARNm ; derrière l’enzyme, l’ADN se referme.'
+    title: Quel brin est lu ?
+    text: Dans l’enzyme, la double hélice d’ADN s’ouvre en une bulle. Dans le site actif, l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna} qui s’allonge, et derrière l’enzyme l’ADN se referme. Un seul des deux brins d’ADN guide l’ARN.
     predict:
       question: Quel brin d’ADN l’ARN polymérase lit-elle pour fabriquer l’ARN ?
       options:
@@ -68,6 +68,18 @@ tour:
       - Le brin non matrice (codant)
       - Le brin qui se trouve au-dessus
       reveal: 'Le brin matrice. L’ARN est construit en s’appariant avec lui : le nouvel ARN a donc la même séquence que le brin non matrice, avec U là où l’ADN a T. C’est pourquoi le brin non matrice est aussi appelé brin codant.'
+      feedback:
+      - 'Pour un gène, un seul brin est lu : l’ARN est construit en s’appariant avec lui, tandis que l’autre brin est tenu à l’écart dans la bulle.'
+      - Oui. En coupe, le {template-strand} tourne brusquement vers le site actif, et le nouvel ARN reste apparié à lui sur environ neuf bases avant de s’en détacher.
+      - 'Sa séquence correspond à celle de l’ARN, d’où son nom de brin codant, mais ce n’est pas lui qui est lu : l’ARN s’apparie avec l’autre brin.'
+      - Dans la cellule, l’ADN n’a pas de haut. Le brin lu dépend du sens dans lequel va le gène, et il change d’un gène à l’autre.
+    explain:
+      prompt: Expliquez comment l’ARN se retrouve avec la même séquence que le brin codant.
+      model: 'La polymérase construit l’ARN en appariant chaque nouveau nucléotide à une base du {template-strand} : A avec U, T avec A, G avec C et C avec G. Le {nontemplate-strand} est lui aussi apparié au brin matrice : l’ARN et le brin codant sont donc tous deux complémentaires du brin matrice, et identiques entre eux, avec U dans l’ARN là où l’ADN a T.'
+      points:
+      - Chaque nouveau nucléotide s’apparie à une base du brin matrice.
+      - Le brin codant est lui aussi complémentaire du brin matrice.
+      - L’ARN correspond donc au brin codant, avec U à la place de T.
 why:
   lead:
     text: Un gène ne peut pas fabriquer une protéine directement à partir de l’ADN. D’abord, l’ARN polymérase II le copie en ARN messager (ARNm), une copie de travail que les ribosomes savent lire. Dans vos cellules, et dans toute cellule à noyau, elle fabrique l’ARNm de chaque gène qui code une protéine.
@@ -76,3 +88,10 @@ why:
       text: L’amanite phalloïde, un champignon, contient l’α-amanitine, un poison qui bloque cette enzyme. Sans nouvel ARNm, les cellules manquent de protéines et meurent ; le foie est le plus touché. Ce champignon cause la plupart des intoxications mortelles par les champignons.
     nobel:
       text: Roger Kornberg a reçu le prix Nobel de chimie 2006 pour ses études sur la façon dont les cellules à noyau copient leurs gènes. Son équipe a aussi saisi cette enzyme avec l’α-amanitine fixée, montrant où se loge le poison.
+hook:
+  question: Comment une cellule copie-t-elle un gène de son ADN ?
+  text: Une machine de douze sous-unités lit l’ADN et écrit de l’ARN.
+recap:
+- L’ARN polymérase II compte douze sous-unités ; les deux plus grandes, {rpb1|Rpb1} et {rpb2|Rpb2}, forment la fente qui tient l’ADN.
+- Elle lit le {template-strand} et construit un {rna|ARN} qui s’apparie avec lui.
+- Dans le site actif, un {magnesium|ion magnésium} aide à attacher chaque nouveau nucléotide.

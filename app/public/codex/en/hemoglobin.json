@@ -55,6 +55,16 @@
  },
  "wonder": null,
  "habitat": "Red blood cells · about a third of each cell's weight",
+ "hook": {
+  "question": "Why does your blood pick up oxygen in the lungs but let it go in your muscles?",
+  "text": "One protein does both jobs, by changing its shape."
+ },
+ "minutes": 6,
+ "recap": [
+  "Hemoglobin is four globin chains, two {alpha|α} and two {beta|β}, each holding a {heme|heme group}.",
+  "Each heme iron binds one O₂, so one hemoglobin carries up to four.",
+  "Binding oxygen shifts it from the T state to the R state, so its hemes fill and empty together."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -242,13 +252,6 @@
    "text": "Two {alpha} and two {beta} fold in nearly the same way, a family likeness called the globin fold. Each chain cradles a {heme|heme group}: a flat ring with an iron atom at its centre, where one oxygen molecule binds. Where the chains touch, they can pass signals to each other: that is what lets the four work as a team."
   },
   {
-   "id": "t-to-r",
-   "view": "side",
-   "lod": 0,
-   "title": "Oxygen changes its shape",
-   "text": "Switch between the two forms above. When {oxygen} binds, each iron moves into the plane of its {heme|heme ring}, and one α–β pair turns by about 15° against the other: the switch from the T state to the R state. The T state holds oxygen loosely and the R state tightly, and moving between them is how hemoglobin loads up in the lungs and unloads in the tissues."
-  },
-  {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
@@ -263,8 +266,36 @@
      "8"
     ],
     "answer": 2,
+    "feedback": [
+     "One would leave three of the four hemes empty, yet each heme can hold its own O₂.",
+     "All four chains, α and β alike, hold a heme, and every heme can bind an O₂.",
+     "Yes: one O₂ on the iron of each of the four hemes.",
+     "Eight would need two O₂ on each heme, but each iron has room for only one."
+    ],
     "reveal": "Four, one per heme iron. Each O₂ that binds makes the next one bind more easily (cooperativity), so hemoglobin fills up in the lungs and empties in the tissues, where oxygen is scarce.",
+    "observe": {
+     "variant": "oxy",
+     "view": "top",
+     "part": "heme"
+    },
     "key": "0a461bacc85b"
+   }
+  },
+  {
+   "id": "t-to-r",
+   "view": "side",
+   "lod": 0,
+   "title": "Oxygen changes its shape",
+   "text": "Switch between the two forms above. When {oxygen} binds, each iron moves into the plane of its {heme|heme ring}, and one α–β pair turns by about 15° against the other: the switch from the T state to the R state.",
+   "explain": {
+    "key": "a51c49180569",
+    "prompt": "In your own words: why does hemoglobin take up oxygen in the lungs but give it up in the muscles?",
+    "model": "Hemoglobin switches between two shapes. Without oxygen it is in the T state, which holds O₂ loosely. Each O₂ that binds tips the whole molecule towards the R state, which holds O₂ tightly, so the other hemes fill more easily. In the lungs, where oxygen is plentiful, it fills up. In working muscle, where oxygen is scarce, losing one O₂ tips it back towards the T state, and the others follow.",
+    "points": [
+     "Two shapes: the T state holds oxygen loosely, the R state tightly.",
+     "Each O₂ that binds makes the next one bind more easily (cooperativity).",
+     "Plenty of oxygen fills it up; little oxygen lets it empty."
+    ]
    }
   }
  ]

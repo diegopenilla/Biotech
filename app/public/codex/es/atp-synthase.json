@@ -63,6 +63,16 @@
   "fact": "atp_turnover_per_day"
  },
  "habitat": "Membrana mitocondrial interna · tilacoides del cloroplasto · membrana plasmática bacteriana",
+ "hook": {
+  "question": "¿Cómo fabrican tus células su ATP, el combustible de casi todo lo que hacen?",
+  "text": "Gran parte sale de un motor que gira."
+ },
+ "minutes": 6,
+ "recap": [
+  "La ATP sintasa es un motor rotatorio: los protones que la atraviesan hacen girar su {c-ring} y su {central-stalk}.",
+  "El tallo, al girar, acciona por turnos las tres {beta|subunidades β} y produce 3 ATP por vuelta completa.",
+  "En las mitocondrias de vaca, cada ATP cuesta 8/3 ≈ 2,7 protones; los motores con anillos más grandes pagan más."
+ ],
  "zoom_trail": [
   {
    "id": "cell",
@@ -408,8 +418,28 @@
      "8"
     ],
     "answer": 1,
+    "feedback": [
+     "Un protón hace girar el anillo solo una subunidad c, un octavo de vuelta, y una vuelta entera produce 3 ATP.",
+     "Sí: una vuelta completa necesita 8 protones, uno por subunidad c, y produce 3 ATP.",
+     "3 es el número de ATP que produce una vuelta, no los protones que cuesta cada ATP.",
+     "8 protones dan una vuelta completa, pero esa vuelta produce 3 ATP, no 1."
+    ],
     "reveal": "8 protones ÷ 3 ATP ≈ 2,7 por ATP, el coste más bajo que se conoce para el motor en sí (introducir el ADP y el fosfato cuesta aproximadamente uno más). E. coli (10) y los cloroplastos (14) pagan más. Cambia de organismo para comparar.",
+    "observe": {
+     "view": "membrane-slice",
+     "part": "c-ring"
+    },
     "key": "55708b915c6c"
+   },
+   "explain": {
+    "key": "fee89c12cfa0",
+    "prompt": "Explica cómo un flujo de protones acaba convertido en ATP.",
+    "model": "Los protones atraviesan la {subunit-a} y hacen girar el {c-ring}, una subunidad c por protón. El {central-stalk} gira con el anillo dentro de la cabeza, que el {peripheral-stalk} mantiene quieta. Al girar, el tallo cambia por turnos la forma de cada {beta|subunidad β}, de modo que cada una une ADP y fosfato, fabrica ATP y luego lo libera.",
+    "points": [
+     "Los protones, al pasar, hacen girar el anillo c y el tallo central.",
+     "La cabeza se mantiene quieta mientras el tallo gira dentro de ella.",
+     "El tallo, al girar, cambia la forma de cada subunidad β por turnos: unir, fabricar, liberar."
+    ]
    }
   }
  ]

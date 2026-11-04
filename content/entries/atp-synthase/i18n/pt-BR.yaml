@@ -77,6 +77,18 @@ tour:
       - '3'
       - '8'
       reveal: 8 prótons ÷ 3 ATP ≈ 2,7 por ATP, o menor custo conhecido para o motor em si (trazer o ADP e o fosfato para dentro custa cerca de mais um). E. coli (10) e os cloroplastos (14) pagam mais. Troque de organismo para comparar.
+      feedback:
+      - Um próton gira o anel só uma subunidade c, um oitavo de volta, e uma volta inteira produz 3 ATP.
+      - 'Sim: uma volta completa exige 8 prótons, um por subunidade c, e produz 3 ATP.'
+      - 3 é quantos ATP uma volta produz, não quantos prótons cada ATP custa.
+      - 8 prótons fazem uma volta completa, mas essa volta produz 3 ATP, não 1.
+    explain:
+      prompt: Explique como um fluxo de prótons acaba virando ATP.
+      model: Os prótons atravessam a {subunit-a} e fazem girar o {c-ring}, uma subunidade c por próton. A {central-stalk} gira com o anel, dentro da cabeça, que a {peripheral-stalk} mantém parada. Ao girar, a haste muda, uma de cada vez, a forma de cada {beta|subunidade β}; assim, cada uma liga ADP e fosfato, produz ATP e depois o libera.
+      points:
+      - Os prótons, ao passar, fazem girar o anel c e a haste central.
+      - A cabeça fica parada enquanto a haste gira dentro dela.
+      - 'A haste, ao girar, muda a forma de cada subunidade β, uma de cada vez: ligar, produzir, liberar.'
 why:
   lead:
     text: 'Quase todo o trabalho das suas células é pago com ATP: fabricar proteínas, bombear íons, mover os músculos, enviar sinais nervosos. A ATP sintase produz quase todo esse ATP. Ela é a última parada do caminho que começa nos alimentos e no oxigênio: os prótons que a cadeia bombeia para fora voltam através dela e a fazem girar, e cada volta produz ATP.'
@@ -87,3 +99,10 @@ why:
       text: Pensar também gasta ATP. Estimativas para o cérebro de roedores indicam que, da energia gasta com sinais, cerca de metade vai para os impulsos nervosos e um terço para recebê-los no neurônio seguinte.
     tuberculosis:
       text: A bedaquilina, um remédio contra a tuberculose resistente a outros medicamentos, entope o {c-ring} da ATP sintase do próprio micróbio e trava o motor. Foi o primeiro medicamento aprovado para essa tuberculose em 40 anos.
+hook:
+  question: Como as suas células produzem ATP, o combustível de quase tudo o que fazem?
+  text: Boa parte vem de um motor que gira.
+recap:
+- 'A ATP sintase é um motor rotativo: os prótons que a atravessam fazem girar o seu {c-ring} e a sua {central-stalk}.'
+- A haste, ao girar, aciona uma de cada vez as três {beta|subunidades β} e produz 3 ATP por volta completa.
+- Nas mitocôndrias de vaca, cada ATP custa 8/3 ≈ 2,7 prótons; motores com anéis maiores pagam mais.

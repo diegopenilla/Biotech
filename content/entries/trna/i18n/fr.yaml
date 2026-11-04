@@ -42,8 +42,8 @@ stats:
     label: Largeur
 tour:
   not-a-cloverleaf:
-    title: Trèfle ou L ?
-    text: 'Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat.'
+    title: Quelle forme ?
+    text: 'Une seule chaîne de 76 nucléotides se replie sur elle-même en quatre branches : la {acceptor-stem}, le {d-arm}, le {anticodon-arm} et le {t-arm}. Les manuels les dessinent souvent comme un trèfle à plat. Ici, vous voyez la vraie molécule par un bout.'
     predict:
       question: Quelle forme a un vrai ARNt en trois dimensions ?
       options:
@@ -52,12 +52,24 @@ tour:
       - Un bâtonnet droit
       - Un anneau fermé
       reveal: Un L. Le trèfle est une carte des bases qui s’apparient. En 3D, la tige acceptrice s’empile sur le bras T pour former une barre du L, le bras D s’empile sur le bras de l’anticodon pour former l’autre, et les boucles D et T s’emboîtent dans le coin. C’est ce L qui tient les deux bouts actifs loin l’un de l’autre.
+      feedback:
+      - Le trèfle est une carte à plat des bases qui s’apparient. En 3D, les quatre branches s’empilent deux à deux.
+      - 'Oui : deux branches empilées bout à bout forment chaque barre du L.'
+      - Vue par un bout, elle peut ressembler à un bâtonnet. De côté, les deux barres du L apparaissent.
+      - Les deux bouts de la chaîne se rejoignent bien, appariés dans la tige acceptrice, mais la molécule se replie en L, pas en anneau.
   two-ends:
     title: Deux extrémités clés
     text: 'En bas, l’{anticodon} s’apparie à un codon de l’ARNm. Au bout de la barre du haut, l’{cca-end} porte l’acide aminé. Le L les tient à environ 7 nm l’un de l’autre : un seul ARNt va ainsi de la petite sous-unité du ribosome, où les codons sont lus, à la grande sous-unité, où se forment les liaisons peptidiques.'
   one-long-helix:
     title: Une longue hélice
-    text: 'Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous. Cette barre rigide maintient l’acide aminé à une distance fixe de l’anticodon.'
+    text: 'Vue dans l’axe de la barre du haut depuis l’{cca-end} : la {acceptor-stem} et le {t-arm} s’empilent bout à bout en une seule double hélice continue, avec le {anticodon-arm} qui pend en dessous.'
+    explain:
+      prompt: Pourquoi un ARNt doit-il avoir la forme d’un L, avec ses deux extrémités éloignées ?
+      model: 'Une extrémité, l’{anticodon}, doit s’apparier à un codon de l’ARNm dans la petite sous-unité du ribosome. L’autre, l’{cca-end}, apporte l’acide aminé à la grande sous-unité, où se forment les liaisons peptidiques. Le L tient les deux extrémités à environ 7 nm l’une de l’autre : un seul ARNt atteint ainsi les deux endroits à la fois.'
+      points:
+      - L’anticodon s’apparie à un codon de l’ARNm.
+      - L’extrémité CCA porte l’acide aminé.
+      - Le L couvre la distance entre les sites des deux sous-unités.
 why:
   lead:
     text: 'Les gènes sont écrits en lettres lues trois par trois ; les protéines sont des chaînes d’acides aminés. Un codon de trois lettres ne ressemble en rien à un acide aminé : les cellules ont donc besoin d’un adaptateur, l’ARN de transfert. Chaque ARNt porte un acide aminé à un bout et, à l’autre, trois lettres qui s’apparient au codon correspondant.'
@@ -66,3 +78,10 @@ why:
       text: 'Il y a 61 codons pour 20 acides aminés, mais les cellules ont moins de sortes d’ARNt. En 1966, Crick a proposé pourquoi : la troisième lettre peut s’apparier de façon lâche, si bien qu’un ARNt lit plus d’un codon.'
     disease:
       text: Une seule lettre changée dans un ARNt peut causer une maladie. La plupart des personnes atteintes du MELAS, qui touche le cerveau et les muscles, portent un changement de A en G dans la {d-arm|boucle D} d’un ARNt mitochondrial de la leucine.
+hook:
+  question: Comment une cellule sait-elle quel acide aminé correspond à chaque codon ?
+  text: Un petit ARN aux deux extrémités éloignées fait la correspondance.
+recap:
+- Un ARNt est une seule chaîne de 76 nucléotides repliée en quatre branches.
+- En 3D, les branches s’empilent deux à deux en un L, pas en un trèfle à plat.
+- L’{anticodon} lit le codon à un bout ; l’{cca-end} porte l’acide aminé à l’autre.

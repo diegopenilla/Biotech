@@ -39,9 +39,10 @@ IGNORED = {"HOH", "DOD"}
 @dataclass
 class Entity:
     id: str
-    kind: str  # "protein" | "nucleic_acid" | "ligand"
+    kind: str  # "protein" | "nucleic_acid" | "ligand" | "glycan"
     description: str
     comp: str | None = None
+    comps: tuple[str, ...] = ()  # a glycan's sugars (a branched entity has no single comp id)
 
 
 def _slug(text: str) -> str:
@@ -70,6 +71,11 @@ def read_entities(block) -> list[Entity]:
     if "pdbx_entity_nonpoly" in block:
         np_ = block["pdbx_entity_nonpoly"]
         comp = dict(zip(np_["entity_id"].as_array(), np_["comp_id"].as_array()))
+    sugars: dict[str, set[str]] = {}
+    if "pdbx_entity_branch_list" in block:
+        bl = block["pdbx_entity_branch_list"]
+        for eid, cid in zip(bl["entity_id"].as_array(), bl["comp_id"].as_array()):
+            sugars.setdefault(str(eid), set()).add(_clean(cid))
     out = []
     for eid, etype, desc in zip(ent["id"].as_array(), ent["type"].as_array(), ent["pdbx_description"].as_array()):
         desc = _clean(desc)
@@ -78,7 +84,10 @@ def read_entities(block) -> list[Entity]:
         if etype == "polymer":
             ptype = str(poly_type.get(eid, ""))
             out.append(Entity(str(eid), "nucleic_acid" if "nucleotide" in ptype else "protein", desc))
-        elif str(comp.get(eid, "")) not in IGNORED:
+        elif etype == "branched":  # oligosaccharides: a list of sugars, not one comp id
+            if sugars.get(str(eid)):
+                out.append(Entity(str(eid), "glycan", desc, comps=tuple(sorted(sugars[str(eid)]))))
+        elif eid in comp and str(comp[eid]) not in IGNORED:
             out.append(Entity(str(eid), "ligand", desc, str(comp.get(eid))))
     return out
 
@@ -113,7 +122,7 @@ def draft_recipe(entry_id: str, pdb_id: str, block, assembly: str | None) -> str
         return pid
 
     for e in entities:
-        if e.kind == "ligand":
+        if e.kind in ("ligand", "glycan"):
             continue
         rx = "^" + re.escape(e.description.lower()) + "$"
         roles.append(f"  - {{ entity: {_quote(rx)}, role: {e.kind} }}  # TODO: a specific palette role")
@@ -121,13 +130,18 @@ def draft_recipe(entry_id: str, pdb_id: str, block, assembly: str | None) -> str
     ligands = [e for e in entities if e.kind == "ligand"]
     ions = sorted({e.comp for e in ligands if e.comp in IONS})
     nucleotides = sorted({e.comp for e in ligands if e.comp in NUCLEOTIDES})
-    others = [e for e in ligands if e.comp not in IONS | NUCLEOTIDES]
+    # Sugar chains make one part; a lone sugar deposited as a ligand (a single NAG) joins them.
+    sugars = sorted({c for e in entities if e.kind == "glycan" for c in e.comps})
+    others = [e for e in ligands if e.comp not in IONS | NUCLEOTIDES | set(sugars)]
     if nucleotides:
         roles.append(f"  - {{ ligand: [{', '.join(nucleotides)}], role: nucleotide }}")
         parts.append(f"  - {{ id: {part_id('nucleotides')}, ligand: [{', '.join(nucleotides)}] }}")
     for e in others:
         roles.append(f"  - {{ ligand: [{e.comp}], role: small_molecule }}  # {e.description}")
         parts.append(f"  - {{ id: {part_id(e.description)}, ligand: [{e.comp}] }}")
+    if sugars:
+        roles.append(f"  - {{ ligand: [{', '.join(sugars)}], role: glycan }}")
+        parts.append(f"  - {{ id: {part_id('sugars')}, ligand: [{', '.join(sugars)}] }}")
     if ions:
         roles.append(f"  - {{ ligand: [{', '.join(ions)}], role: ion }}")
         parts.append(f"  - {{ id: {part_id('ions')}, ligand: [{', '.join(ions)}] }}")

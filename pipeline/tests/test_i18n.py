@@ -106,6 +106,34 @@ def test_list_units_are_matched_by_the_end_of_their_path(monkeypatch):
     assert item.match("entry/dna:notrecap.0") is None  # whole path segments only
 
 
+def test_the_lesson_lists_are_list_units():
+    item = i18n._list_item()
+    for key in ("entry/dna:recap.2", "entry/dna:tour.one-turn.predict.feedback.3",
+                "entry/dna:tour.one-turn.explain.points.1"):
+        assert item.match(key) is not None, key
+    assert item.match("entry/dna:tour.one-turn.explain.prompt") is None
+
+
+@pytest.mark.parametrize("cut", [
+    lambda d: d["tour"]["count-the-ring"]["predict"]["feedback"].pop(),
+    lambda d: d["tour"]["count-the-ring"]["explain"]["points"].pop(),
+    lambda d: d["recap"].pop(),
+])
+def test_every_item_of_a_lesson_list_is_translated(sandbox, cut):
+    """Feedback lines go with options by position, so a list is translated whole or not at all."""
+    path, data = overlay(sandbox)
+    cut(data)
+    save(path, data)
+    assert any("translates" in e for e in i18n.check("es").errors)
+
+
+def test_the_index_hook_is_the_entrys_translated_hook():
+    page = compile_entry("atp-synthase", lang="de")
+    item = next(e for e in compile_index(lang="de")["entries"] if e["id"] == "atp-synthase")
+    assert item["hook"] == page["hook"]["question"]
+    assert item["hook"] != compile_entry("atp-synthase")["hook"]["question"]
+
+
 def test_text_must_be_nfc_and_finished(sandbox):
     path, data = overlay(sandbox)
     data["subtitle"] = unicodedata.normalize("NFD", "El motor rotatorio más pequeño")

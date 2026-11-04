@@ -56,6 +56,18 @@ tour:
       - Les deux le retiennent aussi fermement
       - Aucune ne fixe d’O₂ quand il y en a si peu
       reveal: 'La myoglobine. Là où l’oxygène manque, la myoglobine garde bien plus d’O₂ que l’hémoglobine : l’oxygène passe donc du sang au muscle. Quatre hèmes donnent à l’hémoglobine plus de capacité, pas une prise plus ferme : ses hèmes coopèrent pour qu’elle puisse libérer l’oxygène dans les tissus.'
+      feedback:
+      - 'Quatre hèmes donnent à l’hémoglobine plus de place pour l’oxygène, pas une prise plus ferme : là où l’oxygène manque, elle lâche son O₂.'
+      - 'Oui. Là où l’oxygène manque, la myoglobine garde son O₂ tandis que l’hémoglobine libère le sien : l’oxygène passe donc du sang au muscle.'
+      - Si les deux le retenaient aussi fermement, rien n’attirerait l’oxygène de l’hémoglobine du sang vers la myoglobine du muscle.
+      - 'La myoglobine fixe encore l’oxygène quand il y en a peu : c’est ce qui lui permet de servir de réserve.'
+    explain:
+      prompt: Expliquez pourquoi n’avoir qu’un seul hème fait de la myoglobine une bonne réserve, mais en ferait un mauvais transporteur.
+      model: 'Avec un seul hème et sans chaînes partenaires, la myoglobine n’a pas de coopérativité : elle fixe l’O₂ fermement et ne le lâche que lorsque l’oxygène devient très rare. Elle garde ainsi une réserve dans la cellule musculaire pour le moment où elle sert le plus. Un transporteur doit se charger en oxygène dans les poumons et le décharger dans les tissus ; les quatre hèmes coopératifs de l’hémoglobine lui permettent de libérer l’oxygène là où il manque, ce que la prise ferme de la myoglobine ne permettrait pas.'
+      points:
+      - 'Un hème, pas de chaînes partenaires : pas de coopérativité.'
+      - Une prise ferme garde une réserve d’oxygène dans la cellule musculaire.
+      - Un transporteur doit aussi le lâcher dans les tissus, ce que permet le travail d’équipe de l’hémoglobine.
 why:
   lead:
     text: 'Vos muscles fonctionnent grâce à l’oxygène que vous respirez : ils le brûlent pour produire l’énergie qui vous fait bouger. Le sang apporte l’oxygène. Dans chaque cellule musculaire, la myoglobine le retient à son arrivée et l’aide à atteindre les mitochondries, où il est consommé.'
@@ -66,3 +78,9 @@ why:
       text: La myoglobine est la principale raison pour laquelle la viande est rouge. Des souris élevées sans elle ont un cœur pâle, mais courent et se reproduisent normalement ; les scientifiques cherchent donc encore à savoir quand, exactement, les muscles en dépendent.
     injury:
       text: Quand un muscle est gravement écrasé ou se détruit, la myoglobine envahit le sang, et une telle quantité peut abîmer les reins.
+hook:
+  question: Le sang apporte déjà l’oxygène à vos muscles. Pourquoi en gardent-ils une réserve à eux ?
+recap:
+- La myoglobine est une seule {globin|chaîne de globine} repliée autour d’un {heme|groupe hème}.
+- Dans sa poche, l’{proximal-histidine} tient le fer par en dessous et l’{distal-histidine} stabilise l’O₂ fixé.
+- 'Elle retient l’oxygène plus fermement que l’hémoglobine : elle le stocke donc dans le muscle au lieu de le transporter.'

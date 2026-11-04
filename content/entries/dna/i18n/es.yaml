@@ -31,7 +31,7 @@ tour:
     text: La {strand-1} y la {strand-2} se enrollan alrededor del mismo eje en una doble hélice dextrógira y van en sentidos opuestos. Sus esqueletos de azúcar y fosfato forman el exterior; los huecos entre ellos son los surcos mayor y menor, donde las proteínas pueden leer la secuencia sin abrir la hélice.
   inside-the-helix:
     title: Dentro de la hélice
-    text: Un corte transversal de la hélice, de dos pares de bases de grosor. Busca dónde se encuentran la {strand-1} y la {strand-2}.
+    text: 'La {strand-1} y la {strand-2} tienen un solo color cada una, así que los colores no muestran dónde están las bases: las letras A, T, G y C que escriben el código genético. Primero predice; luego la hélice se corta para comprobarlo.'
     predict:
       question: Mirando a lo largo de la hélice, ¿dónde están las bases A, T, G y C?
       options:
@@ -39,10 +39,22 @@ tour:
       - En el centro, emparejadas de un lado a otro de la hélice
       - Todas en una sola cadena
       - Asomando por los surcos
-      reveal: 'En el centro. Cada base se dirige hacia dentro y se empareja con una base de la otra cadena, A con T y G con C, unidas por puentes de hidrógeno. Los esqueletos quedan por fuera y los pares apilados llenan el centro: el ADN es una varilla maciza, no un tubo hueco. Como cada base tiene una sola compañera posible, cualquiera de las dos cadenas lleva lo necesario para reconstruir la otra.'
+      reveal: 'En el centro. Cada base se dirige hacia dentro y se empareja con una base de la otra cadena, A con T y G con C, unidas por puentes de hidrógeno. Los esqueletos quedan por fuera y los pares apilados llenan el centro: el ADN es una varilla maciza, no un tubo hueco.'
+      feedback:
+      - Por fuera están los esqueletos de azúcar y fosfato, con sus fosfatos cargados de cara al agua.
+      - 'Sí: cada base se dirige hacia dentro y se empareja con una base de la otra cadena.'
+      - Las dos cadenas llevan bases, una en cada nucleótido; cada par une una base de una cadena con una base de la otra.
+      - Los surcos dejan ver los bordes de los pares de bases, donde las proteínas pueden leerlos, pero las bases en sí están dentro de la hélice.
   one-turn:
     title: Una vuelta completa
     text: Vistos de frente, los doce pares de bases se apilan formando una roseta. Cada par está girado unos 36° respecto al de abajo, así que unos diez pares dan una vuelta completa; estos doce dan algo más de una. Cada par es una letra del código, así que un juego de tu ADN da unos 300 millones de vueltas como esta.
+    explain:
+      prompt: ¿Por qué importa que las bases se emparejen dentro de la hélice, A solo con T y G solo con C?
+      model: Como cada base tiene una sola pareja, cualquiera de las dos cadenas determina la otra. Para copiar el ADN, la célula separa las dos cadenas y construye una cadena compañera nueva para cada una, base a base, y obtiene dos hélices idénticas. Dentro, las bases quedan protegidas por los esqueletos, pero los bordes de los pares siguen asomando en los surcos, donde las proteínas pueden leer la secuencia sin abrir la hélice.
+      points:
+      - Cada base tiene una pareja, así que una cadena determina la otra.
+      - Para copiar el ADN, las cadenas se separan y cada una recibe una pareja nueva.
+      - Los bordes de los pares asoman en los surcos, donde las proteínas los leen.
 why:
   lead:
     text: 'El ADN guarda las instrucciones para construir tu cuerpo y hacerlo funcionar, escritas con cuatro letras químicas: A, T, G y C. Un juego completo tiene unos 3000 millones de letras, y casi todas las células de tu cuerpo llevan dos juegos, uno de cada progenitor.'
@@ -53,3 +65,10 @@ why:
       text: 'La copia es precisa, pero no perfecta: entre padres e hijos cambia más o menos una letra de cada 80 millones. Un estudio con 1548 islandeses halló unos 70 cambios nuevos por persona, más cuanto mayor era el padre.'
     red-cells:
       text: No todas las células guardan una copia. Al madurar, tus glóbulos rojos expulsan su núcleo, con el ADN incluido, y así queda más espacio para la hemoglobina, la proteína que transporta el oxígeno.
+hook:
+  question: ¿Cómo puede una molécula guardar las instrucciones de un ser vivo, y además copiarse?
+  text: Todo depende de dos cadenas y de cómo se emparejan sus bases.
+recap:
+- El ADN son dos cadenas enrolladas en una doble hélice dextrógira, que van en sentidos opuestos.
+- Los esqueletos están por fuera; las bases se emparejan por dentro, A con T y G con C.
+- Cada par está girado unos 36° respecto al siguiente, así que unos diez pares dan una vuelta completa.

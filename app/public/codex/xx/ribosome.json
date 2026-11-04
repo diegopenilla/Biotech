@@ -12,6 +12,11 @@
    "why.points.antibiotics.text",
    "why.points.nobel.text",
    "wonder.text",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.molecular-machine.label",
    "types.translation.label",
    "variants.ecoli.label",
@@ -34,14 +39,23 @@
    "stats.trna_count.label",
    "tour.two-subunits.title",
    "tour.two-subunits.text",
-   "tour.in-the-gap.title",
-   "tour.in-the-gap.text",
-   "tour.in-the-gap.predict.question",
-   "tour.in-the-gap.predict.options.0",
-   "tour.in-the-gap.predict.options.1",
-   "tour.in-the-gap.predict.options.2",
-   "tour.in-the-gap.predict.options.3",
-   "tour.in-the-gap.predict.reveal",
+   "tour.who-joins-them.title",
+   "tour.who-joins-them.text",
+   "tour.who-joins-them.predict.question",
+   "tour.who-joins-them.predict.options.0",
+   "tour.who-joins-them.predict.options.1",
+   "tour.who-joins-them.predict.options.2",
+   "tour.who-joins-them.predict.options.3",
+   "tour.who-joins-them.predict.reveal",
+   "tour.who-joins-them.predict.feedback.0",
+   "tour.who-joins-them.predict.feedback.1",
+   "tour.who-joins-them.predict.feedback.2",
+   "tour.who-joins-them.predict.feedback.3",
+   "tour.who-joins-them.explain.prompt",
+   "tour.who-joins-them.explain.model",
+   "tour.who-joins-them.explain.points.0",
+   "tour.who-joins-them.explain.points.1",
+   "tour.who-joins-them.explain.points.2",
    "facts.ribosome_antibiotic_target.statement",
    "facts.ribosome_decoding.statement",
    "facts.ribosome_makes_proteins.statement",
@@ -98,6 +112,16 @@
   "fact": "ribosome_waters_ions"
  },
  "habitat": "⦃Çýţóplášm · évéŕý lívíñg çéll~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Hów dóéš á çéll ţúŕñ á méššágé wŕíţţéñ íñ ŔÑÁ íñţó á pŕóţéíñ?~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Mééţ ţhé máçhíñé ţháţ ŕéádš ţhé méššágé áñd líñkš ţhé ámíñó áçídš.~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ },
+ "minutes": 4,
+ "recap": [
+  "⦃Ţhé ŕíbóšómé háš ţwó šúbúñíţš: ţhé šmáll óñé ŕéádš ţhé {mrna|mŔÑÁ}, ţhé láŕgé óñé jóíñš ámíñó áçídš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃{trnas|ţŔÑÁš} bŕíñg ţhé ámíñó áçídš, máţçhíñg ţhéíŕ áñţíçódóñš ţó ţhé çódóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Íţš ŕŔÑÁ, ñóţ íţš pŕóţéíñš, mákéš éáçh pépţídé bóñd: ţhé ŕíbóšómé íš á ŕíbózýmé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -301,22 +325,42 @@
    "text": "⦃Ţhé šmáll šúbúñíţ, búílţ áŕóúñd {rrna-16s}, ŕéádš ţhé {mrna}. Ţhé láŕgé šúbúñíţ, búílţ áŕóúñd {rrna-23s-5s}, jóíñš ámíñó áçídš délívéŕéd bý {trnas}. Pŕóţéíñš šúçh áš {proteins-50s} šíţ móšţlý óñ ţhé óúţšídé. Ŕéádíñg áñd búíldíñg bóţh háppéñ íñ ţhé gáp béţwééñ ţhé ţwó šúbúñíţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
-   "id": "in-the-gap",
-   "view": "trna-slice",
+   "id": "who-joins-them",
+   "view": "side",
    "lod": 0,
-   "title": "⦃Whéŕé çódóñš mééţ ámíñó áçídš~~~~~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé gáp béţwééñ ţhé šúbúñíţš, ţhé çúţ çŕóššéš ţhé {trnas} whéŕé ţhéý šíţ šídé bý šídé. Óñé éñd óf éáçh páíŕš wíţh ţhé mŔÑÁ íñ ţhé šmáll šúbúñíţ; ţhé óţhéŕ ŕéáçhéš íñţó ţhé láŕgé šúbúñíţ, whéŕé ámíñó áçídš áŕé jóíñéd. Ţhé áñţíbíóţíç {paromomycin} šíţš ñéáŕbý, whéŕé çódóñš áŕé çhéçkéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "title": "⦃Whó jóíñš ţhé ámíñó áçídš?~~~~~~~~~~~⦄",
+   "text": "⦃Éáçh óf ţhé {trnas} bŕíñgš óñé ámíñó áçíd, áñd ţhé láŕgé šúbúñíţ líñkš íţ ţó ţhé gŕówíñg pŕóţéíñ çháíñ. Ţhé ŕíbóšómé íš búílţ óf ŔÑÁ áñd óf pŕóţéíñš, šúçh áš ţhé {proteins-30s}. Whíçh óf ţhém dóéš ţhé jóíñíñg?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
-    "question": "⦃Íñ ţhé láŕgé šúbúñíţ, wháţ jóíñš éáçh ñéw ámíñó áçíd óñţó ţhé gŕówíñg pŕóţéíñ çháíñ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "question": "⦃Whíçh páŕţ óf ţhé ŕíbóšómé jóíñš óñé ámíñó áçíd ţó ţhé ñéxţ?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
-     "⦃Á pŕóţéíñ éñzýmé~~~~~~~⦄",
-     "⦃Ţhé ŕíbóšómé'š ŔÑÁ~~~~~~~~⦄",
-     "⦃Ţhé ţŔÑÁ, óñ íţš ówñ~~~~~~~~⦄",
+     "⦃Íţš pŕóţéíñš~~~~~⦄",
+     "⦃Íţš ŔÑÁ~~~⦄",
+     "⦃Ţhé ţŔÑÁš ţhémšélvéš~~~~~~~~⦄",
      "⦃Ţhé mŔÑÁ~~~~⦄"
     ],
     "answer": 1,
-    "reveal": "⦃Ţhé ŕíbóšómé'š ŔÑÁ. Óñlý ŕŔÑÁ ŕéáçhéš ţhé špóţ whéŕé ţhé ñéw bóñd fóŕmš; ñó ŕíbóšómál pŕóţéíñ çóméš çlóšé éñóúgh ţó ţáké páŕţ. Šó ţhé ŕíbóšómé íš á ŕíbózýmé: áñ éñzýmé mádé óf ŔÑÁ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
-    "key": "d8f8c26146fb"
+    "feedback": [
+     "⦃Á fáíŕ gúéšš: móšţ éñzýméš áŕé pŕóţéíñš. Héŕé, ţhóúgh, ţhé šíţé whéŕé ţhé bóñd fóŕmš íš mádé óf ŔÑÁ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: ţhé bóñd fóŕmš íñ á póçkéţ óf ţhé láŕgé šúbúñíţ'š {rrna-23s-5s|ŕŔÑÁ}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ţŔÑÁš bŕíñg ţhé ámíñó áçídš áñd hóld ţhém íñ pláçé, búţ ţhé bóñd fóŕmš íñ á šíţé mádé bý ţhé ŕíbóšómé'š ŔÑÁ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé mŔÑÁ íš ţhé méššágé béíñg ŕéád, íñ ţhé šmáll šúbúñíţ; ţhé bóñdš fóŕm íñ ţhé láŕgé šúbúñíţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "reveal": "⦃Íţš ŔÑÁ. Ţhé šíţé whéŕé pépţídé bóñdš fóŕm íš líñéd bý ţhé láŕgé šúbúñíţ'š ŕŔÑÁ, šó ţhé ŕíbóšómé íš á ŕíbózýmé: áñ éñzýmé mádé óf ŔÑÁ. Íţš pŕóţéíñš šíţ móšţlý óñ ţhé óúţšídé, whéŕé ţhéý hélp hóld ţhé ŔÑÁ íñ šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "trna-slice",
+     "part": "rrna-23s-5s"
+    },
+    "key": "6825322a3dd8"
+   },
+   "explain": {
+    "key": "5e4f944a9bff",
+    "prompt": "⦃Éxpláíñ whý ţhé ŕíbóšómé íš çálléd á ŕíbózýmé, áñd whý bíólógíšţš fíñd ţháţ šó íñţéŕéšţíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃Á ŕíbózýmé íš áñ éñzýmé mádé óf ŔÑÁ. Íñ ţhé ŕíbóšómé, ţhé šíţé ţháţ jóíñš ámíñó áçídš íš búílţ fŕóm {rrna-23s-5s|ŕŔÑÁ}, ñóţ fŕóm pŕóţéíñ. Évéŕý pŕóţéíñ íñ á çéll íš mádé bý ŕíbóšóméš, šó ţhé máçhíñé ţháţ mákéš pŕóţéíñš íš íţšélf ŕúñ bý ŔÑÁ. Ţháţ šúppóŕţš ţhé ídéá ţháţ ŔÑÁ díd çhémíšţŕý béfóŕé pŕóţéíñš éxíšţéd: ţhé ŔÑÁ wóŕld.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Á ŕíbózýmé íš áñ éñzýmé mádé óf ŔÑÁ.~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhé ŕíbóšómé'š ŕŔÑÁ, ñóţ íţš pŕóţéíñš, fóŕmš éáçh pépţídé bóñd.~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Íţ šúppóŕţš ţhé ídéá óf áñ éáŕlý ŔÑÁ wóŕld, béfóŕé pŕóţéíñš.~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
    }
   }
  ]

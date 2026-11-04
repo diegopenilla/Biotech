@@ -50,6 +50,16 @@
  },
  "wonder": null,
  "habitat": "Zellkern · Pflanzen, Tiere und Pilze",
+ "hook": {
+  "question": "Wie verpackt eine Zelle ihre sehr lange DNA in einen winzigen Zellkern und kann sie trotzdem noch lesen?",
+  "text": "Der erste Schritt ist eine Spule."
+ },
+ "minutes": 5,
+ "recap": [
+  "Ein Nukleosom ist {dna|DNA}, etwa 1,7-mal um eine Spule aus acht Histonen gewickelt.",
+  "Die Spule enthält je zwei Kopien von {h3|H3}, {h4|H4}, {h2a|H2A} und {h2b|H2B}.",
+  "Die positiven Histone halten die negative DNA über viele schwache Kontakte, sodass sie sich abwickeln kann, wenn ein Gen gelesen wird."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -248,8 +258,28 @@
      "Ein Knoten in der DNA"
     ],
     "answer": 1,
+    "feedback": [
+     "Kovalente Bindungen würden die DNA festlegen, aber die Zelle muss sie abwickeln, um ihre Gene zu lesen.",
+     "Ja: positive Histone, negative DNA. Viele schwache Kontakte ergeben zusammen einen festen Griff, der sich trotzdem lösen lässt.",
+     "Basenpaare bilden sich nur zwischen den Basen von Nukleinsäuren, und Histone sind Proteine. Sie berühren vor allem das Rückgrat der DNA.",
+     "Es gibt keinen Knoten: Die DNA liegt außen auf der Spule und wird dort von vielen schwachen Kontakten gehalten."
+    ],
     "reveal": "Entgegengesetzte Ladungen. Histone sind reich an Lysin und Arginin, die positiv geladen sind, und das Phosphat-Rückgrat der DNA ist negativ. Viele schwache Kontakte, keine kovalenten Bindungen, halten die Spule zusammen, deshalb kann die Zelle die DNA lockern, wenn ein Gen abgelesen werden muss.",
+    "observe": {
+     "view": "face",
+     "part": "dna"
+    },
     "key": "4577dac9c90f"
+   },
+   "explain": {
+    "key": "38882533a5df",
+    "prompt": "Warum ist es nützlich, dass schwache Kontakte und keine starken Bindungen die DNA auf der Spule halten?",
+    "model": "Eng um die Histone gewickelte DNA kann die Zelle nur schwer lesen. Weil der Griff aus vielen schwachen Kontakten besteht, kann sich die DNA ab- und wieder aufwickeln. Zellen stellen den Griff ein, zum Beispiel indem sie chemische Markierungen an die Histonschwänze hängen, und das hilft, Gene an- und abzuschalten.",
+    "points": [
+     "Viele schwache Kontakte ergeben einen Griff, der sich lockern lässt.",
+     "Abgewickelte DNA kann gelesen werden; eng gewickelte ist schwer zugänglich.",
+     "Markierungen an den Histonschwänzen helfen, Gene an- und abzuschalten."
+    ]
    }
   }
  ]

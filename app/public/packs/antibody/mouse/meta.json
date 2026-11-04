@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 2.8,
   "doi": "10.1021/bi962514+",
+  "pmid": 9048542,
   "citation_title": "Refined structure of an intact IgG2a monoclonal antibody.",
   "journal": "Biochemistry",
   "year": 1997,
@@ -205,7 +206,7 @@
    "aabb": [
     [
      -31.77,
-     -77.73,
+     -77.74,
      -38.52
     ],
     [
@@ -225,7 +226,7 @@
     ],
     [
      2.07,
-     -76.27,
+     -76.28,
      -3.03,
      -0.31,
      -0.94,
@@ -378,7 +379,7 @@
     ],
     [
      32.58,
-     44.61,
+     44.6,
      15.58,
      0.03,
      0.63,
@@ -711,7 +712,8 @@
    "entity": "1",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 0
   },
   {
    "id": "B",
@@ -719,7 +721,8 @@
    "entity": "2",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 1
   },
   {
    "id": "C",
@@ -727,7 +730,8 @@
    "entity": "1",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 2
   },
   {
    "id": "D",
@@ -735,7 +739,8 @@
    "entity": "2",
    "description": "IGG2A INTACT ANTIBODY - MAB231",
    "polymer": true,
-   "role": "antibody_heavy"
+   "role": "antibody_heavy",
+   "unit": 3
   },
   {
    "id": "E",
@@ -743,7 +748,8 @@
    "entity": "3",
    "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[beta-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "glycan"
+   "role": "glycan",
+   "unit": 1
   },
   {
    "id": "F",
@@ -751,9 +757,34 @@
    "entity": "4",
    "description": "beta-D-galactopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-6)-[2-acetamido-2-deoxy-beta-D-glucopyranose-(1-2)-alpha-D-mannopyranose-(1-3)]beta-D-mannopyranose-(1-4)-2-acetamido-2-deoxy-beta-D-glucopyranose-(1-4)-[alpha-L-fucopyranose-(1-6)]2-acetamido-2-deoxy-beta-D-glucopyranose",
    "polymer": false,
-   "role": "glycan"
+   "role": "glycan",
+   "unit": 3
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 1316,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 10434,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -774,7 +805,8 @@
   "heavy_atoms": 10434,
   "exposed_atoms": 5228,
   "residues": 1334,
-  "chains": 6
+  "chains": 6,
+  "units": 4
  },
  "measures": {
   "height": {
@@ -814,8 +846,8 @@
    "kind": "elevation",
    "target": [
     0.548,
-    -10.608,
-    0.0
+    -10.609,
+    -0.0
    ],
    "direction": [
     0.0,
@@ -839,7 +871,7 @@
    "kind": "slice",
    "target": [
     1.528,
-    -12.322,
+    -12.323,
     -1.562
    ],
    "direction": [
@@ -871,8 +903,8 @@
    "angle": 0.0,
    "target": [
     0.548,
-    -10.608,
-    0.0
+    -10.609,
+    -0.0
    ],
    "direction": [
     0.0,
@@ -896,8 +928,8 @@
    "angle": 45.0,
    "target": [
     1.3,
-    -10.608,
-    -1.3
+    -10.609,
+    -1.301
    ],
    "direction": [
     0.707,
@@ -921,7 +953,7 @@
    "angle": 90.0,
    "target": [
     -0.0,
-    -10.608,
+    -10.609,
     -2.174
    ],
    "direction": [
@@ -946,7 +978,7 @@
    "angle": 135.0,
    "target": [
     0.911,
-    -10.608,
+    -10.609,
     0.911
    ],
    "direction": [
@@ -961,7 +993,7 @@
    ],
    "extent": [
     144.993,
-    143.943
+    143.942
    ],
    "clip": null,
    "ink": "ink/orbit-3.svg"
@@ -971,8 +1003,8 @@
    "angle": 180.0,
    "target": [
     0.548,
-    -10.608,
-    0.0
+    -10.609,
+    -0.0
    ],
    "direction": [
     0.0,
@@ -996,8 +1028,8 @@
    "angle": 225.0,
    "target": [
     1.3,
-    -10.608,
-    -1.3
+    -10.609,
+    -1.301
    ],
    "direction": [
     -0.707,
@@ -1021,7 +1053,7 @@
    "angle": 270.0,
    "target": [
     -0.0,
-    -10.608,
+    -10.609,
     -2.174
    ],
    "direction": [
@@ -1046,7 +1078,7 @@
    "angle": 315.0,
    "target": [
     0.911,
-    -10.608,
+    -10.609,
     0.911
    ],
    "direction": [
@@ -1061,24 +1093,26 @@
    ],
    "extent": [
     144.993,
-    143.943
+    143.942
    ],
    "clip": null,
    "ink": "ink/orbit-7.svg"
   }
  ],
  "output_sha256": {
+  "chan.bin": "a91d5125336e5d92f1a042bfbde94df46b4f18d9f645aa5cc3b36f455c915fa7",
   "ink/front.svg": "3ed40ed30f734eecbc05ce3b2ecae56c7a892d398d51dc7404a03d95eefb56f4",
   "ink/inside.svg": "afdcdc78ab4c28133e179ea65898e892db6f4c8c9dd5e1110b9d39477bf475c7",
   "ink/orbit-0.svg": "032d7ce752f47aec2621aa37f4f2e1e65b5e89fab70d24601f872fd2104bccca",
-  "ink/orbit-1.svg": "4d8effe046ee1a1ad57edcf3f3395829940485dd40841fa31530854c93d65374",
-  "ink/orbit-2.svg": "a571d1b4db5507ae3d87762da5483693922cea4e92d11ed13fe51a1845102237",
+  "ink/orbit-1.svg": "eab641951d1c6345c71d3964411af1dc5f8935469f36ed52ef10ba8a6c3a6625",
+  "ink/orbit-2.svg": "29566f6fb02277558e895bc9854a2820dfae49cfce5e54f8724ee57894ed99ee",
   "ink/orbit-3.svg": "727f1f8fda48705bfbc2a3c83a83c63823d41f35ae8bc6ca4f61e45a7fea9b8c",
   "ink/orbit-4.svg": "bea6920bbb87d709af631fbb14c4db786b5514959fb91c453f05f0e84b1ce947",
   "ink/orbit-5.svg": "91c20f1b93e4de8a1b51c6fff0e4985ed55b757f62e28dbb2fa9e2cc3a7ce0ce",
-  "ink/orbit-6.svg": "cfb19cd74ee503c29b7bcaadb958521441eeadf3cd297801d3946bd8aace9312",
-  "ink/orbit-7.svg": "1a37de14cdf99c7bb376e4982c4503a08bc6e8b13cfbda717cd79a999ebb8507",
-  "l0.spk": "6ac50080768aab5685abcc176fb79073423de63bd37bd086b305671510a98332",
-  "l1.spk": "5c918c15841b432b5973a59900abe93c220858e67106ed3b401ba7296fdccc51"
+  "ink/orbit-6.svg": "c7e5c949361c42881499bb7d3d13f27767e3ac62f648af1eb6f3ec34c08b142d",
+  "ink/orbit-7.svg": "533f1be0d86422721b7ec0a5095087569ef6222f5bcd24b4ee121eff81323e40",
+  "l0.spk": "75c000ffa1336dea8985cc11ead4a848f074e9cd6f58640f1748d1797c8cea9f",
+  "l1.spk": "09185b563ed1d20d0e20406999b7b2f7f829e8b7cd69458ded4cc119fdd1737d",
+  "trace.bin": "54f00595f8f5d9b85e827f9457d4c19cc3e398323b05cefc93470ffaef1d889f"
  }
 }

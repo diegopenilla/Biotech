@@ -56,6 +56,18 @@ tour:
       - Las dos lo retienen con la misma fuerza
       - Ninguna une O₂ cuando hay tan poco
       reveal: 'La mioglobina. Donde escasea el oxígeno, la mioglobina conserva mucho más O₂ que la hemoglobina, así que el oxígeno pasa de la sangre al músculo. Cuatro grupos hemo dan a la hemoglobina más capacidad, no un agarre más firme: sus grupos hemo cooperan para que pueda soltar el oxígeno en los tejidos.'
+      feedback:
+      - 'Cuatro grupos hemo dan a la hemoglobina más sitio para el oxígeno, no un agarre más firme: donde escasea el oxígeno, suelta su O₂.'
+      - Sí. Donde escasea el oxígeno, la mioglobina conserva su O₂ mientras la hemoglobina suelta el suyo, así que el oxígeno pasa de la sangre al músculo.
+      - Si las dos lo retuvieran con la misma fuerza, nada atraería el oxígeno de la hemoglobina de la sangre hacia la mioglobina del músculo.
+      - 'La mioglobina sigue uniendo oxígeno cuando hay poco: eso es lo que le permite servir de reserva.'
+    explain:
+      prompt: Explica por qué tener un solo grupo hemo hace de la mioglobina una buena reserva, pero la haría un mal transportador.
+      model: 'Con un solo grupo hemo y sin cadenas compañeras, la mioglobina no tiene cooperatividad: une el O₂ con fuerza y solo lo suelta cuando el oxígeno escasea mucho. Así mantiene una reserva dentro de la célula muscular para cuando más se necesita. Un transportador tiene que cargar oxígeno en los pulmones y descargarlo en los tejidos; los cuatro grupos hemo cooperativos de la hemoglobina le permiten soltar el oxígeno donde escasea, algo que el agarre firme de la mioglobina no permitiría.'
+      points:
+      - 'Un grupo hemo, sin cadenas compañeras: no hay cooperatividad.'
+      - Un agarre firme mantiene una reserva de oxígeno dentro de la célula muscular.
+      - Un transportador también debe soltarlo en los tejidos, y eso lo permite el trabajo en equipo de la hemoglobina.
 why:
   lead:
     text: 'Tus músculos funcionan con el oxígeno que respiras: lo queman para producir la energía que te mueve. La sangre trae el oxígeno. Dentro de cada célula muscular, la mioglobina lo retiene al llegar y lo ayuda a alcanzar las mitocondrias, donde se consume.'
@@ -66,3 +78,9 @@ why:
       text: La mioglobina es la razón principal de que la carne sea roja. Los ratones criados sin ella tienen el corazón pálido, pero corren y se reproducen con normalidad, así que los científicos aún investigan cuándo exactamente la necesitan los músculos.
     injury:
       text: Cuando un músculo queda muy aplastado o se destruye, la mioglobina inunda la sangre, y tanta cantidad puede dañar los riñones.
+hook:
+  question: La sangre ya lleva oxígeno a tus músculos. ¿Por qué guardan una reserva propia?
+recap:
+- La mioglobina es una sola {globin|cadena de globina} plegada en torno a un {heme|grupo hemo}.
+- En su bolsillo, la {proximal-histidine} sostiene el hierro desde abajo y la {distal-histidine} sujeta el O₂ unido.
+- Retiene el oxígeno con más fuerza que la hemoglobina, así que lo almacena en el músculo en lugar de transportarlo.

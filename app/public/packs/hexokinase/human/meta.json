@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 2.8,
   "doi": "10.1016/S0969-2126(98)00006-9",
+  "pmid": 9493266,
   "citation_title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate.",
   "journal": "Structure",
   "year": 1998,
@@ -115,7 +116,7 @@
      -0.83
     ],
     [
-     20.52,
+     20.51,
      -31.0,
      13.84,
      0.77,
@@ -157,7 +158,7 @@
     [
      7.29,
      -15.4,
-     -5.99,
+     -5.98,
      -0.58,
      0.5,
      0.65
@@ -202,12 +203,12 @@
    "centroid": [
     -8.25,
     46.8,
-    0.55
+    0.56
    ],
    "radius": 30.31,
    "aabb": [
     [
-     -28.19,
+     -28.2,
      26.91,
      -23.63
     ],
@@ -229,7 +230,7 @@
     [
      2.37,
      36.41,
-     -18.41,
+     -18.4,
      0.35,
      0.01,
      -0.94
@@ -244,7 +245,7 @@
     ],
     [
      9.16,
-     52.86,
+     52.87,
      10.13,
      -0.18,
      0.96,
@@ -372,7 +373,7 @@
     ],
     [
      0.3,
-     32.58,
+     32.59,
      -18.52,
      -0.17,
      -0.11,
@@ -521,7 +522,7 @@
    "residues": 2,
    "centroid": [
     -0.42,
-    0.4,
+    0.41,
     -1.32
    ],
    "radius": 39.18,
@@ -650,7 +651,7 @@
    "centroid": [
     2.13,
     20.76,
-    3.56
+    3.57
    ],
    "radius": 35.49,
    "aabb": [
@@ -694,7 +695,8 @@
    "description": "D-GLUCOSE 6-PHOSPHOTRANSFERASE",
    "polymer": true,
    "role": "hexokinase_large_lobe",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -703,7 +705,8 @@
    "description": "beta-D-glucopyranose",
    "polymer": false,
    "role": "glucose",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -712,7 +715,8 @@
    "description": "6-O-phosphono-alpha-D-glucopyranose",
    "polymer": false,
    "role": "glucose_6_phosphate",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -721,7 +725,8 @@
    "description": "beta-D-glucopyranose",
    "polymer": false,
    "role": "glucose",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -730,7 +735,8 @@
    "description": "6-O-phosphono-alpha-D-glucopyranose",
    "polymer": false,
    "role": "glucose_6_phosphate",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -739,7 +745,8 @@
    "description": "CALCIUM ION",
    "polymer": false,
    "role": "ion",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   },
   {
    "id": "A",
@@ -748,9 +755,36 @@
    "description": "CALCIUM ION",
    "polymer": false,
    "role": "ion",
-   "copy": 0
+   "copy": 0,
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 899,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 7090,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "P",
+   "S",
+   "Ca"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -771,7 +805,8 @@
   "heavy_atoms": 7090,
   "exposed_atoms": 3167,
   "residues": 905,
-  "chains": 7
+  "chains": 7,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -815,9 +850,9 @@
    "id": "front",
    "kind": "elevation",
    "target": [
-    4.268,
+    4.267,
     -2.777,
-    -1.348
+    -1.347
    ],
    "direction": [
     -0.301,
@@ -924,7 +959,7 @@
    "target": [
     -0.0,
     -2.777,
-    -1.746
+    -1.745
    ],
    "direction": [
     1.0,
@@ -938,7 +973,7 @@
    ],
    "extent": [
     149.253,
-    67.056
+    67.057
    ],
    "clip": null,
    "ink": "ink/orbit-2.svg"
@@ -1024,7 +1059,7 @@
    "target": [
     -0.0,
     -2.777,
-    -1.746
+    -1.745
    ],
    "direction": [
     -1.0,
@@ -1038,7 +1073,7 @@
    ],
    "extent": [
     149.253,
-    67.056
+    67.057
    ],
    "clip": null,
    "ink": "ink/orbit-6.svg"
@@ -1070,17 +1105,19 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "21b0a960eccbefea74795353e2df0b37e958250994f6c8eb1a3fb07357caa10a",
   "ink/cleft-slice.svg": "899b1861b5f734bb1dfaebcf7c0c8e7f6a3bd53bfb948592a7501b5b85888484",
   "ink/front.svg": "63c0e073823a2ccb3082b15e839a04125d11a60c0271c843678f1fe4ebc49dac",
   "ink/orbit-0.svg": "629553a41e518b57d817ade00fb093dacfaefbe7fa3371ded254a08537f30493",
   "ink/orbit-1.svg": "275d581de7a24e1ed1577a17d8f20680b8cc18e334311d490a2d8d5d33c6d074",
-  "ink/orbit-2.svg": "26d511e39257471f5864964c4c488eb72509938b54d5332bfd778e251b009715",
-  "ink/orbit-3.svg": "93c7f3c316805f28f3f29db9150f9dd87213195156eac7896a68fe186b164b06",
+  "ink/orbit-2.svg": "ebae3c8bb0257905bdf6f3e89445823ed624e1af8631c5a482b08b92bff47c23",
+  "ink/orbit-3.svg": "c88a22bda5c8ecb55f9d95de4d7a11ee2f417a2a03decdfa1f7eccf68271de1c",
   "ink/orbit-4.svg": "3e88d733b4a287761d34affff20f2da0458e75f0deb24cd3de8b19deb2808b9d",
   "ink/orbit-5.svg": "580ae943c2bc16b2f7b98ed8a7c2f2791faf0bf64afe1409e519088702f1c9e6",
   "ink/orbit-6.svg": "924bdb85a7e83146e1a5724a053a20c6ded6976b248cb997a5a6a4fb43184705",
   "ink/orbit-7.svg": "fe05eaa51971c089f73f6e0e64763303e444985245bd7cbf77fab65a4021fd12",
-  "l0.spk": "b46a5958fb3e26b07ca47d485c24f6de6626f54083f13e40981e9115efedc666",
-  "l1.spk": "d6e2885b12d6e8757344a1947d757476977c7d0f306104df8770edce4a0ada8b"
+  "l0.spk": "6046f922ff1bb21ea51598f4b54ab21ae65757edb8ca81e5efaccae8b16e40ba",
+  "l1.spk": "b9662e8cd75431f53cb63b00cd806cb9003fca2a42f39fe84e31689dd2e91999",
+  "trace.bin": "8ce08a276e8e0477c8039b51247290808bb6accc18843a4cfa56d466ec424ff4"
  }
 }

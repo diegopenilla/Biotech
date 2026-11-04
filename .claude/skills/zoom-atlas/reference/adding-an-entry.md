@@ -43,6 +43,7 @@ It checks the registry before writing anything. It refuses an id that is already
 - **Roles:** regex on the lower-cased entity description, or ligand comp ids, mapped to palette keys.
   - Add specific roles to `content/palette.yaml` under a sensible `family`.
   - Never recolour existing keys; colours are semantic across the codex. The one sanctioned exception (hemoglobin's `globin_alpha` and `globin_beta`, 2026-10) is noted in `palette.yaml`; any other recolour needs the owner's say-so, and the packs that use the key must be rebuilt (`compile --build --entry <id>`), because the ink studies bake colours.
+  - Key ids must be unique (the loader refuses duplicates). A key whose grouping comes from the literature carries `source: {citation, doi}`, checked like a fact. The `chem_*` keys are the residue classes of `chan.bin` (see [pack-format.md](pack-format.md)), not part roles.
 - **Parts:** what a student should name. Combine selectors (`roles`, `chains`, `entity`, `ligand`, `residues`) with AND, or OR them with `any:`. Every atom must belong to exactly one part.
   - Colours follow roles, and roles follow entities. When one entity holds parts that need different colours (the two strands of a self-complementary DNA, the arms of a tRNA), give the part its own palette key with `role:`.
 - **Frame:** `principal` with `up_from`/`up_toward` parts, or `ring_axis`. Make different states or organisms face the same way.
@@ -50,7 +51,7 @@ It checks the registry before writing anything. It refuses an id that is already
 - **Measures:** `count_instances`, `centroid_y`, `ring_diameter`, `radial_diameter`. Generic `height`, `width` etc. are always there.
 - **Views:** `elevation` (direction, up), or `slice` (normal, `through: {centroid: [parts]}` or `{y:}`, depth).
 
-## 4. Page text (`entry.yaml`)
+## 4. Page text and lesson (`entry.yaml`)
 
 - **Header:**
   - title, subtitle (one line on what it does), `types` (ids from `content/types.yaml`), habitat, related.
@@ -60,14 +61,26 @@ It checks the registry before writing anything. It refuses an id that is already
   - a `name` (what a student would say);
   - an optional `note`, `short` (for tight labels), `term` (a glossary concept), `label: false` for ions and small stuff.
 - **Stats:**
-  - `measure` (from the model) and/or `fact` (cited).
+  - `measure` (from the model) and/or `fact` (cited). Without a measure, the row shows the fact's range or single value (and `unit_label`); a fact with neither is refused.
   - `unit: nm` formats Å measures. Display units like "turns/s" go in `unit_label`.
-- **Tour:**
-  - Two to four stops, each with view, lod, title, text.
+### Lesson
+
+Every entry is a short lesson: **Begin** (the hook) → its stops → **Recap**. The app draws the step bar, Back/Next and the `n`/`p` keys; the page text below is all an entry needs. Hemoglobin is the model to copy.
+
+- **Hook** (`hook: { question, text? }`): the question the lesson answers, phrased for a curious 12-year-old ("Why does your blood pick up oxygen in the lungs but let it go in your muscles?"). No live words in the question (it is also shown at the end of the previous entry); `text` is one optional line under it.
+- **`minutes`:** about how long it takes (whole minutes; most are 4–6).
+- **Stops:** two to four, each with view, lod, title and text of at most ~70 words.
   - In the text, `{part-id}` becomes a live word; `{part-id|other words}` sets its wording.
-  - At least one `predict` question (options, answer index, reveal) aimed at a known misconception.
-  - The build rejects any other key on a stop (`STOP_KEYS` in `content.py`) or a question (`PREDICT_KEYS`), and an `answer` that isn't the index of an option.
-  - Rewording a published question's English, options or answer gives it a new key, which detaches the answers learners saved; `test_content.py` pins the published keys.
+  - Each stop asks for something on the model; until L2's find/count tasks land, use the text to point at a part.
+- **A `predict` question** aimed at a known misconception (options, `answer` index, `reveal`), plus:
+  - **`feedback`:** one line per option, in the options' order, saying why *that* answer is right or what it misses. Never just "Wrong."
+  - **`observe: { view, lod?, variant?, part? }`:** where the model flies after the answer, with `part` lit. **Ask the question on a view that does not give the answer away** (the stop's own view, or the stop's title or text), and put the view that shows it in `observe`. DNA asks from the side and observes the base-pair slice; tRNA asks end-on and observes the side view.
+  - Rewording a published question's English, options or answer gives it a new key, which detaches the answers learners saved; `test_content.py` pins the published keys. Feedback, reveal and observe are not in the key: change them freely.
+- **An `explain` on the last stop** (`prompt`, `model`, `points`): a "why" question to answer in one's own words, a short model answer (live words allowed) and 2–3 key points to grade oneself against. What the learner types is never saved.
+- **`recap`:** 3 lines (2–4 allowed) of what the learner now knows, each one sentence, live words allowed.
+- Scientifically correct; when unsure, say less. Feedback, model answers and recaps add no new numbers unless a cited fact backs them.
+- The build rejects any other key on a stop (`STOP_KEYS` in `content.py`), a question (`PREDICT_KEYS`), an observe or an explain; an `answer` that isn't an option; feedback that isn't one line per option; an observe naming an unknown view, variant or part; and a recap outside 2–4 lines.
+- Every new field is optional, so a page without them still builds: it has no Begin step, and its recap shows only "Come back" and the next entry. New entries should have all of them.
 
 **Facts** (`content/facts/<topic>.yaml`):
 - Each fact has a statement, value or range, unit, an optional `measure` + `tolerance` to check the model against literature, and a source (citation + doi or pmid or url).
@@ -97,6 +110,7 @@ for l in es pt-BR fr de; do ../.venv/bin/python -m atlas_pipeline.i18n review --
 Translation gotchas:
 - In Romance languages, articles before live words must agree with the part's translated name.
 - German needs case: use `{id|inflected form}`.
+- Lists (options, feedback, explain points, recap lines) are translated whole or not at all (`LIST_UNITS`).
 - French puts a no-break space (U+00A0) before `: ; ? !`.
 - Decimal commas in es, pt, fr, de: write "2,7" inside text.
 - New glossary concepts go in `content/glossary.yaml` and each `content/i18n/<lang>/glossary.yaml`.

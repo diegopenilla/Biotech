@@ -51,6 +51,16 @@
   "fact": "polymerase_ii_bovine_human"
  },
  "habitat": "Noyau cellulaire · plantes, animaux et champignons",
+ "hook": {
+  "question": "Comment une cellule copie-t-elle un gène de son ADN ?",
+  "text": "Une machine de douze sous-unités lit l’ADN et écrit de l’ARN."
+ },
+ "minutes": 6,
+ "recap": [
+  "L’ARN polymérase II compte douze sous-unités ; les deux plus grandes, {rpb1|Rpb1} et {rpb2|Rpb2}, forment la fente qui tient l’ADN.",
+  "Elle lit le {template-strand} et construit un {rna|ARN} qui s’apparie avec lui.",
+  "Dans le site actif, un {magnesium|ion magnésium} aide à attacher chaque nouveau nucléotide."
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -265,10 +275,10 @@
   },
   {
    "id": "reading-the-template",
-   "view": "cutaway",
+   "view": "front",
    "lod": 0,
-   "title": "La lecture du brin matrice",
-   "text": "Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache en un seul brin, le début d’un nouvel ARNm ; derrière l’enzyme, l’ADN se referme.",
+   "title": "Quel brin est lu ?",
+   "text": "Dans l’enzyme, la double hélice d’ADN s’ouvre en une bulle. Dans le site actif, l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna} qui s’allonge, et derrière l’enzyme l’ADN se referme. Un seul des deux brins d’ADN guide l’ARN.",
    "predict": {
     "question": "Quel brin d’ADN l’ARN polymérase lit-elle pour fabriquer l’ARN ?",
     "options": [
@@ -278,8 +288,28 @@
      "Le brin qui se trouve au-dessus"
     ],
     "answer": 1,
+    "feedback": [
+     "Pour un gène, un seul brin est lu : l’ARN est construit en s’appariant avec lui, tandis que l’autre brin est tenu à l’écart dans la bulle.",
+     "Oui. En coupe, le {template-strand} tourne brusquement vers le site actif, et le nouvel ARN reste apparié à lui sur environ neuf bases avant de s’en détacher.",
+     "Sa séquence correspond à celle de l’ARN, d’où son nom de brin codant, mais ce n’est pas lui qui est lu : l’ARN s’apparie avec l’autre brin.",
+     "Dans la cellule, l’ADN n’a pas de haut. Le brin lu dépend du sens dans lequel va le gène, et il change d’un gène à l’autre."
+    ],
     "reveal": "Le brin matrice. L’ARN est construit en s’appariant avec lui : le nouvel ARN a donc la même séquence que le brin non matrice, avec U là où l’ADN a T. C’est pourquoi le brin non matrice est aussi appelé brin codant.",
+    "observe": {
+     "view": "cutaway",
+     "part": "template-strand"
+    },
     "key": "8748848161b2"
+   },
+   "explain": {
+    "key": "da690cffc235",
+    "prompt": "Expliquez comment l’ARN se retrouve avec la même séquence que le brin codant.",
+    "model": "La polymérase construit l’ARN en appariant chaque nouveau nucléotide à une base du {template-strand} : A avec U, T avec A, G avec C et C avec G. Le {nontemplate-strand} est lui aussi apparié au brin matrice : l’ARN et le brin codant sont donc tous deux complémentaires du brin matrice, et identiques entre eux, avec U dans l’ARN là où l’ADN a T.",
+    "points": [
+     "Chaque nouveau nucléotide s’apparie à une base du brin matrice.",
+     "Le brin codant est lui aussi complémentaire du brin matrice.",
+     "L’ARN correspond donc au brin codant, avec U à la place de T."
+    ]
    }
   }
  ]

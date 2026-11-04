@@ -14,7 +14,9 @@ Role and part indices point into the pack's own meta.json `roles` and `parts`.
 Version 1 files have the same layout with attr[3] unused (read as part 0).
 
 Flags: bit0 = buried (no solvent-accessible surface), bit1 = chain interface,
-bit2 = hetero (ligand / non-polymer).
+bit2 = hetero (ligand / non-polymer), bit3 = buried within its own piece (its part ∩ its
+chain instance, as if that piece stood alone; so bit3 implies bit0). Draw with bit3 culling
+when a piece is shown isolated or taken apart, so it reads as solid rather than a hollow shell.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ HEADER = struct.Struct("<4sIII")
 FLAG_BURIED = 1
 FLAG_INTERFACE = 2
 FLAG_HETERO = 4
+FLAG_BURIED_UNIT = 8
 
 
 @dataclass

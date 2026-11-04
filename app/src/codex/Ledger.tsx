@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import type { Entry, TourStop } from "../content/schema";
+import { useMemo, useState } from "react";
+import type { Entry } from "../content/schema";
 import { t } from "../i18n";
 import { formatRange, quantity, formatNumber } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
@@ -7,10 +7,11 @@ import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewSession } from "./Journal";
+import { Lesson } from "./Lesson";
 import { LiveText } from "./LiveText";
 import { jumpTo, pageNotes, sourceHref, splitCitation, STRUCTURE_NOTE, type PageNotes } from "./sources";
 
-/** Left page of the spread: identity, tour, narrative with live words, stats, parts, sources. */
+/** Left page of the spread: identity, the lesson (its steps, text with live words and checks), stats, parts, sources. */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const reviewing = store((s) => s.reviewing);
@@ -27,8 +28,7 @@ export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molec
   return (
     <div className="ledger">
       <EntryHeader store={store} notes={notes} />
-      <TourRibbon store={store} />
-      <Narrative store={store} />
+      <Lesson store={store} />
       <StatsLedger entry={entry} molecule={molecule} notes={notes} />
       <PartsList store={store} molecule={molecule} />
       <FieldJournal store={store} molecule={molecule} />
@@ -126,82 +126,16 @@ function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: Pa
   );
 }
 
-function TourRibbon({ store }: { store: CodexStore }) {
-  const entry = store((s) => s.entry);
-  const stop = store((s) => s.stop);
-  const goToStop = store((s) => s.goToStop);
-  if (entry.tour.length < 2) return null;
-  return (
-    <nav className="tour-ribbon" aria-label={t("tour.nav")}>
-      <ol>
-        {entry.tour.map((s, i) => (
-          <li key={s.id} className={i === stop ? "current" : i < stop ? "done" : ""}>
-            <button onClick={() => goToStop(i)} aria-current={i === stop ? "step" : undefined} title={s.title}>
-              <span className="dot" />
-              <span className="sr">{t("tour.stop", { n: i + 1, title: s.title })}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <span className="tour-count">{t("tour.count", { n: stop + 1, total: entry.tour.length })}</span>
-    </nav>
-  );
-}
-
-function Narrative({ store }: { store: CodexStore }) {
-  const entry = store((s) => s.entry);
-  const stop = store((s) => s.stop);
-  const here = entry.tour[stop];
-  if (!here) return null;
-  return (
-    <section className="narrative" aria-live="polite">
-      <h2>{here.title}</h2>
-      <p>
-        <LiveText store={store} text={here.text} />
-      </p>
-      {here.predict && <MarginQuestion key={here.id} store={store} stop={here.id} predict={here.predict} />}
-    </section>
-  );
-}
-
-function MarginQuestion({ store, stop, predict }: { store: CodexStore; stop: string; predict: NonNullable<TourStop["predict"]> }) {
-  // A question already answered on this device opens with that first answer shown.
-  const first = store((s) => s.progress.answers[s.entry.id]?.[stop]);
-  const answer = store((s) => s.answer);
-  const [choice, setChoice] = useState<number | null>(first?.key === predict.key ? first.choice : null);
-  useEffect(() => setChoice(first?.key === predict.key ? first.choice : null), [predict]); // eslint-disable-line react-hooks/exhaustive-deps
-  return (
-    <aside className="margin-question">
-      <p className="q">
-        <span className="qmark" aria-hidden>
-          ?
-        </span>
-        {predict.question}
-      </p>
-      <div className="options" role="group" aria-label={t("tour.prediction")}>
-        {predict.options.map((o, i) => (
-          <button
-            key={i}
-            onClick={() => {
-              setChoice(i);
-              answer(stop, predict.key, i, i === predict.answer);
-            }}
-            aria-pressed={choice === i}
-            className={choice === null ? "" : i === predict.answer ? "right" : i === choice ? "wrong" : ""}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
-      {choice !== null && <p className="reveal">{predict.reveal}</p>}
-    </aside>
-  );
-}
-
 /** A measured or cited value. Measures are in Å; unit "nm" shows them in nanometres. */
 function formatValue(v: number, unit?: string): string {
   if (unit === "nm") return quantity(v / 10, "nm", 1);
   return formatNumber(v, Number.isInteger(v) ? 0 : 1);
+}
+
+/** A single cited value with no measure beside it: as published, then its display unit. */
+function citedValue(v: number, unit?: string, unitLabel?: string): string {
+  if (unit === "nm") return formatValue(v, unit);
+  return unitLabel ? quantity(v, unitLabel) : formatNumber(v);
 }
 
 function StatsLedger({ entry, molecule, notes }: { entry: Entry; molecule: Molecule | null; notes: PageNotes }) {
@@ -223,7 +157,13 @@ function StatsLedger({ entry, molecule, notes }: { entry: Entry; molecule: Molec
               <tr key={s.id}>
                 <th>{s.label}</th>
                 <td className="value">
-                  {m ? formatValue(m.value, s.unit) : f?.range ? formatRange(f.range[0], f.range[1], s.unit_label) : "—"}
+                  {m
+                    ? formatValue(m.value, s.unit)
+                    : f?.range
+                      ? formatRange(f.range[0], f.range[1], s.unit_label)
+                      : lit !== undefined
+                        ? citedValue(lit, s.unit, s.unit_label)
+                        : "—"}
                 </td>
                 <td className="lit">
                   {f && (
@@ -410,9 +350,17 @@ function References({ entry, molecule, notes }: { entry: Entry; molecule: Molecu
                 {s.resolution ? `, ${quantity(s.resolution, "Å")}` : ""}. <span className="ref-title">{s.citation_title}</span>{" "}
                 <i>{s.journal}</i> ({s.year}).{" "}
                 <span className="ref-links">
-                  <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
-                    {doiLabel(s.doi)}
-                  </a>{" "}
+                  {s.doi && /^10\.\S+\/\S+$/.test(s.doi) && (
+                    <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
+                      {doiLabel(s.doi)}
+                    </a>
+                  )}
+                  {s.doi && /^10\.\S+\/\S+$/.test(s.doi) && s.pmid && " · "}
+                  {s.pmid && (
+                    <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noreferrer">
+                      {pmidLabel(s.pmid)}
+                    </a>
+                  )}{" "}
                   · {s.license}
                 </span>
               </span>

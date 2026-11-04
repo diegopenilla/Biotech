@@ -35,6 +35,16 @@ types: [chromatin]
 habitat: "Cell nucleus · plants, animals and fungi"
 related: [dna, rna-polymerase-ii]
 
+# The lesson: its opening question, about how long it takes, and what the learner takes away.
+hook:
+  question: "How does a cell pack its very long DNA into a tiny nucleus, and still read it?"
+  text: "The first step is a spool."
+minutes: 5
+recap:
+  - "A nucleosome is {dna|DNA} wrapped about 1.7 times around a spool of eight histones."
+  - "The spool holds two each of {h3|H3}, {h4|H4}, {h2a|H2A} and {h2b|H2B}."
+  - "Positive histones hold the negative DNA by many weak contacts, so it can unwrap when a gene is read."
+
 default_variant: xenopus
 variants:
   xenopus: { label: "Frog histones, 147 base pairs of DNA" }
@@ -88,8 +98,25 @@ tour:
         - "Base pairs between the DNA and the histones"
         - "A knot tied in the DNA"
       answer: 1
+      feedback:
+        - "Covalent bonds would lock the DNA in place, but the cell has to unwrap it to read its genes."
+        - "Yes: positive histones, negative DNA. Many weak contacts add up to a firm grip that can still be undone."
+        - "Base pairs form only between the bases of nucleic acids, and histones are proteins. They touch mostly the DNA's backbone."
+        - "There is no knot: the DNA lies on the outside of the spool, held there by many weak contacts."
       reveal: >-
         Opposite charges. Histones are rich in lysine and arginine, which carry
         positive charges, and the DNA's phosphate backbone is negative. Many
         weak contacts, not covalent bonds, hold the spool together, so the
         cell can loosen the DNA when a gene has to be read.
+      observe: { view: face, part: dna }
+    explain:
+      prompt: "Why is it useful that weak contacts, not strong bonds, hold the DNA on the spool?"
+      model: >-
+        DNA wrapped tightly around histones is hard for the cell to read.
+        Because the grip is made of many weak contacts, the DNA can unwrap and
+        wrap again. Cells adjust the grip, for example by adding chemical tags to
+        the histone tails, and that helps switch genes on and off.
+      points:
+        - "Many weak contacts make a grip that can be loosened."
+        - "Unwrapped DNA can be read; tightly wrapped DNA is hard to reach."
+        - "Tags on the histone tails help switch genes on and off."

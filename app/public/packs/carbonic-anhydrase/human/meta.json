@@ -36,6 +36,7 @@
   "method": "x-ray diffraction",
   "resolution": 2.0,
   "doi": "10.1002/prot.340040406",
+  "pmid": 3151019,
   "citation_title": "Refined structure of human carbonic anhydrase II at 2.0 A resolution.",
   "journal": "Proteins",
   "year": 1988,
@@ -80,7 +81,7 @@
     ],
     [
      29.36,
-     26.39,
+     26.4,
      25.07
     ]
    ],
@@ -127,7 +128,7 @@
     ],
     [
      5.71,
-     20.91,
+     20.92,
      -3.02,
      0.43,
      0.73,
@@ -135,7 +136,7 @@
     ],
     [
      12.41,
-     -12.58,
+     -12.57,
      -9.68,
      0.23,
      -0.84,
@@ -272,7 +273,7 @@
     [
      0.95,
      15.05,
-     -5.14,
+     -5.15,
      -0.55,
      0.58,
      -0.6
@@ -375,7 +376,7 @@
     ],
     [
      -3.94,
-     0.17,
+     0.18,
      -0.39,
      -0.28,
      0.92,
@@ -512,7 +513,8 @@
    "entity": "1",
    "description": "CARBONIC ANHYDRASE II",
    "polymer": true,
-   "role": "carbonic_anhydrase"
+   "role": "carbonic_anhydrase",
+   "unit": 0
   },
   {
    "id": "A",
@@ -520,9 +522,35 @@
    "entity": "2",
    "description": "ZINC ION",
    "polymer": false,
-   "role": "zinc"
+   "role": "zinc",
+   "unit": 0
   }
  ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 256,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 2040,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Zn"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
  "lods": [
   {
    "level": 0,
@@ -543,7 +571,8 @@
   "heavy_atoms": 2040,
   "exposed_atoms": 903,
   "residues": 257,
-  "chains": 2
+  "chains": 2,
+  "units": 1
  },
  "measures": {
   "height": {
@@ -691,7 +720,7 @@
    "target": [
     0.319,
     1.322,
-    -0.319
+    -0.32
    ],
    "direction": [
     0.707,
@@ -716,7 +745,7 @@
    "target": [
     0.0,
     1.322,
-    -0.193
+    -0.194
    ],
    "direction": [
     1.0,
@@ -791,7 +820,7 @@
    "target": [
     0.319,
     1.322,
-    -0.319
+    -0.32
    ],
    "direction": [
     -0.707,
@@ -816,7 +845,7 @@
    "target": [
     0.0,
     1.322,
-    -0.193
+    -0.194
    ],
    "direction": [
     -1.0,
@@ -862,6 +891,7 @@
   }
  ],
  "output_sha256": {
+  "chan.bin": "02c7d0e77979e46235305a820a0b50cfa380893a99eea169c281d05455141c91",
   "ink/front.svg": "56ae752af45a73e5fa3927b0facfff53dfcf7a48ea3fe1f55a60b5eae6e684bc",
   "ink/into-the-pit.svg": "6c10ea986bfbe5bea3f831f0f95d29e10cb16e5112f7dceefe864f427eab9e63",
   "ink/orbit-0.svg": "6865bb3d125867e96b74bf062119f641a652ab262bb1eb08dc9ad05274714d84",
@@ -872,8 +902,9 @@
   "ink/orbit-5.svg": "1cbdd50cfff80b44261c84b808e881c923fe235df54b3fbf74871879efecda24",
   "ink/orbit-6.svg": "494dff5a3fd7d4c9b4e27c21df4fd4d665d5d9c940d43499bf4155197b4e7744",
   "ink/orbit-7.svg": "73f35f1e1aeb88382db3b9ca994ef60d98c509c0004a3e82cb3785acddf398d8",
-  "ink/pit-slice.svg": "2260f95f25448265a611324e68fa41b86773896f36e04be39bdce1d53d57a954",
-  "l0.spk": "b0ce7bbcdcf965443657e9c33cf2a3faff3fe41cafccd5a43a0554e075f590c5",
-  "l1.spk": "efa0ae7822598afb71b80dff8ab61a27ffa4d067c7568f932aa6da06d99b960a"
+  "ink/pit-slice.svg": "fcff8bdfb027bbff90c00bc550e7af4307b4941735cbd51ebc69a2796c679b98",
+  "l0.spk": "6c6156aaa3b214ddce92a045fee2daa755d51c7715c462cb6f33b1c61de827ab",
+  "l1.spk": "1b39ac1d72efca7117cfa8b2d650e69a2980b8a5d14dd5b6868a4702c0f782d0",
+  "trace.bin": "d23d3251d2fd1f54097e1643edd1f02cc1c4fa1cad8a8147b07d0bc0c16755d7"
  }
 }

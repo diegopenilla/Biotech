@@ -12,6 +12,11 @@
    "why.points.reading.text",
    "why.points.tags.text",
    "why.points.medicine.text",
+   "hook.question",
+   "hook.text",
+   "recap.0",
+   "recap.1",
+   "recap.2",
    "types.chromatin.label",
    "variants.xenopus.label",
    "views.face.label",
@@ -42,6 +47,15 @@
    "tour.what-holds-it.predict.options.2",
    "tour.what-holds-it.predict.options.3",
    "tour.what-holds-it.predict.reveal",
+   "tour.what-holds-it.predict.feedback.0",
+   "tour.what-holds-it.predict.feedback.1",
+   "tour.what-holds-it.predict.feedback.2",
+   "tour.what-holds-it.predict.feedback.3",
+   "tour.what-holds-it.explain.prompt",
+   "tour.what-holds-it.explain.model",
+   "tour.what-holds-it.explain.points.0",
+   "tour.what-holds-it.explain.points.1",
+   "tour.what-holds-it.explain.points.2",
    "facts.nucleosome_chromatin_obstacle.statement",
    "facts.nucleosome_histone_code.statement",
    "facts.nucleosome_histones.statement",
@@ -96,6 +110,16 @@
  },
  "wonder": null,
  "habitat": "⦃Çéll ñúçléúš · pláñţš, áñímálš áñd fúñgí~~~~~~~~~~~~~~~~⦄",
+ "hook": {
+  "question": "⦃Hów dóéš á çéll páçk íţš véŕý lóñg DÑÁ íñţó á ţíñý ñúçléúš, áñd šţíll ŕéád íţ?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "text": "⦃Ţhé fíŕšţ šţép íš á špóól.~~~~~~~~~~~⦄"
+ },
+ "minutes": 5,
+ "recap": [
+  "⦃Á ñúçléóšómé íš {dna|DÑÁ} wŕáppéd ábóúţ 1.7 ţíméš áŕóúñd á špóól óf éíghţ híšţóñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Ţhé špóól hóldš ţwó éáçh óf {h3|H3}, {h4|H4}, {h2a|H2Á} áñd {h2b|H2B}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+  "⦃Póšíţívé híšţóñéš hóld ţhé ñégáţívé DÑÁ bý máñý wéák çóñţáçţš, šó íţ çáñ úñwŕáp whéñ á géñé íš ŕéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+ ],
  "zoom_trail": [],
  "related": [
   {
@@ -294,8 +318,28 @@
      "⦃Á kñóţ ţíéd íñ ţhé DÑÁ~~~~~~~~~⦄"
     ],
     "answer": 1,
+    "feedback": [
+     "⦃Çóváléñţ bóñdš wóúld lóçk ţhé DÑÁ íñ pláçé, búţ ţhé çéll háš ţó úñwŕáp íţ ţó ŕéád íţš géñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: póšíţívé híšţóñéš, ñégáţívé DÑÁ. Máñý wéák çóñţáçţš ádd úp ţó á fíŕm gŕíp ţháţ çáñ šţíll bé úñdóñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Bášé páíŕš fóŕm óñlý béţwééñ ţhé bášéš óf ñúçléíç áçídš, áñd híšţóñéš áŕé pŕóţéíñš. Ţhéý ţóúçh móšţlý ţhé DÑÁ'š báçkbóñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţhéŕé íš ñó kñóţ: ţhé DÑÁ líéš óñ ţhé óúţšídé óf ţhé špóól, héld ţhéŕé bý máñý wéák çóñţáçţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ],
     "reveal": "⦃Óppóšíţé çháŕgéš. Híšţóñéš áŕé ŕíçh íñ lýšíñé áñd áŕgíñíñé, whíçh çáŕŕý póšíţívé çháŕgéš, áñd ţhé DÑÁ'š phóšpháţé báçkbóñé íš ñégáţívé. Máñý wéák çóñţáçţš, ñóţ çóváléñţ bóñdš, hóld ţhé špóól ţógéţhéŕ, šó ţhé çéll çáñ lóóšéñ ţhé DÑÁ whéñ á géñé háš ţó bé ŕéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "face",
+     "part": "dna"
+    },
     "key": "4577dac9c90f"
+   },
+   "explain": {
+    "key": "38882533a5df",
+    "prompt": "⦃Whý íš íţ úšéfúl ţháţ wéák çóñţáçţš, ñóţ šţŕóñg bóñdš, hóld ţhé DÑÁ óñ ţhé špóól?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "model": "⦃DÑÁ wŕáppéd ţíghţlý áŕóúñd híšţóñéš íš háŕd fóŕ ţhé çéll ţó ŕéád. Béçáúšé ţhé gŕíp íš mádé óf máñý wéák çóñţáçţš, ţhé DÑÁ çáñ úñwŕáp áñd wŕáp ágáíñ. Çéllš ádjúšţ ţhé gŕíp, fóŕ éxámplé bý áddíñg çhémíçál ţágš ţó ţhé híšţóñé ţáílš, áñd ţháţ hélpš šwíţçh géñéš óñ áñd óff.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "points": [
+     "⦃Máñý wéák çóñţáçţš máké á gŕíp ţháţ çáñ bé lóóšéñéd.~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Úñwŕáppéd DÑÁ çáñ bé ŕéád; ţíghţlý wŕáppéd DÑÁ íš háŕd ţó ŕéáçh.~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ţágš óñ ţhé híšţóñé ţáílš hélp šwíţçh géñéš óñ áñd óff.~~~~~~~~~~~~~~~~~~~~~~⦄"
+    ]
    }
   }
  ]
