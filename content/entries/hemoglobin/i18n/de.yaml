@@ -1,5 +1,5 @@
 title: Hämoglobin
-subtitle: Das Protein, das den Sauerstoff in deinem Blut transportiert
+subtitle: Das Protein, das Sauerstoff von deiner Lunge in den ganzen Körper bringt
 habitat: Rote Blutkörperchen · etwa ein Drittel des Gewichts jeder Zelle
 variants:
   deoxy:
@@ -36,13 +36,13 @@ stats:
 tour:
   four-chains:
     title: Vier Ketten, vier Hämgruppen
-    text: 'Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet.'
+    text: 'Zwei {alpha} und zwei {beta} falten sich fast gleich, eine Familienähnlichkeit namens Globinfaltung. Jede Kette hält eine {heme|Hämgruppe}: einen flachen Ring mit einem Eisenatom in der Mitte, an das ein Sauerstoffmolekül bindet. Wo sich die Ketten berühren, können sie einander Signale weitergeben: Das lässt die vier im Team arbeiten.'
   t-to-r:
     title: Sauerstoff verändert seine Form
-    text: 'Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand.'
+    text: 'Wechsle oben zwischen den beiden Formen. Wenn {oxygen} bindet, rückt jedes Eisen in die Ebene seines {heme|Häm-Rings}, und ein α-β-Paar dreht sich um etwa 15° gegen das andere: der Wechsel vom T- in den R-Zustand. Der T-Zustand hält Sauerstoff locker, der R-Zustand fest, und durch den Wechsel zwischen beiden belädt sich Hämoglobin in der Lunge und entlädt sich im Gewebe.'
   how-much-oxygen:
     title: Wie viel Sauerstoff?
-    text: Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt.
+    text: Von oben gesehen liegen die vier {heme|Hämgruppen} in Taschen nahe der Oberfläche, weit voneinander entfernt. Sie berühren sich nie, also gelangt die Nachricht, dass eine Hämgruppe ein O₂ gefangen hat, über die Proteinketten zu den anderen.
     predict:
       question: Ein Hämoglobin hat vier Hämgruppen. Wie viele O₂-Moleküle kann es höchstens tragen?
       options:
@@ -51,3 +51,13 @@ tour:
       - '4'
       - '8'
       reveal: Vier, eines pro Häm-Eisen. Jedes gebundene O₂ erleichtert die Bindung des nächsten (Kooperativität). So belädt sich Hämoglobin in der Lunge und gibt den Sauerstoff im Gewebe ab, wo er knapp ist.
+why:
+  lead:
+    text: 'Mit jedem Atemzug gelangt Sauerstoff in deine Lunge, und dein Blut trägt ihn in jeden Teil deines Körpers. Den Transport übernimmt Hämoglobin in den roten Blutkörperchen: Seine vier Ketten arbeiten im Team, sodass es sich in der Lunge mit Sauerstoff füllt und ihn im Gewebe wieder abgibt. In deinen Muskeln übernimmt dann Myoglobin.'
+  points:
+    carbon-monoxide:
+      text: Kohlenmonoxid, ein geruchloses Gas aus Bränden, Motoren und defekten Heizungen, bindet etwa 250-mal fester an Hämoglobin als Sauerstoff. Es verdrängt den Sauerstoff und bringt die übrigen Hämgruppen dazu, ihren festzuhalten.
+    before-birth:
+      text: Vor deiner Geburt hast du fetales Hämoglobin gebildet, mit γ-Ketten anstelle der β-Ketten. Kurz nach der Geburt stellt dein Körper auf die Erwachsenenform um; fetales Hämoglobin wieder einzuschalten lindert die Sichelzellkrankheit.
+    anaemia:
+      text: '2010 hatte etwa jeder dritte Mensch weltweit eine Anämie: zu wenig Hämoglobin im Blut. Die häufigste Ursache war Eisenmangel – Eisen ist das Metall in der Mitte jeder Hämgruppe.'

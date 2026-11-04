@@ -9,7 +9,7 @@
  "id": "carbonic-anhydrase",
  "number": 25,
  "title": "Carbonic anhydrase",
- "subtitle": "The enzyme that turns carbon dioxide into bicarbonate, and back",
+ "subtitle": "The enzyme that helps your blood get rid of carbon dioxide",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,37 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Every cell that burns oxygen for energy makes carbon dioxide, and your blood carries it to your lungs, where you breathe it out. Along the way, carbonic anhydrase speeds up the reaction that turns CO₂ and water into bicarbonate and back. It works inside red blood cells, on the walls of blood vessels and in muscle.",
+   "facts": [
+    "carbonic_anhydrase_co2_transport"
+   ]
+  },
+  "points": [
+   {
+    "id": "bones-and-kidneys",
+    "text": "People born without carbonic anhydrase II, the form in this model, have bones that grow too dense, and kidneys that cannot keep their blood from turning too acidic.",
+    "facts": [
+     "carbonic_anhydrase_ii_deficiency"
+    ]
+   },
+   {
+    "id": "altitude",
+    "text": "Acetazolamide, a medicine that blocks carbonic anhydrase, is the standard drug for preventing altitude sickness. In trials, people heading above 3,000 m who took it fell ill less often.",
+    "facts": [
+     "carbonic_anhydrase_altitude"
+    ]
+   },
+   {
+    "id": "fizz",
+    "text": "Part of the fizz of a fizzy drink is a taste. In mice, carbonic anhydrase 4, a relative of this enzyme on sour-sensing taste cells, is the main sensor of the CO₂.",
+    "facts": [
+     "carbonic_anhydrase_carbonation_taste"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "One carbonic anhydrase can turn about a million CO₂ molecules into bicarbonate every second.",
   "fact": "carbonic_anhydrase_speed"
@@ -115,6 +145,38 @@
   }
  ],
  "facts": {
+  "carbonic_anhydrase_altitude": {
+   "statement": "The carbonic anhydrase inhibitor acetazolamide is the standard drug for preventing acute mountain sickness. In randomised trials, daily doses of 250 to 750 mg all prevented acute mountain sickness above 3,000 m better than placebo.",
+   "source": {
+    "citation": "Low EV, Avery AJ, Gupta V, Schedlbauer A, Grocott MP (2012) Identifying the lowest effective dose of acetazolamide for the prophylaxis of acute mountain sickness: systematic review and meta-analysis. BMJ 345:e6779.",
+    "doi": "10.1136/bmj.e6779",
+    "pmid": 23081689
+   }
+  },
+  "carbonic_anhydrase_carbonation_taste": {
+   "statement": "In mice, the sour-sensing taste cells are the taste sensors for carbonation, and carbonic anhydrase 4, an enzyme anchored to the cell surface, is the principal CO₂ taste sensor.",
+   "source": {
+    "citation": "Chandrashekar J, Yarmolinsky D, von Buchholtz L, Oka Y, Sly W, Ryba NJ, Zuker CS (2009) The taste of carbonation. Science 326:443–445.",
+    "doi": "10.1126/science.1174601",
+    "pmid": 19833970
+   }
+  },
+  "carbonic_anhydrase_co2_transport": {
+   "statement": "CO₂ made in the tissues travels in the blood to the lungs and leaves the body by breathing, carried dissolved, as bicarbonate (HCO₃⁻) or bound to proteins. Carbonic anhydrase speeds up the reaction between CO₂, HCO₃⁻ and H⁺; its forms sit inside red blood cells, on the capillary walls and in muscle.",
+   "source": {
+    "citation": "Geers C, Gros G (2000) Carbon dioxide transport and carbonic anhydrase in blood and muscle. Physiol Rev 80:681–715.",
+    "doi": "10.1152/physrev.2000.80.2.681",
+    "pmid": 10747205
+   }
+  },
+  "carbonic_anhydrase_ii_deficiency": {
+   "statement": "People with the inherited syndrome of osteopetrosis (overly dense bone) with renal tubular acidosis and cerebral calcification have virtually no carbonic anhydrase II; the enzyme is needed for bone resorption and for the kidney's acidification of urine and reabsorption of bicarbonate.",
+   "source": {
+    "citation": "Sly WS, Hewett-Emmett D, Whyte MP, Yu YS, Tashian RE (1983) Carbonic anhydrase II deficiency identified as the primary defect in the autosomal recessive syndrome of osteopetrosis with renal tubular acidosis and cerebral calcification. Proc Natl Acad Sci U S A 80:2752–2756.",
+    "doi": "10.1073/pnas.80.9.2752",
+    "pmid": 6405388
+   }
+  },
   "carbonic_anhydrase_speed": {
    "statement": "Carbonic anhydrase II is one of the fastest enzymes: to sustain its catalysis, protons leave the active site through His64 and a chain of water molecules at rates as high as a million per second (10⁶ s⁻¹).",
    "source": {
@@ -156,21 +218,21 @@
    "view": "into-the-pit",
    "lod": 0,
    "title": "A zinc at the bottom of a pit",
-   "text": "Look straight into the {active-site}: a cone-shaped pit that reaches the middle of the enzyme. At its bottom sits a {zinc|zinc ion}, held by three {zinc-histidines|histidines}. Near the rim stands one more histidine, the {proton-shuttle}."
+   "text": "Look straight into the {active-site}: a cone-shaped pit that reaches the middle of the enzyme. At its bottom sits a {zinc|zinc ion}, held by three {zinc-histidines|histidines}. Near the rim stands one more histidine, the {proton-shuttle}. The pit is where the work happens: CO₂ slips in, and bicarbonate comes out."
   },
   {
    "id": "co2-to-bicarbonate",
    "view": "pit-slice",
    "lod": 0,
    "title": "From CO₂ to bicarbonate",
-   "text": "Cut open, the pit shows its depth. The {zinc} holds a water molecule (not drawn) as a hydroxide ion, OH⁻, which attacks a CO₂ waiting on the oily side of the {active-site}: the result is bicarbonate, HCO₃⁻. To ready the zinc for the next CO₂, a new water hands a proton, through a chain of water molecules, to the {proton-shuttle}."
+   "text": "Cut open, the pit shows its depth. The {zinc} holds a water molecule (not drawn) as a hydroxide ion, OH⁻, which attacks a CO₂ waiting on the oily side of the {active-site}: the result is bicarbonate, HCO₃⁻. To ready the zinc for the next CO₂, a new water hands a proton, through a chain of water molecules, to the {proton-shuttle}. Passing on that proton is the slowest step, so the shuttle sets how fast the enzyme can keep up with the CO₂ your body makes."
   },
   {
    "id": "co2-in-blood",
    "view": "front",
    "lod": 0,
    "title": "CO₂ on its way out",
-   "text": "Every cell in your body makes CO₂, and your blood has to carry it to your lungs. Red blood cells are packed with hemoglobin, and they hold carbonic anhydrase too.",
+   "text": "Every cell in your body makes CO₂, and your blood has to carry it to your lungs. Red blood cells are packed with hemoglobin, and they hold carbonic anhydrase too, so CO₂ that enters them is converted almost at once.",
    "predict": {
     "question": "How does most of the CO₂ from your tissues travel to your lungs?",
     "options": [

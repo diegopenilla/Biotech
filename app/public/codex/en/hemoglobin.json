@@ -9,7 +9,7 @@
  "id": "hemoglobin",
  "number": 23,
  "title": "Hemoglobin",
- "subtitle": "The protein that carries oxygen in your blood",
+ "subtitle": "The protein that carries oxygen from your lungs to the rest of your body",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,39 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Each breath brings oxygen into your lungs, and your blood carries it to every part of you. Hemoglobin, inside red blood cells, does the carrying: its four chains work as a team, so it fills up with oxygen in the lungs and lets it go in the tissues. In your muscles, myoglobin takes over.",
+   "facts": [
+    "hemoglobin_oxygen_transport",
+    "myoglobin_muscle_oxygen"
+   ]
+  },
+  "points": [
+   {
+    "id": "carbon-monoxide",
+    "text": "Carbon monoxide, an odourless gas from fires, engines and faulty heaters, binds hemoglobin about 250 times more tightly than oxygen. It takes oxygen's place and makes the other hemes cling to theirs.",
+    "facts": [
+     "hemoglobin_carbon_monoxide"
+    ]
+   },
+   {
+    "id": "before-birth",
+    "text": "Before birth you made fetal hemoglobin, with γ chains in place of the β chains. Soon after birth your body switches to the adult kind; switching fetal hemoglobin back on eases sickle-cell disease.",
+    "facts": [
+     "hemoglobin_fetal_switch",
+     "sickle_cell_gene_editing"
+    ]
+   },
+   {
+    "id": "anaemia",
+    "text": "In 2010 about one person in three worldwide had anaemia: too little hemoglobin in the blood. The most common cause was a lack of iron, the metal at the centre of every heme.",
+    "facts": [
+     "hemoglobin_anaemia"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Red blood cells · about a third of each cell's weight",
  "zoom_trail": [],
@@ -130,6 +162,30 @@
   }
  ],
  "facts": {
+  "hemoglobin_anaemia": {
+   "statement": "In 2010, 32.9% of the world's population had anaemia; iron deficiency was its most common cause worldwide.",
+   "source": {
+    "citation": "Kassebaum NJ, Jasrasaria R, Naghavi M, Wulf SK, Johns N, Lozano R, Regan M, Weatherall D, Chou DP, Eisele TP, Flaxman SR, Pullan RL, Brooker SJ, Murray CJ (2014) A systematic analysis of global anemia burden from 1990 to 2010. Blood 123:615–624.",
+    "doi": "10.1182/blood-2013-06-508325",
+    "pmid": 24297872
+   }
+  },
+  "hemoglobin_carbon_monoxide": {
+   "statement": "Carbon monoxide, a colourless, odourless gas from fires, engine exhaust and faulty furnaces, binds hemoglobin with about 250 times the affinity of oxygen. It displaces oxygen and holds hemoglobin in its high-affinity R state, so the remaining oxygen is released less readily to the tissues.",
+   "source": {
+    "citation": "Rose JJ, Wang L, Xu Q, McTiernan CF, Shiva S, Tejero J, Gladwin MT (2017) Carbon monoxide poisoning: pathogenesis, management, and future directions of therapy. Am J Respir Crit Care Med 195:596–606.",
+    "doi": "10.1164/rccm.201606-1275CI",
+    "pmid": 27753502
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "Fetal hemoglobin, made of α chains with γ chains in place of β, is the main hemoglobin for most of pregnancy; shortly after birth production switches to adult hemoglobin. Raising fetal hemoglobin again lessens the symptoms of sickle-cell disease and β-thalassemia.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
   "hemoglobin_hemes": {
    "value": 4,
    "unit": "count",
@@ -139,6 +195,30 @@
     "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
     "doi": "10.1016/0022-2836(84)90472-8",
     "pmid": 6726807
+   }
+  },
+  "hemoglobin_oxygen_transport": {
+   "statement": "Hemoglobin's main job is to carry oxygen from the lungs to the tissues, binding and releasing it cooperatively: the switch between its low-affinity T state and high-affinity R state lets it take up and give off oxygen efficiently in the body.",
+   "source": {
+    "citation": "Ahmed MH, Ghatge MS, Safo MK (2020) Hemoglobin: structure, function and allostery. Subcell Biochem 94:345–382.",
+    "doi": "10.1007/978-3-030-41769-7_14",
+    "pmid": 32189307
+   }
+  },
+  "myoglobin_muscle_oxygen": {
+   "statement": "In the heart and in muscles that work for long periods, myoglobin binds oxygen inside the muscle cell and speeds its flow to the mitochondria, where it is used.",
+   "source": {
+    "citation": "Wittenberg JB, Wittenberg BA (2003) Myoglobin function reassessed. J Exp Biol 206:2011–2020.",
+    "doi": "10.1242/jeb.00243",
+    "pmid": 12756283
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Exagamglogene autotemcel (exa-cel) uses CRISPR-Cas9 to edit a patient's own blood stem cells so that they make fetal hemoglobin again. Of 30 patients with severe sickle-cell disease followed long enough, 29 had no severe vaso-occlusive (pain) crises for at least 12 consecutive months.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
    }
   }
  },
@@ -159,21 +239,21 @@
    "view": "side",
    "lod": 0,
    "title": "Four chains, four hemes",
-   "text": "Two {alpha} and two {beta} fold in nearly the same way, a family likeness called the globin fold. Each chain cradles a {heme|heme group}: a flat ring with an iron atom at its centre, where one oxygen molecule binds."
+   "text": "Two {alpha} and two {beta} fold in nearly the same way, a family likeness called the globin fold. Each chain cradles a {heme|heme group}: a flat ring with an iron atom at its centre, where one oxygen molecule binds. Where the chains touch, they can pass signals to each other: that is what lets the four work as a team."
   },
   {
    "id": "t-to-r",
    "view": "side",
    "lod": 0,
    "title": "Oxygen changes its shape",
-   "text": "Switch between the two forms above. When {oxygen} binds, each iron moves into the plane of its {heme|heme ring}, and one α–β pair turns by about 15° against the other: the switch from the T state to the R state."
+   "text": "Switch between the two forms above. When {oxygen} binds, each iron moves into the plane of its {heme|heme ring}, and one α–β pair turns by about 15° against the other: the switch from the T state to the R state. The T state holds oxygen loosely and the R state tightly, and moving between them is how hemoglobin loads up in the lungs and unloads in the tissues."
   },
   {
    "id": "how-much-oxygen",
    "view": "top",
    "lod": 0,
    "title": "How much oxygen?",
-   "text": "Seen from above, the four {heme|hemes} sit in pockets near the surface, far apart from each other.",
+   "text": "Seen from above, the four {heme|hemes} sit in pockets near the surface, far apart from each other. They never touch, so news that one heme has caught an O₂ travels to the others through the protein chains.",
    "predict": {
     "question": "One hemoglobin has four hemes. How many O₂ molecules can it carry at most?",
     "options": [

@@ -9,7 +9,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "Hemocianina",
- "subtitle": "Uma proteína com cobre que transporta oxigênio em muitos artrópodes e moluscos",
+ "subtitle": "A proteína com cobre que transporta oxigênio no sangue do caranguejo-ferradura",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,40 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Os caranguejos-ferradura vivem em mares rasos há cerca de 445 milhões de anos: o fóssil mais antigo já se parece muito com os de hoje. Eles respiram por brânquias. O oxigênio que captam ali é transportado pela hemocianina, que flutua livre no sangue em vez de viajar dentro de células.",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "Os polvos também transportam oxigênio com cobre. A hemocianina deles se dobra de um jeito bem diferente da do caranguejo-ferradura, mas o sítio do cobre é muito parecido: talvez a evolução tenha encontrado essa solução duas vezes.",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "Fabricantes de remédios coletam sangue de caranguejos-ferradura para um teste que verifica se medicamentos injetáveis e vacinas têm toxinas bacterianas. O teste usa as células do sangue do caranguejo, não sua hemocianina, e a coleta mata alguns deles.",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "Cada hemocianina parece ajustada ao seu lar: em espécies de lugares mais frios e mais quentes, o trabalho em equipe entre suas subunidades funciona melhor na temperatura em que o animal vive.",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "No caranguejo-ferradura, 48 subunidades como esta formam um único gigante de 3,5 milhões de daltons.",
   "fact": "limulus_hemocyanin_giant"
@@ -139,6 +172,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "As hemocianinas dos artrópodes não mostram nenhum parentesco perceptível com as dos moluscos; elas evoluíram a partir de enzimas fenoloxidases no início da história dos artrópodes.",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -148,6 +189,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "As hemocianinas são transportadores de oxigênio que flutuam livremente dissolvidos na hemolinfa (sangue) de muitos artrópodes e moluscos. Em espécies que vivem em temperaturas diferentes, a cooperatividade da ligação do oxigênio é máxima na temperatura típica do habitat do animal.",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "O caranguejo-ferradura do Atlântico respira por brânquias e transporta oxigênio no sangue com hemocianina.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "Os caranguejos-ferradura são sangrados para o teste do lisado de amebócitos de Limulus (LAL), feito com suas células sanguíneas (amebócitos), que fabricantes de medicamentos e dispositivos médicos usam para verificar se medicamentos intravenosos e vacinas têm endotoxinas bacterianas. A sangria às vezes é fatal para os caranguejos.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "A hemocianina do polvo se dobra de modo diferente da do caranguejo-ferradura, mas as duas têm um sítio ativo de cobre parecido: talvez um exemplo de evolução ao mesmo tempo convergente e divergente.",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "O caranguejo-ferradura mais antigo que se conhece, Lunataspis aurora, vem de depósitos marinhos rasos de cerca de 445 milhões de anos (Ordoviciano Superior, Manitoba) e é surpreendentemente parecido com os caranguejos-ferradura atuais.",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -187,7 +265,7 @@
    "view": "side",
    "lod": 0,
    "title": "Uma subunidade, três domínios",
-   "text": "Esta é uma subunidade do transportador de oxigênio do caranguejo-ferradura do Atlântico. Sua única cadeia se dobra em três domínios: o {domain-1}, o {domain-2}, que abriga o sítio de ligação do oxigênio, e o {domain-3}. Não há nenhum grupo heme nela.",
+   "text": "Esta é uma subunidade do transportador de oxigênio do caranguejo-ferradura do Atlântico. Sua única cadeia se dobra em três domínios: o {domain-1}, o {domain-2}, que abriga o sítio de ligação do oxigênio, e o {domain-3}. Não há nenhum grupo heme nela: o sítio de cobre do segundo domínio faz o trabalho que o heme faz na nossa hemoglobina.",
    "predict": {
     "question": "O caranguejo-ferradura transporta O₂ com hemocianina, não com hemoglobina. De que cor é o sangue dele quando está cheio de oxigênio?",
     "options": [
@@ -206,14 +284,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "Dois cobres, um O₂",
-   "text": "Corte pelo segundo domínio: dois {copper|íons de cobre}, cada um preso por três {copper-histidines|histidinas}, seguram uma {oxygen|molécula de O₂} entre eles. Quando o O₂ se liga, os dois cobres se aproximam cerca de 1 Å, ficando a 3,6 Å um do outro."
+   "text": "Corte pelo segundo domínio: dois {copper|íons de cobre}, cada um preso por três {copper-histidines|histidinas}, seguram uma {oxygen|molécula de O₂} entre eles. Quando o O₂ se liga, os dois cobres se aproximam cerca de 1 Å, ficando a 3,6 Å um do outro. Onde falta oxigênio aos tecidos do caranguejo, o O₂ se solta e os cobres voltam a se afastar."
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "Unidas num gigante",
-   "text": "No sangue do caranguejo, 48 dessas subunidades se juntam, em grupos de seis, numa única molécula gigante. Como as quatro cadeias da hemoglobina, elas trabalham em equipe: quando algumas subunidades pegam O₂, as outras o pegam com mais facilidade, então o gigante carrega oxigênio nas brânquias e o descarrega nos tecidos."
+   "text": "No sangue do caranguejo, 48 dessas subunidades se juntam, em grupos de seis, numa única molécula gigante. Como as quatro cadeias da hemoglobina, elas trabalham em equipe: quando algumas subunidades pegam O₂, as outras o pegam com mais facilidade, então o gigante carrega oxigênio nas brânquias e o descarrega nos tecidos. Algumas hemocianinas mostram o trabalho em equipe mais forte de todos os transportadores de oxigênio conhecidos."
   }
  ]
 }

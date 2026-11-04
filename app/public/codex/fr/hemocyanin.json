@@ -9,7 +9,7 @@
  "id": "hemocyanin",
  "number": 26,
  "title": "Hémocyanine",
- "subtitle": "Une protéine à cuivre qui transporte l’oxygène chez de nombreux arthropodes et mollusques",
+ "subtitle": "La protéine à cuivre qui transporte l’oxygène dans le sang de la limule",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,40 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Les limules vivent dans des mers peu profondes depuis environ 445 millions d’années : le plus ancien fossile ressemble déjà beaucoup aux limules actuelles. Elles respirent par des branchies. L’oxygène qu’elles y captent est transporté par l’hémocyanine, qui flotte librement dans le sang au lieu de voyager dans des cellules.",
+   "facts": [
+    "hemocyanin_oldest_horseshoe_crab",
+    "hemocyanin_gills",
+    "hemocyanin_free_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "evolved-twice",
+    "text": "Les pieuvres transportent aussi l’oxygène grâce au cuivre. Leur hémocyanine se replie tout autrement que celle de la limule, et pourtant son site à cuivre est très semblable : l’évolution a peut-être trouvé deux fois cette solution.",
+    "facts": [
+     "hemocyanin_octopus",
+     "hemocyanin_arthropod_origin"
+    ]
+   },
+   {
+    "id": "medicine-test",
+    "text": "Les fabricants de médicaments prélèvent le sang des limules pour un test qui vérifie l’absence de toxines bactériennes dans les médicaments injectables et les vaccins. Le test utilise les cellules sanguines de la limule, pas son hémocyanine, et le prélèvement tue certaines limules.",
+    "facts": [
+     "hemocyanin_lal_test"
+    ]
+   },
+   {
+    "id": "tuned-to-home",
+    "text": "Chaque hémocyanine semble réglée sur son milieu : chez des espèces de régions plus froides ou plus chaudes, le travail d’équipe entre ses sous-unités fonctionne le mieux à la température où vit l’animal.",
+    "facts": [
+     "hemocyanin_free_in_blood"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Chez la limule, 48 sous-unités comme celle-ci forment un seul géant de 3,5 millions de daltons.",
   "fact": "limulus_hemocyanin_giant"
@@ -139,6 +172,14 @@
   }
  ],
  "facts": {
+  "hemocyanin_arthropod_origin": {
+   "statement": "Les hémocyanines des arthropodes ne montrent aucune parenté décelable avec celles des mollusques ; elles sont issues d’enzymes phénoloxydases, tôt dans l’histoire des arthropodes.",
+   "source": {
+    "citation": "Burmester T (2001) Molecular evolution of the arthropod hemocyanin superfamily. Mol Biol Evol 18:184–195.",
+    "doi": "10.1093/oxfordjournals.molbev.a003792",
+    "pmid": 11158377
+   }
+  },
   "hemocyanin_copper_site": {
    "value": 2,
    "unit": "count",
@@ -148,6 +189,43 @@
     "citation": "Hazes B, Magnus KA, Bonaventura C, Bonaventura J, Dauter Z, Kalk KH, Hol WG (1993) Crystal structure of deoxygenated Limulus polyphemus subunit II hemocyanin at 2.18 Å resolution: clues for a mechanism for allosteric regulation. Protein Sci 2:597–619.",
     "doi": "10.1002/pro.5560020411",
     "pmid": 8518732
+   }
+  },
+  "hemocyanin_free_in_blood": {
+   "statement": "Les hémocyanines sont des transporteurs d’oxygène qui flottent librement, dissous dans l’hémolymphe (le sang) de nombreux arthropodes et mollusques. Chez des espèces vivant à des températures différentes, la coopérativité de la fixation de l’oxygène est maximale à la température typique de leur habitat.",
+   "source": {
+    "citation": "Decker H, Hellmann N, Jaenicke E, Lieb B, Meissner U, Markl J (2007) Minireview: recent progress in hemocyanin research. Integr Comp Biol 47:631–644.",
+    "doi": "10.1093/icb/icm063",
+    "pmid": 21672868
+   }
+  },
+  "hemocyanin_gills": {
+   "statement": "La limule atlantique respire par des branchies et transporte l’oxygène dans son sang grâce à l’hémocyanine.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_lal_test": {
+   "statement": "On prélève le sang des limules pour le test au lysat d’amœbocytes de limule (LAL), fabriqué à partir de leurs cellules sanguines (amœbocytes), que les fabricants de médicaments et de dispositifs médicaux utilisent pour vérifier l’absence d’endotoxines bactériennes dans les médicaments intraveineux et les vaccins. Le prélèvement est parfois mortel pour les limules.",
+   "source": {
+    "citation": "Krisfalusi-Gannon J, Ali W, Dellinger K, Robertson L, Brady TE, Goddard MKM, Tinker-Kulberg R, Kepley CL, Dellinger AL (2018) The role of horseshoe crabs in the biomedical industry and recent trends impacting species sustainability. Front Mar Sci 5:185.",
+    "doi": "10.3389/fmars.2018.00185"
+   }
+  },
+  "hemocyanin_octopus": {
+   "statement": "L’hémocyanine de la pieuvre se replie autrement que celle de la limule, et pourtant les deux ont un site actif à cuivre semblable : peut-être un exemple d’évolution à la fois convergente et divergente.",
+   "source": {
+    "citation": "Cuff ME, Miller KI, van Holde KE, Hendrickson WA (1998) Crystal structure of a functional unit from Octopus hemocyanin. J Mol Biol 278:855–870.",
+    "doi": "10.1006/jmbi.1998.1647",
+    "pmid": 9614947
+   }
+  },
+  "hemocyanin_oldest_horseshoe_crab": {
+   "statement": "La plus ancienne limule connue, Lunataspis aurora, provient de dépôts marins peu profonds vieux d’environ 445 millions d’années (Ordovicien supérieur, Manitoba) et ressemble de façon frappante aux limules actuelles.",
+   "source": {
+    "citation": "Rudkin DM, Young GA, Nowlan GS (2008) The oldest horseshoe crab: a new xiphosurid from Late Ordovician Konservat-Lagerstätten deposits, Manitoba, Canada. Palaeontology 51:1–9.",
+    "doi": "10.1111/j.1475-4983.2007.00746.x"
    }
   },
   "hemocyanin_oxygen": {
@@ -187,7 +265,7 @@
    "view": "side",
    "lod": 0,
    "title": "Une sous-unité, trois domaines",
-   "text": "Voici une sous-unité du transporteur d’oxygène de la limule atlantique. Sa chaîne unique se replie en trois domaines : le {domain-1}, le {domain-2}, qui porte le site de fixation de l’oxygène, et le {domain-3}. Elle ne contient aucun hème.",
+   "text": "Voici une sous-unité du transporteur d’oxygène de la limule atlantique. Sa chaîne unique se replie en trois domaines : le {domain-1}, le {domain-2}, qui porte le site de fixation de l’oxygène, et le {domain-3}. Elle ne contient aucun hème : le site à cuivre du deuxième domaine fait le travail que fait l’hème dans notre hémoglobine.",
    "predict": {
     "question": "La limule transporte l’O₂ avec l’hémocyanine, et non avec l’hémoglobine. De quelle couleur est son sang quand il est chargé d’oxygène ?",
     "options": [
@@ -206,14 +284,14 @@
    "view": "copper-slice",
    "lod": 0,
    "title": "Deux cuivres, un O₂",
-   "text": "Coupe à travers le deuxième domaine : deux {copper|ions cuivre}, tenus chacun par trois {copper-histidines|histidines}, enserrent une {oxygen|molécule d’O₂} entre eux. Quand l’O₂ se fixe, les deux cuivres se rapprochent d’environ 1 Å, jusqu’à 3,6 Å l’un de l’autre."
+   "text": "Coupe à travers le deuxième domaine : deux {copper|ions cuivre}, tenus chacun par trois {copper-histidines|histidines}, enserrent une {oxygen|molécule d’O₂} entre eux. Quand l’O₂ se fixe, les deux cuivres se rapprochent d’environ 1 Å, jusqu’à 3,6 Å l’un de l’autre. Là où les tissus de la limule manquent d’oxygène, l’O₂ se détache et les cuivres s’écartent à nouveau."
   },
   {
    "id": "giant",
    "view": "side",
    "lod": 0,
    "title": "Assemblées en un géant",
-   "text": "Dans le sang de la limule, 48 de ces sous-unités s’assemblent, par groupes de six, en une seule molécule géante. Comme les quatre chaînes de l’hémoglobine, elles travaillent en équipe : quand certaines sous-unités captent l’O₂, les autres le captent plus facilement, si bien que le géant se charge en oxygène au niveau des branchies et le libère dans les tissus."
+   "text": "Dans le sang de la limule, 48 de ces sous-unités s’assemblent, par groupes de six, en une seule molécule géante. Comme les quatre chaînes de l’hémoglobine, elles travaillent en équipe : quand certaines sous-unités captent l’O₂, les autres le captent plus facilement, si bien que le géant se charge en oxygène au niveau des branchies et le libère dans les tissus. Certaines hémocyanines montrent le travail d’équipe le plus fort de tous les transporteurs d’oxygène connus."
   }
  ]
 }

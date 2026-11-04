@@ -9,7 +9,7 @@
  "id": "sickle-cell-hemoglobin",
  "number": 24,
  "title": "Hemoglobina S (falciforme)",
- "subtitle": "Una hemoglobina con un solo aminoácido cambiado, y por qué importa",
+ "subtitle": "Hemoglobina con un solo aminoácido cambiado: la causa de la anemia falciforme",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,32 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "La anemia falciforme es hereditaria, y se calcula que cada año nacen con ella entre 300 000 y 400 000 bebés, la mayoría en el África subsahariana. Cuando su hemoglobina suelta el oxígeno, se agrupa en fibras que deforman los glóbulos rojos en hoces rígidas. Estas células se rompen y obstruyen los vasos sanguíneos pequeños, y causan crisis de dolor e ictus.",
+   "facts": [
+    "sickle_cell_disease_burden",
+    "sickle_glu6val"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "En un estudio en Kenia, los niños que habían heredado el gen de un solo progenitor estaban protegidos casi en un 90 % frente a la malaria grave. Los mapas coinciden: el gen es más frecuente donde había malaria, sobre todo en África.",
+    "facts": [
+     "sickle_cell_trait_malaria",
+     "sickle_cell_malaria_map"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "Un tratamiento nuevo edita con CRISPR-Cas9 las células madre de la sangre del propio paciente para que vuelvan a fabricar hemoglobina fetal. En un ensayo, 29 de 30 personas no tuvieron crisis graves de dolor durante al menos un año.",
+    "facts": [
+     "sickle_cell_gene_editing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La anemia falciforme fue la primera enfermedad hereditaria atribuida a un único aminoácido cambiado, en 1957.",
   "fact": "sickle_cell_one_amino_acid"
@@ -155,12 +180,44 @@
     "pmid": 6726807
    }
   },
+  "sickle_cell_disease_burden": {
+   "statement": "La enfermedad de células falciformes es un grupo de trastornos hereditarios causados por mutaciones en el gen de la β-globina; se calcula que cada año nacen con ella entre 300 000 y 400 000 bebés, la mayoría en el África subsahariana. La hemoglobina con cadenas β falciformes puede polimerizarse, y los glóbulos rojos llenos del polímero adoptan forma de hoz y se rompen con facilidad; la obstrucción de vasos sanguíneos, el dolor agudo y el ictus son complicaciones frecuentes.",
+   "source": {
+    "citation": "Kato GJ, Piel FB, Reid CD, Gaston MH, Ohene-Frempong K, Krishnamurti L, Smith WR, Panepinto JA, Weatherall DJ, Costa FF, Vichinsky EP (2018) Sickle cell disease. Nat Rev Dis Primers 4:18010.",
+    "doi": "10.1038/nrdp.2018.10",
+    "pmid": 29542687
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "El tratamiento exa-cel usa CRISPR-Cas9 para editar las células madre de la sangre del propio paciente de modo que vuelvan a fabricar hemoglobina fetal. De 30 pacientes con enfermedad falciforme grave seguidos el tiempo suficiente, 29 no tuvieron crisis vasooclusivas (de dolor) graves durante al menos 12 meses seguidos.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_malaria_map": {
+   "statement": "Un mapa mundial de las frecuencias del alelo falciforme, comparado con las zonas donde la malaria era frecuente antes del control moderno, apoya la hipótesis de la malaria: el alelo es frecuente donde la malaria era intensa. La coincidencia es fuerte en África, pero no pudo determinarse en América ni en Asia.",
+   "source": {
+    "citation": "Piel FB, Patil AP, Howes RE, Nyangiri OA, Gething PW, Williams TN, Weatherall DJ, Hay SI (2010) Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis. Nat Commun 1:104.",
+    "doi": "10.1038/ncomms1104",
+    "pmid": 21045822
+   }
+  },
   "sickle_cell_one_amino_acid": {
    "statement": "Ingram descubrió que la hemoglobina falciforme se diferencia de la hemoglobina adulta normal en un solo aminoácido, una valina en lugar de un ácido glutámico: la primera vez que una enfermedad hereditaria se atribuyó a un único aminoácido cambiado en una proteína.",
    "source": {
     "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
     "doi": "10.1038/180326a0",
     "pmid": 13464827
+   }
+  },
+  "sickle_cell_trait_malaria": {
+   "statement": "En dos cohortes de niños de la costa de Kenia, el rasgo drepanocítico (un alelo falciforme, HbAS) protegía en un 50 % frente a la malaria clínica leve, en un 75 % frente al ingreso hospitalario por malaria y casi en un 90 % frente a la malaria grave o complicada.",
+   "source": {
+    "citation": "Williams TN, Mwangi TW, Wambua S, Alexander ND, Kortok M, Snow RW, Marsh K (2005) Sickle cell trait and the risk of Plasmodium falciparum malaria and other childhood diseases. J Infect Dis 192:178–186.",
+    "doi": "10.1086/430744",
+    "pmid": 15942909
    }
   },
   "sickle_glu6val": {
@@ -196,14 +253,14 @@
    "view": "side",
    "lod": 0,
    "title": "Un aminoácido cambiado",
-   "text": "La hemoglobina falciforme tiene las mismas dos {alpha} y dos {beta} que la hemoglobina adulta normal, plegadas del mismo modo alrededor de cuatro {heme|grupos hemo}. Solo hay una diferencia: en cada cadena β, el aminoácido 6 es una {valine-6|valina} en lugar de un ácido glutámico. La causa es una sola letra cambiada en el gen de la β-globina, GAG por GTG."
+   "text": "La hemoglobina falciforme tiene las mismas dos {alpha} y dos {beta} que la hemoglobina adulta normal, plegadas del mismo modo alrededor de cuatro {heme|grupos hemo}. Solo hay una diferencia: en cada cadena β, el aminoácido 6 es una {valine-6|valina} en lugar de un ácido glutámico. La causa de la enfermedad es una sola letra cambiada en el gen de la β-globina, GAG por GTG, heredada de un progenitor."
   },
   {
    "id": "sticky-patch",
    "view": "top",
    "lod": 0,
    "title": "Una mancha pegajosa",
-   "text": "El ácido glutámico tiene carga y se lleva bien con el agua; la valina es apolar, como el aceite. Por eso cada {valine-6|valina} forma una pequeña mancha pegajosa en la superficie. Cada cadena β tiene además un {pocket|bolsillo}: un hueco apolar entre dos de sus hélices, en el que cabe una valina.",
+   "text": "El ácido glutámico tiene carga y se lleva bien con el agua; la valina es apolar, como el aceite. Por eso cada {valine-6|valina} forma una pequeña mancha pegajosa en la superficie. Cada cadena β tiene además un {pocket|bolsillo}: un hueco apolar entre dos de sus hélices, en el que cabe una valina. En la enfermedad, esa mancha es donde empieza el problema.",
    "predict": {
     "question": "¿Puede la hemoglobina falciforme transportar todavía oxígeno?",
     "options": [
@@ -222,14 +279,14 @@
    "view": "slice",
    "lod": 0,
    "title": "De moléculas a fibras",
-   "text": "Cambia arriba a «Dos moléculas en contacto». En el corte por el centro, la {neighbour-valine|valina de la molécula vecina} encaja en un {pocket|bolsillo} de la primera. Sin oxígeno, las moléculas de hemoglobina S se unen así en fibras largas y rígidas que deforman el glóbulo rojo en forma de hoz."
+   "text": "Cambia arriba a «Dos moléculas en contacto». En el corte por el centro, la {neighbour-valine|valina de la molécula vecina} encaja en un {pocket|bolsillo} de la primera. Sin oxígeno, las moléculas de hemoglobina S se unen así en fibras largas y rígidas que deforman el glóbulo rojo en forma de hoz. Las células rígidas y deformes como estas son las que se rompen y atascan los vasos sanguíneos pequeños."
   },
   {
    "id": "why-common",
    "view": "top",
    "lod": 0,
    "title": "Por qué el alelo es frecuente",
-   "text": "Las personas con un alelo falciforme y un alelo normal (rasgo drepanocítico) suelen estar sanas y están en parte protegidas frente a la malaria grave. Por eso, donde la malaria es frecuente, la selección natural mantiene alta la frecuencia del alelo, aunque dos copias causen la enfermedad: un ejemplo clásico de ventaja del heterocigoto."
+   "text": "Con un alelo falciforme y un alelo normal (rasgo drepanocítico), cada glóbulo rojo contiene también hemoglobina normal, que diluye la hemoglobina S, así que casi no se forman fibras y la persona suele estar sana. Además, está en parte protegida frente a la malaria grave. Por eso, donde la malaria es frecuente, la selección natural mantiene alta la frecuencia del alelo, aunque dos copias causen la enfermedad: un ejemplo clásico de ventaja del heterocigoto."
   }
  ]
 }

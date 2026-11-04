@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.malaria.text",
+   "why.points.gene-editing.text",
    "wonder.text",
    "types.transport.label",
    "types.protein-structure.label",
@@ -52,7 +55,11 @@
    "tour.why-common.title",
    "tour.why-common.text",
    "facts.hemoglobin_hemes.statement",
+   "facts.sickle_cell_disease_burden.statement",
+   "facts.sickle_cell_gene_editing.statement",
+   "facts.sickle_cell_malaria_map.statement",
    "facts.sickle_cell_one_amino_acid.statement",
+   "facts.sickle_cell_trait_malaria.statement",
    "facts.sickle_glu6val.statement",
    "related.hemoglobin.title",
    "related.myoglobin.title",
@@ -62,7 +69,7 @@
  "id": "sickle-cell-hemoglobin",
  "number": 24,
  "title": "⦃Šíçklé-çéll hémóglóbíñ~~~~~~~~~⦄",
- "subtitle": "⦃Hémóglóbíñ wíţh óñé ámíñó áçíd çháñgéd, áñd whý ţháţ máţţéŕš~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Hémóglóbíñ wíţh óñé ámíñó áçíd çháñgéd: ţhé çáúšé óf šíçklé-çéll díšéášé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "transport",
@@ -73,7 +80,32 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Šíçklé-çéll díšéášé íš íñhéŕíţéd, áñd áñ éšţímáţéd 300,000 ţó 400,000 bábíéš áŕé bóŕñ wíţh íţ éáçh ýéáŕ, móšţ íñ šúb-Šáháŕáñ Áfŕíçá. Whéñ ţhéíŕ hémóglóbíñ gívéš úp íţš óxýgéñ, íţ çlúmpš íñţó fíbŕéš ţháţ béñd ŕéd blóód çéllš íñţó šţíff šíçkléš. Ţhéšé çéllš bŕéák ápáŕţ áñd blóçk šmáll blóód véššélš, çáúšíñg bóúţš óf páíñ áñd šţŕókéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "sickle_cell_disease_burden",
+    "sickle_glu6val"
+   ]
+  },
+  "points": [
+   {
+    "id": "malaria",
+    "text": "⦃Çhíldŕéñ whó íñhéŕíţ ţhé géñé fŕóm júšţ óñé páŕéñţ wéŕé álmóšţ 90% pŕóţéçţéd fŕóm šévéŕé máláŕíá íñ á Kéñýáñ šţúdý. Mápš máţçh: ţhé géñé íš móšţ çómmóñ whéŕé máláŕíá wáš, móšţ çléáŕlý íñ Áfŕíçá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "sickle_cell_trait_malaria",
+     "sickle_cell_malaria_map"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "⦃Á ñéw ţŕéáţméñţ édíţš á páţíéñţ'š ówñ blóód šţém çéllš wíţh ÇŔÍŠPŔ-Çáš9 šó ţhéý máké féţál hémóglóbíñ ágáíñ. Íñ á ţŕíál, 29 óf 30 péóplé hád ñó šévéŕé páíñ çŕíšéš fóŕ áţ léášţ á ýéáŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "sickle_cell_gene_editing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Šíçklé-çéll díšéášé wáš ţhé fíŕšţ íñhéŕíţéd díšéášé ţŕáçéd ţó á šíñglé çháñgéd ámíñó áçíd, íñ 1957.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "sickle_cell_one_amino_acid"
@@ -208,12 +240,44 @@
     "pmid": 6726807
    }
   },
+  "sickle_cell_disease_burden": {
+   "statement": "⦃Šíçklé çéll díšéášé íš á gŕóúp óf íñhéŕíţéd díšóŕdéŕš çáúšéd bý múţáţíóñš íñ ţhé β-glóbíñ géñé; áñ éšţímáţéd 300,000 ţó 400,000 bábíéš áŕé bóŕñ wíţh íţ éáçh ýéáŕ, móšţ íñ šúb-Šáháŕáñ Áfŕíçá. Hémóglóbíñ wíţh šíçklé β çháíñš çáñ pólýméŕízé, áñd ŕéd blóód çéllš fúll óf ţhé pólýméŕ ţáké á šíçkléd šhápé áñd bŕéák ápáŕţ éášílý; blóçkéd blóód véššélš, áçúţé páíñ áñd šţŕóké áŕé çómmóñ çómplíçáţíóñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kato GJ, Piel FB, Reid CD, Gaston MH, Ohene-Frempong K, Krishnamurti L, Smith WR, Panepinto JA, Weatherall DJ, Costa FF, Vichinsky EP (2018) Sickle cell disease. Nat Rev Dis Primers 4:18010.",
+    "doi": "10.1038/nrdp.2018.10",
+    "pmid": 29542687
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "⦃Éxágámglógéñé áúţóţémçél (éxá-çél) úšéš ÇŔÍŠPŔ-Çáš9 ţó édíţ á páţíéñţ'š ówñ blóód šţém çéllš šó ţháţ ţhéý máké féţál hémóglóbíñ ágáíñ. Óf 30 páţíéñţš wíţh šévéŕé šíçklé-çéll díšéášé fóllówéd lóñg éñóúgh, 29 hád ñó šévéŕé vášó-óççlúšívé (páíñ) çŕíšéš fóŕ áţ léášţ 12 çóñšéçúţívé móñţhš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_malaria_map": {
+   "statement": "⦃Á glóbál máp óf šíçklé-çéll állélé fŕéqúéñçíéš, çómpáŕéd wíţh whéŕé máláŕíá wáš çómmóñ béfóŕé módéŕñ çóñţŕól, šúppóŕţš ţhé máláŕíá hýpóţhéšíš: ţhé állélé íš fŕéqúéñţ whéŕé máláŕíá wáš íñţéñšé. Ţhé máţçh íš šţŕóñg íñ Áfŕíçá búţ çóúld ñóţ bé ŕéšólvéd íñ ţhé Áméŕíçáš óŕ Ášíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Piel FB, Patil AP, Howes RE, Nyangiri OA, Gething PW, Williams TN, Weatherall DJ, Hay SI (2010) Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis. Nat Commun 1:104.",
+    "doi": "10.1038/ncomms1104",
+    "pmid": 21045822
+   }
+  },
   "sickle_cell_one_amino_acid": {
    "statement": "⦃Íñgŕám fóúñd ţháţ šíçklé-çéll hémóglóbíñ dífféŕš fŕóm ñóŕmál ádúlţ hémóglóbíñ bý á šíñglé ámíñó áçíd, á válíñé íñ pláçé óf á glúţámíç áçíd: ţhé fíŕšţ ţímé áñ íñhéŕíţéd díšéášé wáš ţŕáçéd ţó óñé çháñgéd ámíñó áçíd íñ á pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
     "doi": "10.1038/180326a0",
     "pmid": 13464827
+   }
+  },
+  "sickle_cell_trait_malaria": {
+   "statement": "⦃Íñ ţwó çóhóŕţš óf çhíldŕéñ óñ ţhé çóášţ óf Kéñýá, šíçklé-çéll ţŕáíţ (óñé šíçklé állélé, HbÁŠ) wáš 50% pŕóţéçţívé ágáíñšţ míld çlíñíçál máláŕíá, 75% ágáíñšţ ádmíššíóñ ţó hóšpíţál fóŕ máláŕíá áñd álmóšţ 90% ágáíñšţ šévéŕé óŕ çómplíçáţéd máláŕíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Williams TN, Mwangi TW, Wambua S, Alexander ND, Kortok M, Snow RW, Marsh K (2005) Sickle cell trait and the risk of Plasmodium falciparum malaria and other childhood diseases. J Infect Dis 192:178–186.",
+    "doi": "10.1086/430744",
+    "pmid": 15942909
    }
   },
   "sickle_glu6val": {
@@ -249,14 +313,14 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Óñé ámíñó áçíd çháñgéd~~~~~~~~~⦄",
-   "text": "⦃Šíçklé-çéll hémóglóbíñ háš ţhé šámé ţwó {alpha} áñd ţwó {beta} áš ñóŕmál ádúlţ hémóglóbíñ, fóldéd ţhé šámé wáý áŕóúñd fóúŕ {heme|héméš}. Óñlý óñé ţhíñg dífféŕš: íñ éáçh β çháíñ, ámíñó áçíd 6 íš á {valine-6|válíñé} íñšţéád óf á glúţámíç áçíd. Á šíñglé çháñgéd léţţéŕ íñ ţhé β-glóbíñ géñé, GÁG ţó GŢG, íš ţhé çáúšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šíçklé-çéll hémóglóbíñ háš ţhé šámé ţwó {alpha} áñd ţwó {beta} áš ñóŕmál ádúlţ hémóglóbíñ, fóldéd ţhé šámé wáý áŕóúñd fóúŕ {heme|héméš}. Óñlý óñé ţhíñg dífféŕš: íñ éáçh β çháíñ, ámíñó áçíd 6 íš á {valine-6|válíñé} íñšţéád óf á glúţámíç áçíd. Á šíñglé çháñgéd léţţéŕ íñ ţhé β-glóbíñ géñé, GÁG ţó GŢG, íñhéŕíţéd fŕóm á páŕéñţ, íš ţhé çáúšé óf ţhé díšéášé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "sticky-patch",
    "view": "top",
    "lod": 0,
    "title": "⦃Á šţíçký páţçh~~~~~~⦄",
-   "text": "⦃Glúţámíç áçíd çáŕŕíéš á çháŕgé áñd íš áţ hómé íñ wáţéŕ; válíñé íš óílý. Šó éáçh {valine-6|válíñé} mákéš á šmáll, šţíçký páţçh óñ ţhé šúŕfáçé. Éáçh β çháíñ álšó háš á {pocket}: áñ óílý déñţ béţwééñ ţwó óf íţš hélíçéš, íñţó whíçh á válíñé çáñ fíţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Glúţámíç áçíd çáŕŕíéš á çháŕgé áñd íš áţ hómé íñ wáţéŕ; válíñé íš óílý. Šó éáçh {valine-6|válíñé} mákéš á šmáll, šţíçký páţçh óñ ţhé šúŕfáçé. Éáçh β çháíñ álšó háš á {pocket}: áñ óílý déñţ béţwééñ ţwó óf íţš hélíçéš, íñţó whíçh á válíñé çáñ fíţ. Íñ ţhé díšéášé, ţháţ páţçh íš whéŕé ţhé ţŕóúblé šţáŕţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Çáñ šíçklé-çéll hémóglóbíñ šţíll çáŕŕý óxýgéñ?~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -275,14 +339,14 @@
    "view": "slice",
    "lod": 0,
    "title": "⦃Fŕóm móléçúléš ţó fíbŕéš~~~~~~~~~~⦄",
-   "text": "⦃Šwíţçh ţó “Ţwó móléçúléš íñ çóñţáçţ” ábóvé. Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {neighbour-valine|válíñé óf ţhé ñéíghbóúŕíñg móléçúlé} šíţš íñ á {pocket} óf ţhé fíŕšţ. Wíţhóúţ óxýgéñ, móléçúléš óf hémóglóbíñ Š jóíñ ţhíš wáý íñţó lóñg, šţíff fíbŕéš ţháţ béñd ţhé ŕéd blóód çéll íñţó á šíçklé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šwíţçh ţó “Ţwó móléçúléš íñ çóñţáçţ” ábóvé. Šlíçéd ţhŕóúgh ţhé míddlé, ţhé {neighbour-valine|válíñé óf ţhé ñéíghbóúŕíñg móléçúlé} šíţš íñ á {pocket} óf ţhé fíŕšţ. Wíţhóúţ óxýgéñ, móléçúléš óf hémóglóbíñ Š jóíñ ţhíš wáý íñţó lóñg, šţíff fíbŕéš ţháţ béñd ţhé ŕéd blóód çéll íñţó á šíçklé. Šţíff, míššhápéñ çéllš líké ţhéšé áŕé ţhé óñéš ţháţ bŕéák ápáŕţ áñd jám šmáll blóód véššélš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "why-common",
    "view": "top",
    "lod": 0,
    "title": "⦃Whý ţhé állélé íš çómmóñ~~~~~~~~~~⦄",
-   "text": "⦃Péóplé wíţh óñé šíçklé-çéll állélé áñd óñé ñóŕmál állélé (šíçklé-çéll ţŕáíţ) áŕé úšúállý héálţhý, áñd áŕé páŕţlý pŕóţéçţéd fŕóm šévéŕé máláŕíá. Šó whéŕé máláŕíá íš çómmóñ, ñáţúŕál šéléçţíóñ kéépš ţhé állélé fŕéqúéñţ, álţhóúgh ţwó çópíéš çáúšé díšéášé: á çláššíç çášé óf héţéŕózýgóţé ádváñţágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Wíţh óñé šíçklé-çéll állélé áñd óñé ñóŕmál állélé (šíçklé-çéll ţŕáíţ), éáçh ŕéd blóód çéll álšó hóldš ñóŕmál hémóglóbíñ, whíçh dílúţéš ţhé hémóglóbíñ Š, šó fíbŕéš ŕáŕélý fóŕm áñd péóplé áŕé úšúállý héálţhý. Ţhéý áŕé álšó páŕţlý pŕóţéçţéd fŕóm šévéŕé máláŕíá. Šó whéŕé máláŕíá íš çómmóñ, ñáţúŕál šéléçţíóñ kéépš ţhé állélé fŕéqúéñţ, álţhóúgh ţwó çópíéš çáúšé díšéášé: á çláššíç çášé óf héţéŕózýgóţé ádváñţágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

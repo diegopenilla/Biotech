@@ -3,7 +3,35 @@
 
 id: carbonic-anhydrase
 title: "Carbonic anhydrase"
-subtitle: "The enzyme that turns carbon dioxide into bicarbonate, and back"
+subtitle: "The enzyme that helps your blood get rid of carbon dioxide"
+why:
+  lead:
+    text: >-
+      Every cell that burns oxygen for energy makes carbon dioxide, and your
+      blood carries it to your lungs, where you breathe it out. Along the way,
+      carbonic anhydrase speeds up the reaction that turns CO₂ and water into
+      bicarbonate and back. It works inside red blood cells, on the walls of
+      blood vessels and in muscle.
+    facts: [carbonic_anhydrase_co2_transport]
+  points:
+    - id: bones-and-kidneys
+      text: >-
+        People born without carbonic anhydrase II, the form in this model, have
+        bones that grow too dense, and kidneys that cannot keep their blood from
+        turning too acidic.
+      facts: [carbonic_anhydrase_ii_deficiency]
+    - id: altitude
+      text: >-
+        Acetazolamide, a medicine that blocks carbonic anhydrase, is the
+        standard drug for preventing altitude sickness. In trials, people
+        heading above 3,000 m who took it fell ill less often.
+      facts: [carbonic_anhydrase_altitude]
+    - id: fizz
+      text: >-
+        Part of the fizz of a fizzy drink is a taste. In mice, carbonic
+        anhydrase 4, a relative of this enzyme on sour-sensing taste cells, is
+        the main sensor of the CO₂.
+      facts: [carbonic_anhydrase_carbonation_taste]
 types: [transport, protein-structure]
 wonder:
   text: "One carbonic anhydrase can turn about a million CO₂ molecules into bicarbonate every second."
@@ -36,7 +64,8 @@ tour:
       Look straight into the {active-site}: a cone-shaped pit that reaches the
       middle of the enzyme. At its bottom sits a {zinc|zinc ion}, held by three
       {zinc-histidines|histidines}. Near the rim stands one more histidine, the
-      {proton-shuttle}.
+      {proton-shuttle}. The pit is where the work happens: CO₂ slips in, and
+      bicarbonate comes out.
   - id: co2-to-bicarbonate
     view: pit-slice
     lod: 0
@@ -46,7 +75,9 @@ tour:
       drawn) as a hydroxide ion, OH⁻, which attacks a CO₂ waiting on the oily
       side of the {active-site}: the result is bicarbonate, HCO₃⁻. To ready the
       zinc for the next CO₂, a new water hands a proton, through a chain of
-      water molecules, to the {proton-shuttle}.
+      water molecules, to the {proton-shuttle}. Passing on that proton is the
+      slowest step, so the shuttle sets how fast the enzyme can keep up with
+      the CO₂ your body makes.
   - id: co2-in-blood
     view: front
     lod: 0
@@ -54,7 +85,8 @@ tour:
     text: >-
       Every cell in your body makes CO₂, and your blood has to carry it to your
       lungs. Red blood cells are packed with hemoglobin, and they hold
-      carbonic anhydrase too.
+      carbonic anhydrase too, so CO₂ that enters them is converted almost at
+      once.
     predict:
       question: "How does most of the CO₂ from your tissues travel to your lungs?"
       options:

@@ -9,7 +9,7 @@
  "id": "carbonic-anhydrase",
  "number": 25,
  "title": "Anidrase carbônica",
- "subtitle": "A enzima que transforma dióxido de carbono em bicarbonato, e vice-versa",
+ "subtitle": "A enzima que ajuda o seu sangue a se livrar do dióxido de carbono",
  "types": [
   {
    "id": "transport",
@@ -20,7 +20,37 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Toda célula que queima oxigênio para obter energia produz dióxido de carbono, e o seu sangue o leva até os pulmões, onde você o expira. No caminho, a anidrase carbônica acelera a reação que transforma CO₂ e água em bicarbonato, e vice-versa. Ela atua dentro das hemácias, nas paredes dos vasos sanguíneos e no músculo.",
+   "facts": [
+    "carbonic_anhydrase_co2_transport"
+   ]
+  },
+  "points": [
+   {
+    "id": "bones-and-kidneys",
+    "text": "Pessoas que nascem sem anidrase carbônica II, a forma deste modelo, têm ossos que ficam densos demais e rins que não conseguem impedir que o sangue fique ácido demais.",
+    "facts": [
+     "carbonic_anhydrase_ii_deficiency"
+    ]
+   },
+   {
+    "id": "altitude",
+    "text": "A acetazolamida, um remédio que bloqueia a anidrase carbônica, é o medicamento padrão para prevenir o mal da altitude. Em ensaios, quem a tomava ao subir acima de 3.000 m adoecia menos.",
+    "facts": [
+     "carbonic_anhydrase_altitude"
+    ]
+   },
+   {
+    "id": "fizz",
+    "text": "Parte do borbulhar de um refrigerante é um sabor. Em camundongos, a anidrase carbônica 4, uma parente desta enzima nas células gustativas que detectam o azedo, é o principal sensor do CO₂.",
+    "facts": [
+     "carbonic_anhydrase_carbonation_taste"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Uma única anidrase carbônica pode transformar cerca de um milhão de moléculas de CO₂ em bicarbonato a cada segundo.",
   "fact": "carbonic_anhydrase_speed"
@@ -115,6 +145,38 @@
   }
  ],
  "facts": {
+  "carbonic_anhydrase_altitude": {
+   "statement": "O inibidor da anidrase carbônica acetazolamida é o medicamento padrão para prevenir o mal agudo da montanha. Em ensaios randomizados, doses diárias de 250 a 750 mg preveniram o mal agudo da montanha acima de 3.000 m melhor que o placebo.",
+   "source": {
+    "citation": "Low EV, Avery AJ, Gupta V, Schedlbauer A, Grocott MP (2012) Identifying the lowest effective dose of acetazolamide for the prophylaxis of acute mountain sickness: systematic review and meta-analysis. BMJ 345:e6779.",
+    "doi": "10.1136/bmj.e6779",
+    "pmid": 23081689
+   }
+  },
+  "carbonic_anhydrase_carbonation_taste": {
+   "statement": "Em camundongos, as células gustativas que detectam o azedo são os sensores do sabor da gaseificação, e a anidrase carbônica 4, uma enzima ancorada na superfície da célula, é o principal sensor gustativo do CO₂.",
+   "source": {
+    "citation": "Chandrashekar J, Yarmolinsky D, von Buchholtz L, Oka Y, Sly W, Ryba NJ, Zuker CS (2009) The taste of carbonation. Science 326:443–445.",
+    "doi": "10.1126/science.1174601",
+    "pmid": 19833970
+   }
+  },
+  "carbonic_anhydrase_co2_transport": {
+   "statement": "O CO₂ produzido nos tecidos viaja pelo sangue até os pulmões e sai do corpo pela respiração, transportado dissolvido, como bicarbonato (HCO₃⁻) ou ligado a proteínas. A anidrase carbônica acelera a reação entre CO₂, HCO₃⁻ e H⁺; suas formas ficam dentro das hemácias, nas paredes dos capilares e no músculo.",
+   "source": {
+    "citation": "Geers C, Gros G (2000) Carbon dioxide transport and carbonic anhydrase in blood and muscle. Physiol Rev 80:681–715.",
+    "doi": "10.1152/physrev.2000.80.2.681",
+    "pmid": 10747205
+   }
+  },
+  "carbonic_anhydrase_ii_deficiency": {
+   "statement": "Pessoas com a síndrome hereditária de osteopetrose (ossos densos demais) com acidose tubular renal e calcificação cerebral praticamente não têm anidrase carbônica II; a enzima é necessária para a reabsorção óssea e para que o rim acidifique a urina e reabsorva o bicarbonato.",
+   "source": {
+    "citation": "Sly WS, Hewett-Emmett D, Whyte MP, Yu YS, Tashian RE (1983) Carbonic anhydrase II deficiency identified as the primary defect in the autosomal recessive syndrome of osteopetrosis with renal tubular acidosis and cerebral calcification. Proc Natl Acad Sci U S A 80:2752–2756.",
+    "doi": "10.1073/pnas.80.9.2752",
+    "pmid": 6405388
+   }
+  },
   "carbonic_anhydrase_speed": {
    "statement": "A anidrase carbônica II é uma das enzimas mais rápidas: para sustentar sua catálise, os prótons saem do sítio ativo pela histidina 64 e por uma cadeia de moléculas de água a taxas de até um milhão por segundo (10⁶ s⁻¹).",
    "source": {
@@ -156,21 +218,21 @@
    "view": "into-the-pit",
    "lod": 0,
    "title": "Um zinco no fundo de uma cavidade",
-   "text": "Olhe direto para o {active-site}: uma cavidade em forma de cone que chega ao meio da enzima. No fundo dela fica um {zinc|íon zinco}, preso por três {zinc-histidines|histidinas}. Perto da borda há mais uma histidina, a {proton-shuttle}."
+   "text": "Olhe direto para o {active-site}: uma cavidade em forma de cone que chega ao meio da enzima. No fundo dela fica um {zinc|íon zinco}, preso por três {zinc-histidines|histidinas}. Perto da borda há mais uma histidina, a {proton-shuttle}. A cavidade é onde o trabalho acontece: o CO₂ entra e o bicarbonato sai."
   },
   {
    "id": "co2-to-bicarbonate",
    "view": "pit-slice",
    "lod": 0,
    "title": "Do CO₂ ao bicarbonato",
-   "text": "Cortada, a cavidade mostra sua profundidade. O {zinc} prende uma molécula de água (não desenhada) na forma de íon hidróxido, OH⁻, que ataca um CO₂ que espera no lado apolar do {active-site}: o resultado é bicarbonato, HCO₃⁻. Para preparar o zinco para o próximo CO₂, uma nova molécula de água passa um próton, por uma cadeia de moléculas de água, para a {proton-shuttle}."
+   "text": "Cortada, a cavidade mostra sua profundidade. O {zinc} prende uma molécula de água (não desenhada) na forma de íon hidróxido, OH⁻, que ataca um CO₂ que espera no lado apolar do {active-site}: o resultado é bicarbonato, HCO₃⁻. Para preparar o zinco para o próximo CO₂, uma nova molécula de água passa um próton, por uma cadeia de moléculas de água, para a {proton-shuttle}. Passar esse próton adiante é a etapa mais lenta, então a lançadeira define com que rapidez a enzima acompanha o CO₂ que o seu corpo produz."
   },
   {
    "id": "co2-in-blood",
    "view": "front",
    "lod": 0,
    "title": "O CO₂ a caminho da saída",
-   "text": "Cada célula do seu corpo produz CO₂, e o seu sangue precisa levá-lo até os pulmões. As hemácias estão cheias de hemoglobina e também têm anidrase carbônica.",
+   "text": "Cada célula do seu corpo produz CO₂, e o seu sangue precisa levá-lo até os pulmões. As hemácias estão cheias de hemoglobina e também têm anidrase carbônica, então o CO₂ que entra nelas é convertido quase na hora.",
    "predict": {
     "question": "Como a maior parte do CO₂ dos seus tecidos viaja até os pulmões?",
     "options": [
