@@ -9,14 +9,45 @@
  "id": "nucleosome",
  "number": 52,
  "title": "Nukleosom",
- "subtitle": "DNA, aufgewickelt auf eine Spule aus Histon-Proteinen",
+ "subtitle": "Die Spule, die deine DNA verpackt und mitbestimmt, welche Gene gelesen werden",
  "types": [
   {
    "id": "chromatin",
    "label": "Chromatin"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Ausgestreckt wäre die DNA aus einer einzigen deiner Zellen fast 2 Meter lang, und doch passt sie in einen Zellkern von etwa 10 Mikrometern Durchmesser. Der erste Schritt beim Verpacken ist das Nukleosom: Die DNA wickelt sich um Spulen aus Proteinen, den Histonen, eine nach der anderen, über ihre ganze Länge.",
+   "facts": [
+    "nucleosome_two_metres",
+    "nucleosome_repeating_unit"
+   ]
+  },
+  "points": [
+   {
+    "id": "reading",
+    "text": "Das Verpacken hat seinen Preis: Auf eine Spule gewickelte DNA ist schwer zu lesen. Um ein Gen anzuschalten, lockern, verschieben oder entfernen Zellen Nukleosomen, damit die RNA-Polymerase II es kopieren kann.",
+    "facts": [
+     "nucleosome_chromatin_obstacle"
+    ]
+   },
+   {
+    "id": "tags",
+    "text": "Zellen hängen außerdem kleine chemische Markierungen an die Histonschwänze. Verschiedene Muster solcher Markierungen helfen, einen DNA-Abschnitt offen und aktiv oder geschlossen und stumm zu halten.",
+    "facts": [
+     "nucleosome_histone_code"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Manche Krebsmedikamente wirken auf diese Markierungen. Vorinostat, 2006 in den USA gegen ein Lymphom zugelassen, das die Haut befällt, blockiert Enzyme, die Acetyl-Markierungen von Histonen entfernen.",
+    "facts": [
+     "nucleosome_vorinostat"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Zellkern · Pflanzen, Tiere und Pilze",
  "zoom_trail": [],
@@ -120,6 +151,22 @@
   }
  ],
  "facts": {
+  "nucleosome_chromatin_obstacle": {
+   "statement": "Chromatin behindert jeden Schritt der Transkription durch die RNA-Polymerase II; Zellen regulieren es, indem sie Histone modifizieren, Chromatin umbauen, Histonvarianten einbauen und Histone entfernen.",
+   "source": {
+    "citation": "Li B, Carey M, Workman JL (2007) The role of chromatin during transcription. Cell 128:707–719.",
+    "doi": "10.1016/j.cell.2007.01.015",
+    "pmid": 17320508
+   }
+  },
+  "nucleosome_histone_code": {
+   "statement": "Chemische Modifikationen der Histonschwänze regeln den Zugang zur darunterliegenden DNA; ihre Kombinationen helfen, Chromatin zwischen transkriptionell aktiven und stillen Zuständen umzuschalten (der „Histon-Code“).",
+   "source": {
+    "citation": "Jenuwein T, Allis CD (2001) Translating the histone code. Science 293:1074–1080.",
+    "doi": "10.1126/science.1063127",
+    "pmid": 11498575
+   }
+  },
   "nucleosome_histones": {
    "value": 8,
    "unit": "count",
@@ -129,6 +176,30 @@
     "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
     "doi": "10.1038/38444",
     "pmid": 9305837
+   }
+  },
+  "nucleosome_repeating_unit": {
+   "statement": "Kornberg schlug 1974 vor, dass Chromatin aus einer sich wiederholenden Einheit aus Histonen und DNA aufgebaut ist.",
+   "source": {
+    "citation": "Kornberg RD (1974) Chromatin structure: a repeating unit of histones and DNA. Science 184:868–871.",
+    "doi": "10.1126/science.184.4139.868",
+    "pmid": 4825889
+   }
+  },
+  "nucleosome_two_metres": {
+   "statement": "Chromatin verdichtet das fast 2 Meter lange menschliche Genom in einen Zellkern von etwa 10 µm Durchmesser; seine Wiederholungseinheit, das Nukleosom, muss verschoben und wieder aufgebaut werden, um die DNA für Transkription, Replikation und Reparatur zugänglich zu machen.",
+   "source": {
+    "citation": "Warren C, Shechter D (2017) Fly fishing for histones: catch and release by histone chaperone intrinsically disordered regions and acidic stretches. J Mol Biol 429:2401–2426.",
+    "doi": "10.1016/j.jmb.2017.06.005",
+    "pmid": 28610839
+   }
+  },
+  "nucleosome_vorinostat": {
+   "statement": "Am 6. Oktober 2006 ließ die US-Arzneimittelbehörde FDA Vorinostat, einen Histon-Deacetylase-Hemmer, gegen die Hauterscheinungen des kutanen T-Zell-Lymphoms zu.",
+   "source": {
+    "citation": "Mann BS, Johnson JR, Cohen MH, Justice R, Pazdur R (2007) FDA approval summary: vorinostat for treatment of advanced primary cutaneous T-cell lymphoma. Oncologist 12:1247–1252.",
+    "doi": "10.1634/theoncologist.12-10-1247",
+    "pmid": 17962618
    }
   }
  },
@@ -153,7 +224,7 @@
    "view": "face",
    "lod": 0,
    "title": "Eine Spule aus acht Proteinen",
-   "text": "Die {dna} wickelt sich um eine Spule aus acht Histonen, je zwei Kopien von {h3}, {h4}, {h2a} und {h2b}. Von vorn gesehen umläuft sie die Spule in einer linksgängigen Windung."
+   "text": "Die {dna} wickelt sich um eine Spule aus acht Histonen, je zwei Kopien von {h3}, {h4}, {h2a} und {h2b}. Von vorn gesehen umläuft sie die Spule in einer linksgängigen Windung. Spule für Spule über ihre ganze Länge wird die DNA so zu einer Perlenkette."
   },
   {
    "id": "two-coils",
@@ -167,7 +238,7 @@
    "view": "dyad-slice",
    "lod": 0,
    "title": "Was hält es zusammen?",
-   "text": "Im Schnitt durch die Mitte ist die {dna} oben einmal und unten zweimal getroffen, wo ihre beiden Windungen nebeneinander um die Histone liegen.",
+   "text": "Im Schnitt durch die Mitte ist die {dna} oben einmal und unten zweimal getroffen, wo ihre beiden Windungen nebeneinander um die Histone liegen. So eng gewickelt ist die DNA für die Enzyme, die Gene lesen, schwerer zu erreichen.",
    "predict": {
     "question": "Was hält die DNA auf der Histon-Spule fest?",
     "options": [

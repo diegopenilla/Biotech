@@ -9,14 +9,45 @@
  "id": "dna",
  "number": 50,
  "title": "Doble hélice de ADN",
- "subtitle": "Dos cadenas emparejadas que guardan la información genética",
+ "subtitle": "Las instrucciones para construirte, copiadas en casi todas tus células",
  "types": [
   {
    "id": "nucleic-acid",
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "El ADN guarda las instrucciones para construir tu cuerpo y hacerlo funcionar, escritas con cuatro letras químicas: A, T, G y C. Un juego completo tiene unos 3000 millones de letras, y casi todas las células de tu cuerpo llevan dos juegos, uno de cada progenitor.",
+   "facts": [
+    "dna_human_genome"
+   ]
+  },
+  "points": [
+   {
+    "id": "copying",
+    "text": "Las dos cadenas encajan letra por letra: la A se empareja con la T, y la G con la C. En 1953, Watson y Crick señalaron que este emparejamiento sugiere cómo se copia el ADN: cada cadena guía la formación de una nueva compañera.",
+    "facts": [
+     "dna_copying_mechanism"
+    ]
+   },
+   {
+    "id": "new-changes",
+    "text": "La copia es precisa, pero no perfecta: entre padres e hijos cambia más o menos una letra de cada 80 millones. Un estudio con 1548 islandeses halló unos 70 cambios nuevos por persona, más cuanto mayor era el padre.",
+    "facts": [
+     "dna_mutation_rate",
+     "dna_new_mutations"
+    ]
+   },
+   {
+    "id": "red-cells",
+    "text": "No todas las células guardan una copia. Al madurar, tus glóbulos rojos expulsan su núcleo, con el ADN incluido, y así queda más espacio para la hemoglobina, la proteína que transporta el oxígeno.",
+    "facts": [
+     "dna_red_cells_no_nucleus"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este fragmento de ADN dio la primera vuelta completa de la doble hélice vista átomo por átomo, en 1980.",
   "fact": "dna_first_turn"
@@ -81,11 +112,51 @@
   }
  ],
  "facts": {
+  "dna_copying_mechanism": {
+   "statement": "Watson y Crick señalaron que el emparejamiento específico de bases de su modelo (adenina con timina, guanina con citosina) sugiere de inmediato un posible mecanismo de copia del material genético.",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  },
   "dna_first_turn": {
    "statement": "El dodecámero CGCGAATTCGCG dio la primera estructura cristalina de una vuelta completa de ADN B, la forma del ADN en las células (1980).",
    "source": {
     "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
     "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_human_genome": {
+   "statement": "La secuencia completa de un genoma humano del consorcio Telomere-to-Telomere, T2T-CHM13, mide 3055 millones de pares de bases.",
+   "source": {
+    "citation": "Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, Altemose N, Uralsky L, Gershman A, et al. (2022) The complete sequence of a human genome. Science 376:44–53.",
+    "doi": "10.1126/science.abj6987",
+    "pmid": 35357919
+   }
+  },
+  "dna_mutation_rate": {
+   "statement": "La secuenciación del genoma completo de 78 tríos islandeses de padres e hijo dio una tasa media de mutaciones nuevas (de novo) de 1,20 × 10⁻⁸ por nucleótido y generación, que aumenta en unas dos mutaciones por cada año más de edad del padre.",
+   "source": {
+    "citation": "Kong A, Frigge ML, Masson G, Besenbacher S, Sulem P, Magnusson G, Gudjonsson SA, Sigurdsson A, Jonasdottir A, Jonasdottir A, et al. (2012) Rate of de novo mutations and the importance of father's age to disease risk. Nature 488:471–475.",
+    "doi": "10.1038/nature11396",
+    "pmid": 22914163
+   }
+  },
+  "dna_new_mutations": {
+   "statement": "La secuenciación de 1548 islandeses y sus padres halló 108 778 mutaciones de novo, unas 70 por persona; las que vienen del padre aumentan en 1,51 por año de edad, y las de la madre, en 0,37.",
+   "source": {
+    "citation": "Jónsson H, Sulem P, Kehr B, Kristmundsdottir S, Zink F, Hjartarson E, Hardarson MT, Hjorleifsson KE, Eggertsson HP, Gudjonsson SA, et al. (2017) Parental influence on human germline de novo mutations in 1,548 trios from Iceland. Nature 549:519–522.",
+    "doi": "10.1038/nature24018",
+    "pmid": 28959963
+   }
+  },
+  "dna_red_cells_no_nucleus": {
+   "statement": "En los mamíferos, los glóbulos rojos en formación expulsan su núcleo (enucleación), lo que permite más hemoglobina en la sangre y da a los glóbulos rojos su forma bicóncava y flexible.",
+   "source": {
+    "citation": "Ji P, Murata-Hori M, Lodish HF (2011) Formation of mammalian erythrocytes: chromatin condensation and enucleation. Trends Cell Biol 21:409–415.",
+    "doi": "10.1016/j.tcb.2011.04.003",
+    "pmid": 21592797
    }
   },
   "dna_two_strands": {
@@ -121,7 +192,7 @@
    "view": "side",
    "lod": 0,
    "title": "Dos cadenas, una hélice",
-   "text": "La {strand-1} y la {strand-2} se enrollan alrededor del mismo eje en una doble hélice dextrógira y van en sentidos opuestos. Sus esqueletos de azúcar y fosfato forman el exterior; los huecos entre ellos son los surcos mayor y menor, donde las proteínas pueden leer la secuencia."
+   "text": "La {strand-1} y la {strand-2} se enrollan alrededor del mismo eje en una doble hélice dextrógira y van en sentidos opuestos. Sus esqueletos de azúcar y fosfato forman el exterior; los huecos entre ellos son los surcos mayor y menor, donde las proteínas pueden leer la secuencia sin abrir la hélice."
   },
   {
    "id": "inside-the-helix",
@@ -138,7 +209,7 @@
      "Asomando por los surcos"
     ],
     "answer": 1,
-    "reveal": "En el centro. Cada base se dirige hacia dentro y se empareja con una base de la otra cadena, A con T y G con C, unidas por puentes de hidrógeno. Los esqueletos quedan por fuera y los pares apilados llenan el centro: el ADN es una varilla maciza, no un tubo hueco.",
+    "reveal": "En el centro. Cada base se dirige hacia dentro y se empareja con una base de la otra cadena, A con T y G con C, unidas por puentes de hidrógeno. Los esqueletos quedan por fuera y los pares apilados llenan el centro: el ADN es una varilla maciza, no un tubo hueco. Como cada base tiene una sola compañera posible, cualquiera de las dos cadenas lleva lo necesario para reconstruir la otra.",
     "key": "ae3031c4be9f"
    }
   },
@@ -147,7 +218,7 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Una vuelta completa",
-   "text": "Vistos de frente, los doce pares de bases se apilan formando una roseta. Cada par está girado unos 36° respecto al de abajo, así que unos diez pares dan una vuelta completa; estos doce dan algo más de una."
+   "text": "Vistos de frente, los doce pares de bases se apilan formando una roseta. Cada par está girado unos 36° respecto al de abajo, así que unos diez pares dan una vuelta completa; estos doce dan algo más de una. Cada par es una letra del código, así que un juego de tu ADN da unos 300 millones de vueltas como esta."
   }
  ]
 }

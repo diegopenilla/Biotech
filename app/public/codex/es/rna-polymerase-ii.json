@@ -9,7 +9,7 @@
  "id": "rna-polymerase-ii",
  "number": 54,
  "title": "ARN polimerasa II",
- "subtitle": "La enzima que copia los genes en ARN mensajero",
+ "subtitle": "La enzima que copia tus genes en mensajes para fabricar proteínas",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Transcripción"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Un gen no puede construir una proteína directamente desde el ADN. Primero, la ARN polimerasa II lo copia en ARN mensajero (ARNm), una copia de trabajo que los ribosomas pueden leer. En tus células, y en toda célula con núcleo, fabrica el ARNm de cada gen que codifica una proteína.",
+   "facts": [
+    "rna_polymerase_ii_mrna"
+   ]
+  },
+  "points": [
+   {
+    "id": "death-cap",
+    "text": "La oronja verde, una seta, contiene α-amanitina, un veneno que bloquea esta enzima. Sin ARNm nuevo, las células se quedan sin proteínas y mueren; el hígado es el más afectado. Esta seta causa la mayoría de las intoxicaciones mortales por setas.",
+    "facts": [
+     "rna_polymerase_ii_amanitin",
+     "rna_polymerase_ii_death_cap"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roger Kornberg ganó el Premio Nobel de Química de 2006 por sus estudios sobre cómo copian sus genes las células con núcleo. Su equipo también captó esta enzima con la α-amanitina unida, y mostró dónde se coloca el veneno.",
+    "facts": [
+     "rna_polymerase_ii_nobel_2006",
+     "rna_polymerase_ii_amanitin_structure"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "La enzima de vaca que ves aquí se diferencia de la tuya en solo siete de sus aminoácidos.",
   "fact": "polymerase_ii_bovine_human"
@@ -167,6 +192,45 @@
     "doi": "10.1038/nature16482",
     "pmid": 26789250
    }
+  },
+  "rna_polymerase_ii_amanitin": {
+   "statement": "La α-amanitina, una toxina de la seta Amanita phalloides, inhibe con fuerza la ARN polimerasa II (de erizo de mar, hígado de rata y timo de ternera), pero no las polimerasas I ni III.",
+   "source": {
+    "citation": "Lindell TJ, Weinberg F, Morris PW, Roeder RG, Rutter WJ (1970) Specific inhibition of nuclear RNA polymerase II by α-amanitin. Science 170:447–449.",
+    "doi": "10.1126/science.170.3956.447",
+    "pmid": 4918258
+   }
+  },
+  "rna_polymerase_ii_amanitin_structure": {
+   "statement": "El grupo de Kornberg determinó la estructura por rayos X de la ARN polimerasa II con α-amanitina unida, que muestra la base probable de su inhibición.",
+   "source": {
+    "citation": "Bushnell DA, Cramer P, Kornberg RD (2002) Structural basis of transcription: α-amanitin–RNA polymerase II cocrystal at 2.8 Å resolution. Proc Natl Acad Sci USA 99:1218–1222.",
+    "doi": "10.1073/pnas.251664698",
+    "pmid": 11805306
+   }
+  },
+  "rna_polymerase_ii_death_cap": {
+   "statement": "La oronja verde, Amanita phalloides, está implicada en la mayoría de las intoxicaciones mortales por setas en el mundo. Su α-amanitina inhibe la ARN polimerasa II, lo que provoca falta de proteínas y muerte celular; el hígado es el órgano más dañado.",
+   "source": {
+    "citation": "Garcia J, Costa VM, Carvalho A, Baptista P, de Pinho PG, de Lourdes Bastos M, Carvalho F (2015) Amanita phalloides poisoning: mechanisms of toxicity and treatment. Food Chem Toxicol 86:41–55.",
+    "doi": "10.1016/j.fct.2015.09.008",
+    "pmid": 26375431
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "La ARN polimerasa II produce el ARN mensajero al transcribir los genes que codifican proteínas en todas las células eucariotas.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "rna_polymerase_ii_nobel_2006": {
+   "statement": "El Premio Nobel de Química de 2006 se otorgó a Roger D. Kornberg por sus estudios de la base molecular de la transcripción en eucariotas.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2006. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2006/summary/"
+   }
   }
  },
  "default_view": "front",
@@ -190,7 +254,7 @@
    "view": "front",
    "lod": 0,
    "title": "Doce subunidades",
-   "text": "Las dos mayores de sus doce subunidades, la {rpb1} y la {rpb2}, forman entre ellas una hendidura profunda. El {stalk} sobresale hacia un lado y las {small-subunits} mantienen unida la base."
+   "text": "Las dos mayores de sus doce subunidades, la {rpb1} y la {rpb2}, forman entre ellas una hendidura profunda. El {stalk} sobresale hacia un lado y las {small-subunits} mantienen unida la base. En esa hendidura se sujeta el ADN de un gen mientras se copia."
   },
   {
    "id": "dna-in-the-cleft",
@@ -204,7 +268,7 @@
    "view": "cutaway",
    "lod": 0,
    "title": "Leer la cadena molde",
-   "text": "Cortada a lo largo del ADN: la doble hélice entra por la izquierda y se abre en una burbuja. La {template-strand} gira bruscamente hacia el sitio activo, donde el {magnesium} ayuda a unir cada nucleótido nuevo al {rna}. El ARN sigue emparejado con la cadena molde durante unas nueve bases y luego se separa; detrás de la enzima, el ADN vuelve a cerrarse.",
+   "text": "Cortada a lo largo del ADN: la doble hélice entra por la izquierda y se abre en una burbuja. La {template-strand} gira bruscamente hacia el sitio activo, donde el {magnesium} ayuda a unir cada nucleótido nuevo al {rna}. El ARN sigue emparejado con la cadena molde durante unas nueve bases y luego se separa como una sola cadena, el comienzo de un nuevo ARNm; detrás de la enzima, el ADN vuelve a cerrarse.",
    "predict": {
     "question": "¿Qué cadena de ADN lee la ARN polimerasa para construir el ARN?",
     "options": [

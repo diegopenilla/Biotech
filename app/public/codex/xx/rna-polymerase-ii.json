@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.death-cap.text",
+   "why.points.nobel.text",
    "wonder.text",
    "types.molecular-machine.label",
    "types.transcription.label",
@@ -52,6 +55,11 @@
    "tour.reading-the-template.predict.options.3",
    "tour.reading-the-template.predict.reveal",
    "facts.polymerase_ii_bovine_human.statement",
+   "facts.rna_polymerase_ii_amanitin.statement",
+   "facts.rna_polymerase_ii_amanitin_structure.statement",
+   "facts.rna_polymerase_ii_death_cap.statement",
+   "facts.rna_polymerase_ii_mrna.statement",
+   "facts.rna_polymerase_ii_nobel_2006.statement",
    "related.dna.title",
    "related.nucleosome.title",
    "related.trna.title",
@@ -61,7 +69,7 @@
  "id": "rna-polymerase-ii",
  "number": 54,
  "title": "⦃ŔÑÁ pólýméŕášé ÍÍ~~~~~~~⦄",
- "subtitle": "⦃Ţhé éñzýmé ţháţ çópíéš géñéš íñţó méššéñgéŕ ŔÑÁ~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ çópíéš ýóúŕ géñéš íñţó méššágéš fóŕ mákíñg pŕóţéíñš~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "molecular-machine",
@@ -72,7 +80,32 @@
    "label": "⦃Ţŕáñšçŕípţíóñ~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Á géñé çáññóţ búíld á pŕóţéíñ šţŕáíghţ fŕóm DÑÁ. Fíŕšţ ŔÑÁ pólýméŕášé ÍÍ çópíéš íţ íñţó méššéñgéŕ ŔÑÁ (mŔÑÁ), á wóŕkíñg çópý ţháţ ŕíbóšóméš çáñ ŕéád. Íñ ýóúŕ çéllš, áñd íñ évéŕý çéll wíţh á ñúçléúš, íţ mákéš ţhé mŔÑÁ fóŕ évéŕý géñé ţháţ çódéš fóŕ á pŕóţéíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "rna_polymerase_ii_mrna"
+   ]
+  },
+  "points": [
+   {
+    "id": "death-cap",
+    "text": "⦃Ţhé déáţh çáp múšhŕóóm çóñţáíñš α-ámáñíţíñ, á póíšóñ ţháţ blóçkš ţhíš éñzýmé. Wíţhóúţ ñéw mŔÑÁ, çéllš ŕúñ šhóŕţ óf pŕóţéíñš áñd díé; ţhé lívéŕ íš híţ háŕdéšţ. Déáţh çápš çáúšé móšţ fáţál múšhŕóóm póíšóñíñgš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "rna_polymerase_ii_amanitin",
+     "rna_polymerase_ii_death_cap"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Ŕógéŕ Kóŕñbéŕg wóñ ţhé 2006 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ híš šţúdíéš óf hów çéllš wíţh á ñúçléúš çópý ţhéíŕ géñéš. Híš ţéám álšó çáúghţ ţhíš éñzýmé wíţh α-ámáñíţíñ bóúñd, šhówíñg whéŕé ţhé póíšóñ šíţš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "rna_polymerase_ii_nobel_2006",
+     "rna_polymerase_ii_amanitin_structure"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhé çów éñzýmé šhówñ héŕé dífféŕš fŕóm ýóúŕš íñ óñlý šévéñ óf íţš ámíñó áçídš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "polymerase_ii_bovine_human"
@@ -219,6 +252,45 @@
     "doi": "10.1038/nature16482",
     "pmid": 26789250
    }
+  },
+  "rna_polymerase_ii_amanitin": {
+   "statement": "⦃α-Ámáñíţíñ, á ţóxíñ fŕóm ţhé múšhŕóóm Ámáñíţá phállóídéš, šţŕóñglý íñhíbíţš ŔÑÁ pólýméŕášé ÍÍ (fŕóm šéá úŕçhíñ, ŕáţ lívéŕ áñd çálf ţhýmúš) búţ ñóţ pólýméŕášéš Í óŕ ÍÍÍ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Lindell TJ, Weinberg F, Morris PW, Roeder RG, Rutter WJ (1970) Specific inhibition of nuclear RNA polymerase II by α-amanitin. Science 170:447–449.",
+    "doi": "10.1126/science.170.3956.447",
+    "pmid": 4918258
+   }
+  },
+  "rna_polymerase_ii_amanitin_structure": {
+   "statement": "⦃Kóŕñbéŕg'š gŕóúp déţéŕmíñéd ţhé X-ŕáý šţŕúçţúŕé óf ŔÑÁ pólýméŕášé ÍÍ wíţh α-ámáñíţíñ bóúñd, whíçh šhówš ţhé líkélý bášíš óf íţš íñhíbíţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bushnell DA, Cramer P, Kornberg RD (2002) Structural basis of transcription: α-amanitin–RNA polymerase II cocrystal at 2.8 Å resolution. Proc Natl Acad Sci USA 99:1218–1222.",
+    "doi": "10.1073/pnas.251664698",
+    "pmid": 11805306
+   }
+  },
+  "rna_polymerase_ii_death_cap": {
+   "statement": "⦃Ţhé déáţh çáp, Ámáñíţá phállóídéš, íš íñvólvéd íñ móšţ fáţál húmáñ múšhŕóóm póíšóñíñgš wóŕldwídé. Íţš α-ámáñíţíñ íñhíbíţš ŔÑÁ pólýméŕášé ÍÍ, léádíñg ţó á láçk óf pŕóţéíñ áñd çéll déáţh; ţhé lívéŕ íš ţhé máíñ óŕgáñ háŕméd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Garcia J, Costa VM, Carvalho A, Baptista P, de Pinho PG, de Lourdes Bastos M, Carvalho F (2015) Amanita phalloides poisoning: mechanisms of toxicity and treatment. Food Chem Toxicol 86:41–55.",
+    "doi": "10.1016/j.fct.2015.09.008",
+    "pmid": 26375431
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "⦃ŔÑÁ pólýméŕášé ÍÍ pŕódúçéš méššéñgéŕ ŔÑÁ whéñ íţ ţŕáñšçŕíbéš ţhé pŕóţéíñ-çódíñg géñéš óf áll éúkáŕýóţíç çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "rna_polymerase_ii_nobel_2006": {
+   "statement": "⦃Ţhé 2006 Ñóbél Pŕízé íñ Çhémíšţŕý wáš áwáŕdéd ţó Ŕógéŕ D. Kóŕñbéŕg fóŕ híš šţúdíéš óf ţhé móléçúláŕ bášíš óf éúkáŕýóţíç ţŕáñšçŕípţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2006. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2006/summary/"
+   }
   }
  },
  "default_view": "front",
@@ -242,7 +314,7 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Ţwélvé šúbúñíţš~~~~~~⦄",
-   "text": "⦃Ţhé ţwó bíggéšţ óf íţš ţwélvé šúbúñíţš, {rpb1} áñd {rpb2}, fóŕm á déép çléfţ béţwééñ ţhém. Ţhé {stalk} šţíçkš óúţ ţó óñé šídé, áñd ţhé {small-subunits} hóld ţhé bášé ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhé ţwó bíggéšţ óf íţš ţwélvé šúbúñíţš, {rpb1} áñd {rpb2}, fóŕm á déép çléfţ béţwééñ ţhém. Ţhé {stalk} šţíçkš óúţ ţó óñé šídé, áñd ţhé {small-subunits} hóld ţhé bášé ţógéţhéŕ. Ţhé çléfţ íš whéŕé á géñé'š DÑÁ íš héld whílé íţ íš çópíéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "dna-in-the-cleft",
@@ -256,7 +328,7 @@
    "view": "cutaway",
    "lod": 0,
    "title": "⦃Ŕéádíñg ţhé ţémpláţé~~~~~~~~⦄",
-   "text": "⦃Šlíçéd álóñg ţhé DÑÁ: ţhé dóúblé hélíx éñţéŕš óñ ţhé léfţ áñd ópéñš íñţó á búbblé. Ţhé {template-strand} ţúŕñš šháŕplý íñţó ţhé áçţívé šíţé, whéŕé ţhé {magnesium} hélpš jóíñ éáçh ñéw ñúçléóţídé ţó ţhé {rna}. Ţhé ŔÑÁ šţáýš páíŕéd wíţh ţhé ţémpláţé fóŕ ábóúţ ñíñé bášéš, ţhéñ péélš áwáý, áñd béhíñd ţhé éñzýmé ţhé DÑÁ çlóšéš úp ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd álóñg ţhé DÑÁ: ţhé dóúblé hélíx éñţéŕš óñ ţhé léfţ áñd ópéñš íñţó á búbblé. Ţhé {template-strand} ţúŕñš šháŕplý íñţó ţhé áçţívé šíţé, whéŕé ţhé {magnesium} hélpš jóíñ éáçh ñéw ñúçléóţídé ţó ţhé {rna}. Ţhé ŔÑÁ šţáýš páíŕéd wíţh ţhé ţémpláţé fóŕ ábóúţ ñíñé bášéš, ţhéñ péélš áwáý áš á šíñglé šţŕáñd, ţhé šţáŕţ óf á ñéw mŔÑÁ, áñd béhíñd ţhé éñzýmé ţhé DÑÁ çlóšéš úp ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Whíçh DÑÁ šţŕáñd dóéš ŔÑÁ pólýméŕášé ŕéád ţó búíld ţhé ŔÑÁ?~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

@@ -1,5 +1,5 @@
 title: Ribosoma
-subtitle: La máquina que lee el ARNm y fabrica proteínas
+subtitle: La máquina que lee el ARNm y fabrica todas las proteínas de la célula
 habitat: Citoplasma · todas las células vivas
 variants:
   ecoli:
@@ -40,4 +40,25 @@ stats:
 tour:
   two-subunits:
     title: Dos subunidades, sobre todo ARN
-    text: La subunidad pequeña, construida en torno al {rrna-16s}, lee el {mrna}. La subunidad grande, construida en torno al {rrna-23s-5s}, une los aminoácidos que traen los {trnas}. Las proteínas, como {proteins-50s|las de la subunidad grande}, quedan sobre todo en el exterior.
+    text: La subunidad pequeña, construida en torno al {rrna-16s}, lee el {mrna}. La subunidad grande, construida en torno al {rrna-23s-5s}, une los aminoácidos que traen los {trnas}. Las proteínas, como {proteins-50s|las de la subunidad grande}, quedan sobre todo en el exterior. La lectura y la construcción ocurren en el hueco entre las dos subunidades.
+  in-the-gap:
+    title: Donde los codones se encuentran con los aminoácidos
+    text: En un corte por el hueco entre las subunidades, el plano atraviesa los {trnas}, que están uno junto a otro. Un extremo de cada uno se empareja con el ARNm en la subunidad pequeña; el otro llega a la subunidad grande, donde se unen los aminoácidos. El antibiótico {paromomycin} está cerca, donde se comprueban los codones.
+    predict:
+      question: En la subunidad grande, ¿qué une cada aminoácido nuevo a la cadena de proteína que crece?
+      options:
+      - Una enzima hecha de proteína
+      - El ARN del ribosoma
+      - El ARNt, por sí solo
+      - El ARNm
+      reveal: 'El ARN del ribosoma. Solo el ARNr llega al punto donde se forma el nuevo enlace; ninguna proteína ribosómica se acerca lo suficiente para participar. Por eso el ribosoma es una ribozima: una enzima hecha de ARN.'
+why:
+  lead:
+    text: Todas las proteínas de tus células las fabrican los ribosomas. Un ribosoma lee un ARNm de tres en tres letras, comprueba que cada ARNt que llega corresponde al codón y añade su aminoácido a una cadena que crece y que luego se pliega en una proteína.
+  points:
+    antibiotics:
+      text: 'El ribosoma es una de las dianas principales de los antibióticos: muchos atascan el ribosoma bacteriano para que los microbios no puedan fabricar proteínas. Este modelo lleva uno, la {paromomycin}, en el sitio donde se comprueban los codones.'
+    nobel:
+      text: Venkatraman Ramakrishnan, Thomas Steitz y Ada Yonath compartieron el Premio Nobel de Química de 2009 por descifrar la estructura del ribosoma y cómo funciona.
+wonder:
+  text: El mapa en el que se basa este modelo es tan nítido que muestra miles de moléculas de agua e iones metálicos que ayudan a mantener unido el ribosoma.

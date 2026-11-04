@@ -9,7 +9,7 @@
  "id": "trna",
  "number": 58,
  "title": "ARN de transferencia",
- "subtitle": "El adaptador que une cada codón con su aminoácido",
+ "subtitle": "El adaptador que lee el código genético, codón a codón",
  "types": [
   {
    "id": "nucleic-acid",
@@ -20,7 +20,31 @@
    "label": "Traducción"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Los genes están escritos en letras que se leen de tres en tres; las proteínas son cadenas de aminoácidos. Un codón de tres letras no se parece en nada a un aminoácido, así que las células necesitan un adaptador: el ARN de transferencia. Cada ARNt lleva un aminoácido en un extremo y, en el otro, tres letras que se emparejan con el codón correspondiente.",
+   "facts": [
+    "trna_adapter",
+    "trna_wobble"
+   ]
+  },
+  "points": [
+   {
+    "id": "wobble",
+    "text": "Hay 61 codones para 20 aminoácidos, pero las células tienen menos tipos de ARNt. En 1966, Crick propuso por qué: la tercera letra puede emparejarse con holgura, así que un ARNt lee más de un codón.",
+    "facts": [
+     "trna_wobble"
+    ]
+   },
+   {
+    "id": "disease",
+    "text": "Una sola letra cambiada en un ARNt puede causar una enfermedad. La mayoría de las personas con MELAS, que daña el cerebro y los músculos, tienen un cambio de A a G en el {d-arm|bucle D} de un ARNt mitocondrial de la leucina.",
+    "facts": [
+     "trna_melas"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este mismo ARNt de levadura fue el primer ARN cuya forma en 3D se determinó átomo por átomo, en 1974.",
   "fact": "trna_first_rna_structure"
@@ -139,11 +163,35 @@
   }
  ],
  "facts": {
+  "trna_adapter": {
+   "statement": "Hoagland, Zamecnik y sus colegas descubrieron que los aminoácidos se unen primero a un ARN pequeño y soluble (hoy llamado ARN de transferencia), que luego los cede a la síntesis de proteínas.",
+   "source": {
+    "citation": "Hoagland MB, Stephenson ML, Scott JF, Hecht LI, Zamecnik PC (1958) A soluble ribonucleic acid intermediate in protein synthesis. J Biol Chem 231:241–257.",
+    "doi": "10.1016/S0021-9258(19)77302-5",
+    "pmid": 13538965
+   }
+  },
   "trna_first_rna_structure": {
    "statement": "El ARNt de fenilalanina de levadura fue el primer ARN cuya estructura tridimensional se determinó con detalle atómico (1974): una molécula en forma de L.",
    "source": {
     "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
     "doi": "10.1126/science.185.4149.435"
+   }
+  },
+  "trna_melas": {
+   "statement": "Un cambio de A a G en la posición 3243 del ADN mitocondrial, en el bucle de la dihidrouridina (D) del ARNt de la leucina (UUR), se encontró en 26 de 31 pacientes con MELAS, una enfermedad mitocondrial del cerebro y el músculo, y en ninguno de 50 controles.",
+   "source": {
+    "citation": "Goto Y, Nonaka I, Horai S (1990) A mutation in the tRNALeu(UUR) gene associated with the MELAS subgroup of mitochondrial encephalomyopathies. Nature 348:651–653.",
+    "doi": "10.1038/348651a0",
+    "pmid": 2102678
+   }
+  },
+  "trna_wobble": {
+   "statement": "El código genético tiene 61 codones de tres letras para 20 aminoácidos. En 1966, Crick propuso que el número limitado de ARNt de la célula lo lee porque cada uno reconoce más de un codón, con un emparejamiento holgado («balanceo») en el tercer par de bases.",
+   "source": {
+    "citation": "Agris PF, Vendeix FAP, Graham WD (2007) tRNA's wobble decoding of the genome: 40 years of modification. J Mol Biol 366:1–13.",
+    "doi": "10.1016/j.jmb.2006.11.046",
+    "pmid": 17187822
    }
   }
  },
@@ -174,7 +222,7 @@
      "Un anillo cerrado"
     ],
     "answer": 1,
-    "reveal": "Una L. El trébol es un mapa de qué bases se emparejan. En 3D, el brazo aceptor se apila sobre el brazo T y forma una barra de la L; el brazo D se apila sobre el del anticodón y forma la otra, y los bucles D y T se traban en la esquina.",
+    "reveal": "Una L. El trébol es un mapa de qué bases se emparejan. En 3D, el brazo aceptor se apila sobre el brazo T y forma una barra de la L; el brazo D se apila sobre el del anticodón y forma la otra, y los bucles D y T se traban en la esquina. Esa L es lo que mantiene muy separados los dos extremos de trabajo.",
     "key": "c0856ae224d1"
    }
   },
@@ -190,7 +238,7 @@
    "view": "down-the-top-arm",
    "lod": 0,
    "title": "Una hélice larga",
-   "text": "Mirando a lo largo de la barra superior desde el {cca-end}: el {acceptor-stem} y el {t-arm} se apilan uno tras otro en una sola doble hélice continua, con el {anticodon-arm} colgando debajo."
+   "text": "Mirando a lo largo de la barra superior desde el {cca-end}: el {acceptor-stem} y el {t-arm} se apilan uno tras otro en una sola doble hélice continua, con el {anticodon-arm} colgando debajo. Esta barra rígida mantiene el aminoácido a una distancia fija del anticodón."
   }
  ]
 }

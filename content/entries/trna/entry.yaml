@@ -3,7 +3,29 @@
 
 id: trna
 title: "Transfer RNA"
-subtitle: "The adapter that matches each codon to its amino acid"
+subtitle: "The adapter that reads the genetic code, one codon at a time"
+why:
+  lead:
+    text: >-
+      Genes are written in letters that are read three at a time; proteins
+      are chains of amino acids. A three-letter codon looks nothing like an
+      amino acid, so cells need an adapter: transfer RNA. Each tRNA carries an
+      amino acid at one end and, at the other, three letters that pair with a
+      matching codon.
+    facts: [trna_adapter, trna_wobble]
+  points:
+    - id: wobble
+      text: >-
+        There are 61 codons for 20 amino acids, but cells have fewer kinds of
+        tRNA. In 1966 Crick proposed why: the third letter can pair loosely, so
+        one tRNA reads more than one codon.
+      facts: [trna_wobble]
+    - id: disease
+      text: >-
+        One changed letter in a tRNA can cause disease. Most people with MELAS,
+        which harms the brain and muscles, carry an A-to-G change in the
+        {d-arm|D loop} of a mitochondrial tRNA for leucine.
+      facts: [trna_melas]
 types: [nucleic-acid, translation]
 wonder:
   text: "This very tRNA, from yeast, was the first RNA whose 3D shape was worked out atom by atom, in 1974."
@@ -51,7 +73,8 @@ tour:
         An L. The cloverleaf is a map of which bases pair. In 3D the acceptor
         stem stacks on the T arm to make one bar of the L, the D arm stacks on
         the anticodon arm to make the other, and the D and T loops lock
-        together at the corner.
+        together at the corner. The L is what holds the two working ends far
+        apart.
   - id: two-ends
     view: side
     lod: 0
@@ -69,4 +92,5 @@ tour:
     text: >-
       Looking down the top bar from the {cca-end}: the {acceptor-stem} and
       the {t-arm} stack end to end into one continuous double helix, with the
-      {anticodon-arm} hanging below.
+      {anticodon-arm} hanging below. This stiff bar keeps the amino acid at a
+      fixed distance from the anticodon.

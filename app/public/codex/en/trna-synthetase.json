@@ -9,7 +9,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "Aminoacyl-tRNA synthetase",
- "subtitle": "The enzyme that loads each tRNA with its amino acid",
+ "subtitle": "The enzyme that applies the genetic code, loading each tRNA with its amino acid",
  "types": [
   {
    "id": "translation",
@@ -20,7 +20,39 @@
    "label": "Nucleic acid"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A tRNA pairs with a codon, but it cannot load its own amino acid. That match is made by enzymes called aminoacyl-tRNA synthetases: each one recognises its own tRNAs and attaches the right amino acid. The ribosome trusts what it is given, so this is where the genetic code is really applied.",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "Some amino acids look almost alike. The synthetase for isoleucine sometimes picks up the similar valine by mistake, then breaks it down instead of loading it: a proofreading step.",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "When proofreading fails, it shows. Mice whose synthetase for alanine proofreads poorly build wrong amino acids into proteins; misfolded proteins pile up in their brain cells, the cells die, and the mice walk unsteadily.",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "Mupirocin, an antibiotic used on the skin and inside the nose, blocks the bacterial synthetase for isoleucine, so the bacteria stop making proteins.",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Crystals of this enzyme and its tRNA still work: soaked in glutamine, they split ATP.",
   "fact": "glnrs_crystals_work"
@@ -124,6 +156,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "Aminoacyl-tRNA synthetases match each amino acid with the tRNAs that carry the corresponding anticodon, by attaching it directly; in several cases proofreading and editing are also essential. This step determines how the genetic code is interpreted.",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "Mupirocin (pseudomonic acid) inhibits bacterial protein synthesis by binding isoleucyl-tRNA synthetase; it is prescribed against Staphylococcus aureus skin infections and to clear MRSA from the nose.",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "E. coli isoleucyl-tRNA synthetase also activates valine, but when its tRNA is added the bound valyl-adenylate is broken down (hydrolysed) instead of being passed on.",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "Cysteine attached to its tRNA was chemically converted to alanine; the protein-making system then put alanine where cysteine belonged, showing that the codon is read by the tRNA, not by the amino acid it carries.",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "The mouse 'sticky' mutation weakens the proofreading (editing) domain of alanyl-tRNA synthetase; the resulting low levels of wrongly loaded tRNAs cause misfolded proteins to build up in neurons, with loss of cerebellar Purkinje cells and ataxia.",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -147,7 +219,7 @@
    "view": "front",
    "lod": 0,
    "title": "An enzyme along the L",
-   "text": "This synthetase loads tRNAs with the amino acid glutamine. It lies along the inside of the L-shaped {trna}: its {anticodon-binding-domain} holds the {anticodon} at the bottom, and its {catalytic-domain} holds the {cca-end} at the top, more than 5 nm away."
+   "text": "This synthetase loads tRNAs with the amino acid glutamine. It lies along the inside of the L-shaped {trna}: its {anticodon-binding-domain} holds the {anticodon} at the bottom, and its {catalytic-domain} holds the {cca-end} at the top, more than 5 nm away. Gripping both ends lets it check that it has the right tRNA before loading it."
   },
   {
    "id": "reading-the-anticodon",

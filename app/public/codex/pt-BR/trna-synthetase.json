@@ -9,7 +9,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "Aminoacil-RNAt sintetase",
- "subtitle": "A enzima que carrega cada RNAt com seu aminoácido",
+ "subtitle": "A enzima que aplica o código genético, carregando cada RNAt com o seu aminoácido",
  "types": [
   {
    "id": "translation",
@@ -20,7 +20,39 @@
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Um RNAt pareia com um códon, mas não consegue carregar o próprio aminoácido. Essa correspondência é feita por enzimas chamadas aminoacil-RNAt sintetases: cada uma reconhece os seus RNAt e liga a eles o aminoácido certo. O ribossomo confia no que recebe, então é aqui que o código genético é realmente aplicado.",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "Alguns aminoácidos são quase iguais. A sintetase da isoleucina às vezes pega por engano a valina, muito parecida, e depois a destrói em vez de carregá-la: uma etapa de revisão.",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "Quando a revisão falha, dá para ver. Camundongos cuja sintetase da alanina revisa mal colocam aminoácidos errados nas proteínas; proteínas mal dobradas se acumulam nas células do cérebro, essas células morrem e os camundongos andam cambaleando.",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "A mupirocina, um antibiótico usado na pele e dentro do nariz, bloqueia a sintetase bacteriana da isoleucina, e assim as bactérias param de fazer proteínas.",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Os cristais desta enzima com seu RNAt continuam funcionando: mergulhados em glutamina, eles quebram ATP.",
   "fact": "glnrs_crystals_work"
@@ -124,6 +156,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "As aminoacil-RNAt sintetases combinam cada aminoácido com os RNAt que trazem o anticódon correspondente, ligando-o diretamente; em vários casos, revisão e edição também são essenciais. Essa etapa determina como o código genético é interpretado.",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "A mupirocina (ácido pseudomônico) inibe a síntese de proteínas bacteriana ao se ligar à isoleucil-RNAt sintetase; é receitada contra infecções de pele por Staphylococcus aureus e para eliminar o MRSA do nariz.",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "A isoleucil-RNAt sintetase de E. coli também ativa a valina, mas, quando seu RNAt é adicionado, o valil-adenilato ligado é quebrado (hidrolisado) em vez de ser transferido.",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "A cisteína ligada ao seu RNAt foi convertida quimicamente em alanina; o sistema de síntese de proteínas então colocou alanina onde deveria haver cisteína, mostrando que o códon é lido pelo RNAt, e não pelo aminoácido que ele carrega.",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "A mutação “sticky” do camundongo enfraquece o domínio de revisão (edição) da alanil-RNAt sintetase; os baixos níveis resultantes de RNAt carregados errado fazem proteínas mal dobradas se acumularem nos neurônios, com perda de células de Purkinje do cerebelo e ataxia.",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -147,7 +219,7 @@
    "view": "front",
    "lod": 0,
    "title": "Uma enzima ao longo do L",
-   "text": "Esta sintetase carrega RNAt com o aminoácido glutamina. Ela se estende pelo lado de dentro do L formado pelo {trna}: seu {anticodon-binding-domain} segura o {anticodon} embaixo, e seu {catalytic-domain} segura a {cca-end} em cima, a mais de 5 nm de distância."
+   "text": "Esta sintetase carrega RNAt com o aminoácido glutamina. Ela se estende pelo lado de dentro do L formado pelo {trna}: seu {anticodon-binding-domain} segura o {anticodon} embaixo, e seu {catalytic-domain} segura a {cca-end} em cima, a mais de 5 nm de distância. Segurar as duas pontas permite que ela confira se tem o RNAt certo antes de carregá-lo."
   },
   {
    "id": "reading-the-anticodon",

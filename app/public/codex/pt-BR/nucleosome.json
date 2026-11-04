@@ -9,14 +9,45 @@
  "id": "nucleosome",
  "number": 52,
  "title": "Nucleossomo",
- "subtitle": "DNA enrolado num carretel de proteínas, as histonas",
+ "subtitle": "O carretel que empacota o seu DNA e ajuda a decidir quais genes são lidos",
  "types": [
   {
    "id": "chromatin",
    "label": "Cromatina"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Esticado de ponta a ponta, o DNA de uma única célula sua teria quase 2 metros, e mesmo assim cabe num núcleo de cerca de 10 micrômetros de largura. O primeiro passo para empacotá-lo é o nucleossomo: o DNA se enrola em carretéis de proteínas chamadas histonas, um após o outro, ao longo de todo o seu comprimento.",
+   "facts": [
+    "nucleosome_two_metres",
+    "nucleosome_repeating_unit"
+   ]
+  },
+  "points": [
+   {
+    "id": "reading",
+    "text": "Empacotar tem um preço: o DNA enrolado num carretel é difícil de ler. Para ligar um gene, as células afrouxam, deslizam ou removem nucleossomos, para que a RNA polimerase II possa copiá-lo.",
+    "facts": [
+     "nucleosome_chromatin_obstacle"
+    ]
+   },
+   {
+    "id": "tags",
+    "text": "As células também colocam pequenas marcas químicas nas caudas das histonas. Diferentes padrões de marcas ajudam a manter um trecho de DNA aberto e ativo, ou fechado e silencioso.",
+    "facts": [
+     "nucleosome_histone_code"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Alguns remédios contra o câncer agem sobre essas marcas. O vorinostat, aprovado nos Estados Unidos em 2006 para um linfoma que atinge a pele, bloqueia as enzimas que retiram marcas acetil das histonas.",
+    "facts": [
+     "nucleosome_vorinostat"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Núcleo celular · plantas, animais e fungos",
  "zoom_trail": [],
@@ -120,6 +151,22 @@
   }
  ],
  "facts": {
+  "nucleosome_chromatin_obstacle": {
+   "statement": "A cromatina é um obstáculo em todas as etapas da transcrição pela RNA polimerase II; as células a regulam modificando histonas, remodelando a cromatina, trocando variantes de histonas e removendo histonas.",
+   "source": {
+    "citation": "Li B, Carey M, Workman JL (2007) The role of chromatin during transcription. Cell 128:707–719.",
+    "doi": "10.1016/j.cell.2007.01.015",
+    "pmid": 17320508
+   }
+  },
+  "nucleosome_histone_code": {
+   "statement": "Modificações químicas das caudas das histonas regulam o acesso ao DNA logo abaixo; combinações delas ajudam a alternar a cromatina entre estados transcricionalmente ativos e silenciosos (o “código das histonas”).",
+   "source": {
+    "citation": "Jenuwein T, Allis CD (2001) Translating the histone code. Science 293:1074–1080.",
+    "doi": "10.1126/science.1063127",
+    "pmid": 11498575
+   }
+  },
   "nucleosome_histones": {
    "value": 8,
    "unit": "count",
@@ -129,6 +176,30 @@
     "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
     "doi": "10.1038/38444",
     "pmid": 9305837
+   }
+  },
+  "nucleosome_repeating_unit": {
+   "statement": "Kornberg propôs em 1974 que a cromatina é formada por uma unidade repetida de histonas e DNA.",
+   "source": {
+    "citation": "Kornberg RD (1974) Chromatin structure: a repeating unit of histones and DNA. Science 184:868–871.",
+    "doi": "10.1126/science.184.4139.868",
+    "pmid": 4825889
+   }
+  },
+  "nucleosome_two_metres": {
+   "statement": "A cromatina compacta o genoma humano, de quase 2 metros de comprimento, num núcleo celular de cerca de 10 µm de largura; sua unidade repetida, o nucleossomo, precisa ser deslocada e remontada para dar acesso ao DNA na transcrição, na replicação e no reparo.",
+   "source": {
+    "citation": "Warren C, Shechter D (2017) Fly fishing for histones: catch and release by histone chaperone intrinsically disordered regions and acidic stretches. J Mol Biol 429:2401–2426.",
+    "doi": "10.1016/j.jmb.2017.06.005",
+    "pmid": 28610839
+   }
+  },
+  "nucleosome_vorinostat": {
+   "statement": "Em 6 de outubro de 2006, a Food and Drug Administration (FDA) dos EUA aprovou o vorinostat, um inibidor de histona desacetilase, para as manifestações na pele do linfoma cutâneo de células T.",
+   "source": {
+    "citation": "Mann BS, Johnson JR, Cohen MH, Justice R, Pazdur R (2007) FDA approval summary: vorinostat for treatment of advanced primary cutaneous T-cell lymphoma. Oncologist 12:1247–1252.",
+    "doi": "10.1634/theoncologist.12-10-1247",
+    "pmid": 17962618
    }
   }
  },
@@ -153,7 +224,7 @@
    "view": "face",
    "lod": 0,
    "title": "Um carretel de oito proteínas",
-   "text": "O {dna} se enrola em torno de um carretel de oito histonas, duas cópias de cada: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, ele circunda o carretel numa espiral levógira."
+   "text": "O {dna} se enrola em torno de um carretel de oito histonas, duas cópias de cada: {h3}, {h4}, {h2a} e {h2b}. Visto de frente, ele circunda o carretel numa espiral levógira. Carretel após carretel ao longo do seu comprimento, o DNA vira um colar de contas."
   },
   {
    "id": "two-coils",
@@ -167,7 +238,7 @@
    "view": "dyad-slice",
    "lod": 0,
    "title": "O que mantém tudo unido?",
-   "text": "Num corte pelo meio, o {dna} aparece cortado uma vez em cima e duas vezes embaixo, onde suas duas voltas ficam lado a lado em torno das histonas.",
+   "text": "Num corte pelo meio, o {dna} aparece cortado uma vez em cima e duas vezes embaixo, onde suas duas voltas ficam lado a lado em torno das histonas. Enrolado tão apertado, o DNA fica mais difícil de alcançar para as enzimas que leem os genes.",
    "predict": {
     "question": "O que prende o DNA ao carretel de histonas?",
     "options": [

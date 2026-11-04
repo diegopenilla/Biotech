@@ -9,14 +9,45 @@
  "id": "dna",
  "number": 50,
  "title": "Double hélice d’ADN",
- "subtitle": "Deux brins appariés qui stockent l’information génétique",
+ "subtitle": "Les instructions pour vous construire, copiées dans presque chacune de vos cellules",
  "types": [
   {
    "id": "nucleic-acid",
    "label": "Acide nucléique"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "L’ADN contient les instructions pour construire et faire fonctionner votre corps, écrites avec quatre lettres chimiques : A, T, G et C. Un jeu complet compte environ 3 milliards de lettres, et presque toutes les cellules de votre corps en portent deux jeux, un de chaque parent.",
+   "facts": [
+    "dna_human_genome"
+   ]
+  },
+  "points": [
+   {
+    "id": "copying",
+    "text": "Les deux brins se correspondent lettre à lettre : A s’apparie avec T, G avec C. En 1953, Watson et Crick ont remarqué que cet appariement suggère comment l’ADN est copié : chaque brin guide la construction d’un nouveau partenaire.",
+    "facts": [
+     "dna_copying_mechanism"
+    ]
+   },
+   {
+    "id": "new-changes",
+    "text": "La copie est précise, mais pas parfaite : entre parent et enfant, environ une lettre sur 80 millions change. Une étude de 1 548 Islandais a trouvé environ 70 changements nouveaux par personne, d’autant plus que le père est âgé.",
+    "facts": [
+     "dna_mutation_rate",
+     "dna_new_mutations"
+    ]
+   },
+   {
+    "id": "red-cells",
+    "text": "Toutes les cellules ne gardent pas de copie. En mûrissant, vos globules rouges expulsent leur noyau, ADN compris, ce qui laisse plus de place à l’hémoglobine, la protéine qui transporte l’oxygène.",
+    "facts": [
+     "dna_red_cells_no_nucleus"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Ce fragment d’ADN a donné le premier tour complet de la double hélice vu atome par atome, en 1980.",
   "fact": "dna_first_turn"
@@ -81,11 +112,51 @@
   }
  ],
  "facts": {
+  "dna_copying_mechanism": {
+   "statement": "Watson et Crick ont noté que l’appariement spécifique des bases de leur modèle (adénine avec thymine, guanine avec cytosine) suggère aussitôt un mécanisme possible de copie du matériel génétique.",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  },
   "dna_first_turn": {
    "statement": "Le dodécamère CGCGAATTCGCG a donné la première structure cristalline d’un tour complet d’ADN B, la forme de l’ADN dans les cellules (1980).",
    "source": {
     "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
     "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_human_genome": {
+   "statement": "La séquence complète d’un génome humain du consortium Telomere-to-Telomere, T2T-CHM13, compte 3,055 milliards de paires de bases.",
+   "source": {
+    "citation": "Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, Altemose N, Uralsky L, Gershman A, et al. (2022) The complete sequence of a human genome. Science 376:44–53.",
+    "doi": "10.1126/science.abj6987",
+    "pmid": 35357919
+   }
+  },
+  "dna_mutation_rate": {
+   "statement": "Le séquençage du génome entier de 78 trios islandais parents-enfant a donné un taux moyen de mutations nouvelles (de novo) de 1,20 × 10⁻⁸ par nucléotide et par génération, qui augmente d’environ deux mutations pour chaque année d’âge supplémentaire du père.",
+   "source": {
+    "citation": "Kong A, Frigge ML, Masson G, Besenbacher S, Sulem P, Magnusson G, Gudjonsson SA, Sigurdsson A, Jonasdottir A, Jonasdottir A, et al. (2012) Rate of de novo mutations and the importance of father's age to disease risk. Nature 488:471–475.",
+    "doi": "10.1038/nature11396",
+    "pmid": 22914163
+   }
+  },
+  "dna_new_mutations": {
+   "statement": "Le séquençage de 1 548 Islandais et de leurs parents a trouvé 108 778 mutations de novo, environ 70 par personne ; le nombre venant du père augmente de 1,51 par année d’âge, celui venant de la mère de 0,37.",
+   "source": {
+    "citation": "Jónsson H, Sulem P, Kehr B, Kristmundsdottir S, Zink F, Hjartarson E, Hardarson MT, Hjorleifsson KE, Eggertsson HP, Gudjonsson SA, et al. (2017) Parental influence on human germline de novo mutations in 1,548 trios from Iceland. Nature 549:519–522.",
+    "doi": "10.1038/nature24018",
+    "pmid": 28959963
+   }
+  },
+  "dna_red_cells_no_nucleus": {
+   "statement": "Chez les mammifères, les globules rouges en formation expulsent leur noyau (énucléation), ce qui permet d’avoir plus d’hémoglobine dans le sang et donne aux globules rouges leur forme biconcave et souple.",
+   "source": {
+    "citation": "Ji P, Murata-Hori M, Lodish HF (2011) Formation of mammalian erythrocytes: chromatin condensation and enucleation. Trends Cell Biol 21:409–415.",
+    "doi": "10.1016/j.tcb.2011.04.003",
+    "pmid": 21592797
    }
   },
   "dna_two_strands": {
@@ -121,7 +192,7 @@
    "view": "side",
    "lod": 0,
    "title": "Deux brins, une hélice",
-   "text": "Le {strand-1} et le {strand-2} s’enroulent autour du même axe en une double hélice droite et vont en sens opposés. Leurs squelettes sucre-phosphate forment l’extérieur ; les espaces entre eux sont le grand et le petit sillon, où les protéines peuvent lire la séquence."
+   "text": "Le {strand-1} et le {strand-2} s’enroulent autour du même axe en une double hélice droite et vont en sens opposés. Leurs squelettes sucre-phosphate forment l’extérieur ; les espaces entre eux sont le grand et le petit sillon, où les protéines peuvent lire la séquence sans ouvrir l’hélice."
   },
   {
    "id": "inside-the-helix",
@@ -138,7 +209,7 @@
      "Elles dépassent des sillons"
     ],
     "answer": 1,
-    "reveal": "Au centre. Chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin, A avec T et G avec C, grâce à des liaisons hydrogène. Les squelettes restent à l’extérieur et les paires empilées remplissent le cœur : l’ADN est une tige pleine, pas un tube creux.",
+    "reveal": "Au centre. Chaque base pointe vers l’intérieur et s’apparie à une base de l’autre brin, A avec T et G avec C, grâce à des liaisons hydrogène. Les squelettes restent à l’extérieur et les paires empilées remplissent le cœur : l’ADN est une tige pleine, pas un tube creux. Comme chaque base n’a qu’un seul partenaire possible, chacun des deux brins porte de quoi reconstruire l’autre.",
     "key": "ae3031c4be9f"
    }
   },
@@ -147,7 +218,7 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Un tour complet",
-   "text": "Vues dans l’axe, les douze paires de bases s’empilent en rosace. Chaque paire est tournée d’environ 36° par rapport à celle du dessous : une dizaine de paires font donc un tour complet, et ces douze en font un peu plus d’un."
+   "text": "Vues dans l’axe, les douze paires de bases s’empilent en rosace. Chaque paire est tournée d’environ 36° par rapport à celle du dessous : une dizaine de paires font donc un tour complet, et ces douze en font un peu plus d’un. Chaque paire est une lettre du code : un jeu de votre ADN fait ainsi environ 300 millions de tours comme celui-ci."
   }
  ]
 }

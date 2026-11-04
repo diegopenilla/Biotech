@@ -1,7 +1,31 @@
 id: ribosome
 title: "Ribosome"
-subtitle: "The machine that reads mRNA and builds proteins"
+subtitle: "The machine that reads mRNA and builds every protein in the cell"
+why:
+  lead:
+    text: >-
+      Every protein in your cells is built by ribosomes. A ribosome reads an
+      mRNA three letters at a time, checks that each tRNA brought in matches
+      the codon, and adds its amino acid to a growing chain, which then folds
+      into a protein.
+    facts: [ribosome_makes_proteins, ribosome_decoding]
+  points:
+    - id: antibiotics
+      text: >-
+        The ribosome is one of the main targets of antibiotics: many jam the
+        bacterial ribosome so that germs cannot make proteins. This model
+        carries one, {paromomycin}, at the site where codons are checked.
+      facts: [ribosome_antibiotic_target, ribosome_paromomycin]
+    - id: nobel
+      text: >-
+        Venkatraman Ramakrishnan, Thomas Steitz and Ada Yonath shared the 2009
+        Nobel Prize in Chemistry for working out the ribosome's structure and
+        how it works.
+      facts: [ribosome_nobel_2009]
 types: [molecular-machine, translation]
+wonder:
+  text: "The map behind this model is sharp enough to show thousands of water molecules and metal ions that help hold the ribosome together."
+  fact: ribosome_waters_ions
 habitat: "Cytoplasm · every living cell"
 related: [trna, rna-polymerase-ii, atp-synthase]
 
@@ -34,3 +58,26 @@ tour:
       The small subunit, built around {rrna-16s}, reads the {mrna}. The large
       subunit, built around {rrna-23s-5s}, joins amino acids delivered by
       {trnas}. Proteins such as {proteins-50s} sit mostly on the outside.
+      Reading and building both happen in the gap between the two subunits.
+  - id: in-the-gap
+    view: trna-slice
+    lod: 0
+    title: "Where codons meet amino acids"
+    text: >-
+      Sliced through the gap between the subunits, the cut crosses the
+      {trnas} where they sit side by side. One end of each pairs with the mRNA
+      in the small subunit; the other reaches into the large subunit, where
+      amino acids are joined. The antibiotic {paromomycin} sits nearby, where codons are
+      checked.
+    predict:
+      question: "In the large subunit, what joins each new amino acid onto the growing protein chain?"
+      options:
+        - "A protein enzyme"
+        - "The ribosome's RNA"
+        - "The tRNA, on its own"
+        - "The mRNA"
+      answer: 1
+      reveal: >-
+        The ribosome's RNA. Only rRNA reaches the spot where the new bond
+        forms; no ribosomal protein comes close enough to take part. So the
+        ribosome is a ribozyme: an enzyme made of RNA.

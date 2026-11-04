@@ -3,7 +3,34 @@
 
 id: nucleosome
 title: "Nucleosome"
-subtitle: "DNA wrapped around a spool of histone proteins"
+subtitle: "The spool that packs your DNA and helps decide which genes are read"
+why:
+  lead:
+    text: >-
+      Stretched end to end, the DNA in one of your cells would be nearly 2
+      metres long, yet it fits in a nucleus about 10 micrometres across. The
+      first step in packing it is the nucleosome: the DNA winds around a spool
+      of histone proteins, again and again, along its whole length.
+    facts: [nucleosome_two_metres, nucleosome_repeating_unit]
+  points:
+    - id: reading
+      text: >-
+        Packing comes at a price: DNA wound on a spool is hard to read. To
+        switch a gene on, cells loosen, slide or remove nucleosomes so that
+        RNA polymerase II can copy it.
+      facts: [nucleosome_chromatin_obstacle]
+    - id: tags
+      text: >-
+        Cells also put small chemical tags on the histone tails. Different
+        patterns of tags help keep a stretch of DNA open and active, or closed
+        and silent.
+      facts: [nucleosome_histone_code]
+    - id: medicine
+      text: >-
+        Some cancer drugs act on these tags. Vorinostat, approved in the
+        United States in 2006 for a lymphoma that affects the skin, blocks
+        enzymes that strip acetyl tags off histones.
+      facts: [nucleosome_vorinostat]
 types: [chromatin]
 habitat: "Cell nucleus · plants, animals and fungi"
 related: [dna, rna-polymerase-ii]
@@ -33,7 +60,8 @@ tour:
     text: >-
       The {dna} wraps around a spool of eight histones: two each of {h3},
       {h4}, {h2a} and {h2b}. Seen face on, it circles the spool in a
-      left-handed coil.
+      left-handed coil. Spool after spool along its length, the DNA becomes a
+      string of beads.
   - id: two-coils
     view: edge
     lod: 0
@@ -50,6 +78,8 @@ tour:
     text: >-
       Sliced through the middle, the {dna} is cut once at the top and twice
       at the bottom, where its two coils lie side by side around the histones.
+      Wrapped this tightly, the DNA is harder for gene-reading enzymes to
+      reach.
     predict:
       question: "What holds the DNA onto the histone spool?"
       options:

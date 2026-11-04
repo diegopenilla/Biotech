@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.copying.text",
+   "why.points.new-changes.text",
+   "why.points.red-cells.text",
    "wonder.text",
    "types.nucleic-acid.label",
    "variants.b-dna.label",
@@ -32,7 +36,12 @@
    "tour.inside-the-helix.predict.reveal",
    "tour.one-turn.title",
    "tour.one-turn.text",
+   "facts.dna_copying_mechanism.statement",
    "facts.dna_first_turn.statement",
+   "facts.dna_human_genome.statement",
+   "facts.dna_mutation_rate.statement",
+   "facts.dna_new_mutations.statement",
+   "facts.dna_red_cells_no_nucleus.statement",
    "facts.dna_two_strands.statement",
    "related.nucleosome.title",
    "related.rna-polymerase-ii.title"
@@ -41,14 +50,45 @@
  "id": "dna",
  "number": 50,
  "title": "⦃DÑÁ dóúblé hélíx~~~~~~~⦄",
- "subtitle": "⦃Ţwó páíŕéd šţŕáñdš ţháţ šţóŕé géñéţíç íñfóŕmáţíóñ~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé íñšţŕúçţíóñš fóŕ búíldíñg ýóú, çópíéd íñţó ñéáŕlý évéŕý çéll~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "nucleic-acid",
    "label": "⦃Ñúçléíç áçíd~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃DÑÁ hóldš ţhé íñšţŕúçţíóñš fóŕ búíldíñg áñd ŕúññíñg ýóúŕ bódý, wŕíţţéñ íñ fóúŕ çhémíçál léţţéŕš: Á, Ţ, G áñd Ç. Óñé šéţ óf ţhém íš ábóúţ 3 bíllíóñ léţţéŕš lóñg, áñd ñéáŕlý évéŕý çéll íñ ýóúŕ bódý çáŕŕíéš ţwó šéţš, óñé fŕóm éáçh páŕéñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "dna_human_genome"
+   ]
+  },
+  "points": [
+   {
+    "id": "copying",
+    "text": "⦃Ţhé ţwó šţŕáñdš máţçh léţţéŕ fóŕ léţţéŕ: Á páíŕš wíţh Ţ, G wíţh Ç. Íñ 1953 Wáţšóñ áñd Çŕíçk ñóţéd ţháţ ţhíš páíŕíñg šúggéšţš hów DÑÁ íš çópíéd: éáçh šţŕáñd gúídéš á ñéw páŕţñéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "dna_copying_mechanism"
+    ]
+   },
+   {
+    "id": "new-changes",
+    "text": "⦃Çópýíñg íš áççúŕáţé búţ ñóţ péŕféçţ: ábóúţ óñé léţţéŕ íñ 80 míllíóñ çháñgéš béţwééñ páŕéñţ áñd çhíld. Á šţúdý óf 1,548 Íçéláñdéŕš fóúñd ábóúţ 70 ñéw çháñgéš péŕ péŕšóñ, móŕé wíţh óldéŕ fáţhéŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "dna_mutation_rate",
+     "dna_new_mutations"
+    ]
+   },
+   {
+    "id": "red-cells",
+    "text": "⦃Ñóţ évéŕý çéll kéépš á çópý. Áš ýóúŕ ŕéd blóód çéllš máţúŕé, ţhéý púšh óúţ ţhéíŕ ñúçléúš, DÑÁ áñd áll, whíçh léávéš móŕé ŕóóm fóŕ hémóglóbíñ, ţhé pŕóţéíñ ţháţ çáŕŕíéš óxýgéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "dna_red_cells_no_nucleus"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš píéçé óf DÑÁ gávé ţhé fíŕšţ fúll ţúŕñ óf ţhé dóúblé hélíx évéŕ šééñ áţóm bý áţóm, íñ 1980.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "dna_first_turn"
@@ -113,11 +153,51 @@
   }
  ],
  "facts": {
+  "dna_copying_mechanism": {
+   "statement": "⦃Wáţšóñ áñd Çŕíçk ñóţéd ţháţ ţhé špéçífíç bášé páíŕíñg íñ ţhéíŕ módél (ádéñíñé wíţh ţhýmíñé, gúáñíñé wíţh çýţóšíñé) ímmédíáţélý šúggéšţš á póššíblé çópýíñg méçháñíšm fóŕ ţhé géñéţíç máţéŕíál.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  },
   "dna_first_turn": {
    "statement": "⦃Ţhé dódéçáméŕ ÇGÇGÁÁŢŢÇGÇG gávé ţhé fíŕšţ çŕýšţál šţŕúçţúŕé óf á çómpléţé ţúŕñ óf B-DÑÁ, ţhé fóŕm óf DÑÁ íñ çéllš (1980).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
     "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_human_genome": {
+   "statement": "⦃Ţhé Ţélóméŕé-ţó-Ţélóméŕé Çóñšóŕţíúm'š çómpléţé šéqúéñçé óf á húmáñ géñómé, Ţ2Ţ-ÇHM13, íš 3.055 bíllíóñ bášé páíŕš lóñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, Altemose N, Uralsky L, Gershman A, et al. (2022) The complete sequence of a human genome. Science 376:44–53.",
+    "doi": "10.1126/science.abj6987",
+    "pmid": 35357919
+   }
+  },
+  "dna_mutation_rate": {
+   "statement": "⦃Whólé-géñómé šéqúéñçíñg óf 78 Íçéláñdíç páŕéñţ–çhíld ţŕíóš gávé áñ ávéŕágé ŕáţé óf ñéw (dé ñóvó) múţáţíóñš óf 1.20 × 10⁻⁸ péŕ ñúçléóţídé péŕ géñéŕáţíóñ, ŕíšíñg bý ábóúţ ţwó múţáţíóñš fóŕ éáçh éxţŕá ýéáŕ óf ţhé fáţhéŕ'š ágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kong A, Frigge ML, Masson G, Besenbacher S, Sulem P, Magnusson G, Gudjonsson SA, Sigurdsson A, Jonasdottir A, Jonasdottir A, et al. (2012) Rate of de novo mutations and the importance of father's age to disease risk. Nature 488:471–475.",
+    "doi": "10.1038/nature11396",
+    "pmid": 22914163
+   }
+  },
+  "dna_new_mutations": {
+   "statement": "⦃Šéqúéñçíñg 1,548 Íçéláñdéŕš áñd ţhéíŕ páŕéñţš fóúñd 108,778 dé ñóvó múţáţíóñš, ábóúţ 70 péŕ péŕšóñ; ţhé ñúmbéŕ fŕóm fáţhéŕš ŕíšéš bý 1.51 péŕ ýéáŕ óf ágé, fŕóm móţhéŕš bý 0.37.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Jónsson H, Sulem P, Kehr B, Kristmundsdottir S, Zink F, Hjartarson E, Hardarson MT, Hjorleifsson KE, Eggertsson HP, Gudjonsson SA, et al. (2017) Parental influence on human germline de novo mutations in 1,548 trios from Iceland. Nature 549:519–522.",
+    "doi": "10.1038/nature24018",
+    "pmid": 28959963
+   }
+  },
+  "dna_red_cells_no_nucleus": {
+   "statement": "⦃Íñ mámmálš, dévélópíñg ŕéd blóód çéllš púšh óúţ ţhéíŕ ñúçléúš (éñúçléáţíóñ), whíçh állówš móŕé hémóglóbíñ íñ ţhé blóód áñd gívéš ŕéd çéllš ţhéíŕ fléxíblé bíçóñçávé šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ji P, Murata-Hori M, Lodish HF (2011) Formation of mammalian erythrocytes: chromatin condensation and enucleation. Trends Cell Biol 21:409–415.",
+    "doi": "10.1016/j.tcb.2011.04.003",
+    "pmid": 21592797
    }
   },
   "dna_two_strands": {
@@ -153,7 +233,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó šţŕáñdš, óñé hélíx~~~~~~~~~⦄",
-   "text": "⦃{strand-1} áñd {strand-2} wíñd áŕóúñd ţhé šámé áxíš íñ á ŕíghţ-háñdéd dóúblé hélíx, ŕúññíñg íñ óppóšíţé díŕéçţíóñš. Ţhéíŕ šúgáŕ–phóšpháţé báçkbóñéš fóŕm ţhé óúţšídé; ţhé gápš béţwééñ ţhém áŕé ţhé májóŕ áñd míñóŕ gŕóóvéš, whéŕé pŕóţéíñš çáñ ŕéád ţhé šéqúéñçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃{strand-1} áñd {strand-2} wíñd áŕóúñd ţhé šámé áxíš íñ á ŕíghţ-háñdéd dóúblé hélíx, ŕúññíñg íñ óppóšíţé díŕéçţíóñš. Ţhéíŕ šúgáŕ–phóšpháţé báçkbóñéš fóŕm ţhé óúţšídé; ţhé gápš béţwééñ ţhém áŕé ţhé májóŕ áñd míñóŕ gŕóóvéš, whéŕé pŕóţéíñš çáñ ŕéád ţhé šéqúéñçé wíţhóúţ úñzíppíñg ţhé hélíx.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "inside-the-helix",
@@ -170,7 +250,7 @@
      "⦃Šţíçkíñg óúţ óf ţhé gŕóóvéš~~~~~~~~~~~⦄"
     ],
     "answer": 1,
-    "reveal": "⦃Íñ ţhé míddlé. Éáçh bášé ŕéáçhéš íñwáŕd áñd páíŕš wíţh á bášé óñ ţhé óţhéŕ šţŕáñd, Á wíţh Ţ áñd G wíţh Ç, héld bý hýdŕógéñ bóñdš. Ţhé báçkbóñéš šţáý óúţšídé, áñd ţhé šţáçkéd páíŕš fíll ţhé çóŕé: DÑÁ íš á šólíd ŕód, ñóţ á hóllów ţúbé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "reveal": "⦃Íñ ţhé míddlé. Éáçh bášé ŕéáçhéš íñwáŕd áñd páíŕš wíţh á bášé óñ ţhé óţhéŕ šţŕáñd, Á wíţh Ţ áñd G wíţh Ç, héld bý hýdŕógéñ bóñdš. Ţhé báçkbóñéš šţáý óúţšídé, áñd ţhé šţáçkéd páíŕš fíll ţhé çóŕé: DÑÁ íš á šólíd ŕód, ñóţ á hóllów ţúbé. Béçáúšé éáçh bášé háš óñlý óñé páŕţñéŕ, éíţhéŕ šţŕáñd çáŕŕíéš wháţ íš ñéédéd ţó ŕébúíld ţhé óţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "key": "ae3031c4be9f"
    }
   },
@@ -179,7 +259,7 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "⦃Óñé fúll ţúŕñ~~~~~~⦄",
-   "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé. Éáçh páíŕ íš óñé léţţéŕ óf ţhé çódé, šó óñé šéţ óf ýóúŕ DÑÁ wíñdš ţhŕóúgh ábóúţ 300 míllíóñ šúçh ţúŕñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

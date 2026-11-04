@@ -9,14 +9,45 @@
  "id": "dna",
  "number": 50,
  "title": "Dupla hélice de DNA",
- "subtitle": "Duas fitas pareadas que guardam a informação genética",
+ "subtitle": "As instruções para construir você, copiadas em quase todas as suas células",
  "types": [
   {
    "id": "nucleic-acid",
    "label": "Ácido nucleico"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "O DNA guarda as instruções para construir e fazer funcionar o seu corpo, escritas com quatro letras químicas: A, T, G e C. Um conjunto completo tem cerca de 3 bilhões de letras, e quase todas as células do seu corpo carregam dois conjuntos, um de cada um dos pais.",
+   "facts": [
+    "dna_human_genome"
+   ]
+  },
+  "points": [
+   {
+    "id": "copying",
+    "text": "As duas fitas combinam letra por letra: A pareia com T, e G com C. Em 1953, Watson e Crick observaram que esse pareamento sugere como o DNA é copiado: cada fita guia a formação de uma nova parceira.",
+    "facts": [
+     "dna_copying_mechanism"
+    ]
+   },
+   {
+    "id": "new-changes",
+    "text": "A cópia é precisa, mas não perfeita: entre pais e filhos, muda cerca de uma letra a cada 80 milhões. Um estudo com 1.548 islandeses encontrou cerca de 70 mudanças novas por pessoa, mais quando o pai é mais velho.",
+    "facts": [
+     "dna_mutation_rate",
+     "dna_new_mutations"
+    ]
+   },
+   {
+    "id": "red-cells",
+    "text": "Nem toda célula guarda uma cópia. Ao amadurecer, as suas hemácias expulsam o núcleo, com DNA e tudo, o que deixa mais espaço para a hemoglobina, a proteína que transporta oxigênio.",
+    "facts": [
+     "dna_red_cells_no_nucleus"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este pedaço de DNA deu a primeira volta completa da dupla hélice vista átomo por átomo, em 1980.",
   "fact": "dna_first_turn"
@@ -81,11 +112,51 @@
   }
  ],
  "facts": {
+  "dna_copying_mechanism": {
+   "statement": "Watson e Crick observaram que o pareamento específico de bases do seu modelo (adenina com timina, guanina com citosina) sugere de imediato um possível mecanismo de cópia do material genético.",
+   "source": {
+    "citation": "Watson JD, Crick FHC (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature 171:737–738.",
+    "doi": "10.1038/171737a0",
+    "pmid": 13054692
+   }
+  },
   "dna_first_turn": {
    "statement": "O dodecâmero CGCGAATTCGCG deu a primeira estrutura cristalina de uma volta completa de DNA B, a forma do DNA nas células (1980).",
    "source": {
     "citation": "Wing R, Drew H, Takano T, Broka C, Tanaka S, Itakura K, Dickerson RE (1980) Crystal structure analysis of a complete turn of B-DNA. Nature 287:755–758.",
     "doi": "10.1038/287755a0"
+   }
+  },
+  "dna_human_genome": {
+   "statement": "A sequência completa de um genoma humano do consórcio Telomere-to-Telomere, T2T-CHM13, tem 3,055 bilhões de pares de bases.",
+   "source": {
+    "citation": "Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, Altemose N, Uralsky L, Gershman A, et al. (2022) The complete sequence of a human genome. Science 376:44–53.",
+    "doi": "10.1126/science.abj6987",
+    "pmid": 35357919
+   }
+  },
+  "dna_mutation_rate": {
+   "statement": "O sequenciamento do genoma completo de 78 trios islandeses de pais e filho deu uma taxa média de mutações novas (de novo) de 1,20 × 10⁻⁸ por nucleotídeo por geração, que sobe cerca de duas mutações a cada ano a mais na idade do pai.",
+   "source": {
+    "citation": "Kong A, Frigge ML, Masson G, Besenbacher S, Sulem P, Magnusson G, Gudjonsson SA, Sigurdsson A, Jonasdottir A, Jonasdottir A, et al. (2012) Rate of de novo mutations and the importance of father's age to disease risk. Nature 488:471–475.",
+    "doi": "10.1038/nature11396",
+    "pmid": 22914163
+   }
+  },
+  "dna_new_mutations": {
+   "statement": "O sequenciamento de 1.548 islandeses e seus pais encontrou 108.778 mutações de novo, cerca de 70 por pessoa; as vindas do pai aumentam 1,51 por ano de idade, e as da mãe, 0,37.",
+   "source": {
+    "citation": "Jónsson H, Sulem P, Kehr B, Kristmundsdottir S, Zink F, Hjartarson E, Hardarson MT, Hjorleifsson KE, Eggertsson HP, Gudjonsson SA, et al. (2017) Parental influence on human germline de novo mutations in 1,548 trios from Iceland. Nature 549:519–522.",
+    "doi": "10.1038/nature24018",
+    "pmid": 28959963
+   }
+  },
+  "dna_red_cells_no_nucleus": {
+   "statement": "Nos mamíferos, as hemácias em formação expulsam o núcleo (enucleação), o que permite mais hemoglobina no sangue e dá às hemácias sua forma bicôncava e flexível.",
+   "source": {
+    "citation": "Ji P, Murata-Hori M, Lodish HF (2011) Formation of mammalian erythrocytes: chromatin condensation and enucleation. Trends Cell Biol 21:409–415.",
+    "doi": "10.1016/j.tcb.2011.04.003",
+    "pmid": 21592797
    }
   },
   "dna_two_strands": {
@@ -121,7 +192,7 @@
    "view": "side",
    "lod": 0,
    "title": "Duas fitas, uma hélice",
-   "text": "A {strand-1} e a {strand-2} se enrolam em torno do mesmo eixo numa dupla hélice dextrógira e correm em sentidos opostos. Seus esqueletos de açúcar e fosfato formam o lado de fora; os espaços entre eles são os sulcos maior e menor, onde proteínas podem ler a sequência."
+   "text": "A {strand-1} e a {strand-2} se enrolam em torno do mesmo eixo numa dupla hélice dextrógira e correm em sentidos opostos. Seus esqueletos de açúcar e fosfato formam o lado de fora; os espaços entre eles são os sulcos maior e menor, onde proteínas podem ler a sequência sem abrir a hélice."
   },
   {
    "id": "inside-the-helix",
@@ -138,7 +209,7 @@
      "Saindo pelos sulcos"
     ],
     "answer": 1,
-    "reveal": "No meio. Cada base aponta para dentro e se pareia com uma base da outra fita, A com T e G com C, unidas por ligações de hidrogênio. Os esqueletos ficam do lado de fora e os pares empilhados preenchem o centro: o DNA é um bastão maciço, não um tubo oco.",
+    "reveal": "No meio. Cada base aponta para dentro e se pareia com uma base da outra fita, A com T e G com C, unidas por ligações de hidrogênio. Os esqueletos ficam do lado de fora e os pares empilhados preenchem o centro: o DNA é um bastão maciço, não um tubo oco. Como cada base tem um só parceiro possível, qualquer uma das fitas carrega o necessário para reconstruir a outra.",
     "key": "ae3031c4be9f"
    }
   },
@@ -147,7 +218,7 @@
    "view": "down-the-axis",
    "lod": 0,
    "title": "Uma volta completa",
-   "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma."
+   "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma. Cada par é uma letra do código, então um conjunto do seu DNA dá cerca de 300 milhões de voltas como esta."
   }
  ]
 }

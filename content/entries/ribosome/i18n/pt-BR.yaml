@@ -1,5 +1,5 @@
 title: Ribossomo
-subtitle: A máquina que lê o RNAm e produz proteínas
+subtitle: A máquina que lê o RNAm e fabrica todas as proteínas da célula
 habitat: Citoplasma · todas as células vivas
 variants:
   ecoli:
@@ -40,4 +40,25 @@ stats:
 tour:
   two-subunits:
     title: Duas subunidades, principalmente RNA
-    text: A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora.
+    text: A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora. A leitura e a construção acontecem no espaço entre as duas subunidades.
+  in-the-gap:
+    title: Onde códons encontram aminoácidos
+    text: Num corte pelo espaço entre as subunidades, o plano atravessa os {trnas}, que ficam lado a lado. Uma ponta de cada um pareia com o RNAm na subunidade menor; a outra chega à subunidade maior, onde os aminoácidos são unidos. O antibiótico {paromomycin} fica perto, onde os códons são conferidos.
+    predict:
+      question: Na subunidade maior, o que une cada aminoácido novo à cadeia de proteína que cresce?
+      options:
+      - Uma enzima feita de proteína
+      - O RNA do ribossomo
+      - O RNAt, sozinho
+      - O RNAm
+      reveal: 'O RNA do ribossomo. Só o RNAr chega ao ponto onde a nova ligação se forma; nenhuma proteína ribossômica chega perto o bastante para participar. Por isso o ribossomo é uma ribozima: uma enzima feita de RNA.'
+why:
+  lead:
+    text: Todas as proteínas das suas células são fabricadas por ribossomos. Um ribossomo lê um RNAm de três em três letras, confere se cada RNAt que chega combina com o códon e acrescenta o seu aminoácido a uma cadeia que cresce e depois se dobra numa proteína.
+  points:
+    antibiotics:
+      text: 'O ribossomo é um dos principais alvos dos antibióticos: muitos travam o ribossomo bacteriano para que os germes não consigam fazer proteínas. Este modelo traz um deles, a {paromomycin}, no sítio onde os códons são conferidos.'
+    nobel:
+      text: Venkatraman Ramakrishnan, Thomas Steitz e Ada Yonath dividiram o Prêmio Nobel de Química de 2009 por desvendar a estrutura do ribossomo e como ele funciona.
+wonder:
+  text: O mapa por trás deste modelo é tão nítido que mostra milhares de moléculas de água e íons metálicos que ajudam a manter o ribossomo unido.

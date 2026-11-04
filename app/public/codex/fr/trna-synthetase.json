@@ -9,7 +9,7 @@
  "id": "trna-synthetase",
  "number": 59,
  "title": "Aminoacyl-ARNt synthétase",
- "subtitle": "L’enzyme qui charge chaque ARNt avec son acide aminé",
+ "subtitle": "L’enzyme qui applique le code génétique en chargeant chaque ARNt de son acide aminé",
  "types": [
   {
    "id": "translation",
@@ -20,7 +20,39 @@
    "label": "Acide nucléique"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Un ARNt s’apparie à un codon, mais il ne peut pas charger lui-même son acide aminé. Cette correspondance est assurée par des enzymes, les aminoacyl-ARNt synthétases : chacune reconnaît ses propres ARNt et y attache le bon acide aminé. Le ribosome fait confiance à ce qu’on lui apporte : c’est donc ici que le code génétique est vraiment appliqué.",
+   "facts": [
+    "trna_synthetase_matching",
+    "trna_synthetase_ribosome_trusts"
+   ]
+  },
+  "points": [
+   {
+    "id": "proofreading",
+    "text": "Certains acides aminés se ressemblent beaucoup. La synthétase de l’isoleucine prend parfois par erreur la valine, très proche, puis la détruit au lieu de la charger : c’est une étape de relecture.",
+    "facts": [
+     "trna_synthetase_proofreading",
+     "trna_synthetase_matching"
+    ]
+   },
+   {
+    "id": "when-it-fails",
+    "text": "Quand la relecture échoue, cela se voit. Des souris dont la synthétase de l’alanine relit mal mettent de mauvais acides aminés dans leurs protéines ; des protéines mal repliées s’accumulent dans leurs cellules cérébrales, ces cellules meurent et les souris marchent de travers.",
+    "facts": [
+     "trna_synthetase_sticky_mice"
+    ]
+   },
+   {
+    "id": "antibiotic",
+    "text": "La mupirocine, un antibiotique appliqué sur la peau et dans le nez, bloque la synthétase bactérienne de l’isoleucine : les bactéries cessent alors de fabriquer des protéines.",
+    "facts": [
+     "trna_synthetase_mupirocin"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Les cristaux de cette enzyme et de son ARNt fonctionnent encore : plongés dans de la glutamine, ils coupent de l’ATP.",
   "fact": "glnrs_crystals_work"
@@ -124,6 +156,46 @@
     "doi": "10.1021/bi00085a006",
     "pmid": 8364025
    }
+  },
+  "trna_synthetase_matching": {
+   "statement": "Les aminoacyl-ARNt synthétases associent chaque acide aminé aux ARNt qui portent l’anticodon correspondant, en l’y attachant directement ; dans plusieurs cas, une relecture et une correction sont aussi indispensables. Cette étape détermine la façon dont le code génétique est interprété.",
+   "source": {
+    "citation": "Ibba M, Söll D (2000) Aminoacyl-tRNA synthesis. Annu Rev Biochem 69:617–650.",
+    "doi": "10.1146/annurev.biochem.69.1.617",
+    "pmid": 10966471
+   }
+  },
+  "trna_synthetase_mupirocin": {
+   "statement": "La mupirocine (acide pseudomonique) inhibe la synthèse des protéines bactériennes en se fixant à l’isoleucyl-ARNt synthétase ; on la prescrit contre les infections cutanées à Staphylococcus aureus et pour éliminer le SARM du nez.",
+   "source": {
+    "citation": "Khoshnood S, Heidary M, Asadi A, Soleimani S, Motahar M, Savari M, Saki M, Abdi M (2019) A review on mechanism of action, resistance, synergism, and clinical implications of mupirocin against Staphylococcus aureus. Biomed Pharmacother 109:1809–1818.",
+    "doi": "10.1016/j.biopha.2018.10.131",
+    "pmid": 30551435
+   }
+  },
+  "trna_synthetase_proofreading": {
+   "statement": "L’isoleucyl-ARNt synthétase d’E. coli active aussi la valine, mais lorsqu’on ajoute son ARNt, le valyl-adénylate fixé est détruit (hydrolysé) au lieu d’être transféré.",
+   "source": {
+    "citation": "Baldwin AN, Berg P (1966) Transfer ribonucleic acid-induced hydrolysis of valyladenylate bound to isoleucyl ribonucleic acid synthetase. J Biol Chem 241:839–845.",
+    "doi": "10.1016/S0021-9258(18)96841-9",
+    "pmid": 5324173
+   }
+  },
+  "trna_synthetase_ribosome_trusts": {
+   "statement": "De la cystéine fixée à son ARNt a été transformée chimiquement en alanine ; le système de synthèse des protéines a alors placé de l’alanine là où devait se trouver la cystéine, ce qui a montré que le codon est lu par l’ARNt, et non par l’acide aminé qu’il porte.",
+   "source": {
+    "citation": "Chapeville F, Lipmann F, von Ehrenstein G, Weisblum B, Ray WJ Jr, Benzer S (1962) On the role of soluble ribonucleic acid in coding for amino acids. Proc Natl Acad Sci USA 48:1086–1092.",
+    "doi": "10.1073/pnas.48.6.1086",
+    "pmid": 13878159
+   }
+  },
+  "trna_synthetase_sticky_mice": {
+   "statement": "La mutation « sticky » de la souris affaiblit le domaine de relecture (correction) de l’alanyl-ARNt synthétase ; les faibles quantités d’ARNt mal chargés qui en résultent font s’accumuler des protéines mal repliées dans les neurones, avec une perte de cellules de Purkinje du cervelet et une ataxie.",
+   "source": {
+    "citation": "Lee JW, Beebe K, Nangle LA, Jang J, Longo-Guess CM, Cook SA, Davisson MT, Sundberg JP, Schimmel P, Ackerman SL (2006) Editing-defective tRNA synthetase causes protein misfolding and neurodegeneration. Nature 443:50–55.",
+    "doi": "10.1038/nature05096",
+    "pmid": 16906134
+   }
   }
  },
  "default_view": "front",
@@ -147,7 +219,7 @@
    "view": "front",
    "lod": 0,
    "title": "Une enzyme le long du L",
-   "text": "Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm."
+   "text": "Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm. En tenant les deux bouts, elle peut vérifier qu’elle a le bon ARNt avant de le charger."
   },
   {
    "id": "reading-the-anticodon",

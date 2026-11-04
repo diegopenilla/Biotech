@@ -9,7 +9,7 @@
  "id": "ribosome",
  "number": 60,
  "title": "Ribosom",
- "subtitle": "Die Maschine, die die mRNA liest und Proteine baut",
+ "subtitle": "Die Maschine, die mRNA liest und jedes Protein der Zelle baut",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,8 +20,36 @@
    "label": "Translation"
   }
  ],
- "why": null,
- "wonder": null,
+ "why": {
+  "lead": {
+   "text": "Jedes Protein in deinen Zellen wird von Ribosomen gebaut. Ein Ribosom liest eine mRNA in Dreierschritten, prüft, ob jede ankommende tRNA zum Codon passt, und hängt ihre Aminosäure an eine wachsende Kette, die sich dann zu einem Protein faltet.",
+   "facts": [
+    "ribosome_makes_proteins",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "antibiotics",
+    "text": "Das Ribosom ist eines der Hauptziele von Antibiotika: Viele blockieren das bakterielle Ribosom, sodass Keime keine Proteine mehr bauen können. Dieses Modell trägt eines davon, das {paromomycin}, an der Stelle, an der Codons geprüft werden.",
+    "facts": [
+     "ribosome_antibiotic_target",
+     "ribosome_paromomycin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Venkatraman Ramakrishnan, Thomas Steitz und Ada Yonath teilten sich den Nobelpreis für Chemie 2009 dafür, dass sie den Bau des Ribosoms und seine Arbeitsweise aufklärten.",
+    "facts": [
+     "ribosome_nobel_2009"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Die Karte hinter diesem Modell ist so scharf, dass sie Tausende Wassermoleküle und Metallionen zeigt, die das Ribosom zusammenhalten helfen.",
+  "fact": "ribosome_waters_ions"
+ },
  "habitat": "Cytoplasma · jede lebende Zelle",
  "zoom_trail": [],
  "related": [
@@ -157,7 +185,55 @@
    "measure": "trna_count"
   }
  ],
- "facts": {},
+ "facts": {
+  "ribosome_antibiotic_target": {
+   "statement": "Das Ribosom ist eines der wichtigsten Angriffsziele von Antibiotika in der Bakterienzelle; viele natürliche und halbsynthetische Antibiotika blockieren die bakterielle Proteinsynthese, indem sie daran binden.",
+   "source": {
+    "citation": "Wilson DN (2014) Ribosome-targeting antibiotics and mechanisms of bacterial resistance. Nat Rev Microbiol 12:35–48.",
+    "doi": "10.1038/nrmicro3155",
+    "pmid": 24336183
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "Die kleine Untereinheit (30S) weist Aminoacyl-tRNAs zurück, die nicht zum Codon der mRNA passen (Decodierung), und schiebt zusammen mit der großen Untereinheit tRNAs und mRNA um genau ein Codon weiter.",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "ribosome_makes_proteins": {
+   "statement": "In Zellen werden Proteine von Ribosomen hergestellt. Diese Kryo-EM-Struktur des 70S-Ribosoms von E. coli mit 2,0 Å Auflösung zeigt seine tRNAs in der A- und P-Stelle, die mRNA und das Antibiotikum Paromomycin.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_nobel_2009": {
+   "statement": "Der Nobelpreis für Chemie 2009 ging gemeinsam an Venkatraman Ramakrishnan, Thomas A. Steitz und Ada E. Yonath für Studien zu Struktur und Funktion des Ribosoms.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2009. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2009/summary/"
+   }
+  },
+  "ribosome_paromomycin": {
+   "statement": "Paromomycin, ein Antibiotikum gegen Infektionen mit Parasiten, bindet das Ribosom von E. coli nahe der Stelle, an der der genetische Code abgelesen wird.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_waters_ions": {
+   "statement": "Die 2,0-Å-Karte des Ribosoms von E. coli zeigt Tausende Wassermoleküle und Metallionen, die helfen, das Ribosom zusammenzuhalten.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  }
+ },
  "default_view": "side",
  "views": [
   {
@@ -175,7 +251,26 @@
    "view": "side",
    "lod": 0,
    "title": "Zwei Untereinheiten, überwiegend RNA",
-   "text": "Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen."
+   "text": "Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen. Lesen und Bauen geschehen beide in der Lücke zwischen den beiden Untereinheiten."
+  },
+  {
+   "id": "in-the-gap",
+   "view": "trna-slice",
+   "lod": 0,
+   "title": "Wo Codons auf Aminosäuren treffen",
+   "text": "Durch die Lücke zwischen den Untereinheiten geschnitten, kreuzt die Schnittebene die {trnas}, die nebeneinander sitzen. Ein Ende jeder tRNA paart sich in der kleinen Untereinheit mit der mRNA; das andere reicht in die große Untereinheit, wo die Aminosäuren verknüpft werden. Das Antibiotikum {paromomycin} sitzt gleich daneben, wo Codons geprüft werden.",
+   "predict": {
+    "question": "Was hängt in der großen Untereinheit jede neue Aminosäure an die wachsende Proteinkette?",
+    "options": [
+     "Ein Enzym aus Protein",
+     "Die RNA des Ribosoms",
+     "Die tRNA ganz allein",
+     "Die mRNA"
+    ],
+    "answer": 1,
+    "reveal": "Die RNA des Ribosoms. Nur rRNA reicht an die Stelle, an der die neue Bindung entsteht; kein ribosomales Protein kommt nah genug heran, um mitzuwirken. Das Ribosom ist also ein Ribozym: ein Enzym aus RNA.",
+    "key": "d8f8c26146fb"
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 title: Ribosome
-subtitle: La machine qui lit l’ARNm et fabrique les protéines
+subtitle: La machine qui lit l’ARNm et fabrique toutes les protéines de la cellule
 habitat: Cytoplasme · toutes les cellules vivantes
 variants:
   ecoli:
@@ -40,4 +40,25 @@ stats:
 tour:
   two-subunits:
     title: Deux sous-unités, surtout de l’ARN
-    text: La petite sous-unité, bâtie autour de l’{rrna-16s}, lit l’{mrna}. La grande sous-unité, bâtie autour de l’{rrna-23s-5s}, assemble les acides aminés apportés par les {trnas}. Les protéines, comme {proteins-50s|celles de la grande sous-unité}, se trouvent surtout à l’extérieur.
+    text: La petite sous-unité, bâtie autour de l’{rrna-16s}, lit l’{mrna}. La grande sous-unité, bâtie autour de l’{rrna-23s-5s}, assemble les acides aminés apportés par les {trnas}. Les protéines, comme {proteins-50s|celles de la grande sous-unité}, se trouvent surtout à l’extérieur. La lecture et la construction se font toutes deux dans l’espace entre les deux sous-unités.
+  in-the-gap:
+    title: Là où les codons rencontrent les acides aminés
+    text: Coupé dans l’espace entre les sous-unités, le plan traverse les {trnas}, placés côte à côte. Un bout de chacun s’apparie à l’ARNm dans la petite sous-unité ; l’autre atteint la grande sous-unité, où les acides aminés sont reliés. L’antibiotique {paromomycin} est tout près, là où les codons sont vérifiés.
+    predict:
+      question: Dans la grande sous-unité, qu’est-ce qui relie chaque nouvel acide aminé à la chaîne protéique qui s’allonge ?
+      options:
+      - Une enzyme faite de protéine
+      - L’ARN du ribosome
+      - L’ARNt, tout seul
+      - L’ARNm
+      reveal: 'L’ARN du ribosome. Seul l’ARNr atteint l’endroit où la nouvelle liaison se forme ; aucune protéine ribosomique n’est assez proche pour y participer. Le ribosome est donc un ribozyme : une enzyme faite d’ARN.'
+why:
+  lead:
+    text: Toutes les protéines de vos cellules sont fabriquées par des ribosomes. Un ribosome lit un ARNm trois lettres à la fois, vérifie que chaque ARNt apporté correspond au codon et ajoute son acide aminé à une chaîne qui s’allonge, puis se replie en protéine.
+  points:
+    antibiotics:
+      text: 'Le ribosome est l’une des principales cibles des antibiotiques : beaucoup bloquent le ribosome bactérien pour que les microbes ne puissent plus fabriquer de protéines. Ce modèle en porte un, la {paromomycin}, au site où les codons sont vérifiés.'
+    nobel:
+      text: Venkatraman Ramakrishnan, Thomas Steitz et Ada Yonath ont partagé le prix Nobel de chimie 2009 pour avoir élucidé la structure du ribosome et son fonctionnement.
+wonder:
+  text: La carte derrière ce modèle est assez nette pour montrer des milliers de molécules d’eau et d’ions métalliques qui aident à maintenir le ribosome assemblé.

@@ -9,7 +9,7 @@
  "id": "ribosome",
  "number": 60,
  "title": "Ribossomo",
- "subtitle": "A máquina que lê o RNAm e produz proteínas",
+ "subtitle": "A máquina que lê o RNAm e fabrica todas as proteínas da célula",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,8 +20,36 @@
    "label": "Tradução"
   }
  ],
- "why": null,
- "wonder": null,
+ "why": {
+  "lead": {
+   "text": "Todas as proteínas das suas células são fabricadas por ribossomos. Um ribossomo lê um RNAm de três em três letras, confere se cada RNAt que chega combina com o códon e acrescenta o seu aminoácido a uma cadeia que cresce e depois se dobra numa proteína.",
+   "facts": [
+    "ribosome_makes_proteins",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "antibiotics",
+    "text": "O ribossomo é um dos principais alvos dos antibióticos: muitos travam o ribossomo bacteriano para que os germes não consigam fazer proteínas. Este modelo traz um deles, a {paromomycin}, no sítio onde os códons são conferidos.",
+    "facts": [
+     "ribosome_antibiotic_target",
+     "ribosome_paromomycin"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Venkatraman Ramakrishnan, Thomas Steitz e Ada Yonath dividiram o Prêmio Nobel de Química de 2009 por desvendar a estrutura do ribossomo e como ele funciona.",
+    "facts": [
+     "ribosome_nobel_2009"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "O mapa por trás deste modelo é tão nítido que mostra milhares de moléculas de água e íons metálicos que ajudam a manter o ribossomo unido.",
+  "fact": "ribosome_waters_ions"
+ },
  "habitat": "Citoplasma · todas as células vivas",
  "zoom_trail": [],
  "related": [
@@ -157,7 +185,55 @@
    "measure": "trna_count"
   }
  ],
- "facts": {},
+ "facts": {
+  "ribosome_antibiotic_target": {
+   "statement": "O ribossomo é um dos principais alvos de antibióticos na célula bacteriana; muitos antibióticos naturais e semissintéticos bloqueiam a síntese de proteínas bacteriana ao se ligarem a ele.",
+   "source": {
+    "citation": "Wilson DN (2014) Ribosome-targeting antibiotics and mechanisms of bacterial resistance. Nat Rev Microbiol 12:35–48.",
+    "doi": "10.1038/nrmicro3155",
+    "pmid": 24336183
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "A subunidade menor (30S) rejeita os aminoacil-RNAt que não combinam com o códon do RNAm (decodificação) e, junto com a subunidade maior, faz os RNAt e o RNAm avançarem exatamente um códon por vez.",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "ribosome_makes_proteins": {
+   "statement": "Dentro das células, as proteínas são feitas pelos ribossomos. Esta estrutura de crio-ME a 2,0 Å do ribossomo 70S de E. coli mostra seus RNAt dos sítios A e P, o RNAm e o antibiótico paromomicina.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_nobel_2009": {
+   "statement": "O Prêmio Nobel de Química de 2009 foi concedido conjuntamente a Venkatraman Ramakrishnan, Thomas A. Steitz e Ada E. Yonath por estudos da estrutura e da função do ribossomo.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2009. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2009/summary/"
+   }
+  },
+  "ribosome_paromomycin": {
+   "statement": "A paromomicina, um antibiótico usado contra infecções por parasitas, liga-se ao ribossomo de E. coli perto do sítio onde o código genético é lido.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  },
+  "ribosome_waters_ions": {
+   "statement": "O mapa a 2,0 Å do ribossomo de E. coli revela milhares de moléculas de água e íons metálicos que ajudam a manter o ribossomo unido.",
+   "source": {
+    "citation": "Watson ZL, Ward FR, Méheust R, Ad O, Schepartz A, Banfield JF, Cate JHD (2020) Structure of the bacterial ribosome at 2 Å resolution. eLife 9:e60482.",
+    "doi": "10.7554/eLife.60482",
+    "pmid": 32924932
+   }
+  }
+ },
  "default_view": "side",
  "views": [
   {
@@ -175,7 +251,26 @@
    "view": "side",
    "lod": 0,
    "title": "Duas subunidades, principalmente RNA",
-   "text": "A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora."
+   "text": "A subunidade menor, construída em torno do {rrna-16s}, lê o {mrna}. A subunidade maior, construída em torno do {rrna-23s-5s}, une os aminoácidos trazidos pelos {trnas}. As proteínas, como {proteins-50s|as da subunidade maior}, ficam principalmente do lado de fora. A leitura e a construção acontecem no espaço entre as duas subunidades."
+  },
+  {
+   "id": "in-the-gap",
+   "view": "trna-slice",
+   "lod": 0,
+   "title": "Onde códons encontram aminoácidos",
+   "text": "Num corte pelo espaço entre as subunidades, o plano atravessa os {trnas}, que ficam lado a lado. Uma ponta de cada um pareia com o RNAm na subunidade menor; a outra chega à subunidade maior, onde os aminoácidos são unidos. O antibiótico {paromomycin} fica perto, onde os códons são conferidos.",
+   "predict": {
+    "question": "Na subunidade maior, o que une cada aminoácido novo à cadeia de proteína que cresce?",
+    "options": [
+     "Uma enzima feita de proteína",
+     "O RNA do ribossomo",
+     "O RNAt, sozinho",
+     "O RNAm"
+    ],
+    "answer": 1,
+    "reveal": "O RNA do ribossomo. Só o RNAr chega ao ponto onde a nova ligação se forma; nenhuma proteína ribossômica chega perto o bastante para participar. Por isso o ribossomo é uma ribozima: uma enzima feita de RNA.",
+    "key": "d8f8c26146fb"
+   }
   }
  ]
 }

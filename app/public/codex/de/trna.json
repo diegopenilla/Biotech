@@ -9,7 +9,7 @@
  "id": "trna",
  "number": 58,
  "title": "Transfer-RNA",
- "subtitle": "Der Adapter, der jedem Codon seine Aminosäure zuordnet",
+ "subtitle": "Der Adapter, der den genetischen Code liest, ein Codon nach dem anderen",
  "types": [
   {
    "id": "nucleic-acid",
@@ -20,7 +20,31 @@
    "label": "Translation"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Gene sind in Buchstaben geschrieben, die in Dreiergruppen gelesen werden; Proteine sind Ketten aus Aminosäuren. Ein Codon aus drei Buchstaben sieht einer Aminosäure überhaupt nicht ähnlich, also brauchen Zellen einen Adapter: die Transfer-RNA. Jede tRNA trägt an einem Ende eine Aminosäure und am anderen drei Buchstaben, die sich mit dem passenden Codon paaren.",
+   "facts": [
+    "trna_adapter",
+    "trna_wobble"
+   ]
+  },
+  "points": [
+   {
+    "id": "wobble",
+    "text": "Es gibt 61 Codons für 20 Aminosäuren, aber Zellen haben weniger Sorten von tRNA. 1966 schlug Crick eine Erklärung vor: Der dritte Buchstabe kann locker paaren, sodass eine tRNA mehr als ein Codon liest.",
+    "facts": [
+     "trna_wobble"
+    ]
+   },
+   {
+    "id": "disease",
+    "text": "Ein einziger veränderter Buchstabe in einer tRNA kann krank machen. Die meisten Menschen mit MELAS, das Gehirn und Muskeln schädigt, tragen einen Austausch von A zu G in der {d-arm|D-Schleife} einer mitochondrialen tRNA für Leucin.",
+    "facts": [
+     "trna_melas"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Genau diese tRNA aus Hefe war 1974 die erste RNA, deren 3D-Form Atom für Atom aufgeklärt wurde.",
   "fact": "trna_first_rna_structure"
@@ -139,11 +163,35 @@
   }
  ],
  "facts": {
+  "trna_adapter": {
+   "statement": "Hoagland, Zamecnik und Kollegen fanden heraus, dass Aminosäuren zuerst an eine kleine, lösliche RNA (heute Transfer-RNA genannt) gebunden werden, die sie dann an die Proteinsynthese weitergibt.",
+   "source": {
+    "citation": "Hoagland MB, Stephenson ML, Scott JF, Hecht LI, Zamecnik PC (1958) A soluble ribonucleic acid intermediate in protein synthesis. J Biol Chem 231:241–257.",
+    "doi": "10.1016/S0021-9258(19)77302-5",
+    "pmid": 13538965
+   }
+  },
   "trna_first_rna_structure": {
    "statement": "Die Phenylalanin-tRNA der Hefe war die erste RNA, deren dreidimensionale Struktur atomgenau bestimmt wurde (1974): ein L-förmiges Molekül.",
    "source": {
     "citation": "Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A (1974) Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. Science 185:435–440.",
     "doi": "10.1126/science.185.4149.435"
+   }
+  },
+  "trna_melas": {
+   "statement": "Ein Austausch von A zu G an Position 3243 der mitochondrialen DNA, in der Dihydrouridin-Schleife (D-Schleife) der tRNA für Leucin (UUR), fand sich bei 26 von 31 Patienten mit MELAS, einer mitochondrialen Erkrankung von Gehirn und Muskel, und bei keiner der 50 Kontrollpersonen.",
+   "source": {
+    "citation": "Goto Y, Nonaka I, Horai S (1990) A mutation in the tRNALeu(UUR) gene associated with the MELAS subgroup of mitochondrial encephalomyopathies. Nature 348:651–653.",
+    "doi": "10.1038/348651a0",
+    "pmid": 2102678
+   }
+  },
+  "trna_wobble": {
+   "statement": "Der genetische Code hat 61 Codons aus drei Buchstaben für 20 Aminosäuren. 1966 schlug Crick vor, dass die begrenzte Zahl an tRNAs der Zelle ihn liest, indem jede mehr als ein Codon erkennt, mit lockerer Paarung („Wobble“) am dritten Basenpaar.",
+   "source": {
+    "citation": "Agris PF, Vendeix FAP, Graham WD (2007) tRNA's wobble decoding of the genome: 40 years of modification. J Mol Biol 366:1–13.",
+    "doi": "10.1016/j.jmb.2006.11.046",
+    "pmid": 17187822
    }
   }
  },
@@ -174,7 +222,7 @@
      "Ein geschlossener Ring"
     ],
     "answer": 1,
-    "reveal": "Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander.",
+    "reveal": "Ein L. Das Kleeblatt ist eine Karte, welche Basen sich paaren. In 3D stapelt sich der Akzeptorstamm auf den T-Arm und bildet einen Balken des L, der D-Arm stapelt sich auf den Anticodonarm und bildet den anderen, und D- und T-Schleife greifen in der Ecke ineinander. Erst das L hält die beiden arbeitenden Enden weit auseinander.",
     "key": "c0856ae224d1"
    }
   },
@@ -190,7 +238,7 @@
    "view": "down-the-top-arm",
    "lod": 0,
    "title": "Eine lange Helix",
-   "text": "Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}."
+   "text": "Vom {cca-end} aus entlang des oberen Balkens gesehen: Der {acceptor-stem} und der {t-arm} stapeln sich Ende an Ende zu einer durchgehenden Doppelhelix, darunter hängt der {anticodon-arm}. Dieser steife Balken hält die Aminosäure in festem Abstand zum Anticodon."
   }
  ]
 }

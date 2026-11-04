@@ -1,5 +1,5 @@
 title: Ribosom
-subtitle: Die Maschine, die die mRNA liest und Proteine baut
+subtitle: Die Maschine, die mRNA liest und jedes Protein der Zelle baut
 habitat: Cytoplasma · jede lebende Zelle
 variants:
   ecoli:
@@ -40,4 +40,25 @@ stats:
 tour:
   two-subunits:
     title: Zwei Untereinheiten, überwiegend RNA
-    text: Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen.
+    text: Die kleine Untereinheit, um die {rrna-16s} herum gebaut, liest die {mrna}. Die große Untereinheit, um die {rrna-23s-5s} herum gebaut, verknüpft die Aminosäuren, die die {trnas} anliefern. Proteine wie {proteins-50s|die der großen Untereinheit} sitzen überwiegend außen. Lesen und Bauen geschehen beide in der Lücke zwischen den beiden Untereinheiten.
+  in-the-gap:
+    title: Wo Codons auf Aminosäuren treffen
+    text: Durch die Lücke zwischen den Untereinheiten geschnitten, kreuzt die Schnittebene die {trnas}, die nebeneinander sitzen. Ein Ende jeder tRNA paart sich in der kleinen Untereinheit mit der mRNA; das andere reicht in die große Untereinheit, wo die Aminosäuren verknüpft werden. Das Antibiotikum {paromomycin} sitzt gleich daneben, wo Codons geprüft werden.
+    predict:
+      question: Was hängt in der großen Untereinheit jede neue Aminosäure an die wachsende Proteinkette?
+      options:
+      - Ein Enzym aus Protein
+      - Die RNA des Ribosoms
+      - Die tRNA ganz allein
+      - Die mRNA
+      reveal: 'Die RNA des Ribosoms. Nur rRNA reicht an die Stelle, an der die neue Bindung entsteht; kein ribosomales Protein kommt nah genug heran, um mitzuwirken. Das Ribosom ist also ein Ribozym: ein Enzym aus RNA.'
+why:
+  lead:
+    text: Jedes Protein in deinen Zellen wird von Ribosomen gebaut. Ein Ribosom liest eine mRNA in Dreierschritten, prüft, ob jede ankommende tRNA zum Codon passt, und hängt ihre Aminosäure an eine wachsende Kette, die sich dann zu einem Protein faltet.
+  points:
+    antibiotics:
+      text: 'Das Ribosom ist eines der Hauptziele von Antibiotika: Viele blockieren das bakterielle Ribosom, sodass Keime keine Proteine mehr bauen können. Dieses Modell trägt eines davon, das {paromomycin}, an der Stelle, an der Codons geprüft werden.'
+    nobel:
+      text: Venkatraman Ramakrishnan, Thomas Steitz und Ada Yonath teilten sich den Nobelpreis für Chemie 2009 dafür, dass sie den Bau des Ribosoms und seine Arbeitsweise aufklärten.
+wonder:
+  text: Die Karte hinter diesem Modell ist so scharf, dass sie Tausende Wassermoleküle und Metallionen zeigt, die das Ribosom zusammenhalten helfen.

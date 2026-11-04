@@ -9,14 +9,45 @@
  "id": "nucleosome",
  "number": 52,
  "title": "Nucléosome",
- "subtitle": "De l’ADN enroulé autour d’une bobine de protéines, les histones",
+ "subtitle": "La bobine qui range votre ADN et aide à décider quels gènes sont lus",
  "types": [
   {
    "id": "chromatin",
    "label": "Chromatine"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Mis bout à bout, l’ADN d’une seule de vos cellules mesurerait près de 2 mètres, et pourtant il tient dans un noyau d’environ 10 micromètres de large. La première étape pour le ranger est le nucléosome : l’ADN s’enroule autour de bobines de protéines appelées histones, l’une après l’autre, sur toute sa longueur.",
+   "facts": [
+    "nucleosome_two_metres",
+    "nucleosome_repeating_unit"
+   ]
+  },
+  "points": [
+   {
+    "id": "reading",
+    "text": "Ce rangement a un prix : l’ADN enroulé sur une bobine est difficile à lire. Pour allumer un gène, les cellules relâchent, font glisser ou retirent des nucléosomes, afin que l’ARN polymérase II puisse le copier.",
+    "facts": [
+     "nucleosome_chromatin_obstacle"
+    ]
+   },
+   {
+    "id": "tags",
+    "text": "Les cellules posent aussi de petites marques chimiques sur les queues des histones. Différentes combinaisons de marques aident à garder un tronçon d’ADN ouvert et actif, ou fermé et silencieux.",
+    "facts": [
+     "nucleosome_histone_code"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Certains médicaments contre le cancer agissent sur ces marques. Le vorinostat, autorisé aux États-Unis en 2006 contre un lymphome qui touche la peau, bloque les enzymes qui retirent les marques acétyle des histones.",
+    "facts": [
+     "nucleosome_vorinostat"
+    ]
+   }
+  ]
+ },
  "wonder": null,
  "habitat": "Noyau cellulaire · plantes, animaux et champignons",
  "zoom_trail": [],
@@ -120,6 +151,22 @@
   }
  ],
  "facts": {
+  "nucleosome_chromatin_obstacle": {
+   "statement": "La chromatine fait obstacle à chaque étape de la transcription par l’ARN polymérase II ; les cellules la régulent en modifiant les histones, en remodelant la chromatine, en insérant des variants d’histones et en retirant des histones.",
+   "source": {
+    "citation": "Li B, Carey M, Workman JL (2007) The role of chromatin during transcription. Cell 128:707–719.",
+    "doi": "10.1016/j.cell.2007.01.015",
+    "pmid": 17320508
+   }
+  },
+  "nucleosome_histone_code": {
+   "statement": "Les modifications chimiques des queues d’histones régulent l’accès à l’ADN qu’elles recouvrent ; leurs combinaisons aident à faire passer la chromatine d’un état transcriptionnellement actif à un état silencieux, et inversement (le « code des histones »).",
+   "source": {
+    "citation": "Jenuwein T, Allis CD (2001) Translating the histone code. Science 293:1074–1080.",
+    "doi": "10.1126/science.1063127",
+    "pmid": 11498575
+   }
+  },
   "nucleosome_histones": {
    "value": 8,
    "unit": "count",
@@ -129,6 +176,30 @@
     "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389:251–260.",
     "doi": "10.1038/38444",
     "pmid": 9305837
+   }
+  },
+  "nucleosome_repeating_unit": {
+   "statement": "Kornberg a proposé en 1974 que la chromatine est faite d’une unité répétée d’histones et d’ADN.",
+   "source": {
+    "citation": "Kornberg RD (1974) Chromatin structure: a repeating unit of histones and DNA. Science 184:868–871.",
+    "doi": "10.1126/science.184.4139.868",
+    "pmid": 4825889
+   }
+  },
+  "nucleosome_two_metres": {
+   "statement": "La chromatine compacte le génome humain, long de près de 2 mètres, dans un noyau cellulaire d’environ 10 µm de large ; son unité répétée, le nucléosome, doit être déplacée puis reconstituée pour donner accès à l’ADN lors de la transcription, de la réplication et de la réparation.",
+   "source": {
+    "citation": "Warren C, Shechter D (2017) Fly fishing for histones: catch and release by histone chaperone intrinsically disordered regions and acidic stretches. J Mol Biol 429:2401–2426.",
+    "doi": "10.1016/j.jmb.2017.06.005",
+    "pmid": 28610839
+   }
+  },
+  "nucleosome_vorinostat": {
+   "statement": "Le 6 octobre 2006, la Food and Drug Administration (FDA) des États-Unis a autorisé le vorinostat, un inhibiteur des histone désacétylases, contre les manifestations cutanées du lymphome T cutané.",
+   "source": {
+    "citation": "Mann BS, Johnson JR, Cohen MH, Justice R, Pazdur R (2007) FDA approval summary: vorinostat for treatment of advanced primary cutaneous T-cell lymphoma. Oncologist 12:1247–1252.",
+    "doi": "10.1634/theoncologist.12-10-1247",
+    "pmid": 17962618
    }
   }
  },
@@ -153,7 +224,7 @@
    "view": "face",
    "lod": 0,
    "title": "Une bobine de huit protéines",
-   "text": "L’{dna} s’enroule autour d’une bobine de huit histones, deux exemplaires de chacune : {h3}, {h4}, {h2a} et {h2b}. Vu de face, il fait le tour de la bobine en une spirale gauche."
+   "text": "L’{dna} s’enroule autour d’une bobine de huit histones, deux exemplaires de chacune : {h3}, {h4}, {h2a} et {h2b}. Vu de face, il fait le tour de la bobine en une spirale gauche. Bobine après bobine sur toute sa longueur, l’ADN devient un collier de perles."
   },
   {
    "id": "two-coils",
@@ -167,7 +238,7 @@
    "view": "dyad-slice",
    "lod": 0,
    "title": "Qu’est-ce qui tient l’ensemble ?",
-   "text": "Coupé par le milieu, l’{dna} apparaît tranché une fois en haut et deux fois en bas, là où ses deux tours sont côte à côte autour des histones.",
+   "text": "Coupé par le milieu, l’{dna} apparaît tranché une fois en haut et deux fois en bas, là où ses deux tours sont côte à côte autour des histones. Enroulé aussi serré, l’ADN est plus difficile à atteindre pour les enzymes qui lisent les gènes.",
    "predict": {
     "question": "Qu’est-ce qui retient l’ADN sur la bobine d’histones ?",
     "options": [

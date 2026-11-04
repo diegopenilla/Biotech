@@ -3,7 +3,34 @@
 
 id: dna
 title: "DNA double helix"
-subtitle: "Two paired strands that store genetic information"
+subtitle: "The instructions for building you, copied into nearly every cell"
+why:
+  lead:
+    text: >-
+      DNA holds the instructions for building and running your body, written
+      in four chemical letters: A, T, G and C. One set of them is about 3
+      billion letters long, and nearly every cell in your body carries two
+      sets, one from each parent.
+    facts: [dna_human_genome]
+  points:
+    - id: copying
+      text: >-
+        The two strands match letter for letter: A pairs with T, G with C. In
+        1953 Watson and Crick noted that this pairing suggests how DNA is
+        copied: each strand guides a new partner.
+      facts: [dna_copying_mechanism]
+    - id: new-changes
+      text: >-
+        Copying is accurate but not perfect: about one letter in 80 million
+        changes between parent and child. A study of 1,548 Icelanders found
+        about 70 new changes per person, more with older fathers.
+      facts: [dna_mutation_rate, dna_new_mutations]
+    - id: red-cells
+      text: >-
+        Not every cell keeps a copy. As your red blood cells mature, they push
+        out their nucleus, DNA and all, which leaves more room for hemoglobin,
+        the protein that carries oxygen.
+      facts: [dna_red_cells_no_nucleus]
 types: [nucleic-acid]
 wonder:
   text: "This piece of DNA gave the first full turn of the double helix ever seen atom by atom, in 1980."
@@ -33,7 +60,8 @@ tour:
       {strand-1} and {strand-2} wind around the same axis in a right-handed
       double helix, running in opposite directions. Their sugar–phosphate
       backbones form the outside; the gaps between them are the major and
-      minor grooves, where proteins can read the sequence.
+      minor grooves, where proteins can read the sequence without unzipping
+      the helix.
   - id: inside-the-helix
     view: base-pair-slice
     lod: 0
@@ -53,7 +81,8 @@ tour:
         In the middle. Each base reaches inward and pairs with a base on the
         other strand, A with T and G with C, held by hydrogen bonds. The
         backbones stay outside, and the stacked pairs fill the core: DNA is a
-        solid rod, not a hollow tube.
+        solid rod, not a hollow tube. Because each base has only one partner,
+        either strand carries what is needed to rebuild the other.
   - id: one-turn
     view: down-the-axis
     lod: 0
@@ -61,4 +90,5 @@ tour:
     text: >-
       Seen end-on, all twelve base pairs stack into a rosette. Each pair is
       turned about 36° from the one below, so about ten pairs make one full
-      turn; these twelve make just over one.
+      turn; these twelve make just over one. Each pair is one letter of the
+      code, so one set of your DNA winds through about 300 million such turns.

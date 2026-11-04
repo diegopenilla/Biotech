@@ -9,7 +9,7 @@
  "id": "rna-polymerase-ii",
  "number": 54,
  "title": "ARN polymérase II",
- "subtitle": "L’enzyme qui copie les gènes en ARN messager",
+ "subtitle": "L’enzyme qui copie vos gènes en messages pour fabriquer des protéines",
  "types": [
   {
    "id": "molecular-machine",
@@ -20,7 +20,32 @@
    "label": "Transcription"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Un gène ne peut pas fabriquer une protéine directement à partir de l’ADN. D’abord, l’ARN polymérase II le copie en ARN messager (ARNm), une copie de travail que les ribosomes savent lire. Dans vos cellules, et dans toute cellule à noyau, elle fabrique l’ARNm de chaque gène qui code une protéine.",
+   "facts": [
+    "rna_polymerase_ii_mrna"
+   ]
+  },
+  "points": [
+   {
+    "id": "death-cap",
+    "text": "L’amanite phalloïde, un champignon, contient l’α-amanitine, un poison qui bloque cette enzyme. Sans nouvel ARNm, les cellules manquent de protéines et meurent ; le foie est le plus touché. Ce champignon cause la plupart des intoxications mortelles par les champignons.",
+    "facts": [
+     "rna_polymerase_ii_amanitin",
+     "rna_polymerase_ii_death_cap"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "Roger Kornberg a reçu le prix Nobel de chimie 2006 pour ses études sur la façon dont les cellules à noyau copient leurs gènes. Son équipe a aussi saisi cette enzyme avec l’α-amanitine fixée, montrant où se loge le poison.",
+    "facts": [
+     "rna_polymerase_ii_nobel_2006",
+     "rna_polymerase_ii_amanitin_structure"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "L’enzyme de vache montrée ici ne diffère de la vôtre que par sept de ses acides aminés.",
   "fact": "polymerase_ii_bovine_human"
@@ -167,6 +192,45 @@
     "doi": "10.1038/nature16482",
     "pmid": 26789250
    }
+  },
+  "rna_polymerase_ii_amanitin": {
+   "statement": "L’α-amanitine, une toxine du champignon Amanita phalloides, inhibe fortement l’ARN polymérase II (d’oursin, de foie de rat et de thymus de veau), mais pas les polymérases I et III.",
+   "source": {
+    "citation": "Lindell TJ, Weinberg F, Morris PW, Roeder RG, Rutter WJ (1970) Specific inhibition of nuclear RNA polymerase II by α-amanitin. Science 170:447–449.",
+    "doi": "10.1126/science.170.3956.447",
+    "pmid": 4918258
+   }
+  },
+  "rna_polymerase_ii_amanitin_structure": {
+   "statement": "Le groupe de Kornberg a déterminé la structure aux rayons X de l’ARN polymérase II liée à l’α-amanitine, qui montre la base probable de son inhibition.",
+   "source": {
+    "citation": "Bushnell DA, Cramer P, Kornberg RD (2002) Structural basis of transcription: α-amanitin–RNA polymerase II cocrystal at 2.8 Å resolution. Proc Natl Acad Sci USA 99:1218–1222.",
+    "doi": "10.1073/pnas.251664698",
+    "pmid": 11805306
+   }
+  },
+  "rna_polymerase_ii_death_cap": {
+   "statement": "L’amanite phalloïde, Amanita phalloides, est en cause dans la plupart des intoxications mortelles par les champignons dans le monde. Son α-amanitine inhibe l’ARN polymérase II, ce qui entraîne un manque de protéines et la mort des cellules ; le foie est le principal organe atteint.",
+   "source": {
+    "citation": "Garcia J, Costa VM, Carvalho A, Baptista P, de Pinho PG, de Lourdes Bastos M, Carvalho F (2015) Amanita phalloides poisoning: mechanisms of toxicity and treatment. Food Chem Toxicol 86:41–55.",
+    "doi": "10.1016/j.fct.2015.09.008",
+    "pmid": 26375431
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "L’ARN polymérase II produit l’ARN messager en transcrivant les gènes codant des protéines de toutes les cellules eucaryotes.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "rna_polymerase_ii_nobel_2006": {
+   "statement": "Le prix Nobel de chimie 2006 a été attribué à Roger D. Kornberg pour ses études des bases moléculaires de la transcription chez les eucaryotes.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2006. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2006/summary/"
+   }
   }
  },
  "default_view": "front",
@@ -190,7 +254,7 @@
    "view": "front",
    "lod": 0,
    "title": "Douze sous-unités",
-   "text": "Les deux plus grandes de ses douze sous-unités, la {rpb1} et la {rpb2}, forment entre elles une fente profonde. La {stalk} dépasse d’un côté, et les {small-subunits} maintiennent la base."
+   "text": "Les deux plus grandes de ses douze sous-unités, la {rpb1} et la {rpb2}, forment entre elles une fente profonde. La {stalk} dépasse d’un côté, et les {small-subunits} maintiennent la base. C’est dans cette fente que l’ADN d’un gène est maintenu pendant qu’il est copié."
   },
   {
    "id": "dna-in-the-cleft",
@@ -204,7 +268,7 @@
    "view": "cutaway",
    "lod": 0,
    "title": "La lecture du brin matrice",
-   "text": "Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache ; derrière l’enzyme, l’ADN se referme.",
+   "text": "Coupée le long de l’ADN : la double hélice entre par la gauche et s’ouvre en une bulle. Le {template-strand} tourne brusquement vers le site actif, où l’{magnesium} aide à attacher chaque nouveau nucléotide au {rna}. L’ARN reste apparié au brin matrice sur environ neuf bases, puis s’en détache en un seul brin, le début d’un nouvel ARNm ; derrière l’enzyme, l’ADN se referme.",
    "predict": {
     "question": "Quel brin d’ADN l’ARN polymérase lit-elle pour fabriquer l’ARN ?",
     "options": [

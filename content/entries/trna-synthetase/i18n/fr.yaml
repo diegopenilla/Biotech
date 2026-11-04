@@ -1,5 +1,5 @@
 title: Aminoacyl-ARNt synthétase
-subtitle: L’enzyme qui charge chaque ARNt avec son acide aminé
+subtitle: L’enzyme qui applique le code génétique en chargeant chaque ARNt de son acide aminé
 habitat: Cytoplasme · celle-ci, de la bactérie E. coli
 wonder:
   text: 'Les cristaux de cette enzyme et de son ARNt fonctionnent encore : plongés dans de la glutamine, ils coupent de l’ATP.'
@@ -42,7 +42,7 @@ stats:
 tour:
   along-the-l:
     title: Une enzyme le long du L
-    text: 'Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm.'
+    text: 'Cette synthétase charge les ARNt avec la glutamine, un acide aminé. Elle s’étend le long de l’intérieur du L formé par l’{trna} : son {anticodon-binding-domain} tient l’{anticodon} en bas, et son {catalytic-domain} tient l’{cca-end} en haut, à plus de 5 nm. En tenant les deux bouts, elle peut vérifier qu’elle a le bon ARNt avant de le charger.'
   reading-the-anticodon:
     title: Lire l’anticodon
     text: L’enzyme ne s’apparie pas à l’anticodon comme le ferait un codon. Elle écarte les trois bases de l’{anticodon}, C, U et G, et loge chacune dans sa propre poche du {anticodon-binding-domain}. Avec d’autres contacts sur la tige acceptrice, elle distingue ainsi les ARNt de la glutamine de tous les autres ARNt de la cellule.
@@ -60,3 +60,13 @@ tour:
       - Le remplacer lui-même par de la glutamine
       - Arrêter de fabriquer la protéine
       reveal: 'L’incorporer. Le ribosome vérifie que l’anticodon s’apparie au codon, pas quel acide aminé l’ARNt transporte. Une expérience classique de 1962 l’a montré : un ARNt de la cystéine dont l’acide aminé avait été changé chimiquement en alanine a placé de l’alanine là où devait se trouver une cystéine. Le code génétique s’applique vraiment ici, par les synthétases.'
+why:
+  lead:
+    text: 'Un ARNt s’apparie à un codon, mais il ne peut pas charger lui-même son acide aminé. Cette correspondance est assurée par des enzymes, les aminoacyl-ARNt synthétases : chacune reconnaît ses propres ARNt et y attache le bon acide aminé. Le ribosome fait confiance à ce qu’on lui apporte : c’est donc ici que le code génétique est vraiment appliqué.'
+  points:
+    proofreading:
+      text: 'Certains acides aminés se ressemblent beaucoup. La synthétase de l’isoleucine prend parfois par erreur la valine, très proche, puis la détruit au lieu de la charger : c’est une étape de relecture.'
+    when-it-fails:
+      text: Quand la relecture échoue, cela se voit. Des souris dont la synthétase de l’alanine relit mal mettent de mauvais acides aminés dans leurs protéines ; des protéines mal repliées s’accumulent dans leurs cellules cérébrales, ces cellules meurent et les souris marchent de travers.
+    antibiotic:
+      text: 'La mupirocine, un antibiotique appliqué sur la peau et dans le nez, bloque la synthétase bactérienne de l’isoleucine : les bactéries cessent alors de fabriquer des protéines.'
