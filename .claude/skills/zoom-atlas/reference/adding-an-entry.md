@@ -89,7 +89,7 @@ Every entry is a short lesson: **Begin** (the hook) → its stops → **Recap**.
 
 In `content/codex.yaml`:
 - set `status: available`;
-- add `curriculum: { ap-bio: [...], ngss: [...], campbell-12e: [...] }`, with ids from `content/curricula/*.yaml` (add groups if needed, with translations);
+- add `curriculum: { ap-bio: [...], ngss: [...] }` (no textbook frameworks: naming a publisher's book is a legal risk we chose not to take), with ids from `content/curricula/*.yaml` (add groups if needed, with translations);
 - check the entry sits in the right chapter, in zoom order (every entry belongs to exactly one chapter).
 
 ## 6. Build, translate, review

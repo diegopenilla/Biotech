@@ -26,7 +26,7 @@ Read these before changing things:
   - **Zero requests to any other origin.** `app/public/_headers` sets a CSP, and `app/e2e/privacy.spec.ts` checks the production build. Never add analytics, CDNs, web fonts from Google, or third-party embeds.
   - Progress lives only in `localStorage` key `codex:v2`.
 - **Languages:** English is the source; es, pt-BR, fr and de are live. **Claude translates and reviews** (`i18n review --by claude`); there are no human reviewers. Check science terms against published sources in each language and keep to `content/glossary.yaml`.
-- **Differentiation:** notebook loop (predict → observe → collect → review), bilingual mode, curriculum alignment (AP Bio, NGSS, Campbell), citations everywhere. **No AI chat tutor.**
+- **Differentiation:** notebook loop (predict → observe → collect → review), bilingual mode, curriculum alignment (AP Bio and NGSS, with the trademark note in Contents; no textbook names, Campbell was dropped 2026-11-04), citations everywhere. **No AI chat tutor.**
 - **Content honesty:**
   - Every stat and wonder line cites a real source with a DOI, PMID or URL, and the build refuses one without.
   - **Never invent a citation.** Prefer the structure's own primary citation, read from the mmCIF (`_citation`).
