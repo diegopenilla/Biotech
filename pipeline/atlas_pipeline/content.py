@@ -406,6 +406,9 @@ def entry_text(entry_id: str) -> dict:
     refs = [s["fact"] for s in e.get("stats", []) if "fact" in s]
     if e.get("wonder"):
         refs.append(e["wonder"]["fact"])
+    if not ALLOW_TODO and not e.get("why"):
+        raise ContentError(f"{entry_id}/entry.yaml: needs a why block (what the molecule is for, cited); "
+                           "see .claude/skills/zoom-atlas/reference/writing-why.md")
     for line in why_lines(entry_id, e.get("why")):
         refs.extend(line["facts"])
         for pid in live.findall(line["text"]):
