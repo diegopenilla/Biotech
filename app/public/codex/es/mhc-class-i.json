@@ -9,7 +9,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "CMH de clase I",
- "subtitle": "Muestra trozos de las proteínas de una célula para que los linfocitos T los inspeccionen",
+ "subtitle": "Cómo una célula muestra a los linfocitos T lo que fabrica por dentro",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,33 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Casi todas las células de tu cuerpo muestran lo que fabrican por dentro. El CMH de clase I lleva trozos cortos de las proteínas de la célula hasta su superficie, donde los linfocitos T citotóxicos los inspeccionan. Una célula infectada por un virus, o una célula cancerosa que fabrica proteínas defectuosas, muestra también trozos de ellas, y así se la puede encontrar y destruir.",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "En las personas, estas moléculas se llaman HLA. Sus genes son la parte más variable del genoma humano, con más de 25 000 versiones conocidas; por eso, antes de un trasplante, se busca que donante y paciente coincidan en su HLA.",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "Algunos virus bloquean esta exhibición y muchos cánceres la pierden, así que los linfocitos T no pueden verlos. Experimentos en ratones apuntaron a un respaldo: las células asesinas naturales (NK) atacan a las células que muestran demasiado poco CMH de clase I.",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cada péptido queda sujeto por sus dos extremos, pero su parte central puede apuntar hacia arriba, hacia abajo o de lado: así cada uno muestra a los linfocitos T una cara propia.",
   "fact": "mhc_peptide_middles"
@@ -106,12 +132,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "El CMH humano, cuyos genes codifican las moléculas HLA, es la región más polimórfica del genoma humano: en 2019 se conocían más de 25 000 secuencias alélicas de 45 genes, y estas variantes son decisivas para el éxito de un trasplante.",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "Células de linfoma de ratón que habían perdido sus moléculas del CMH de clase I (H-2) fueron rechazadas por una defensa no adaptativa, que según los autores llevan a cabo las células asesinas naturales al detectar la falta o la disminución del CMH propio.",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "En cinco péptidos virales unidos a HLA-A2, los extremos y las cadenas laterales de anclaje se unen igual, pero la parte central de cada péptido adopta una forma muy distinta: un residuo central apunta hacia arriba en unos péptidos y hacia abajo o de lado en otros, donde un receptor de linfocitos T puede distinguirlos.",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "Las moléculas del CMH de clase I unen péptidos derivados de las proteínas que expresa una célula y los exhiben en su superficie, de modo que los linfocitos T CD8 (citotóxicos) pueden identificar células que fabrican proteínas anómalas, como células cancerosas con proteínas mutadas. La pérdida de la presentación por el CMH de clase I es frecuente en muchos cánceres y es una de las formas en que escapan de estos linfocitos T.",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "La exhibición de péptidos por el CMH de clase I es un sistema de vigilancia frente a los patógenos invasores, y muchos virus han desarrollado formas de bloquear pasos de esta vía para que sus péptidos no se muestren.",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -136,7 +194,7 @@
    "view": "side",
    "lod": 0,
    "title": "Un expositor",
-   "text": "El CMH de clase I está en la superficie de casi todas las células de tu cuerpo. Una larga cadena pesada se pliega formando arriba el {groove|surco de unión al péptido} y debajo el {alpha3}, que en una célula viva continúa hasta la membrana; este modelo se detiene justo antes. Una pequeña compañera, la {b2m}, se acomoda junto a α3, bajo el surco.",
+   "text": "El CMH de clase I está en la superficie de casi todas las células de tu cuerpo. Una larga cadena pesada se pliega formando arriba el {groove|surco de unión al péptido} y debajo el {alpha3}, que en una célula viva continúa hasta la membrana; este modelo se detiene justo antes. Una pequeña compañera, la {b2m}, se acomoda junto a α3, bajo el surco. El surco queda arriba, mirando hacia fuera de la célula, donde un linfocito T que pase puede leerlo.",
    "predict": {
     "question": "Las células sanas, sin infectar, también llevan CMH de clase I. ¿Qué sostiene en ellas?",
     "options": [
@@ -155,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Un péptido en el surco",
-   "text": "Desde arriba: dos largas hélices bordean el {groove}, que tiene una lámina β como suelo. En él descansa un {peptide} de nueve aminoácidos, cortado de una proteína del virus HTLV-1. Unos bolsillos en cada extremo del surco sujetan los dos extremos del péptido y un par de sus cadenas laterales, llamadas anclas."
+   "text": "Desde arriba: dos largas hélices bordean el {groove}, que tiene una lámina β como suelo. En él descansa un {peptide} de nueve aminoácidos, cortado de una proteína del virus HTLV-1. Unos bolsillos en cada extremo del surco sujetan los dos extremos del péptido y un par de sus cadenas laterales, llamadas anclas. Como sujeta sobre todo los extremos, un mismo surco puede alojar muchos péptidos distintos, y así una célula puede mostrar trozos de muchas de sus proteínas."
   },
   {
    "id": "held-by-both-ends",

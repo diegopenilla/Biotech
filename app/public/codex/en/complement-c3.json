@@ -9,7 +9,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "Complement C3",
- "subtitle": "A blood protein that, once cut, sticks to germs and marks them",
+ "subtitle": "A blood protein that sticks to germs and marks them to be eaten",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Your blood is ready for germs before you have ever met them. C3, one of its most plentiful proteins, waits there switched off. When the complement system detects a germ, C3 is cut, sticks to the germ's surface and marks it, so that white blood cells take hold of it and swallow it.",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "Each C3 that sticks helps switch on more: it joins with another protein to form an enzyme that cuts further C3, so marks pile up quickly on the germ.",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "Only about 40 people worldwide have been found to be born with no C3 at all. They catch bacterial infections more easily, especially as young children.",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "In the rare disease PNH, complement destroys a person's own red blood cells. In a trial, 35 of 41 patients given pegcetacoplan, a drug that blocks C3, no longer needed blood transfusions.",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "This one protein folds into thirteen domains and keeps a reactive chemical bond hidden inside, guarded twice over against water.",
   "fact": "c3_thirteen_domains"
@@ -128,6 +158,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "C3b deposited on a surface combines with factor B to form a convertase (C3bBb) that cleaves more C3 into C3b, an amplification loop that builds up C3b on the target.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "Complete C3 deficiency is rare: about 40 cases had been described worldwide by 2016. It is associated with increased susceptibility to bacterial infections in early childhood, and some patients also develop kidney or lupus-like disease.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "In paroxysmal nocturnal hemoglobinuria (PNH), complement destroys the patient's red blood cells. In a phase 3 trial in patients still anaemic on eculizumab, 35 of 41 patients (85%) given pegcetacoplan, a peptide that targets C3, no longer needed transfusions, against 6 of 39 (15%) on eculizumab.",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "Complement must respond at once to pathogens, even at first encounter, while sparing the body's own cells. C3, at about 1.2 mg/mL one of the most abundant proteins in blood plasma, is where the activation routes meet; once cut, C3b binds covalently to the nearby surface and tags it for phagocytes.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "Native human complement C3 (1,641 residues) folds into thirteen domains, and a double mechanism prevents hydrolysis of its thioester group, which is essential for the covalent attachment of activated C3 to target surfaces.",
    "source": {
@@ -158,14 +220,14 @@
    "view": "front",
    "lod": 0,
    "title": "Waiting in the blood",
-   "text": "C3 is a large protein that drifts through your blood, switched off. Its two chains, the {beta-chain} and the {alpha-chain}, fold into thirteen domains. On one side sits the {ted|thioester domain}, which hides a reactive bond inside. C3 is the protein at which all the routes of the complement system meet."
+   "text": "C3 is a large protein that drifts through your blood, switched off. Its two chains, the {beta-chain} and the {alpha-chain}, fold into thirteen domains. On one side sits the {ted|thioester domain}, which hides a reactive bond inside. C3 is the protein at which all the routes of the complement system meet. Kept switched off, it can wait in the blood without sticking to anything."
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "Cut to switch on",
-   "text": "When complement is triggered, an enzyme cuts the small {c3a} piece off the α chain. C3a drifts away and helps stir up inflammation, the swelling and redness around an infection. The rest, now called C3b, changes shape: its α chain rearranges and the {ted|thioester domain} swings out."
+   "text": "When complement is triggered, an enzyme cuts the small {c3a} piece off the α chain. C3a drifts away and helps stir up inflammation, the swelling and redness around an infection. The rest, now called C3b, changes shape: its α chain rearranges and the {ted|thioester domain} swings out, ready to grab the surface where C3 was cut."
   },
   {
    "id": "a-hidden-bond",

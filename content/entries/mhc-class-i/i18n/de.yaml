@@ -1,5 +1,5 @@
 title: MHC-Klasse-I-Molekül
-subtitle: Hält Bruchstücke der Proteine einer Zelle hoch, damit T-Zellen sie prüfen können
+subtitle: Wie eine Zelle T-Zellen zeigt, was sie in ihrem Inneren herstellt
 habitat: Oberfläche fast jeder Zelle mit Zellkern
 wonder:
   text: 'Jedes Peptid wird an seinen beiden Enden festgehalten, doch seine Mitte kann nach oben, nach unten oder zur Seite zeigen: So zeigt jedes den T-Zellen ein eigenes Gesicht.'
@@ -37,7 +37,7 @@ stats:
 tour:
   a-display-stand:
     title: Ein Schaukasten
-    text: Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche.
+    text: Das MHC-Klasse-I-Molekül sitzt auf der Oberfläche fast jeder Zelle deines Körpers. Eine lange schwere Kette faltet sich oben zur {groove|Peptidbindungsfurche} und darunter zur {alpha3|α3-Domäne}, die sich in einer lebenden Zelle bis in die Membran fortsetzt; dieses Modell endet kurz davor. Ein kleiner Partner, das {b2m}, schmiegt sich neben α3 unter die Furche. Die Furche sitzt oben und zeigt von der Zelle weg, wo eine vorbeikommende T-Zelle sie lesen kann.
     predict:
       question: Auch gesunde, nicht infizierte Zellen tragen MHC-Klasse-I-Moleküle. Was halten diese dort fest?
       options:
@@ -48,7 +48,15 @@ tour:
       reveal: Bruchstücke der zelleigenen Proteine. In jeder Zelle wird ein Teil jedes Proteins in kurze Peptide zerschnitten, die in MHC-Klasse-I-Moleküle geladen werden; ohne Peptid ist das Molekül instabil. T-Zellen ignorieren diese körpereigenen Peptide normalerweise. Übernimmt ein Virus eine Zelle, tauchen virale Peptide dazwischen auf, wie das in diesem Modell, und eine T-Zelle, die eines davon erkennt, kann die infizierte Zelle töten.
   a-peptide-in-the-groove:
     title: Ein Peptid in der Furche
-    text: 'Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker.'
+    text: 'Von oben: Zwei lange Helices säumen die {groove|Peptidbindungsfurche}, deren Boden ein β-Faltblatt ist. Darin liegt ein {peptide} aus neun Aminosäuren, herausgeschnitten aus einem Protein des Virus HTLV-1. Taschen an beiden Enden der Furche halten die zwei Enden des Peptids und einige seiner Seitenketten fest, die Anker. Weil sie vor allem die Enden festhält, kann eine Furche viele verschiedene Peptide aufnehmen, und so kann eine Zelle Stücke vieler ihrer Proteine zeigen.'
   held-by-both-ends:
     title: An beiden Enden gehalten
     text: 'Quer durch die Mitte der Furche geschnitten: Das {peptide} liegt zwischen den beiden Helices der {groove|Furche}, auf dem Faltblattboden. Seine Enden stecken in Taschen, doch seine Mitte wölbt sich nach oben, wo sie von außen sichtbar ist. Der Rezeptor einer T-Zelle liest diese freiliegende Mitte zusammen mit den Oberseiten der beiden Helices.'
+why:
+  lead:
+    text: Fast jede Zelle deines Körpers zeigt, was sie in ihrem Inneren herstellt. Das MHC-Klasse-I-Molekül bringt kurze Stücke der Proteine der Zelle an ihre Oberfläche, wo Killer-T-Zellen sie prüfen. Eine von einem Virus befallene Zelle oder eine Krebszelle, die fehlerhafte Proteine herstellt, zeigt auch Stücke davon und kann so gefunden und zerstört werden.
+  points:
+    transplants:
+      text: Beim Menschen heißen diese Moleküle HLA. Ihre Gene sind der variabelste Teil des menschlichen Genoms, mit über 25.000 bekannten Varianten. Deshalb werden Spender und Empfänger vor einer Transplantation nach ihren HLA-Merkmalen ausgewählt.
+    hiding:
+      text: 'Manche Viren blockieren diese Anzeige, und viele Krebsarten verlieren sie, sodass T-Zellen sie nicht sehen können. Versuche an Mäusen wiesen auf eine Reserve hin: Natürliche Killerzellen greifen Zellen an, die zu wenig MHC-Klasse-I-Moleküle zeigen.'

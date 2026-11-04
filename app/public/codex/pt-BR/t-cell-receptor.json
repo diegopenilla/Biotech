@@ -9,7 +9,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "Receptor de células T",
- "subtitle": "Como um linfócito T lê um peptídeo exibido por outra célula",
+ "subtitle": "O receptor que um linfócito T citotóxico usa para encontrar células infectadas",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,31 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Os vírus se multiplicam dentro das suas células. Os linfócitos T citotóxicos encontram as células infectadas e as destroem. O receptor de cada linfócito T lê os pedaços de proteína que outras células mostram no MHC de classe I; quando ele se encaixa num pedaço de vírus, o linfócito T mata aquela célula.",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "Juntos, os seus linfócitos T têm pelo menos 100 milhões de receptores diferentes. A maioria é formada no timo, um órgão do peito, durante os primeiros vinte anos de vida.",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "Num ensaio clínico, linfócitos T dos próprios pacientes receberam um receptor que lê uma proteína do câncer no HLA-A2, o MHC mostrado aqui. Os tumores encolheram em 17 de 44 pessoas com sarcoma sinovial, um câncer raro.",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este receptor e outro, chamado A6, leem o mesmo peptídeo de vírus no mesmo MHC. Eles diferem em 16 dos 17 aminoácidos que o tocam e, mesmo assim, os dois se deitam sobre ele na mesma diagonal.",
   "fact": "tcr_same_diagonal"
@@ -130,6 +154,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "No ensaio SPEARHEAD-1, linfócitos T dos próprios pacientes receberam um receptor de afinidade aumentada que reconhece um peptídeo de MAGE-A4 no HLA-A*02; após uma única infusão, os tumores encolheram (resposta objetiva) em 17 de 44 pessoas com sarcoma sinovial (39%).",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "Os linfócitos T citotóxicos são essenciais para eliminar do corpo células infectadas ou malignas.",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "As moléculas do MHC de classe I e de classe II capturam antígenos peptídicos e os apresentam aos receptores de células T; mais de trinta estruturas de receptores ligados a peptídeo-MHC de classe I mostram uma geometria de acoplamento amplamente compartilhada.",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "Adultos jovens têm pelo menos 100 milhões de sequências diferentes da cadeia β do receptor de células T nos seus linfócitos T CD4 e CD8 virgens; essa diversidade é gerada no timo durante as duas primeiras décadas de vida.",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "O receptor de células T humano B7 difere do receptor A6 em 16 dos 17 resíduos que tocam o HLA-A2/Tax, mas ainda assim se liga ao complexo numa diagonal semelhante, apenas um pouco inclinado e girado em relação ao A6.",
    "source": {
@@ -160,7 +216,7 @@
    "view": "side",
    "lod": 0,
    "title": "Duas células se encontram",
-   "text": "Um receptor de um linfócito T (em cima) segura uma molécula de MHC de classe I de outra célula (embaixo). O receptor tem duas cadeias, uma {tcr-alpha} e uma {tcr-beta}, cada uma com uma parte variável na ponta e uma parte constante perto do linfócito T. Embaixo, a {groove|fenda} do MHC segura um {peptide} de vírus, o mesmo mostrado no verbete do MHC de classe I.",
+   "text": "Um receptor de um linfócito T (em cima) segura uma molécula de MHC de classe I de outra célula (embaixo). O receptor tem duas cadeias, uma {tcr-alpha} e uma {tcr-beta}, cada uma com uma parte variável na ponta e uma parte constante perto do linfócito T. As pontas variáveis são a parte que muda de um linfócito T para outro. Embaixo, a {groove|fenda} do MHC segura um {peptide} de vírus, o mesmo mostrado no verbete do MHC de classe I.",
    "predict": {
     "question": "Quantos tipos diferentes de receptor um único linfócito T carrega na superfície?",
     "options": [
@@ -179,7 +235,7 @@
    "view": "cut",
    "lod": 0,
    "title": "Lendo o peptídeo",
-   "text": "Corte pelo peptídeo: as alças do receptor pressionam a {groove|fenda}. As duas {cdr3|alças CDR3}, as partes mais variáveis do receptor, ficam sobre o meio do {peptide}. As outras alças se apoiam no topo das duas hélices do MHC, então o receptor lê o peptídeo e o MHC juntos."
+   "text": "Corte pelo peptídeo: as alças do receptor pressionam a {groove|fenda}. As duas {cdr3|alças CDR3}, as partes mais variáveis do receptor, ficam sobre o meio do {peptide}. As outras alças se apoiam no topo das duas hélices do MHC, então o receptor lê o peptídeo e o MHC juntos. Por ficarem sobre o peptídeo, as alças CDR3 são as mais bem posicionadas para distinguir um peptídeo de vírus de um da própria célula."
   },
   {
    "id": "helpers-at-the-membrane",

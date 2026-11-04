@@ -3,7 +3,28 @@
 
 id: t-cell-receptor
 title: "T-cell receptor"
-subtitle: "How a T cell reads a peptide held up by another cell"
+subtitle: "The receptor a killer T cell uses to find infected cells"
+why:
+  lead:
+    text: >-
+      Viruses multiply inside your cells. Killer T cells find infected cells
+      and destroy them. Each T cell's receptor reads the protein pieces that
+      other cells show on MHC class I; when it fits a virus piece, the T cell
+      kills that cell.
+    facts: [tcr_killer_t_cells, tcr_reads_peptide_mhc]
+  points:
+    - id: variety
+      text: >-
+        Between them, your T cells carry at least 100 million different
+        receptors. Most are built in the thymus, an organ in your chest,
+        during the first twenty years of life.
+      facts: [tcr_repertoire_size]
+    - id: engineered-receptors
+      text: >-
+        In a trial, patients' own T cells were given a receptor that reads a
+        cancer protein on HLA-A2, the MHC shown here. Tumours shrank in 17 of
+        44 people with synovial sarcoma, a rare cancer.
+      facts: [tcr_engineered_therapy]
 types: [immunity, protein-structure]
 wonder:
   text: "This receptor and another, called A6, read the same virus peptide on the same MHC. They differ in 16 of the 17 amino acids that touch it, yet both lie across it on the same diagonal."
@@ -39,7 +60,8 @@ tour:
       A receptor from a T cell (top) grips an MHC class I molecule from
       another cell (bottom). The receptor has two chains, an {tcr-alpha} and a
       {tcr-beta}, each with a variable part at its tip and a constant part
-      near the T cell. Below, the MHC's {groove|groove} holds a virus
+      near the T cell. The variable tips are the part that differs from one T
+      cell to the next. Below, the MHC's {groove|groove} holds a virus
       {peptide}, the same one shown in the MHC class I entry.
     predict:
       question: "How many different kinds of receptor does a single T cell carry on its surface?"
@@ -64,7 +86,8 @@ tour:
       {groove|groove}. The two {cdr3|CDR3 loops}, the most variable parts of
       the receptor, sit over the middle of the {peptide}. The other loops
       rest on the tops of the MHC's two helices, so the receptor reads
-      peptide and MHC together.
+      peptide and MHC together. Sitting over the peptide, the CDR3 loops are
+      best placed to tell a virus peptide from one of the cell's own.
   - id: helpers-at-the-membrane
     view: end
     lod: 0

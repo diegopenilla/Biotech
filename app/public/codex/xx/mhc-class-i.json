@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.transplants.text",
+   "why.points.hiding.text",
    "wonder.text",
    "types.immunity.label",
    "types.protein-structure.label",
@@ -40,7 +43,11 @@
    "tour.a-peptide-in-the-groove.text",
    "tour.held-by-both-ends.title",
    "tour.held-by-both-ends.text",
+   "facts.mhc_hla_variants.statement",
+   "facts.mhc_missing_self.statement",
    "facts.mhc_peptide_middles.statement",
+   "facts.mhc_shows_inside.statement",
+   "facts.mhc_viral_evasion.statement",
    "related.t-cell-receptor.title",
    "related.antibody.title",
    "related.complement-c3.title"
@@ -49,7 +56,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "⦃MHÇ çlášš Í~~~~~⦄",
- "subtitle": "⦃Hóldš úp píéçéš óf á çéll'š pŕóţéíñš fóŕ Ţ çéllš ţó íñšpéçţ~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Hów á çéll šhówš Ţ çéllš wháţ íţ íš mákíñg íñšídé~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "immunity",
@@ -60,7 +67,33 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ñéáŕlý évéŕý çéll íñ ýóúŕ bódý šhówš wháţ íţ íš mákíñg íñšídé. MHÇ çlášš Í çáŕŕíéš šhóŕţ píéçéš óf ţhé çéll'š pŕóţéíñš ţó íţš šúŕfáçé, whéŕé kílléŕ Ţ çéllš íñšpéçţ ţhém. Á çéll íñféçţéd bý á víŕúš, óŕ á çáñçéŕ çéll mákíñg fáúlţý pŕóţéíñš, šhówš píéçéš óf ţhóšé ţóó, áñd çáñ bé fóúñd áñd déšţŕóýéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "⦃Íñ péóplé ţhéšé móléçúléš áŕé çálléd HLÁ. Ţhéíŕ géñéš áŕé ţhé móšţ váŕíáblé páŕţ óf ţhé húmáñ géñómé, wíţh óvéŕ 25,000 kñówñ véŕšíóñš, šó dóñóŕš áñd páţíéñţš áŕé máţçhéd fóŕ HLÁ béfóŕé á ţŕáñšpláñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "⦃Šómé víŕúšéš blóçk ţhíš díšpláý, áñd máñý çáñçéŕš lóšé íţ, šó Ţ çéllš çáññóţ šéé ţhém. Éxpéŕíméñţš íñ míçé póíñţéd ţó á báçkúp: ñáţúŕál kílléŕ çéllš áţţáçk çéllš ţháţ šhów ţóó líţţlé MHÇ çlášš Í.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Évéŕý pépţídé íš gŕíppéd bý íţš ţwó éñdš, búţ íţš míddlé çáñ póíñţ úp, dówñ óŕ šídéwáýš, šó éáçh óñé šhówš Ţ çéllš á fáçé óf íţš ówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "mhc_peptide_middles"
@@ -146,12 +179,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "⦃Ţhé húmáñ MHÇ, whóšé géñéš éñçódé ţhé HLÁ móléçúléš, íš ţhé móšţ pólýmóŕphíç ŕégíóñ óf ţhé húmáñ géñómé: óvéŕ 25,000 állélé šéqúéñçéš fóŕ 45 géñéš wéŕé kñówñ bý 2019, áñd ţhéšé váŕíáñţš áŕé çŕíţíçál fóŕ ţhé šúççéššfúl óúţçómé óf ţŕáñšpláñţáţíóñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "⦃Móúšé lýmphómá çéllš ţháţ hád lóšţ ţhéíŕ MHÇ çlášš Í (H-2) móléçúléš wéŕé ŕéjéçţéd bý á ñóñ-ádápţívé déféñçé, whíçh ţhé áúţhóŕš pŕópóšéd íš çáŕŕíéd óúţ bý ñáţúŕál kílléŕ çéllš ţháţ déţéçţ míššíñg óŕ ŕédúçéd šélf-MHÇ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "⦃Íñ fívé víŕál pépţídéš bóúñd ţó HLÁ-Á2, ţhé éñdš áñd ţhé áñçhóŕ šídé çháíñš bíñd álíké, búţ ţhé míddlé óf éáçh pépţídé ţákéš á šţŕíkíñglý dífféŕéñţ šhápé: á çéñţŕál ŕéšídúé póíñţš úp íñ šómé pépţídéš áñd dówñ óŕ šídéwáýš íñ óţhéŕš, whéŕé á Ţ-çéll ŕéçépţóŕ çáñ ţéll ţhém ápáŕţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "⦃MHÇ çlášš Í móléçúléš bíñd pépţídéš mádé fŕóm ţhé pŕóţéíñš á çéll íš éxpŕéššíñg áñd díšpláý ţhém óñ ţhé çéll šúŕfáçé, šó ţháţ ÇD8 (kílléŕ) Ţ çéllš çáñ ídéñţífý çéllš mákíñg ábñóŕmál pŕóţéíñš, šúçh áš çáñçéŕ çéllš wíţh múţáţéd pŕóţéíñš. Lóšš óf MHÇ çlášš Í pŕéšéñţáţíóñ íš fŕéqúéñţ íñ máñý çáñçéŕš áñd íš óñé wáý ţhéý éšçápé ţhéšé Ţ çéllš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "⦃Ţhé díšpláý óf pépţídéš bý MHÇ çlášš Í íš á šúŕvéílláñçé šýšţém ágáíñšţ íñvádíñg páţhógéñš, áñd máñý víŕúšéš hávé évólvéd wáýš ţó blóçk šţépš óf ţhíš páţhwáý šó ţháţ ţhéíŕ pépţídéš áŕé ñóţ šhówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -176,7 +241,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á díšpláý šţáñd~~~~~~⦄",
-   "text": "⦃MHÇ çlášš Í šíţš óñ ţhé šúŕfáçé óf ñéáŕlý évéŕý çéll íñ ýóúŕ bódý. Óñé lóñg héávý çháíñ fóldš íñţó ţhé {groove|pépţídé-bíñdíñg gŕóóvé} óñ ţóp áñd ţhé {alpha3} bélów, whíçh íñ á lívíñg çéll çóñţíñúéš íñţó ţhé mémbŕáñé; ţhíš módél šţópš júšţ šhóŕţ óf íţ. Á šmáll páŕţñéŕ, {b2m}, ţúçkš íñ béšídé α3, úñdéŕ ţhé gŕóóvé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃MHÇ çlášš Í šíţš óñ ţhé šúŕfáçé óf ñéáŕlý évéŕý çéll íñ ýóúŕ bódý. Óñé lóñg héávý çháíñ fóldš íñţó ţhé {groove|pépţídé-bíñdíñg gŕóóvé} óñ ţóp áñd ţhé {alpha3} bélów, whíçh íñ á lívíñg çéll çóñţíñúéš íñţó ţhé mémbŕáñé; ţhíš módél šţópš júšţ šhóŕţ óf íţ. Á šmáll páŕţñéŕ, {b2m}, ţúçkš íñ béšídé α3, úñdéŕ ţhé gŕóóvé. Ţhé gŕóóvé šíţš áţ ţhé ţóp, fáçíñg óúţ fŕóm ţhé çéll, whéŕé á páššíñg Ţ çéll çáñ ŕéád íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Héálţhý, úñíñféçţéd çéllš álšó çáŕŕý MHÇ çlášš Í. Wháţ dóéš íţ hóld óñ ţhém?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -195,7 +260,7 @@
    "view": "top",
    "lod": 0,
    "title": "⦃Á pépţídé íñ ţhé gŕóóvé~~~~~~~~~~⦄",
-   "text": "⦃Fŕóm ábóvé: ţwó lóñg hélíçéš líñé ţhé {groove}, wíţh á β-šhééţ áš íţš flóóŕ. Lýíñg íñ íţ íš á {peptide} ñíñé ámíñó áçídš lóñg, çúţ fŕóm á pŕóţéíñ óf ţhé HŢLV-1 víŕúš. Póçkéţš áţ éáçh éñd óf ţhé gŕóóvé gŕíp ţhé pépţídé'š ţwó éñdš áñd á çóúplé óf íţš šídé çháíñš, çálléd áñçhóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Fŕóm ábóvé: ţwó lóñg hélíçéš líñé ţhé {groove}, wíţh á β-šhééţ áš íţš flóóŕ. Lýíñg íñ íţ íš á {peptide} ñíñé ámíñó áçídš lóñg, çúţ fŕóm á pŕóţéíñ óf ţhé HŢLV-1 víŕúš. Póçkéţš áţ éáçh éñd óf ţhé gŕóóvé gŕíp ţhé pépţídé'š ţwó éñdš áñd á çóúplé óf íţš šídé çháíñš, çálléd áñçhóŕš. Béçáúšé íţ gŕípš máíñlý ţhé éñdš, óñé gŕóóvé çáñ hóld máñý dífféŕéñţ pépţídéš, šó á çéll çáñ šhów píéçéš óf máñý óf íţš pŕóţéíñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "held-by-both-ends",

@@ -9,7 +9,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "MHC de classe I",
- "subtitle": "Exibe pedaços das proteínas de uma célula para os linfócitos T inspecionarem",
+ "subtitle": "Como uma célula mostra aos linfócitos T o que está fabricando por dentro",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,33 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quase todas as células do seu corpo mostram o que estão fabricando por dentro. O MHC de classe I leva pedaços curtos das proteínas da célula até a superfície, onde os linfócitos T citotóxicos os inspecionam. Uma célula infectada por um vírus, ou uma célula de câncer que fabrica proteínas defeituosas, também mostra pedaços delas, e assim pode ser encontrada e destruída.",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "Nas pessoas, essas moléculas se chamam HLA. Os seus genes são a parte mais variável do genoma humano, com mais de 25.000 versões conhecidas; por isso, antes de um transplante, busca-se a compatibilidade de HLA entre doador e paciente.",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "Alguns vírus bloqueiam essa exibição, e muitos cânceres a perdem, então os linfócitos T não conseguem vê-los. Experimentos em camundongos apontaram uma reserva: as células NK (natural killer) atacam células que mostram MHC de classe I de menos.",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Todo peptídeo fica preso pelas duas pontas, mas o meio dele pode apontar para cima, para baixo ou para o lado: assim cada um mostra aos linfócitos T uma face própria.",
   "fact": "mhc_peptide_middles"
@@ -106,12 +132,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "O MHC humano, cujos genes codificam as moléculas HLA, é a região mais polimórfica do genoma humano: em 2019 eram conhecidas mais de 25.000 sequências alélicas de 45 genes, e essas variantes são decisivas para o sucesso de um transplante.",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "Células de linfoma de camundongo que tinham perdido as suas moléculas do MHC de classe I (H-2) foram rejeitadas por uma defesa não adaptativa, que, segundo os autores, é realizada por células NK (natural killer) que detectam a ausência ou a redução do MHC próprio.",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "Em cinco peptídeos virais ligados ao HLA-A2, as pontas e as cadeias laterais âncora se ligam do mesmo modo, mas o meio de cada peptídeo assume uma forma muito diferente: um resíduo central aponta para cima em alguns peptídeos e para baixo ou para o lado em outros, onde um receptor de células T pode distingui-los.",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "As moléculas do MHC de classe I ligam peptídeos derivados das proteínas que uma célula está expressando e os exibem na superfície celular, para que os linfócitos T CD8 (citotóxicos) possam identificar células que fabricam proteínas anormais, como células de câncer com proteínas mutadas. A perda da apresentação pelo MHC de classe I é frequente em muitos cânceres e é uma das formas de eles escaparem desses linfócitos T.",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "A exibição de peptídeos pelo MHC de classe I é um sistema de vigilância contra patógenos invasores, e muitos vírus desenvolveram formas de bloquear etapas dessa via para que os seus peptídeos não sejam exibidos.",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -136,7 +194,7 @@
    "view": "side",
    "lod": 0,
    "title": "Um expositor",
-   "text": "O MHC de classe I fica na superfície de quase todas as células do seu corpo. Uma longa cadeia pesada se dobra formando em cima a {groove|fenda de ligação ao peptídeo} e embaixo o {alpha3}, que numa célula viva continua até a membrana; este modelo para logo antes dela. Uma pequena parceira, a {b2m}, se encaixa ao lado do α3, sob a fenda.",
+   "text": "O MHC de classe I fica na superfície de quase todas as células do seu corpo. Uma longa cadeia pesada se dobra formando em cima a {groove|fenda de ligação ao peptídeo} e embaixo o {alpha3}, que numa célula viva continua até a membrana; este modelo para logo antes dela. Uma pequena parceira, a {b2m}, se encaixa ao lado do α3, sob a fenda. A fenda fica no topo, voltada para fora da célula, onde um linfócito T que passe pode lê-la.",
    "predict": {
     "question": "Células saudáveis, sem infecção, também têm MHC de classe I. O que ele segura nelas?",
     "options": [
@@ -155,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Um peptídeo na fenda",
-   "text": "De cima: duas longas hélices margeiam a {groove}, que tem uma folha β como assoalho. Nela fica um {peptide} de nove aminoácidos, cortado de uma proteína do vírus HTLV-1. Bolsos em cada ponta da fenda prendem as duas pontas do peptídeo e algumas de suas cadeias laterais, chamadas âncoras."
+   "text": "De cima: duas longas hélices margeiam a {groove}, que tem uma folha β como assoalho. Nela fica um {peptide} de nove aminoácidos, cortado de uma proteína do vírus HTLV-1. Bolsos em cada ponta da fenda prendem as duas pontas do peptídeo e algumas de suas cadeias laterais, chamadas âncoras. Como ela segura principalmente as pontas, uma mesma fenda pode abrigar muitos peptídeos diferentes, e assim uma célula pode mostrar pedaços de muitas das suas proteínas."
   },
   {
    "id": "held-by-both-ends",

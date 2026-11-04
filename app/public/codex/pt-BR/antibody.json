@@ -9,7 +9,7 @@
  "id": "antibody",
  "number": 230,
  "title": "Anticorpo",
- "subtitle": "Uma proteína em forma de Y que agarra um micróbio e o marca para ser destruído",
+ "subtitle": "A proteína que o seu corpo fabrica para capturar um micróbio e marcá-lo para ser destruído",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quando um micróbio entra no seu corpo, o seu sistema imunológico fabrica anticorpos que se encaixam nele. Os anticorpos grudam no micróbio. Eles podem impedir que um vírus ou uma toxina causem dano e marcam o micróbio para que os glóbulos brancos e outras defesas o eliminem.",
+   "facts": [
+    "antibody_effector_functions"
+   ]
+  },
+  "points": [
+   {
+    "id": "memory",
+    "text": "Depois de uma infecção ou de uma vacina, os anticorpos contra aquele micróbio ficam no seu sangue por anos. Os anticorpos contra o sarampo levariam, pelas estimativas, 200 anos ou mais para cair pela metade; os do tétano caem pela metade em cerca de 11.",
+    "facts": [
+     "antibody_lasting_immunity"
+    ]
+   },
+   {
+    "id": "variety",
+    "text": "O seu corpo pode fabricar, pelas estimativas, um trilhão ou mais de anticorpos diferentes; por isso, em princípio, ele consegue responder a quase qualquer micróbio, até a um que nunca encontrou.",
+    "facts": [
+     "antibody_repertoire_size"
+    ]
+   },
+   {
+    "id": "from-mother",
+    "text": "Antes de nascer, o bebê recebe da mãe, pela placenta, anticorpos IgG, o tipo mostrado aqui. Eles protegem o recém-nascido enquanto as suas próprias defesas de anticorpos ainda são fracas.",
+    "facts": [
+     "antibody_placental_transfer"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este anticorpo é assimétrico: sua haste fica inclinada em relação aos braços, e os dois braços se dobram em ângulos de cotovelo que diferem em 16°.",
   "fact": "antibody_asymmetry"
@@ -145,6 +175,38 @@
     "doi": "10.1021/bi962514+",
     "pmid": 9048542
    }
+  },
+  "antibody_effector_functions": {
+   "statement": "Os anticorpos defendem contra micróbios reconhecendo microrganismos ou células infectadas: podem neutralizar diretamente um patógeno ou uma toxina e, ao acionar o resto do sistema imunológico, promovem a captura e a eliminação de bactérias, vírus, fungos e parasitas.",
+   "source": {
+    "citation": "Lu LL, Suscovich TJ, Fortune SM, Alter G (2018) Beyond binding: antibody effector functions in infectious diseases. Nat Rev Immunol 18:46–61.",
+    "doi": "10.1038/nri.2017.106",
+    "pmid": 29063907
+   }
+  },
+  "antibody_lasting_immunity": {
+   "statement": "Acompanhados por até 26 anos, os níveis de anticorpos contra vírus foram muito estáveis, com meias-vidas estimadas de mais de 200 anos para sarampo e caxumba; os anticorpos contra tétano e difteria caíram mais depressa, com meias-vidas de cerca de 11 e 19 anos.",
+   "source": {
+    "citation": "Amanna IJ, Carlson NE, Slifka MK (2007) Duration of humoral immunity to common viral and vaccine antigens. N Engl J Med 357:1903–1915.",
+    "doi": "10.1056/NEJMoa066092",
+    "pmid": 17989383
+   }
+  },
+  "antibody_placental_transfer": {
+   "statement": "A IgG é a única classe de anticorpo que atravessa a placenta humana em quantidade significativa; a IgG da mãe protege o bebê enquanto a sua própria resposta de anticorpos ainda é ineficiente.",
+   "source": {
+    "citation": "Palmeira P, Quinello C, Silveira-Lessa AL, Zago CA, Carneiro-Sampaio M (2012) IgG placental transfer in healthy and pathological pregnancies. Clin Dev Immunol 2012:985646.",
+    "doi": "10.1155/2012/985646",
+    "pmid": 22235228
+   }
+  },
+  "antibody_repertoire_size": {
+   "statement": "Estima-se que o repertório humano de anticorpos virgens contenha pelo menos 10¹² anticorpos únicos, o que, em princípio, permite a uma pessoa produzir uma resposta de anticorpos contra qualquer molécula estranha.",
+   "source": {
+    "citation": "Briney B, Inderbitzin A, Joyce C, Burton DR (2019) Commonality despite exceptional diversity in the baseline human antibody repertoire. Nature 566:393–397.",
+    "doi": "10.1038/s41586-019-0879-y",
+    "pmid": 30664748
+   }
   }
  },
  "default_view": "front",
@@ -164,14 +226,14 @@
    "view": "front",
    "lod": 0,
    "title": "Dois braços e uma haste",
-   "text": "Um anticorpo tem forma de Y. Cada braço, chamado Fab, é uma {light-chains|cadeia leve} pareada com a metade de cima de uma {heavy-chains|cadeia pesada}. As metades de baixo das duas cadeias pesadas se juntam e formam a haste, a {fc|Fc}. São quatro cadeias ao todo, duas pesadas e duas leves, unidas por pontes dissulfeto."
+   "text": "Um anticorpo tem forma de Y. Cada braço, chamado Fab, é uma {light-chains|cadeia leve} pareada com a metade de cima de uma {heavy-chains|cadeia pesada}. As metades de baixo das duas cadeias pesadas se juntam e formam a haste, a {fc|Fc}. São quatro cadeias ao todo, duas pesadas e duas leves, unidas por pontes dissulfeto. Os braços capturam o alvo; a haste é a parte que o resto do sistema imunológico lê."
   },
   {
    "id": "tips-that-fit",
    "view": "front",
    "lod": 0,
    "title": "Pontas que se encaixam em um alvo",
-   "text": "Na ponta de cada braço, seis {antigen-loops|alças}, três de cada cadeia, formam um sítio de ligação. Essas alças mudam de um anticorpo para outro, então cada anticorpo se encaixa em uma forma específica, o seu antígeno. As duas pontas de um mesmo anticorpo são idênticas, por isso ele pode segurar duas cópias do seu antígeno ao mesmo tempo.",
+   "text": "Na ponta de cada braço, seis {antigen-loops|alças}, três de cada cadeia, formam um sítio de ligação. Essas alças mudam de um anticorpo para outro, então cada anticorpo se encaixa em uma forma específica, o seu antígeno. As duas pontas de um mesmo anticorpo são idênticas, por isso ele pode segurar duas cópias do seu antígeno ao mesmo tempo. Mudar só essas alças é o que permite a um mesmo corpo fabricar anticorpos para tantos micróbios diferentes.",
    "predict": {
     "question": "Um anticorpo se prendeu a uma bactéria. O que acontece em seguida?",
     "options": [

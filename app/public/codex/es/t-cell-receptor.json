@@ -9,7 +9,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "Receptor de linfocitos T",
- "subtitle": "Cómo un linfocito T lee un péptido que le muestra otra célula",
+ "subtitle": "El receptor que usa un linfocito T citotóxico para encontrar células infectadas",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,31 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Los virus se multiplican dentro de tus células. Los linfocitos T citotóxicos encuentran las células infectadas y las destruyen. El receptor de cada linfocito T lee los trozos de proteína que otras células muestran en el CMH de clase I; cuando encaja con un trozo de virus, el linfocito T mata esa célula.",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "Entre todos, tus linfocitos T llevan al menos 100 millones de receptores distintos. La mayoría se forman en el timo, un órgano del pecho, durante los primeros veinte años de vida.",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "En un ensayo clínico, a los linfocitos T de los propios pacientes se les dio un receptor que lee una proteína del cáncer en el HLA-A2, el CMH que se ve aquí. Los tumores se redujeron en 17 de 44 personas con sarcoma sinovial, un cáncer poco común.",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Este receptor y otro, llamado A6, leen el mismo péptido de virus en el mismo CMH. Se diferencian en 16 de los 17 aminoácidos que lo tocan y, aun así, los dos se apoyan sobre él en la misma diagonal.",
   "fact": "tcr_same_diagonal"
@@ -130,6 +154,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "En el ensayo SPEARHEAD-1, los linfocitos T de los propios pacientes recibieron un receptor de afinidad mejorada que reconoce un péptido de MAGE-A4 sobre HLA-A*02; tras una sola infusión, los tumores se redujeron (respuesta objetiva) en 17 de 44 personas con sarcoma sinovial (39 %).",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "Los linfocitos T citotóxicos son esenciales para eliminar del cuerpo las células infectadas o malignas.",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "Las moléculas del CMH de clase I y de clase II capturan antígenos peptídicos y los presentan a los receptores de linfocitos T; más de treinta estructuras de receptores unidos a péptido-CMH de clase I muestran una geometría de acoplamiento ampliamente compartida.",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "Los adultos jóvenes tienen al menos 100 millones de secuencias distintas de la cadena β del receptor de linfocitos T en sus linfocitos T CD4 y CD8 vírgenes; esta diversidad se genera en el timo durante las dos primeras décadas de vida.",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "El receptor de linfocitos T humano B7 se diferencia del receptor A6 en 16 de los 17 residuos que contactan con HLA-A2/Tax, y aun así se une al complejo en una diagonal parecida, solo algo inclinado y girado respecto a A6.",
    "source": {
@@ -160,7 +216,7 @@
    "view": "side",
    "lod": 0,
    "title": "Dos células se encuentran",
-   "text": "Un receptor de un linfocito T (arriba) sujeta una molécula de CMH de clase I de otra célula (abajo). El receptor tiene dos cadenas, una {tcr-alpha} y una {tcr-beta}, cada una con una parte variable en la punta y una parte constante cerca del linfocito T. Abajo, el {groove|surco} del CMH sostiene un {peptide} de virus, el mismo que aparece en la entrada del CMH de clase I.",
+   "text": "Un receptor de un linfocito T (arriba) sujeta una molécula de CMH de clase I de otra célula (abajo). El receptor tiene dos cadenas, una {tcr-alpha} y una {tcr-beta}, cada una con una parte variable en la punta y una parte constante cerca del linfocito T. Las puntas variables son la parte que cambia de un linfocito T a otro. Abajo, el {groove|surco} del CMH sostiene un {peptide} de virus, el mismo que aparece en la entrada del CMH de clase I.",
    "predict": {
     "question": "¿Cuántos tipos distintos de receptor lleva un solo linfocito T en su superficie?",
     "options": [
@@ -179,7 +235,7 @@
    "view": "cut",
    "lod": 0,
    "title": "Leer el péptido",
-   "text": "Corte por el péptido: los bucles del receptor presionan sobre el {groove|surco}. Los dos {cdr3|bucles CDR3}, las partes más variables del receptor, quedan sobre el centro del {peptide}. Los demás bucles se apoyan en la parte alta de las dos hélices del CMH, así que el receptor lee el péptido y el CMH a la vez."
+   "text": "Corte por el péptido: los bucles del receptor presionan sobre el {groove|surco}. Los dos {cdr3|bucles CDR3}, las partes más variables del receptor, quedan sobre el centro del {peptide}. Los demás bucles se apoyan en la parte alta de las dos hélices del CMH, así que el receptor lee el péptido y el CMH a la vez. Como están sobre el péptido, los bucles CDR3 son los mejor situados para distinguir un péptido de virus de uno de la propia célula."
   },
   {
    "id": "helpers-at-the-membrane",

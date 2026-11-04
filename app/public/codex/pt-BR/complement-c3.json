@@ -9,7 +9,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "Complemento C3",
- "subtitle": "Uma proteína do sangue que, depois de cortada, gruda nos micróbios e os marca",
+ "subtitle": "Uma proteína do sangue que gruda nos micróbios e os marca para serem engolidos",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "O seu sangue está pronto para os micróbios antes mesmo de você encontrá-los. O C3, uma das proteínas mais abundantes do sangue, espera ali desligado. Quando o sistema complemento detecta um micróbio, o C3 é cortado, gruda na superfície do micróbio e o marca, para que os glóbulos brancos o agarrem e o engulam.",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "Cada C3 que gruda ajuda a ligar mais: ele se junta a outra proteína e forma uma enzima que corta mais C3, então as marcas se acumulam depressa no micróbio.",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "Só se conhecem cerca de 40 pessoas no mundo que nasceram sem nenhum C3. Elas pegam infecções bacterianas com mais facilidade, sobretudo quando são crianças pequenas.",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "Na doença rara HPN, o complemento destrói os próprios glóbulos vermelhos da pessoa. Num ensaio clínico, 35 de 41 pacientes tratados com pegcetacoplana, um medicamento que bloqueia o C3, deixaram de precisar de transfusões de sangue.",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Esta única proteína se dobra em treze domínios e guarda por dentro uma ligação química reativa, protegida da água em dobro.",
   "fact": "c3_thirteen_domains"
@@ -128,6 +158,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "O C3b depositado numa superfície se combina com o fator B para formar uma convertase (C3bBb) que cliva mais C3 em C3b, um ciclo de amplificação que acumula C3b no alvo.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "A deficiência completa de C3 é rara: até 2016, cerca de 40 casos tinham sido descritos no mundo. Ela está associada a maior suscetibilidade a infecções bacterianas na primeira infância, e alguns pacientes também desenvolvem doença renal ou semelhante ao lúpus.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "Na hemoglobinúria paroxística noturna (HPN), o complemento destrói os glóbulos vermelhos do paciente. Num ensaio de fase 3 com pacientes ainda anêmicos sob eculizumabe, 35 de 41 pacientes (85%) tratados com pegcetacoplana, um peptídeo que tem como alvo o C3, deixaram de precisar de transfusões, contra 6 de 39 (15%) com eculizumabe.",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "O complemento precisa responder de imediato aos patógenos, mesmo no primeiro encontro, poupando as células do próprio corpo. O C3, que com cerca de 1,2 mg/mL é uma das proteínas mais abundantes do plasma sanguíneo, é o ponto onde as vias de ativação se encontram; depois de cortado, o C3b se liga covalentemente à superfície próxima e a marca para os fagócitos.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "O complemento C3 humano nativo (1.641 resíduos) se dobra em treze domínios, e um mecanismo duplo impede a hidrólise do seu grupo tioéster, essencial para a ligação covalente do C3 ativado às superfícies-alvo.",
    "source": {
@@ -158,14 +220,14 @@
    "view": "front",
    "lod": 0,
    "title": "Esperando no sangue",
-   "text": "O C3 é uma proteína grande que circula no seu sangue, desligada. Suas duas cadeias, a {beta-chain} e a {alpha-chain}, se dobram em treze domínios. De um lado fica o {ted|domínio tioéster}, que esconde uma ligação reativa. O C3 é a proteína onde se encontram todas as vias do sistema complemento."
+   "text": "O C3 é uma proteína grande que circula no seu sangue, desligada. Suas duas cadeias, a {beta-chain} e a {alpha-chain}, se dobram em treze domínios. De um lado fica o {ted|domínio tioéster}, que esconde uma ligação reativa. O C3 é a proteína onde se encontram todas as vias do sistema complemento. Desligado, ele pode esperar no sangue sem grudar em nada."
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "Um corte para ligar",
-   "text": "Quando o complemento é disparado, uma enzima corta o pequeno pedaço {c3a} da cadeia α. O C3a se afasta e ajuda a provocar a inflamação, o inchaço e a vermelhidão em volta de uma infecção. O resto, agora chamado C3b, muda de forma: sua cadeia α se rearranja e o {ted|domínio tioéster} gira para fora."
+   "text": "Quando o complemento é disparado, uma enzima corta o pequeno pedaço {c3a} da cadeia α. O C3a se afasta e ajuda a provocar a inflamação, o inchaço e a vermelhidão em volta de uma infecção. O resto, agora chamado C3b, muda de forma: sua cadeia α se rearranja e o {ted|domínio tioéster} gira para fora, pronto para agarrar a superfície onde o C3 foi cortado."
   },
   {
    "id": "a-hidden-bond",

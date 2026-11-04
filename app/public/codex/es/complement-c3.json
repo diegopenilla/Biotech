@@ -9,7 +9,7 @@
  "id": "complement-c3",
  "number": 233,
  "title": "C3 del complemento",
- "subtitle": "Una proteína de la sangre que, una vez cortada, se pega a los microbios y los marca",
+ "subtitle": "Una proteína de la sangre que se pega a los microbios y los marca para que se los traguen",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Tu sangre está preparada para los microbios antes de que te encuentres con ellos. C3, una de sus proteínas más abundantes, espera allí apagada. Cuando el sistema del complemento detecta un microbio, C3 se corta, se pega a la superficie del microbio y lo marca, para que los glóbulos blancos lo atrapen y se lo traguen.",
+   "facts": [
+    "c3_ready_in_blood"
+   ]
+  },
+  "points": [
+   {
+    "id": "amplification",
+    "text": "Cada C3 que se pega ayuda a encender más: se une a otra proteína para formar una enzima que corta más C3, así que las marcas se acumulan rápido sobre el microbio.",
+    "facts": [
+     "c3_amplification_loop"
+    ]
+   },
+   {
+    "id": "deficiency",
+    "text": "Solo se conocen unas 40 personas en el mundo que hayan nacido sin nada de C3. Contraen infecciones bacterianas con más facilidad, sobre todo cuando son niños pequeños.",
+    "facts": [
+     "c3_deficiency"
+    ]
+   },
+   {
+    "id": "medicine",
+    "text": "En una enfermedad rara llamada HPN, el complemento destruye los propios glóbulos rojos de la persona. En un ensayo clínico, 35 de 41 pacientes tratados con pegcetacoplán, un fármaco que bloquea C3, dejaron de necesitar transfusiones de sangre.",
+    "facts": [
+     "c3_pnh_pegcetacoplan"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Esta sola proteína se pliega en trece dominios y guarda dentro un enlace químico reactivo, protegido del agua por partida doble.",
   "fact": "c3_thirteen_domains"
@@ -128,6 +158,38 @@
   }
  ],
  "facts": {
+  "c3_amplification_loop": {
+   "statement": "El C3b depositado en una superficie se combina con el factor B para formar una convertasa (C3bBb) que corta más C3 en C3b, un bucle de amplificación que acumula C3b sobre la diana.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_deficiency": {
+   "statement": "La deficiencia completa de C3 es rara: hasta 2016 se habían descrito unos 40 casos en todo el mundo. Se asocia a una mayor propensión a infecciones bacterianas en la primera infancia, y algunos pacientes también desarrollan enfermedad renal o parecida al lupus.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
+  "c3_pnh_pegcetacoplan": {
+   "statement": "En la hemoglobinuria paroxística nocturna (HPN), el complemento destruye los glóbulos rojos del paciente. En un ensayo de fase 3 en pacientes que seguían con anemia pese al eculizumab, 35 de 41 pacientes (85 %) tratados con pegcetacoplán, un péptido dirigido contra C3, dejaron de necesitar transfusiones, frente a 6 de 39 (15 %) con eculizumab.",
+   "source": {
+    "citation": "Hillmen P, Szer J, Weitz I, Röth A, Höchsmann B, Panse J, et al. (2021) Pegcetacoplan versus eculizumab in paroxysmal nocturnal hemoglobinuria. N Engl J Med 384:1028–1037.",
+    "doi": "10.1056/NEJMoa2029073",
+    "pmid": 33730455
+   }
+  },
+  "c3_ready_in_blood": {
+   "statement": "El complemento debe responder de inmediato a los patógenos, incluso en el primer encuentro, sin dañar las células propias. C3, que con unos 1,2 mg/mL es una de las proteínas más abundantes del plasma sanguíneo, es el punto donde convergen las vías de activación; una vez cortado, C3b se une covalentemente a la superficie cercana y la marca para los fagocitos.",
+   "source": {
+    "citation": "Ricklin D, Reis ES, Mastellos DC, Gros P, Lambris JD (2016) Complement component C3 – the “Swiss Army Knife” of innate immunity and host defense. Immunol Rev 274:33–58.",
+    "doi": "10.1111/imr.12500",
+    "pmid": 27782325
+   }
+  },
   "c3_thirteen_domains": {
    "statement": "El C3 del complemento humano nativo (1641 residuos) se pliega en trece dominios, y un mecanismo doble impide la hidrólisis de su grupo tioéster, esencial para que el C3 activado se una covalentemente a las superficies diana.",
    "source": {
@@ -158,14 +220,14 @@
    "view": "front",
    "lod": 0,
    "title": "Esperando en la sangre",
-   "text": "C3 es una proteína grande que circula por tu sangre, apagada. Sus dos cadenas, la {beta-chain} y la {alpha-chain}, se pliegan en trece dominios. A un lado está el {ted|dominio tioéster}, que esconde dentro un enlace reactivo. C3 es la proteína en la que se juntan todas las vías del sistema del complemento."
+   "text": "C3 es una proteína grande que circula por tu sangre, apagada. Sus dos cadenas, la {beta-chain} y la {alpha-chain}, se pliegan en trece dominios. A un lado está el {ted|dominio tioéster}, que esconde dentro un enlace reactivo. C3 es la proteína en la que se juntan todas las vías del sistema del complemento. Mientras está apagada, puede esperar en la sangre sin pegarse a nada."
   },
   {
    "id": "cut-to-switch-on",
    "view": "back",
    "lod": 0,
    "title": "Un corte para activarse",
-   "text": "Cuando se dispara el complemento, una enzima corta el pequeño trozo {c3a} de la cadena α. C3a se aleja y ayuda a provocar la inflamación, la hinchazón y el enrojecimiento alrededor de una infección. El resto, que ahora se llama C3b, cambia de forma: su cadena α se reordena y el {ted|dominio tioéster} se despliega hacia fuera."
+   "text": "Cuando se dispara el complemento, una enzima corta el pequeño trozo {c3a} de la cadena α. C3a se aleja y ayuda a provocar la inflamación, la hinchazón y el enrojecimiento alrededor de una infección. El resto, que ahora se llama C3b, cambia de forma: su cadena α se reordena y el {ted|dominio tioéster} se despliega hacia fuera, listo para agarrarse a la superficie donde se cortó C3."
   },
   {
    "id": "a-hidden-bond",

@@ -9,7 +9,7 @@
  "id": "mhc-class-i",
  "number": 231,
  "title": "MHC class I",
- "subtitle": "Holds up pieces of a cell's proteins for T cells to inspect",
+ "subtitle": "How a cell shows T cells what it is making inside",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,33 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Nearly every cell in your body shows what it is making inside. MHC class I carries short pieces of the cell's proteins to its surface, where killer T cells inspect them. A cell infected by a virus, or a cancer cell making faulty proteins, shows pieces of those too, and can be found and destroyed.",
+   "facts": [
+    "mhc_shows_inside",
+    "mhc_viral_evasion"
+   ]
+  },
+  "points": [
+   {
+    "id": "transplants",
+    "text": "In people these molecules are called HLA. Their genes are the most variable part of the human genome, with over 25,000 known versions, so donors and patients are matched for HLA before a transplant.",
+    "facts": [
+     "mhc_hla_variants"
+    ]
+   },
+   {
+    "id": "hiding",
+    "text": "Some viruses block this display, and many cancers lose it, so T cells cannot see them. Experiments in mice pointed to a backup: natural killer cells attack cells that show too little MHC class I.",
+    "facts": [
+     "mhc_viral_evasion",
+     "mhc_shows_inside",
+     "mhc_missing_self"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Every peptide is gripped by its two ends, but its middle can point up, down or sideways, so each one shows T cells a face of its own.",
   "fact": "mhc_peptide_middles"
@@ -106,12 +132,44 @@
   }
  ],
  "facts": {
+  "mhc_hla_variants": {
+   "statement": "The human MHC, whose genes encode the HLA molecules, is the most polymorphic region of the human genome: over 25,000 allele sequences for 45 genes were known by 2019, and these variants are critical for the successful outcome of transplantation.",
+   "source": {
+    "citation": "Robinson J, Barker DJ, Georgiou X, Cooper MA, Flicek P, Marsh SGE (2020) IPD-IMGT/HLA Database. Nucleic Acids Res 48:D948–D955.",
+    "doi": "10.1093/nar/gkz950",
+    "pmid": 31667505
+   }
+  },
+  "mhc_missing_self": {
+   "statement": "Mouse lymphoma cells that had lost their MHC class I (H-2) molecules were rejected by a non-adaptive defence, which the authors proposed is carried out by natural killer cells that detect missing or reduced self-MHC.",
+   "source": {
+    "citation": "Kärre K, Ljunggren HG, Piontek G, Kiessling R (1986) Selective rejection of H-2-deficient lymphoma variants suggests alternative immune defence strategy. Nature 319:675–678.",
+    "doi": "10.1038/319675a0",
+    "pmid": 3951539
+   }
+  },
   "mhc_peptide_middles": {
    "statement": "In five viral peptides bound to HLA-A2, the ends and the anchor side chains bind alike, but the middle of each peptide takes a strikingly different shape: a central residue points up in some peptides and down or sideways in others, where a T-cell receptor can tell them apart.",
    "source": {
     "citation": "Madden DR, Garboczi DN, Wiley DC (1993) The antigenic identity of peptide-MHC complexes: a comparison of the conformations of five viral peptides presented by HLA-A2. Cell 75:693–708.",
     "doi": "10.1016/0092-8674(93)90490-H",
     "pmid": 7694806
+   }
+  },
+  "mhc_shows_inside": {
+   "statement": "MHC class I molecules bind peptides made from the proteins a cell is expressing and display them on the cell surface, so that CD8 (killer) T cells can identify cells making abnormal proteins, such as cancer cells with mutated proteins. Loss of MHC class I presentation is frequent in many cancers and is one way they escape these T cells.",
+   "source": {
+    "citation": "Dhatchinamoorthy K, Colbert JD, Rock KL (2021) Cancer immune evasion through loss of MHC class I antigen presentation. Front Immunol 12:636568.",
+    "doi": "10.3389/fimmu.2021.636568",
+    "pmid": 33767702
+   }
+  },
+  "mhc_viral_evasion": {
+   "statement": "The display of peptides by MHC class I is a surveillance system against invading pathogens, and many viruses have evolved ways to block steps of this pathway so that their peptides are not shown.",
+   "source": {
+    "citation": "Hansen TH, Bouvier M (2009) MHC class I antigen presentation: learning from viral evasion strategies. Nat Rev Immunol 9:503–513.",
+    "doi": "10.1038/nri2575",
+    "pmid": 19498380
    }
   }
  },
@@ -136,7 +194,7 @@
    "view": "side",
    "lod": 0,
    "title": "A display stand",
-   "text": "MHC class I sits on the surface of nearly every cell in your body. One long heavy chain folds into the {groove|peptide-binding groove} on top and the {alpha3} below, which in a living cell continues into the membrane; this model stops just short of it. A small partner, {b2m}, tucks in beside α3, under the groove.",
+   "text": "MHC class I sits on the surface of nearly every cell in your body. One long heavy chain folds into the {groove|peptide-binding groove} on top and the {alpha3} below, which in a living cell continues into the membrane; this model stops just short of it. A small partner, {b2m}, tucks in beside α3, under the groove. The groove sits at the top, facing out from the cell, where a passing T cell can read it.",
    "predict": {
     "question": "Healthy, uninfected cells also carry MHC class I. What does it hold on them?",
     "options": [
@@ -155,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "A peptide in the groove",
-   "text": "From above: two long helices line the {groove}, with a β-sheet as its floor. Lying in it is a {peptide} nine amino acids long, cut from a protein of the HTLV-1 virus. Pockets at each end of the groove grip the peptide's two ends and a couple of its side chains, called anchors."
+   "text": "From above: two long helices line the {groove}, with a β-sheet as its floor. Lying in it is a {peptide} nine amino acids long, cut from a protein of the HTLV-1 virus. Pockets at each end of the groove grip the peptide's two ends and a couple of its side chains, called anchors. Because it grips mainly the ends, one groove can hold many different peptides, so a cell can show pieces of many of its proteins."
   },
   {
    "id": "held-by-both-ends",

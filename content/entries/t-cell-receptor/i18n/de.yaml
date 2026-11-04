@@ -1,5 +1,5 @@
 title: T-Zell-Rezeptor
-subtitle: Wie eine T-Zelle ein Peptid liest, das ihr eine andere Zelle zeigt
+subtitle: Der Rezeptor, mit dem eine Killer-T-Zelle infizierte Zellen findet
 habitat: Oberfläche von T-Zellen, gegenüber der Oberfläche einer anderen Zelle
 wonder:
   text: Dieser Rezeptor und ein anderer namens A6 lesen dasselbe Viruspeptid auf demselben MHC. Sie unterscheiden sich in 16 der 17 Aminosäuren, die es berühren, und doch legen sich beide in derselben Diagonale darüber.
@@ -47,7 +47,7 @@ stats:
 tour:
   two-cells-meet:
     title: Zwei Zellen begegnen sich
-    text: Ein Rezeptor einer T-Zelle (oben) packt ein MHC-Klasse-I-Molekül einer anderen Zelle (unten). Der Rezeptor hat zwei Ketten, eine {tcr-alpha} und eine {tcr-beta}, jede mit einem variablen Teil an der Spitze und einem konstanten Teil nahe der T-Zelle. Unten hält die {groove|Furche} des MHC ein {peptide|Peptid} eines Virus, dasselbe wie im Eintrag zum MHC-Klasse-I-Molekül.
+    text: Ein Rezeptor einer T-Zelle (oben) packt ein MHC-Klasse-I-Molekül einer anderen Zelle (unten). Der Rezeptor hat zwei Ketten, eine {tcr-alpha} und eine {tcr-beta}, jede mit einem variablen Teil an der Spitze und einem konstanten Teil nahe der T-Zelle. Die variablen Spitzen sind der Teil, der sich von T-Zelle zu T-Zelle unterscheidet. Unten hält die {groove|Furche} des MHC ein {peptide|Peptid} eines Virus, dasselbe wie im Eintrag zum MHC-Klasse-I-Molekül.
     predict:
       question: Wie viele verschiedene Sorten von Rezeptoren trägt eine einzelne T-Zelle auf ihrer Oberfläche?
       options:
@@ -58,7 +58,15 @@ tour:
       reveal: Viele Kopien einer einzigen Sorte. Während jede T-Zelle reift, mischt sie Gensegmente neu und baut daraus ihren eigenen Rezeptor, deshalb tragen verschiedene T-Zellen verschiedene Rezeptoren. Zusammen erkennen sie eine riesige Vielfalt von Peptiden, doch jede Zelle reagiert nur auf die wenigen, die zu ihrem Rezeptor passen.
   reading-the-peptide:
     title: Das Peptid lesen
-    text: 'Schnitt durch das Peptid: Die Schleifen des Rezeptors drücken sich auf die {groove|Furche}. Die beiden {cdr3|CDR3-Schleifen}, die variabelsten Teile des Rezeptors, liegen über der Mitte des {peptide|Peptids}. Die übrigen Schleifen ruhen auf den Oberseiten der beiden Helices des MHC, so liest der Rezeptor Peptid und MHC zusammen.'
+    text: 'Schnitt durch das Peptid: Die Schleifen des Rezeptors drücken sich auf die {groove|Furche}. Die beiden {cdr3|CDR3-Schleifen}, die variabelsten Teile des Rezeptors, liegen über der Mitte des {peptide|Peptids}. Die übrigen Schleifen ruhen auf den Oberseiten der beiden Helices des MHC, so liest der Rezeptor Peptid und MHC zusammen. Da sie über dem Peptid liegen, sind die CDR3-Schleifen am besten dafür platziert, ein Viruspeptid von einem zelleigenen zu unterscheiden.'
   helpers-at-the-membrane:
     title: Helfer an der Membran
     text: Der Rezeptor arbeitet nicht allein. Auf einer T-Zelle liegen seine konstanten Teile neben CD3-Proteinen, die das Signal ins Zellinnere weiterleiten, und ein Korezeptor namens CD8 packt die {alpha3|α3-Domäne} des MHC von der Seite. So prüft eine Killer-T-Zelle die Zellen, denen sie begegnet, und zerstört eine, die ein Viruspeptid zeigt, das zu ihrem Rezeptor passt.
+why:
+  lead:
+    text: Viren vermehren sich in deinen Zellen. Killer-T-Zellen finden infizierte Zellen und zerstören sie. Der Rezeptor jeder T-Zelle liest die Proteinstücke, die andere Zellen auf MHC-Klasse-I-Molekülen zeigen; passt er zu einem Virusstück, tötet die T-Zelle diese Zelle.
+  points:
+    variety:
+      text: Zusammen tragen deine T-Zellen mindestens 100 Millionen verschiedene Rezeptoren. Die meisten entstehen im Thymus, einem Organ in deiner Brust, in den ersten zwanzig Lebensjahren.
+    engineered-receptors:
+      text: In einer Studie erhielten die eigenen T-Zellen von Patienten einen Rezeptor, der ein Krebsprotein auf HLA-A2 liest, dem hier gezeigten MHC. Bei 17 von 44 Menschen mit Synovialsarkom, einem seltenen Krebs, schrumpften die Tumoren.

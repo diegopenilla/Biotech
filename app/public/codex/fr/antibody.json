@@ -9,7 +9,7 @@
  "id": "antibody",
  "number": 230,
  "title": "Anticorps",
- "subtitle": "Une protéine en forme de Y qui saisit un microbe et le désigne pour qu’il soit détruit",
+ "subtitle": "La protéine que votre corps fabrique pour saisir un microbe et le désigner pour qu’il soit détruit",
  "types": [
   {
    "id": "immunity",
@@ -20,7 +20,37 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Quand un microbe entre dans votre corps, votre système immunitaire fabrique des anticorps qui lui correspondent. Les anticorps se collent au microbe. Ils peuvent empêcher un virus ou une toxine de nuire, et ils désignent le microbe pour que les globules blancs et d’autres défenses l’éliminent.",
+   "facts": [
+    "antibody_effector_functions"
+   ]
+  },
+  "points": [
+   {
+    "id": "memory",
+    "text": "Après une infection ou un vaccin, les anticorps contre ce microbe restent des années dans votre sang. Les anticorps contre la rougeole mettraient, selon les estimations, 200 ans ou plus à diminuer de moitié ; ceux contre le tétanos diminuent de moitié en 11 ans environ.",
+    "facts": [
+     "antibody_lasting_immunity"
+    ]
+   },
+   {
+    "id": "variety",
+    "text": "Votre corps peut fabriquer, selon les estimations, mille milliards d’anticorps différents ou plus : en principe, il peut donc répondre à presque n’importe quel microbe, même à un microbe qu’il n’a jamais rencontré.",
+    "facts": [
+     "antibody_repertoire_size"
+    ]
+   },
+   {
+    "id": "from-mother",
+    "text": "Avant la naissance, le bébé reçoit de sa mère, à travers le placenta, des anticorps IgG, le type montré ici. Ils protègent le nouveau-né tant que ses propres défenses en anticorps sont encore faibles.",
+    "facts": [
+     "antibody_placental_transfer"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Cet anticorps est de travers : sa tige est inclinée par rapport à ses bras, et les deux bras se plient selon des angles de coude qui diffèrent de 16°.",
   "fact": "antibody_asymmetry"
@@ -145,6 +175,38 @@
     "doi": "10.1021/bi962514+",
     "pmid": 9048542
    }
+  },
+  "antibody_effector_functions": {
+   "statement": "Les anticorps protègent contre les microbes en reconnaissant des micro-organismes ou des cellules infectées : ils peuvent neutraliser directement un pathogène ou une toxine et, en faisant intervenir le reste du système immunitaire, ils entraînent la capture et l’élimination de bactéries, de virus, de champignons et de parasites.",
+   "source": {
+    "citation": "Lu LL, Suscovich TJ, Fortune SM, Alter G (2018) Beyond binding: antibody effector functions in infectious diseases. Nat Rev Immunol 18:46–61.",
+    "doi": "10.1038/nri.2017.106",
+    "pmid": 29063907
+   }
+  },
+  "antibody_lasting_immunity": {
+   "statement": "Suivis pendant jusqu’à 26 ans, les taux d’anticorps contre des virus sont restés très stables, avec des demi-vies estimées à plus de 200 ans pour la rougeole et les oreillons ; les anticorps contre le tétanos et la diphtérie ont diminué plus vite, avec des demi-vies d’environ 11 et 19 ans.",
+   "source": {
+    "citation": "Amanna IJ, Carlson NE, Slifka MK (2007) Duration of humoral immunity to common viral and vaccine antigens. N Engl J Med 357:1903–1915.",
+    "doi": "10.1056/NEJMoa066092",
+    "pmid": 17989383
+   }
+  },
+  "antibody_placental_transfer": {
+   "statement": "Les IgG sont la seule classe d’anticorps à traverser le placenta humain en quantité notable ; les IgG de la mère protègent le nourrisson tant que sa propre réponse en anticorps reste peu efficace.",
+   "source": {
+    "citation": "Palmeira P, Quinello C, Silveira-Lessa AL, Zago CA, Carneiro-Sampaio M (2012) IgG placental transfer in healthy and pathological pregnancies. Clin Dev Immunol 2012:985646.",
+    "doi": "10.1155/2012/985646",
+    "pmid": 22235228
+   }
+  },
+  "antibody_repertoire_size": {
+   "statement": "On estime que le répertoire humain d’anticorps naïfs compte au moins 10¹² anticorps uniques, ce qui permet en principe à une personne de produire une réponse en anticorps contre n’importe quelle molécule étrangère.",
+   "source": {
+    "citation": "Briney B, Inderbitzin A, Joyce C, Burton DR (2019) Commonality despite exceptional diversity in the baseline human antibody repertoire. Nature 566:393–397.",
+    "doi": "10.1038/s41586-019-0879-y",
+    "pmid": 30664748
+   }
   }
  },
  "default_view": "front",
@@ -164,14 +226,14 @@
    "view": "front",
    "lod": 0,
    "title": "Deux bras et une tige",
-   "text": "Un anticorps a la forme d’un Y. Chaque bras, appelé Fab, est une {light-chains|chaîne légère} associée à la moitié haute d’une {heavy-chains|chaîne lourde}. Les moitiés basses des deux chaînes lourdes s’associent pour former la tige, le {fc|Fc}. Quatre chaînes en tout, deux lourdes et deux légères, reliées par des ponts disulfure."
+   "text": "Un anticorps a la forme d’un Y. Chaque bras, appelé Fab, est une {light-chains|chaîne légère} associée à la moitié haute d’une {heavy-chains|chaîne lourde}. Les moitiés basses des deux chaînes lourdes s’associent pour former la tige, le {fc|Fc}. Quatre chaînes en tout, deux lourdes et deux légères, reliées par des ponts disulfure. Les bras saisissent la cible ; la tige est la partie que lit le reste du système immunitaire."
   },
   {
    "id": "tips-that-fit",
    "view": "front",
    "lod": 0,
    "title": "Des extrémités faites pour une cible",
-   "text": "Au bout de chaque bras, six {antigen-loops|boucles}, trois de chaque chaîne, forment un site de liaison. Ces boucles changent d’un anticorps à l’autre, si bien que chaque anticorps s’ajuste à une forme précise, son antigène. Les deux extrémités d’un même anticorps sont identiques : il peut donc tenir deux exemplaires de son antigène à la fois.",
+   "text": "Au bout de chaque bras, six {antigen-loops|boucles}, trois de chaque chaîne, forment un site de liaison. Ces boucles changent d’un anticorps à l’autre, si bien que chaque anticorps s’ajuste à une forme précise, son antigène. Les deux extrémités d’un même anticorps sont identiques : il peut donc tenir deux exemplaires de son antigène à la fois. Ne changer que ces boucles, c’est ce qui permet à un même corps de fabriquer des anticorps contre tant de microbes différents.",
    "predict": {
     "question": "Un anticorps s’est accroché à une bactérie. Que se passe-t-il ensuite ?",
     "options": [

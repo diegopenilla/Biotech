@@ -8,6 +8,9 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.variety.text",
+   "why.points.engineered-receptors.text",
    "wonder.text",
    "types.immunity.label",
    "types.protein-structure.label",
@@ -47,6 +50,10 @@
    "tour.reading-the-peptide.text",
    "tour.helpers-at-the-membrane.title",
    "tour.helpers-at-the-membrane.text",
+   "facts.tcr_engineered_therapy.statement",
+   "facts.tcr_killer_t_cells.statement",
+   "facts.tcr_reads_peptide_mhc.statement",
+   "facts.tcr_repertoire_size.statement",
    "facts.tcr_same_diagonal.statement",
    "related.mhc-class-i.title",
    "related.antibody.title",
@@ -56,7 +63,7 @@
  "id": "t-cell-receptor",
  "number": 232,
  "title": "⦃Ţ-çéll ŕéçépţóŕ~~~~~~⦄",
- "subtitle": "⦃Hów á Ţ çéll ŕéádš á pépţídé héld úp bý áñóţhéŕ çéll~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé ŕéçépţóŕ á kílléŕ Ţ çéll úšéš ţó fíñd íñféçţéd çéllš~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "immunity",
@@ -67,7 +74,31 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Víŕúšéš múlţíplý íñšídé ýóúŕ çéllš. Kílléŕ Ţ çéllš fíñd íñféçţéd çéllš áñd déšţŕóý ţhém. Éáçh Ţ çéll'š ŕéçépţóŕ ŕéádš ţhé pŕóţéíñ píéçéš ţháţ óţhéŕ çéllš šhów óñ MHÇ çlášš Í; whéñ íţ fíţš á víŕúš píéçé, ţhé Ţ çéll kíllš ţháţ çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "tcr_killer_t_cells",
+    "tcr_reads_peptide_mhc"
+   ]
+  },
+  "points": [
+   {
+    "id": "variety",
+    "text": "⦃Béţwééñ ţhém, ýóúŕ Ţ çéllš çáŕŕý áţ léášţ 100 míllíóñ dífféŕéñţ ŕéçépţóŕš. Móšţ áŕé búílţ íñ ţhé ţhýmúš, áñ óŕgáñ íñ ýóúŕ çhéšţ, dúŕíñg ţhé fíŕšţ ţwéñţý ýéáŕš óf lífé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "tcr_repertoire_size"
+    ]
+   },
+   {
+    "id": "engineered-receptors",
+    "text": "⦃Íñ á ţŕíál, páţíéñţš' ówñ Ţ çéllš wéŕé gívéñ á ŕéçépţóŕ ţháţ ŕéádš á çáñçéŕ pŕóţéíñ óñ HLÁ-Á2, ţhé MHÇ šhówñ héŕé. Ţúmóúŕš šhŕáñk íñ 17 óf 44 péóplé wíţh šýñóvíál šáŕçómá, á ŕáŕé çáñçéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "tcr_engineered_therapy"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ţhíš ŕéçépţóŕ áñd áñóţhéŕ, çálléd Á6, ŕéád ţhé šámé víŕúš pépţídé óñ ţhé šámé MHÇ. Ţhéý dífféŕ íñ 16 óf ţhé 17 ámíñó áçídš ţháţ ţóúçh íţ, ýéţ bóţh líé áçŕóšš íţ óñ ţhé šámé díágóñál.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "tcr_same_diagonal"
@@ -177,6 +208,38 @@
   }
  ],
  "facts": {
+  "tcr_engineered_therapy": {
+   "statement": "⦃Íñ ţhé ŠPÉÁŔHÉÁD-1 ţŕíál, páţíéñţš' ówñ Ţ çéllš wéŕé gívéñ áñ áffíñíţý-éñháñçéd ŕéçépţóŕ ţháţ ŕéçógñízéš á MÁGÉ-Á4 pépţídé óñ HLÁ-Á*02; áfţéŕ óñé íñfúšíóñ, ţúmóúŕš šhŕáñk (áñ óbjéçţívé ŕéšpóñšé) íñ 17 óf 44 péóplé wíţh šýñóvíál šáŕçómá (39%).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "D'Angelo SP, Araujo DM, Abdul Razak AR, Agulnik M, Attia S, Blay JY, et al. (2024) Afamitresgene autoleucel for advanced synovial sarcoma and myxoid round cell liposarcoma (SPEARHEAD-1): an international, open-label, phase 2 trial. Lancet 403:1460–1471.",
+    "doi": "10.1016/S0140-6736(24)00319-2",
+    "pmid": 38554725
+   }
+  },
+  "tcr_killer_t_cells": {
+   "statement": "⦃Çýţóţóxíç (kílléŕ) Ţ çéllš áŕé çŕíţíçál fóŕ élímíñáţíñg íñféçţéd óŕ málígñáñţ çéllš íñ ţhé bódý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Halle S, Halle O, Förster R (2017) Mechanisms and dynamics of T cell-mediated cytotoxicity in vivo. Trends Immunol 38:432–443.",
+    "doi": "10.1016/j.it.2017.04.002",
+    "pmid": 28499492
+   }
+  },
+  "tcr_reads_peptide_mhc": {
+   "statement": "⦃MHÇ çlášš Í áñd çlášš ÍÍ móléçúléš çápţúŕé pépţídé áñţígéñš áñd pŕéšéñţ ţhém ţó Ţ-çéll ŕéçépţóŕš; óvéŕ ţhíŕţý šţŕúçţúŕéš óf ŕéçépţóŕš bóúñd ţó pépţídé–MHÇ çlášš Í šhów á bŕóádlý šháŕéd dóçkíñg géóméţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Rossjohn J, Gras S, Miles JJ, Turner SJ, Godfrey DI, McCluskey J (2015) T cell antigen receptor recognition of antigen-presenting molecules. Annu Rev Immunol 33:169–200.",
+    "doi": "10.1146/annurev-immunol-032414-112334",
+    "pmid": 25493333
+   }
+  },
+  "tcr_repertoire_size": {
+   "statement": "⦃Ýóúñg ádúlţš çáŕŕý áţ léášţ 100 míllíóñ dífféŕéñţ Ţ-çéll ŕéçépţóŕ β-çháíñ šéqúéñçéš íñ ţhéíŕ ñáívé ÇD4 áñd ÇD8 Ţ çéllš; ţhíš dívéŕšíţý íš géñéŕáţéd íñ ţhé ţhýmúš dúŕíñg ţhé fíŕšţ ţwó déçádéš óf lífé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Qi Q, Liu Y, Cheng Y, Glanville J, Zhang D, Lee JY, Olshen RA, Weyand CM, Boyd SD, Goronzy JJ (2014) Diversity and clonal selection in the human T-cell repertoire. PNAS 111:13139–13144.",
+    "doi": "10.1073/pnas.1409155111",
+    "pmid": 25157137
+   }
+  },
   "tcr_same_diagonal": {
    "statement": "⦃Ţhé húmáñ Ţ-çéll ŕéçépţóŕ B7 dífféŕš fŕóm ţhé Á6 ŕéçépţóŕ íñ 16 óf ţhé 17 ŕéšídúéš ţháţ çóñţáçţ HLÁ-Á2/Ţáx, ýéţ bíñdš ţhé çómpléx íñ á šímíláŕ díágóñál máññéŕ, óñlý šlíghţlý ţíppéd áñd ŕóţáţéd ŕéláţívé ţó Á6.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -207,7 +270,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Ţwó çéllš mééţ~~~~~~⦄",
-   "text": "⦃Á ŕéçépţóŕ fŕóm á Ţ çéll (ţóp) gŕípš áñ MHÇ çlášš Í móléçúlé fŕóm áñóţhéŕ çéll (bóţţóm). Ţhé ŕéçépţóŕ háš ţwó çháíñš, áñ {tcr-alpha} áñd á {tcr-beta}, éáçh wíţh á váŕíáblé páŕţ áţ íţš ţíp áñd á çóñšţáñţ páŕţ ñéáŕ ţhé Ţ çéll. Bélów, ţhé MHÇ'š {groove|gŕóóvé} hóldš á víŕúš {peptide}, ţhé šámé óñé šhówñ íñ ţhé MHÇ çlášš Í éñţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Á ŕéçépţóŕ fŕóm á Ţ çéll (ţóp) gŕípš áñ MHÇ çlášš Í móléçúlé fŕóm áñóţhéŕ çéll (bóţţóm). Ţhé ŕéçépţóŕ háš ţwó çháíñš, áñ {tcr-alpha} áñd á {tcr-beta}, éáçh wíţh á váŕíáblé páŕţ áţ íţš ţíp áñd á çóñšţáñţ páŕţ ñéáŕ ţhé Ţ çéll. Ţhé váŕíáblé ţípš áŕé ţhé páŕţ ţháţ dífféŕš fŕóm óñé Ţ çéll ţó ţhé ñéxţ. Bélów, ţhé MHÇ'š {groove|gŕóóvé} hóldš á víŕúš {peptide}, ţhé šámé óñé šhówñ íñ ţhé MHÇ çlášš Í éñţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Hów máñý dífféŕéñţ kíñdš óf ŕéçépţóŕ dóéš á šíñglé Ţ çéll çáŕŕý óñ íţš šúŕfáçé?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -226,7 +289,7 @@
    "view": "cut",
    "lod": 0,
    "title": "⦃Ŕéádíñg ţhé pépţídé~~~~~~~~⦄",
-   "text": "⦃Çúţ ţhŕóúgh ţhé pépţídé: ţhé ŕéçépţóŕ'š lóópš pŕéšš dówñ óñţó ţhé {groove|gŕóóvé}. Ţhé ţwó {cdr3|ÇDŔ3 lóópš}, ţhé móšţ váŕíáblé páŕţš óf ţhé ŕéçépţóŕ, šíţ óvéŕ ţhé míddlé óf ţhé {peptide}. Ţhé óţhéŕ lóópš ŕéšţ óñ ţhé ţópš óf ţhé MHÇ'š ţwó hélíçéš, šó ţhé ŕéçépţóŕ ŕéádš pépţídé áñd MHÇ ţógéţhéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Çúţ ţhŕóúgh ţhé pépţídé: ţhé ŕéçépţóŕ'š lóópš pŕéšš dówñ óñţó ţhé {groove|gŕóóvé}. Ţhé ţwó {cdr3|ÇDŔ3 lóópš}, ţhé móšţ váŕíáblé páŕţš óf ţhé ŕéçépţóŕ, šíţ óvéŕ ţhé míddlé óf ţhé {peptide}. Ţhé óţhéŕ lóópš ŕéšţ óñ ţhé ţópš óf ţhé MHÇ'š ţwó hélíçéš, šó ţhé ŕéçépţóŕ ŕéádš pépţídé áñd MHÇ ţógéţhéŕ. Šíţţíñg óvéŕ ţhé pépţídé, ţhé ÇDŔ3 lóópš áŕé béšţ pláçéd ţó ţéll á víŕúš pépţídé fŕóm óñé óf ţhé çéll'š ówñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "helpers-at-the-membrane",
