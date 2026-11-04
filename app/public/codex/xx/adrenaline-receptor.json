@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.inhalers.text",
+   "why.points.beta-blockers.text",
+   "why.points.nobel.text",
    "wonder.text",
    "types.signaling.label",
    "types.membrane.label",
@@ -52,6 +56,11 @@
    "tour.prying-it-open.text",
    "tour.lab-add-ons.title",
    "tour.lab-add-ons.text",
+   "facts.adrenaline_receptor_airways.statement",
+   "facts.adrenaline_receptor_albuterol.statement",
+   "facts.adrenaline_receptor_beta_blockers.statement",
+   "facts.adrenaline_receptor_fright.statement",
+   "facts.adrenaline_receptor_nobel.statement",
    "facts.b2ar_gs_complex.statement",
    "facts.gpcr_drugs.statement",
    "related.ras.title",
@@ -62,7 +71,7 @@
  "id": "adrenaline-receptor",
  "number": 130,
  "title": "⦃Ádŕéñálíñé ŕéçépţóŕ~~~~~~~~⦄",
- "subtitle": "⦃Ţhé ŕéçépţóŕ ţháţ šéñšéš ádŕéñálíñé óúţšídé á çéll áñd šwíţçhéš óñ á G pŕóţéíñ íñšídé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé ŕéçépţóŕ ţháţ léţš ýóúŕ çéllš féél ádŕéñálíñé áñd pášš ţhé áláŕm íñšídé~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "signaling",
@@ -73,7 +82,40 @@
    "label": "⦃Mémbŕáñé~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Whéñ ýóú géţ á fŕíghţ, ýóúŕ ádŕéñál gláñdš ŕéléášé ádŕéñálíñé íñţó ýóúŕ blóód. Ýóúŕ héáŕţ špéédš úp, ýóúŕ áíŕwáýš wídéñ áñd šúgáŕ áñd fáţ flóód ýóúŕ blóód, šó ýóúŕ múšçléš géţ móŕé fúél áñd óxýgéñ. Çéllš féél ţhé ádŕéñálíñé ţhŕóúgh ŕéçépţóŕš íñ ţhéíŕ óúţéŕ mémbŕáñé, šúçh áš ţhíš óñé, ţhé β2 ŕéçépţóŕ, çómmóñ íñ ţhé áíŕwáýš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "adrenaline_receptor_fright",
+    "adrenaline_receptor_airways"
+   ]
+  },
+  "points": [
+   {
+    "id": "inhalers",
+    "text": "⦃Dúŕíñg áñ ášţhmá áţţáçk ţhé áíŕwáýš ñáŕŕów. Ŕélíévéŕ íñháléŕš šúçh áš šálbúţámól (álbúţéŕól íñ ţhé ÚŠ) šwíţçh ţhíš ŕéçépţóŕ óñ, whíçh ŕéláxéš ţhé múšçlé áŕóúñd ţhé áíŕwáýš áñd léţš áíŕ ţhŕóúgh ágáíñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "adrenaline_receptor_albuterol",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "beta-blockers",
+    "text": "⦃Ádŕéñálíñé háš ţwó kíñdš óf ŕéçépţóŕ, álphá áñd béţá, áñd béţá ŕéçépţóŕš máíñlý dŕívé ţhé héáŕţ. Médíçíñéš ţháţ blóçk ţhém, ţhé béţá blóçkéŕš, áŕé ámóñg ţhé móšţ úšéd héáŕţ médíçíñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "adrenaline_receptor_beta_blockers"
+    ]
+   },
+   {
+    "id": "nobel",
+    "text": "⦃Íñ 2011 Bŕíáñ Kóbílká'š ţéám çáúghţ ţhíš ŕéçépţóŕ íñ ţhé áçţ óf páššíñg á šígñál íñţó ţhé çéll: ţhíš çŕýšţál. Íñ 2012 hé áñd Ŕóbéŕţ Léfkówíţz šháŕéd ţhé Ñóbél Pŕízé íñ Çhémíšţŕý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "adrenaline_receptor_nobel",
+     "b2ar_gs_complex"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Ábóúţ á ţhíŕd óf áll médíçíñéš áppŕóvéd íñ ţhé ÚŠ áçţ óñ ŕéçépţóŕš óf ţhíš fámílý, ţhé G-pŕóţéíñ-çóúpléd ŕéçépţóŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "gpcr_drugs"
@@ -192,6 +234,43 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "⦃Ţhé β2 ádŕéñéŕgíç ŕéçépţóŕ íš wídéšpŕéád íñ ţhé áíŕwáýš; íţ šígñálš máíñlý ţhŕóúgh çÁMP áñd pŕóţéíñ kíñášé Á, áñd β2 ágóñíšţš ŕéláx áíŕwáý šmóóţh múšçlé, wídéñíñg ţhé áíŕwáýš óf péóplé wíţh ášţhmá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
+  "adrenaline_receptor_albuterol": {
+   "statement": "⦃Álbúţéŕól, álšó çálléd šálbúţámól, íš á çómmóñlý pŕéšçŕíbéd bŕóñçhódíláţóŕ, úšéd ţó ţŕéáţ áñd pŕévéñţ ţhé ñáŕŕówíñg óf ţhé áíŕwáýš íñ ášţhmá, íñçlúdíñg ášţhmá bŕóúghţ óñ bý éxéŕçíšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Johnson DB, Merrell BJ, Bounds CG (2024) Albuterol. StatPearls. Treasure Island (FL): StatPearls Publishing.",
+    "pmid": 29489143,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482272/"
+   }
+  },
+  "adrenaline_receptor_beta_blockers": {
+   "statement": "⦃Íñ ţhé 1940š Ŕáýmóñd Áhlqúíšţ çóñçlúdéd ţháţ ádŕéñálíñé áçţš ţhŕóúgh ţwó kíñdš óf ŕéçépţóŕ: álphá, whíçh máíñlý mákéš ţhé šmóóţh múšçlé óf blóód véššélš çóñţŕáçţ, áñd béţá, whíçh máíñlý šţímúláţéš ţhé héáŕţ. Béţá blóçkéŕš fóllówéd áñd áŕé ñów ámóñg ţhé móšţ ófţéñ úšéd héáŕţ médíçíñéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_fright": {
+   "statement": "⦃Íñ á fŕíghţ, ţhé ádŕéñál gláñdš ŕéléášé ádŕéñálíñé íñţó ţhé blóód; ţhé áíŕwáýš wídéñ, ţhé héáŕţ béáţš fášţéŕ áñd ţhé blóód fíllš wíţh šúgáŕ áñd fáţ, šó ţháţ ţhé múšçléš géţ móŕé éñéŕgý áñd óxýgéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: popular information. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/popular-information/"
+   }
+  },
+  "adrenaline_receptor_nobel": {
+   "statement": "⦃Ŕóbéŕţ J. Léfkówíţz áñd Bŕíáñ K. Kóbílká šháŕéd ţhé 2012 Ñóbél Pŕízé íñ Çhémíšţŕý fóŕ šţúdíéš óf G-pŕóţéíñ-çóúpléd ŕéçépţóŕš; íñ 2011 Kóbílká'š ţéám hád çápţúŕéd áñ ímágé óf ţhé β-ádŕéñéŕgíç ŕéçépţóŕ áţ ţhé móméñţ íţ íš áçţíváţéd bý á hóŕmóñé áñd šéñdš á šígñál íñţó ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "The Royal Swedish Academy of Sciences (2012) The Nobel Prize in Chemistry 2012: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2012/press-release/"
+   }
+  },
   "b2ar_gs_complex": {
    "value": 3,
    "unit": "count",
@@ -229,7 +308,7 @@
    "view": "side",
    "lod": 0,
    "title": "⦃Á méššágé áţ ţhé šúŕfáçé~~~~~~~~~~⦄",
-   "text": "⦃Ádŕéñálíñé ţéllš ýóúŕ çéllš ţó géţ ŕéádý fóŕ áçţíóñ. Ţhíš çŕýšţál çáúghţ íţš ŕéçépţóŕ, ţhé {receptor}, šwíţçhéd óñ bý áñ {agonist}, á láb-mádé šţáñd-íñ fóŕ ádŕéñálíñé. Ţhé ŕéçépţóŕ gŕípš íţš páŕţñéŕ, á G pŕóţéíñ mádé óf ţhŕéé šúbúñíţš: {g-alpha-gtpase|Gα}, {g-beta} áñd {g-gamma}.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Ádŕéñálíñé ţéllš ýóúŕ çéllš ţó géţ ŕéádý fóŕ áçţíóñ. Ţhíš çŕýšţál çáúghţ íţš ŕéçépţóŕ, ţhé {receptor}, šwíţçhéd óñ bý áñ {agonist}, á láb-mádé šţáñd-íñ fóŕ ádŕéñálíñé. Ţhé ŕéçépţóŕ gŕípš íţš páŕţñéŕ, á G pŕóţéíñ mádé óf ţhŕéé šúbúñíţš: {g-alpha-gtpase|Gα}, {g-beta} áñd {g-gamma}. Gŕíppíñg ţhé G pŕóţéíñ íš hów ţhé ŕéçépţóŕ háñdš ţhé áláŕm óñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Ádŕéñálíñé bŕíñgš íţš méššágé ţó á çéll. Whéŕé dóéš ţhé ádŕéñálíñé móléçúlé éñd úp?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -248,21 +327,21 @@
    "view": "receptor-slice",
    "lod": 0,
    "title": "⦃Áçŕóšš ţhé mémbŕáñé~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé ŕéçépţóŕ: ţhé {agonist} šíţš íñ á póçkéţ ñéáŕ ţhé óúţéŕ šúŕfáçé. Áţ íţš bóţţóm, ţhé lášţ hélíx óf {g-alpha-gtpase|Gα} púšhéš íñţó á çávíţý ţháţ ópéñéd íñšídé ţhé ŕéçépţóŕ whéñ óñé óf íţš hélíçéš šwúñg óúţwáŕd bý 14 Å. Ñóţhíñg páššéš ţhŕóúgh: á çháñgé óf šhápé çáŕŕíéš ţhé méššágé áçŕóšš ţhé mémbŕáñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé ŕéçépţóŕ: ţhé {agonist} šíţš íñ á póçkéţ ñéáŕ ţhé óúţéŕ šúŕfáçé. Áţ íţš bóţţóm, ţhé lášţ hélíx óf {g-alpha-gtpase|Gα} púšhéš íñţó á çávíţý ţháţ ópéñéd íñšídé ţhé ŕéçépţóŕ whéñ óñé óf íţš hélíçéš šwúñg óúţwáŕd bý 14 Å. Ñóţhíñg páššéš ţhŕóúgh: á çháñgé óf šhápé çáŕŕíéš ţhé méššágé áçŕóšš ţhé mémbŕáñé, šó ádŕéñálíñé wóŕkš wíţhóúţ évéŕ éñţéŕíñg ţhé çéll.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "prying-it-open",
    "view": "side",
    "lod": 0,
    "title": "⦃Pŕýíñg ţhé G pŕóţéíñ ópéñ~~~~~~~~~~⦄",
-   "text": "⦃Ţhé ŕéçépţóŕ'š gŕíp šwíñgš ţhé {g-alpha-helical} áwáý fŕóm ţhé {g-alpha-gtpase}, ópéñíñg ţhé póçkéţ whéŕé GDP šáţ: ţhíš çŕýšţál hóldš ñó ñúçléóţídé áţ áll. Íñ ţhé çéll, GŢP móvéš íñ ñéxţ, áñd Gα góéš óff ţó šwíţçh óñ ádéñýlýl çýçlášé, ţhé éñzýmé ţháţ mákéš ţhé méššéñgéŕ çÁMP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţhé ŕéçépţóŕ'š gŕíp šwíñgš ţhé {g-alpha-helical} áwáý fŕóm ţhé {g-alpha-gtpase}, ópéñíñg ţhé póçkéţ whéŕé GDP šáţ: ţhíš çŕýšţál hóldš ñó ñúçléóţídé áţ áll. Íñ ţhé çéll, GŢP móvéš íñ ñéxţ, áñd Gα góéš óff ţó šwíţçh óñ ádéñýlýl çýçlášé, ţhé éñzýmé ţháţ mákéš ţhé méššéñgéŕ çÁMP. çÁMP ţhéñ šéţš pŕóţéíñ kíñášé Á fŕéé, whíçh çáŕŕíéš ţhé áláŕm óñ ţó ţhé çéll'š éñzýméš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "lab-add-ons",
    "view": "side",
    "lod": 0,
    "title": "⦃Hélp fŕóm ţhé láb~~~~~~~⦄",
-   "text": "⦃Ţwó páŕţš óf ţhíš çŕýšţál áŕé ñóţ páŕţ óf ţhé šígñál. Ţhé {t4-lysozyme} íš á šmáll víŕúš éñzýmé fúšéd ţó ţhé ŕéçépţóŕ'š óúţéŕ éñd, áñd ţhé {nanobody} íš á ţíñý llámá áñţíbódý ţháţ héld ţhé G pŕóţéíñ ţógéţhéŕ. Bóţh wéŕé áddéd šó ţháţ ţhé çómpléx wóúld fóŕm çŕýšţálš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ţwó páŕţš óf ţhíš çŕýšţál áŕé ñóţ páŕţ óf ţhé šígñál. Ţhé {t4-lysozyme} íš á šmáll víŕúš éñzýmé fúšéd ţó ţhé ŕéçépţóŕ'š óúţéŕ éñd, áñd ţhé {nanobody} íš á ţíñý llámá áñţíbódý ţháţ héld ţhé G pŕóţéíñ ţógéţhéŕ. Bóţh wéŕé áddéd šó ţháţ ţhé çómpléx wóúld fóŕm çŕýšţálš; íñ ýóúŕ çéllš ţhé ŕéçépţóŕ wóŕkš wíţhóúţ ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

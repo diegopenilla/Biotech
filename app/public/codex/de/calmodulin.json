@@ -9,7 +9,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "Calmodulin",
- "subtitle": "Der Calciumsensor, der andere Proteine einschaltet",
+ "subtitle": "Das Protein, das Calciumsignale liest und andere Proteine einschaltet",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,32 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Deine Zellen nutzen Calcium als Signal: Ein schneller Anstieg in einer Zelle löst jeden Herzschlag und jede Muskelkontraktion aus und hilft beim Lernen und Erinnern. Calmodulin ist eines der wichtigsten Proteine, die dieses Signal lesen. Es nimmt Calcium auf, wenn der Spiegel steigt, ändert seine Form und schaltet Enzyme ein, die die Nachricht umsetzen.",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "In den Wänden von Blutgefäßen und anderen Röhren deines Körpers zieht sich glatte Muskulatur so zusammen: Mit Calcium beladenes Calmodulin schaltet ein Enzym ein, das das Motorprotein Myosin mit einem Phosphat markiert, und der Muskel spannt sich an.",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "Eine einzige veränderte Aminosäure im Calmodulin kann ein Herz stillstehen lassen. Bei Babys mit einer solchen Veränderung in einem ihrer Calmodulin-Gene blieb das Herz immer wieder stehen; ihr Calmodulin hielt Calcium mehrfach schwächer.",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Du hast drei verschiedene Gene für Calmodulin, und alle drei stellen genau dasselbe Protein her.",
   "fact": "calmodulin_three_genes"
@@ -127,6 +152,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "Calcium ist ein universeller Botenstoff in Zellen: Es steuert so verschiedene Vorgänge wie Befruchtung, Zellteilung, Entwicklung, Lernen und Gedächtnis, Muskelkontraktion und Sekretion.",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "Calcium ist entscheidend für die elektromechanische Kopplung, den Vorgang, durch den sich die Herzkammern bei jedem Schlag zusammenziehen und wieder entspannen.",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "Säuglinge mit wiederholtem Herzstillstand trugen neu entstandene (De-novo-)Mutationen in CALM1 oder CALM2, zwei der drei menschlichen Calmodulin-Gene; die mutierten Calmoduline banden Calcium um ein Mehrfaches schwächer.",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -136,6 +185,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "Calmodulin ist das am besten untersuchte calciumempfindliche Protein der EF-Hand-Familie: Ein Anstieg des Calciums in der Zelle ändert seine Form und lässt es an viele Zielproteine binden und sie aktivieren, darunter Proteinkinasen.",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "Glatte Muskulatur kleidet die Wände vieler Organe und Röhren des Körpers aus; ihre Kontraktion beginnt, wenn Calcium-Calmodulin die Phosphorylierung der leichten Kette des Myosins anregt.",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -164,21 +229,21 @@
    "view": "side",
    "lod": 0,
    "title": "Eine Hantel, die Calcium spürt",
-   "text": "Calmodulin ist ein kleines Protein in Hantelform: zwei Lappen, der {n-lobe} und der {c-lobe}, verbunden durch eine lange {central-helix|zentrale Helix}. Wenn ein Signal den Calciumspiegel in einer Zelle steigen lässt, nimmt jeder Lappen zwei {calcium|Calciumionen} auf und ändert seine Form."
+   "text": "Calmodulin ist ein kleines Protein in Hantelform: zwei Lappen, der {n-lobe} und der {c-lobe}, verbunden durch eine lange {central-helix|zentrale Helix}. Wenn ein Signal den Calciumspiegel in einer Zelle steigen lässt, nimmt jeder Lappen zwei {calcium|Calciumionen} auf und ändert seine Form. Diese Formänderung ist die Nachricht: Calmodulin macht aus einem Calciumanstieg ein Protein, das handeln kann."
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "In den Calciumtaschen",
-   "text": "Aufgeschnitten zeigen sich drei der vier {calcium|Ca²⁺-Ionen}. Jedes sitzt in einer Schleife zwischen zwei Helices, einer Form namens EF-Hand, und jeder Lappen paart zwei EF-Hände. Wenn er Calcium hält, öffnet jeder Lappen eine Rinne aus öligen Aminosäuren: eine klebrige Stelle, an der andere Proteine angreifen können."
+   "text": "Aufgeschnitten zeigen sich drei der vier {calcium|Ca²⁺-Ionen}. Jedes sitzt in einer Schleife zwischen zwei Helices, einer Form namens EF-Hand, und jeder Lappen paart zwei EF-Hände. Wenn er Calcium hält, öffnet jeder Lappen eine Rinne aus öligen Aminosäuren: eine klebrige Stelle, an der andere Proteine angreifen können. Ohne Calcium bleiben diese Stellen weitgehend geschlossen, deshalb lässt Calmodulin die meisten Zielproteine in Ruhe, bis ein Signal kommt."
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "Ein Ziel packen",
-   "text": "Mit Calcium beladen findet Calmodulin seine Zielproteine, etwa Enzyme, die es einschaltet. In diesem Kristall ist die {central-helix|zentrale Helix} gerade, und die beiden Lappen liegen weit auseinander.",
+   "text": "Mit Calcium beladen findet Calmodulin seine Zielproteine, etwa das Enzym, das glatte Muskulatur zusammenziehen lässt, und schaltet sie ein. In diesem Kristall ist die {central-helix|zentrale Helix} gerade, und die beiden Lappen liegen weit auseinander.",
    "predict": {
     "question": "Wie hält sich Calmodulin an einem Zielprotein fest?",
     "options": [

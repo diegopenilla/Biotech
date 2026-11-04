@@ -1,5 +1,5 @@
 title: Ras
-subtitle: El interruptor molecular que le dice a una célula que crezca y se divida
+subtitle: El interruptor de encendido y apagado que le dice a una célula cuándo crecer y dividirse
 habitat: Cara interna de la membrana celular · animales y hongos
 wonder:
   text: 'En 1982, un tumor de vejiga humano se atribuyó a un solo aminoácido cambiado en Ras: la glicina 12 se había vuelto valina.'
@@ -42,13 +42,13 @@ stats:
 tour:
   a-switch:
     title: Un interruptor para crecer
-    text: 'Ras transmite señales de «crece y divídete» desde los receptores de la superficie celular hacia el núcleo. Es un interruptor: encendido mientras sujeta GTP, apagado cuando sujeta GDP. Aquí sujeta {gtp|GppNHp}, un imitador del GTP, así que está atrapada encendida, con su {switch-1} y su {switch-2} cerrados sobre el extremo del GTP.'
+    text: 'Ras transmite señales de «crece y divídete» desde los receptores de la superficie celular hacia el núcleo. Es un interruptor: encendido mientras sujeta GTP, apagado cuando sujeta GDP. Aquí sujeta {gtp|GppNHp}, un imitador del GTP, así que está atrapada encendida, con su {switch-1} y su {switch-2} cerrados sobre el extremo del GTP. Cerrados así, los switches forman la superficie que agarran las proteínas compañeras de Ras para pasar el mensaje.'
   inside-the-pocket:
     title: Dentro del bolsillo
-    text: 'Cortado por el bolsillo: el {gtp|imitador del GTP} está en un surco, con sus tres fosfatos sujetos por un bucle de Ras y por un {magnesium|ion magnesio}. Los dos switches tocan el último fosfato. Cuando Ras corta ese fosfato y deja GDP, los switches se aflojan: es la forma apagada.'
+    text: 'Cortado por el bolsillo: el {gtp|imitador del GTP} está en un surco, con sus tres fosfatos sujetos por un bucle de Ras y por un {magnesium|ion magnesio}. Los dos switches tocan el último fosfato. Cuando Ras corta ese fosfato y deja GDP, los switches se aflojan: es la forma apagada. Perder ese único fosfato basta para terminar el mensaje de crecimiento.'
   switching-off:
     title: Apagarse
-    text: Por sí sola, Ras rompe el GTP despacio. Unas proteínas ayudantes llamadas GAP lo aceleran, para que cada señal de «crece» se detenga a tiempo. Los {hotspots} están justo al lado del GTP.
+    text: Por sí sola, Ras rompe el GTP despacio. Unas proteínas ayudantes llamadas GAP lo aceleran, para que cada señal de «crece» se detenga a tiempo. Los {hotspots} están justo al lado del GTP, donde una GAP ayuda a cortarlo.
     predict:
       question: Muchos cánceres llevan una Ras con un aminoácido de un punto caliente cambiado. ¿Qué hace ese cambio?
       options:
@@ -57,3 +57,13 @@ tour:
       - La célula fabrica mucha más Ras de lo normal
       - Ras sale de la célula y avisa a sus vecinas
       reveal: 'Atascada encendida. Un cambio en la glicina 12, la glicina 13 o la glutamina 61 impide que Ras rompa su GTP con rapidez, incluso con la ayuda de las GAP, así que sigue diciéndole a la célula que se divida. Una Ras que causa cáncer no está rota: es un interruptor que no se apaga.'
+why:
+  lead:
+    text: Tus células solo se dividen cuando se les ordena. Una señal de crecimiento que llega a la superficie de la célula enciende Ras, y Ras pasa el mensaje hacia dentro; luego vuelve a apagarse sola. Si una mutación deja el interruptor bloqueado en encendido, la célula sigue recibiendo la orden de dividirse, y eso puede ayudar a crecer a un cáncer.
+  points:
+    how-common:
+      text: 'Alrededor de una de cada cinco personas con cáncer tiene un tumor con un gen Ras alterado: unos 3,4 millones de casos nuevos al año en todo el mundo.'
+    a-hidden-pocket:
+      text: Ras sujeta el GTP con fuerza y no ofrece ningún bolsillo evidente para un fármaco. En 2013, unos químicos encontraron uno oculto en KRAS G12C, una forma cancerosa de una prima cercana de esta Ras, y fabricaron moléculas que la dejan bloqueada en apagado.
+    a-daily-pill:
+      text: Uno de esos fármacos, el sotorasib, es una pastilla diaria. En un ensayo de 2021 con personas cuyo cáncer de pulmón llevaba G12C y ya había recibido tratamiento, los tumores se redujeron en más de un tercio de ellas.

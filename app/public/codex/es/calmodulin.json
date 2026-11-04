@@ -9,7 +9,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "Calmodulina",
- "subtitle": "El sensor de calcio que activa otras proteínas",
+ "subtitle": "La proteína que lee las señales de calcio y activa otras proteínas",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,32 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Tus células usan el calcio como señal: una subida rápida dentro de una célula desencadena cada latido y cada contracción muscular, y ayuda al aprendizaje y la memoria. La calmodulina es una de las principales proteínas que leen esta señal. Capta calcio cuando el nivel sube, cambia de forma y activa enzimas que ponen en práctica el mensaje.",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "En las paredes de los vasos sanguíneos y otros conductos de tu cuerpo, el músculo liso se contrae así: la calmodulina cargada de calcio activa una enzima que marca con un fosfato la proteína motora miosina, y el músculo se tensa.",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "Un solo aminoácido cambiado en la calmodulina puede parar un corazón. Bebés con un cambio así en uno de sus genes de calmodulina sufrieron paradas cardiacas una y otra vez; su calmodulina sujetaba el calcio varias veces peor.",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Tienes tres genes distintos para la calmodulina, y los tres fabrican exactamente la misma proteína.",
   "fact": "calmodulin_three_genes"
@@ -127,6 +152,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "El calcio es un mensajero universal dentro de las células: controla procesos tan distintos como la fecundación, la división celular, el desarrollo, el aprendizaje y la memoria, la contracción muscular y la secreción.",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "El calcio es esencial para el acoplamiento excitación-contracción, el proceso que hace que las cavidades del corazón se contraigan y se relajen en cada latido.",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "Bebés con paradas cardiacas repetidas tenían mutaciones nuevas (de novo) en CALM1 o CALM2, dos de los tres genes humanos de la calmodulina; las calmodulinas mutantes se unían al calcio varias veces más débilmente.",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -136,6 +185,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "La calmodulina es la proteína sensora de calcio mejor estudiada de la familia de las manos EF: una subida del calcio dentro de la célula cambia su forma y le permite unirse a muchas proteínas diana y activarlas, entre ellas proteínas cinasas.",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "El músculo liso recubre las paredes de muchos órganos y conductos del cuerpo; su contracción empieza cuando el complejo calcio-calmodulina estimula la fosforilación de la cadena ligera de la miosina.",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -164,21 +229,21 @@
    "view": "side",
    "lod": 0,
    "title": "Unas pesas que detectan el calcio",
-   "text": "La calmodulina es una proteína pequeña con forma de pesas: dos lóbulos, el {n-lobe} y el {c-lobe}, unidos por una larga {central-helix}. Cuando una señal sube el nivel de calcio dentro de una célula, cada lóbulo capta dos {calcium|iones de calcio} y cambia de forma."
+   "text": "La calmodulina es una proteína pequeña con forma de pesas: dos lóbulos, el {n-lobe} y el {c-lobe}, unidos por una larga {central-helix}. Cuando una señal sube el nivel de calcio dentro de una célula, cada lóbulo capta dos {calcium|iones de calcio} y cambia de forma. Ese cambio de forma es el mensaje: la calmodulina convierte una subida de calcio en una proteína capaz de actuar."
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "Dentro de los bolsillos del calcio",
-   "text": "Al cortarla se ven tres de los cuatro {calcium|iones Ca²⁺}. Cada uno está en un bucle entre dos hélices, una forma llamada mano EF, y cada lóbulo empareja dos manos EF. Al sujetar el calcio, cada lóbulo abre un surco de aminoácidos aceitosos, una zona pegajosa a la que otras proteínas pueden agarrarse."
+   "text": "Al cortarla se ven tres de los cuatro {calcium|iones Ca²⁺}. Cada uno está en un bucle entre dos hélices, una forma llamada mano EF, y cada lóbulo empareja dos manos EF. Al sujetar el calcio, cada lóbulo abre un surco de aminoácidos aceitosos, una zona pegajosa a la que otras proteínas pueden agarrarse. Sin calcio, esas zonas quedan casi cerradas, así que la calmodulina deja en paz a la mayoría de sus dianas hasta que llega una señal."
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "Atrapar una diana",
-   "text": "Con calcio a bordo, la calmodulina encuentra sus dianas, como enzimas que ella activa. En este cristal la {central-helix} está recta y los dos lóbulos quedan muy separados.",
+   "text": "Con calcio a bordo, la calmodulina encuentra sus dianas, como la enzima que hace contraerse al músculo liso, y las activa. En este cristal la {central-helix} está recta y los dos lóbulos quedan muy separados.",
    "predict": {
     "question": "¿Cómo se sujeta la calmodulina a una proteína diana?",
     "options": [

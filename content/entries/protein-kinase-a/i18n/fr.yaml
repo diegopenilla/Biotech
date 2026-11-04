@@ -1,5 +1,5 @@
 title: Protéine kinase A
-subtitle: L’enzyme qui transmet un signal en ajoutant des phosphates aux protéines
+subtitle: L’enzyme qui porte le message d’une hormone jusqu’aux protéines de la cellule
 habitat: Dans les cellules · animaux et champignons
 wonder:
   text: Votre génome compte 518 gènes de protéines kinases, des enzymes qui règlent d’autres protéines en leur ajoutant des phosphates.
@@ -47,13 +47,13 @@ stats:
 tour:
   two-lobes:
     title: Deux lobes et une fente
-    text: 'La PKA est une protéine kinase : une enzyme qui déplace un phosphate de l’ATP vers d’autres protéines. Son {small-lobe} tient l’ATP et son {large-lobe} tient la protéine cible. Ils se rejoignent dans une fente profonde, le site actif. Les deux bouts de la chaîne, les {tails}, s’enroulent à l’extérieur.'
+    text: 'La PKA est une protéine kinase : une enzyme qui déplace un phosphate de l’ATP vers d’autres protéines. Son {small-lobe} tient l’ATP et son {large-lobe} tient la protéine cible. Ils se rejoignent dans une fente profonde, le site actif. Comme elle tient l’ATP et la cible côte à côte, la PKA peut faire passer le phosphate directement de l’un à l’autre. Les deux bouts de la chaîne, les {tails}, s’enroulent à l’extérieur.'
   inside-the-cleft:
     title: Dans la fente
-    text: 'Coupée à travers la fente : le dernier phosphate de l’{atp} vise l’{p-site}, et deux {manganese|ions métalliques} tiennent les phosphates. Dans une vraie cible, une sérine ou une thréonine se trouve ici et reçoit le phosphate. Le {inhibitor} trompe l’enzyme : il porte à la place une alanine, qui n’a pas de groupe –OH pour prendre un phosphate.'
+    text: 'Coupée à travers la fente : le dernier phosphate de l’{atp} vise l’{p-site}, et deux {manganese|ions métalliques} tiennent les phosphates. Dans une vraie cible, une sérine ou une thréonine se trouve ici et reçoit le phosphate. Le {inhibitor} trompe l’enzyme : il porte à la place une alanine, qui n’a pas de groupe –OH pour prendre un phosphate. Un nouveau phosphate change la forme et la charge d’une cible : c’est ainsi que la PKA allume ou éteint des enzymes.'
   freed-by-camp:
     title: Libérée par l’AMPc
-    text: Dans une cellule au repos, la PKA est retenue par des protéines régulatrices. Quand l’adrénaline atteint son récepteur, la cellule fabrique de l’AMPc, qui se fixe sur elles et libère la kinase. La PKA porte aussi son propre phosphate, sur la {phosphothreonine|thréonine 197}, dont elle a besoin pour travailler à pleine vitesse.
+    text: Dans une cellule au repos, la PKA est retenue par des protéines régulatrices. Quand l’adrénaline atteint son récepteur, la cellule fabrique de l’AMPc, qui se fixe sur elles et libère la kinase. La PKA porte aussi son propre phosphate, sur la {phosphothreonine|thréonine 197}, dont elle a besoin pour travailler à pleine vitesse. Dans le foie, l’une de ses cibles lance la dégradation du glycogène.
     predict:
       question: Une fois libre, combien de protéines cibles une seule molécule de PKA peut-elle phosphoryler ?
       options:
@@ -62,3 +62,13 @@ tour:
       - 'Aucune : la PKA est elle-même le message final'
       - Seulement l’ATP de sa propre fente
       reveal: 'Beaucoup. La PKA est une enzyme, elle ne s’use donc pas : elle phosphoryle une cible après l’autre tant qu’elle reste libre. Des étapes comme celle-ci multiplient le signal, si bien que quelques molécules d’hormone hors de la cellule peuvent modifier un nombre énorme de molécules à l’intérieur.'
+why:
+  lead:
+    text: 'Quand l’adrénaline atteint une cellule du foie, elle n’y entre jamais. Son récepteur fait fabriquer à la cellule un petit messager intérieur, l’AMPc, et l’AMPc libère la PKA. La PKA active une autre enzyme, qui active à son tour celle qui dégrade le glycogène, la réserve de sucre du foie : davantage de sucre passe alors dans votre sang.'
+  points:
+    two-nobel-prizes:
+      text: 'Comprendre ce relais a valu deux prix Nobel : celui d’Earl Sutherland en 1971, pour la découverte de l’AMPc, et celui d’Edmond Fischer et Edwin Krebs en 1992, pour la façon dont des phosphates allument et éteignent les protéines. Le laboratoire de Krebs a purifié la PKA en 1968.'
+    many-jobs:
+      text: Beaucoup d’hormones utilisent ce même relais. Dans le muscle qui entoure vos voies respiratoires, le récepteur β2 de l’adrénaline agit surtout par l’AMPc et la PKA, et c’est ainsi que les inhalateurs de secours contre l’asthme le détendent.
+    cushing:
+      text: Une PKA qu’on ne peut plus retenir rend malade. Dans 22 des 59 tumeurs surrénales responsables d’un syndrome de Cushing (trop de l’hormone cortisol), une mutation de la PKA empêchait ses protéines régulatrices de la retenir.

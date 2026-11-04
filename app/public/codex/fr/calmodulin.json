@@ -9,7 +9,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "Calmoduline",
- "subtitle": "Le capteur de calcium qui active d’autres protéines",
+ "subtitle": "La protéine qui lit les signaux calcium et active d’autres protéines",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,32 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Vos cellules utilisent le calcium comme signal : une hausse rapide dans une cellule déclenche chaque battement du cœur et chaque contraction musculaire, et aide à apprendre et à se souvenir. La calmoduline est l’une des principales protéines qui lisent ce signal. Elle capte le calcium quand son taux monte, change de forme et active des enzymes qui mettent le message en œuvre.",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "Dans la paroi des vaisseaux sanguins et d’autres conduits de votre corps, le muscle lisse se contracte ainsi : la calmoduline chargée de calcium active une enzyme qui marque d’un phosphate la protéine motrice myosine, et le muscle se tend.",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "Un seul acide aminé changé dans la calmoduline peut arrêter un cœur. Des bébés porteurs d’un tel changement dans l’un de leurs gènes de la calmoduline ont fait des arrêts cardiaques à répétition ; leur calmoduline tenait le calcium plusieurs fois moins bien.",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Vous avez trois gènes différents pour la calmoduline, et tous les trois fabriquent exactement la même protéine.",
   "fact": "calmodulin_three_genes"
@@ -127,6 +152,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "Le calcium est un messager universel à l’intérieur des cellules : il contrôle des processus aussi différents que la fécondation, la division cellulaire, le développement, l’apprentissage et la mémoire, la contraction musculaire et la sécrétion.",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "Le calcium est indispensable au couplage excitation-contraction, le processus qui fait se contracter puis se relâcher les cavités du cœur à chaque battement.",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "Des nourrissons ayant fait des arrêts cardiaques à répétition portaient des mutations nouvelles (de novo) de CALM1 ou CALM2, deux des trois gènes humains de la calmoduline ; les calmodulines mutantes fixaient le calcium plusieurs fois moins bien.",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -136,6 +185,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "La calmoduline est la protéine détectrice de calcium la mieux étudiée de la famille des mains EF : une hausse du calcium dans la cellule change sa forme et lui permet de se lier à de nombreuses protéines cibles et de les activer, dont des protéines kinases.",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "Le muscle lisse tapisse la paroi de nombreux organes et conduits du corps ; sa contraction commence quand le complexe calcium-calmoduline stimule la phosphorylation de la chaîne légère de la myosine.",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -164,21 +229,21 @@
    "view": "side",
    "lod": 0,
    "title": "Un haltère qui détecte le calcium",
-   "text": "La calmoduline est une petite protéine en forme d’haltère : deux lobes, le {n-lobe} et le {c-lobe}, reliés par une longue {central-helix}. Quand un signal fait monter le taux de calcium dans une cellule, chaque lobe capte deux {calcium|ions calcium} et change de forme."
+   "text": "La calmoduline est une petite protéine en forme d’haltère : deux lobes, le {n-lobe} et le {c-lobe}, reliés par une longue {central-helix}. Quand un signal fait monter le taux de calcium dans une cellule, chaque lobe capte deux {calcium|ions calcium} et change de forme. Ce changement de forme est le message : la calmoduline transforme une hausse du calcium en une protéine capable d’agir."
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "Dans les poches à calcium",
-   "text": "Une fois la protéine coupée, trois des quatre {calcium|ions Ca²⁺} apparaissent. Chacun est logé dans une boucle entre deux hélices, une forme appelée main EF, et chaque lobe associe deux mains EF. En fixant le calcium, chaque lobe ouvre un sillon d’acides aminés huileux, une zone collante que d’autres protéines peuvent saisir."
+   "text": "Une fois la protéine coupée, trois des quatre {calcium|ions Ca²⁺} apparaissent. Chacun est logé dans une boucle entre deux hélices, une forme appelée main EF, et chaque lobe associe deux mains EF. En fixant le calcium, chaque lobe ouvre un sillon d’acides aminés huileux, une zone collante que d’autres protéines peuvent saisir. Sans calcium, ces zones restent presque fermées : la calmoduline laisse donc la plupart de ses cibles tranquilles jusqu’à l’arrivée d’un signal."
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "Saisir une cible",
-   "text": "Chargée de calcium, la calmoduline trouve ses cibles, par exemple des enzymes qu’elle active. Dans ce cristal, l’{central-helix} est droite et les deux lobes sont très éloignés.",
+   "text": "Chargée de calcium, la calmoduline trouve ses cibles, par exemple l’enzyme qui fait se contracter le muscle lisse, et les active. Dans ce cristal, l’{central-helix} est droite et les deux lobes sont très éloignés.",
    "predict": {
     "question": "Comment la calmoduline s’accroche-t-elle à une protéine cible ?",
     "options": [

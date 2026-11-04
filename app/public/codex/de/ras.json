@@ -9,7 +9,7 @@
  "id": "ras",
  "number": 131,
  "title": "Ras",
- "subtitle": "Der molekulare Schalter, der einer Zelle sagt: wachse und teile dich",
+ "subtitle": "Der An-aus-Schalter, der einer Zelle sagt, wann sie wachsen und sich teilen soll",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,38 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Deine Zellen teilen sich nur, wenn sie dazu aufgefordert werden. Ein Wachstumssignal, das an der Zelloberfläche ankommt, schaltet Ras AN, und Ras gibt die Nachricht nach innen weiter; danach schaltet es sich selbst wieder AUS. Klemmt eine Mutation den Schalter auf AN fest, bekommt die Zelle immer weiter die Nachricht, sich zu teilen, und das kann einem Krebs beim Wachsen helfen.",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "Etwa jeder fünfte Mensch mit Krebs hat einen Tumor mit einem veränderten Ras-Gen: rund 3,4 Millionen neue Fälle pro Jahr weltweit.",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "Ras hält sein GTP fest und bietet keine offensichtliche Tasche für Medikamente. 2013 fanden Chemiker eine versteckte Tasche in KRAS G12C, einer Krebsform eines nahen Verwandten dieses Ras, und bauten Moleküle, die es auf AUS festhalten.",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "Eines dieser Medikamente, Sotorasib, ist eine tägliche Tablette. In einer Studie von 2021 mit Menschen, deren Lungenkrebs G12C trug und schon behandelt worden war, schrumpften die Tumoren bei mehr als einem Drittel von ihnen.",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "1982 wurde ein menschlicher Blasentumor auf eine einzige veränderte Aminosäure in Ras zurückgeführt: Aus Glycin 12 war Valin geworden.",
   "fact": "ras_g12v_bladder"
@@ -129,6 +160,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "Gleicht man die großen Datenbanken für Krebsmutationen ab, tragen etwa 19 % der Menschen mit Krebs eine Ras-Mutation, rund 3,4 Millionen neue Fälle pro Jahr weltweit.",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "K-Ras hatte sich direkten Medikamenten widersetzt, weil es GTP und GDP extrem fest bindet und keine bekannte allosterische Stelle hatte; kleine Moleküle, die irreversibel an das mutierte Cystein von K-Ras(G12C) binden, besetzen eine neu entdeckte Tasche unter Switch II und verschieben Ras zum GDP, dem AUS-Zustand, ohne normales Ras zu beeinflussen.",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "Das Onkogen der menschlichen Blasenkarzinomzellen T24 unterscheidet sich vom normalen Gen durch eine einzige Punktmutation, die an Aminosäure 12 des Ras-Proteins (p21) Valin statt Glycin einbaut; diese eine Änderung reicht, damit das Gen Zellen transformiert.",
    "source": {
@@ -146,6 +193,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "In einer Phase-2-Studie mit Sotorasib, einem einmal täglich eingenommenen oralen Medikament, bei vorbehandeltem fortgeschrittenem nicht-kleinzelligem Lungenkrebs mit KRAS G12C sprachen die Tumoren bei 46 von 124 auswertbaren Patienten an (37,1 %).",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "RAS-Proteine sind binäre Schalter, die bei der Signalübertragung zwischen AN und AUS wechseln; bei Krebs und anderen RAS-bedingten Krankheiten halten Mutationen in den RAS-Genen oder ihren Regulatoren RAS dauerhaft aktiv.",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -170,21 +233,21 @@
    "view": "top",
    "lod": 0,
    "title": "Ein Schalter für Wachstum",
-   "text": "Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen."
+   "text": "Ras gibt Signale wie „wachse und teile dich“ von Rezeptoren an der Zelloberfläche in Richtung Zellkern weiter. Es ist ein Schalter: AN, solange es GTP hält, AUS, sobald es GDP hält. Hier hält es {gtp|GppNHp}, einen GTP-Nachahmer, und ist deshalb auf AN festgehalten, mit {switch-1|Switch I} und {switch-2|Switch II} um das Ende des GTP geschlossen. So geschlossen bilden die Switches die Fläche, an der die Partnerproteine von Ras zupacken, um die Nachricht weiterzugeben."
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "In der Tasche",
-   "text": "Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form."
+   "text": "Durch die Tasche geschnitten: Der {gtp|GTP-Nachahmer} liegt in einer Rinne; seine drei Phosphate werden von einer Schleife von Ras und von einem {magnesium|Magnesiumion} gehalten. Beide Switches berühren das letzte Phosphat. Spaltet Ras dieses Phosphat ab und bleibt GDP zurück, erschlaffen die Switches: Das ist die AUS-Form. Der Verlust dieses einen Phosphats genügt, um die Wachstumsnachricht zu beenden."
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "Ausschalten",
-   "text": "Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP.",
+   "text": "Allein spaltet Ras GTP nur langsam. Helferproteine namens GAPs beschleunigen das, damit jedes „Wachse“-Signal rechtzeitig endet. Die {hotspots|Krebs-Hotspots} liegen direkt neben dem GTP, dort, wo ein GAP beim Spalten hilft.",
    "predict": {
     "question": "Viele Krebsarten tragen ein Ras, bei dem eine Hotspot-Aminosäure verändert ist. Was bewirkt die Änderung?",
     "options": [

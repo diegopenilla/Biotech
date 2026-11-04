@@ -9,7 +9,7 @@
  "id": "protein-kinase-a",
  "number": 132,
  "title": "Protein kinase A",
- "subtitle": "The enzyme that passes a signal on by adding phosphates to proteins",
+ "subtitle": "The enzyme that carries a hormone's message to the proteins inside a cell",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,40 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "When adrenaline reaches a liver cell, it never goes in. Its receptor has the cell make a small messenger inside, cAMP, and cAMP sets PKA free. PKA switches on another enzyme, which switches on the one that breaks down glycogen, the liver's sugar store, so more sugar reaches your blood.",
+   "facts": [
+    "protein_kinase_a_adrenaline_liver",
+    "protein_kinase_a_glycogen"
+   ]
+  },
+  "points": [
+   {
+    "id": "two-nobel-prizes",
+    "text": "Working out this relay earned two Nobel Prizes: Earl Sutherland's in 1971 for finding cAMP, and Edmond Fischer and Edwin Krebs's in 1992 for switching proteins with phosphates. Krebs's lab purified PKA in 1968.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "protein_kinase_a_glycogen"
+    ]
+   },
+   {
+    "id": "many-jobs",
+    "text": "Many hormones use the same relay. In the muscle around your airways, adrenaline's β2 receptor works largely through cAMP and PKA, and that is how asthma reliever inhalers relax it.",
+    "facts": [
+     "protein_kinase_a_adrenaline_liver",
+     "adrenaline_receptor_airways"
+    ]
+   },
+   {
+    "id": "cushing",
+    "text": "A PKA that cannot be held back causes disease. In 22 of 59 adrenal tumours behind Cushing's syndrome (too much cortisol, a hormone), a mutation kept PKA's regulatory partners from holding it back.",
+    "facts": [
+     "protein_kinase_a_cushing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Your genome holds 518 genes for protein kinases, enzymes that switch other proteins by adding phosphates.",
   "fact": "human_kinome"
@@ -145,6 +178,14 @@
   }
  ],
  "facts": {
+  "adrenaline_receptor_airways": {
+   "statement": "The β2 adrenergic receptor is widespread in the airways; it signals mainly through cAMP and protein kinase A, and β2 agonists relax airway smooth muscle, widening the airways of people with asthma.",
+   "source": {
+    "citation": "Johnson M (2006) Molecular mechanisms of β2-adrenergic receptor function, response, and regulation. J Allergy Clin Immunol 117:18–24.",
+    "doi": "10.1016/j.jaci.2005.11.012",
+    "pmid": 16387578
+   }
+  },
   "human_kinome": {
    "value": 518,
    "unit": "count",
@@ -165,6 +206,29 @@
     "doi": "10.1107/S0907444993000423",
     "pmid": 15299527
    }
+  },
+  "protein_kinase_a_adrenaline_liver": {
+   "statement": "Adrenaline, released under stress, makes liver cells form cyclic AMP, which activates phosphorylase and so releases glucose from glycogen; Earl Sutherland, who found this 'second messenger' and showed that many other hormones use it, won the 1971 Nobel Prize in Physiology or Medicine.",
+   "source": {
+    "citation": "Karolinska Institutet (1971) The Nobel Prize in Physiology or Medicine 1971: press release. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1971/press-release/"
+   }
+  },
+  "protein_kinase_a_cushing": {
+   "statement": "Somatic mutations in PRKACA, the gene for PKA's catalytic subunit, were found in 22 of 59 cortisol-producing adrenal adenomas from patients with overt Cushing's syndrome; the mutant kinases escape inhibition by the regulatory subunit, raising PKA activity.",
+   "source": {
+    "citation": "Beuschlein F, Fassnacht M, Assié G, Calebiro D, Stratakis CA, Osswald A, Ronchi CL, Wieland T, Sbiera S, Faucz FR, Schaak K, Schmittfull A, Schwarzmayr T, Barreau O, Vezzosi D, Rizk-Rabin M, Zabel U, Szarek E, Salpea P, Forlino A, Vetro A, Zuffardi O, Kisker C, Diener S, Meitinger T, Lohse MJ, Reincke M, Bertherat J, Strom TM, Allolio B (2014) Constitutive activation of PKA catalytic subunit in adrenal Cushing's syndrome. N Engl J Med 370:1019–1028.",
+    "doi": "10.1056/NEJMoa1310359",
+    "pmid": 24571724
+   }
+  },
+  "protein_kinase_a_glycogen": {
+   "statement": "PKA was found as the cAMP-dependent enzyme that activates phosphorylase kinase, which in turn activates glycogen phosphorylase; it was purified in Edwin Krebs's laboratory in 1968, and Edmond Fischer and Krebs won the 1992 Nobel Prize in Physiology or Medicine for this work on protein phosphorylation. cAMP frees PKA's catalytic subunits from its regulatory subunits.",
+   "source": {
+    "citation": "Turnham RE, Scott JD (2016) Protein kinase A catalytic subunit isoform PRKACA; history, function and physiology. Gene 577:101–108.",
+    "doi": "10.1016/j.gene.2015.11.052",
+    "pmid": 26687711
+   }
   }
  },
  "default_view": "front",
@@ -184,21 +248,21 @@
    "view": "front",
    "lod": 0,
    "title": "Two lobes and a cleft",
-   "text": "PKA is a protein kinase: an enzyme that moves a phosphate from ATP onto other proteins. Its {small-lobe} holds the ATP and its {large-lobe} holds the target protein. They meet at a deep cleft, the active site. The two ends of the chain, the {tails}, wrap around the outside."
+   "text": "PKA is a protein kinase: an enzyme that moves a phosphate from ATP onto other proteins. Its {small-lobe} holds the ATP and its {large-lobe} holds the target protein. They meet at a deep cleft, the active site. Holding the ATP and the target side by side lets PKA pass the phosphate straight across. The two ends of the chain, the {tails}, wrap around the outside."
   },
   {
    "id": "inside-the-cleft",
    "view": "atp-slice",
    "lod": 0,
    "title": "Inside the cleft",
-   "text": "Sliced into the cleft: the last phosphate of the {atp} points at the {p-site}, with two {manganese|metal ions} holding the phosphates. In a real target, a serine or threonine sits here and receives the phosphate. The {inhibitor} fools the enzyme: it has alanine instead, which has no –OH group to take a phosphate."
+   "text": "Sliced into the cleft: the last phosphate of the {atp} points at the {p-site}, with two {manganese|metal ions} holding the phosphates. In a real target, a serine or threonine sits here and receives the phosphate. The {inhibitor} fools the enzyme: it has alanine instead, which has no –OH group to take a phosphate. A new phosphate changes a target's shape and charge, which is how PKA switches enzymes on or off."
   },
   {
    "id": "freed-by-camp",
    "view": "front",
    "lod": 0,
    "title": "Freed by cAMP",
-   "text": "In a resting cell, PKA is held by regulatory proteins. When adrenaline reaches its receptor, the cell makes cAMP, which binds them and sets the kinase free. PKA also carries a phosphate of its own, on {phosphothreonine|threonine 197}, which it needs to work at full speed.",
+   "text": "In a resting cell, PKA is held by regulatory proteins. When adrenaline reaches its receptor, the cell makes cAMP, which binds them and sets the kinase free. PKA also carries a phosphate of its own, on {phosphothreonine|threonine 197}, which it needs to work at full speed. In the liver, one of its targets starts the breakdown of glycogen.",
    "predict": {
     "question": "Once it is free, how many target proteins can one PKA molecule phosphorylate?",
     "options": [

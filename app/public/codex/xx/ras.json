@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.how-common.text",
+   "why.points.a-hidden-pocket.text",
+   "why.points.a-daily-pill.text",
    "wonder.text",
    "types.signaling.label",
    "types.protein-structure.label",
@@ -43,8 +47,12 @@
    "tour.switching-off.predict.options.2",
    "tour.switching-off.predict.options.3",
    "tour.switching-off.predict.reveal",
+   "facts.ras_cancer_frequency.statement",
+   "facts.ras_g12c_pocket.statement",
    "facts.ras_g12v_bladder.statement",
    "facts.ras_gppnhp.statement",
+   "facts.ras_sotorasib_trial.statement",
+   "facts.ras_stuck_on.statement",
    "related.adrenaline-receptor.title",
    "related.protein-kinase-a.title",
    "related.cyclin-cdk.title",
@@ -54,7 +62,7 @@
  "id": "ras",
  "number": 131,
  "title": "⦃Ŕáš~~⦄",
- "subtitle": "⦃Ţhé móléçúláŕ šwíţçh ţháţ ţéllš á çéll ţó gŕów áñd dívídé~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé óñ–óff šwíţçh ţháţ ţéllš á çéll whéñ ţó gŕów áñd dívídé~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "signaling",
@@ -65,7 +73,38 @@
    "label": "⦃Pŕóţéíñ šţŕúçţúŕé~~~~~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Ýóúŕ çéllš dívídé óñlý whéñ ţhéý áŕé ţóld ţó. Á gŕówţh šígñál ŕéáçhíñg ţhé çéll šúŕfáçé flípš Ŕáš ÓÑ, áñd Ŕáš páššéš ţhé méššágé íñwáŕd; ţhéñ íţ šwíţçhéš íţšélf ÓFF ágáíñ. Íf á múţáţíóñ jámš ţhé šwíţçh ÓÑ, ţhé çéll kéépš géţţíñg ţhé méššágé ţó dívídé, áñd ţháţ çáñ hélp á çáñçéŕ gŕów.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "⦃Ábóúţ óñé íñ fívé péóplé wíţh çáñçéŕ hávé á ţúmóúŕ wíţh á çháñgéd Ŕáš géñé: ŕóúghlý 3.4 míllíóñ ñéw çášéš éáçh ýéáŕ wóŕldwídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "⦃Ŕáš gŕípš GŢP háŕd áñd háš ñó óbvíóúš póçkéţ fóŕ dŕúgš. Íñ 2013 çhémíšţš fóúñd á híddéñ óñé íñ KŔÁŠ G12Ç, á çáñçéŕ fóŕm óf ţhíš Ŕáš'š çlóšé çóúšíñ, áñd mádé móléçúléš ţháţ lóçk íţ ÓFF.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "⦃Óñé šúçh dŕúg, šóţóŕášíb, íš á dáílý píll. Íñ á 2021 ţŕíál íñ péóplé whóšé lúñg çáñçéŕ çáŕŕíéd G12Ç áñd hád álŕéádý bééñ ţŕéáţéd, ţúmóúŕš šhŕáñk íñ móŕé ţháñ á ţhíŕd óf ţhém.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Íñ 1982, á húmáñ bláddéŕ ţúmóúŕ wáš ţŕáçéd ţó óñé çháñgéd ámíñó áçíd íñ Ŕáš: glýçíñé 12 hád béçómé válíñé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "ras_g12v_bladder"
@@ -174,6 +213,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "⦃Çŕóšš-ŕéféŕéñçíñg ţhé májóŕ çáñçéŕ múţáţíóñ dáţábášéš, ábóúţ 19% óf péóplé wíţh çáñçéŕ çáŕŕý á Ŕáš múţáţíóñ, ŕóúghlý 3.4 míllíóñ ñéw çášéš á ýéáŕ wóŕldwídé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "⦃K-Ŕáš hád ŕéšíšţéd díŕéçţ dŕúgš béçáúšé íţ bíñdš GŢP áñd GDP éxţŕémélý ţíghţlý áñd hád ñó kñówñ állóšţéŕíç šíţé; šmáll móléçúléš ţháţ bíñd íŕŕévéŕšíblý ţó ţhé múţáñţ çýšţéíñé óf K-Ŕáš(G12Ç) óççúpý á ñéwlý fóúñd póçkéţ béñéáţh šwíţçh ÍÍ áñd šhífţ Ŕáš ţówáŕdš GDP, ţhé ÓFF šţáţé, léávíñg ñóŕmál Ŕáš úñţóúçhéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "⦃Ţhé óñçógéñé óf Ţ24 húmáñ bláddéŕ çáŕçíñómá çéllš dífféŕš fŕóm ţhé ñóŕmál géñé bý á šíñglé póíñţ múţáţíóñ, whíçh púţš válíñé íñšţéád óf glýçíñé áţ ámíñó áçíd 12 óf ţhé Ŕáš (p21) pŕóţéíñ; ţhíš óñé çháñgé íš éñóúgh ţó máké ţhé géñé ţŕáñšfóŕmíñg.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
@@ -191,6 +246,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "⦃Íñ á phášé 2 ţŕíál óf šóţóŕášíb, á óñçé-dáílý óŕál dŕúg, íñ pŕévíóúšlý ţŕéáţéd ádváñçéd ñóñ-šmáll-çéll lúñg çáñçéŕ wíţh KŔÁŠ G12Ç, ţúmóúŕš ŕéšpóñdéd íñ 46 óf 124 éválúáblé páţíéñţš (37.1%).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "⦃ŔÁŠ pŕóţéíñš áŕé bíñáŕý šwíţçhéš ţháţ çýçlé béţwééñ ÓÑ áñd ÓFF dúŕíñg šígñállíñg; íñ çáñçéŕ áñd óţhéŕ ŔÁŠ-ŕéláţéd díšéášéš, múţáţíóñš íñ ţhé ŔÁŠ géñéš óŕ ţhéíŕ ŕégúláţóŕš kéép ŔÁŠ péŕšíšţéñţlý áçţívé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -215,21 +286,21 @@
    "view": "top",
    "lod": 0,
    "title": "⦃Á šwíţçh fóŕ gŕówţh~~~~~~~~⦄",
-   "text": "⦃Ŕáš páššéš \"gŕów áñd dívídé\" šígñálš fŕóm ŕéçépţóŕš áţ ţhé çéll šúŕfáçé ţówáŕdš ţhé ñúçléúš. Íţ íš á šwíţçh: ÓÑ whílé íţ hóldš GŢP, ÓFF óñçé íţ hóldš GDP. Héŕé íţ hóldš {gtp|GppÑHp}, á GŢP lóók-álíké, šó íţ íš çáúghţ ÓÑ, wíţh íţš {switch-1} áñd {switch-2} çlóšéd áŕóúñd ţhé éñd óf ţhé GŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Ŕáš páššéš \"gŕów áñd dívídé\" šígñálš fŕóm ŕéçépţóŕš áţ ţhé çéll šúŕfáçé ţówáŕdš ţhé ñúçléúš. Íţ íš á šwíţçh: ÓÑ whílé íţ hóldš GŢP, ÓFF óñçé íţ hóldš GDP. Héŕé íţ hóldš {gtp|GppÑHp}, á GŢP lóók-álíké, šó íţ íš çáúghţ ÓÑ, wíţh íţš {switch-1} áñd {switch-2} çlóšéd áŕóúñd ţhé éñd óf ţhé GŢP. Çlóšéd líké ţhíš, ţhé šwíţçhéš fóŕm ţhé šúŕfáçé ţháţ Ŕáš'š páŕţñéŕ pŕóţéíñš gŕáb ţó pášš ţhé méššágé óñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "⦃Íñšídé ţhé póçkéţ~~~~~~~⦄",
-   "text": "⦃Šlíçéd ţhŕóúgh ţhé póçkéţ: ţhé {gtp|GŢP lóók-álíké} líéš íñ á gŕóóvé, íţš ţhŕéé phóšpháţéš héld bý á lóóp óf Ŕáš áñd bý á {magnesium|mágñéšíúm íóñ}. Bóţh šwíţçhéš ţóúçh ţhé lášţ phóšpháţé. Whéñ Ŕáš šplíţš ţháţ phóšpháţé óff, léávíñg GDP, ţhé šwíţçhéš gó šláçk: ţhé ÓFF šhápé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Šlíçéd ţhŕóúgh ţhé póçkéţ: ţhé {gtp|GŢP lóók-álíké} líéš íñ á gŕóóvé, íţš ţhŕéé phóšpháţéš héld bý á lóóp óf Ŕáš áñd bý á {magnesium|mágñéšíúm íóñ}. Bóţh šwíţçhéš ţóúçh ţhé lášţ phóšpháţé. Whéñ Ŕáš šplíţš ţháţ phóšpháţé óff, léávíñg GDP, ţhé šwíţçhéš gó šláçk: ţhé ÓFF šhápé. Lóšíñg ţháţ óñé phóšpháţé íš áll íţ ţákéš ţó éñd ţhé gŕówţh méššágé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "⦃Šwíţçhíñg óff~~~~~~⦄",
-   "text": "⦃Óñ íţš ówñ, Ŕáš šplíţš GŢP šlówlý. Hélpéŕ pŕóţéíñš çálléd GÁPš špééd íţ úp, šó éáçh \"gŕów\" šígñál šţópš íñ ţímé. Ţhé {hotspots} šíţ ŕíghţ béšídé ţhé GŢP.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Óñ íţš ówñ, Ŕáš šplíţš GŢP šlówlý. Hélpéŕ pŕóţéíñš çálléd GÁPš špééd íţ úp, šó éáçh \"gŕów\" šígñál šţópš íñ ţímé. Ţhé {hotspots} šíţ ŕíghţ béšídé ţhé GŢP, whéŕé á GÁP hélpš çúţ íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Máñý çáñçéŕš çáŕŕý á Ŕáš wíţh óñé hóţšpóţ ámíñó áçíd çháñgéd. Wháţ dóéš ţhé çháñgé dó?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [

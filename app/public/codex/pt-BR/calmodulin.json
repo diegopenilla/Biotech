@@ -9,7 +9,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "Calmodulina",
- "subtitle": "O sensor de cálcio que ativa outras proteínas",
+ "subtitle": "A proteína que lê os sinais de cálcio e ativa outras proteínas",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,32 @@
    "label": "Estrutura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Suas células usam o cálcio como sinal: uma subida rápida dentro de uma célula dispara cada batimento do coração e cada contração muscular, e ajuda no aprendizado e na memória. A calmodulina é uma das principais proteínas que leem esse sinal. Ela capta cálcio quando o nível sobe, muda de forma e ativa enzimas que põem a mensagem em prática.",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "Nas paredes dos vasos sanguíneos e de outros tubos do seu corpo, o músculo liso se contrai assim: a calmodulina carregada de cálcio ativa uma enzima que marca com um fosfato a proteína motora miosina, e o músculo se tensiona.",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "Um só aminoácido trocado na calmodulina pode parar um coração. Bebês com uma troca dessas em um de seus genes de calmodulina tiveram paradas cardíacas repetidas; a calmodulina deles segurava o cálcio várias vezes pior.",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Você tem três genes diferentes para a calmodulina, e os três produzem exatamente a mesma proteína.",
   "fact": "calmodulin_three_genes"
@@ -127,6 +152,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "O cálcio é um mensageiro universal dentro das células: controla processos tão diferentes quanto a fecundação, a divisão celular, o desenvolvimento, o aprendizado e a memória, a contração muscular e a secreção.",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "O cálcio é essencial para o acoplamento excitação-contração, o processo que faz as câmaras do coração se contraírem e relaxarem a cada batimento.",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "Bebês com paradas cardíacas repetidas tinham mutações novas (de novo) em CALM1 ou CALM2, dois dos três genes humanos da calmodulina; as calmodulinas mutantes ligavam o cálcio várias vezes mais fracamente.",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -136,6 +185,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "A calmodulina é a proteína sensora de cálcio mais estudada da família das mãos EF: uma subida do cálcio dentro da célula muda sua forma e permite que ela se ligue a muitas proteínas-alvo e as ative, entre elas proteínas quinases.",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "O músculo liso reveste as paredes de muitos órgãos e tubos do corpo; sua contração começa quando o complexo cálcio-calmodulina estimula a fosforilação da cadeia leve da miosina.",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -164,21 +229,21 @@
    "view": "side",
    "lod": 0,
    "title": "Um haltere que sente o cálcio",
-   "text": "A calmodulina é uma proteína pequena em forma de haltere: dois lobos, o {n-lobe} e o {c-lobe}, unidos por uma longa {central-helix}. Quando um sinal aumenta o nível de cálcio dentro de uma célula, cada lobo capta dois {calcium|íons de cálcio} e muda de forma."
+   "text": "A calmodulina é uma proteína pequena em forma de haltere: dois lobos, o {n-lobe} e o {c-lobe}, unidos por uma longa {central-helix}. Quando um sinal aumenta o nível de cálcio dentro de uma célula, cada lobo capta dois {calcium|íons de cálcio} e muda de forma. Essa mudança de forma é a mensagem: a calmodulina transforma uma subida de cálcio numa proteína capaz de agir."
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "Dentro dos bolsos do cálcio",
-   "text": "No corte aparecem três dos quatro {calcium|íons Ca²⁺}. Cada um fica em uma alça entre duas hélices, uma forma chamada mão EF, e cada lobo junta duas mãos EF. Ao segurar o cálcio, cada lobo abre um sulco de aminoácidos oleosos, uma área pegajosa que outras proteínas podem agarrar."
+   "text": "No corte aparecem três dos quatro {calcium|íons Ca²⁺}. Cada um fica em uma alça entre duas hélices, uma forma chamada mão EF, e cada lobo junta duas mãos EF. Ao segurar o cálcio, cada lobo abre um sulco de aminoácidos oleosos, uma área pegajosa que outras proteínas podem agarrar. Sem cálcio, essas áreas ficam quase fechadas, então a calmodulina deixa a maioria dos seus alvos em paz até chegar um sinal."
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "Agarrando um alvo",
-   "text": "Carregando cálcio, a calmodulina encontra seus alvos, como enzimas que ela ativa. Neste cristal a {central-helix} está reta, e os dois lobos ficam bem afastados.",
+   "text": "Carregando cálcio, a calmodulina encontra seus alvos, como a enzima que faz o músculo liso se contrair, e os ativa. Neste cristal a {central-helix} está reta, e os dois lobos ficam bem afastados.",
    "predict": {
     "question": "Como a calmodulina se prende a uma proteína-alvo?",
     "options": [

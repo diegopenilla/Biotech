@@ -9,7 +9,7 @@
  "id": "calmodulin",
  "number": 133,
  "title": "Calmodulin",
- "subtitle": "The calcium sensor that switches other proteins on",
+ "subtitle": "The protein that reads calcium signals and switches other proteins on",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,32 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Your cells use calcium as a signal: a quick rise inside a cell sets off each heartbeat and muscle contraction, and helps with learning and memory. Calmodulin is one of the main proteins that read this signal. It grabs calcium as the level rises, changes shape and switches on enzymes that act on the message.",
+   "facts": [
+    "calmodulin_calcium_signals",
+    "calmodulin_heartbeat_calcium",
+    "calmodulin_sensor"
+   ]
+  },
+  "points": [
+   {
+    "id": "smooth-muscle",
+    "text": "In the walls of blood vessels and other tubes in your body, smooth muscle contracts this way: calcium-loaded calmodulin switches on an enzyme that tags the motor protein myosin with phosphate, and the muscle tightens.",
+    "facts": [
+     "calmodulin_smooth_muscle"
+    ]
+   },
+   {
+    "id": "heart-rhythm",
+    "text": "A single changed amino acid in calmodulin can stop a heart. Babies with such a change in one calmodulin gene had hearts that stopped again and again; their calmodulin held calcium several times more weakly.",
+    "facts": [
+     "calmodulin_infant_arrhythmia"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "You have three different genes for calmodulin, and all three make exactly the same protein.",
   "fact": "calmodulin_three_genes"
@@ -127,6 +152,30 @@
     "pmid": 1474585
    }
   },
+  "calmodulin_calcium_signals": {
+   "statement": "Calcium is a universal messenger inside cells, controlling processes as different as fertilization, cell division, development, learning and memory, muscle contraction and secretion.",
+   "source": {
+    "citation": "Berridge MJ, Lipp P, Bootman MD (2000) The versatility and universality of calcium signalling. Nat Rev Mol Cell Biol 1:11–21.",
+    "doi": "10.1038/35036035",
+    "pmid": 11413485
+   }
+  },
+  "calmodulin_heartbeat_calcium": {
+   "statement": "Calcium is crucial to excitation–contraction coupling, the process that makes the chambers of the heart contract and relax with each beat.",
+   "source": {
+    "citation": "Bers DM (2002) Cardiac excitation–contraction coupling. Nature 415:198–205.",
+    "doi": "10.1038/415198a",
+    "pmid": 11805843
+   }
+  },
+  "calmodulin_infant_arrhythmia": {
+   "statement": "Infants with recurrent cardiac arrest carried new (de novo) mutations in CALM1 or CALM2, two of the three human calmodulin genes; the mutant calmodulins bound calcium several-fold more weakly.",
+   "source": {
+    "citation": "Crotti L, Johnson CN, Graf E, De Ferrari GM, Cuneo BF, Ovadia M, Papagiannis J, Feldkamp MD, Rathi SG, Kunic JD, Pedrazzini M, Wieland T, Lichtner P, Beckmann BM, Clark T, Shaffer C, Benson DW, Kääb S, Meitinger T, Strom TM, Chazin WJ, Schwartz PJ, George AL Jr (2013) Calmodulin mutations associated with recurrent cardiac arrest in infants. Circulation 127:1009–1017.",
+    "doi": "10.1161/CIRCULATIONAHA.112.001216",
+    "pmid": 23388215
+   }
+  },
   "calmodulin_length": {
    "value": 65,
    "unit": "angstrom",
@@ -136,6 +185,22 @@
     "citation": "Babu YS, Bugg CE, Cook WJ (1988) Structure of calmodulin refined at 2.2 Å resolution. J Mol Biol 204:191–204.",
     "doi": "10.1016/0022-2836(88)90608-0",
     "pmid": 3145979
+   }
+  },
+  "calmodulin_sensor": {
+   "statement": "Calmodulin is the best-studied calcium-sensing protein of the EF-hand family: a rise in calcium inside the cell changes its shape and lets it bind and activate many target proteins, protein kinases among them.",
+   "source": {
+    "citation": "Chin D, Means AR (2000) Calmodulin: a prototypical calcium sensor. Trends Cell Biol 10:322–328.",
+    "doi": "10.1016/S0962-8924(00)01800-6",
+    "pmid": 10884684
+   }
+  },
+  "calmodulin_smooth_muscle": {
+   "statement": "Smooth muscle lines the walls of many organs and tubes in the body; its contraction starts when calcium–calmodulin stimulates phosphorylation of the myosin light chain.",
+   "source": {
+    "citation": "Webb RC (2003) Smooth muscle contraction and relaxation. Adv Physiol Educ 27:201–206.",
+    "doi": "10.1152/advan.00025.2003",
+    "pmid": 14627618
    }
   },
   "calmodulin_three_genes": {
@@ -164,21 +229,21 @@
    "view": "side",
    "lod": 0,
    "title": "A dumbbell that senses calcium",
-   "text": "Calmodulin is a small protein shaped like a dumbbell: two lobes, the {n-lobe} and the {c-lobe}, joined by a long {central-helix}. When a signal raises the calcium level inside a cell, each lobe picks up two {calcium|calcium ions} and changes shape."
+   "text": "Calmodulin is a small protein shaped like a dumbbell: two lobes, the {n-lobe} and the {c-lobe}, joined by a long {central-helix}. When a signal raises the calcium level inside a cell, each lobe picks up two {calcium|calcium ions} and changes shape. That change of shape is the message: calmodulin turns a rise in calcium into a protein that can act."
   },
   {
    "id": "calcium-pockets",
    "view": "calcium-slice",
    "lod": 0,
    "title": "Inside the calcium pockets",
-   "text": "Sliced open, three of the four {calcium|Ca²⁺ ions} show. Each sits in a loop between two helices, a shape called an EF hand, and each lobe pairs two EF hands. Holding calcium opens a groove of oily amino acids on each lobe, a sticky patch that other proteins can grip."
+   "text": "Sliced open, three of the four {calcium|Ca²⁺ ions} show. Each sits in a loop between two helices, a shape called an EF hand, and each lobe pairs two EF hands. Holding calcium opens a groove of oily amino acids on each lobe, a sticky patch that other proteins can grip. Without calcium the patches stay mostly closed, so calmodulin leaves most targets alone until a signal arrives."
   },
   {
    "id": "grabbing-a-target",
    "view": "side",
    "lod": 0,
    "title": "Grabbing a target",
-   "text": "Calmodulin carrying calcium finds its targets, such as enzymes that it switches on. In this crystal the {central-helix} is straight, and the two lobes sit far apart.",
+   "text": "Calmodulin carrying calcium finds its targets, such as the enzyme that makes smooth muscle contract, and switches them on. In this crystal the {central-helix} is straight, and the two lobes sit far apart.",
    "predict": {
     "question": "How does calmodulin hold on to a target protein?",
     "options": [

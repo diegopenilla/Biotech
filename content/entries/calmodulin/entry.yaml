@@ -3,7 +3,30 @@
 
 id: calmodulin
 title: "Calmodulin"
-subtitle: "The calcium sensor that switches other proteins on"
+subtitle: "The protein that reads calcium signals and switches other proteins on"
+why:
+  lead:
+    text: >-
+      Your cells use calcium as a signal: a quick rise inside a cell sets off
+      each heartbeat and muscle contraction, and helps with learning and
+      memory. Calmodulin is one of the main proteins that read this signal.
+      It grabs calcium as the level rises, changes shape and switches on
+      enzymes that act on the message.
+    facts: [calmodulin_calcium_signals, calmodulin_heartbeat_calcium, calmodulin_sensor]
+  points:
+    - id: smooth-muscle
+      text: >-
+        In the walls of blood vessels and other tubes in your body, smooth
+        muscle contracts this way: calcium-loaded calmodulin switches on an
+        enzyme that tags the motor protein myosin with phosphate, and the
+        muscle tightens.
+      facts: [calmodulin_smooth_muscle]
+    - id: heart-rhythm
+      text: >-
+        A single changed amino acid in calmodulin can stop a heart. Babies
+        with such a change in one calmodulin gene had hearts that stopped again
+        and again; their calmodulin held calcium several times more weakly.
+      facts: [calmodulin_infant_arrhythmia]
 types: [signaling, protein-structure]
 wonder:
   text: "You have three different genes for calmodulin, and all three make exactly the same protein."
@@ -36,7 +59,8 @@ tour:
       Calmodulin is a small protein shaped like a dumbbell: two lobes, the
       {n-lobe} and the {c-lobe}, joined by a long {central-helix}. When a
       signal raises the calcium level inside a cell, each lobe picks up two
-      {calcium|calcium ions} and changes shape.
+      {calcium|calcium ions} and changes shape. That change of shape is the
+      message: calmodulin turns a rise in calcium into a protein that can act.
   - id: calcium-pockets
     view: calcium-slice
     lod: 0
@@ -45,14 +69,16 @@ tour:
       Sliced open, three of the four {calcium|Ca²⁺ ions} show. Each sits in a
       loop between two helices, a shape called an EF hand, and each lobe pairs
       two EF hands. Holding calcium opens a groove of oily amino acids on each
-      lobe, a sticky patch that other proteins can grip.
+      lobe, a sticky patch that other proteins can grip. Without calcium the
+      patches stay mostly closed, so calmodulin leaves most targets alone
+      until a signal arrives.
   - id: grabbing-a-target
     view: side
     lod: 0
     title: "Grabbing a target"
     text: >-
-      Calmodulin carrying calcium finds its targets, such as enzymes that it
-      switches on. In this crystal the {central-helix} is straight, and the
+      Calmodulin carrying calcium finds its targets, such as the enzyme that
+      makes smooth muscle contract, and switches them on. In this crystal the {central-helix} is straight, and the
       two lobes sit far apart.
     predict:
       question: "How does calmodulin hold on to a target protein?"

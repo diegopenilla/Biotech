@@ -9,7 +9,7 @@
  "id": "ras",
  "number": 131,
  "title": "Ras",
- "subtitle": "The molecular switch that tells a cell to grow and divide",
+ "subtitle": "The on–off switch that tells a cell when to grow and divide",
  "types": [
   {
    "id": "signaling",
@@ -20,7 +20,38 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Your cells divide only when they are told to. A growth signal reaching the cell surface flips Ras ON, and Ras passes the message inward; then it switches itself OFF again. If a mutation jams the switch ON, the cell keeps getting the message to divide, and that can help a cancer grow.",
+   "facts": [
+    "ras_stuck_on",
+    "ras_g12v_bladder"
+   ]
+  },
+  "points": [
+   {
+    "id": "how-common",
+    "text": "About one in five people with cancer have a tumour with a changed Ras gene: roughly 3.4 million new cases each year worldwide.",
+    "facts": [
+     "ras_cancer_frequency"
+    ]
+   },
+   {
+    "id": "a-hidden-pocket",
+    "text": "Ras grips GTP hard and has no obvious pocket for drugs. In 2013 chemists found a hidden one in KRAS G12C, a cancer form of this Ras's close cousin, and made molecules that lock it OFF.",
+    "facts": [
+     "ras_g12c_pocket"
+    ]
+   },
+   {
+    "id": "a-daily-pill",
+    "text": "One such drug, sotorasib, is a daily pill. In a 2021 trial in people whose lung cancer carried G12C and had already been treated, tumours shrank in more than a third of them.",
+    "facts": [
+     "ras_sotorasib_trial"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "In 1982, a human bladder tumour was traced to one changed amino acid in Ras: glycine 12 had become valine.",
   "fact": "ras_g12v_bladder"
@@ -129,6 +160,22 @@
   }
  ],
  "facts": {
+  "ras_cancer_frequency": {
+   "statement": "Cross-referencing the major cancer mutation databases, about 19% of people with cancer carry a Ras mutation, roughly 3.4 million new cases a year worldwide.",
+   "source": {
+    "citation": "Prior IA, Hood FE, Hartley JL (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974.",
+    "doi": "10.1158/0008-5472.CAN-19-3682",
+    "pmid": 32209560
+   }
+  },
+  "ras_g12c_pocket": {
+   "statement": "K-Ras had resisted direct drugs because it binds GTP and GDP extremely tightly and had no known allosteric site; small molecules that bind irreversibly to the mutant cysteine of K-Ras(G12C) occupy a newly found pocket beneath switch II and shift Ras towards GDP, the OFF state, leaving normal Ras untouched.",
+   "source": {
+    "citation": "Ostrem JM, Peters U, Sos ML, Wells JA, Shokat KM (2013) K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548–551.",
+    "doi": "10.1038/nature12796",
+    "pmid": 24256730
+   }
+  },
   "ras_g12v_bladder": {
    "statement": "The oncogene of T24 human bladder carcinoma cells differs from the normal gene by a single point mutation, which puts valine instead of glycine at amino acid 12 of the Ras (p21) protein; this one change is enough to make the gene transforming.",
    "source": {
@@ -146,6 +193,22 @@
     "citation": "Pai EF, Krengel U, Petsko GA, Goody RS, Kabsch W, Wittinghofer A (1990) Refined crystal structure of the triphosphate conformation of H-ras p21 at 1.35 Å resolution: implications for the mechanism of GTP hydrolysis. EMBO J 9:2351–2359.",
     "doi": "10.1002/j.1460-2075.1990.tb07409.x",
     "pmid": 2196171
+   }
+  },
+  "ras_sotorasib_trial": {
+   "statement": "In a phase 2 trial of sotorasib, a once-daily oral drug, in previously treated advanced non-small-cell lung cancer with KRAS G12C, tumours responded in 46 of 124 evaluable patients (37.1%).",
+   "source": {
+    "citation": "Skoulidis F, Li BT, Dy GK, Price TJ, Falchook GS, Wolf J, Italiano A, Schuler M, Borghaei H, Barlesi F, Kato T, Curioni-Fontecedro A, Sacher A, Spira A, Ramalingam SS, Takahashi T, Besse B, Anderson A, Ang A, Tran Q, Mather O, Henary H, Ngarmchamnanrith G, Friberg G, Velcheti V, Govindan R (2021) Sotorasib for lung cancers with KRAS p.G12C mutation. N Engl J Med 384:2371–2381.",
+    "doi": "10.1056/NEJMoa2103695",
+    "pmid": 34096690
+   }
+  },
+  "ras_stuck_on": {
+   "statement": "RAS proteins are binary switches that cycle between ON and OFF during signalling; in cancer and other RAS-related diseases, mutations in the RAS genes or their regulators keep RAS persistently active.",
+   "source": {
+    "citation": "Simanshu DK, Nissley DV, McCormick F (2017) RAS proteins and their regulators in human disease. Cell 170:17–33.",
+    "doi": "10.1016/j.cell.2017.06.009",
+    "pmid": 28666118
    }
   }
  },
@@ -170,21 +233,21 @@
    "view": "top",
    "lod": 0,
    "title": "A switch for growth",
-   "text": "Ras passes \"grow and divide\" signals from receptors at the cell surface towards the nucleus. It is a switch: ON while it holds GTP, OFF once it holds GDP. Here it holds {gtp|GppNHp}, a GTP look-alike, so it is caught ON, with its {switch-1} and {switch-2} closed around the end of the GTP."
+   "text": "Ras passes \"grow and divide\" signals from receptors at the cell surface towards the nucleus. It is a switch: ON while it holds GTP, OFF once it holds GDP. Here it holds {gtp|GppNHp}, a GTP look-alike, so it is caught ON, with its {switch-1} and {switch-2} closed around the end of the GTP. Closed like this, the switches form the surface that Ras's partner proteins grab to pass the message on."
   },
   {
    "id": "inside-the-pocket",
    "view": "gtp-slice",
    "lod": 0,
    "title": "Inside the pocket",
-   "text": "Sliced through the pocket: the {gtp|GTP look-alike} lies in a groove, its three phosphates held by a loop of Ras and by a {magnesium|magnesium ion}. Both switches touch the last phosphate. When Ras splits that phosphate off, leaving GDP, the switches go slack: the OFF shape."
+   "text": "Sliced through the pocket: the {gtp|GTP look-alike} lies in a groove, its three phosphates held by a loop of Ras and by a {magnesium|magnesium ion}. Both switches touch the last phosphate. When Ras splits that phosphate off, leaving GDP, the switches go slack: the OFF shape. Losing that one phosphate is all it takes to end the growth message."
   },
   {
    "id": "switching-off",
    "view": "front",
    "lod": 0,
    "title": "Switching off",
-   "text": "On its own, Ras splits GTP slowly. Helper proteins called GAPs speed it up, so each \"grow\" signal stops in time. The {hotspots} sit right beside the GTP.",
+   "text": "On its own, Ras splits GTP slowly. Helper proteins called GAPs speed it up, so each \"grow\" signal stops in time. The {hotspots} sit right beside the GTP, where a GAP helps cut it.",
    "predict": {
     "question": "Many cancers carry a Ras with one hotspot amino acid changed. What does the change do?",
     "options": [
