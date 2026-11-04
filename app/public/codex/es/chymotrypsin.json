@@ -9,7 +9,7 @@
  "id": "chymotrypsin",
  "number": 121,
  "title": "Quimotripsina",
- "subtitle": "Una enzima digestiva que corta las proteínas en el intestino delgado",
+ "subtitle": "Una enzima de tu páncreas que corta en trozos las proteínas que comes",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,39 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Antes de que tu cuerpo pueda usar las proteínas de la comida, hay que cortarlas en trozos pequeños. Tu páncreas fabrica enzimas que hacen buena parte de ese trabajo en el intestino delgado, y la quimotripsina es una de ellas.",
+   "facts": [
+    "chymotrypsin_pancreatic_enzymes",
+    "chymotrypsin_activation_cascade"
+   ]
+  },
+  "points": [
+   {
+    "id": "switched-on-in-the-gut",
+    "text": "El páncreas la envía apagada. En el intestino, una enzima del propio intestino activa la tripsina, y la tripsina activa la quimotripsina. Los niños que nacen sin esa primera enzima no digieren bien las proteínas y crecen poco.",
+    "facts": [
+     "chymotrypsin_activation_cascade"
+    ]
+   },
+   {
+    "id": "pancreatitis",
+    "text": "Si estas enzimas se activan dentro del páncreas, lo dañan: es la pancreatitis. La quimotripsina parece ayudar a evitarlo. Descompone la tripsina, y los ratones sin quimotripsina sufrieron pancreatitis más graves.",
+    "facts": [
+     "chymotrypsin_pancreatitis",
+     "chymotrypsin_protects_mice"
+    ]
+   },
+   {
+    "id": "family",
+    "text": "Más de un tercio de todas las enzimas conocidas que cortan proteínas pertenecen a su grupo, las serina proteasas. Sus parientes, construidos con el mismo plegamiento que la quimotripsina, digieren alimentos, coagulan la sangre y ayudan a combatir infecciones.",
+    "facts": [
+     "chymotrypsin_serine_proteases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Su herramienta de corte son tres aminoácidos, los números 57, 102 y 195: lejos entre sí en su secuencia, juntos una vez que se pliega.",
   "fact": "chymotrypsin_triad"
@@ -122,6 +154,46 @@
   }
  ],
  "facts": {
+  "chymotrypsin_activation_cascade": {
+   "statement": "En el líquido duodenal humano, las enzimas del páncreas que cortan proteínas llegan como precursores inactivos y se activan en cascada: la enteropeptidasa intestinal activa el tripsinógeno, y la tripsina activa luego el quimotripsinógeno. Los niños que nacen sin enteropeptidasa no pueden activar estas enzimas y sufren un trastorno grave de la digestión de las proteínas, con retraso del crecimiento.",
+   "source": {
+    "citation": "Freiburghaus AU, Roduner J, Hadorn HB (2021) Activation of human pancreatic proteolytic enzymes: the role of enteropeptidase and trypsin. JPGN Rep 2:e138.",
+    "doi": "10.1097/pg9.0000000000000138",
+    "pmid": 37206452
+   }
+  },
+  "chymotrypsin_pancreatic_enzymes": {
+   "statement": "Una de las funciones principales del páncreas es fabricar enzimas digestivas, que envía al intestino delgado para descomponer los nutrientes complejos; entre ellas hay proteasas, lipasas y amilasas.",
+   "source": {
+    "citation": "Whitcomb DC, Lowe ME (2007) Human pancreatic digestive enzymes. Dig Dis Sci 52:1–17.",
+    "doi": "10.1007/s10620-006-9589-z",
+    "pmid": 17205399
+   }
+  },
+  "chymotrypsin_pancreatitis": {
+   "statement": "La activación prematura de las enzimas digestivas dentro del páncreas se relaciona con la pancreatitis desde hace más de un siglo; la tripsina activa allí provoca la muerte de las células que fabrican las enzimas. La quimotripsina ayuda a eliminar la tripsina activada por error.",
+   "source": {
+    "citation": "Saluja A, Dudeja V, Dawra R, Sah RP (2019) Early intra-acinar events in pathogenesis of pancreatitis. Gastroenterology 156:1979–1993.",
+    "doi": "10.1053/j.gastro.2019.01.268",
+    "pmid": 30776339
+   }
+  },
+  "chymotrypsin_protects_mice": {
+   "statement": "Los ratones con el gen del quimotripsinógeno B1 inactivado tenían más actividad de tripsina dentro del páncreas y desarrollaron una pancreatitis más grave: la quimotripsina protege degradando la tripsina.",
+   "source": {
+    "citation": "Jancsó Z, Hegyi E, Sahin-Tóth M (2018) Chymotrypsin reduces the severity of secretagogue-induced pancreatitis in mice. Gastroenterology 155:1017–1021.",
+    "doi": "10.1053/j.gastro.2018.06.041",
+    "pmid": 30076839
+   }
+  },
+  "chymotrypsin_serine_proteases": {
+   "statement": "Más de un tercio de todas las enzimas proteolíticas conocidas son serina proteasas. Entre ellas, la familia de tipo tripsina, a la que pertenece la quimotripsina, se diversificó en enzimas para la digestión, la coagulación de la sangre, la disolución de coágulos, el desarrollo, la fecundación, la muerte celular y la inmunidad.",
+   "source": {
+    "citation": "Di Cera E (2009) Serine proteases. IUBMB Life 61:510–515.",
+    "doi": "10.1002/iub.186",
+    "pmid": 19180666
+   }
+  },
   "chymotrypsin_triad": {
    "statement": "En la α-quimotripsina libre, la His57 forma un puente de hidrógeno fuerte con la Ser195, como en el sistema de relevo de carga, del que también forma parte el Asp102 enterrado.",
    "source": {
@@ -152,14 +224,14 @@
    "view": "back",
    "lod": 0,
    "title": "Tres cadenas a partir de una",
-   "text": "El páncreas fabrica la quimotripsina como una sola cadena inactiva, el quimotripsinógeno. En el intestino, un primer corte la activa, y cortes posteriores eliminan dos trozos cortos. Quedan la {a-chain}, la {b-chain} y la {c-chain}, todavía unidas por puentes disulfuro. Como está inactiva hasta llegar al intestino, no digiere el propio páncreas."
+   "text": "El páncreas fabrica la quimotripsina como una sola cadena inactiva, el quimotripsinógeno. En el intestino, un primer corte, hecho por la tripsina, la activa, y cortes posteriores eliminan dos trozos cortos. Quedan la {a-chain}, la {b-chain} y la {c-chain}, todavía unidas por puentes disulfuro. Como está inactiva hasta llegar al intestino, no digiere el propio páncreas."
   },
   {
    "id": "the-triad",
    "view": "triad-slice",
    "lod": 0,
    "title": "La tríada catalítica",
-   "text": "Abierta por un corte en el sitio activo: la {serine-195}, la {histidine-57} y el {aspartate-102} se alinean, unidos por puentes de hidrógeno. El aspartato mantiene la histidina en su sitio, y la histidina le quita un hidrógeno a la serina, de modo que el oxígeno de la serina puede atacar el enlace que se va a cortar.",
+   "text": "Abierta por un corte en el sitio activo: la {serine-195}, la {histidine-57} y el {aspartate-102} se alinean, unidos por puentes de hidrógeno. El aspartato mantiene la histidina en su sitio, y la histidina le quita un hidrógeno a la serina, de modo que el oxígeno de la serina puede atacar el enlace que se va a cortar. Cada corte rompe un eslabón de la cadena de una proteína de la comida.",
    "predict": {
     "question": "La serina se une a la proteína que está cortando. Después de un corte, ¿qué le pasa a la quimotripsina?",
     "options": [
@@ -178,7 +250,7 @@
    "view": "front",
    "lod": 0,
    "title": "Dónde corta",
-   "text": "El sitio activo es un surco en la superficie, con la {serine-195} en el centro. A su lado hay un bolsillo profundo donde cabe una cadena lateral grande y aceitosa, como la de la fenilalanina o la de la tirosina, así que la quimotripsina corta sobre todo justo después de esos aminoácidos."
+   "text": "El sitio activo es un surco en la superficie, con la {serine-195} en el centro. A su lado hay un bolsillo profundo donde cabe una cadena lateral grande y aceitosa, como la de la fenilalanina o la de la tirosina, así que la quimotripsina corta sobre todo justo después de esos aminoácidos. La tripsina, su compañera del páncreas, prefiere otros aminoácidos, así que entre las dos cortan las proteínas en muchos puntos."
   }
  ]
 }

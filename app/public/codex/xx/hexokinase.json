@@ -8,6 +8,10 @@
    "title",
    "subtitle",
    "habitat",
+   "why.lead.text",
+   "why.points.brain.text",
+   "why.points.red-blood-cells.text",
+   "why.points.pet-scans.text",
    "wonder.text",
    "types.enzyme.label",
    "types.energy.label",
@@ -41,8 +45,15 @@
    "tour.glucose-in-the-cleft.predict.reveal",
    "tour.product-brake.title",
    "tour.product-brake.text",
+   "facts.hexokinase_brain_glucose.statement",
    "facts.hexokinase_brain_pacemaker.statement",
+   "facts.hexokinase_deficiency.statement",
+   "facts.hexokinase_fdg_pet.statement",
+   "facts.hexokinase_first_step.statement",
    "facts.hexokinase_glucose_sites.statement",
+   "facts.hexokinase_glucose_trap.statement",
+   "facts.hexokinase_red_cell_gene.statement",
+   "facts.hexokinase_red_cell_glycolysis.statement",
    "related.atp-synthase.title",
    "related.aspartate-transcarbamoylase.title",
    "related.chymotrypsin.title"
@@ -51,7 +62,7 @@
  "id": "hexokinase",
  "number": 120,
  "title": "⦃Héxókíñášé~~~~⦄",
- "subtitle": "⦃Ţhé fíŕšţ éñzýmé óf glýçólýšíš: íţ púţš á phóšpháţé óñ glúçóšé~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+ "subtitle": "⦃Ţhé éñzýmé ţháţ ţŕápš šúgáŕ íñšídé ýóúŕ çéllš šó ţhéý çáñ úšé íţ~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
  "types": [
   {
    "id": "enzyme",
@@ -62,7 +73,41 @@
    "label": "⦃Éñéŕgý~~~⦄"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "⦃Glúçóšé, ţhé šúgáŕ ýóúŕ blóód çáŕŕíéš, íš fúél fóŕ ýóúŕ çéllš. Ţhé fíŕšţ ţhíñg á çéll úšúállý dóéš wíţh íţ íš háñd íţ ţó á héxókíñášé, whíçh áddš á phóšpháţé. Ţháţ ţŕápš ţhé šúgáŕ íñšídé ţhé çéll áñd dŕáwš móŕé glúçóšé íñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "facts": [
+    "hexokinase_first_step",
+    "hexokinase_glucose_trap"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "⦃Ýóúŕ bŕáíñ íš ábóúţ 2% óf ýóúŕ wéíghţ búţ úšéš ábóúţ 20% óf ţhé éñéŕgý ýóúŕ bódý géţš fŕóm glúçóšé. Íñ bŕáíñ çéllš, héxókíñášé Í, ţhé fóŕm šhówñ héŕé, ţákéš ţhé fíŕšţ šţép.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hexokinase_brain_glucose",
+     "hexokinase_glucose_trap"
+    ]
+   },
+   {
+    "id": "red-blood-cells",
+    "text": "⦃Ŕéd blóód çéllš géţ áll ţhéíŕ éñéŕgý bý bŕéákíñg dówñ glúçóšé. Á ŕáŕé íñhéŕíţéd fáúlţ íñ ţhéíŕ héxókíñášé, mádé fŕóm ţhé šámé géñé áš ţhíš bŕáíñ éñzýmé, šhóŕţéñš ţhéíŕ lívéš áñd çáñ çáúšé šévéŕé áñáémíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hexokinase_red_cell_glycolysis",
+     "hexokinase_red_cell_gene",
+     "hexokinase_deficiency"
+    ]
+   },
+   {
+    "id": "pet-scans",
+    "text": "⦃PÉŢ šçáñš úšé FDG, á ŕádíóáçţívé glúçóšé lóók-álíké ţháţ çéllš ţŕáp ţhé šámé wáý. Máñý ţúmóúŕš, whíçh úšé glúçóšé fášţ, líghţ úp, búţ évéŕý çéll ţákéš šómé, šó á bŕíghţ špóţ íš ñóţ álwáýš çáñçéŕ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "facts": [
+     "hexokinase_fdg_pet"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "⦃Íñ ýóúŕ bŕáíñ, ţhíš éñzýmé šéţš ţhé páçé áţ whíçh glúçóšé íš bŕókéñ dówñ fóŕ éñéŕgý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
   "fact": "hexokinase_brain_pacemaker"
@@ -170,12 +215,44 @@
   }
  ],
  "facts": {
+  "hexokinase_brain_glucose": {
+   "statement": "⦃Ţhé húmáñ bŕáíñ íš ábóúţ 2% óf bódý wéíghţ búţ çóñšúméš ábóúţ 20% óf glúçóšé-déŕívéd éñéŕgý, mákíñg íţ ţhé bódý'š máíñ çóñšúméŕ óf glúçóšé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
   "hexokinase_brain_pacemaker": {
    "statement": "⦃Héxókíñášé Í íš ţhé páçémákéŕ óf glýçólýšíš íñ bŕáíñ ţíššúé, áñd íţš pŕódúçţ, glúçóšé 6-phóšpháţé, íñhíbíţš íţ póţéñţlý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "source": {
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_deficiency": {
+   "statement": "⦃Héxókíñášé défíçíéñçý íš á ŕáŕé íñhéŕíţéd (áúţóšómál ŕéçéššívé) díšéášé whóšé máíñ šígñ íš šévéŕé déšţŕúçţíóñ óf ŕéd blóód çéllš (hémólýšíš).~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "van Wijk R, Rijksen G, Huizinga EG, Nieuwenhuis HK, van Solinge WW (2003) HK Utrecht: missense mutation in the active site of human hexokinase associated with hexokinase deficiency and severe nonspherocytic hemolytic anemia. Blood 101:345–347.",
+    "doi": "10.1182/blood-2002-06-1851",
+    "pmid": 12393545
+   }
+  },
+  "hexokinase_fdg_pet": {
+   "statement": "⦃Ţúmóúŕš ţáké úp FDG (flúóŕíñé-18 déóxýglúçóšé), ţhé ţŕáçéŕ óf PÉŢ šçáñš, béçáúšé óf ţhéíŕ hígh glýçólýšíš: FDG íš phóšphóŕýláţéd áñd ţŕáppéd íñšídé çéllš, hélpéd bý híghlý áçţívé héxókíñášé bóúñd ţó ţúmóúŕ míţóçhóñdŕíá. Béçáúšé áll lívíñg çéllš ñééd glúçóšé, FDG úpţáké íš ñóţ špéçífíç ţó ţúmóúŕš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Pauwels EK, Ribeiro MJ, Stoot JH, McCready VR, Bourguignon M, Mazière B (1998) FDG accumulation and tumor biology. Nucl Med Biol 25:317–322.",
+    "doi": "10.1016/s0969-8051(97)00226-6",
+    "pmid": 9639291
+   }
+  },
+  "hexokinase_first_step": {
+   "statement": "⦃Íñ mámmálš, ţhé fíŕšţ šţép íñ úšíñg glúçóšé íš úšúállý íţš phóšphóŕýláţíóñ bý héxókíñášé; ţhé glúçóšé 6-phóšpháţé mádé çáñ ţhéñ éñţéŕ óñé óf šévéŕál páţhwáýš, šúçh áš glýçólýšíš fóŕ éñéŕgý, glýçógéñ šýñţhéšíš óŕ ţhé péñţóšé phóšpháţé páţhwáý.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Wilson JE (2003) Isozymes of mammalian hexokinase: structure, subcellular localization and metabolic function. J Exp Biol 206:2049–2057.",
+    "doi": "10.1242/jeb.00241",
+    "pmid": 12756287
    }
   },
   "hexokinase_glucose_sites": {
@@ -187,6 +264,30 @@
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_trap": {
+   "statement": "⦃Íñšídé bŕáíñ çéllš, héxókíñášé Í phóšphóŕýláţéš glúçóšé ţó glúçóšé 6-phóšpháţé, ţŕáppíñg íţ íñ ţhé çéll áñd çŕéáţíñg á šíñk ţháţ dŕáwš móŕé glúçóšé íñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
+  "hexokinase_red_cell_gene": {
+   "statement": "⦃Ŕéd blóód çéll héxókíñášé íš mádé fŕóm HK1, ţhé héxókíñášé 1 géñé, úšíñg á pŕómóţéŕ ţháţ wóŕkš óñlý íñ ŕéd-çéll pŕéçúŕšóŕš; á múţáţíóñ íñ ţhé šháŕéd páŕţ óf ţhé géñé áfféçţš bóţh héxókíñášé 1 áñd ţhé ŕéd-çéll fóŕm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "de Vooght KM, van Solinge WW, van Wesel AC, Kersting S, van Wijk R (2009) First mutation in the red blood cell-specific promoter of hexokinase combined with a novel missense mutation causes hexokinase deficiency and mild chronic hemolysis. Haematologica 94:1203–1210.",
+    "doi": "10.3324/haematol.2008.002881",
+    "pmid": 19608687
+   }
+  },
+  "hexokinase_red_cell_glycolysis": {
+   "statement": "⦃Ŕéd blóód çéllš dépéñd šólélý óñ bŕéákíñg dówñ glúçóšé bý glýçólýšíš, wíţhóúţ óxýgéñ, ţó máké ţhéíŕ hígh-éñéŕgý phóšpháţéš; íñhéŕíţéd fáúlţš íñ glýçólýţíç éñzýméš šhóŕţéñ ţhéíŕ šúŕvívál áñd çáúšé hémólýţíç áñáémíá.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "source": {
+    "citation": "van Wijk R, van Solinge WW (2005) The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis. Blood 106:4034–4042.",
+    "doi": "10.1182/blood-2005-04-1622",
+    "pmid": 16051738
    }
   }
  },
@@ -207,14 +308,14 @@
    "view": "front",
    "lod": 0,
    "title": "⦃Óñé çháíñ, ţwó hálvéš~~~~~~~~~⦄",
-   "text": "⦃Héxókíñášé Í íš óñé lóñg çháíñ fóldéd íñţó ţwó šímíláŕ hálvéš, jóíñéd bý á šíñglé hélíx. Ţhé ţóp hálf dóéš ţhé çhémíšţŕý: á {small-lobe} áñd á {large-lobe} wíţh á déép çléfţ béţwééñ ţhém. Ţhé {regulatory-half} bélów háš ţhé šámé fóld, búţ íñ ţhíš éñzýmé íţ çóñţŕólš ţhé áçţívíţý íñšţéád.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Héxókíñášé Í íš óñé lóñg çháíñ fóldéd íñţó ţwó šímíláŕ hálvéš, jóíñéd bý á šíñglé hélíx. Ţhé ţóp hálf dóéš ţhé çhémíšţŕý: á {small-lobe} áñd á {large-lobe} wíţh á déép çléfţ béţwééñ ţhém. Ţhé {regulatory-half} bélów háš ţhé šámé fóld, búţ íñ ţhíš éñzýmé íţ çóñţŕólš ţhé áçţívíţý íñšţéád, šó óñé çháíñ çáŕŕíéš bóţh ţhé ţóól ţháţ ţŕápš glúçóšé áñd á wáý ţó šlów íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "glucose-in-the-cleft",
    "view": "cleft-slice",
    "lod": 0,
    "title": "⦃Glúçóšé íñ ţhé çléfţ~~~~~~~~⦄",
-   "text": "⦃Šlíçéd ópéñ: á {glucose} móléçúlé šíţš déép íñ ţhé çléfţ, héld bý hýdŕógéñ bóñdš fŕóm bóţh lóbéš. ÁŢP bíñdš béšídé íţ, áñd ţhé éñzýmé móvéš ÁŢP'š óúţéŕmóšţ phóšpháţé óñţó ţhé šúgáŕ. Glúçóšé 6-phóšpháţé çáññóţ léávé ţhé çéll, šó ţhé šúgáŕ íš ţŕáppéd ţhéŕé fóŕ glýçólýšíš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "text": "⦃Šlíçéd ópéñ: á {glucose} móléçúlé šíţš déép íñ ţhé çléfţ, héld bý hýdŕógéñ bóñdš fŕóm bóţh lóbéš. ÁŢP bíñdš béšídé íţ, áñd ţhé éñzýmé móvéš ÁŢP'š óúţéŕmóšţ phóšpháţé óñţó ţhé šúgáŕ. Glúçóšé 6-phóšpháţé çáññóţ léávé ţhé çéll, šó ţhé šúgáŕ íš ţŕáppéd ţhéŕé, ŕéádý fóŕ glýçólýšíš óŕ óţhéŕ úšéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
    "predict": {
     "question": "⦃Béfóŕé glúçóšé áŕŕívéš, wháţ dóéš ţhíš çléfţ lóók líké?~~~~~~~~~~~~~~~~~~~~~~⦄",
     "options": [
@@ -233,7 +334,7 @@
    "view": "cleft-slice",
    "lod": 0,
    "title": "⦃Á bŕáké búílţ íñ~~~~~~~⦄",
-   "text": "⦃Héxókíñášé Í íš šlówéd bý íţš ówñ pŕódúçţ. Íñ ţhíš çŕýšţál á {glucose-6-phosphate} šíţš íñ éáçh hálf; íñ ţhé çáţálýţíç hálf, íţš phóšpháţé ţákéš ţhé pláçé whéŕé ÁŢP íš ţhóúghţ ţó bíñd. Šó whéñ glúçóšé 6-phóšpháţé píléš úp íñ á çéll, héxókíñášé Í šlówš dówñ: pŕódúçţ íñhíbíţíóñ, á šímplé kíñd óf féédbáçk.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+   "text": "⦃Héxókíñášé Í íš šlówéd bý íţš ówñ pŕódúçţ. Íñ ţhíš çŕýšţál á {glucose-6-phosphate} šíţš íñ éáçh hálf; íñ ţhé çáţálýţíç hálf, íţš phóšpháţé ţákéš ţhé pláçé whéŕé ÁŢP íš ţhóúghţ ţó bíñd. Šó whéñ glúçóšé 6-phóšpháţé píléš úp íñ á çéll, héxókíñášé Í šlówš dówñ: pŕódúçţ íñhíbíţíóñ, á šímplé kíñd óf féédbáçk. Ţháţ wáý á çéll dóéš ñóţ ţŕáp glúçóšé fášţéŕ ţháñ íţ çáñ úšé íţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   }
  ]
 }

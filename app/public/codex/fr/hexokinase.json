@@ -9,7 +9,7 @@
  "id": "hexokinase",
  "number": 120,
  "title": "Hexokinase",
- "subtitle": "La première enzyme de la glycolyse : elle ajoute un phosphate au glucose",
+ "subtitle": "L’enzyme qui piège le sucre dans vos cellules pour qu’elles puissent l’utiliser",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,41 @@
    "label": "Énergie"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Le glucose, le sucre que transporte votre sang, est un carburant pour vos cellules. Le plus souvent, la première chose qu’une cellule en fait est de le confier à une hexokinase, qui lui ajoute un phosphate. Le sucre se retrouve ainsi piégé dans la cellule, ce qui attire davantage de glucose.",
+   "facts": [
+    "hexokinase_first_step",
+    "hexokinase_glucose_trap"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Votre cerveau représente environ 2 % de votre poids, mais il utilise environ 20 % de l’énergie que votre corps tire du glucose. Dans les cellules du cerveau, c’est l’hexokinase I, la forme montrée ici, qui accomplit la première étape.",
+    "facts": [
+     "hexokinase_brain_glucose",
+     "hexokinase_glucose_trap"
+    ]
+   },
+   {
+    "id": "red-blood-cells",
+    "text": "Les globules rouges tirent toute leur énergie de la dégradation du glucose. Un rare défaut héréditaire de leur hexokinase, fabriquée à partir du même gène que cette enzyme du cerveau, raccourcit leur vie et peut provoquer une anémie sévère.",
+    "facts": [
+     "hexokinase_red_cell_glycolysis",
+     "hexokinase_red_cell_gene",
+     "hexokinase_deficiency"
+    ]
+   },
+   {
+    "id": "pet-scans",
+    "text": "Les examens TEP utilisent le FDG, un sosie radioactif du glucose que les cellules piègent de la même façon. Beaucoup de tumeurs, qui consomment vite le glucose, s’allument, mais toutes les cellules en captent un peu : une tache brillante n’est donc pas toujours un cancer.",
+    "facts": [
+     "hexokinase_fdg_pet"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dans votre cerveau, cette enzyme règle la vitesse à laquelle le glucose est dégradé pour fournir de l’énergie.",
   "fact": "hexokinase_brain_pacemaker"
@@ -128,12 +162,44 @@
   }
  ],
  "facts": {
+  "hexokinase_brain_glucose": {
+   "statement": "Le cerveau humain représente environ 2 % du poids du corps mais consomme environ 20 % de l’énergie tirée du glucose, ce qui en fait le principal consommateur de glucose de l’organisme.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
   "hexokinase_brain_pacemaker": {
    "statement": "L’hexokinase I donne le rythme de la glycolyse dans le tissu cérébral, et son produit, le glucose-6-phosphate, l’inhibe fortement.",
    "source": {
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_deficiency": {
+   "statement": "Le déficit en hexokinase est une maladie héréditaire rare (autosomique récessive) dont le signe principal est une destruction sévère des globules rouges (hémolyse).",
+   "source": {
+    "citation": "van Wijk R, Rijksen G, Huizinga EG, Nieuwenhuis HK, van Solinge WW (2003) HK Utrecht: missense mutation in the active site of human hexokinase associated with hexokinase deficiency and severe nonspherocytic hemolytic anemia. Blood 101:345–347.",
+    "doi": "10.1182/blood-2002-06-1851",
+    "pmid": 12393545
+   }
+  },
+  "hexokinase_fdg_pet": {
+   "statement": "Les tumeurs captent le FDG (fluorodésoxyglucose marqué au fluor 18), le traceur des examens TEP, en raison de leur glycolyse intense : le FDG est phosphorylé et piégé dans les cellules, avec l’aide d’une hexokinase très active fixée aux mitochondries tumorales. Comme toutes les cellules vivantes ont besoin de glucose, la captation du FDG n’est pas propre aux tumeurs.",
+   "source": {
+    "citation": "Pauwels EK, Ribeiro MJ, Stoot JH, McCready VR, Bourguignon M, Mazière B (1998) FDG accumulation and tumor biology. Nucl Med Biol 25:317–322.",
+    "doi": "10.1016/s0969-8051(97)00226-6",
+    "pmid": 9639291
+   }
+  },
+  "hexokinase_first_step": {
+   "statement": "Chez les mammifères, la première étape de l’utilisation du glucose est en général sa phosphorylation par l’hexokinase ; le glucose-6-phosphate formé peut ensuite entrer dans l’une de plusieurs voies, comme la glycolyse pour produire de l’énergie, la synthèse du glycogène ou la voie des pentoses phosphates.",
+   "source": {
+    "citation": "Wilson JE (2003) Isozymes of mammalian hexokinase: structure, subcellular localization and metabolic function. J Exp Biol 206:2049–2057.",
+    "doi": "10.1242/jeb.00241",
+    "pmid": 12756287
    }
   },
   "hexokinase_glucose_sites": {
@@ -145,6 +211,30 @@
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_trap": {
+   "statement": "Dans les cellules du cerveau, l’hexokinase I phosphoryle le glucose en glucose-6-phosphate, qui reste piégé dans la cellule ; cela crée un puits qui attire davantage de glucose.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
+  "hexokinase_red_cell_gene": {
+   "statement": "L’hexokinase des globules rouges est fabriquée à partir de HK1, le gène de l’hexokinase 1, grâce à un promoteur qui ne fonctionne que dans les précurseurs des globules rouges ; une mutation dans la partie commune du gène touche à la fois l’hexokinase 1 et la forme des globules rouges.",
+   "source": {
+    "citation": "de Vooght KM, van Solinge WW, van Wesel AC, Kersting S, van Wijk R (2009) First mutation in the red blood cell-specific promoter of hexokinase combined with a novel missense mutation causes hexokinase deficiency and mild chronic hemolysis. Haematologica 94:1203–1210.",
+    "doi": "10.3324/haematol.2008.002881",
+    "pmid": 19608687
+   }
+  },
+  "hexokinase_red_cell_glycolysis": {
+   "statement": "Les globules rouges dépendent uniquement de la dégradation du glucose par la glycolyse, sans oxygène, pour fabriquer leurs phosphates riches en énergie ; des défauts héréditaires des enzymes glycolytiques raccourcissent leur survie et provoquent une anémie hémolytique.",
+   "source": {
+    "citation": "van Wijk R, van Solinge WW (2005) The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis. Blood 106:4034–4042.",
+    "doi": "10.1182/blood-2005-04-1622",
+    "pmid": 16051738
    }
   }
  },
@@ -165,14 +255,14 @@
    "view": "front",
    "lod": 0,
    "title": "Une chaîne, deux moitiés",
-   "text": "L’hexokinase I est une seule longue chaîne repliée en deux moitiés semblables, reliées par une seule hélice. La moitié du haut fait la chimie : un {small-lobe} et un {large-lobe}, séparés par une fente profonde. La {regulatory-half} du bas a le même repliement, mais dans cette enzyme elle contrôle l’activité."
+   "text": "L’hexokinase I est une seule longue chaîne repliée en deux moitiés semblables, reliées par une seule hélice. La moitié du haut fait la chimie : un {small-lobe} et un {large-lobe}, séparés par une fente profonde. La {regulatory-half} du bas a le même repliement, mais dans cette enzyme elle contrôle l’activité : une seule chaîne porte donc à la fois l’outil qui piège le glucose et un moyen de le freiner."
   },
   {
    "id": "glucose-in-the-cleft",
    "view": "cleft-slice",
    "lod": 0,
    "title": "Le glucose dans la fente",
-   "text": "Ouverte par une coupe : une molécule de {glucose} est logée au fond de la fente, tenue par des liaisons hydrogène des deux lobes. L’ATP se fixe à côté, et l’enzyme transfère le phosphate terminal de l’ATP sur le sucre. Le glucose-6-phosphate ne peut pas sortir de la cellule : le sucre y reste donc piégé pour la glycolyse.",
+   "text": "Ouverte par une coupe : une molécule de {glucose} est logée au fond de la fente, tenue par des liaisons hydrogène des deux lobes. L’ATP se fixe à côté, et l’enzyme transfère le phosphate terminal de l’ATP sur le sucre. Le glucose-6-phosphate ne peut pas sortir de la cellule : le sucre y reste donc piégé, prêt pour la glycolyse ou pour d’autres usages.",
    "predict": {
     "question": "Avant l’arrivée du glucose, à quoi ressemble cette fente ?",
     "options": [
@@ -191,7 +281,7 @@
    "view": "cleft-slice",
    "lod": 0,
    "title": "Un frein intégré",
-   "text": "L’hexokinase I est ralentie par son propre produit. Dans ce cristal, un {glucose-6-phosphate} occupe chaque moitié ; dans la moitié catalytique, son phosphate prend la place où l’on pense que l’ATP se fixe. Ainsi, quand le glucose-6-phosphate s’accumule dans une cellule, l’hexokinase I ralentit : c’est l’inhibition par le produit, une forme simple de rétrocontrôle."
+   "text": "L’hexokinase I est ralentie par son propre produit. Dans ce cristal, un {glucose-6-phosphate} occupe chaque moitié ; dans la moitié catalytique, son phosphate prend la place où l’on pense que l’ATP se fixe. Ainsi, quand le glucose-6-phosphate s’accumule dans une cellule, l’hexokinase I ralentit : c’est l’inhibition par le produit, une forme simple de rétrocontrôle. Ainsi, une cellule ne piège pas le glucose plus vite qu’elle ne peut l’utiliser."
   }
  ]
 }

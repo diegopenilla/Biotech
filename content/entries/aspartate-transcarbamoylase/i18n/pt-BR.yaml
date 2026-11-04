@@ -1,5 +1,5 @@
 title: Aspartato transcarbamoilase
-subtitle: Uma enzima que se freia sozinha quando a célula já tem o bastante daquilo que ela ajuda a produzir
+subtitle: A enzima da E. coli que começa a fabricar letras do DNA e do RNA, e desacelera quando já há o bastante
 habitat: Citoplasma bacteriano · esta é de E. coli
 wonder:
   text: 'Um pequeno aumento de aspartato deixa esta enzima muito mais rápida: seus seis sítios ativos trabalham em equipe.'
@@ -40,13 +40,13 @@ stats:
 tour:
   twelve-chains:
     title: Doze cadeias
-    text: Doze cadeias formam esta enzima. Dois trímeros catalíticos, o {upper-trimer} e o {lower-trimer}, ficam frente a frente, separados por um oco central. Três pares de {regulatory-chains} em volta do meio os mantêm unidos. Toda a química acontece nas cadeias catalíticas.
+    text: Doze cadeias formam esta enzima. Dois trímeros catalíticos, o {upper-trimer} e o {lower-trimer}, ficam frente a frente, separados por um oco central. Três pares de {regulatory-chains} em volta do meio os mantêm unidos. Toda a química acontece nas cadeias catalíticas; é nas cadeias reguladoras que chegam os sinais da célula.
   active-sites:
     title: Seis sítios ativos
     text: 'Aberta por um corte através do trímero superior: cada molécula de {pala} fica num sítio ativo entre duas cadeias catalíticas vizinhas, e cada cadeia empresta uma alça ao sítio da vizinha. Aqui a enzima une o carbamoil fosfato ao aspartato, o primeiro passo que compromete a célula a fabricar os nucleotídeos de pirimidina (C, T e U). O PALA imita os dois substratos ao mesmo tempo, por isso se liga com muita força.'
   a-brake-far-away:
     title: Um freio à distância
-    text: 'Vistos de cima, os três pares de {regulatory-chains} se projetam para fora do {upper-trimer}. Com PALA em todos os sítios, este cristal mostra o estado R, o mais ativo. Quando uma célula já fabricou muitos nucleotídeos de pirimidina, um deles, o CTP, leva a enzima ao seu estado T, lento: é a inibição por retroalimentação.'
+    text: 'Vistos de cima, os três pares de {regulatory-chains} se projetam para fora do {upper-trimer}. Com PALA em todos os sítios, este cristal mostra o estado R, o mais ativo. Quando uma célula já fabricou muitos nucleotídeos de pirimidina, um deles, o CTP, leva a enzima ao seu estado T, lento: é a inibição por retroalimentação. Assim, a célula não gasta energia com letras que já tem.'
     predict:
       question: O CTP, um produto final desta via, deixa a enzima mais lenta. Onde você prevê que o CTP se liga?
       options:
@@ -55,3 +55,11 @@ tour:
       - 'Em lugar nenhum: ele destrói a enzima'
       - No oco central, entre os dois trímeros
       reveal: 'Nas cadeias reguladoras, a cerca de 60 Å dos sítios ativos. Ao se ligar ali, o CTP inclina a enzima inteira para o estado T, no qual os sítios ativos seguram o aspartato com menos força: é o controle alostérico. O ATP se liga aos mesmos sítios reguladores e faz o contrário: acelera a enzima.'
+why:
+  lead:
+    text: 'Uma bactéria E. coli em crescimento fabrica ela mesma os blocos de construção do seu DNA e do seu RNA, as letras em que seus genes estão escritos. Esta enzima dá o primeiro passo rumo a três delas: C, T e U. Quando as letras prontas se acumulam, elas a freiam; assim, a bactéria fabrica mais ou menos o tanto que usa.'
+  points:
+    balance:
+      text: 'Isso foi descoberto em 1956, um dos primeiros casos de retroalimentação: os produtos finais, CTP e UTP, freiam a enzima. O ATP, uma letra do outro tipo, a acelera, mantendo os dois tipos em equilíbrio.'
+    still-learning:
+      text: Ela se tornou o exemplo clássico, nos livros, de uma enzima controlada a distância, vista como algo que alterna entre uma forma lenta e uma rápida. Um estudo de 2026 sugere que ela respira, passando por muitas formas intermediárias.

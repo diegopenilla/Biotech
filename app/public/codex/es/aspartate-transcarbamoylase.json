@@ -9,7 +9,7 @@
  "id": "aspartate-transcarbamoylase",
  "number": 122,
  "title": "Aspartato transcarbamoilasa",
- "subtitle": "Una enzima que se frena sola cuando la célula ya tiene suficiente de lo que ayuda a fabricar",
+ "subtitle": "La enzima de E. coli que empieza a fabricar letras del ADN y del ARN, y se frena cuando ya hay suficientes",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,33 @@
    "label": "Estructura de proteínas"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Una bacteria E. coli en crecimiento fabrica ella misma los componentes de su ADN y su ARN, las letras en que están escritos sus genes. Esta enzima da el primer paso hacia tres de ellas: C, T y U. Cuando las letras terminadas se acumulan, la frenan, así que la bacteria fabrica más o menos las que usa.",
+   "facts": [
+    "atcase_feedback",
+    "atcase_cooperativity"
+   ]
+  },
+  "points": [
+   {
+    "id": "balance",
+    "text": "Se descubrió en 1956 y fue uno de los primeros casos de retroalimentación: los productos finales, CTP y UTP, frenan la enzima. El ATP, una letra del otro tipo, la acelera, y así mantiene equilibrados los dos tipos.",
+    "facts": [
+     "atcase_feedback",
+     "atcase_balance"
+    ]
+   },
+   {
+    "id": "still-learning",
+    "text": "Se convirtió en el ejemplo de manual de una enzima controlada a distancia, que se imaginaba saltando entre una forma lenta y una rápida. Un estudio de 2026 sugiere que respira pasando por muchas formas intermedias.",
+    "facts": [
+     "atcase_balance",
+     "atcase_breathing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Un pequeño aumento de aspartato hace a esta enzima mucho más rápida: sus seis sitios activos trabajan en equipo.",
   "fact": "atcase_cooperativity"
@@ -119,12 +145,36 @@
   }
  ],
  "facts": {
+  "atcase_balance": {
+   "statement": "La aspartato transcarbamoilasa de E. coli controla la velocidad de síntesis de los nucleótidos de pirimidina por inhibición por retroalimentación y, como el ATP la activa, ayuda a equilibrar las reservas de nucleótidos de pirimidina y de purina; se ha convertido en el ejemplo de manual del control alostérico.",
+   "source": {
+    "citation": "Kantrowitz ER (2012) Allostery and cooperativity in Escherichia coli aspartate transcarbamoylase. Arch Biochem Biophys 519:81–90.",
+    "doi": "10.1016/j.abb.2011.10.024",
+    "pmid": 22198283
+   }
+  },
+  "atcase_breathing": {
+   "statement": "La criomicroscopía electrónica, la dispersión de rayos X y la cristalografía indican que la aspartato transcarbamoilasa no cambia simplemente entre dos formas, sino que recorre un continuo de ellas: el CTP y el UTP comprimen la enzima y la inhiben, mientras que el ATP y el GTP la expanden y la activan.",
+   "source": {
+    "citation": "Miller RC, Patterson MG, Bhatt N, Pei X, Ando N (2026) Cooperativity in E. coli aspartate transcarbamoylase is tuned by allosteric breathing. Nat Commun 17:4285.",
+    "doi": "10.1038/s41467-026-70909-y",
+    "pmid": 41862478
+   }
+  },
   "atcase_cooperativity": {
    "statement": "La aspartato transcarbamoilasa de E. coli une su sustrato, el aspartato, de forma cooperativa, así que un pequeño cambio en la concentración de aspartato produce un gran cambio de actividad; es el ejemplo clásico de enzima que controla una ruta metabólica (la síntesis de nucleótidos de pirimidina) por retroalimentación.",
    "source": {
     "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
     "doi": "10.1021/ar200166p",
     "pmid": 22011033
+   }
+  },
+  "atcase_feedback": {
+   "statement": "La aspartato transcarbamoilasa de E. coli, primera enzima de la ruta que fabrica los nucleótidos de pirimidina, es inhibida por el CTP y el UTP, los productos finales de la ruta. Yates y Pardee lo descubrieron en 1956; es inhibición por retroalimentación, que ajusta lo que fabrica la ruta a lo que se usa para construir ADN y ARN. Junto con la treonina desaminasa, fue una de las dos primeras enzimas cuyas propiedades alostéricas se describieron.",
+   "source": {
+    "citation": "Gerhart J (2014) From feedback inhibition to allostery: the enduring example of aspartate transcarbamoylase. FEBS J 281:612–620.",
+    "doi": "10.1111/febs.12483",
+    "pmid": 23953008
    }
   }
  },
@@ -149,7 +199,7 @@
    "view": "side",
    "lod": 0,
    "title": "Doce cadenas",
-   "text": "Doce cadenas forman esta enzima. Dos trímeros catalíticos, el {upper-trimer} y el {lower-trimer}, están uno frente al otro, separados por un hueco central. Tres parejas de {regulatory-chains} alrededor del centro los mantienen unidos. Toda la química ocurre en las cadenas catalíticas."
+   "text": "Doce cadenas forman esta enzima. Dos trímeros catalíticos, el {upper-trimer} y el {lower-trimer}, están uno frente al otro, separados por un hueco central. Tres parejas de {regulatory-chains} alrededor del centro los mantienen unidos. Toda la química ocurre en las cadenas catalíticas; las cadenas reguladoras son donde llegan las señales de la célula."
   },
   {
    "id": "active-sites",
@@ -163,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Un freno a distancia",
-   "text": "Vistas desde arriba, las tres parejas de {regulatory-chains} sobresalen del {upper-trimer}. Con PALA en todos los sitios, este cristal muestra el estado R, el más activo. Cuando una célula ya ha fabricado muchos nucleótidos de pirimidina, uno de ellos, el CTP, pasa la enzima a su estado T, lento: es la inhibición por retroalimentación.",
+   "text": "Vistas desde arriba, las tres parejas de {regulatory-chains} sobresalen del {upper-trimer}. Con PALA en todos los sitios, este cristal muestra el estado R, el más activo. Cuando una célula ya ha fabricado muchos nucleótidos de pirimidina, uno de ellos, el CTP, pasa la enzima a su estado T, lento: es la inhibición por retroalimentación. Así la célula no gasta energía en letras que ya tiene.",
    "predict": {
     "question": "El CTP, un producto final de esta ruta, frena la enzima. ¿Dónde predices que se une el CTP?",
     "options": [

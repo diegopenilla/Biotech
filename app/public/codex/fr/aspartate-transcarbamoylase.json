@@ -9,7 +9,7 @@
  "id": "aspartate-transcarbamoylase",
  "number": 122,
  "title": "Aspartate transcarbamylase",
- "subtitle": "Une enzyme qui se freine elle-même quand la cellule a assez de ce qu’elle aide à fabriquer",
+ "subtitle": "L’enzyme d’E. coli qui commence la fabrication de lettres de l’ADN et de l’ARN, et ralentit quand il y en a assez",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,33 @@
    "label": "Structure des protéines"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Une bactérie E. coli en croissance fabrique elle-même les briques de son ADN et de son ARN, les lettres dans lesquelles ses gènes sont écrits. Cette enzyme accomplit la première étape vers trois d’entre elles : C, T et U. Quand les lettres terminées s’accumulent, elles la freinent : la bactérie en fabrique donc à peu près autant qu’elle en utilise.",
+   "facts": [
+    "atcase_feedback",
+    "atcase_cooperativity"
+   ]
+  },
+  "points": [
+   {
+    "id": "balance",
+    "text": "Découvert en 1956, ce fut l’un des premiers cas de rétrocontrôle : les produits finaux, le CTP et l’UTP, ralentissent l’enzyme. L’ATP, une lettre de l’autre sorte, l’accélère, ce qui maintient les deux sortes en équilibre.",
+    "facts": [
+     "atcase_feedback",
+     "atcase_balance"
+    ]
+   },
+   {
+    "id": "still-learning",
+    "text": "Elle est devenue l’exemple type, dans les manuels, d’une enzyme contrôlée à distance, vue comme basculant entre une forme lente et une forme rapide. Une étude de 2026 suggère qu’elle respire en passant par de nombreuses formes intermédiaires.",
+    "facts": [
+     "atcase_balance",
+     "atcase_breathing"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Un peu plus d’aspartate, et cette enzyme va beaucoup plus vite : ses six sites actifs travaillent en équipe.",
   "fact": "atcase_cooperativity"
@@ -119,12 +145,36 @@
   }
  ],
  "facts": {
+  "atcase_balance": {
+   "statement": "L’aspartate transcarbamylase d’E. coli contrôle la vitesse de synthèse des nucléotides pyrimidiques par rétrocontrôle négatif et, comme l’ATP l’active, aide à équilibrer les réserves de nucléotides pyrimidiques et puriques ; elle est devenue l’exemple type du contrôle allostérique dans les manuels.",
+   "source": {
+    "citation": "Kantrowitz ER (2012) Allostery and cooperativity in Escherichia coli aspartate transcarbamoylase. Arch Biochem Biophys 519:81–90.",
+    "doi": "10.1016/j.abb.2011.10.024",
+    "pmid": 22198283
+   }
+  },
+  "atcase_breathing": {
+   "statement": "La cryomicroscopie électronique, la diffusion des rayons X et la cristallographie indiquent que l’aspartate transcarbamylase ne bascule pas simplement entre deux formes, mais parcourt un continuum de formes : le CTP et l’UTP compriment l’enzyme et l’inhibent, tandis que l’ATP et le GTP la dilatent et l’activent.",
+   "source": {
+    "citation": "Miller RC, Patterson MG, Bhatt N, Pei X, Ando N (2026) Cooperativity in E. coli aspartate transcarbamoylase is tuned by allosteric breathing. Nat Commun 17:4285.",
+    "doi": "10.1038/s41467-026-70909-y",
+    "pmid": 41862478
+   }
+  },
   "atcase_cooperativity": {
    "statement": "L’aspartate transcarbamylase d’E. coli fixe son substrat, l’aspartate, de façon coopérative : une petite variation de la concentration en aspartate entraîne une forte variation d’activité. C’est l’exemple classique d’une enzyme qui contrôle une voie métabolique (la synthèse des nucléotides pyrimidiques) par rétrocontrôle.",
    "source": {
     "citation": "Lipscomb WN, Kantrowitz ER (2012) Structure and mechanisms of Escherichia coli aspartate transcarbamoylase. Acc Chem Res 45:444–453.",
     "doi": "10.1021/ar200166p",
     "pmid": 22011033
+   }
+  },
+  "atcase_feedback": {
+   "statement": "L’aspartate transcarbamylase d’E. coli, première enzyme de la voie qui fabrique les nucléotides pyrimidiques, est inhibée par le CTP et l’UTP, les produits finaux de cette voie. Yates et Pardee l’ont découvert en 1956 ; c’est un rétrocontrôle négatif, qui ajuste la production de la voie à la quantité utilisée pour construire l’ADN et l’ARN. Avec la thréonine désaminase, ce fut l’une des deux premières enzymes dont on a décrit les propriétés allostériques.",
+   "source": {
+    "citation": "Gerhart J (2014) From feedback inhibition to allostery: the enduring example of aspartate transcarbamoylase. FEBS J 281:612–620.",
+    "doi": "10.1111/febs.12483",
+    "pmid": 23953008
    }
   }
  },
@@ -149,7 +199,7 @@
    "view": "side",
    "lod": 0,
    "title": "Douze chaînes",
-   "text": "Douze chaînes forment cette enzyme. Deux trimères catalytiques, le {upper-trimer} et le {lower-trimer}, se font face de part et d’autre d’une cavité centrale. Trois paires de {regulatory-chains} disposées autour du milieu les maintiennent ensemble. Toute la chimie se fait dans les chaînes catalytiques."
+   "text": "Douze chaînes forment cette enzyme. Deux trimères catalytiques, le {upper-trimer} et le {lower-trimer}, se font face de part et d’autre d’une cavité centrale. Trois paires de {regulatory-chains} disposées autour du milieu les maintiennent ensemble. Toute la chimie se fait dans les chaînes catalytiques ; c’est sur les chaînes régulatrices qu’arrivent les signaux de la cellule."
   },
   {
    "id": "active-sites",
@@ -163,7 +213,7 @@
    "view": "top",
    "lod": 0,
    "title": "Un frein à distance",
-   "text": "Vues de dessus, les trois paires de {regulatory-chains} dépassent du {upper-trimer}. Avec du PALA dans chaque site, ce cristal montre l’état R, le plus actif. Quand une cellule a fabriqué assez de nucléotides pyrimidiques, l’un d’eux, le CTP, fait passer l’enzyme dans son état T, lent : c’est le rétrocontrôle négatif.",
+   "text": "Vues de dessus, les trois paires de {regulatory-chains} dépassent du {upper-trimer}. Avec du PALA dans chaque site, ce cristal montre l’état R, le plus actif. Quand une cellule a fabriqué assez de nucléotides pyrimidiques, l’un d’eux, le CTP, fait passer l’enzyme dans son état T, lent : c’est le rétrocontrôle négatif. La cellule ne dépense ainsi pas d’énergie pour des lettres qu’elle possède déjà.",
    "predict": {
     "question": "Le CTP, un produit final de cette voie, ralentit l’enzyme. À votre avis, où le CTP se fixe-t-il ?",
     "options": [

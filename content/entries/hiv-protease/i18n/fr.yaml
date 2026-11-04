@@ -1,5 +1,5 @@
 title: Protéase du VIH
-subtitle: L’enzyme dont le VIH a besoin pour découper ses protéines en pièces utiles
+subtitle: L’enzyme dont le VIH a besoin pour fabriquer de nouveaux virus fonctionnels, et une cible des médicaments contre le VIH
 habitat: Dans les nouvelles particules de VIH · fabriquée dans des cellules humaines infectées
 wonder:
   text: Cet inhibiteur a été conçu pour chasser de l’enzyme une molécule d’eau bien précise et prendre sa place.
@@ -40,13 +40,13 @@ stats:
 tour:
   two-chains:
     title: Deux chaînes, un site actif
-    text: 'La protéase du VIH, ce sont deux chaînes identiques, la {chain-a} et la {chain-b}, de 99 acides aminés chacune. Ensemble, elles forment un seul site actif, un tunnel qui la traverse en son milieu, et chaque chaîne y apporte un aspartate : les deux {catalytic-aspartates}. Dans ce cristal, un {inhibitor} remplit le tunnel.'
+    text: 'La protéase du VIH, ce sont deux chaînes identiques, la {chain-a} et la {chain-b}, de 99 acides aminés chacune. Ensemble, elles forment un seul site actif, un tunnel qui la traverse en son milieu, et chaque chaîne y apporte un aspartate : les deux {catalytic-aspartates}. L’enzyme ne fonctionne qu’en paire. Dans ce cristal, un {inhibitor} remplit le tunnel.'
   jammed:
     title: Bloquée
-    text: 'Ouverte par une coupe à travers le tunnel : les deux {flaps} se rabattent sur l’{inhibitor} et le tiennent par le haut, tandis que les {catalytic-aspartates} se trouvent juste en dessous. Des chimistes ont conçu cette molécule à partir de la structure 3D de l’enzyme. Elle s’y emboîte parfaitement, mais elle n’a aucune liaison peptidique que la protéase puisse couper : l’enzyme reste bloquée.'
+    text: 'Ouverte par une coupe à travers le tunnel : les deux {flaps} se rabattent sur l’{inhibitor} et le tiennent par le haut, tandis que les {catalytic-aspartates} se trouvent juste en dessous. Des chimistes ont conçu cette molécule à partir de la structure 3D de l’enzyme. Elle s’y emboîte parfaitement, mais elle n’a aucune liaison peptidique que la protéase puisse couper : l’enzyme reste bloquée, et les chaînes protéiques du virus ne sont pas coupées.'
   why-block-it:
     title: Pourquoi la bloquer ?
-    text: Vus de dessus, les {flaps} ferment le tunnel comme un couvercle. Le VIH fabrique ses protéines attachées bout à bout en longues chaînes, et cette protéase les sépare en les coupant. C’est une enzyme du virus lui-même, fabriquée à partir de ses propres gènes.
+    text: Vus de dessus, les {flaps} ferment le tunnel comme un couvercle. Le VIH fabrique ses protéines attachées bout à bout en longues chaînes, et cette protéase les sépare en les coupant, ce dont le virus a besoin avant de pouvoir infecter une autre cellule. C’est une enzyme du virus lui-même, fabriquée à partir de ses propres gènes.
     predict:
       question: Un médicament bloque la protéase du VIH. Que devient le virus ?
       options:
@@ -54,4 +54,12 @@ tour:
       - De nouvelles particules se forment encore, mais restent immatures et ne peuvent pas infecter de cellules
       - Toutes les cellules infectées meurent d’un coup
       - 'Rien : un médicament ne peut pas freiner un virus'
-      reveal: 'Elles restent immatures. Si ses longues chaînes protéiques ne sont pas coupées, une nouvelle particule virale ne peut pas infecter d’autres cellules. Des chercheurs l’ont montré en remplaçant un seul acide aminé de la protéase, l’aspartate 25, par une asparagine : l’enzyme ne fonctionnait plus, et les particules produites n’étaient pas infectieuses. Les inhibiteurs de protéase font aujourd’hui partie du traitement du VIH.'
+      reveal: 'Elles restent immatures. Si ses longues chaînes protéiques ne sont pas coupées, une nouvelle particule virale ne peut pas infecter d’autres cellules. Des chercheurs l’ont montré en remplaçant un seul acide aminé de la protéase, l’aspartate 25, par une asparagine : l’enzyme ne fonctionnait plus, et les particules produites n’étaient pas infectieuses. Les inhibiteurs de protéase sont entrés dans les associations de médicaments qui, à partir du milieu des années 1990, ont fortement réduit les décès dus au sida.'
+why:
+  lead:
+    text: 'Le VIH, le virus responsable du sida, fabrique ses protéines attachées bout à bout en longues chaînes. Dans chaque nouvelle particule virale, cette protéase découpe ces chaînes en pièces utiles. Sans ces coupures, la particule ne peut pas infecter de nouvelles cellules : les médicaments qui bloquent la protéase sont donc devenus un moyen de traiter le VIH.'
+  points:
+    medicines:
+      text: Au milieu des années 1990, les médecins ont commencé à traiter le VIH par des associations de médicaments. Dans neuf cliniques américaines, les décès parmi les personnes atteintes d’un VIH avancé ont baissé d’environ 70 % en deux ans, et l’ajout d’un inhibiteur de protéase a encore amélioré les résultats.
+    designed-to-fit:
+      text: 'Ces médicaments sont une grande réussite de la conception de médicaments à partir de la structure 3D d’une protéine : quatre étaient autorisés dès 1998. La protéase du VIH mute jusqu’à ce que les médicaments s’y emboîtent moins bien, si bien que les chimistes continuent d’en concevoir de nouveaux.'

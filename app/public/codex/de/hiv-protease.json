@@ -9,7 +9,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "HIV-Protease",
- "subtitle": "Das Enzym, mit dem HIV seine Proteine in brauchbare Teile schneidet",
+ "subtitle": "Das Enzym, das HIV braucht, um funktionierende neue Viren herzustellen, und ein Angriffspunkt von HIV-Medikamenten",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,31 @@
    "label": "Proteinstruktur"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "HIV, das Virus, das Aids verursacht, stellt seine Proteine aneinandergehängt in langen Ketten her. In jedem neuen Viruspartikel schneidet diese Protease die Ketten in funktionierende Teile. Ohne diese Schnitte kann das Partikel keine neuen Zellen infizieren. Deshalb wurden Medikamente, die die Protease blockieren, zu einem Weg, HIV zu behandeln.",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "Mitte der 1990er-Jahre begannen Ärztinnen und Ärzte, HIV mit Kombinationen von Medikamenten zu behandeln. In neun US-Kliniken sanken die Todesfälle bei Menschen mit fortgeschrittener HIV-Infektion in zwei Jahren um etwa 70 %, und ein zusätzlicher Protease-Hemmer half noch mehr.",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "Diese Medikamente sind ein großer Erfolg des Wirkstoffdesigns anhand der 3D-Struktur eines Proteins: Bis 1998 waren vier zugelassen. Die Protease von HIV verändert sich durch Mutationen, bis die Medikamente schlechter passen, deshalb entwerfen Chemiker immer neue.",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Dieser Hemmstoff wurde so entworfen, dass er ein ganz bestimmtes Wassermolekül aus dem Enzym verdrängt und dessen Platz einnimmt.",
   "fact": "hiv_protease_cyclic_urea"
@@ -120,6 +144,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "Unter 1255 Patientinnen und Patienten mit fortgeschrittener HIV-Infektion in neun US-Kliniken sanken die Todesfälle zwischen Anfang 1995 und Mitte 1997 von 29,4 auf 8,8 pro 100 Personenjahre, während die antiretrovirale Therapie intensiver wurde; die Kombinationstherapie brachte den größten Nutzen, und ein zusätzlicher Protease-Hemmer brachte weiteren Nutzen. Der Rückgang der Aids-Todesfälle wurde diesen Therapien zugeschrieben.",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "Diese nicht-peptidischen Hemmstoffe der HIV-Protease vom Typ der cyclischen Harnstoffe wurden so entworfen, dass der Carbonyl-Sauerstoff des Harnstoffs ein wichtiges strukturelles Wassermolekül verdrängt und dessen Wasserstoffbrücken nachahmt; Röntgenstrukturen bestätigten den Entwurf.",
    "source": {
@@ -137,6 +169,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "Der Austausch von Aspartat 25 der HIV-Protease gegen Asparagin hob ihre Aktivität auf; Viruspartikel mit der mutierten Protease behielten ihre ungeschnittene Gag-Vorstufe und konnten keine Zellen infizieren.",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "HIV-1-Protease-Hemmer sind ein großer Erfolg des strukturgestützten Wirkstoffdesigns mit Kristallographie, NMR, Computerberechnungen und chemischer Synthese: Bis 1998 waren vier Medikamente zugelassen. Mutationen der Protease, die durch die Medikamente ausgelesen werden, mindern rasch ihre Wirksamkeit, deshalb werden immer neue Hemmstoffe entwickelt.",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -161,21 +209,21 @@
    "view": "front",
    "lod": 0,
    "title": "Zwei Ketten, ein aktives Zentrum",
-   "text": "Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. In diesem Kristall füllt ein {inhibitor} den Tunnel."
+   "text": "Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. Das Enzym arbeitet nur als dieses Paar. In diesem Kristall füllt ein {inhibitor} den Tunnel."
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "Blockiert",
-   "text": "Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert."
+   "text": "Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert, und die Proteinketten des Virus bleiben ungeschnitten."
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "Warum blockieren?",
-   "text": "Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Sie ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.",
+   "text": "Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Das braucht das Virus, bevor es eine andere Zelle infizieren kann. Die Protease ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.",
    "predict": {
     "question": "Ein Medikament blockiert die HIV-Protease. Was passiert mit dem Virus?",
     "options": [
@@ -185,7 +233,7 @@
      "Nichts: Medikamente können ein Virus nicht bremsen"
     ],
     "answer": 1,
-    "reveal": "Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer sind heute Teil der HIV-Therapie.",
+    "reveal": "Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer wurden Teil der Medikamentenkombinationen, die ab Mitte der 1990er-Jahre die Todesfälle durch Aids stark senkten.",
     "key": "4d3a4a4788e5"
    }
   }

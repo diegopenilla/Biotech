@@ -1,5 +1,5 @@
 title: HIV-Protease
-subtitle: Das Enzym, mit dem HIV seine Proteine in brauchbare Teile schneidet
+subtitle: Das Enzym, das HIV braucht, um funktionierende neue Viren herzustellen, und ein Angriffspunkt von HIV-Medikamenten
 habitat: In neuen HIV-Partikeln · gebildet in infizierten menschlichen Zellen
 wonder:
   text: Dieser Hemmstoff wurde so entworfen, dass er ein ganz bestimmtes Wassermolekül aus dem Enzym verdrängt und dessen Platz einnimmt.
@@ -40,13 +40,13 @@ stats:
 tour:
   two-chains:
     title: Zwei Ketten, ein aktives Zentrum
-    text: 'Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. In diesem Kristall füllt ein {inhibitor} den Tunnel.'
+    text: 'Die HIV-Protease besteht aus zwei identischen Ketten, {chain-a} und {chain-b}, mit je 99 Aminosäuren. Gemeinsam bilden sie ein einziges aktives Zentrum, einen Tunnel mitten hindurch, und jede Kette steuert ein Aspartat bei: die beiden {catalytic-aspartates|katalytischen Aspartate}. Das Enzym arbeitet nur als dieses Paar. In diesem Kristall füllt ein {inhibitor} den Tunnel.'
   jammed:
     title: Blockiert
-    text: 'Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert.'
+    text: 'Quer durch den Tunnel aufgeschnitten: Die beiden {flaps} legen sich über den {inhibitor} und halten ihn von oben, während die {catalytic-aspartates|katalytischen Aspartate} direkt darunter sitzen. Chemiker haben dieses Molekül anhand der 3D-Struktur des Enzyms entworfen. Es passt genau, hat aber keine Peptidbindung, die die Protease spalten könnte, und so bleibt das Enzym blockiert, und die Proteinketten des Virus bleiben ungeschnitten.'
   why-block-it:
     title: Warum blockieren?
-    text: Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Sie ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.
+    text: Von oben gesehen schließen die {flaps} den Tunnel wie ein Deckel. HIV stellt seine Proteine aneinandergehängt in langen Ketten her, und diese Protease schneidet sie auseinander. Das braucht das Virus, bevor es eine andere Zelle infizieren kann. Die Protease ist ein Enzym des Virus selbst, gebildet nach seinen eigenen Genen.
     predict:
       question: Ein Medikament blockiert die HIV-Protease. Was passiert mit dem Virus?
       options:
@@ -54,4 +54,12 @@ tour:
       - Neue Viruspartikel entstehen weiterhin, bleiben aber unreif und können keine Zellen infizieren
       - Alle infizierten Zellen sterben sofort
       - 'Nichts: Medikamente können ein Virus nicht bremsen'
-      reveal: 'Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer sind heute Teil der HIV-Therapie.'
+      reveal: 'Sie bleiben unreif. Werden die langen Proteinketten nicht geschnitten, kann ein neues Viruspartikel keine weiteren Zellen infizieren. Forschende zeigten das, indem sie eine einzige Aminosäure der Protease, Aspartat 25, gegen Asparagin austauschten: Das Enzym arbeitete nicht mehr, und die gebildeten Partikel waren nicht infektiös. Protease-Hemmer wurden Teil der Medikamentenkombinationen, die ab Mitte der 1990er-Jahre die Todesfälle durch Aids stark senkten.'
+why:
+  lead:
+    text: HIV, das Virus, das Aids verursacht, stellt seine Proteine aneinandergehängt in langen Ketten her. In jedem neuen Viruspartikel schneidet diese Protease die Ketten in funktionierende Teile. Ohne diese Schnitte kann das Partikel keine neuen Zellen infizieren. Deshalb wurden Medikamente, die die Protease blockieren, zu einem Weg, HIV zu behandeln.
+  points:
+    medicines:
+      text: Mitte der 1990er-Jahre begannen Ärztinnen und Ärzte, HIV mit Kombinationen von Medikamenten zu behandeln. In neun US-Kliniken sanken die Todesfälle bei Menschen mit fortgeschrittener HIV-Infektion in zwei Jahren um etwa 70 %, und ein zusätzlicher Protease-Hemmer half noch mehr.
+    designed-to-fit:
+      text: 'Diese Medikamente sind ein großer Erfolg des Wirkstoffdesigns anhand der 3D-Struktur eines Proteins: Bis 1998 waren vier zugelassen. Die Protease von HIV verändert sich durch Mutationen, bis die Medikamente schlechter passen, deshalb entwerfen Chemiker immer neue.'

@@ -9,7 +9,7 @@
  "id": "hexokinase",
  "number": 120,
  "title": "Hexoquinase",
- "subtitle": "A primeira enzima da glicólise: ela coloca um fosfato na glicose",
+ "subtitle": "A enzima que prende o açúcar dentro das suas células para que elas possam usá-lo",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,41 @@
    "label": "Energia"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "A glicose, o açúcar que o seu sangue transporta, é combustível para as suas células. A primeira coisa que uma célula costuma fazer com ela é entregá-la a uma hexoquinase, que lhe acrescenta um fosfato. Isso prende o açúcar dentro da célula e atrai mais glicose para dentro.",
+   "facts": [
+    "hexokinase_first_step",
+    "hexokinase_glucose_trap"
+   ]
+  },
+  "points": [
+   {
+    "id": "brain",
+    "text": "Seu cérebro tem cerca de 2% do seu peso, mas usa cerca de 20% da energia que o seu corpo tira da glicose. Nas células do cérebro, quem dá o primeiro passo é a hexoquinase I, a forma mostrada aqui.",
+    "facts": [
+     "hexokinase_brain_glucose",
+     "hexokinase_glucose_trap"
+    ]
+   },
+   {
+    "id": "red-blood-cells",
+    "text": "As hemácias tiram toda a sua energia da quebra da glicose. Um raro defeito hereditário na hexoquinase delas, feita a partir do mesmo gene que esta enzima do cérebro, encurta a vida dessas células e pode causar anemia grave.",
+    "facts": [
+     "hexokinase_red_cell_glycolysis",
+     "hexokinase_red_cell_gene",
+     "hexokinase_deficiency"
+    ]
+   },
+   {
+    "id": "pet-scans",
+    "text": "Os exames de PET usam FDG, uma imitação radioativa da glicose que as células prendem do mesmo jeito. Muitos tumores, que gastam glicose depressa, se acendem na imagem, mas toda célula capta um pouco; por isso, um ponto brilhante nem sempre é câncer.",
+    "facts": [
+     "hexokinase_fdg_pet"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "No seu cérebro, esta enzima dita o ritmo em que a glicose é quebrada para gerar energia.",
   "fact": "hexokinase_brain_pacemaker"
@@ -128,12 +162,44 @@
   }
  ],
  "facts": {
+  "hexokinase_brain_glucose": {
+   "statement": "O cérebro humano corresponde a cerca de 2% do peso corporal, mas consome cerca de 20% da energia obtida da glicose, o que faz dele o principal consumidor de glicose do corpo.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
   "hexokinase_brain_pacemaker": {
    "statement": "A hexoquinase I é o marca-passo da glicólise no tecido cerebral, e seu produto, a glicose-6-fosfato, a inibe fortemente.",
    "source": {
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_deficiency": {
+   "statement": "A deficiência de hexoquinase é uma doença hereditária rara (autossômica recessiva) cujo principal sinal é a destruição intensa das hemácias (hemólise).",
+   "source": {
+    "citation": "van Wijk R, Rijksen G, Huizinga EG, Nieuwenhuis HK, van Solinge WW (2003) HK Utrecht: missense mutation in the active site of human hexokinase associated with hexokinase deficiency and severe nonspherocytic hemolytic anemia. Blood 101:345–347.",
+    "doi": "10.1182/blood-2002-06-1851",
+    "pmid": 12393545
+   }
+  },
+  "hexokinase_fdg_pet": {
+   "statement": "Os tumores captam FDG (fluordesoxiglicose marcada com flúor-18), o traçador dos exames de PET, por causa da sua glicólise intensa: o FDG é fosforilado e fica preso dentro das células, com a ajuda de uma hexoquinase muito ativa ligada às mitocôndrias do tumor. Como todas as células vivas precisam de glicose, a captação de FDG não é exclusiva dos tumores.",
+   "source": {
+    "citation": "Pauwels EK, Ribeiro MJ, Stoot JH, McCready VR, Bourguignon M, Mazière B (1998) FDG accumulation and tumor biology. Nucl Med Biol 25:317–322.",
+    "doi": "10.1016/s0969-8051(97)00226-6",
+    "pmid": 9639291
+   }
+  },
+  "hexokinase_first_step": {
+   "statement": "Nos mamíferos, o primeiro passo para usar a glicose costuma ser sua fosforilação pela hexoquinase; a glicose-6-fosfato formada pode então entrar numa de várias vias, como a glicólise para obter energia, a síntese de glicogênio ou a via das pentoses-fosfato.",
+   "source": {
+    "citation": "Wilson JE (2003) Isozymes of mammalian hexokinase: structure, subcellular localization and metabolic function. J Exp Biol 206:2049–2057.",
+    "doi": "10.1242/jeb.00241",
+    "pmid": 12756287
    }
   },
   "hexokinase_glucose_sites": {
@@ -145,6 +211,30 @@
     "citation": "Aleshin AE, Zeng C, Bourenkov GP, Bartunik HD, Fromm HJ, Honzatko RB (1998) The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate. Structure 6:39–50.",
     "doi": "10.1016/S0969-2126(98)00006-9",
     "pmid": 9493266
+   }
+  },
+  "hexokinase_glucose_trap": {
+   "statement": "Nas células do cérebro, a hexoquinase I fosforila a glicose em glicose-6-fosfato, que fica presa na célula; isso cria um sumidouro que atrai mais glicose.",
+   "source": {
+    "citation": "Mergenthaler P, Lindauer U, Dienel GA, Meisel A (2013) Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends Neurosci 36:587–597.",
+    "doi": "10.1016/j.tins.2013.07.001",
+    "pmid": 23968694
+   }
+  },
+  "hexokinase_red_cell_gene": {
+   "statement": "A hexoquinase das hemácias é produzida a partir do HK1, o gene da hexoquinase 1, por meio de um promotor que só funciona nos precursores das hemácias; uma mutação na parte comum do gene afeta tanto a hexoquinase 1 quanto a forma das hemácias.",
+   "source": {
+    "citation": "de Vooght KM, van Solinge WW, van Wesel AC, Kersting S, van Wijk R (2009) First mutation in the red blood cell-specific promoter of hexokinase combined with a novel missense mutation causes hexokinase deficiency and mild chronic hemolysis. Haematologica 94:1203–1210.",
+    "doi": "10.3324/haematol.2008.002881",
+    "pmid": 19608687
+   }
+  },
+  "hexokinase_red_cell_glycolysis": {
+   "statement": "As hemácias dependem apenas da quebra da glicose pela glicólise, sem oxigênio, para produzir seus fosfatos de alta energia; defeitos hereditários nas enzimas glicolíticas encurtam a sua sobrevida e causam anemia hemolítica.",
+   "source": {
+    "citation": "van Wijk R, van Solinge WW (2005) The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis. Blood 106:4034–4042.",
+    "doi": "10.1182/blood-2005-04-1622",
+    "pmid": 16051738
    }
   }
  },
@@ -165,14 +255,14 @@
    "view": "front",
    "lod": 0,
    "title": "Uma cadeia, duas metades",
-   "text": "A hexoquinase I é uma única cadeia longa enovelada em duas metades parecidas, unidas por uma só hélice. A metade de cima faz a química: um {small-lobe} e um {large-lobe}, com uma fenda funda entre eles. A {regulatory-half} de baixo tem o mesmo enovelamento, mas nesta enzima ela controla a atividade."
+   "text": "A hexoquinase I é uma única cadeia longa enovelada em duas metades parecidas, unidas por uma só hélice. A metade de cima faz a química: um {small-lobe} e um {large-lobe}, com uma fenda funda entre eles. A {regulatory-half} de baixo tem o mesmo enovelamento, mas nesta enzima ela controla a atividade; assim, uma só cadeia traz tanto a ferramenta que prende a glicose quanto um jeito de freá-la."
   },
   {
    "id": "glucose-in-the-cleft",
    "view": "cleft-slice",
    "lod": 0,
    "title": "Glicose na fenda",
-   "text": "Aberta por um corte: uma molécula de {glucose} fica no fundo da fenda, presa por ligações de hidrogênio dos dois lobos. O ATP se liga ao lado dela, e a enzima passa o fosfato terminal do ATP para o açúcar. A glicose-6-fosfato não consegue sair da célula, então o açúcar fica preso ali para a glicólise.",
+   "text": "Aberta por um corte: uma molécula de {glucose} fica no fundo da fenda, presa por ligações de hidrogênio dos dois lobos. O ATP se liga ao lado dela, e a enzima passa o fosfato terminal do ATP para o açúcar. A glicose-6-fosfato não consegue sair da célula, então o açúcar fica preso ali, pronto para a glicólise ou para outros usos.",
    "predict": {
     "question": "Antes de a glicose chegar, como é esta fenda?",
     "options": [
@@ -191,7 +281,7 @@
    "view": "cleft-slice",
    "lod": 0,
    "title": "Um freio embutido",
-   "text": "A hexoquinase I é freada pelo próprio produto. Neste cristal há uma {glucose-6-phosphate} em cada metade; na metade catalítica, o fosfato dela ocupa o lugar onde se acredita que o ATP se liga. Assim, quando a glicose-6-fosfato se acumula numa célula, a hexoquinase I fica mais lenta: é a inibição pelo produto, uma forma simples de retroalimentação."
+   "text": "A hexoquinase I é freada pelo próprio produto. Neste cristal há uma {glucose-6-phosphate} em cada metade; na metade catalítica, o fosfato dela ocupa o lugar onde se acredita que o ATP se liga. Assim, quando a glicose-6-fosfato se acumula numa célula, a hexoquinase I fica mais lenta: é a inibição pelo produto, uma forma simples de retroalimentação. Assim, uma célula não prende glicose mais depressa do que consegue usá-la."
   }
  ]
 }

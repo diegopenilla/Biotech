@@ -1,5 +1,5 @@
 title: Aspartat-Transcarbamoylase
-subtitle: Ein Enzym, das sich selbst bremst, wenn die Zelle genug von dem hat, was es herstellen hilft
+subtitle: Das Enzym von E. coli, das mit der Herstellung von DNA- und RNA-Buchstaben beginnt und langsamer wird, wenn es genug davon gibt
 habitat: Bakterielles Cytoplasma · dieses stammt aus E. coli
 wonder:
   text: 'Ein wenig mehr Aspartat macht dieses Enzym viel schneller: Seine sechs aktiven Zentren arbeiten im Team.'
@@ -40,13 +40,13 @@ stats:
 tour:
   twelve-chains:
     title: Zwölf Ketten
-    text: Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt.
+    text: Zwölf Ketten bauen dieses Enzym auf. Zwei katalytische Trimere, das {upper-trimer|obere katalytische Trimer} und das {lower-trimer|untere katalytische Trimer}, stehen sich über einem hohlen Zentrum gegenüber. Drei Paare {regulatory-chains|regulatorischer Ketten} rund um die Mitte halten sie zusammen. Die ganze Chemie findet in den katalytischen Ketten statt; an den regulatorischen Ketten kommen die Signale der Zelle an.
   active-sites:
     title: Sechs aktive Zentren
     text: 'Quer durch das obere Trimer aufgeschnitten: Jedes {pala}-Molekül sitzt in einem aktiven Zentrum zwischen zwei benachbarten katalytischen Ketten, und jede Kette leiht dem Zentrum ihrer Nachbarin eine Schleife. Hier verknüpft das Enzym Carbamoylphosphat mit Aspartat, der erste Schritt, der die Zelle auf die Herstellung der Pyrimidin-Nukleotide (C, T und U) festlegt. PALA ahmt beide Substrate zugleich nach und bindet deshalb sehr fest.'
   a-brake-far-away:
     title: Eine Bremse in der Ferne
-    text: 'Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung.'
+    text: 'Von oben gesehen ragen die drei Paare {regulatory-chains|regulatorischer Ketten} aus dem {upper-trimer|oberen katalytischen Trimer} heraus. Mit PALA in jedem Zentrum zeigt dieser Kristall den aktiven R-Zustand. Hat eine Zelle reichlich Pyrimidin-Nukleotide hergestellt, schaltet eines davon, CTP, das Enzym in seinen langsamen T-Zustand: Rückkopplungshemmung. So verschwendet die Zelle keine Energie für Buchstaben, die sie schon hat.'
     predict:
       question: CTP, ein Endprodukt dieses Stoffwechselwegs, bremst das Enzym. Wo bindet CTP deiner Vorhersage nach?
       options:
@@ -55,3 +55,11 @@ tour:
       - 'Nirgends: Es zerstört das Enzym'
       - Im hohlen Zentrum, zwischen den beiden Trimeren
       reveal: 'An den regulatorischen Ketten, rund 60 Å von den aktiven Zentren entfernt. Bindet CTP dort, kippt das ganze Enzym in Richtung T-Zustand, in dem die aktiven Zentren Aspartat weniger fest halten: allosterische Regulation. ATP bindet an dieselben regulatorischen Stellen und bewirkt das Gegenteil: Es beschleunigt das Enzym.'
+why:
+  lead:
+    text: 'Ein wachsendes E.-coli-Bakterium stellt die Bausteine seiner DNA und RNA selbst her, die Buchstaben, in denen seine Gene geschrieben sind. Dieses Enzym macht den ersten Schritt zu dreien davon: C, T und U. Häufen sich die fertigen Buchstaben an, bremsen sie es, sodass das Bakterium etwa so viele herstellt, wie es verbraucht.'
+  points:
+    balance:
+      text: '1956 entdeckt, war dies einer der ersten Fälle von Rückkopplung: Die Endprodukte CTP und UTP bremsen das Enzym. ATP, ein Buchstabe der anderen Sorte, beschleunigt es und hält so beide Sorten im Gleichgewicht.'
+    still-learning:
+      text: Es wurde zum Lehrbuchbeispiel für ein Enzym, das aus der Ferne gesteuert wird, und man stellte es sich als Schalter zwischen einer langsamen und einer schnellen Form vor. Eine Studie von 2026 deutet darauf hin, dass es durch viele Formen dazwischen atmet.

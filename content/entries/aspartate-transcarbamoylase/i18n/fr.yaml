@@ -1,5 +1,5 @@
 title: Aspartate transcarbamylase
-subtitle: Une enzyme qui se freine elle-même quand la cellule a assez de ce qu’elle aide à fabriquer
+subtitle: L’enzyme d’E. coli qui commence la fabrication de lettres de l’ADN et de l’ARN, et ralentit quand il y en a assez
 habitat: Cytoplasme bactérien · celle-ci vient d’E. coli
 wonder:
   text: 'Un peu plus d’aspartate, et cette enzyme va beaucoup plus vite : ses six sites actifs travaillent en équipe.'
@@ -40,13 +40,13 @@ stats:
 tour:
   twelve-chains:
     title: Douze chaînes
-    text: Douze chaînes forment cette enzyme. Deux trimères catalytiques, le {upper-trimer} et le {lower-trimer}, se font face de part et d’autre d’une cavité centrale. Trois paires de {regulatory-chains} disposées autour du milieu les maintiennent ensemble. Toute la chimie se fait dans les chaînes catalytiques.
+    text: Douze chaînes forment cette enzyme. Deux trimères catalytiques, le {upper-trimer} et le {lower-trimer}, se font face de part et d’autre d’une cavité centrale. Trois paires de {regulatory-chains} disposées autour du milieu les maintiennent ensemble. Toute la chimie se fait dans les chaînes catalytiques ; c’est sur les chaînes régulatrices qu’arrivent les signaux de la cellule.
   active-sites:
     title: Six sites actifs
     text: 'Ouverte par une coupe à travers le trimère supérieur : chaque molécule de {pala} se loge dans un site actif entre deux chaînes catalytiques voisines, et chaque chaîne prête une boucle au site de sa voisine. Ici, l’enzyme unit le carbamoyl-phosphate à l’aspartate, la première étape qui engage la cellule dans la fabrication des nucléotides pyrimidiques (C, T et U). Le PALA imite les deux substrats à la fois, et se fixe donc très fortement.'
   a-brake-far-away:
     title: Un frein à distance
-    text: 'Vues de dessus, les trois paires de {regulatory-chains} dépassent du {upper-trimer}. Avec du PALA dans chaque site, ce cristal montre l’état R, le plus actif. Quand une cellule a fabriqué assez de nucléotides pyrimidiques, l’un d’eux, le CTP, fait passer l’enzyme dans son état T, lent : c’est le rétrocontrôle négatif.'
+    text: 'Vues de dessus, les trois paires de {regulatory-chains} dépassent du {upper-trimer}. Avec du PALA dans chaque site, ce cristal montre l’état R, le plus actif. Quand une cellule a fabriqué assez de nucléotides pyrimidiques, l’un d’eux, le CTP, fait passer l’enzyme dans son état T, lent : c’est le rétrocontrôle négatif. La cellule ne dépense ainsi pas d’énergie pour des lettres qu’elle possède déjà.'
     predict:
       question: Le CTP, un produit final de cette voie, ralentit l’enzyme. À votre avis, où le CTP se fixe-t-il ?
       options:
@@ -55,3 +55,11 @@ tour:
       - 'Nulle part : il détruit l’enzyme'
       - Dans la cavité centrale, entre les deux trimères
       reveal: 'Sur les chaînes régulatrices, à quelque 60 Å des sites actifs. En s’y fixant, le CTP fait basculer toute l’enzyme vers l’état T, dans lequel les sites actifs retiennent moins bien l’aspartate : c’est le contrôle allostérique. L’ATP se fixe sur les mêmes sites régulateurs et fait l’inverse : il accélère l’enzyme.'
+why:
+  lead:
+    text: 'Une bactérie E. coli en croissance fabrique elle-même les briques de son ADN et de son ARN, les lettres dans lesquelles ses gènes sont écrits. Cette enzyme accomplit la première étape vers trois d’entre elles : C, T et U. Quand les lettres terminées s’accumulent, elles la freinent : la bactérie en fabrique donc à peu près autant qu’elle en utilise.'
+  points:
+    balance:
+      text: 'Découvert en 1956, ce fut l’un des premiers cas de rétrocontrôle : les produits finaux, le CTP et l’UTP, ralentissent l’enzyme. L’ATP, une lettre de l’autre sorte, l’accélère, ce qui maintient les deux sortes en équilibre.'
+    still-learning:
+      text: Elle est devenue l’exemple type, dans les manuels, d’une enzyme contrôlée à distance, vue comme basculant entre une forme lente et une forme rapide. Une étude de 2026 suggère qu’elle respire en passant par de nombreuses formes intermédiaires.

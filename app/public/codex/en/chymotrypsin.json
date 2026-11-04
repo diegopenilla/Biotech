@@ -9,7 +9,7 @@
  "id": "chymotrypsin",
  "number": 121,
  "title": "Chymotrypsin",
- "subtitle": "A digestive enzyme that cuts proteins apart in your small intestine",
+ "subtitle": "An enzyme from your pancreas that cuts the proteins you eat into pieces",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,39 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "Before your body can use the proteins in your food, they have to be cut into small pieces. Your pancreas makes enzymes that do much of that cutting in your small intestine, and chymotrypsin is one of them.",
+   "facts": [
+    "chymotrypsin_pancreatic_enzymes",
+    "chymotrypsin_activation_cascade"
+   ]
+  },
+  "points": [
+   {
+    "id": "switched-on-in-the-gut",
+    "text": "The pancreas sends it out switched off. In the gut, an enzyme from the intestine switches on trypsin, which switches on chymotrypsin. Children born without that first enzyme cannot digest protein properly and grow poorly.",
+    "facts": [
+     "chymotrypsin_activation_cascade"
+    ]
+   },
+   {
+    "id": "pancreatitis",
+    "text": "If these enzymes switch on inside the pancreas instead, they injure it: pancreatitis. Chymotrypsin seems to help guard against this. It breaks down trypsin, and mice without chymotrypsin got worse pancreatitis.",
+    "facts": [
+     "chymotrypsin_pancreatitis",
+     "chymotrypsin_protects_mice"
+    ]
+   },
+   {
+    "id": "family",
+    "text": "Over a third of all known protein-cutting enzymes belong to its group, the serine proteases. Relatives built on the same fold as chymotrypsin digest food, clot blood and help fight infection.",
+    "facts": [
+     "chymotrypsin_serine_proteases"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "Its cutting tool is three amino acids, numbers 57, 102 and 195: far apart in its sequence, side by side once it folds.",
   "fact": "chymotrypsin_triad"
@@ -122,6 +154,46 @@
   }
  ],
  "facts": {
+  "chymotrypsin_activation_cascade": {
+   "statement": "In human duodenal fluid, the pancreas's protein-cutting enzymes arrive as inactive precursors and are switched on in a cascade: intestinal enteropeptidase activates trypsinogen, and trypsin then activates chymotrypsinogen. Children born without enteropeptidase cannot activate these enzymes and have a severe disturbance of protein digestion, with failure to thrive.",
+   "source": {
+    "citation": "Freiburghaus AU, Roduner J, Hadorn HB (2021) Activation of human pancreatic proteolytic enzymes: the role of enteropeptidase and trypsin. JPGN Rep 2:e138.",
+    "doi": "10.1097/pg9.0000000000000138",
+    "pmid": 37206452
+   }
+  },
+  "chymotrypsin_pancreatic_enzymes": {
+   "statement": "A main job of the pancreas is to make digestive enzymes, which it delivers to the small intestine to break down complex nutrients; they include proteases, lipases and amylases.",
+   "source": {
+    "citation": "Whitcomb DC, Lowe ME (2007) Human pancreatic digestive enzymes. Dig Dis Sci 52:1–17.",
+    "doi": "10.1007/s10620-006-9589-z",
+    "pmid": 17205399
+   }
+  },
+  "chymotrypsin_pancreatitis": {
+   "statement": "Premature activation of digestive enzymes inside the pancreas has been linked to pancreatitis for more than a century; active trypsin there leads to the death of the cells that make the enzymes. Chymotrypsin helps to clear trypsin that was activated by mistake.",
+   "source": {
+    "citation": "Saluja A, Dudeja V, Dawra R, Sah RP (2019) Early intra-acinar events in pathogenesis of pancreatitis. Gastroenterology 156:1979–1993.",
+    "doi": "10.1053/j.gastro.2019.01.268",
+    "pmid": 30776339
+   }
+  },
+  "chymotrypsin_protects_mice": {
+   "statement": "Mice whose chymotrypsinogen B1 gene was disrupted had more trypsin activity inside the pancreas and developed more severe pancreatitis: chymotrypsin protects by breaking down trypsin.",
+   "source": {
+    "citation": "Jancsó Z, Hegyi E, Sahin-Tóth M (2018) Chymotrypsin reduces the severity of secretagogue-induced pancreatitis in mice. Gastroenterology 155:1017–1021.",
+    "doi": "10.1053/j.gastro.2018.06.041",
+    "pmid": 30076839
+   }
+  },
+  "chymotrypsin_serine_proteases": {
+   "statement": "Over one third of all known protein-cutting enzymes are serine proteases. Among them, the trypsin-like family, to which chymotrypsin belongs, expanded into enzymes for digestion, blood clotting, dissolving clots, development, fertilization, cell death and immunity.",
+   "source": {
+    "citation": "Di Cera E (2009) Serine proteases. IUBMB Life 61:510–515.",
+    "doi": "10.1002/iub.186",
+    "pmid": 19180666
+   }
+  },
   "chymotrypsin_triad": {
    "statement": "In free α-chymotrypsin, His57 makes a strong hydrogen bond to Ser195, as in the charge relay system that also involves the buried Asp102.",
    "source": {
@@ -152,14 +224,14 @@
    "view": "back",
    "lod": 0,
    "title": "Three chains from one",
-   "text": "The pancreas makes chymotrypsin as one inactive chain, chymotrypsinogen. In the gut, a first cut switches it on, and later cuts remove two short pieces. That leaves the {a-chain}, the {b-chain} and the {c-chain}, still tied together by disulfide bonds. Being inactive until it reaches the gut keeps it from digesting the pancreas itself."
+   "text": "The pancreas makes chymotrypsin as one inactive chain, chymotrypsinogen. In the gut, a first cut, made by trypsin, switches it on, and later cuts remove two short pieces. That leaves the {a-chain}, the {b-chain} and the {c-chain}, still tied together by disulfide bonds. Being inactive until it reaches the gut keeps it from digesting the pancreas itself."
   },
   {
    "id": "the-triad",
    "view": "triad-slice",
    "lod": 0,
    "title": "The catalytic triad",
-   "text": "Sliced through the active site: {serine-195}, {histidine-57} and {aspartate-102} line up, linked by hydrogen bonds. The aspartate holds the histidine in place, and the histidine pulls a hydrogen off the serine, so the serine's oxygen can attack the bond to be cut.",
+   "text": "Sliced through the active site: {serine-195}, {histidine-57} and {aspartate-102} line up, linked by hydrogen bonds. The aspartate holds the histidine in place, and the histidine pulls a hydrogen off the serine, so the serine's oxygen can attack the bond to be cut. Each cut breaks one link in a food protein's chain.",
    "predict": {
     "question": "The serine bonds to the protein it is cutting. After one cut, what happens to chymotrypsin?",
     "options": [
@@ -178,7 +250,7 @@
    "view": "front",
    "lod": 0,
    "title": "Where it cuts",
-   "text": "The active site is a groove on the surface, with {serine-195} at its centre. Beside it lies a deep pocket that fits a big, oily side chain, such as phenylalanine's or tyrosine's, so chymotrypsin cuts mainly just after those amino acids."
+   "text": "The active site is a groove on the surface, with {serine-195} at its centre. Beside it lies a deep pocket that fits a big, oily side chain, such as phenylalanine's or tyrosine's, so chymotrypsin cuts mainly just after those amino acids. Trypsin, its partner from the pancreas, prefers other amino acids, so between them they cut proteins in many places."
   }
  ]
 }

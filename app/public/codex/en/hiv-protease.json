@@ -9,7 +9,7 @@
  "id": "hiv-protease",
  "number": 123,
  "title": "HIV protease",
- "subtitle": "The enzyme HIV needs to cut its proteins into working parts",
+ "subtitle": "The enzyme HIV needs to make new viruses that work, and a target of HIV medicines",
  "types": [
   {
    "id": "enzyme",
@@ -20,7 +20,31 @@
    "label": "Protein structure"
   }
  ],
- "why": null,
+ "why": {
+  "lead": {
+   "text": "HIV, the virus that causes AIDS, makes its proteins joined end to end in long chains. Inside each new virus particle, this protease cuts the chains into working parts. Without those cuts the particle cannot infect new cells, so drugs that block the protease became a way to treat HIV.",
+   "facts": [
+    "hiv_protease_essential",
+    "hiv_protease_combination_therapy"
+   ]
+  },
+  "points": [
+   {
+    "id": "medicines",
+    "text": "In the mid-1990s doctors began treating HIV with combinations of drugs. In nine US clinics, deaths among people with advanced HIV fell by about 70% in two years, and adding a protease inhibitor helped further.",
+    "facts": [
+     "hiv_protease_combination_therapy"
+    ]
+   },
+   {
+    "id": "designed-to-fit",
+    "text": "These drugs are a major success of designing medicines from a protein's 3D structure: four were approved by 1998. HIV mutates its protease until the drugs fit less well, so chemists keep designing new ones.",
+    "facts": [
+     "hiv_protease_structure_design"
+    ]
+   }
+  ]
+ },
  "wonder": {
   "text": "This inhibitor was designed to push one particular water molecule out of the enzyme and take its place.",
   "fact": "hiv_protease_cyclic_urea"
@@ -120,6 +144,14 @@
   }
  ],
  "facts": {
+  "hiv_protease_combination_therapy": {
+   "statement": "Among 1,255 patients with advanced HIV infection at nine US clinics, deaths fell from 29.4 to 8.8 per 100 person-years between early 1995 and mid-1997 as antiretroviral therapy became more intensive; combination therapy brought the most benefit, and including a protease inhibitor added further benefit. The decline in AIDS deaths was attributed to these therapies.",
+   "source": {
+    "citation": "Palella FJ Jr, Delaney KM, Moorman AC, Loveless MO, Fuhrer J, Satten GA, Aschman DJ, Holmberg SD (1998) Declining morbidity and mortality among patients with advanced human immunodeficiency virus infection. N Engl J Med 338:853–860.",
+    "doi": "10.1056/NEJM199803263381301",
+    "pmid": 9516219
+   }
+  },
   "hiv_protease_cyclic_urea": {
    "statement": "These nonpeptide cyclic-urea inhibitors of HIV protease were designed so that the urea's carbonyl oxygen displaces a key structural water molecule and mimics its hydrogen bonds; X-ray structures confirmed the design.",
    "source": {
@@ -137,6 +169,22 @@
     "citation": "Wlodawer A, Miller M, Jaskólski M, Sathyanarayana BK, Baldwin E, Weber IT, Selk LM, Clawson L, Schneider J, Kent SB (1989) Conserved folding in retroviral proteases: crystal structure of a synthetic HIV-1 protease. Science 245:616–621.",
     "doi": "10.1126/science.2548279",
     "pmid": 2548279
+   }
+  },
+  "hiv_protease_essential": {
+   "statement": "Replacing aspartate 25 of HIV protease with asparagine abolished its activity; virus particles made with the mutant protease kept their uncut Gag precursor and could not infect cells.",
+   "source": {
+    "citation": "Kohl NE, Emini EA, Schleif WA, Davis LJ, Heimbach JC, Dixon RA, Scolnick EM, Sigal IS (1988) Active human immunodeficiency virus protease is required for viral infectivity. PNAS 85:4686–4690.",
+    "doi": "10.1073/pnas.85.13.4686",
+    "pmid": 3290901
+   }
+  },
+  "hiv_protease_structure_design": {
+   "statement": "HIV-1 protease inhibitors are a major success of structure-assisted drug design, using crystallography, NMR, computation and chemical synthesis: four drugs were approved by 1998. Mutations in the protease that the drugs select for quickly reduce their potency, so new inhibitors keep being developed.",
+   "source": {
+    "citation": "Wlodawer A, Vondrasek J (1998) Inhibitors of HIV-1 protease: a major success of structure-assisted drug design. Annu Rev Biophys Biomol Struct 27:249–284.",
+    "doi": "10.1146/annurev.biophys.27.1.249",
+    "pmid": 9646869
    }
   }
  },
@@ -161,21 +209,21 @@
    "view": "front",
    "lod": 0,
    "title": "Two chains, one active site",
-   "text": "HIV protease is two identical chains, {chain-a} and {chain-b}, of 99 amino acids each. Together they build a single active site, a tunnel through the middle, and each chain gives it one aspartate: the two {catalytic-aspartates}. In this crystal an {inhibitor} fills the tunnel."
+   "text": "HIV protease is two identical chains, {chain-a} and {chain-b}, of 99 amino acids each. Together they build a single active site, a tunnel through the middle, and each chain gives it one aspartate: the two {catalytic-aspartates}. The enzyme only works as this pair. In this crystal an {inhibitor} fills the tunnel."
   },
   {
    "id": "jammed",
    "view": "tunnel-slice",
    "lod": 0,
    "title": "Jammed shut",
-   "text": "Sliced across the tunnel: the two {flaps} fold down over the {inhibitor} and hold it from above, while the {catalytic-aspartates} sit just below. Chemists designed this molecule using the enzyme's 3D structure. It fits snugly, but it has no peptide bond for the protease to cut, so the enzyme stays jammed."
+   "text": "Sliced across the tunnel: the two {flaps} fold down over the {inhibitor} and hold it from above, while the {catalytic-aspartates} sit just below. Chemists designed this molecule using the enzyme's 3D structure. It fits snugly, but it has no peptide bond for the protease to cut, so the enzyme stays jammed and the virus's protein chains stay uncut."
   },
   {
    "id": "why-block-it",
    "view": "top",
    "lod": 0,
    "title": "Why block it?",
-   "text": "From above, the {flaps} close over the tunnel like a lid. HIV makes its proteins joined end to end in long chains, and this protease cuts them apart. It is the virus's own enzyme, made from the virus's own genes.",
+   "text": "From above, the {flaps} close over the tunnel like a lid. HIV makes its proteins joined end to end in long chains, and this protease cuts them apart, which the virus needs before it can infect another cell. It is the virus's own enzyme, made from the virus's own genes.",
    "predict": {
     "question": "A drug blocks HIV protease. What happens to the virus?",
     "options": [
@@ -185,7 +233,7 @@
      "Nothing: drugs cannot slow down a virus"
     ],
     "answer": 1,
-    "reveal": "They stay immature. With its long protein chains left uncut, a new virus particle cannot infect other cells. Researchers showed this by changing one amino acid of the protease, aspartate 25, into asparagine: the enzyme stopped working, and the particles it made were not infectious. Protease inhibitors are now part of HIV treatment.",
+    "reveal": "They stay immature. With its long protein chains left uncut, a new virus particle cannot infect other cells. Researchers showed this by changing one amino acid of the protease, aspartate 25, into asparagine: the enzyme stopped working, and the particles it made were not infectious. Protease inhibitors became part of the drug combinations that, from the mid-1990s, sharply cut deaths from AIDS.",
     "key": "4d3a4a4788e5"
    }
   }
