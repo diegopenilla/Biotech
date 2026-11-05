@@ -204,5 +204,5 @@ test("progress moves to another device as a file", async ({ page, browser }) => 
   await expect(other.locator(".journal-note")).toHaveText("Progress loaded.");
   await expect(other.locator(".parts h3 .found")).toContainText("2 of");
   await other.locator(".journal-file input[type=file]").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
-  await expect(other.locator(".journal-note")).toHaveText("That file is not progress saved from the Atlas.");
+  await expect(other.locator(".journal-note")).toHaveText("That file is not progress saved from Zoomarium.");
 });

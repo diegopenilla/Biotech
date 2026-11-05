@@ -1,5 +1,6 @@
 import { useMemo, useRef } from "react";
 import { t } from "../i18n";
+import type { CodexIndex } from "../content/schema";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import { Contents, entryNumber, type ContentsHandle } from "./Contents";
@@ -21,24 +22,27 @@ export function TopBar({ store }: { store: CodexStore }) {
     <header className="topbar">
       <div className="wordmark">
         <MarkIcon />
-        <span className="wordmark-name">{t("app.name")}</span>
+        <span className="wordmark-name" translate="no">{t("app.name")}</span>
       </div>
-      <nav className="crumbs" aria-label={t("nav.breadcrumb")}>
-        <ol>
-          {chapter && (
-            <li className="crumb-chapter">
-              <button data-chapter={chapter.id} onClick={() => contents.current?.open(chapter.id)} title={t("nav.chapterHint")}>
-                {chapter.title}
-              </button>
+      <div className="topbar-where">
+        <nav className="crumbs" aria-label={t("nav.breadcrumb")}>
+          <ol>
+            {chapter && (
+              <li className="crumb-chapter">
+                <button data-chapter={chapter.id} onClick={() => contents.current?.open(chapter.id)} title={t("nav.chapterHint")}>
+                  {chapter.title}
+                </button>
+              </li>
+            )}
+            <li className="crumb-entry">
+              <span aria-current="page">
+                <span className="crumb-number">{entryNumber(entry.number)}</span> {entry.title}
+              </span>
             </li>
-          )}
-          <li className="crumb-entry">
-            <span aria-current="page">
-              <span className="crumb-number">{entryNumber(entry.number)}</span> {entry.title}
-            </span>
-          </li>
-        </ol>
-      </nav>
+          </ol>
+        </nav>
+        {chapter && <ChapterTrail index={index} name={chapter.title} ids={chapter.entries} here={entry.id} />}
+      </div>
       <div className="topbar-tools">
         <nav className="pager" aria-label={t("nav.pager")}>
           <PageLink to={prev} dir="prev" />
@@ -48,6 +52,43 @@ export function TopBar({ store }: { store: CodexStore }) {
         <LanguageMenu store={store} />
       </div>
     </header>
+  );
+}
+
+/**
+ * The chapter as a string of beads, in zoom order: this page is the lit one, the drawn
+ * pages are links, the ones not drawn yet are empty rings. A glance says how far in you are.
+ */
+function ChapterTrail({ index, name, ids, here }: { index: CodexIndex; name: string; ids: string[]; here: string }) {
+  const entries = ids.map((id) => index.entries.find((e) => e.id === id)).filter((e) => e !== undefined);
+  if (entries.length < 2) return null;
+  return (
+    <nav className="trail" aria-label={name}>
+      <ol>
+        {entries.map((e) => {
+          const label = `${entryNumber(e.number)} ${e.title}`;
+          if (e.id === here) {
+            return (
+              <li key={e.id}>
+                <span className="bead bead-here" aria-current="page" aria-label={label} title={label} />
+              </li>
+            );
+          }
+          if (e.status !== "available") {
+            return (
+              <li key={e.id} aria-hidden>
+                <span className="bead bead-locked" />
+              </li>
+            );
+          }
+          return (
+            <li key={e.id}>
+              <a className="bead" data-entry={e.id} href={entryHref(e.id)} aria-label={label} title={label} />
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 

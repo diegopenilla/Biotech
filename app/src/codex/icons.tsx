@@ -25,12 +25,21 @@ function Icon({ size = 16, children }: IconProps & { children: React.ReactNode }
   );
 }
 
-/** The atlas's mark: a hand lens over a cell. */
-export const MarkIcon = ({ size = 22 }: IconProps) => (
-  <svg className="icon mark" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden focusable={false}>
-    <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.6" />
-    <circle cx="10" cy="10" r="2.6" fill="var(--sanguine)" />
-    <path d="M15.2 15.2 21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+/**
+ * Zoomarium's mark: a porthole onto ever smaller worlds. The bezel is riveted like a ship's
+ * window; inside, rings narrow towards one living point, each ring a step of the zoom.
+ */
+export const MarkIcon = ({ size = 30 }: IconProps) => (
+  <svg className="icon mark" width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden focusable={false}>
+    <circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2.2" />
+    {[0, 60, 120, 180, 240, 300].map((a) => (
+      <circle key={a} cx="16" cy="3.6" r="1" fill="currentColor" transform={`rotate(${a} 16 16)`} />
+    ))}
+    <circle className="mark-glass" cx="16" cy="16" r="10.6" />
+    <circle cx="16" cy="16" r="8" stroke="currentColor" strokeWidth="1" opacity="0.55" />
+    <circle cx="16" cy="16" r="5.2" stroke="currentColor" strokeWidth="1" opacity="0.8" />
+    <circle className="mark-life" cx="16" cy="16" r="2.6" />
+    <path d="M9.2 11.4a7.6 7.6 0 0 1 4-3.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
   </svg>
 );
 

@@ -9,6 +9,15 @@
   --rule: #d8c9b0;
   --sanguine: #a0412d;
   --ok: #3f7a4f;
+  /* The running head is Zoomarium's window: deep sea teal under brass, the one cool
+   * colour in a warm book, so it frames the pages without competing with the specimen. */
+  --leather: #1f3d44;
+  --leather-2: #2b525a;
+  --gilt: #ecd3a0;
+  --gilt-2: #cfae72;
+  --on-leather: #faf4e8;
+  --on-leather-2: rgba(248, 241, 228, 0.8);
+  --leather-rule: rgba(248, 241, 228, 0.26);
   --serif: "EB Garamond", Garamond, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Caveat has no Greek: α, β, γ fall back to EB Garamond (loaded with Greek), not to whatever cursive the OS has. */
@@ -85,41 +94,96 @@ a {
   min-height: 0;
 }
 
-/* ---- top bar: the atlas's name, where you are, pages before and after ---- */
+/* ---- top bar: Zoomarium's name, where you are, pages before and after ----
+ * The one coloured band in the app, a window above the pages: it frames
+ * the spread, and its gilt edge is the line the paper hangs from. */
 
 .topbar {
   position: relative;
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
-  min-height: 48px;
-  padding: 6px 14px 6px 20px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--grain), var(--paper);
+  min-height: 58px;
+  padding: 8px 16px 8px 18px;
+  background:
+    radial-gradient(90% 260% at 12% -40%, rgba(255, 246, 228, 0.14), transparent 60%),
+    linear-gradient(180deg, var(--leather-2), var(--leather));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 222, 0.16),
+    inset 0 -1px 0 rgba(240, 219, 174, 0.55),
+    inset 0 -2px 0 rgba(8, 26, 30, 0.4);
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--on-leather-2);
+}
+
+.topbar :focus-visible {
+  outline-color: var(--gilt);
 }
 
 .wordmark {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: none;
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1;
-  color: var(--ink);
+  letter-spacing: 0.005em;
+  color: var(--on-leather);
   white-space: nowrap;
 }
 
-.crumbs {
+.wordmark .mark {
+  color: var(--gilt);
+  filter: drop-shadow(0 1px 0 rgba(8, 26, 30, 0.45));
+}
+
+.mark-glass {
+  fill: rgba(120, 170, 175, 0.16);
+}
+
+.mark-life {
+  fill: #e07a5f;
+  transform-origin: 16px 16px;
+  animation: mark-breathe 4.8s ease-in-out infinite;
+}
+
+@keyframes mark-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.75;
+  }
+}
+
+/* A gilt flourish under the name: the stamped title on a spine. */
+.wordmark-name {
+  position: relative;
+  padding-bottom: 3px;
+  background: linear-gradient(90deg, var(--gilt), transparent) no-repeat 0 100% / 100% 1px;
+}
+
+/* Where you are: the breadcrumb, then the chapter's beads. */
+.topbar-where {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   flex: 1 1 auto;
   min-width: 0;
-  padding-inline-start: 14px;
-  border-inline-start: 1px solid var(--rule);
+}
+
+.crumbs {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--leather-rule);
 }
 
 .crumbs ol {
@@ -150,11 +214,11 @@ a {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sepia);
+  color: var(--gilt);
 }
 
 .crumb-chapter button:hover {
-  color: var(--ink);
+  color: var(--on-leather);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -163,7 +227,7 @@ a {
   content: "›";
   flex: none;
   margin: 0 9px;
-  color: var(--sepia);
+  color: var(--gilt-2);
 }
 
 .crumb-entry {
@@ -175,14 +239,73 @@ a {
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--serif);
-  font-size: 17px;
-  color: var(--ink);
+  font-size: 19px;
+  color: var(--on-leather);
 }
 
 .crumb-number {
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.06em;
-  color: var(--sepia);
+  color: var(--gilt);
+}
+
+/* The chapter as beads on a thread: where this page sits among its neighbours. */
+.trail {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.trail ol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 2px;
+  list-style: none;
+}
+
+.trail ol::before {
+  content: "";
+  position: absolute;
+  inset-inline: 4px;
+  top: 50%;
+  border-top: 1px dotted rgba(240, 219, 174, 0.6);
+}
+
+.trail li {
+  position: relative;
+  display: flex;
+}
+
+.bead {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--on-leather-2);
+  box-shadow: 0 0 0 2px var(--leather);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+a.bead:hover {
+  background: var(--on-leather);
+  transform: scale(1.35);
+}
+
+.bead-locked {
+  background: var(--leather);
+  border: 1px solid rgba(248, 241, 228, 0.5);
+}
+
+.bead-here {
+  width: 13px;
+  height: 13px;
+  background: #e07a5f;
+  box-shadow:
+    0 0 0 2px var(--leather),
+    0 0 0 3.5px var(--gilt),
+    0 0 12px 2px rgba(224, 122, 95, 0.55);
 }
 
 .topbar-tools {
@@ -196,16 +319,17 @@ a {
 /* Previous / next: one pill split in two, like turning a page either way. */
 .pager {
   display: inline-flex;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--leather-rule);
   border-radius: 999px;
+  background: rgba(8, 26, 30, 0.18);
 }
 
 .pager-link {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 30px;
-  color: var(--ink);
+  width: 38px;
+  height: 34px;
+  color: var(--on-leather);
 }
 
 .pager-link:first-child {
@@ -214,7 +338,7 @@ a {
 }
 
 .pager-link:last-child {
-  border-inline-start: 1px solid var(--rule);
+  border-inline-start: 1px solid var(--leather-rule);
   border-start-end-radius: 999px;
   border-end-end-radius: 999px;
 }
@@ -229,12 +353,13 @@ a {
 }
 
 .pager-link[href]:hover {
-  background: rgba(255, 250, 240, 0.9);
+  background: rgba(243, 235, 221, 0.12);
+  color: var(--gilt);
 }
 
 .pager-link[aria-disabled] {
-  color: var(--ink-2);
-  opacity: 0.3;
+  color: var(--on-leather-2);
+  opacity: 0.35;
   cursor: default;
 }
 
@@ -243,20 +368,33 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 32px;
-  padding: 0 13px 0 11px;
-  border: 1px solid var(--rule);
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--leather-rule);
   border-radius: 999px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--on-leather);
   white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.contents-open:hover,
 .lang-button:hover,
 .lang-button[aria-expanded="true"] {
-  border-color: var(--ink-2);
-  color: var(--ink);
+  border-color: rgba(240, 219, 174, 0.75);
+  background: rgba(243, 235, 221, 0.08);
+}
+
+/* The way into the collection: the one gilt-lit control on the cover. */
+.contents-open {
+  border-color: transparent;
+  background: linear-gradient(180deg, #f8e9c8, var(--gilt-2));
+  box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.7), 0 1px 2px rgba(8, 26, 30, 0.4);
+  font-weight: 600;
+  color: #3d2e22;
+}
+
+.contents-open:hover {
+  background: linear-gradient(180deg, #fcf1da, var(--gilt));
 }
 
 .lang-button {
@@ -268,7 +406,7 @@ a {
 }
 
 .lang-also {
-  color: var(--sepia);
+  color: var(--gilt);
 }
 
 .lang-button > .icon:last-child {
@@ -2266,10 +2404,20 @@ a.entry-card:hover {
 
   /* The running head stacks: chapter over entry, both cut short if they must be. */
   .topbar {
-    min-height: 46px;
+    min-height: 54px;
     gap: 10px;
-    padding: 4px 8px 4px 12px;
+    padding: 6px 8px 6px 12px;
   }
+
+  .wordmark {
+    font-size: 21px;
+  }
+
+  /* No room for the beads beside a stacked crumb; previous/next still page through. */
+  .trail {
+    display: none;
+  }
+
 
   .crumbs {
     padding-inline-start: 10px;
