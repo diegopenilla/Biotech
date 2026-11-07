@@ -80,7 +80,7 @@ jobs:
           name: dist
           path: app/dist/
           include-hidden-files: true
-          retention-days: 3
+          retention-days: 1  # only the deploy job below needs it; GitHub storage is metered
       - name: Upload test output
         if: failure()
         uses: actions/upload-artifact@v4
