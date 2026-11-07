@@ -7,6 +7,7 @@ import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import { labelledFound } from "../state/progress";
 import { ContentsIcon } from "./icons";
+import { LegalLinks } from "./LegalLinks";
 import { chapterGroups, curriculumGroups, unitGroups, type EntryGroup, type IndexEntry, type UnitGroup } from "./nav";
 
 export const entryNumber = (n: number) => t("entry.number", { number: paddedNumber(n) });
@@ -253,6 +254,7 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
                   <p className="empty">{t("contents.empty", { query: query.trim() })}</p>
                 )}
                 {!byUnits && <p className="contents-trademarks">{t("contents.trademarks")}</p>}
+                <LegalLinks className="contents-legal" />
               </div>
             </div>
           </div>

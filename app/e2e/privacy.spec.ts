@@ -136,3 +136,54 @@ test("VR mode contacts no other origin", async ({ page }) => {
   expect(violations, "Content-Security-Policy violations").toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("the privacy, licence and Impressum pages load nothing from elsewhere, in every language, and the app links to them", async ({ page, context, request }) => {
+  const { offsite, violations } = watch(page);
+  const langs = ["en", "es", "pt-BR", "fr", "de"];
+  const path = (lang: string, p: string) => (lang === "en" ? `/${p}` : `/${lang}/${p}`);
+  for (const lang of langs) {
+    for (const p of ["privacy", "licenses", "impressum"]) {
+      const res = await page.goto(path(lang, p));
+      expect(res?.status(), path(lang, p)).toBe(200);
+      expect(res?.headers()["content-security-policy"], path(lang, p)).toContain("default-src 'self'");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toBeVisible();
+      // The page names itself and each of its languages; the Impressum alone asks not to be indexed.
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://zoomarium.com${path(lang, p)}`);
+      await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(p === "impressum" ? 1 : 0);
+      expect(await page.locator("script").count(), "no script on a static page").toBe(0);
+    }
+  }
+  // The privacy notice names the one thing the app stores.
+  await page.goto("/privacy");
+  await expect(page.locator("main")).toContainText("codex:v2");
+  await expect(page.locator("main")).toContainText("?persist=0");
+  expect((await request.get("/licenses.txt")).ok()).toBe(true);
+
+  // The home page's footer and the contents link to the pages in the page's language.
+  await page.goto("/?persist=0&lang=de");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator(".home-legal a")).toHaveCount(3);
+  await page.locator(".home-legal a[data-page='privacy']").click();
+  await page.waitForURL("**/de/privacy");
+  await expect(page.locator("h1")).toHaveText("Datenschutz");
+
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+  expect(await storageKeys(page)).toEqual([]);
+});
+
+test("search engines get a sitemap of real pages and a canonical address for each page the app shows", async ({ page, request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://zoomarium.com/sitemap.xml");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<loc>https://zoomarium.com/?entry=atp-synthase&amp;lang=fr</loc>");
+  expect(sitemap).not.toContain("impressum");
+  // index.html serves every page, so the app names the one it shows.
+  await page.goto("/?persist=0&entry=atp-synthase&lang=fr&view=side");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/?entry=atp-synthase&lang=fr");
+  await page.goto("/?persist=0");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/");
+});

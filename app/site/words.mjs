@@ -1,0 +1,345 @@
+// The words of the site's static pages (privacy notice, licences and credits, Impressum), in every live language.
+// One source: site/site.mjs renders them into dist/ at build time, and scripts/check-site.mjs checks the result.
+// The names of the three pages (the links in the app and in every page's footer) live in the app's catalogs
+// (legal.privacy, legal.licenses, legal.impressum), so the app and the pages always call them the same thing.
+//
+// Inline markup in the texts: [label](url) is a link, [label](@page) a link to another of these pages in the same
+// language, `code` is code, and {structures} / {packages} are counted at build time.
+//
+// Claude writes and reviews the translations (as for the rest of the app). Keep every statement true: the privacy
+// notice describes what the app really does (src/state/progress.ts, public/_headers, e2e/privacy.spec.ts). A new
+// third party, a new storage key or a cookie must be written here before it ships.
+
+/** Who runs the site: the controller under the GDPR and the provider under § 18 MStV. */
+export const OPERATOR = { name: "Diego Penilla", email: "hello@zoomarium.com" };
+
+/**
+ * The legal notice German law asks of a site run from Germany (§ 18 MStV): a name and an address where post and
+ * official letters reach the operator. The Impressum is linked from the app and every page, and kept out of search
+ * engines (noindex, no sitemap entry), since the address is a home address.
+ */
+export const IMPRESSUM = { name: "Diego Penilla", street: "Stephanstraße 14", postcode: "10559", city: "Berlin", country: "Deutschland" };
+
+/** @typedef {{ h: string, p: string[] }} Section */
+
+export const WORDS = {
+  en: {
+    back: "Back to the atlas",
+    language: "Language",
+    privacy: {
+      title: "Privacy",
+      description: "What Zoomarium keeps and what it does not: no accounts, no cookies, no tracking. Your progress stays in your own browser.",
+      intro: "Zoomarium is a free atlas of the structures of life, made for every age, children included. It is built so that there is nothing about you to collect.",
+      sections: [
+        { h: "In short", p: [
+          "No accounts, no ads, no analytics and no cookies. Nothing you do here is tracked, profiled or sold.",
+          "Every page, picture and 3D model comes from this website itself. While you use Zoomarium your browser contacts no other company or site, and the site’s security policy (its Content-Security-Policy) tells the browser to refuse anything else.",
+        ] },
+        { h: "What stays on your device", p: [
+          "Your progress (the parts you found, your answers, your review cards, a second language for part names, and where you left off) is kept in your own browser’s local storage, under the name `codex:v2`. If that record is ever damaged, a copy is kept beside it as `codex:v2:corrupt`, so that nothing is lost. It never leaves your device, and clearing this site’s data in your browser removes it.",
+          "Add `?persist=0` to a page’s address and nothing is stored at all.",
+          "What you write in an “In your own words” box stays on the screen and is never saved. A completion code holds no name, only what you did, and goes only where you show it. “Save progress to a file” writes a file on your device and nowhere else.",
+        ] },
+        { h: "Hosting", p: [
+          "The site is hosted by Cloudflare. Like any web host, Cloudflare receives your IP address and the address of the page you ask for, to deliver it and to keep attacks out. We keep no logs of our own. Cloudflare, Inc. is based in the United States and certified under the EU–U.S. Data Privacy Framework.",
+        ] },
+        { h: "Links to other sites", p: [
+          "The numbered sources on each page link to journals, databases and other sites, which open under their own privacy policies. Your browser sends them no referrer: they are not told which page you came from.",
+        ] },
+        { h: "Your rights", p: [
+          "Under the GDPR, delivering the site securely is our legitimate interest (Art. 6(1)(f)). You may ask what data about you exists, have it corrected or erased, and complain to a data protection authority.",
+        ] },
+        { h: "Who is responsible", p: [
+          "Diego Penilla, Berlin (postal address in the [legal notice](@impressum)). Questions and requests: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
+        ] },
+      ],
+    },
+    licenses: {
+      title: "Licences and credits",
+      description: "Where Zoomarium’s structures, facts, typefaces and software come from, and the licences they are shared under.",
+      intro: "Zoomarium is built from open science data and open-source software. This page credits them and names their terms.",
+      sections: [
+        { h: "Structures", p: [
+          "Every 3D model and drawing is built from atomic coordinates in the [Protein Data Bank](https://www.wwpdb.org), the archive kept by the wwPDB and served by [RCSB PDB](https://www.rcsb.org). PDB data is free of all copyright restrictions ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). Each page names its structure as source 1, with the paper that described it and its DOI. All {structures} structures are listed in [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Facts and figures", p: [
+          "Every number and claim on a page cites its published source in the numbered list at the bottom of that page: research papers, reference works such as BioNumbers and the NCBI Bookshelf, and official sites. We quote figures with their source rather than copying text, and each source keeps its own terms.",
+        ] },
+        { h: "Typefaces", p: [
+          "EB Garamond (The EB Garamond Project Authors), Inter (The Inter Project Authors) and Caveat (The Caveat Project Authors), under the [SIL Open Font License 1.1](https://openfontlicense.org), served from this site through the Fontsource packages.",
+        ] },
+        { h: "Virtual reality", p: [
+          "The controller and hand models for VR come from WebXR Input Profiles (`@webxr-input-profiles/assets`, © Amazon), MIT License.",
+        ] },
+        { h: "Software", p: [
+          "React, three.js, React Three Fiber, drei, @react-three/xr, zustand, zod and the packages they rely on: {packages} open-source packages in all. [Every copyright notice and licence text](/licenses.txt) is in licenses.txt.",
+        ] },
+      ],
+      trademarks: "Trademarks",
+    },
+    impressum: {
+      title: "Legal notice (Impressum)",
+      intro: "Who runs this website, as German law requires.",
+      provider: "Provider (§ 18(1) MStV)",
+      responsible: "Responsible for the content (§ 18(2) MStV)",
+      contact: "Contact",
+      binding: "The German version of this notice is the legally binding one.",
+    },
+  },
+
+  es: {
+    back: "Volver al atlas",
+    language: "Idioma",
+    privacy: {
+      title: "Privacidad",
+      description: "Qué guarda Zoomarium y qué no: sin cuentas, sin cookies y sin rastreo. Tu progreso se queda en tu propio navegador.",
+      intro: "Zoomarium es un atlas gratuito de las estructuras de la vida, hecho para todas las edades, también para niñas y niños. Está construido para que no haya nada tuyo que recoger.",
+      sections: [
+        { h: "En resumen", p: [
+          "Sin cuentas, sin anuncios, sin analítica y sin cookies. Nada de lo que haces aquí se rastrea, se perfila ni se vende.",
+          "Cada página, imagen y modelo 3D sale de este mismo sitio web. Mientras usas Zoomarium, tu navegador no contacta con ninguna otra empresa ni sitio, y la política de seguridad del sitio (su Content-Security-Policy) le indica que rechace todo lo demás.",
+        ] },
+        { h: "Lo que se queda en tu dispositivo", p: [
+          "Tu progreso (las partes que encontraste, tus respuestas, tus tarjetas de repaso, un segundo idioma para los nombres de las partes y dónde lo dejaste) se guarda en el almacenamiento local de tu propio navegador, con el nombre `codex:v2`. Si ese registro llegara a dañarse, se guarda una copia a su lado como `codex:v2:corrupt`, para que no se pierda nada. Nunca sale de tu dispositivo, y al borrar los datos de este sitio en tu navegador desaparece.",
+          "Añade `?persist=0` a la dirección de una página y no se guarda nada en absoluto.",
+          "Lo que escribes en un recuadro «Con tus palabras» se queda en la pantalla y nunca se guarda. Un código de finalización no lleva ningún nombre, solo lo que hiciste, y va únicamente adonde tú lo enseñes. «Guardar el progreso en un archivo» escribe un archivo en tu dispositivo y en ningún otro sitio.",
+        ] },
+        { h: "Alojamiento", p: [
+          "El sitio está alojado en Cloudflare. Como cualquier alojamiento web, Cloudflare recibe tu dirección IP y la dirección de la página que pides, para servirla y frenar ataques. Nosotros no guardamos registros propios. Cloudflare, Inc. tiene su sede en Estados Unidos y está certificada en el Marco de Privacidad de Datos UE-EE. UU.",
+        ] },
+        { h: "Enlaces a otros sitios", p: [
+          "Las fuentes numeradas de cada página enlazan con revistas, bases de datos y otros sitios, que se abren con sus propias políticas de privacidad. Tu navegador no les envía la página de procedencia: no saben desde qué página llegaste.",
+        ] },
+        { h: "Tus derechos", p: [
+          "Según el RGPD, servir el sitio de forma segura es nuestro interés legítimo (art. 6.1.f). Puedes preguntar qué datos tuyos existen, pedir que se corrijan o se borren y reclamar ante una autoridad de protección de datos (en España, la AEPD).",
+        ] },
+        { h: "Responsable", p: [
+          "Diego Penilla, Berlín (dirección postal en el [aviso legal](@impressum)). Preguntas y solicitudes: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
+        ] },
+      ],
+    },
+    licenses: {
+      title: "Licencias y créditos",
+      description: "De dónde salen las estructuras, los datos, las tipografías y el software de Zoomarium, y con qué licencias se comparten.",
+      intro: "Zoomarium está hecho con datos científicos abiertos y software de código abierto. Esta página los reconoce y dice en qué condiciones se usan.",
+      sections: [
+        { h: "Estructuras", p: [
+          "Cada modelo 3D y cada dibujo se construye a partir de coordenadas atómicas del [Protein Data Bank](https://www.wwpdb.org), el archivo que mantiene el wwPDB y que sirve [RCSB PDB](https://www.rcsb.org). Los datos del PDB están libres de toda restricción de derechos de autor ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)). Cada página nombra su estructura como fuente 1, con el artículo que la describió y su DOI. Las {structures} estructuras aparecen en [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Datos y cifras", p: [
+          "Cada cifra y cada afirmación de una página cita su fuente publicada en la lista numerada del final de esa página: artículos de investigación, obras de referencia como BioNumbers y NCBI Bookshelf, y sitios oficiales. Citamos las cifras con su fuente en lugar de copiar textos, y cada fuente conserva sus propias condiciones.",
+        ] },
+        { h: "Tipografías", p: [
+          "EB Garamond (The EB Garamond Project Authors), Inter (The Inter Project Authors) y Caveat (The Caveat Project Authors), con la [SIL Open Font License 1.1](https://openfontlicense.org), servidas desde este sitio mediante los paquetes de Fontsource.",
+        ] },
+        { h: "Realidad virtual", p: [
+          "Los modelos de mandos y manos para RV proceden de WebXR Input Profiles (`@webxr-input-profiles/assets`, © Amazon), licencia MIT.",
+        ] },
+        { h: "Software", p: [
+          "React, three.js, React Three Fiber, drei, @react-three/xr, zustand, zod y los paquetes de los que dependen: {packages} paquetes de código abierto en total. [Todos los avisos de copyright y textos de licencia](/licenses.txt) están en licenses.txt (en inglés).",
+        ] },
+      ],
+      trademarks: "Marcas",
+    },
+    impressum: {
+      title: "Aviso legal (Impressum)",
+      intro: "Quién gestiona este sitio web, como exige la ley alemana.",
+      provider: "Responsable del sitio (§ 18.1 MStV)",
+      responsible: "Responsable del contenido (§ 18.2 MStV)",
+      contact: "Contacto",
+      binding: "La versión alemana de este aviso es la jurídicamente vinculante.",
+    },
+  },
+
+  "pt-BR": {
+    back: "Voltar ao atlas",
+    language: "Idioma",
+    privacy: {
+      title: "Privacidade",
+      description: "O que o Zoomarium guarda e o que não guarda: sem contas, sem cookies, sem rastreamento. Seu progresso fica no seu próprio navegador.",
+      intro: "O Zoomarium é um atlas gratuito das estruturas da vida, feito para todas as idades, inclusive para crianças. Ele foi construído para que não exista nada sobre você para coletar.",
+      sections: [
+        { h: "Em resumo", p: [
+          "Sem contas, sem anúncios, sem ferramentas de análise e sem cookies. Nada do que você faz aqui é rastreado, perfilado ou vendido.",
+          "Cada página, imagem e modelo 3D vem deste próprio site. Enquanto você usa o Zoomarium, seu navegador não entra em contato com nenhuma outra empresa ou site, e a política de segurança do site (sua Content-Security-Policy) manda o navegador recusar todo o resto.",
+        ] },
+        { h: "O que fica no seu dispositivo", p: [
+          "Seu progresso (as partes que você encontrou, suas respostas, seus cartões de revisão, um segundo idioma para os nomes das partes e onde você parou) fica guardado no armazenamento local do seu próprio navegador, com o nome `codex:v2`. Se esse registro for danificado, uma cópia é guardada ao lado dele como `codex:v2:corrupt`, para que nada se perca. Ele nunca sai do seu dispositivo, e apagar os dados deste site no navegador o remove.",
+          "Acrescente `?persist=0` ao endereço de uma página e nada é guardado.",
+          "O que você escreve em uma caixa “Com suas palavras” fica na tela e nunca é salvo. Um código de conclusão não traz nenhum nome, só o que você fez, e vai apenas para onde você o mostrar. “Salvar o progresso em um arquivo” grava um arquivo no seu dispositivo e em nenhum outro lugar.",
+        ] },
+        { h: "Hospedagem", p: [
+          "O site é hospedado pela Cloudflare. Como qualquer serviço de hospedagem, a Cloudflare recebe seu endereço IP e o endereço da página que você pede, para entregá-la e barrar ataques. Nós não guardamos registros próprios. A Cloudflare, Inc. tem sede nos Estados Unidos e é certificada no Quadro de Privacidade de Dados UE-EUA.",
+        ] },
+        { h: "Links para outros sites", p: [
+          "As fontes numeradas de cada página levam a revistas científicas, bancos de dados e outros sites, que abrem sob suas próprias políticas de privacidade. Seu navegador não envia a eles a página de origem: eles não ficam sabendo de qual página você veio.",
+        ] },
+        { h: "Seus direitos", p: [
+          "Pelo RGPD, o regulamento europeu de proteção de dados, entregar o site com segurança é nosso interesse legítimo (art. 6(1)(f)). Você pode perguntar quais dados sobre você existem, pedir que sejam corrigidos ou apagados e reclamar junto a uma autoridade de proteção de dados.",
+        ] },
+        { h: "Responsável", p: [
+          "Diego Penilla, Berlim (endereço postal no [aviso legal](@impressum)). Perguntas e pedidos: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
+        ] },
+      ],
+    },
+    licenses: {
+      title: "Licenças e créditos",
+      description: "De onde vêm as estruturas, os dados, as fontes tipográficas e o software do Zoomarium, e sob quais licenças são compartilhados.",
+      intro: "O Zoomarium é feito com dados científicos abertos e software de código aberto. Esta página dá o crédito a eles e diz sob quais condições são usados.",
+      sections: [
+        { h: "Estruturas", p: [
+          "Cada modelo 3D e cada desenho é construído a partir de coordenadas atômicas do [Protein Data Bank](https://www.wwpdb.org), o arquivo mantido pelo wwPDB e servido pelo [RCSB PDB](https://www.rcsb.org). Os dados do PDB são livres de qualquer restrição de direitos autorais ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br)). Cada página nomeia sua estrutura como fonte 1, com o artigo que a descreveu e seu DOI. As {structures} estruturas estão listadas em [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Dados e números", p: [
+          "Cada número e cada afirmação de uma página cita sua fonte publicada na lista numerada no fim dessa página: artigos científicos, obras de referência como BioNumbers e NCBI Bookshelf, e sites oficiais. Citamos os números com a fonte em vez de copiar textos, e cada fonte mantém seus próprios termos.",
+        ] },
+        { h: "Fontes tipográficas", p: [
+          "EB Garamond (The EB Garamond Project Authors), Inter (The Inter Project Authors) e Caveat (The Caveat Project Authors), sob a [SIL Open Font License 1.1](https://openfontlicense.org), servidas por este site por meio dos pacotes do Fontsource.",
+        ] },
+        { h: "Realidade virtual", p: [
+          "Os modelos de controles e mãos para RV vêm do WebXR Input Profiles (`@webxr-input-profiles/assets`, © Amazon), licença MIT.",
+        ] },
+        { h: "Software", p: [
+          "React, three.js, React Three Fiber, drei, @react-three/xr, zustand, zod e os pacotes dos quais dependem: {packages} pacotes de código aberto no total. [Todos os avisos de copyright e textos de licença](/licenses.txt) estão em licenses.txt (em inglês).",
+        ] },
+      ],
+      trademarks: "Marcas",
+    },
+    impressum: {
+      title: "Aviso legal (Impressum)",
+      intro: "Quem mantém este site, como exige a lei alemã.",
+      provider: "Responsável pelo site (§ 18, inciso 1, MStV)",
+      responsible: "Responsável pelo conteúdo (§ 18, inciso 2, MStV)",
+      contact: "Contato",
+      binding: "A versão em alemão deste aviso é a juridicamente vinculante.",
+    },
+  },
+
+  fr: {
+    back: "Retour à l’atlas",
+    language: "Langue",
+    privacy: {
+      title: "Confidentialité",
+      description: "Ce que Zoomarium conserve et ce qu’il ne conserve pas : ni compte, ni cookie, ni pistage. Votre progression reste dans votre propre navigateur.",
+      intro: "Zoomarium est un atlas gratuit des structures du vivant, fait pour tous les âges, enfants compris. Il est conçu pour qu’il n’y ait rien à collecter sur vous.",
+      sections: [
+        { h: "En bref", p: [
+          "Ni compte, ni publicité, ni outil d’analyse, ni cookie. Rien de ce que vous faites ici n’est suivi, profilé ou vendu.",
+          "Chaque page, chaque image et chaque modèle 3D vient de ce site lui-même. Pendant que vous utilisez Zoomarium, votre navigateur ne contacte aucune autre entreprise ni aucun autre site, et la politique de sécurité du site (sa Content-Security-Policy) lui demande de refuser tout le reste.",
+        ] },
+        { h: "Ce qui reste sur votre appareil", p: [
+          "Votre progression (les parties trouvées, vos réponses, vos cartes de révision, une seconde langue pour les noms des parties et l’endroit où vous vous êtes arrêté) est conservée dans le stockage local de votre propre navigateur, sous le nom `codex:v2`. Si cet enregistrement venait à être endommagé, une copie est gardée à côté sous le nom `codex:v2:corrupt`, pour que rien ne soit perdu. Il ne quitte jamais votre appareil, et effacer les données de ce site dans votre navigateur le supprime.",
+          "Ajoutez `?persist=0` à l’adresse d’une page et rien n’est conservé.",
+          "Ce que vous écrivez dans une case « Avec vos mots » reste à l’écran et n’est jamais enregistré. Un code de fin ne contient aucun nom, seulement ce que vous avez fait, et ne va que là où vous le montrez. « Enregistrer la progression dans un fichier » écrit un fichier sur votre appareil, et nulle part ailleurs.",
+        ] },
+        { h: "Hébergement", p: [
+          "Le site est hébergé par Cloudflare. Comme tout hébergeur, Cloudflare reçoit votre adresse IP et l’adresse de la page demandée, pour la livrer et bloquer les attaques. Nous ne conservons aucun journal de notre côté. Cloudflare, Inc. est établie aux États-Unis et certifiée au titre du cadre de protection des données UE-États-Unis.",
+        ] },
+        { h: "Liens vers d’autres sites", p: [
+          "Les sources numérotées de chaque page renvoient à des revues, des bases de données et d’autres sites, qui s’ouvrent sous leur propre politique de confidentialité. Votre navigateur ne leur transmet pas la page d’origine : ils ne savent pas de quelle page vous venez.",
+        ] },
+        { h: "Vos droits", p: [
+          "Au titre du RGPD, la mise à disposition sécurisée du site relève de notre intérêt légitime (art. 6, paragraphe 1, point f). Vous pouvez demander quelles données vous concernant existent, les faire rectifier ou effacer, et introduire une réclamation auprès d’une autorité de protection des données (en France, la CNIL).",
+        ] },
+        { h: "Responsable", p: [
+          "Diego Penilla, Berlin (adresse postale dans les [mentions légales](@impressum)). Questions et demandes : [hello@zoomarium.com](mailto:hello@zoomarium.com).",
+        ] },
+      ],
+    },
+    licenses: {
+      title: "Licences et crédits",
+      description: "D’où viennent les structures, les données, les polices et les logiciels de Zoomarium, et sous quelles licences ils sont partagés.",
+      intro: "Zoomarium est fait de données scientifiques ouvertes et de logiciels libres. Cette page les crédite et indique leurs conditions.",
+      sections: [
+        { h: "Structures", p: [
+          "Chaque modèle 3D et chaque dessin est construit à partir des coordonnées atomiques de la [Protein Data Bank](https://www.wwpdb.org), l’archive tenue par le wwPDB et diffusée par [RCSB PDB](https://www.rcsb.org). Les données de la PDB sont libres de toute restriction de droit d’auteur ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)). Chaque page nomme sa structure en source 1, avec l’article qui l’a décrite et son DOI. Les {structures} structures sont listées dans [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Données et chiffres", p: [
+          "Chaque chiffre et chaque affirmation d’une page cite sa source publiée dans la liste numérotée en bas de cette page : articles de recherche, ouvrages de référence comme BioNumbers et le NCBI Bookshelf, et sites officiels. Nous citons les chiffres avec leur source plutôt que de copier des textes, et chaque source garde ses propres conditions.",
+        ] },
+        { h: "Polices", p: [
+          "EB Garamond (The EB Garamond Project Authors), Inter (The Inter Project Authors) et Caveat (The Caveat Project Authors), sous [SIL Open Font License 1.1](https://openfontlicense.org), servies par ce site grâce aux paquets Fontsource.",
+        ] },
+        { h: "Réalité virtuelle", p: [
+          "Les modèles de manettes et de mains pour la RV viennent de WebXR Input Profiles (`@webxr-input-profiles/assets`, © Amazon), licence MIT.",
+        ] },
+        { h: "Logiciels", p: [
+          "React, three.js, React Three Fiber, drei, @react-three/xr, zustand, zod et les paquets dont ils dépendent : {packages} paquets libres en tout. [Toutes les mentions de droit d’auteur et tous les textes de licence](/licenses.txt) se trouvent dans licenses.txt (en anglais).",
+        ] },
+      ],
+      trademarks: "Marques",
+    },
+    impressum: {
+      title: "Mentions légales (Impressum)",
+      intro: "Qui gère ce site, comme l’exige la loi allemande.",
+      provider: "Prestataire (§ 18, al. 1 MStV)",
+      responsible: "Responsable du contenu (§ 18, al. 2 MStV)",
+      contact: "Contact",
+      binding: "La version allemande de ces mentions fait foi.",
+    },
+  },
+
+  de: {
+    back: "Zurück zum Atlas",
+    language: "Sprache",
+    privacy: {
+      title: "Datenschutz",
+      description: "Was Zoomarium speichert und was nicht: keine Konten, keine Cookies, kein Tracking. Dein Fortschritt bleibt in deinem eigenen Browser.",
+      intro: "Zoomarium ist ein kostenloser Atlas der Strukturen des Lebens, gemacht für jedes Alter, auch für Kinder. Er ist so gebaut, dass es über dich nichts zu sammeln gibt.",
+      sections: [
+        { h: "Kurz gesagt", p: [
+          "Keine Konten, keine Werbung, keine Analyse-Tools und keine Cookies. Nichts, was du hier tust, wird verfolgt, ausgewertet oder verkauft.",
+          "Jede Seite, jedes Bild und jedes 3D-Modell kommt von dieser Website selbst. Während du Zoomarium nutzt, kontaktiert dein Browser kein anderes Unternehmen und keine andere Website, und die Sicherheitsrichtlinie der Website (ihre Content-Security-Policy) weist den Browser an, alles andere abzulehnen.",
+        ] },
+        { h: "Was auf deinem Gerät bleibt", p: [
+          "Dein Fortschritt (die Teile, die du gefunden hast, deine Antworten, deine Lernkarten, eine zweite Sprache für die Namen der Teile und wo du aufgehört hast) liegt im lokalen Speicher deines eigenen Browsers, unter dem Namen `codex:v2`. Falls dieser Eintrag je beschädigt wird, bleibt daneben eine Kopie als `codex:v2:corrupt`, damit nichts verloren geht. Er verlässt dein Gerät nie; wenn du die Daten dieser Website im Browser löschst, ist er weg.",
+          "Häng `?persist=0` an die Adresse einer Seite, und es wird gar nichts gespeichert.",
+          "Was du in ein Feld „In deinen Worten“ schreibst, bleibt auf dem Bildschirm und wird nie gespeichert. Ein Abschlusscode enthält keinen Namen, nur was du getan hast, und geht nur dorthin, wo du ihn zeigst. „Fortschritt in einer Datei speichern“ schreibt eine Datei auf dein Gerät und nirgendwo sonst hin.",
+        ] },
+        { h: "Hosting", p: [
+          "Die Website wird von Cloudflare gehostet. Wie jeder Webhoster erhält Cloudflare deine IP-Adresse und die Adresse der angefragten Seite, um sie auszuliefern und Angriffe abzuwehren. Wir selbst speichern keine Logs. Cloudflare, Inc. hat ihren Sitz in den USA und ist nach dem EU-US-Datenschutzrahmen (Data Privacy Framework) zertifiziert.",
+        ] },
+        { h: "Links zu anderen Websites", p: [
+          "Die nummerierten Quellen jeder Seite führen zu Fachzeitschriften, Datenbanken und anderen Websites, die mit ihren eigenen Datenschutzerklärungen öffnen. Dein Browser sendet ihnen keinen Referrer: Sie erfahren nicht, von welcher Seite du kommst.",
+        ] },
+        { h: "Deine Rechte", p: [
+          "Nach der DSGVO ist die sichere Bereitstellung der Website unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f). Du kannst erfragen, welche Daten über dich vorliegen, sie berichtigen oder löschen lassen und dich bei einer Datenschutzaufsichtsbehörde beschweren.",
+        ] },
+        { h: "Verantwortlich", p: [
+          "Diego Penilla, Berlin (Postanschrift im [Impressum](@impressum)). Fragen und Anliegen: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
+        ] },
+      ],
+    },
+    licenses: {
+      title: "Lizenzen und Credits",
+      description: "Woher die Strukturen, Daten, Schriften und die Software von Zoomarium stammen und unter welchen Lizenzen sie geteilt werden.",
+      intro: "Zoomarium ist aus offenen Forschungsdaten und Open-Source-Software gebaut. Diese Seite nennt sie und ihre Bedingungen.",
+      sections: [
+        { h: "Strukturen", p: [
+          "Jedes 3D-Modell und jede Zeichnung ist nach Atomkoordinaten aus der [Protein Data Bank](https://www.wwpdb.org) gebaut, dem Archiv, das die wwPDB pflegt und [RCSB PDB](https://www.rcsb.org) bereitstellt. PDB-Daten sind frei von allen urheberrechtlichen Einschränkungen ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de)). Jede Seite nennt ihre Struktur als Quelle 1, mit dem Fachartikel, der sie beschrieben hat, und seiner DOI. Alle {structures} Strukturen stehen in [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Fakten und Zahlen", p: [
+          "Jede Zahl und jede Aussage auf einer Seite nennt ihre veröffentlichte Quelle in der nummerierten Liste unten auf dieser Seite: Fachartikel, Nachschlagewerke wie BioNumbers und das NCBI Bookshelf sowie offizielle Websites. Wir zitieren Zahlen mit ihrer Quelle, statt Texte zu kopieren, und jede Quelle behält ihre eigenen Bedingungen.",
+        ] },
+        { h: "Schriften", p: [
+          "EB Garamond (The EB Garamond Project Authors), Inter (The Inter Project Authors) und Caveat (The Caveat Project Authors), unter der [SIL Open Font License 1.1](https://openfontlicense.org), ausgeliefert von dieser Website über die Fontsource-Pakete.",
+        ] },
+        { h: "Virtuelle Realität", p: [
+          "Die Controller- und Handmodelle für VR stammen aus WebXR Input Profiles (`@webxr-input-profiles/assets`, © Amazon), MIT-Lizenz.",
+        ] },
+        { h: "Software", p: [
+          "React, three.js, React Three Fiber, drei, @react-three/xr, zustand, zod und die Pakete, auf denen sie aufbauen: insgesamt {packages} Open-Source-Pakete. [Alle Urheberrechtshinweise und Lizenztexte](/licenses.txt) stehen in licenses.txt (auf Englisch).",
+        ] },
+      ],
+      trademarks: "Marken",
+    },
+    impressum: {
+      title: "Impressum",
+      intro: "Angaben zum Anbieter dieser Website.",
+      provider: "Angaben gemäß § 18 Abs. 1 MStV",
+      responsible: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+      contact: "Kontakt",
+      binding: "",
+    },
+  },
+};

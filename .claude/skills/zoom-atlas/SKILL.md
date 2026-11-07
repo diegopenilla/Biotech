@@ -28,6 +28,7 @@ Read these before changing things:
   - No accounts in the free app, no personal data, no cookies.
   - **Zero requests to any other origin.** `app/public/_headers` sets a CSP, and `app/e2e/privacy.spec.ts` checks the production build. Never add analytics, CDNs, web fonts from Google, or third-party embeds.
   - Progress lives only in `localStorage` key `codex:v2`.
+  - The privacy notice (`app/site/words.mjs`, served at `/privacy` in every language) says exactly this; anything new the app stores or contacts must be written there, in all five languages, before it ships.
 - **Languages:** English is the source; es, pt-BR, fr and de are live. **Claude translates and reviews** (`i18n review --by claude`); there are no human reviewers. Check science terms against published sources in each language and keep to `content/glossary.yaml`.
 - **Differentiation:** notebook loop (predict → observe → collect → review), bilingual mode, curriculum alignment (AP Bio and NGSS, with the trademark note in Contents; no textbook names, Campbell was dropped 2026-11-04), citations everywhere. **No AI chat tutor.**
 - **Content honesty:**
@@ -106,7 +107,8 @@ The app's URL flags:
   - It also sweeps `?lang=xx` for text outside ⟦⟧ or ⦃⦄. Provenance quoted as published carries `translate="no" lang="en"`.
   - Every catalog in `app/src/i18n/catalogs/*.json` must have every key of `en.json`, with the same placeholders.
 - **Labels must fit.** Leader labels stay inside the canvas, don't overlap and don't cross (tested in en, xx, de; 1440 and 390 px).
-- **Privacy** (`privacy.spec.ts`, prod build): no request to another origin, no CSP violation, no cookies, only `codex:v2` in localStorage.
+- **Privacy** (`privacy.spec.ts`, prod build): no request to another origin, no CSP violation, no cookies, only `codex:v2` in localStorage. It also loads the static pages (privacy, licences, Impressum) in every language.
+- **The site checks** (`scripts/check-site.mjs`, the last step of `npm run build`): head tags and icons, the static pages in every language with no inline script, and `sitemap.xml` listing exactly the home page and every ready entry (`?entry=<id>&lang=<lang>`) plus the indexable pages. A language made live needs its words in `app/site/words.mjs` or the build stops. See [reference/app.md](reference/app.md#site-pages-appsite).
 - **Translations.**
   - A translated unit needs a line in `content/i18n/<lang>/lock.yaml` (`i18n sync`).
   - Its `{live-word}` ids must match the English, and every option of a question must be translated.
