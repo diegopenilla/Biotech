@@ -10,7 +10,11 @@
     "directory": "./dist"
   },
   "workers_dev": true,
-  "preview_urls": true
-  // Once zoomarium.com shows up under Domains in the Cloudflare dashboard, add:
-  // "routes": [{ "pattern": "zoomarium.com", "custom_domain": true }]
+  "preview_urls": true,
+  // zoomarium.com, and www (a dashboard Redirect Rule sends it to the bare domain with a 301).
+  // Listed here so every deploy keeps both attached.
+  "routes": [
+    { "pattern": "zoomarium.com", "custom_domain": true },
+    { "pattern": "www.zoomarium.com", "custom_domain": true }
+  ]
 }

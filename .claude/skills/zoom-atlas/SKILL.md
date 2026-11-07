@@ -6,12 +6,12 @@ description: How the Biology Zoom Atlas repo works and the rules for changing it
 # Biology Zoom Atlas
 
 A free, multilingual, web-first (WebXR-ready) atlas of biology structures for students aged about 10 through college.
-- Its name is **Zoomarium** (domain zoomarium.com, not yet connected), with "Biology Zoom Atlas" as the line under it (`app.name`, `home.tagline`).
+- Its name is **Zoomarium** (https://zoomarium.com), with "Biology Zoom Atlas" as the line under it (`app.name`, `home.tagline`).
 - The bare address is the home page: what the atlas is, a way in, and a cabinet of every ready specimen drawn to one scale ([reference/app.md](reference/app.md#home-page-codexhometsx-codexhomelayoutts)).
 - Each structure is a **Codex Entry**, a naturalist's-notebook page: a ledger (text) on the left and a living 3D specimen on the right.
 - The 3D models are built from real PDB atomic coordinates.
 - Every number on a page cites its source.
-- Live site: https://biotech.jdchipox.workers.dev, zoomarium.com once the domain is bought (a Cloudflare Worker serving static files; a merge to `main` deploys it once the tests pass).
+- Live site: https://zoomarium.com (also https://biotech.jdchipox.workers.dev; a Cloudflare Worker serving static files; a merge to `main` deploys it once the tests pass).
 
 Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
@@ -122,7 +122,7 @@ The app's URL flags:
   - an i18n status table goes to the job summary.
 - **Until the switch:** Cloudflare's own Workers Builds still deploys every push to `main`. Once the secrets exist and the workflow has published once, the owner disconnects it in the dashboard (Workers & Pages → biotech → Settings → Build).
 - **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
-- **The Worker** is `biotech` (`app/wrangler.jsonc`, static assets from `dist/`, `preview_urls` on). It keeps that name; the public address will be **zoomarium.com** (the `routes` line in `wrangler.jsonc` is commented until the domain is in the account). `www.` → root is a Redirect Rule in the dashboard. Email: `hello@zoomarium.com` (Cloudflare Email Routing). The README's "Production" section has the whole table.
+- **The Worker** is `biotech` (`app/wrangler.jsonc`, static assets from `dist/`, `preview_urls` on). It keeps that name; the public address is **zoomarium.com** (custom domains `zoomarium.com` and `www.zoomarium.com`, both in `routes` in `wrangler.jsonc` so every deploy keeps them). `www.` → root is a 301 Redirect Rule in the dashboard (keeps the query string). Email: `hello@zoomarium.com` (Cloudflare Email Routing, forwarded to the owner). The README's "Production" section has the whole table.
 - **Cloudflare CLI:** wrangler is logged in on the owner's Mac (OAuth, account jdchipox@gmail.com). From `app/` you can run:
   - `npx wrangler deployments list` (history);
   - `npx wrangler rollback` (undo a bad deploy);
