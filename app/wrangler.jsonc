@@ -1,10 +1,16 @@
-// Cloudflare deploy: a static-assets Worker serving the built app (dist/).
-// Workers Builds runs `npm run build` then `npx wrangler deploy` from this folder.
+// The site on Cloudflare: a static-assets Worker serving the built app (dist/). No server code.
+// Published by .github/workflows/ci.yml once the tests pass: main → production, every pull request →
+// its own preview URL (pr-<number>-biotech.<account>.workers.dev). The Worker keeps its first name,
+// `biotech`; visitors see the domain.
 // public/_headers (copied into dist/) sets the Content-Security-Policy and caching.
 {
   "name": "biotech",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "workers_dev": true,
+  "preview_urls": true
+  // Once zoomarium.com shows up under Domains in the Cloudflare dashboard, add:
+  // "routes": [{ "pattern": "zoomarium.com", "custom_domain": true }]
 }
