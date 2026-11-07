@@ -73,6 +73,14 @@ export function curriculumGroups(index: CodexIndex, framework: string): EntryGro
   return [...tagged, ...(untagged.length ? [{ id: "untagged", title: null, entries: untagged }] : [])];
 }
 
+/** Every entry once, in reading order (an entry two chapters list counts at the first). */
+export function readingOrder(index: CodexIndex): IndexEntry[] {
+  const seen = new Set<string>();
+  return chapterGroups(index)
+    .flatMap((g) => g.entries)
+    .filter((e) => !seen.has(e.id) && seen.add(e.id));
+}
+
 /** The chapter an entry belongs to (the first, if several list it). */
 export function chapterOf(index: CodexIndex, id: string): CodexIndex["chapters"][number] | undefined {
   return index.chapters.find((c) => c.entries.includes(id));
@@ -83,10 +91,7 @@ export function chapterOf(index: CodexIndex, id: string): CodexIndex["chapters"]
  * At a chapter's end, "next" carries on into the following chapter, as a book does.
  */
 export function neighbours(index: CodexIndex, id: string): { prev?: IndexEntry; next?: IndexEntry } {
-  const seen = new Set<string>();
-  const order = chapterGroups(index)
-    .flatMap((g) => g.entries)
-    .filter((e) => !seen.has(e.id) && seen.add(e.id));
+  const order = readingOrder(index);
   const at = order.findIndex((e) => e.id === id);
   if (at < 0) return {};
   const ready = (e: IndexEntry) => e.status === "available";

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
+import { Home } from "./codex/Home";
 import { neighbours } from "./codex/nav";
 import { turnDirection, turnPage } from "./codex/pageTurn";
 import { TeacherSlips } from "./codex/TeacherSlips";
@@ -9,7 +10,8 @@ import { loadEntry, loadIndex } from "./content/load";
 import { currentLang, initI18n, t } from "./i18n";
 import { negotiate } from "./i18n/negotiate";
 import { createCodexStore, type CodexStore, type Look } from "./state/codex";
-import { entryHref, params, readParams, type Params } from "./state/params";
+import { entryHref, homeHref, params, readParams, type Params } from "./state/params";
+import { readProgress } from "./state/progress";
 import { parseHash, syncHash, type HashState } from "./state/urlHash";
 import { preloadMolecule } from "./useMolecule";
 
@@ -53,8 +55,8 @@ const openable = (index: CodexIndex) =>
   index.entries.filter((e) => params.draft || e.status === "available").map((e) => e.id);
 
 /**
- * Boot: read the codex index, pick the entry (query > hash > first available),
- * restore the shared view from the hash, and render the page. Nothing here knows
+ * Boot: read the codex index, pick the entry (query > hash), restore the shared view from
+ * the hash, and render its page; with no entry asked for, the home page. Nothing here knows
  * which molecule it is showing: every entry is data under public/codex and public/packs.
  */
 async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
@@ -71,10 +73,15 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   const hash = parseHash();
   const available = index.entries.filter((e) => e.status === "available").map((e) => e.id);
   const requested = params.entry ?? hash.entry;
-  const entryId = requested && openable(index).includes(requested) ? requested : available[0];
-  const entry = await loadEntry(entryId, lang);
+  const found = requested && openable(index).includes(requested) ? requested : null;
+  // The bare address is the home page (the bare specimen and the journal review still open an entry).
+  if (!found && params.ui && !params.review) {
+    document.title = t("home.title");
+    return { index };
+  }
+  const entry = await loadEntry(found ?? available[0], lang);
   document.title = t("app.title", { title: entry.title });
-  return { store: openStore(index, entry, hash, params) };
+  return { index, store: openStore(index, entry, hash, params) };
 }
 
 /** An entry's page, its second-language page and its specimen, fetched once per session. */
@@ -100,31 +107,36 @@ function fetchPage(index: CodexIndex, id: string, second: string | undefined) {
 }
 
 /**
- * Links to other entries (previous/next, Contents, related entries) and the browser's back and
- * forward open the entry in place: its page and specimen load while the old page stays up, then
- * the leaf turns (codex/pageTurn.ts). A link that changes anything else (the language) reloads.
- * The pages before and after are fetched once this one is drawn, and any entry link as soon as
- * the pointer or focus reaches it, so a turn rarely waits for the network.
+ * Links to other entries (previous/next, Contents, related entries, the home page's specimens),
+ * links home (the wordmark) and the browser's back and forward open the page in place: an
+ * entry's page and specimen load while the old page stays up, then the leaf turns
+ * (codex/pageTurn.ts); home turns back. A link that changes anything else (the language)
+ * reloads. The pages before and after are fetched once this one is drawn, and any entry link
+ * once the pointer rests on it or focus reaches it, so a turn rarely waits for the network.
  */
-function useEntryTurns(store: CodexStore | undefined, show: (next: CodexStore) => void) {
+function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefined, show: (next: CodexStore | null) => void) {
   const seq = useRef(0);
   useEffect(() => {
-    if (!store || !params.ui) return;
+    if (!index || !params.ui || params.teacher) return;
+    const here = () => store?.getState().entry.id ?? null;
+    const second = () => (store?.getState().progress ?? readProgress(params.persist)).settings.second;
     const prefetch = (id: string) => {
-      const { index, progress } = store.getState();
-      if (openable(index).includes(id)) fetchPage(index, id, progress.settings.second).catch(() => undefined);
+      if (openable(index).includes(id)) fetchPage(index, id, second()).catch(() => undefined);
+    };
+    const closeDialogs = () => {
+      for (const d of document.querySelectorAll("dialog[open]")) (d as HTMLDialogElement).close();
     };
     const open = async (id: string, push: string | null) => {
       const token = ++seq.current;
-      const { index, entry: from, look, progress } = store.getState();
+      const from = store?.getState();
       try {
-        const { entry, alt } = await fetchPage(index, id, progress.settings.second);
+        const { entry, alt } = await fetchPage(index, id, second());
         if (token !== seq.current) return; // another page was asked for meanwhile
-        const next = openStore(index, entry, push === null ? parseHash() : {}, {}, look);
+        const next = openStore(index, entry, push === null ? parseHash() : {}, {}, from?.look);
         if (alt) next.setState({ alt });
-        for (const d of document.querySelectorAll("dialog[open]")) (d as HTMLDialogElement).close();
+        closeDialogs();
         const pager = document.activeElement?.closest(".pager-link")?.getAttribute("data-action");
-        await turnPage(turnDirection(index, from.id, id), () => {
+        await turnPage(from ? turnDirection(index, from.entry.id, id) : "next", () => {
           if (push !== null) history.pushState(null, "", push);
           flushSync(() => show(next));
           document.title = t("app.title", { title: entry.title });
@@ -139,56 +151,87 @@ function useEntryTurns(store: CodexStore | undefined, show: (next: CodexStore) =
         else window.location.reload();
       }
     };
+    const goHome = (push: string | null) => {
+      ++seq.current;
+      closeDialogs();
+      void turnPage("prev", () => {
+        if (push !== null) history.pushState(null, "", push);
+        flushSync(() => show(null));
+        document.title = t("home.title");
+      });
+    };
 
-    /** The entry an in-place link leads to, or null for any other link. */
-    const entryLink = (target: EventTarget | null): { id: string; href: string } | null => {
+    /** Where an in-place link leads (an entry, or home when `id` is null), or null for any other link. */
+    const pageLink = (target: EventTarget | null): { id: string | null; href: string } | null => {
       const a = target instanceof Element ? target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
       const url = new URL(a.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return null;
       const id = url.searchParams.get("entry");
-      if (url.origin !== location.origin || url.pathname !== location.pathname || !id) return null;
-      if (url.search !== entryHref(id) || !openable(store.getState().index).includes(id)) return null;
-      return { id, href: url.pathname + url.search + url.hash };
+      const href = url.pathname + url.search + url.hash;
+      if (!id) return url.search === new URL(homeHref(), location.href).search ? { id: null, href } : null;
+      if (url.search !== entryHref(id) || !openable(index).includes(id)) return null;
+      return { id, href };
     };
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = entryLink(e.target);
+      const link = pageLink(e.target);
       if (!link) return;
       e.preventDefault();
-      if (link.id !== store.getState().entry.id) void open(link.id, link.href);
+      if (link.id === null) {
+        if (here() !== null) goHome(link.href);
+      } else if (link.id !== here()) void open(link.id, link.href);
     };
-    const onIntent = (e: Event) => {
-      const link = entryLink(e.target);
-      if (link && link.id !== store.getState().entry.id) prefetch(link.id);
+    // A pointer only passing over a link (sweeping across the home page's cabinet) fetches nothing.
+    let resting = 0;
+    const onPointer = (e: Event) => {
+      window.clearTimeout(resting);
+      const link = pageLink(e.target);
+      if (!link?.id || link.id === here()) return;
+      const id = link.id;
+      resting = window.setTimeout(() => prefetch(id), 150);
+    };
+    const onFocus = (e: Event) => {
+      const link = pageLink(e.target);
+      if (link?.id && link.id !== here()) prefetch(link.id);
     };
     const onPop = () => {
       const id = readParams().entry ?? parseHash().entry;
-      if (id && id !== store.getState().entry.id && openable(store.getState().index).includes(id)) void open(id, null);
+      if (!id) {
+        if (here() !== null) goHome(null);
+      } else if (id !== here() && openable(index).includes(id)) void open(id, null);
     };
-    // Once this page is drawn and the browser is idle, fetch the pages on either side.
+    // Once this page is drawn and the browser is idle, fetch the pages it leads to next.
     let idle = 0;
     const waitDrawn = window.setInterval(() => {
       if (document.body.dataset.ready !== "1") return;
       window.clearInterval(waitDrawn);
       const later = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 200));
       idle = later(() => {
-        const { prev, next } = neighbours(store.getState().index, store.getState().entry.id);
+        const id = here();
+        if (id === null) {
+          const start = document.querySelector<HTMLElement>(".home-start")?.dataset.entry;
+          if (start) prefetch(start);
+          return;
+        }
+        const { prev, next } = neighbours(index, id);
         for (const e of [next, prev]) if (e) prefetch(e.id);
       });
     }, 250);
     document.addEventListener("click", onClick);
-    document.addEventListener("pointerover", onIntent);
-    document.addEventListener("focusin", onIntent);
+    document.addEventListener("pointerover", onPointer);
+    document.addEventListener("focusin", onFocus);
     window.addEventListener("popstate", onPop);
     return () => {
       window.clearInterval(waitDrawn);
+      window.clearTimeout(resting);
       (window.cancelIdleCallback ?? window.clearTimeout)(idle);
       document.removeEventListener("click", onClick);
-      document.removeEventListener("pointerover", onIntent);
-      document.removeEventListener("focusin", onIntent);
+      document.removeEventListener("pointerover", onPointer);
+      document.removeEventListener("focusin", onFocus);
       window.removeEventListener("popstate", onPop);
     };
-  }, [store, show]);
+  }, [index, store, show]);
 }
 
 export function App() {
@@ -200,13 +243,14 @@ export function App() {
   }, []);
   const store = state.store;
   useEffect(() => {
-    if (!store) return;
     (window.__atlas ??= {}).store = store;
-    if (params.ui) return syncHash(store);
+    if (store && params.ui) return syncHash(store);
   }, [store]);
-  useEntryTurns(store, useCallback((next: CodexStore) => setState({ store: next }), []));
+  const show = useCallback((next: CodexStore | null) => setState((s) => ({ index: s.index, store: next ?? undefined })), []);
+  useEntryTurns(state.index, store, show);
   if (state.error) return <div className="error">{t("app.error", { error: state.error })}</div>;
-  if (state.index && !state.store) return <TeacherSlips index={state.index} />;
+  if (state.index && params.teacher) return <TeacherSlips index={state.index} />;
+  if (state.index && !store) return <Home index={state.index} />;
   if (!store) return <div className="loading">{t("app.loading")}</div>;
   // Keyed by entry: another entry is a fresh page (its own specimen, scroll and sheet).
   const id = store.getState().entry.id;

@@ -103,6 +103,7 @@ a {
 }
 
 .wordmark {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2849,6 +2850,414 @@ a.entry-card:hover {
   padding-inline-start: 18px;
 }
 
+/* ---- home: what the atlas is, a way in, and the cabinet of specimens (codex/Home.tsx) ---- */
+
+.home {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--grain), var(--paper);
+}
+
+/* The same frame as an entry's spread (a running head over a 40% page and the rest), so the
+   leaf that turns between home and an entry keeps its shape. */
+.home-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 8px 14px 8px 20px;
+}
+
+.wordmark-tag {
+  margin-inline-start: 4px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--rule);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.home-top-gap {
+  flex: 1;
+}
+
+.home-main {
+  display: grid;
+  grid-template-columns: minmax(340px, 40%) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.home-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px clamp(24px, 4vw, 64px) 8vh;
+}
+
+.home-copy > * {
+  max-width: 470px;
+}
+
+.home-eyebrow {
+  margin: 0 0 14px;
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.home-headline {
+  margin: 0 0 18px;
+  font: 500 clamp(36px, 4.1vw, 54px) / 1.03 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.home-lede {
+  margin: 0 0 28px;
+  font: 400 20px/1.42 var(--serif);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.home-way-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.home-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px 13px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 15px/1.2 var(--sans);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.home-start:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(43, 33, 24, 0.55);
+}
+
+.home-start .icon {
+  transition: transform 0.2s;
+}
+
+.home-start:hover .icon {
+  transform: translateX(3px);
+}
+
+.home-or {
+  font: 500 22px/1.1 var(--hand);
+  color: var(--ink-2);
+}
+
+.home-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font: 500 21px/1.2 var(--hand);
+  color: var(--ink-2);
+}
+
+.home-steps li {
+  counter-increment: step;
+}
+
+.home-steps li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-inline-end: 7px;
+  border: 1.2px solid var(--sanguine);
+  border-radius: 50%;
+  font: 600 11px var(--sans);
+  color: var(--sanguine);
+  vertical-align: 3px;
+}
+
+.home-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px clamp(20px, 3vw, 44px) 18px 8px;
+}
+
+.home-arrange {
+  position: relative;
+  z-index: 6;
+  align-self: flex-end;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+/* The cabinet: specimens placed absolutely, at one true scale (codex/homeLayout.ts). */
+.cab {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+}
+
+.cab-spec {
+  position: absolute;
+  display: block;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  translate: calc(var(--mx, 0) * var(--depth) * -16px) calc(var(--my, 0) * var(--depth) * -16px);
+  transition:
+    left 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    top 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    translate 0.3s ease-out;
+}
+
+.cab-spec:focus-visible {
+  outline-offset: 4px;
+}
+
+.cab-arrive,
+.cab-ink {
+  position: absolute;
+  inset: 0;
+}
+
+.cab-arrive {
+  animation: cab-arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1.15) both;
+  animation-delay: var(--arrive, 0s);
+}
+
+.cab-ink {
+  animation: cab-bob 7s ease-in-out infinite;
+  animation-delay: var(--bob, 0s);
+  transition: opacity 0.3s;
+}
+
+/* At rest the drawing fills its place; while it turns, each view sets its own size. */
+.cab-ink img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  transition: filter 0.3s;
+}
+
+.cab-spec:hover,
+.cab-spec:focus-visible,
+.cab-spec.lit {
+  z-index: 4;
+}
+
+.cab-spec:hover img,
+.cab-spec:focus-visible img,
+.cab-spec.lit img {
+  filter: drop-shadow(0 8px 12px rgba(43, 33, 24, 0.28));
+}
+
+.cab:has(.cab-spec:hover, .cab-spec:focus-visible) .cab-spec:not(:hover, :focus-visible) .cab-ink {
+  opacity: 0.42;
+}
+
+.cab-tag {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 5;
+  translate: -50% 6px;
+  padding: 5px 12px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: rgba(250, 245, 236, 0.95);
+  box-shadow: 0 6px 16px -8px rgba(43, 33, 24, 0.35);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    translate 0.25s;
+}
+
+.cab-tag b {
+  display: block;
+  font: 500 23px/1 var(--hand);
+  color: var(--ink);
+}
+
+.cab-tag small {
+  font: 600 10.5px/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.cab-spec:hover .cab-tag,
+.cab-spec:focus-visible .cab-tag,
+.cab-spec.lit .cab-tag {
+  opacity: 1;
+  translate: -50% 10px;
+}
+
+/* Near the cabinet's sides the name lines up with the specimen's edge instead of its middle. */
+.tag-start .cab-tag {
+  left: 0;
+  translate: 0 6px;
+}
+
+.tag-end .cab-tag {
+  left: auto;
+  right: 0;
+  translate: 0 6px;
+}
+
+.tag-start:is(:hover, :focus-visible, .lit) .cab-tag,
+.tag-end:is(:hover, :focus-visible, .lit) .cab-tag {
+  translate: 0 10px;
+}
+
+.cab-shelf {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 0;
+  border-top: 2px solid #b79a73;
+  box-shadow:
+    0 3px 0 #e6d7bd,
+    0 8px 12px -6px rgba(43, 33, 24, 0.3);
+  animation: cab-shelf 0.6s ease-out both;
+}
+
+.cab-unit {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  font: 500 20px/1.1 var(--hand);
+  color: var(--sepia);
+  white-space: nowrap;
+}
+
+.home-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 12px 0 0;
+  font: 500 19px/1.1 var(--hand);
+  color: var(--ink-2);
+}
+
+.home-scale-bar {
+  flex: none;
+  height: 7px;
+  border: 1.5px solid var(--ink-2);
+  border-top: 0;
+}
+
+.home-scale-note::before {
+  content: "·";
+  margin-inline-end: 8px;
+}
+
+@keyframes cab-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.5);
+  }
+}
+
+@keyframes cab-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes cab-shelf {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones: the words first, then the cabinet; the page scrolls. */
+@media (max-width: 900px) {
+  .home-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-copy {
+    padding: 12px 20px 0;
+  }
+
+  .home-field {
+    padding: 20px 20px 32px;
+  }
+
+  .home-headline {
+    font-size: clamp(32px, 8.4vw, 44px);
+  }
+
+  .home-steps {
+    margin-top: 24px;
+  }
+
+  .cab {
+    flex: none;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-top .wordmark-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .wordmark-tag {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-arrive,
+  .cab-ink,
+  .cab-shelf {
+    animation: none;
+  }
+
+  .cab-spec {
+    transition: none;
+  }
+}
+
 /* ---- turning the page (codex/pageTurn.ts) ------------------------------------- */
 
 /*
@@ -2859,15 +3268,18 @@ a.entry-card:hover {
  * Backward is the mirror image. Each half is one swing: the first accelerates and the
  * second decelerates at the same rate, so the leaf never stops at the spine.
  */
-html[data-turn] .topbar {
+html[data-turn] .topbar,
+html[data-turn] .home-top {
   view-transition-name: atlas-head;
 }
 
-html[data-turn] .page-left {
+html[data-turn] .page-left,
+html[data-turn] .home-copy {
   view-transition-name: atlas-left;
 }
 
-html[data-turn] .page-right {
+html[data-turn] .page-right,
+html[data-turn] .home-field {
   view-transition-name: atlas-right;
 }
 

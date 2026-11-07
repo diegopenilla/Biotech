@@ -6,7 +6,7 @@
 1. Negotiate the language: `?lang=`, then `navigator.languages`, then English (`i18n/negotiate.ts`). The compiled languages come from `content/i18n/locales.yaml` at build time as `__LOCALES__`.
 2. `initI18n(lang)`, then set `<html lang dir>`.
 3. Load `codex/<lang>/index.json`.
-4. Pick the entry: `?entry`, then the hash `e=`, then the first available one (`codex.yaml` order).
+4. Pick the entry: `?entry`, then the hash `e=`. With neither (or one not openable), the page is the **home page** (`codex/Home.tsx`); only `?ui=0` and `?review=1` still fall back to the first available entry.
 5. Load `codex/<lang>/<entry>.json` and create the zustand store (`state/codex.ts`).
 6. `?teacher=1` renders `codex/TeacherSlips.tsx` instead.
 
@@ -15,8 +15,17 @@ The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.
 
 **URL state:**
 - The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`, plus `cut=nx,ny,nz,w` (only while a cut is on) and `look=illustration` (only when not shaded). A `?view=` query drops the hash's `cam` and `cut`.
-- Query flags are in `state/params.ts`. `entryHref(id)` keeps the flags, including `lang`.
-- **Turning to another entry** happens in place (`App.tsx useEntryTurns`, `codex/pageTurn.ts`): a click on any link that `entryHref()` would make (previous/next, Contents, related entries), and the browser's back/forward (`popstate`), load the entry JSON, its second-language page and its default pack (`fetchPage`, cached; `preloadMolecule`) while the old page stays up (the pages on either side are prefetched once the page is drawn and idle, and any entry link on hover or focus), then `pushState` and swap in a fresh store (`CodexPage` is keyed by entry, so the specimen remounts). The swap runs inside a same-document view transition that waits for `body[data-ready]` (≤ 150 ms, so a click never feels slow) and turns the spread like a book leaf (codex.css, "turning the page": `html[data-turn=next|prev]` names `.topbar`, `.page-left`, `.page-right`; phones turn the whole page at its left edge; reduced motion fades). The drawing style carries over; back restores the view from that history entry's hash. A link that changes other query flags (the language) still reloads.
+- Query flags are in `state/params.ts`. `entryHref(id)` keeps the flags, including `lang`; `homeHref()` keeps them but drops the entry and its view.
+- **Turning to another entry** happens in place (`App.tsx useEntryTurns`, `codex/pageTurn.ts`): a click on any link that `entryHref()` would make (previous/next, Contents, related entries, the home page's specimens and its way in), and the browser's back/forward (`popstate`), load the entry JSON, its second-language page and its default pack (`fetchPage`, cached; `preloadMolecule`) while the old page stays up (the pages on either side are prefetched once the page is drawn and idle, and any entry link on hover or focus), then `pushState` and swap in a fresh store (`CodexPage` is keyed by entry, so the specimen remounts). The swap runs inside a same-document view transition that waits for `body[data-ready]` (≤ 150 ms, so a click never feels slow) and turns the spread like a book leaf (codex.css, "turning the page": `html[data-turn=next|prev]` names `.topbar`, `.page-left`, `.page-right`; phones turn the whole page at its left edge; reduced motion fades). The drawing style carries over; back restores the view from that history entry's hash. A link that changes other query flags (the language) still reloads. **Home** works the same way: a link `homeHref()` would make (the top bar's wordmark) or back to an address without an entry turns back (`prev`) to the home page; there the leaf names are `.home-top`, `.home-copy`, `.home-field`. Entry links prefetch on focus at once but on hover only after the pointer rests 150 ms, so sweeping across the home cabinet fetches nothing.
+
+## Home page (`codex/Home.tsx`, `codex/homeLayout.ts`)
+
+At the bare address. Left (`.home-copy`): eyebrow, headline, lede, the way in (`.home-start`: "Carry on with …" for `progress.last` if it is available, otherwise the first ready entry in reading order, `nav.ts readingOrder()`), then the three steps. Top: wordmark (`app.name` "Zoomarium", `home.tagline`) and `LanguageControl` (the language menu without a store; the second language is committed to progress directly). Right (`.home-field`): **the cabinet**:
+- Every ready entry with a `thumbnail` (its side-view ink SVG) as a link (`.cab-spec[data-entry]`, in reading order for the keyboard). The SVGs are fetched once as text: the viewBox gives the drawing's size in ångström, so all are drawn at **one true scale** (`Layout.scale`, px per Å; the scale bar is 100 Å = 10 nm). Nothing about any molecule is hard-coded.
+- Two arrangements (`.home-arrange`, a `.seg` radiogroup, not remembered): **Cloud** (`cloudLayout`: biggest first, each at the free spot nearest the middle on a stretched sunflower spiral; the largest scale that fits wins) and **Shelves** (`shelfLayout`: one shelf per course unit, `.cab-shelf` + `.cab-unit` name, a long unit carried evenly onto more shelves). Specimens move between them with CSS transitions on left/top/width/height.
+- Motion: arrive biggest first (`--arrive`), bob (`--bob`), drift against the mouse (`--mx --my` × `--depth`, smaller drift more). Pointing at or focusing one turns it round (its pack's `meta.orbit` drawings, loaded on first use, 130 ms a frame), names it (`.cab-tag`: title, № · chapter; near the sides it aligns to that side) and fades the rest. Every 3.4 s, while nobody points at one, a random specimen lights up (`.lit`), turns once and shows its name. Reduced motion: none of it.
+- Phones (≤ 900 px): one column, the page scrolls (`.home` is the scroll container), the cloud is 1.15 × the width tall and the shelves take the height they need.
+- `body[data-ready="1"]` is set once the cabinet is laid out (tests and the page turn wait for it).
 
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
@@ -63,7 +72,7 @@ Otherwise:
 
 `codex/CodexPage.tsx` is a top bar over the spread:
 - **`TopBar.tsx`** (`.topbar`, a running head across both pages):
-  - the wordmark (`app.name`);
+  - the wordmark (`app.name`), a link home (`homeHref()`);
   - the breadcrumb, chapter › № entry (`.crumbs`; the chapter is a button that opens Contents at that chapter);
   - previous / next (`.pager-link[data-action=prev|next]`): links via `entryHref()` through the reading order from `nav.ts` (units in course order, their chapters, each in zoom order), skipping locked entries and carrying on across chapters; a dim stub (`aria-disabled`) at either end;
   - the Contents button;
@@ -125,13 +134,14 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | Spec | Checks |
 |---|---|
 | `codex.spec.ts` | the molecule-code guard; labels; linking; selection; hash; the cut (picked on its face, re-aimed by a turn, `cut=` round trip); drawing style; keyboard; Contents; second entry |
+| `home.spec.ts` | the bare address is home: every ready specimen in reading order, each a link, inside the cabinet; names on hover; Shelves names units; specimen → entry in place, wordmark/back → home, forward; "carry on" from `last`; phone overflow in both arrangements |
 | `nav.spec.ts` | previous/next through the reading order; breadcrumb; Contents titles never overlap (de, xx; 1440 and 390 px); nothing wider than a 390 px phone |
 | `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98), whole and with an arbitrary cut; role colours; outlines |
 | `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`), each entry in Illustration (`*-illustration`), cuts (`*-cut`); phone layout with and without the cut (`phone`, `phone-cut`); emulated VR |
-| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep; label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
+| `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep (entries and the home page); label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
 | `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
 | `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
-| `privacy.spec.ts` | prod project, `vite preview` with `_headers` |
+| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry |
 | `schema.spec.ts` | the JSON Schema export is fresh |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.

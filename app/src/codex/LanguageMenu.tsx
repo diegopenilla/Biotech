@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import type { CodexIndex } from "../content/schema";
 import { currentLang, t } from "../i18n";
 import type { CodexStore } from "../state/codex";
 import { CaretIcon, CheckIcon, GlobeIcon } from "./icons";
@@ -21,6 +22,15 @@ export function LanguageMenu({ store }: { store: CodexStore }) {
   const locales = store((s) => s.index.locales);
   const second = store((s) => s.progress.settings.second ?? null);
   const setSecond = store((s) => s.setSecondLanguage);
+  return <LanguageControl locales={locales} second={second} setSecond={setSecond} />;
+}
+
+/** The language control itself, for pages without an entry's store (the home page). */
+export function LanguageControl({ locales, second, setSecond }: {
+  locales: CodexIndex["locales"];
+  second: string | null;
+  setSecond: (lang: string | null) => void;
+}) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);

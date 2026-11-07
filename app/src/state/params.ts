@@ -62,3 +62,11 @@ export function entryHref(id: string, search = window.location.search): string {
   q.set("entry", id);
   return `?${q.toString()}`;
 }
+
+/** Link to the home page: keeps this session's flags (language too) but no entry or view. */
+export function homeHref(search = window.location.search): string {
+  const q = new URLSearchParams(search);
+  for (const k of ["entry", "variant", "view", "lod", "stop", "review"]) q.delete(k);
+  const rest = q.toString();
+  return rest ? `?${rest}` : window.location.pathname;
+}

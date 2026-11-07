@@ -6,6 +6,8 @@ description: How the Biology Zoom Atlas repo works and the rules for changing it
 # Biology Zoom Atlas
 
 A free, multilingual, web-first (WebXR-ready) atlas of biology structures for students aged about 10 through college.
+- Its name is **Zoomarium** (domain zoomarium.com, not yet connected), with "Biology Zoom Atlas" as the line under it (`app.name`, `home.tagline`).
+- The bare address is the home page: what the atlas is, a way in, and a cabinet of every ready specimen drawn to one scale ([reference/app.md](reference/app.md#home-page-codexhometsx-codexhomelayoutts)).
 - Each structure is a **Codex Entry**, a naturalist's-notebook page: a ledger (text) on the left and a living 3D specimen on the right.
 - The 3D models are built from real PDB atomic coordinates.
 - Every number on a page cites its source.

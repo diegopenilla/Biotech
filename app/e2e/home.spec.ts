@@ -1,0 +1,152 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { APP, codexIndex } from "./helpers";
+
+/**
+ * The home page at the bare address: what the atlas is, a way in, and the cabinet of every
+ * specimen ready to open, drawn to one scale. Its specimens open their pages in place, and
+ * the wordmark and the browser's back turn home again.
+ */
+
+interface IndexEntry {
+  id: string;
+  number: number;
+  title: string;
+  status: string;
+}
+
+const en: Record<string, string> = JSON.parse(readFileSync(resolve(APP, "src/i18n/catalogs/en.json"), "utf8"));
+
+/** Ready entries in reading order (units in course order, their chapters in zoom order). */
+function readingOrder(lang = "en"): IndexEntry[] {
+  const index = codexIndex(lang);
+  const byId = new Map<string, IndexEntry>(index.entries.map((e: IndexEntry) => [e.id, e]));
+  const chapters = new Map<string, string[]>(index.chapters.map((c: { id: string; entries: string[] }) => [c.id, c.entries]));
+  const ids: string[] = index.units.flatMap((u: { chapters: string[] }) => u.chapters.flatMap((id) => chapters.get(id)!));
+  return [...new Set(ids)].map((id) => byId.get(id)!).filter((e) => e.status === "available");
+}
+
+async function openHome(page: Page, query = "persist=0") {
+  await page.goto(`/?${query}`);
+  await expect(page.locator(".home")).toBeVisible();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+}
+
+const markSameDocument = (page: Page) => page.evaluate(() => ((window as unknown as { __same: boolean }).__same = true));
+const sameDocument = (page: Page) => page.evaluate(() => (window as unknown as { __same?: boolean }).__same === true);
+
+test("the bare address is the home page: every ready specimen, each a link to its page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await openHome(page);
+  await expect(page).toHaveTitle(en["home.title"]);
+  await expect(page.locator("h1")).toHaveText(en["home.headline"]);
+  await expect(page.locator(".home .wordmark-name")).toHaveText(en["app.name"]);
+  await expect(page.locator("canvas")).toHaveCount(0); // no specimen to draw until one is opened
+
+  const ready = readingOrder();
+  const specs = page.locator(".cab-spec");
+  await expect(specs).toHaveCount(ready.length);
+  // In reading order, so the keyboard goes through them as the contents do.
+  expect(await specs.evaluateAll((els) => els.map((el) => el.getAttribute("data-entry")))).toEqual(ready.map((e) => e.id));
+  for (const e of ready.slice(0, 3)) {
+    await expect(page.locator(`.cab-spec[data-entry='${e.id}']`)).toHaveAttribute("href", `?persist=0&entry=${e.id}`);
+  }
+  // The way in starts at the beginning when nothing has been read yet.
+  await expect(page.locator(".home-start")).toHaveAttribute("data-entry", ready[0].id);
+
+  // Every specimen stands inside the cabinet, and a bigger drawing is drawn bigger (one scale).
+  const field = (await page.locator(".cab").boundingBox())!;
+  const boxes = await specs.evaluateAll((els) => els.map((el) => ({ w: el.clientWidth, h: el.clientHeight, x: el.offsetLeft, y: el.offsetTop })));
+  for (const b of boxes) {
+    expect(b.x).toBeGreaterThanOrEqual(-1);
+    expect(b.y).toBeGreaterThanOrEqual(-1);
+    expect(b.x + b.w).toBeLessThanOrEqual(field.width + 1);
+    expect(b.y + b.h).toBeLessThanOrEqual(field.height + 1);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("pointing at a specimen names it; Shelves puts the same specimens on one shelf per unit", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openHome(page);
+  const [first] = readingOrder();
+  const spec = page.locator(`.cab-spec[data-entry='${first.id}']`);
+  await spec.hover();
+  await expect(spec.locator(".cab-tag b")).toBeVisible();
+  await expect(spec.locator(".cab-tag b")).toHaveText(first.title);
+
+  await page.mouse.move(2, 2);
+  await page.locator(".home-arrange button[data-arrange='shelves']").click();
+  await expect(page.locator(".home-arrange button[data-arrange='shelves']")).toHaveAttribute("aria-checked", "true");
+  const units = codexIndex().units as { title: string }[];
+  const shown = await page.locator(".cab-unit").allTextContents();
+  expect(shown.length).toBeGreaterThan(1);
+  for (const name of shown) expect(units.map((u) => u.title)).toContain(name);
+  await expect(page.locator(".cab-spec")).toHaveCount(readingOrder().length);
+});
+
+test("a specimen opens its page in place; the wordmark and back turn home, forward turns again", async ({ page }) => {
+  test.slow(); // three page turns
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openHome(page);
+  await markSameDocument(page);
+  const target = readingOrder()[1];
+
+  await page.locator(`.cab-spec[data-entry='${target.id}']`).click();
+  await page.waitForURL((url) => url.searchParams.get("entry") === target.id);
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator(".ledger h1, .page-left h1").first()).toHaveText(target.title);
+  expect(await sameDocument(page)).toBe(true);
+  await expect(page).toHaveTitle(`${target.title} · ${en["app.name"]}`);
+
+  await page.locator(".topbar .wordmark").click();
+  await expect(page.locator(".home")).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  await expect(page).toHaveTitle(en["home.title"]);
+  expect(await sameDocument(page)).toBe(true);
+
+  await page.goBack();
+  await expect(page.locator(".page-left h1").first()).toHaveText(target.title);
+  await page.goBack(); // back to the first home
+  await expect(page.locator(".home")).toBeVisible();
+  await page.goForward();
+  await expect(page.locator(".page-left h1").first()).toHaveText(target.title);
+  expect(await sameDocument(page)).toBe(true);
+  await expect(page.locator("html")).not.toHaveAttribute("data-turn");
+});
+
+test("the way in carries on where the learner left off", async ({ page }) => {
+  const ready = readingOrder();
+  const last = ready[3];
+  await page.addInitScript((entry) => {
+    if (!localStorage.getItem("codex:v2")) {
+      localStorage.setItem("codex:v2", JSON.stringify({ v: 2, last: { entry, stop: "0", day: 20000 } }));
+    }
+  }, last.id);
+  await openHome(page, "");
+  await expect(page.locator(".home-start")).toHaveAttribute("data-entry", last.id);
+  await expect(page.locator(".home-start")).toContainText(last.title);
+});
+
+test("on a phone the home page scrolls and nothing is wider than the phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openHome(page);
+  for (const arrange of ["cloud", "shelves"]) {
+    await page.locator(`.home-arrange button[data-arrange='${arrange}']`).click();
+    await page.waitForTimeout(1000); // the specimens move to their new places
+    const overflow = await page.evaluate(() => {
+      const home = document.querySelector(".home")!;
+      const wide = [...home.querySelectorAll<HTMLElement>(".home-copy *, .cab-spec, .home-arrange")].filter(
+        (el) => el.getBoundingClientRect().right > window.innerWidth + 1,
+      );
+      return { scroll: home.scrollWidth, wide: wide.map((el) => el.className) };
+    });
+    expect(overflow.scroll, arrange).toBeLessThanOrEqual(390);
+    expect(overflow.wide, arrange).toEqual([]);
+  }
+  await page.locator(".cab-spec").last().scrollIntoViewIfNeeded();
+  await expect(page.locator(".cab-spec").last()).toBeInViewport();
+});

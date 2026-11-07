@@ -168,6 +168,22 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   });
 }
 
+test("pseudo-locale: no untranslated text on the home page, in either arrangement", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/?persist=0&lang=xx");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe("xx");
+  await page.locator(".cab-spec").first().hover(); // a specimen's name
+  await page.locator(".home-arrange button[data-arrange='shelves']").click(); // the units' names
+  await page.locator(".lang-button").click();
+  const { text, attributes } = await pageText(page);
+  expect(untranslated(text), "visible text outside ⟦⟧ / ⦃⦄").toBe("");
+  expect(attributes.filter((a) => untranslated(a.slice(a.indexOf("=") + 1)) !== "")).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test("the browser's language picks the page language; ?lang= overrides it", async ({ browser }) => {
   for (const [locale, query, expected] of [
     ["en-US", "", "en"],

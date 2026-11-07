@@ -42,6 +42,19 @@ test("production headers forbid other origins and the referrer", async ({ reques
   expect(res.headers()["referrer-policy"]).toBe("no-referrer");
 });
 
+test("the home page contacts no other origin and stores nothing", async ({ page, context }) => {
+  const { offsite, violations } = watch(page);
+  await page.goto("/");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await page.locator(".cab-spec").nth(2).hover(); // turns it round: its other drawings load
+  await page.waitForTimeout(800);
+  await page.locator(".home-arrange button[data-arrange='shelves']").click();
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+  expect(await storageKeys(page)).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+});
+
 test("exploring an entry contacts no other origin and stores only discoveries", async ({ page, context }) => {
   const { offsite, violations } = watch(page);
   const errors: string[] = [];
@@ -80,6 +93,8 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   // Then open a second entry from the contents, and turn a page from there.
   await page.locator(".contents-open").click();
   await page.locator(".entry-card[data-entry='ribosome']").click();
+  // The page turns in place once the entry has loaded: until then the old page is still up.
+  await page.waitForURL((url) => url.searchParams.get("entry") === "ribosome");
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await page.locator(".part").first().click();
   const turn = page.locator(".pager-link[href]").first();

@@ -1,14 +1,14 @@
 import { useMemo, useRef } from "react";
 import { t } from "../i18n";
 import type { CodexStore } from "../state/codex";
-import { entryHref } from "../state/params";
+import { entryHref, homeHref } from "../state/params";
 import { Contents, entryNumber, type ContentsHandle } from "./Contents";
 import { MarkIcon, NextIcon, PrevIcon } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
 import { chapterOf, neighbours, type IndexEntry } from "./nav";
 
 /**
- * The running head across the spread: the atlas's name, where this entry sits
+ * The running head across the spread: the atlas's name (the way home), where this entry sits
  * (chapter › entry), the pages before and after it, the contents and the language.
  */
 export function TopBar({ store }: { store: CodexStore }) {
@@ -19,10 +19,10 @@ export function TopBar({ store }: { store: CodexStore }) {
   const { prev, next } = useMemo(() => neighbours(index, entry.id), [index, entry.id]);
   return (
     <header className="topbar">
-      <div className="wordmark">
+      <a className="wordmark" href={homeHref()} title={t("nav.home")}>
         <MarkIcon />
         <span className="wordmark-name">{t("app.name")}</span>
-      </div>
+      </a>
       <nav className="crumbs" aria-label={t("nav.breadcrumb")}>
         <ol>
           {chapter && (
