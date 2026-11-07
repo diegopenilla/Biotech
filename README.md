@@ -113,14 +113,20 @@ The free app is for every age, including children under 13, so it is private by 
 
 `app/public/_headers` enforces this in production with a Content-Security-Policy, and `e2e/privacy.spec.ts` checks it against the production build (`vite preview` serves the same headers).
 
-## Deploy (Cloudflare)
+## Production
 
-The site is a static-assets Worker. `app/wrangler.jsonc` serves `dist/`, and `public/_headers`, copied into `dist/`, sets the security policy. Connect the repository in Cloudflare (Workers & Pages → Create → Import a repository) with these settings:
-- **root directory:** `app` (under Advanced settings)
-- **build command:** `npm run build`
-- **deploy command:** `npx wrangler deploy`
+| | |
+|---|---|
+| Site | The Cloudflare Worker `biotech` (static assets only: `app/wrangler.jsonc` serves `dist/`). Today at https://biotech.jdchipox.workers.dev; **zoomarium.com** once it is bought at Cloudflare and attached to the Worker as a custom domain (uncomment the `routes` line in `wrangler.jsonc`). `www.` redirects to the bare domain with a 301 (a Redirect Rule set in the dashboard). The Worker keeps its first name; visitors only see the domain. |
+| Deploys | `.github/workflows/ci.yml` ("CI and deploy"): every pull request runs pytest, the build and the quick browser checks (`npm run test:e2e:quick`, about 10 minutes), then publishes a preview at `https://pr-<N>-biotech.jdchipox.workers.dev` and links it on the pull request. A merge to `main` runs the whole suite (about 50 minutes; one retry on CI) and only then deploys to production. Secrets: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`; without them the workflow tests and skips the upload. The deploy's commit (`GITHUB_SHA`) becomes the build id that cache-busts content fetches. The compiled codex and packs are committed, so the deploy needs no Python. |
+| Until the switch | Cloudflare's own Workers Builds (connected to this repository) still deploys every push to `main`, tests or not. Once the secrets exist and the workflow has published once, disconnect it (Workers & Pages → biotech → Settings → Build), so the site has one deployer. |
+| Headers | `app/public/_headers`: a Content-Security-Policy (nothing from any other origin), `Referrer-Policy: no-referrer`, `nosniff`, a Permissions-Policy and cache lifetimes. `e2e/privacy.spec.ts` checks them on the production build. A new third party must be added there and to the privacy notice. |
+| Email | `hello@zoomarium.com` (Cloudflare Email Routing, forwarded to the maintainer), shown with the privacy notice and the Impressum. |
+| Legal | `/privacy`, `/licenses` and `/impressum`, in every language (`/es`, `/pt-BR`, `/fr`, `/de` prefixes). The Impressum is the legal notice German law asks for; it is `noindex` and kept out of the sitemap. |
+| Search | `robots.txt` and `sitemap.xml` are written by the build. Google Search Console (a Domain property, verified through Cloudflare) and Bing Webmaster Tools (imported from Search Console) once the domain is live; submit `https://zoomarium.com/sitemap.xml`. |
+| Git | Push over SSH (`git push git@github.com:diegopenilla/Biotech.git <branch>`): pushes that touch `.github/workflows/` need it, because the HTTPS token lacks the `workflow` scope. |
 
-The Worker name must match `name` in `wrangler.jsonc` (`biotech`). The compiled codex and packs are committed, so the deploy needs no Python. The deploy's commit (`WORKERS_CI_COMMIT_SHA`) becomes the build id that cache-busts content fetches.
+Workflow: build locally → pull request (its preview link) → review → merge, which deploys.
 
 ## Data and licences
 
