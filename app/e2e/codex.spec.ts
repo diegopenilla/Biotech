@@ -142,11 +142,11 @@ test("a selected part can be let go, so the whole model is in full colour again"
 test("studies, Reset and the shareable hash", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await expect(page.locator(".reset")).toHaveCount(0);
-  await page.locator(".study[data-view='orbit-3']").click();
-  await expect.poll(() => storeState(page, "s.view")).toBe("orbit-3");
+  await page.locator(".study[data-view='orbit-6']").click();
+  await expect.poll(() => storeState(page, "s.view")).toBe("orbit-6");
   const dir = (await page.evaluate(() => (window as any).__atlas.view.direction)) as number[];
-  expect((Math.atan2(dir[0], dir[2]) * 180) / Math.PI).toBeCloseTo(135, 0);
-  await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=orbit-3");
+  expect((Math.atan2(dir[0], dir[2]) * 180) / Math.PI).toBeCloseTo(-90, 0); // 270°
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=orbit-6");
   await expect(page.locator(".reset")).toBeVisible();
   await page.locator(".reset").click();
   await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=side");

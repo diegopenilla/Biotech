@@ -2255,13 +2255,39 @@ a.entry-card:hover {
 /* orbit strip */
 
 .orbit-strip {
-  display: flex;
-  gap: 4px;
-  padding: 8px 12px 10px;
-  overflow-x: auto;
+  min-width: 0;
+  padding: 8px 0 10px;
   border-top: 1px solid var(--rule);
   background: var(--grain), var(--paper-deep);
+}
+
+/* The studies scroll sideways and fade out at an edge with more beyond it (OrbitStrip). */
+.studies {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+  overflow-x: auto;
   scrollbar-width: thin;
+}
+
+.studies[data-more-end] {
+  mask-image: linear-gradient(to left, transparent, #000 32px);
+}
+
+.studies[data-more-start] {
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+.studies[data-more-start][data-more-end] {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
+[dir="rtl"] .studies[data-more-end]:not([data-more-start]) {
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+[dir="rtl"] .studies[data-more-start]:not([data-more-end]) {
+  mask-image: linear-gradient(to left, transparent, #000 32px);
 }
 
 /* A study is as wide as its name needs, within bounds; a long name wraps (two lines in real languages; at most four). */
@@ -2302,6 +2328,10 @@ a.entry-card:hover {
 
 .study:hover {
   border-color: var(--rule);
+}
+
+.study:active {
+  transform: scale(0.97);
 }
 
 .study.active {
@@ -2474,7 +2504,11 @@ a.entry-card:hover {
   }
 
   .orbit-strip {
-    padding: 6px 8px;
+    padding: 6px 0;
+  }
+
+  .studies {
+    padding: 0 8px;
   }
 
   .study {

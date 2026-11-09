@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "../content/load";
 import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
@@ -11,6 +11,8 @@ import { xrStore } from "./Specimen";
 
 const LOOK_NAMES = { shaded: "dock.shaded", illustration: "dock.illustration" } as const;
 const LOOK_ICONS = { shaded: ShadedIcon, illustration: IllustrationIcon } as const;
+/** The turnaround shows a study every quarter turn (the packs draw one every 45°). */
+const STUDY_STEP = 90;
 
 /** Leonardo's turnaround: ink studies of the same model; each one is a camera preset. */
 export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: Molecule }) {
@@ -20,23 +22,47 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
   const meta = molecule.meta;
   const studies = [
     ...meta.views.map((v) => ({ id: v.id, label: names.get(v.id) ?? v.id, ink: v.ink })),
-    ...meta.orbit.slice(1).map((v) => ({ id: v.id, label: t("studies.angle", { angle: formatNumber(v.angle) }), ink: v.ink })),
+    ...meta.orbit
+      .slice(1)
+      .filter((v) => v.angle % STUDY_STEP === 0)
+      .map((v) => ({ id: v.id, label: t("studies.angle", { angle: formatNumber(v.angle) }), ink: v.ink })),
   ];
+  // The row fades out at an edge with more studies beyond it, instead of cutting one in half.
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const edges = () => {
+      const start = Math.abs(el.scrollLeft); // negative in right-to-left pages
+      el.toggleAttribute("data-more-start", start > 1);
+      el.toggleAttribute("data-more-end", start + el.clientWidth < el.scrollWidth - 1);
+    };
+    edges();
+    el.addEventListener("scroll", edges, { passive: true });
+    const ro = new ResizeObserver(edges);
+    ro.observe(el);
+    for (const study of el.children) ro.observe(study);
+    return () => {
+      el.removeEventListener("scroll", edges);
+      ro.disconnect();
+    };
+  }, [studies.length]);
   return (
     <nav className="orbit-strip" aria-label={t("studies.label")}>
-      {studies.map((s) => (
-        <button
-          key={s.id}
-          className={`study${s.id === view ? " active" : ""}`}
-          data-view={s.id}
-          onClick={() => setView(s.id)}
-          aria-pressed={s.id === view}
-          title={s.label}
-        >
-          <img src={asset(molecule.path + s.ink)} alt="" draggable={false} />
-          <span>{s.label}</span>
-        </button>
-      ))}
+      <div className="studies" ref={row}>
+        {studies.map((s) => (
+          <button
+            key={s.id}
+            className={`study${s.id === view ? " active" : ""}`}
+            data-view={s.id}
+            onClick={() => setView(s.id)}
+            aria-pressed={s.id === view}
+          >
+            <img src={asset(molecule.path + s.ink)} alt="" draggable={false} />
+            <span>{s.label}</span>
+          </button>
+        ))}
+      </div>
     </nav>
   );
 }
