@@ -3287,7 +3287,8 @@ a.entry-card:hover {
  * towards the reader until it stands edge-on), then its back, the new left-hand page,
  * comes down on the left; the new right-hand page lies beneath, out of the leaf's shadow.
  * Backward is the mirror image. Each half is one swing: the first accelerates and the
- * second decelerates at the same rate, so the leaf never stops at the spine.
+ * second decelerates at the same rate, so the leaf never stops at the spine. Every leaf is
+ * opaque: a turn shows one page's words at a time, never one page through another.
  */
 html[data-turn] .topbar,
 html[data-turn] .home-top {
@@ -3304,13 +3305,32 @@ html[data-turn] .home-field {
   view-transition-name: atlas-right;
 }
 
+/* Home's paper lies on .home, under its pieces; while turning each piece carries its own,
+   its grain fixed to the window so the pieces still join without a seam. */
+html[data-turn] .home-top,
+html[data-turn] .home-copy,
+html[data-turn] .home-field {
+  background: var(--grain) fixed, var(--paper);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
 
+/* The running head stays above the leaves (edge-on, a leaf's near edge would reach over it);
+   the old head fades out, then the new one in, so two heads never show at once. */
 ::view-transition-group(atlas-head) {
+  z-index: 1;
   animation-duration: 340ms;
+}
+
+::view-transition-old(atlas-head) {
+  animation: leaf-fade-out 170ms ease-in both;
+}
+
+::view-transition-new(atlas-head) {
+  animation: leaf-fade 170ms ease-out 170ms both;
 }
 
 ::view-transition-old(atlas-left),
@@ -3424,60 +3444,79 @@ html[data-turn="prev"]::view-transition-old(atlas-right) {
   }
 }
 
-/* Phones: the page is one sheet, bound at its left edge; forward it turns away, backward it comes back. */
+/* Phones: the screen is one sheet, bound at its left edge; forward it turns away, backward it
+   comes back. Home's pieces and an entry's (specimen on top, notes in a sheet below) don't line
+   up, so nothing is turned piece by piece: the top bar turns with the page. */
 @media (max-width: 900px) {
-  html[data-turn]::view-transition-old(atlas-left),
-  html[data-turn]::view-transition-new(atlas-left),
-  html[data-turn]::view-transition-old(atlas-right),
-  html[data-turn]::view-transition-new(atlas-right) {
-    transform-origin: left center;
-    box-shadow: none;
+  html[data-turn] .topbar,
+  html[data-turn] .home-top,
+  html[data-turn] .page-left,
+  html[data-turn] .home-copy,
+  html[data-turn] .page-right,
+  html[data-turn] .home-field {
+    view-transition-name: none;
   }
 
-  html[data-turn="next"]::view-transition-old(atlas-left),
-  html[data-turn="next"]::view-transition-old(atlas-right) {
+  html[data-turn]::view-transition-old(root),
+  html[data-turn]::view-transition-new(root) {
+    transform-origin: left center;
+    backface-visibility: hidden;
+  }
+
+  html[data-turn="next"]::view-transition-old(root) {
     z-index: 1;
     animation: leaf-lift-forward 520ms cubic-bezier(0.5, 0, 0.75, 0.4) both;
   }
 
-  html[data-turn="next"]::view-transition-new(atlas-left),
-  html[data-turn="next"]::view-transition-new(atlas-right) {
+  html[data-turn="next"]::view-transition-new(root) {
     z-index: 0;
     animation: leaf-uncover 520ms ease-out both;
   }
 
-  html[data-turn="prev"]::view-transition-new(atlas-left),
-  html[data-turn="prev"]::view-transition-new(atlas-right) {
+  html[data-turn="prev"]::view-transition-new(root) {
     z-index: 1;
     animation: leaf-land-back 520ms cubic-bezier(0.25, 0.6, 0.5, 1) both;
   }
 
-  html[data-turn="prev"]::view-transition-old(atlas-left),
-  html[data-turn="prev"]::view-transition-old(atlas-right) {
+  html[data-turn="prev"]::view-transition-old(root) {
     z-index: 0;
     animation: leaf-cover 520ms ease-in both;
   }
 }
 
-/* Reduced motion: no turning, the new page fades in over the old one. */
+/* Reduced motion: no turning and nothing moves; the old page fades out, then the new one fades in. */
 @media (prefers-reduced-motion: reduce) {
+  html[data-turn]::view-transition-group(*) {
+    animation: none;
+  }
+
+  html[data-turn]::view-transition-old(root),
+  html[data-turn]::view-transition-old(atlas-head),
   html[data-turn]::view-transition-old(atlas-left),
   html[data-turn]::view-transition-old(atlas-right) {
     z-index: 0;
     box-shadow: none;
-    animation: none;
+    animation: leaf-fade-out 100ms ease-in both;
   }
 
+  html[data-turn]::view-transition-new(root),
+  html[data-turn]::view-transition-new(atlas-head),
   html[data-turn]::view-transition-new(atlas-left),
   html[data-turn]::view-transition-new(atlas-right) {
     z-index: 1;
     box-shadow: none;
-    animation: leaf-fade 200ms ease-out both;
+    animation: leaf-fade 100ms ease-out 100ms both;
   }
 }
 
 @keyframes leaf-fade {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-fade-out {
+  to {
     opacity: 0;
   }
 }
