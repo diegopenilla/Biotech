@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Boot } from "./codex/Boot";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
 import { Home } from "./codex/Home";
 import { neighbours } from "./codex/nav";
@@ -241,10 +242,18 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
 
 export function App() {
   const [state, setState] = useState<{ store?: CodexStore; index?: CodexIndex; error?: string }>({});
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     boot()
       .then((booted) => setState(booted))
-      .catch((e: unknown) => setState({ error: String(e) }));
+      .catch((e: unknown) => {
+        console.warn(e); // the page says it calmly; the details are for whoever opens the console
+        setState({ error: String(e) });
+      });
+  }, [attempt]);
+  const retry = useCallback(() => {
+    setState({});
+    setAttempt((a) => a + 1);
   }, []);
   const store = state.store;
   useEffect(() => {
@@ -253,10 +262,10 @@ export function App() {
   }, [store]);
   const show = useCallback((next: CodexStore | null) => setState((s) => ({ index: s.index, store: next ?? undefined })), []);
   useEntryTurns(state.index, store, show);
-  if (state.error) return <div className="error">{t("app.error", { error: state.error })}</div>;
+  if (state.error) return <Boot retry={retry} />;
   if (state.index && params.teacher) return <TeacherSlips index={state.index} />;
   if (state.index && !store) return <Home index={state.index} />;
-  if (!store) return <div className="loading">{t("app.loading")}</div>;
+  if (!store) return <Boot />;
   // Keyed by entry: another entry is a fresh page (its own specimen, scroll and sheet).
   const id = store.getState().entry.id;
   return params.ui ? <CodexPage key={id} store={store} /> : <BareSpecimen store={store} />;
