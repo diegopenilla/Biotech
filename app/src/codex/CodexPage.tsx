@@ -5,7 +5,7 @@ import type { CodexStore } from "../state/codex";
 import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
-import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
+import { ControlsDock, CutBar, FoundNote, OrbitStrip } from "./SpecimenChrome";
 import { Tips } from "./Tip";
 import { TopBar } from "./TopBar";
 
@@ -78,7 +78,16 @@ export function CodexPage({ store }: { store: CodexStore }) {
           }}
         >
           {molecule ? (
-            <Specimen store={store} molecule={molecule} overlay={<CutBar store={store} molecule={molecule} />}>
+            <Specimen
+              store={store}
+              molecule={molecule}
+              overlay={
+                <>
+                  <CutBar store={store} molecule={molecule} />
+                  <FoundNote store={store} />
+                </>
+              }
+            >
               <ControlsDock store={store} molecule={molecule} />
               <OrbitStrip store={store} molecule={molecule} />
             </Specimen>

@@ -279,3 +279,42 @@ function ResetButton({ store }: { store: CodexStore }) {
     </button>
   );
 }
+
+/** How long the note naming a part just found stays by the specimen, ms. */
+const FOUND_MS = 4000;
+
+/**
+ * Feedback where the learner is looking: a part found for the first time is named by the
+ * specimen, with how many of the entry's labelled parts are found now (counted as the parts
+ * list counts them). Read out politely by screen readers; it fades after a few seconds.
+ */
+export function FoundNote({ store }: { store: CodexStore }) {
+  const [note, setNote] = useState<{ text: string; n: number } | null>(null);
+  useEffect(() => {
+    let timer = 0;
+    const unsub = store.subscribe((s, prev) => {
+      const found = s.progress.discovered[s.entry.id] ?? [];
+      const before = prev.progress.discovered[s.entry.id] ?? [];
+      // A discovery of the part just picked (not one from another tab or an imported file).
+      if (found.length <= before.length || !s.selected || found[found.length - 1] !== s.selected) return;
+      const part = s.entry.parts.find((p) => p.id === s.selected);
+      if (!part) return;
+      const labelled = s.entry.parts.filter((p) => p.label);
+      const text = part.label
+        ? t("parts.foundNote", { part: part.name, found: labelled.filter((p) => found.includes(p.id)).length, total: labelled.length })
+        : t("parts.foundNoteOne", { part: part.name });
+      setNote((n) => ({ text, n: (n?.n ?? 0) + 1 }));
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setNote(null), FOUND_MS);
+    });
+    return () => {
+      unsub();
+      window.clearTimeout(timer);
+    };
+  }, [store]);
+  return (
+    <p className="found-note" role="status">
+      {note && <span key={note.n}>{note.text}</span>}
+    </p>
+  );
+}

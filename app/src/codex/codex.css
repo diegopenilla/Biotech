@@ -2182,6 +2182,58 @@ button.key-row:hover,
   box-shadow: 0 0 0 1.5px var(--sanguine);
 }
 
+/* "Found: …" under the dock, by the specimen, for a few seconds (SpecimenChrome FoundNote). */
+.found-note {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.found-note span {
+  display: block;
+  padding: 5px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--grain), var(--paper);
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.14);
+  font-size: 13px;
+  color: var(--ink);
+  text-align: center;
+  animation: found 4s ease-out forwards;
+}
+
+@keyframes found {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  6%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes found-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  80% {
+    opacity: 1;
+  }
+}
+
 /* scale */
 
 .scale {
@@ -2718,6 +2770,10 @@ button.key-row:hover,
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
+  }
+
+  .found-note span {
+    animation-name: found-fade;
   }
 }
 
