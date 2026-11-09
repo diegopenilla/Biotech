@@ -110,6 +110,13 @@ function fetchPage(index: CodexIndex, id: string, second: string | undefined) {
 }
 
 /**
+ * After a turn, focus goes to the new page's title (as a new step's heading takes it in the
+ * lesson), so the keyboard and a screen reader start at the top of the page just opened.
+ * The page is not scrolled to it: it opens at its top anyway.
+ */
+const focusTitle = () => document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+
+/**
  * Links to other entries (previous/next, Contents, related entries, the home page's specimens),
  * links home (the wordmark) and the browser's back and forward open the page in place: an
  * entry's page and specimen load while the old page stays up, then the leaf turns
@@ -148,7 +155,7 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
           if (pager) {
             const again = document.querySelector<HTMLElement>(`.pager-link[data-action="${pager}"][href]`);
             (again ?? document.querySelector<HTMLElement>(".pager-link[href]"))?.focus();
-          }
+          } else focusTitle();
         });
       } catch {
         if (push !== null) window.location.assign(push);
@@ -163,6 +170,7 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
         flushSync(() => show(null));
         document.title = t("home.title");
         setCanonical(null);
+        focusTitle();
       });
     };
 

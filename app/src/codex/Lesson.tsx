@@ -34,7 +34,7 @@ export function Lesson({ store }: { store: CodexStore }) {
     heading.current?.focus();
   }, [current]);
   return (
-    <section className="lesson" data-phase={phase} aria-label={t("lesson.nav")}>
+    <section id="lesson" className="lesson" data-phase={phase} aria-label={t("lesson.nav")} tabIndex={-1}>
       <StepBar store={store} />
       {phase === "begin" ? (
         <BeginCard store={store} heading={heading} />

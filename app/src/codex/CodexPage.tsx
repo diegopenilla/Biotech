@@ -6,7 +6,7 @@ import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
 import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
-import { TopBar } from "./TopBar";
+import { SkipLinks, TopBar } from "./TopBar";
 
 const KEY_TURN: Record<string, [number, number]> = {
   ArrowLeft: [-15, 0],
@@ -57,6 +57,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
   }, [select]);
   return (
     <div className="codex">
+      <SkipLinks store={store} />
       <TopBar store={store} />
       <main className="spread">
         <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label={t("page.ledger")}>
@@ -66,6 +67,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
           <Ledger store={store} molecule={molecule} />
         </section>
         <section
+          id="specimen"
           className="page page-right"
           aria-label={t("page.specimen")}
           tabIndex={0}

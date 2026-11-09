@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, type MouseEvent } from "react";
 import { t } from "../i18n";
 import type { CodexStore } from "../state/codex";
 import { entryHref, homeHref } from "../state/params";
@@ -48,6 +48,33 @@ export function TopBar({ store }: { store: CodexStore }) {
         <LanguageMenu store={store} />
       </div>
     </header>
+  );
+}
+
+/**
+ * Ways past what comes first for the keyboard (the running head; the ledger with its notes and
+ * sources, before the specimen's controls), seen only while they have focus. They move focus
+ * without touching the address, whose hash holds the view.
+ */
+export function SkipLinks({ store }: { store: CodexStore }) {
+  const reviewing = store((s) => s.reviewing);
+  const skip = (e: MouseEvent, to: string) => {
+    e.preventDefault();
+    const target = document.getElementById(to);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest" });
+  };
+  return (
+    <>
+      {!reviewing && (
+        <a className="skip-link" href="#lesson" onClick={(e) => skip(e, "lesson")}>
+          {t("nav.skipLesson")}
+        </a>
+      )}
+      <a className="skip-link" href="#specimen" onClick={(e) => skip(e, "specimen")}>
+        {t("nav.skipSpecimen")}
+      </a>
+    </>
   );
 }
 

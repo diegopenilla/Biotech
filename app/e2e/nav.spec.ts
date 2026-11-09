@@ -87,6 +87,31 @@ test("pages turn in place: no reload, the style carries on, back and forward ret
   expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
 });
 
+test("skip links take the keyboard to the lesson, or past the ledger straight to the specimen's controls", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openView(page, `entry=${readingOrder()[0]}`);
+  const [lesson, specimen] = [page.locator(".skip-link[href='#lesson']"), page.locator(".skip-link[href='#specimen']")];
+  await expect(specimen).not.toBeInViewport(); // seen only while focused
+
+  await page.keyboard.press("Tab");
+  await expect(lesson).toBeFocused();
+  await expect(lesson).toBeInViewport();
+  await page.keyboard.press("Tab");
+  await expect(specimen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".page-right")).toBeFocused();
+  // The next key reaches the specimen's first control, not the ledger's notes and sources.
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".dock"))).toBe(true);
+  expect(new URL(page.url()).hash).not.toContain("specimen"); // the address keeps its view
+
+  await lesson.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("section.lesson")).toBeFocused();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".lesson"))).toBe(true);
+});
+
 test("the breadcrumb names the chapter and the entry, and opens the contents at that chapter", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const index = codexIndex();

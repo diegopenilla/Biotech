@@ -102,6 +102,26 @@ a {
   color: var(--ink-2);
 }
 
+/* Skip links (before the running head): out of sight above it until the keyboard reaches them. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  z-index: 30;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 13px/1.2 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(calc(-100% - 12px));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .wordmark {
   text-decoration: none;
   display: flex;
@@ -466,6 +486,12 @@ a {
   font-size: 44px;
   line-height: 1.05;
   letter-spacing: -0.01em;
+}
+
+/* The title takes focus after a page turn so screen readers start there; it is not a control, so no ring. */
+.entry-header h1:focus,
+.home-headline:focus {
+  outline: none;
 }
 
 .subtitle {

@@ -82,7 +82,7 @@ function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: Pa
           {t("entry.reviewBadge")}
         </p>
       )}
-      <h1>{entry.title}</h1>
+      <h1 tabIndex={-1}>{entry.title}</h1>
       {entry.subtitle && <p className="subtitle">{entry.subtitle}</p>}
       <ul className="types" aria-label={t("entry.types")}>
         {entry.types.map((t) => (

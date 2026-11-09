@@ -43,7 +43,7 @@ export function Home({ index }: { index: CodexIndex }) {
       <main className="home-main">
         <section className="home-copy">
           <p className="home-eyebrow">{t("home.eyebrow")}</p>
-          <h1 className="home-headline">{t("home.headline")}</h1>
+          <h1 className="home-headline" tabIndex={-1}>{t("home.headline")}</h1>
           <p className="home-lede">{t("home.lede")}</p>
           {start && (
             <p className="home-way-in">
