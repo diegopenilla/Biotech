@@ -85,7 +85,7 @@ test("a lesson from its beginning to its recap", async ({ page }) => {
   await expect(verdict.locator("svg")).toHaveCount(1);
   await expect(verdict).toContainText(`Not quite: the answer is “${predict.options[predict.answer]}”.`);
   await expect(verdict).toContainText("You were sure");
-  await expect(page.locator(".you-said")).toHaveText("You said: Certain");
+  await expect(page.locator(".you-said")).toHaveText("How sure you were: Certain");
   await expect(page.locator(".check .feedback")).toHaveText(predict.feedback[wrong]);
   await expect(options.nth(predict.answer)).toHaveClass(/right/);
   await expect(options.nth(wrong)).toHaveClass(/wrong/);
