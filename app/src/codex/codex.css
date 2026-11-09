@@ -3115,7 +3115,7 @@ a.entry-card:hover {
   left: 50%;
   top: 100%;
   z-index: 5;
-  translate: -50% 6px;
+  translate: calc(-50% + var(--shift, 0px)) 6px;
   padding: 5px 12px 6px;
   border: 1px solid var(--rule);
   border-radius: 10px;
@@ -3147,24 +3147,7 @@ a.entry-card:hover {
 .cab-spec:focus-visible .cab-tag,
 .cab-spec.lit .cab-tag {
   opacity: 1;
-  translate: -50% 10px;
-}
-
-/* Near the cabinet's sides the name lines up with the specimen's edge instead of its middle. */
-.tag-start .cab-tag {
-  left: 0;
-  translate: 0 6px;
-}
-
-.tag-end .cab-tag {
-  left: auto;
-  right: 0;
-  translate: 0 6px;
-}
-
-.tag-start:is(:hover, :focus-visible, .lit) .cab-tag,
-.tag-end:is(:hover, :focus-visible, .lit) .cab-tag {
-  translate: 0 10px;
+  translate: calc(-50% + var(--shift, 0px)) 10px;
 }
 
 .cab-shelf {

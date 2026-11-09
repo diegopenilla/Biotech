@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test:e2e": "playwright test",
+    "test:e2e:quick": "playwright test e2e/schema.spec.ts e2e/home.spec.ts e2e/privacy.spec.ts && playwright test e2e/i18n.spec.ts --grep \"hard-coded|catalog|home page\"",
     "schema": "node --experimental-strip-types scripts/export-schema.ts",
     "icons": "node scripts/build-icons.mjs"
   },

@@ -139,6 +139,8 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 
 ## Tests (`app/e2e/`)
 
+`npm run test:e2e` runs everything (about 10 minutes locally, 50 on CI; `main` runs it before deploying). `npm run test:e2e:quick` runs schema, home, privacy and the i18n catalog checks: what pull requests run before their preview. Playwright retries once on CI only.
+
 | Spec | Checks |
 |---|---|
 | `codex.spec.ts` | the molecule-code guard; labels; linking; selection; hash; the cut (picked on its face, re-aimed by a turn, `cut=` round trip); drawing style; keyboard; Contents; second entry |

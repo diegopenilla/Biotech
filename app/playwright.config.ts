@@ -11,6 +11,8 @@ export default defineConfig({
   timeout: 180_000,
   expect: { timeout: 120_000 },
   fullyParallel: false,
+  // On CI's software WebGL a test can miss a frame now and then; one retry, reported as flaky.
+  retries: process.env.CI ? 1 : 0,
   workers: 1,
   reporter: [["list"]],
   use: {

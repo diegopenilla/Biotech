@@ -107,6 +107,22 @@ function loadOrbit(pack: string): Promise<Ink[]> {
   return frames;
 }
 
+/** Slide a specimen's name sideways, if need be, so all of it stays on screen (long names, narrow phones). */
+function fitTag(spec: HTMLElement) {
+  const tag = spec.querySelector<HTMLElement>(".cab-tag");
+  if (!tag) return;
+  // Measured where it would sit unshifted, without the slide animating the measurement.
+  tag.style.transition = "none";
+  tag.style.setProperty("--shift", "0px");
+  const r = tag.getBoundingClientRect();
+  const margin = 8;
+  const right = document.documentElement.clientWidth - margin;
+  const shift = r.left < margin ? margin - r.left : r.right > right ? right - r.right : 0;
+  tag.style.setProperty("--shift", `${Math.round(shift)}px`);
+  void tag.offsetWidth;
+  tag.style.transition = "";
+}
+
 type Arrangement = "cloud" | "shelves";
 const ARRANGEMENTS: Arrangement[] = ["cloud", "shelves"];
 const FRAME_MS = 130;
@@ -174,9 +190,21 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
     return shelfLayout(shelves.filter((u) => u.specs.length), size.w, size.h, size.phone);
   }, [size, drawn, arrange, units]);
 
-  // The page counts as drawn (the turn into it may finish) once the cabinet is laid out.
+  // The page counts as drawn (the turn into it may finish) once the cabinet is laid out. Every
+  // name, shown or not, is slid on screen: a hidden one past the edge would still widen the page.
   useEffect(() => {
-    if (layout) document.body.dataset.ready = "1";
+    if (!layout) return;
+    let live = true;
+    const fitAll = () => live && field.current?.querySelectorAll<HTMLElement>(".cab-spec").forEach(fitTag);
+    fitAll();
+    void document.fonts?.ready.then(fitAll); // the handwriting font widens the names once it loads
+    // Again once the specimens have moved to a new arrangement (codex.css: 0.8 s).
+    const settled = window.setTimeout(fitAll, 900);
+    document.body.dataset.ready = "1";
+    return () => {
+      live = false;
+      window.clearTimeout(settled);
+    };
   }, [layout]);
 
   // Turning a specimen round: its orbit drawings in turn, then back to its resting drawing.
@@ -241,6 +269,7 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
       lit?.classList.remove("lit");
       window.clearTimeout(fade);
       lit = pick;
+      fitTag(pick);
       pick.classList.add("lit");
       spin(e, 1, () => (fade = window.setTimeout(() => pick.classList.remove("lit"), 900)));
     }, SPOTLIGHT_MS);
@@ -300,15 +329,13 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
             if (!ink || !at) return null;
             const w = ink.w * layout.scale;
             const h = ink.h * layout.scale;
-            // A name is up to about 280px wide: near either side it lines up with that side instead.
-            const edge = at.x < 140 ? " tag-start" : at.x > (size?.w ?? 0) - 140 ? " tag-end" : "";
             const chapter = chapterOf(index, e.id);
             const name = `${entryNumber(e.number)} ${e.title}`;
             const n = rank.get(e.id) ?? 0;
             return (
               <a
                 key={e.id}
-                className={`cab-spec${edge}`}
+                className="cab-spec"
                 href={entryHref(e.id)}
                 data-entry={e.id}
                 aria-label={name}
@@ -323,9 +350,15 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
                     "--bob": `${(-((n * 0.618) % 1) * 7).toFixed(2)}s`,
                   } as React.CSSProperties
                 }
-                onPointerEnter={() => spin(e, Infinity)}
+                onPointerEnter={(ev) => {
+                  fitTag(ev.currentTarget);
+                  spin(e, Infinity);
+                }}
                 onPointerLeave={() => stopSpin(e.id)}
-                onFocus={() => spin(e, Infinity)}
+                onFocus={(ev) => {
+                  fitTag(ev.currentTarget);
+                  spin(e, Infinity);
+                }}
                 onBlur={() => stopSpin(e.id)}
               >
                 <span className="cab-arrive">
