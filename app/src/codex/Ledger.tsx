@@ -6,7 +6,7 @@ import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
-import { FieldJournal, ReviewSession } from "./Journal";
+import { FieldJournal, ReviewDue, ReviewSession } from "./Journal";
 import { Lesson } from "./Lesson";
 import { LiveText } from "./LiveText";
 import { jumpTo, pageNotes, sourceHref, splitCitation, STRUCTURE_NOTE, type PageNotes } from "./sources";
@@ -21,16 +21,18 @@ export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molec
   const notes = useMemo(() => pageNotes(entry), [entry]);
   if (reviewing) {
     // Reviewing hides every part name on the page: the question is which part is lit up.
+    // The session waits for the specimen: its part cards ask about parts present in it.
     return (
       <div className="ledger reviewing">
         <EntryHeader store={store} />
-        <ReviewSession store={store} molecule={molecule} />
+        {molecule && <ReviewSession store={store} molecule={molecule} />}
       </div>
     );
   }
   return (
     <div className="ledger">
       <EntryHeader store={store} />
+      <ReviewDue store={store} molecule={molecule} />
       <Lesson store={store} />
       <EntryAbout store={store} notes={notes} />
       <StatsLedger entry={entry} molecule={molecule} notes={notes} />

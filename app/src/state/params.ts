@@ -55,11 +55,23 @@ export function readParams(search = window.location.search): Params {
 
 export const params = readParams();
 
-/** Link to another entry: keeps this session's flags (persist, flat, …) but not this entry's view. */
+/** Link to another entry: keeps this session's flags (persist, flat, …) but not this entry's view or review. */
 export function entryHref(id: string, search = window.location.search): string {
   const q = new URLSearchParams(search);
-  for (const k of ["variant", "view", "lod", "stop"]) q.delete(k);
+  for (const k of ["variant", "view", "lod", "stop", "review"]) q.delete(k);
   q.set("entry", id);
+  return `?${q.toString()}`;
+}
+
+/**
+ * Link to the field journal's review of an entry's due cards; with no entry, of the first
+ * entry in reading order that has some (App.tsx). It loads the page afresh, not in place.
+ */
+export function reviewHref(id?: string, search = window.location.search): string {
+  const q = new URLSearchParams(search);
+  for (const k of ["entry", "variant", "view", "lod", "stop"]) q.delete(k);
+  if (id) q.set("entry", id);
+  q.set("review", "1");
   return `?${q.toString()}`;
 }
 

@@ -228,6 +228,37 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
 export const labelledFound = (p: Progress, entry: string): number =>
   (p.discovered[entry] ?? []).filter((part) => p.cards[partCard(entry, part)] !== undefined).length;
 
+/**
+ * Review cards due by `day`, counted per entry (only the entries in `entries`, when given).
+ * A question card counts once its question has an answer. This reads progress alone: a card
+ * whose part or question has since left its entry still counts here; the review session,
+ * which has the entry's page, skips it.
+ */
+export function dueByEntry(p: Progress, entries?: Iterable<string>, day = today()): Map<string, number> {
+  const only = entries ? new Set(entries) : null;
+  const due = new Map<string, number>();
+  for (const [id, card] of Object.entries(p.cards)) {
+    const [kind, entry, target] = id.split(":");
+    if (card.due > day || (only && !only.has(entry))) continue;
+    if (kind === "predict" ? !p.answers[entry]?.[target] : kind !== "part") continue;
+    due.set(entry, (due.get(entry) ?? 0) + 1);
+  }
+  return due;
+}
+
+/** How many review cards are due by `day` across every entry (or only those in `entries`): "3 cards to review". */
+export function dueCount(p: Progress, entries?: Iterable<string>, day = today()): number {
+  let n = 0;
+  for (const k of dueByEntry(p, entries, day).values()) n += k;
+  return n;
+}
+
+/** The day the next card not yet due comes back, or null when none is waiting. */
+export function nextDueDay(p: Progress, day = today()): number | null {
+  const later = Object.values(p.cards).map((c) => c.due).filter((d) => d > day);
+  return later.length ? Math.min(...later) : null;
+}
+
 /** A file a learner can keep or move to another device (no account needed). */
 export const EXPORT_FORMAT = "atlas.progress/1";
 
