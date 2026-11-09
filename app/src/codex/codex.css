@@ -1682,8 +1682,10 @@ a.entry-card:hover {
   background: rgba(255, 250, 240, 0.8);
 }
 
+/* At rest the drawing fills the thumb; while it turns (Contents.tsx), each view sets its own size. */
 .entry-card .thumb {
-  display: block;
+  display: grid;
+  place-items: center;
   width: 76px;
   height: 76px;
 }
@@ -2804,15 +2806,12 @@ a.entry-card:hover {
   color: var(--ink-2);
 }
 
-.contents-browse select {
-  min-width: 0;
-  max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  color: var(--ink);
+.contents-browse .seg {
+  background: rgba(255, 250, 240, 0.6);
+}
+
+.contents-browse .seg button {
+  padding: 4px 12px;
 }
 
 .contents-trademarks {

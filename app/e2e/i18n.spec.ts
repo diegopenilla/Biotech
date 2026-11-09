@@ -323,12 +323,12 @@ test("contents can be browsed by course unit", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openView(page, "entry=atp-synthase");
   await page.locator(".contents-open").click();
-  await page.locator(".contents-browse select").selectOption("ap-bio");
+  await page.locator(".contents-browse [data-by='ap-bio']").click();
   const unit3 = page.locator("dialog.contents section", { has: page.locator("h3", { hasText: "Unit 3 · Cellular energetics" }) });
   await expect(unit3.locator(".entry-card[data-entry='atp-synthase']")).toHaveCount(1);
   const unit6 = page.locator("dialog.contents section", { has: page.locator("h3", { hasText: "Unit 6" }) });
   await expect(unit6.locator(".entry-card[data-entry='ribosome']")).toHaveCount(1);
-  await page.locator(".contents-browse select").selectOption("chapters");
+  await page.locator(".contents-browse [data-by='chapters']").click();
   // Back to the atlas's own shape: units in course order (h3), their story chapters (h4).
   const index = codexIndex();
   await expect(page.locator("dialog.contents .unit-head h3")).toHaveText(
