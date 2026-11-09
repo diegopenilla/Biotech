@@ -10,7 +10,12 @@
 5. Load `codex/<lang>/<entry>.json` and create the zustand store (`state/codex.ts`).
 6. `?teacher=1` renders `codex/TeacherSlips.tsx` instead.
 
-**Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting). Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`).
+**Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting), so `public/_headers` lets browsers keep `/codex/*` and `/packs/*` for a year (immutable); `.spk` files are sent as `application/x-protobuf`, a type Cloudflare compresses. Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`): meta and the lightest level first (the model is drawn as beads, `Molecule.partial`), then the atoms, which dissolve in over them; `body[data-ready]` waits for the atoms. Both stages stream, with a percentage in the inking caption.
+
+**Loading and failing (never a blank page):**
+- `index.html` draws the opening before any script (paper, top bar, the mark; inline `.boot` styles; a `<noscript>` line in five languages); `codex/Boot.tsx` draws the same until the codex is read, and "Try again" if it can't be.
+- While a pack loads, the stage shows the entry's index `thumbnail` pulsing (`codex/InkPlate.tsx`), the dock (inert) and the turnaround strip at their heights; the canvas dissolves in over it once measured (`.specimen[data-drawn]`; the scale waits too). A failed pack says so with Try again (`useMolecule().retry`).
+- No WebGL 2 (`render/webgl.ts canDrawWebGL`), a canvas that throws (`SpecimenBoundary`) or a graphics context lost for 3 s: `InkSpecimen` shows the current view's ink study with a note; the ledger, lesson, turnaround strip and page turns keep working, and no `.spk` is fetched. Tested in `e2e/resilience.spec.ts`.
 The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.bin` (element + residue class per atom), units per chain and flag bit 3 (buried within its piece); the app does not read them yet. Formats: [pack-format.md](pack-format.md).
 
 **URL state:**
@@ -127,7 +132,7 @@ Other components:
 
 ## Site pages (`app/site/`)
 
-- `site/site.mjs` (the Vite plugin `sitePlugin`) writes `/privacy`, `/licenses`, `/impressum` (English) and `/<lang>/…` for every live language, `sitemap.xml`, `robots.txt` and `licenses.txt` into `dist/`; `npm run dev` serves them from memory. Plain HTML with an inline stylesheet and no script (CSP `script-src 'self'`); fonts are the app's own built files.
+- `site/site.mjs` (the Vite plugin `sitePlugin`) writes `/privacy`, `/licenses`, `/impressum` (English) and `/<lang>/…` for every live language, `sitemap.xml`, `robots.txt` and `licenses.txt` into `dist/`; `npm run dev` serves them from memory. It also writes a 404 page per language (`/404.html`, `/<lang>/404.html`: noindex, the way into the atlas and every ready entry by unit); Cloudflare serves the nearest one with status 404 (`wrangler.jsonc` `not_found_handling: "404-page"`), and so does `vite preview`. Plain HTML with an inline stylesheet and no script (CSP `script-src 'self'`); fonts are the app's own built files.
 - `site/words.mjs` holds their text in every language (`OPERATOR`, `IMPRESSUM`; Claude translates, as for the app). Inline markup: `[label](url)`, `[label](@page)`, `` `code` ``, `{structures}`/`{packages}` counted at build.
 - The app links to them through `codex/LegalLinks.tsx` (home footer, end of the Contents), with the catalog keys `legal.nav`, `legal.privacy`, `legal.licenses`, `legal.impressum`.
 - `state/head.ts` sets the canonical link for the page shown (home or entry, `?entry=&lang=` as in the sitemap); `index.html` has none of its own because it serves every page.
@@ -151,7 +156,8 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep (entries and the home page); label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
 | `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
 | `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
-| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link |
+| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link; the 404 page; the opening in `index.html` |
+| `resilience.spec.ts` | the loading plate (nothing moves when the model arrives); beads before atoms with a percentage; a failed pack or codex with Try again; no WebGL; a lost graphics context |
 | `schema.spec.ts` | the JSON Schema export is fresh |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.
