@@ -2129,12 +2129,12 @@ a.entry-card:hover {
   pointer-events: auto;
 }
 
+/* The bar and its length on one line, the length on the bar's baseline. */
 .scale-bar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  margin-bottom: 10px;
+  align-items: flex-end;
+  gap: 6px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2146,8 +2146,12 @@ a.entry-card:hover {
 
 .ruler {
   position: relative;
-  height: 34px;
-  margin-top: 16px;
+  height: 30px;
+  margin-top: 20px;
+}
+
+.ruler:has(.high) {
+  margin-top: 34px;
 }
 
 .ruler-axis {
@@ -2156,25 +2160,26 @@ a.entry-card:hover {
   right: 0;
   top: 12px;
   height: 1px;
-  background: var(--sepia);
+  background: var(--ink-2);
 }
 
 .ruler-tick {
   position: absolute;
-  top: 14px;
+  top: 15px;
   transform: translateX(-50%);
-  font-size: 9px;
+  font-size: 11px;
+  line-height: 1.2;
   white-space: nowrap;
-  color: var(--sepia);
+  color: var(--ink-2);
 }
 
 .ruler-tick i {
   position: absolute;
   left: 50%;
-  top: -5px;
+  top: -6px;
   width: 1px;
   height: 4px;
-  background: var(--sepia);
+  background: var(--ink-2);
 }
 
 .ruler-tick:nth-child(odd) {
@@ -2193,8 +2198,9 @@ a.entry-card:hover {
 
 .ruler-mark b {
   position: absolute;
-  bottom: 11px;
+  bottom: calc(100% + 1px);
   left: 0;
+  line-height: 1;
   font-family: var(--hand);
   font-size: 15px;
   font-weight: 500;
@@ -2206,7 +2212,23 @@ a.entry-card:hover {
   border-color: var(--sepia);
 }
 
-/* Ranges label their upper end; alternate landmarks reach higher so labels don't collide. */
+/* A range is a band along the axis between two ticks, named at its upper end. A name that
+   would crowd the one before it reaches higher (ScaleRuler, .high). */
+.ruler-mark.range {
+  border-top: 0;
+}
+
+.ruler-mark.range::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--ink-2);
+  opacity: 0.3;
+}
+
 .ruler-mark.range b {
   left: auto;
   right: 0;
