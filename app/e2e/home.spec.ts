@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { APP, codexIndex } from "./helpers";
+import { APP, codexIndex, entryJson } from "./helpers";
 
 /**
- * The home page at the bare address: what the atlas is, a way in, and the cabinet of every
- * specimen ready to open, drawn to one scale. Its specimens open their pages in place, and
- * the wordmark and the browser's back turn home again.
+ * The home page at the bare address: what the atlas is, a way in, the review cards due, and
+ * the cabinet of every specimen ready to open, drawn to one scale. Its specimens open their
+ * pages in place (on a touch screen, the first tap names one), the wordmark and the
+ * browser's back turn home again, and the specimens already opened carry a mark.
  */
 
 interface IndexEntry {
@@ -14,6 +15,7 @@ interface IndexEntry {
   number: number;
   title: string;
   status: string;
+  hook?: string;
 }
 
 const en: Record<string, string> = JSON.parse(readFileSync(resolve(APP, "src/i18n/catalogs/en.json"), "utf8"));
@@ -54,8 +56,13 @@ test("the bare address is the home page: every ready specimen, each a link to it
   for (const e of ready.slice(0, 3)) {
     await expect(page.locator(`.cab-spec[data-entry='${e.id}']`)).toHaveAttribute("href", `?persist=0&entry=${e.id}`);
   }
-  // The way in starts at the beginning when nothing has been read yet.
-  await expect(page.locator(".home-start")).toHaveAttribute("data-entry", ready[0].id);
+  // The way in starts at the first page with a lesson's opening question when nothing has been read yet.
+  const first = ready.find((e) => e.hook) ?? ready[0];
+  await expect(page.locator(".home-start")).toHaveAttribute("data-entry", first.id);
+  await expect(page.locator(".home-start")).toContainText(first.title);
+  await expect(page.locator(".home-review")).toHaveCount(0); // nothing to review yet
+  // Never opened, so no specimen carries a mark.
+  await expect(page.locator(".cab-mark")).toHaveCount(0);
 
   // Every specimen stands inside the cabinet, and a bigger drawing is drawn bigger (one scale).
   const field = (await page.locator(".cab").boundingBox())!;
@@ -86,6 +93,91 @@ test("pointing at a specimen names it; Shelves puts the same specimens on one sh
   expect(shown.length).toBeGreaterThan(1);
   for (const name of shown) expect(units.map((u) => u.title)).toContain(name);
   await expect(page.locator(".cab-spec")).toHaveCount(readingOrder().length);
+  // Each unit's name is the title of the row it heads: above its shelf's specimens, below the shelf before.
+  await page.waitForTimeout(1200); // the specimens move to their shelves
+  const rows = await page.locator(".cab-shelf").evaluateAll((shelves) =>
+    shelves.map((s) => ({ line: s.getBoundingClientRect().top, name: s.querySelector(".cab-unit")?.getBoundingClientRect() })),
+  );
+  rows.forEach((row, i) => {
+    if (!row.name) return;
+    expect(row.name.bottom).toBeLessThan(row.line);
+    if (i > 0) expect(row.name.top).toBeGreaterThan(rows[i - 1].line);
+  });
+});
+
+test("on a touch screen the first tap names a specimen and the second opens it", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await context.newPage();
+  await openHome(page);
+  const [a, b] = readingOrder();
+  const spec = (e: IndexEntry) => page.locator(`.cab-spec[data-entry='${e.id}']`);
+  await spec(a).scrollIntoViewIfNeeded();
+  await spec(a).tap();
+  await expect(spec(a)).toHaveClass(/named/);
+  await expect(spec(a).locator(".cab-tag")).toHaveCSS("opacity", "1");
+  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  // Another specimen takes the name over.
+  await spec(b).tap();
+  await expect(spec(b)).toHaveClass(/named/);
+  await expect(spec(a)).not.toHaveClass(/named/);
+  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  await spec(b).tap();
+  await page.waitForURL((url) => url.searchParams.get("entry") === b.id);
+  await context.close();
+});
+
+test("cards due for review are on the home page, a link to the review", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // Two labelled parts of one page due today, one of another page due tomorrow.
+  const [a, b] = readingOrder().filter((e) => entryJson(e.id).parts.filter((p: { label?: string }) => p.label).length >= 2);
+  const parts = entryJson(a.id).parts.filter((p: { label?: string }) => p.label).map((p: { id: string }) => p.id);
+  const day = Math.floor(Date.now() / 86_400_000);
+  const cards = {
+    [`part:${a.id}:${parts[0]}`]: { box: 0, due: day - 1 },
+    [`part:${a.id}:${parts[1]}`]: { box: 1, due: day },
+    [`part:${b.id}:x`]: { box: 2, due: day + 1 },
+  };
+  await page.addInitScript((data) => {
+    if (!localStorage.getItem("codex:v2")) localStorage.setItem("codex:v2", data);
+  }, JSON.stringify({ v: 2, cards }));
+  await openHome(page, "");
+  const review = page.locator(".home-review");
+  await expect(review).toHaveText("2 cards to review");
+  await expect(review).toHaveAttribute("href", `?entry=${a.id}&review=1`);
+  await review.click();
+  await page.waitForURL((url) => url.searchParams.get("review") === "1");
+  await expect(page.locator(".review")).toBeVisible();
+});
+
+test("the cabinet remembers what was opened: a mark once opened, the recap's seal once the lesson is done", async ({ page }) => {
+  test.slow(); // two page turns
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const [done, seen, opened] = readingOrder();
+  await page.addInitScript(
+    ({ done, seen }) => {
+      if (!localStorage.getItem("codex:v2")) {
+        localStorage.setItem("codex:v2", JSON.stringify({ v: 2, visited: { [done]: ["0"], [seen]: ["0"] }, done: { [done]: 20000 } }));
+      }
+    },
+    { done: done.id, seen: seen.id },
+  );
+  await openHome(page, "");
+  const spec = (e: IndexEntry) => page.locator(`.cab-spec[data-entry='${e.id}']`);
+  await expect(page.locator(".cab-mark")).toHaveCount(2);
+  await expect(spec(done)).toHaveAttribute("data-mark", "done");
+  await expect(spec(done).locator(".cab-mark.done")).toHaveCount(1);
+  await expect(spec(seen)).toHaveAttribute("data-mark", "seen");
+  await expect(spec(seen)).toHaveAttribute("aria-label", new RegExp(`${seen.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}, opened before$`));
+  await expect(spec(opened)).not.toHaveAttribute("data-mark");
+
+  // Opening a page marks its specimen; nothing but the one progress record is stored.
+  await spec(opened).click();
+  await page.waitForURL((url) => url.searchParams.get("entry") === opened.id);
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await page.locator(".topbar .wordmark").click();
+  await expect(page.locator(".home")).toBeVisible();
+  await expect(spec(opened)).toHaveAttribute("data-mark", "seen");
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(["codex:v2"]);
 });
 
 test("a specimen opens its page in place; the wordmark and back turn home, forward turns again", async ({ page }) => {
@@ -134,6 +226,9 @@ test("the way in carries on where the learner left off", async ({ page }) => {
 test("on a phone the home page scrolls and nothing is wider than the phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openHome(page);
+  // The cabinet starts in the first screen; the steps follow it.
+  expect((await page.locator(".cab").boundingBox())!.y).toBeLessThan(844 - 300);
+  await expect(page.locator(".home-field .home-steps")).toBeVisible();
   for (const arrange of ["cloud", "shelves"]) {
     await page.locator(`.home-arrange button[data-arrange='${arrange}']`).click();
     await page.waitForTimeout(1200); // the specimens move to their new places, and their names follow
