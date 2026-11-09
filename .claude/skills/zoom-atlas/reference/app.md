@@ -125,6 +125,14 @@ Other components:
   - Never put molecule words in catalogs.
   - Quote provenance with `translate="no" lang="en"`.
 
+## Site pages (`app/site/`)
+
+- `site/site.mjs` (the Vite plugin `sitePlugin`) writes `/privacy`, `/licenses`, `/impressum` (English) and `/<lang>/…` for every live language, `sitemap.xml`, `robots.txt` and `licenses.txt` into `dist/`; `npm run dev` serves them from memory. Plain HTML with an inline stylesheet and no script (CSP `script-src 'self'`); fonts are the app's own built files.
+- `site/words.mjs` holds their text in every language (`OPERATOR`, `IMPRESSUM`; Claude translates, as for the app). Inline markup: `[label](url)`, `[label](@page)`, `` `code` ``, `{structures}`/`{packages}` counted at build.
+- The app links to them through `codex/LegalLinks.tsx` (home footer, end of the Contents), with the catalog keys `legal.nav`, `legal.privacy`, `legal.licenses`, `legal.impressum`.
+- `state/head.ts` sets the canonical link for the page shown (home or entry, `?entry=&lang=` as in the sitemap); `index.html` has none of its own because it serves every page.
+- Icons and the share card: `npm run icons` (`scripts/build-icons.mjs`), committed PNGs in `public/`.
+
 ## Styles
 
 Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 --sepia --rule --sanguine --ok --serif --sans --hand`. Fonts are self-hosted (@fontsource): EB Garamond, Inter, Caveat. Caveat has no Greek, so it falls back to EB Garamond.
@@ -143,7 +151,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep (entries and the home page); label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
 | `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
 | `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
-| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry |
+| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link |
 | `schema.spec.ts` | the JSON Schema export is fresh |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.

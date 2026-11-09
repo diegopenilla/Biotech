@@ -8,6 +8,7 @@ import { entryNumber } from "./Contents";
 import { cloudLayout, shelfLayout, type Layout, type Specimen } from "./homeLayout";
 import { MarkIcon, NextIcon } from "./icons";
 import { LanguageControl } from "./LanguageMenu";
+import { LegalLinks } from "./LegalLinks";
 import { chapterOf, readingOrder, unitGroups, type IndexEntry } from "./nav";
 
 /**
@@ -61,6 +62,9 @@ export function Home({ index }: { index: CodexIndex }) {
         </section>
         <Cabinet index={index} entries={ready} />
       </main>
+      <footer className="home-foot">
+        <LegalLinks className="home-legal" />
+      </footer>
     </div>
   );
 }

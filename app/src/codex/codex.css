@@ -2821,6 +2821,31 @@ a.entry-card:hover {
   color: var(--ink-2);
 }
 
+/* Links to the static pages (privacy, licences, Impressum): the home page's footer and the contents' last line. */
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font: 400 12px/1.5 var(--sans);
+}
+
+.legal-links a {
+  color: var(--ink-2);
+  text-underline-offset: 2px;
+}
+
+.legal-links a:hover {
+  color: var(--sanguine);
+}
+
+.contents-legal {
+  margin: 14px 0 4px;
+}
+
+.home-foot {
+  padding: 6px clamp(24px, 4vw, 64px) 12px;
+}
+
 /* ---- how do we know? ---------------------------------------------------------- */
 
 .provenance {
@@ -2854,7 +2879,7 @@ a.entry-card:hover {
 
 .home {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
@@ -3187,8 +3212,21 @@ a.entry-card:hover {
   }
 }
 
-/* Phones: the words first, then the cabinet; the page scrolls. */
+/* Phones: the words first, then the cabinet, then the footer; the page scrolls. */
 @media (max-width: 900px) {
+  .home {
+    grid-template-rows: auto auto auto;
+  }
+
+  /* The page scrolls: the words and the cabinet take the height they need, and the footer follows them. */
+  .home-main {
+    min-height: auto;
+  }
+
+  .home-foot {
+    padding: 0 20px 24px;
+  }
+
   .home-main {
     grid-template-columns: minmax(0, 1fr);
   }

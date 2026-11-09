@@ -10,6 +10,7 @@ import { loadEntry, loadIndex } from "./content/load";
 import { currentLang, initI18n, t } from "./i18n";
 import { negotiate } from "./i18n/negotiate";
 import { createCodexStore, type CodexStore, type Look } from "./state/codex";
+import { setCanonical } from "./state/head";
 import { entryHref, homeHref, params, readParams, type Params } from "./state/params";
 import { readProgress } from "./state/progress";
 import { parseHash, syncHash, type HashState } from "./state/urlHash";
@@ -77,10 +78,12 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   // The bare address is the home page (the bare specimen and the journal review still open an entry).
   if (!found && params.ui && !params.review) {
     document.title = t("home.title");
+    setCanonical(null);
     return { index };
   }
   const entry = await loadEntry(found ?? available[0], lang);
   document.title = t("app.title", { title: entry.title });
+  setCanonical(entry.id);
   return { index, store: openStore(index, entry, hash, params) };
 }
 
@@ -140,6 +143,7 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
           if (push !== null) history.pushState(null, "", push);
           flushSync(() => show(next));
           document.title = t("app.title", { title: entry.title });
+          setCanonical(entry.id);
           // Paging with the keyboard keeps focus on the pager.
           if (pager) {
             const again = document.querySelector<HTMLElement>(`.pager-link[data-action="${pager}"][href]`);
@@ -158,6 +162,7 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
         if (push !== null) history.pushState(null, "", push);
         flushSync(() => show(null));
         document.title = t("home.title");
+        setCanonical(null);
       });
     };
 
