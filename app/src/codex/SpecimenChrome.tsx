@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { asset } from "../content/load";
 import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
@@ -68,13 +68,74 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
 }
 
 /**
+ * What each colour means, with the parts each one paints. A row whose colour is one part's
+ * lights that part on the model while pointed at or focused, as its label does; a click selects it.
+ */
+function ColourKey({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
+  const palette = store((s) => s.index.palette);
+  const lit = store((s) => s.hovered ?? s.selected);
+  const selected = store((s) => s.selected);
+  const { hover, toggle } = store.getState();
+  const id = useId();
+  const parts = molecule?.meta.parts.filter((p) => p.atoms > 0) ?? [];
+  const rows = (molecule?.meta.roles ?? []).map((role) => {
+    const painted = parts.filter((p) => p.roles?.includes(role));
+    return { role, part: painted.length === 1 ? painted[0].id : null };
+  });
+  // Closing the key lets go of a part one of its rows was lighting.
+  useEffect(
+    () => () => {
+      const s = store.getState();
+      if (s.hovered && rows.some((r) => r.part === s.hovered)) s.hover(null);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- on close only
+    [],
+  );
+  return (
+    <div className="key" role="group" aria-labelledby={id}>
+      <p className="key-heading" id={id}>
+        {t("dock.colourKey")}
+      </p>
+      <ul>
+        {rows.map(({ role, part }) => {
+          const swatch = <span className="swatch" style={{ background: palette.colors[role] }} aria-hidden />;
+          return (
+            <li key={role}>
+              {part ? (
+                <button
+                  className={`key-row${lit === part ? " lit" : ""}`}
+                  data-part={part}
+                  aria-pressed={selected === part}
+                  onMouseEnter={() => hover(part)}
+                  onMouseLeave={() => hover(null)}
+                  onFocus={() => hover(part)}
+                  onBlur={() => hover(null)}
+                  onClick={() => toggle(part)}
+                >
+                  {swatch}
+                  {palette.labels[role]}
+                </button>
+              ) : (
+                <span className="key-row">
+                  {swatch}
+                  {palette.labels[role]}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/**
  * The specimen's controls, in one quiet row over the drawing: what is shown on the left
  * (organism or state, atoms or residues, shaded or illustration), tools on the right (reset
  * view, cut, colour key, copy link, VR). The row lets clicks through to the model between its groups.
  */
 export function ControlsDock({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
-  const index = store((s) => s.index);
   const variant = store((s) => s.variant);
   const lod = store((s) => s.lod);
   const look = store((s) => s.look);
@@ -100,7 +161,6 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
       window.prompt(t("dock.copyPrompt"), window.location.href);
     }
   };
-  const roles = molecule?.meta.roles ?? [];
   const copyLabel = t(copied ? "dock.copied" : "dock.copy");
   return (
     <div className="dock">
@@ -172,16 +232,7 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
         <span className="tool-note" role="status">
           {copied ? t("dock.copied") : ""}
         </span>
-        {keyOpen && (
-          <ul className="key" aria-label={t("dock.colourKey")}>
-            {roles.map((r) => (
-              <li key={r}>
-                <span className="swatch" style={{ background: index.palette.colors[r] }} />
-                {index.palette.labels[r]}
-              </li>
-            ))}
-          </ul>
-        )}
+        {keyOpen && <ColourKey store={store} molecule={molecule} />}
       </div>
     </div>
   );

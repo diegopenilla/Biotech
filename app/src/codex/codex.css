@@ -282,6 +282,36 @@ a {
   position: relative;
 }
 
+/* Popovers (the language panel, the colour key, the dock's menu): one opaque sheet of paper over the page. */
+.lang-panel,
+.key,
+.dock-menu {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--grain), var(--paper);
+  box-shadow: 0 14px 36px rgba(60, 40, 20, 0.22);
+  color: var(--ink);
+  transform-origin: top right;
+}
+
+/* They come in lifted a little, as if just laid down. */
+@media (prefers-reduced-motion: no-preference) {
+  .lang-panel,
+  .key,
+  .dock-menu {
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+
+  @starting-style {
+    .lang-panel,
+    .key,
+    .dock-menu {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+}
+
 .lang-panel {
   position: absolute;
   top: calc(100% + 8px);
@@ -290,11 +320,6 @@ a {
   width: 292px;
   max-width: calc(100vw - 16px);
   padding: 14px 16px 16px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--grain), var(--paper);
-  box-shadow: 0 14px 36px rgba(60, 40, 20, 0.22);
-  color: var(--ink);
   overflow-wrap: break-word;
 }
 
@@ -1880,6 +1905,11 @@ a.entry-card:hover {
   opacity: 0.35;
 }
 
+/* Under the open colour key (LeaderLabels): out of the way until it closes. */
+.leader-label.covered {
+  visibility: hidden;
+}
+
 @keyframes ink-in {
   to {
     stroke-dashoffset: 0;
@@ -2095,26 +2125,61 @@ a.entry-card:hover {
   display: none;
 }
 
+/* The colour key: what each colour means; a row painting one part lights it, as its label does. */
 .key {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  display: grid;
-  gap: 3px;
+  z-index: 3;
   width: max-content;
   max-width: min(280px, calc(100vw - 32px));
-  margin: 0;
-  padding: 10px 12px;
-  list-style: none;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: rgba(243, 235, 221, 0.96);
+  padding: 10px 6px 6px;
 }
 
-.key li {
+.key-heading {
+  margin: 0 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.key ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key-row {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-align: start;
+  color: var(--ink-2);
+}
+
+button.key-row:hover,
+.key-row.lit {
+  background: rgba(255, 250, 240, 0.9);
+  color: var(--ink);
+}
+
+.key .swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  box-shadow: 0 0 0 1px rgba(43, 33, 24, 0.35);
+}
+
+.key-row.lit .swatch {
+  box-shadow: 0 0 0 1.5px var(--sanguine);
 }
 
 /* scale */

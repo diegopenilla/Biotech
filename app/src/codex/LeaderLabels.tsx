@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CodexStore } from "../state/codex";
 import { fitLabel, LABEL_MARGIN, labelColumn, layoutLabels, type LabelInput, type LabelSides } from "./labels";
 
@@ -6,6 +6,7 @@ import { fitLabel, LABEL_MARGIN, labelColumn, layoutLabels, type LabelInput, typ
 const EDGE = 8;
 /** Size of the second-language line relative to the label. */
 const ALT_SCALE = 0.8;
+const NONE: ReadonlySet<string> = new Set();
 
 /**
  * Handwritten labels in the specimen's margins with ink leader lines to their parts.
@@ -30,6 +31,7 @@ export function LeaderLabels({
   const orbiting = store((s) => s.orbiting);
   const reviewing = store((s) => s.reviewing);
   const alt = store((s) => s.alt);
+  const keyOpen = store((s) => s.keyOpen);
   const narrow = width < 560;
   // Names are measured with the labels' own font (a hidden probe label), once fonts have loaded.
   const probe = useRef<SVGTextElement>(null);
@@ -69,8 +71,24 @@ export function LeaderLabels({
   const lit = hovered ?? selected;
   const { hover, toggle } = store.getState();
 
+  // Labels under the open colour key would show through it: they step aside until it closes.
+  const svg = useRef<SVGSVGElement>(null);
+  const [covered, setCovered] = useState(NONE);
+  useLayoutEffect(() => {
+    const key = keyOpen ? svg.current?.closest(".specimen")?.querySelector(".key") : null;
+    if (!key || !svg.current) return setCovered(NONE);
+    const k = key.getBoundingClientRect();
+    const under = new Set<string>();
+    for (const g of svg.current.querySelectorAll<SVGGElement>("g.leader-label")) {
+      const r = g.querySelector("text")?.getBoundingClientRect();
+      if (r && r.left < k.right && k.left < r.right && r.top < k.bottom && k.top < r.bottom) under.add(g.dataset.part ?? "");
+    }
+    setCovered(under);
+  }, [keyOpen, placed]);
+
   return (
     <svg
+      ref={svg}
       className={`leaders${orbiting || reviewing || !labels ? " hidden" : ""}`}
       width={width}
       height={height}
@@ -86,7 +104,7 @@ export function LeaderLabels({
         return (
           <g
             key={`${l.part}-${Math.round(l.ax)}-${Math.round(l.ay)}`}
-            className={`leader-label${lit === l.part ? " lit" : lit ? " dim" : ""}`}
+            className={`leader-label${lit === l.part ? " lit" : lit ? " dim" : ""}${covered.has(l.part) ? " covered" : ""}`}
             data-part={l.part}
             data-side={l.side}
             onMouseEnter={() => hover(l.part)}
