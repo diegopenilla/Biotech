@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CodexStore } from "../state/codex";
-import { fitLabel, labelColumn, layoutLabels, type LabelInput } from "./labels";
+import { fitLabel, LABEL_MARGIN, labelColumn, layoutLabels, type LabelInput, type LabelSides } from "./labels";
 
 /** Space kept between a label and the canvas edge, px. */
 const EDGE = 8;
@@ -16,11 +16,14 @@ export function LeaderLabels({
   labels,
   width,
   height,
+  sides,
 }: {
   store: CodexStore;
   labels: LabelInput[] | null;
   width: number;
   height: number;
+  /** Margins the framing kept clear for labels (Scene, labelSides). */
+  sides?: LabelSides;
 }) {
   const hovered = store((s) => s.hovered);
   const selected = store((s) => s.selected);
@@ -56,13 +59,13 @@ export function LeaderLabels({
       return { ...l, ...fit, height, lines: altLine ? [...fit.lines, altLine] : fit.lines, altLine };
     });
     const extras = new Map(fitted.map((l) => [l.part, { small: l.small, alt: l.altLine !== null }]));
-    return layoutLabels(fitted, { width, height, column, gap: narrow ? 20 : 24, margin: 56 }).map((l) => ({
+    return layoutLabels(fitted, { width, height, column, gap: narrow ? 20 : 24, margin: LABEL_MARGIN, sides }).map((l) => ({
       ...l,
       small: extras.get(l.part)?.small ?? false,
       alt: extras.get(l.part)?.alt ?? false,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- fontsReady: re-measure once fonts load
-  }, [labels, width, height, narrow, fontsReady, alt]);
+  }, [labels, width, height, narrow, fontsReady, alt, sides]);
   const lit = hovered ?? selected;
   const { hover, toggle } = store.getState();
 
