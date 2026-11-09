@@ -136,7 +136,7 @@ test("on a phone the home page scrolls and nothing is wider than the phone", asy
   await openHome(page);
   for (const arrange of ["cloud", "shelves"]) {
     await page.locator(`.home-arrange button[data-arrange='${arrange}']`).click();
-    await page.waitForTimeout(1000); // the specimens move to their new places
+    await page.waitForTimeout(1200); // the specimens move to their new places, and their names follow
     const overflow = await page.evaluate(() => {
       const home = document.querySelector(".home")!;
       const wide = [...home.querySelectorAll<HTMLElement>(".home-copy *, .cab-spec, .home-arrange")].filter(
@@ -147,6 +147,15 @@ test("on a phone the home page scrolls and nothing is wider than the phone", asy
     expect(overflow.scroll, arrange).toBeLessThanOrEqual(390);
     expect(overflow.wide, arrange).toEqual([]);
   }
+  // The longest name, shown, stays on the phone's screen.
+  const longest = readingOrder().reduce((a, b) => (b.title.length > a.title.length ? b : a));
+  const spec = page.locator(`.cab-spec[data-entry='${longest.id}']`);
+  await spec.scrollIntoViewIfNeeded();
+  await spec.hover();
+  await page.waitForTimeout(400);
+  const tag = (await spec.locator(".cab-tag").boundingBox())!;
+  expect(tag.x).toBeGreaterThanOrEqual(0);
+  expect(tag.x + tag.width).toBeLessThanOrEqual(390);
   await page.locator(".cab-spec").last().scrollIntoViewIfNeeded();
   await expect(page.locator(".cab-spec").last()).toBeInViewport();
 });

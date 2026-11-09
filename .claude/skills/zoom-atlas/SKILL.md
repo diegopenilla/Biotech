@@ -6,12 +6,12 @@ description: How the Biology Zoom Atlas repo works and the rules for changing it
 # Biology Zoom Atlas
 
 A free, multilingual, web-first (WebXR-ready) atlas of biology structures for students aged about 10 through college.
-- Its name is **Zoomarium** (domain zoomarium.com, not yet connected), with "Biology Zoom Atlas" as the line under it (`app.name`, `home.tagline`).
+- Its name is **Zoomarium** (https://zoomarium.com), with "Biology Zoom Atlas" as the line under it (`app.name`, `home.tagline`).
 - The bare address is the home page: what the atlas is, a way in, and a cabinet of every ready specimen drawn to one scale ([reference/app.md](reference/app.md#home-page-codexhometsx-codexhomelayoutts)).
 - Each structure is a **Codex Entry**, a naturalist's-notebook page: a ledger (text) on the left and a living 3D specimen on the right.
 - The 3D models are built from real PDB atomic coordinates.
 - Every number on a page cites its source.
-- Live site: https://biotech.jdchipox.workers.dev (a Cloudflare Worker serving static files; every push to the default branch redeploys it).
+- Live site: https://zoomarium.com (also https://biotech.jdchipox.workers.dev; a Cloudflare Worker serving static files; a merge to `main` deploys it once the tests pass).
 
 Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
@@ -114,16 +114,21 @@ The app's URL flags:
 
 ## Git, CI, deploy
 
-- Work and deploys happen on `main` (GitHub's default branch since 2026-10-29). Cloudflare Workers Builds deploys `main`, once its production branch is set to `main` in the dashboard (Workers & Pages → biotech → Settings → Build → Branch control). The old `claude/inspiring-goldberg-s4y5xq` branch is retired.
-- CI runs on pull requests and pushes to `main`: pytest, then build + Playwright. It also writes an i18n status table to the job summary.
+- Work happens in pull requests to `main` (GitHub's default branch since 2026-10-29); a merge to `main` deploys. The old `claude/inspiring-goldberg-s4y5xq` branch is retired.
+- **CI and deploy** (`.github/workflows/ci.yml`), the same setup as PlanetHunt:
+  - every pull request: pytest, the build, the quick browser checks (`npm run test:e2e:quick`: schema, home, privacy and the i18n catalog checks), then a preview at `https://pr-<N>-biotech.jdchipox.workers.dev`, linked on the pull request;
+  - `main`: pytest, the build and the whole Playwright suite (one retry on CI), then `wrangler deploy` to production;
+  - secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them it tests and skips the upload;
+  - an i18n status table goes to the job summary.
+- **Until the switch:** Cloudflare's own Workers Builds still deploys every push to `main`. Once the secrets exist and the workflow has published once, the owner disconnects it in the dashboard (Workers & Pages → biotech → Settings → Build).
 - **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
-- **Deploy:** Cloudflare Workers Builds, configured by `app/wrangler.jsonc` (static assets from `dist/`). Root directory `app`, build `npm run build`, deploy `npx wrangler deploy`. The Worker name `biotech` must match the config. A custom domain is planned later.
+- **The Worker** is `biotech` (`app/wrangler.jsonc`, static assets from `dist/`, `preview_urls` on). It keeps that name; the public address is **zoomarium.com** (custom domains `zoomarium.com` and `www.zoomarium.com`, both in `routes` in `wrangler.jsonc` so every deploy keeps them). `www.` → root is a 301 Redirect Rule in the dashboard (keeps the query string). Email: `hello@zoomarium.com` (Cloudflare Email Routing, forwarded to the owner). The README's "Production" section has the whole table.
 - **Cloudflare CLI:** wrangler is logged in on the owner's Mac (OAuth, account jdchipox@gmail.com). From `app/` you can run:
   - `npx wrangler deployments list` (history);
   - `npx wrangler rollback` (undo a bad deploy);
   - `npx wrangler tail biotech` (live logs).
   
-  A future custom domain goes in `wrangler.jsonc` `routes` (`custom_domain: true`). Don't run `wrangler deploy` by hand: pushes deploy through Workers Builds.
+  Don't run `wrangler deploy` by hand: merges deploy through the workflow.
 - Commit messages end with the `Co-Authored-By` line the session gives you.
 
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
