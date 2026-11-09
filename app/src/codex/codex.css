@@ -1740,8 +1740,9 @@ a.entry-card:hover {
 
 /* At rest the drawing fills the thumb; while it turns (Contents.tsx), each view sets its own size. */
 .entry-card .thumb {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 76px;
   height: 76px;
 }
@@ -2854,15 +2855,18 @@ a.entry-card:hover {
 .contents-browse {
   display: flex;
   flex: 0 1 auto;
+  flex-wrap: wrap;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
   max-width: 100%;
   font-size: 13px;
   color: var(--ink-2);
 }
 
+/* Long course names (and long words) wrap within the window: the pill goes under its label, then onto two rows. */
 .contents-browse .seg {
+  max-width: 100%;
   background: rgba(255, 250, 240, 0.6);
 }
 
