@@ -3344,10 +3344,11 @@ html[data-turn] .home-field {
   animation: none;
 }
 
-/* The running head stays above the leaves (edge-on, a leaf's near edge would reach over it);
-   the old head fades out, then the new one in, so two heads never show at once. */
+/* The running head stays above the leaves (edge-on, a leaf's near edge would reach over it),
+   on its own paper; the old head fades out, then the new one in, so two heads never show at once. */
 ::view-transition-group(atlas-head) {
   z-index: 1;
+  background: var(--grain), var(--paper);
   animation-duration: 340ms;
 }
 
@@ -3406,6 +3407,16 @@ html[data-turn="prev"]::view-transition-new(atlas-left) {
 html[data-turn="next"]::view-transition-old(atlas-left),
 html[data-turn="prev"]::view-transition-old(atlas-right) {
   animation: leaf-cover 720ms ease-in both;
+}
+
+/* A page being covered is cut to the new page's height (home's pages end above its footer),
+   so its foot never shows below the page that lands on it. */
+html[data-turn="next"]::view-transition-old(atlas-left),
+html[data-turn="prev"]::view-transition-old(atlas-right) {
+  height: 100%;
+  overflow: clip;
+  object-fit: none;
+  object-position: 50% 0;
 }
 
 @keyframes leaf-lift-forward {
