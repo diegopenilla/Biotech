@@ -1922,7 +1922,8 @@ a.entry-card:hover {
   }
 }
 
-/* dock: what is shown on the left, tools on the right; clicks pass through between them */
+/* dock: what is shown on the left, tools on the right; clicks pass through between them.
+   It keeps to one row: SpecimenChrome drops the tools' words, then folds the variants into a menu. */
 
 .dock {
   position: absolute;
@@ -1940,7 +1941,8 @@ a.entry-card:hover {
 
 .dock .seg,
 .dock button,
-.dock .key {
+.dock .key,
+.dock .dock-menu {
   pointer-events: auto;
 }
 
@@ -1954,6 +1956,7 @@ a.entry-card:hover {
 
 /* A segmented control: one pill, the chosen option inked in. */
 .seg {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
@@ -1965,6 +1968,7 @@ a.entry-card:hover {
 }
 
 .seg button {
+  position: relative;
   padding: 3px 11px;
   border-radius: 999px;
   line-height: 20px;
@@ -1981,6 +1985,26 @@ a.entry-card:hover {
   color: var(--paper);
 }
 
+/* Measured (SpecimenChrome Seg), the ink is a thumb that slides to the chosen option. */
+.seg[data-thumb]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translate(var(--thumb-x), var(--thumb-y));
+  transition:
+    transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.seg[data-thumb] button[aria-checked="true"] {
+  background: none;
+}
+
 /* Icon-only options (drawing style): the same pill, square-ish buttons. */
 .seg-icons button {
   display: inline-flex;
@@ -1993,6 +2017,85 @@ a.entry-card:hover {
   margin: 2px 0;
 }
 
+/* The variants as one pill naming the one shown, and a menu of them all, when the row is short of
+   room. The row then keeps to one line: a long name gives way first, cut short. */
+.dock-view:has(.variant-menu) {
+  flex-wrap: nowrap;
+}
+
+.dock-view:has(.variant-menu) > .seg {
+  flex: none;
+}
+
+.variant-menu {
+  flex: 0 1 auto;
+  min-width: 72px;
+  max-width: 260px;
+}
+
+.variant-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 10px 0 13px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(243, 235, 221, 0.92);
+  color: var(--ink);
+}
+
+.variant-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variant-button:hover,
+.variant-button[aria-expanded="true"] {
+  border-color: var(--ink-2);
+}
+
+/* Laid in the dock itself (not the row, which may scroll), under the pill. */
+.dock-menu {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 6px;
+  transform-origin: top left;
+}
+
+.dock-menu[hidden] {
+  display: none;
+}
+
+.dock-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-align: start;
+  color: var(--ink-2);
+}
+
+.dock-menu button:hover {
+  background: rgba(255, 250, 240, 0.9);
+  color: var(--ink);
+}
+
+.dock-menu button[aria-checked="true"] {
+  color: var(--ink);
+}
+
 .dock-tools {
   position: relative;
   display: flex;
@@ -2001,11 +2104,17 @@ a.entry-card:hover {
   flex: none;
 }
 
-.tool,
-.reset {
+/* Reset's place (the first tool) is kept while it is away, so nothing moves when it comes. */
+.dock-tools:not(:has(.reset)) {
+  padding-inline-start: 36px;
+}
+
+.tool {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
   height: 32px;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -2013,8 +2122,12 @@ a.entry-card:hover {
   color: var(--ink-2);
 }
 
-.tool {
-  width: 32px;
+/* Where there is room, a tool says its name beside its icon. */
+.tool:has(.tool-word) {
+  gap: 6px;
+  width: auto;
+  padding: 0 12px 0 10px;
+  white-space: nowrap;
 }
 
 .tool:hover {
@@ -2027,6 +2140,95 @@ a.entry-card:hover {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Reset is the sanguine one: the view has wandered from the step's own. */
+.reset,
+.reset:hover {
+  border-color: var(--sanguine);
+  color: var(--sanguine);
+}
+
+.reset:hover {
+  background: rgba(255, 250, 240, 0.95);
+}
+
+/* The controls answer a touch: colours ease, a press sinks in. */
+.tool,
+.seg button,
+.variant-button,
+.key-row,
+.study {
+  transition:
+    color 140ms,
+    background-color 140ms,
+    border-color 140ms,
+    box-shadow 140ms,
+    transform 80ms;
+}
+
+.tool:active,
+.seg button:active,
+.variant-button:active {
+  transform: scale(0.94);
+}
+
+/* On touch screens each control takes a 44px press without looking any bigger. */
+@media (pointer: coarse) {
+  .tool::after,
+  .variant-button::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .seg button::after {
+    content: "";
+    position: absolute;
+    inset: -9px 0;
+  }
+}
+
+/* A first visit's hint, pinned under Cut and pointing at it (SpecimenChrome useCutCoach). */
+.coach {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--sanguine);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px rgba(60, 40, 20, 0.18);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: start;
+  white-space: normal;
+  pointer-events: none;
+  animation: coach-in 320ms 600ms ease-out both;
+}
+
+.coach::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 11px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--sanguine);
+  border-left: 1px solid var(--sanguine);
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+
+@keyframes coach-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 /* The names of icon-only controls (Tip.tsx): small paper tips, drawn over everything. */
@@ -2096,19 +2298,6 @@ a.entry-card:hover {
 .tool.done {
   border-color: var(--ok);
   color: var(--ok);
-}
-
-.reset {
-  gap: 6px;
-  margin-inline-end: 4px;
-  padding: 0 12px 0 10px;
-  border-color: var(--sanguine);
-  color: var(--sanguine);
-  white-space: nowrap;
-}
-
-.reset:hover {
-  background: rgba(255, 250, 240, 0.95);
 }
 
 .tool-note {
@@ -2571,7 +2760,10 @@ button.key-row:hover,
     padding-inline-end: 18px;
     scrollbar-width: none;
     pointer-events: auto;
-    /* fades out at the edge: there is more to scroll to */
+  }
+
+  /* fades out at the edge: there is more to scroll to */
+  .dock-view[data-more] {
     mask-image: linear-gradient(to left, transparent, #000 18px);
   }
 
@@ -2586,21 +2778,6 @@ button.key-row:hover,
 
   .seg button {
     padding: 3px 9px;
-    white-space: nowrap;
-  }
-
-  .reset {
-    width: 32px;
-    margin-inline-end: 2px;
-    padding: 0;
-  }
-
-  .reset .label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
     white-space: nowrap;
   }
 
@@ -2770,6 +2947,26 @@ button.key-row:hover,
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
+  }
+
+  .tool,
+  .seg button,
+  .variant-button,
+  .key-row,
+  .study,
+  .seg[data-thumb]::before {
+    transition: none;
+  }
+
+  .tool:active,
+  .seg button:active,
+  .variant-button:active,
+  .study:active {
+    transform: none;
+  }
+
+  .coach {
+    animation: none;
   }
 
   .found-note span {

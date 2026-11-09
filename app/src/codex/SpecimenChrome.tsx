@@ -1,12 +1,13 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { asset } from "../content/load";
 import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
 import { CUT_MAX, CUT_START, cutAt, cutDepth } from "../render/cut";
-import { isAtBaseline, LOOKS, type CodexStore } from "../state/codex";
+import { COACH, isAtBaseline, LOOKS, type CodexStore } from "../state/codex";
 import type { Molecule } from "../useMolecule";
 import { viewDirection } from "../views";
-import { CheckIcon, CutIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
+import { CaretIcon, CheckIcon, CutIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
 import { xrStore } from "./Specimen";
 
 const LOOK_NAMES = { shaded: "dock.shaded", illustration: "dock.illustration" } as const;
@@ -64,6 +65,143 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
         ))}
       </div>
     </nav>
+  );
+}
+
+/** How the dock keeps to one row, roomiest first: words beside the tools, then beside Cut only, then the variants in a menu. */
+const FITS = [
+  { words: "all", menu: false },
+  { words: "cut", menu: false },
+  { words: "cut", menu: true },
+  { words: "none", menu: true },
+] as const;
+/** The same, for an entry with one variant (no menu to fall back to). */
+const FITS_ONE = [FITS[0], FITS[1], { words: "none", menu: false }] as const;
+
+/**
+ * The dock no longer fits one row: what is shown wraps (wider screens) or would scroll (phones),
+ * or the variant menu has to cut its name short.
+ */
+function crowded(dock: HTMLElement): boolean {
+  const view = dock.querySelector<HTMLElement>(".dock-view");
+  if (!view?.firstElementChild) return false;
+  const groups = [...view.children] as HTMLElement[];
+  const top = groups[0].offsetTop;
+  const name = view.querySelector(".variant-name");
+  return (
+    view.scrollWidth > view.clientWidth + 1 ||
+    groups.some((g) => g.offsetTop > top + 8 || g.offsetHeight > 40) ||
+    (name !== null && name.scrollWidth > name.clientWidth + 1)
+  );
+}
+
+/**
+ * The chosen option of a segmented control is marked by an ink thumb that slides between
+ * options: its place and size go to the pill as CSS variables (codex.css, .seg[data-thumb]).
+ */
+function Seg({ label, chosen, className, children }: { label: string; chosen: unknown; className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const seg = ref.current;
+    if (!seg) return;
+    const place = () => {
+      const b = seg.querySelector<HTMLElement>('[aria-checked="true"]');
+      if (!b) return seg.removeAttribute("data-thumb");
+      seg.style.setProperty("--thumb-x", `${b.offsetLeft}px`);
+      seg.style.setProperty("--thumb-y", `${b.offsetTop}px`);
+      seg.style.setProperty("--thumb-w", `${b.offsetWidth}px`);
+      seg.style.setProperty("--thumb-h", `${b.offsetHeight}px`);
+      seg.setAttribute("data-thumb", "");
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(seg);
+    return () => ro.disconnect();
+  }, [chosen]);
+  return (
+    <div ref={ref} className={className ? `seg ${className}` : "seg"} role="radiogroup" aria-label={label}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * The organisms or forms as one pill naming the one shown, opening a menu of them all (when the
+ * dock is short of room). The menu is laid in the dock, not in the row, which may scroll and clip it.
+ */
+function VariantMenu({ store, label }: { store: CodexStore; label: string }) {
+  const variants = store((s) => s.entry.variants);
+  const variant = store((s) => s.variant);
+  const setVariant = store((s) => s.setVariant);
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const [dock, setDock] = useState<HTMLElement | null>(null);
+  const id = useId();
+  useLayoutEffect(() => setDock(root.current?.closest<HTMLElement>(".dock") ?? null), []);
+  const inside = (n: EventTarget | null) => n instanceof Node && (root.current?.contains(n) || menu.current?.contains(n));
+  // A press anywhere else closes the menu.
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => inside(e.target) || setOpen(false);
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+  // Under the pill, wherever the row has scrolled to.
+  useLayoutEffect(() => {
+    if (!open || !dock || !menu.current || !button.current) return;
+    const b = button.current.getBoundingClientRect();
+    const d = dock.getBoundingClientRect();
+    menu.current.style.left = `${Math.max(0, Math.round(b.left - d.left))}px`;
+    menu.current.style.top = `${Math.round(b.bottom - d.top + 8)}px`;
+  }, [open, dock]);
+  const current = variants.find((v) => v.id === variant) ?? variants[0];
+  const close = () => {
+    setOpen(false);
+    button.current?.focus();
+  };
+  const keys = (e: React.KeyboardEvent) => {
+    if (e.key !== "Escape" || !open) return;
+    e.stopPropagation(); // closes the menu only; the selected part stays selected
+    close();
+  };
+  const blur = (e: React.FocusEvent) => open && !inside(e.relatedTarget) && setOpen(false);
+  // In the dock, yet still inside this component for React: its keys and focus reach the handlers below.
+  const choices = (
+    <div id={id} ref={menu} className="dock-menu" role="radiogroup" aria-label={label} hidden={!open}>
+      {variants.map((v) => (
+        <button
+          key={v.id}
+          role="radio"
+          aria-checked={v.id === variant}
+          onClick={() => {
+            setVariant(v.id);
+            close();
+          }}
+        >
+          {v.label}
+          {v.id === variant && <CheckIcon />}
+        </button>
+      ))}
+    </div>
+  );
+  return (
+    <div className="variant-menu" ref={root} onKeyDown={keys} onBlur={blur}>
+      <button
+        ref={button}
+        className="variant-button"
+        data-action="variants"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={t("dock.variantChoice", { group: label, choice: current.label })}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="variant-name">{current.label}</span>
+        <CaretIcon />
+      </button>
+      {dock && createPortal(choices, dock)}
+    </div>
   );
 }
 
@@ -130,6 +268,28 @@ function ColourKey({ store, molecule }: { store: CodexStore; molecule: Molecule 
 }
 
 /**
+ * A first visit on this device points out Cut once, with a line saying what it does; it stays
+ * until the learner presses or types anything, and is remembered (settings.coach in codex:v2).
+ */
+function useCutCoach(store: CodexStore, ready: boolean) {
+  const seen = store((s) => ((s.progress.settings.coach ?? 0) & COACH.cut) !== 0);
+  const reviewing = store((s) => s.reviewing);
+  const [showing, setShowing] = useState(false);
+  useEffect(() => {
+    if (seen || !ready || reviewing) return setShowing(false);
+    setShowing(true);
+    const done = () => store.getState().seeCoach(COACH.cut);
+    document.addEventListener("pointerdown", done);
+    document.addEventListener("keydown", done);
+    return () => {
+      document.removeEventListener("pointerdown", done);
+      document.removeEventListener("keydown", done);
+    };
+  }, [store, seen, ready, reviewing]);
+  return showing;
+}
+
+/**
  * The specimen's controls, in one quiet row over the drawing: what is shown on the left
  * (organism or state, atoms or residues, shaded or illustration), tools on the right (reset
  * view, cut, colour key, copy link, VR). The row lets clicks through to the model between its groups.
@@ -162,27 +322,65 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
     }
   };
   const copyLabel = t(copied ? "dock.copied" : "dock.copy");
+
+  // One row, whatever the width and language: when it is crowded, step down FITS (measured
+  // before paint); a change of width, or the fonts arriving, starts again from the roomiest.
+  const dock = useRef<HTMLDivElement>(null);
+  const fits = entry.variants.length > 1 ? FITS : FITS_ONE;
+  const [fit, setFit] = useState(0);
+  const [measure, setMeasure] = useState(0);
+  const { words, menu } = fits[Math.min(fit, fits.length - 1)];
+  useLayoutEffect(() => {
+    const el = dock.current;
+    if (!el) return;
+    if (fit < fits.length - 1 && crowded(el)) return setFit(fit + 1);
+    // Still too wide at the last step (phones): the row scrolls, and fades out where it goes on.
+    const view = el.querySelector(".dock-view");
+    view?.toggleAttribute("data-more", view.scrollWidth > view.clientWidth + 1);
+  }, [fit, fits, measure]);
+  useEffect(() => {
+    const el = dock.current;
+    if (!el) return;
+    let width = el.clientWidth;
+    const again = () => {
+      setFit(0);
+      setMeasure((n) => n + 1);
+    };
+    const ro = new ResizeObserver(() => el.clientWidth !== width && ((width = el.clientWidth), again()));
+    ro.observe(el);
+    void document.fonts?.ready.then(again);
+    return () => ro.disconnect();
+  }, []);
+  const word = (tool: "cut" | "other", text: string) =>
+    (words === "all" || (words === "cut" && tool === "cut")) && <span className="tool-word">{text}</span>;
+  const coach = useCutCoach(store, molecule !== null);
+  const coachId = useId();
+  const groupLabel = t(oneOrganism ? "dock.form" : "dock.organism");
+
   return (
-    <div className="dock">
+    <div className="dock" ref={dock}>
       <div className="dock-view">
-        {entry.variants.length > 1 && (
-          <div className="seg" role="radiogroup" aria-label={t(oneOrganism ? "dock.form" : "dock.organism")}>
-            {entry.variants.map((v) => (
-              <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
-                {v.label}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="seg" role="radiogroup" aria-label={t("dock.detail")}>
+        {entry.variants.length > 1 &&
+          (menu ? (
+            <VariantMenu store={store} label={groupLabel} />
+          ) : (
+            <Seg label={groupLabel} chosen={variant}>
+              {entry.variants.map((v) => (
+                <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
+                  {v.label}
+                </button>
+              ))}
+            </Seg>
+          ))}
+        <Seg label={t("dock.detail")} chosen={lod}>
           <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
             {t("dock.atoms")}
           </button>
           <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
             {t("dock.residues")}
           </button>
-        </div>
-        <div className="seg seg-icons" role="radiogroup" aria-label={t("dock.style")}>
+        </Seg>
+        <Seg label={t("dock.style")} chosen={look} className="seg-icons">
           {LOOKS.map((l) => {
             const Icon = LOOK_ICONS[l];
             return (
@@ -193,13 +391,13 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
                 aria-checked={look === l}
                 onClick={() => setLook(l)}
                 aria-label={t(LOOK_NAMES[l])}
-                title={t(LOOK_NAMES[l])}
+                data-tip={t(LOOK_NAMES[l])}
               >
                 <Icon />
               </button>
             );
           })}
-        </div>
+        </Seg>
       </div>
       <div className="dock-tools">
         <ResetButton store={store} />
@@ -209,9 +407,16 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
           onClick={toggleCut}
           aria-pressed={cutOn}
           aria-label={t("dock.cut")}
-          title={t("dock.cutHint")}
+          aria-describedby={coach ? coachId : undefined}
+          data-tip={t("dock.cutHint")}
         >
           <CutIcon />
+          {word("cut", t("dock.cut"))}
+          {coach && (
+            <span className="coach" id={coachId} aria-hidden>
+              {t("dock.cutCoach")}
+            </span>
+          )}
         </button>
         <button
           className="tool"
@@ -219,15 +424,18 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
           onClick={() => toggleKey()}
           aria-expanded={keyOpen}
           aria-label={t("dock.key")}
-          title={t("dock.colourKey")}
+          data-tip={t("dock.colourKey")}
         >
           <KeyIcon />
+          {word("other", t("dock.key"))}
         </button>
-        <button className={`tool${copied ? " done" : ""}`} data-action="copy" onClick={copy} aria-label={copyLabel} title={copyLabel}>
+        <button className={`tool${copied ? " done" : ""}`} data-action="copy" onClick={copy} aria-label={copyLabel} data-tip={copyLabel}>
           {copied ? <CheckIcon /> : <LinkIcon />}
+          {word("other", t("dock.copy"))}
         </button>
-        <button className="tool" data-action="vr" onClick={() => xrStore.enterVR()} aria-label={t("dock.vr")} title={t("dock.vr")}>
+        <button className="tool" data-action="vr" onClick={() => xrStore.enterVR()} aria-label={t("dock.vr")} data-tip={t("dock.vr")}>
           <HeadsetIcon />
+          {word("other", t("dock.vr"))}
         </button>
         <span className="tool-note" role="status">
           {copied ? t("dock.copied") : ""}
@@ -267,15 +475,17 @@ export function CutBar({ store, molecule }: { store: CodexStore; molecule: Molec
   );
 }
 
-/** Back to the current tour stop's framing; shown only once the view has changed. */
+/**
+ * Back to the current tour stop's framing: the first tool, shown only once the view has changed.
+ * Its place is kept while it is away (codex.css), so the row never moves when it comes.
+ */
 function ResetButton({ store }: { store: CodexStore }) {
   const changed = store((s) => !isAtBaseline(s));
   const reset = store((s) => s.reset);
   if (!changed) return null;
   return (
-    <button className="reset" onClick={reset} title={t("dock.resetView")}>
+    <button className="tool reset" data-action="reset" onClick={reset} aria-label={t("dock.resetView")} data-tip={t("dock.resetView")}>
       <ResetIcon />
-      <span className="label">{t("dock.resetView")}</span>
     </button>
   );
 }

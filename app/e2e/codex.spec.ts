@@ -160,7 +160,8 @@ test("studies, Reset and the shareable hash", async ({ page }) => {
   expect(cam.az).toBeCloseTo(30, 0);
   expect(cam.el).toBeCloseTo(10, 0);
   expect(cam.dist).toBeCloseTo(600, -1);
-  await expect(page.locator(".seg [aria-checked='true']", { hasText: "E. coli" })).toBeVisible();
+  // The organism is chosen in the dock, as a row of options or (short of room) in its menu.
+  await expect(page.locator(".dock [role='radio'][aria-checked='true']", { hasText: "E. coli" })).toBeAttached();
 });
 
 test("the cut: perpendicular to the view, picked on its face, re-aimed by a turn, kept in the link", async ({ page }) => {
@@ -234,7 +235,8 @@ test("the cut: perpendicular to the view, picked on its face, re-aimed by a turn
 
 test("drawing style: Shaded or Illustration, kept in the link", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
-  await expect(page.getByRole("radiogroup", { name: "Organism" })).toBeVisible();
+  // The organisms: a row of options, or (short of room) a menu named for them.
+  await expect(page.getByRole("radiogroup", { name: "Organism" }).or(page.getByRole("button", { name: /^Organism: / }))).toBeVisible();
   const style = page.getByRole("radiogroup", { name: "Style" });
   await expect(style.getByRole("radio", { name: "Shaded" })).toHaveAttribute("aria-checked", "true");
   const { canvas } = await labelGeometry(page);
