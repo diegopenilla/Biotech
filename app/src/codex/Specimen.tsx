@@ -56,6 +56,40 @@ function impostorStyle(pal: CodexIndex["palette"], look: Look): ImpostorStyle {
   };
 }
 
+/** How long a lost graphics context may take to come back before the page falls back to ink, ms. */
+const RESTORE_MS = 3000;
+
+/**
+ * The canvas is shown once its first frame is measured, dissolving over `plate` (the ink drawing
+ * the page showed while loading). A lost graphics context brings the plate back while the
+ * browser restores it; one that does not come back throws to the page's SpecimenBoundary.
+ */
+function useDrawn() {
+  const [drawn, setDrawn] = useState(false);
+  const [lost, setLost] = useState<"no" | "waiting" | "gone">("no");
+  const [plateKept, setPlateKept] = useState(true);
+  useEffect(() => {
+    if (!drawn) return;
+    const id = window.setTimeout(() => setPlateKept(false), 300); // after the canvas's 250 ms dissolve
+    return () => window.clearTimeout(id);
+  }, [drawn]);
+  useEffect(() => {
+    if (lost !== "waiting") return;
+    const id = window.setTimeout(() => setLost("gone"), RESTORE_MS);
+    return () => window.clearTimeout(id);
+  }, [lost]);
+  if (lost === "gone") throw new Error("the graphics context was lost and did not come back");
+  const watch = useCallback((canvas: HTMLCanvasElement) => {
+    canvas.addEventListener("webglcontextlost", () => setLost("waiting"));
+    canvas.addEventListener("webglcontextrestored", () => {
+      setLost("no");
+      invalidate();
+    });
+  }, []);
+  const onDrawn = useCallback(() => setDrawn(true), []);
+  return { drawn: drawn && lost === "no", plateShown: plateKept || lost !== "no", watch, onDrawn };
+}
+
 /** Space kept between the model and the controls drawn over it, px. */
 const CLEARANCE = 8;
 /** Height of the cut slider's row at the foot of the canvas (codex.css .cut-bar: 10px + 32px), px. */
@@ -94,12 +128,15 @@ export function Specimen({
   molecule,
   children,
   overlay,
+  plate,
 }: {
   store: CodexStore;
   molecule: Molecule;
   children?: React.ReactNode;
   /** Controls drawn over the canvas itself (the cut slider), inside the framing's reserve. */
   overlay?: React.ReactNode;
+  /** What the stage showed before the model was drawn (codex/InkPlate.tsx): the canvas dissolves in over it. */
+  plate?: React.ReactNode;
 }) {
   const index = store((s) => s.index);
   const entry = store((s) => s.entry);
@@ -176,13 +213,21 @@ export function Specimen({
   const ruler = useRef<ScaleRulerHandle>(null);
   const root = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const onScale = useCallback((pxPerA: number) => ruler.current?.update(pxPerA, viewport.current?.clientWidth ?? 0), []);
+  const { drawn, plateShown, watch, onDrawn } = useDrawn();
+  const onScale = useCallback(
+    (pxPerA: number) => {
+      ruler.current?.update(pxPerA, viewport.current?.clientWidth ?? 0);
+      onDrawn();
+    },
+    [onDrawn],
+  );
   const frame = useFrameReserve(root, viewport);
 
   const s = store.getState();
   return (
-    <div className="specimen" ref={root} data-look={look}>
+    <div className="specimen" ref={root} data-look={look} data-drawn={drawn ? "1" : undefined}>
       <div className="specimen-stage" ref={viewport}>
+      {plateShown && plate}
       <Canvas
         className="specimen-canvas"
         frameloop="demand" // draw only when something changes (XR runs its own loop)
@@ -190,6 +235,7 @@ export function Specimen({
         flat
         dpr={params.ortho ? 1 : [1, 2]}
         gl={{ antialias: true }}
+        onCreated={({ gl }) => watch(gl.domElement)}
         // A click on the paper (not a drag) lets go of the selected part.
         onPointerMissed={(e) => e.type === "click" && s.select(null)}
       >

@@ -62,7 +62,6 @@ a {
   white-space: nowrap;
 }
 
-.loading,
 .error {
   padding: 24px;
   font-family: var(--hand);
@@ -1813,6 +1812,122 @@ a.entry-card:hover {
   grid-template-rows: 1fr;
 }
 
+/* The canvas dissolves in over the ink plate once its first frame is measured; the scale waits for that measure. */
+.page-right .specimen-canvas,
+.page-right .scale {
+  transition: opacity 250ms ease-out;
+}
+
+.page-right .specimen:not([data-drawn]) .specimen-canvas,
+.page-right .specimen:not([data-drawn]) .scale {
+  opacity: 0;
+}
+
+/* ---- the ink plate: the entry's drawing while the model loads, or in its place (codex/InkPlate.tsx) ---- */
+
+.ink-plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 56px 24px 24px;
+  text-align: center;
+}
+
+.ink-plate img {
+  height: 70%;
+  max-width: 86%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.waiting .ink-plate img {
+  opacity: 0.35;
+}
+
+.ink-plate.pulse img {
+  animation: plate-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes plate-pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+.ink-plate-caption {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+
+.pct {
+  margin-inline-start: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Where the browser can't draw in 3D: the study in full ink, and a note in the text face. */
+.ink-only .ink-plate img {
+  height: 62%;
+}
+
+.ink-only .ink-plate-caption {
+  max-width: 46ch;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--sanguine);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--sanguine);
+}
+
+.retry:hover {
+  background: var(--sanguine);
+  color: var(--paper);
+}
+
+/* While the pack loads, the turnaround strip keeps the height of its one row of studies. */
+.waiting .orbit-strip {
+  min-height: 106px;
+}
+
+/* Atoms (or another form) still arriving over a drawn model: a quiet line at the stage's foot, opposite the scale. */
+.inking {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 19px;
+  color: var(--ink-2);
+}
+
+.cut-bar ~ .inking {
+  bottom: 52px;
+}
+
 .leaders {
   --label-size: 21px;
   position: absolute;
@@ -2424,6 +2539,29 @@ a.entry-card:hover {
     padding: 6px 8px;
   }
 
+  .waiting .orbit-strip {
+    min-height: 86px;
+  }
+
+  .ink-plate {
+    gap: 12px;
+    padding: 48px 16px 16px;
+  }
+
+  .ink-plate-caption {
+    font-size: 19px;
+  }
+
+  .ink-only .ink-plate-caption {
+    font-size: 13px;
+  }
+
+  .inking {
+    right: 12px;
+    bottom: 10px;
+    font-size: 17px;
+  }
+
   .study {
     min-width: 62px;
     max-width: 112px;
@@ -2561,6 +2699,16 @@ a.entry-card:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ink-plate.pulse img {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .page-right .specimen-canvas,
+  .page-right .scale {
+    transition: none;
+  }
+
   .leader-label line,
   .leader-label text {
     animation: none;
