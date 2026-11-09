@@ -1,4 +1,5 @@
-// The words of the site's static pages (privacy notice, licences and credits, Impressum), in every live language.
+// The words of the site's static pages (privacy notice, licences and credits, Impressum, and the 404 page for an
+// address that has none), in every live language.
 // One source: site/site.mjs renders them into dist/ at build time, and scripts/check-site.mjs checks the result.
 // The names of the three pages (the links in the app and in every page's footer) live in the app's catalogs
 // (legal.privacy, legal.licenses, legal.impressum), so the app and the pages always call them the same thing.
@@ -85,6 +86,12 @@ export const WORDS = {
       contact: "Contact",
       binding: "The German version of this notice is the legally binding one.",
     },
+    notFound: {
+      title: "Page not found",
+      description: "There is no page at this address, but every entry in the atlas is listed here.",
+      intro: "There is no page at this address: it may have moved, or a letter may be missing. Every entry in the atlas is listed below.",
+      home: "Open the atlas",
+    },
   },
 
   es: {
@@ -148,6 +155,12 @@ export const WORDS = {
       responsible: "Responsable del contenido (§ 18.2 MStV)",
       contact: "Contacto",
       binding: "La versión alemana de este aviso es la jurídicamente vinculante.",
+    },
+    notFound: {
+      title: "Página no encontrada",
+      description: "No hay ninguna página en esta dirección, pero aquí están todas las entradas del atlas.",
+      intro: "No hay ninguna página en esta dirección: quizá se movió o falta una letra. Abajo están todas las entradas del atlas.",
+      home: "Abrir el atlas",
     },
   },
 
@@ -213,6 +226,12 @@ export const WORDS = {
       contact: "Contato",
       binding: "A versão em alemão deste aviso é a juridicamente vinculante.",
     },
+    notFound: {
+      title: "Página não encontrada",
+      description: "Não há nenhuma página neste endereço, mas todas as entradas do atlas estão aqui.",
+      intro: "Não há nenhuma página neste endereço: talvez ela tenha mudado de lugar ou falte uma letra. Todas as entradas do atlas estão listadas abaixo.",
+      home: "Abrir o atlas",
+    },
   },
 
   fr: {
@@ -277,6 +296,12 @@ export const WORDS = {
       contact: "Contact",
       binding: "La version allemande de ces mentions fait foi.",
     },
+    notFound: {
+      title: "Page introuvable",
+      description: "Il n’y a aucune page à cette adresse, mais toutes les entrées de l’atlas sont ici.",
+      intro: "Il n’y a aucune page à cette adresse : elle a peut-être changé de place, ou il manque une lettre. Toutes les entrées de l’atlas sont listées ci-dessous.",
+      home: "Ouvrir l’atlas",
+    },
   },
 
   de: {
@@ -340,6 +365,12 @@ export const WORDS = {
       responsible: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
       contact: "Kontakt",
       binding: "",
+    },
+    notFound: {
+      title: "Seite nicht gefunden",
+      description: "Unter dieser Adresse gibt es keine Seite, aber hier stehen alle Einträge des Atlas.",
+      intro: "Unter dieser Adresse gibt es keine Seite: Vielleicht ist sie umgezogen, oder ein Buchstabe fehlt. Unten stehen alle Einträge des Atlas.",
+      home: "Atlas öffnen",
     },
   },
 };
