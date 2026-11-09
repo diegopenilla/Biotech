@@ -14,3 +14,23 @@
 # Vite's hashed bundles never change under the same name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The compiled pages and packs never change under one build either: the app asks for each with ?v=<build id>
+# (src/content/load.ts asset()), a new address every deploy, so a browser may keep it. Rules here can't see the
+# query string, so the same holds for an address typed without ?v=; nothing the app or the site links to is
+# unversioned (index.html, the static pages, icons and the sitemap keep Cloudflare's revalidating default).
+/codex/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/packs/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Sphere packs had no Content-Type, so Cloudflare sent them uncompressed (the largest, 3.1 MB, gzips to 1.9 MB).
+# It compresses only the types on its list (developers.cloudflare.com/speed/optimization/content/compression/);
+# application/x-protobuf is the binary-data type on that list. The app reads the bytes and ignores the type.
+# (trace.bin and chan.bin already get application/octet-stream, and a second Content-Type would be appended to it.)
+/packs/:entry/:variant/l0.spk
+  Content-Type: application/x-protobuf
+
+/packs/:entry/:variant/l1.spk
+  Content-Type: application/x-protobuf
