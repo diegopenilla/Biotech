@@ -6,6 +6,7 @@ import { useMolecule } from "../useMolecule";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
 import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
+import { Tips } from "./Tip";
 import { TopBar } from "./TopBar";
 
 const KEY_TURN: Record<string, [number, number]> = {
@@ -86,6 +87,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
           )}
         </section>
       </main>
+      <Tips />
     </div>
   );
 }
