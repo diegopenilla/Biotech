@@ -207,6 +207,10 @@ a {
   width: 36px;
   height: 30px;
   color: var(--ink);
+  transition:
+    color 140ms,
+    background-color 140ms,
+    transform 80ms;
 }
 
 .pager-link:first-child {
@@ -251,6 +255,27 @@ a {
   font-size: 13px;
   color: var(--ink-2);
   white-space: nowrap;
+  transition:
+    color 140ms,
+    background-color 140ms,
+    border-color 140ms,
+    box-shadow 140ms,
+    transform 80ms;
+}
+
+/* Pressed: the control gives a little under the finger. */
+.pager-link[href]:active,
+.contents-open:active,
+.lang-button:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager-link[href]:active,
+  .contents-open:active,
+  .lang-button:active {
+    transform: none;
+  }
 }
 
 .contents-open:hover,
@@ -331,6 +356,7 @@ a {
   font-size: 15px;
   color: var(--ink);
   text-decoration: none;
+  transition: background-color 140ms;
 }
 
 .lang-list a:hover {
@@ -1378,6 +1404,32 @@ dialog.contents::backdrop {
   background: rgba(43, 33, 24, 0.32);
 }
 
+/* Opening, the contents rise into place over a darkening page (closing is at once). */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.contents[open] {
+    transition:
+      opacity 160ms ease-out,
+      translate 160ms ease-out,
+      scale 160ms ease-out;
+  }
+
+  dialog.contents[open]::backdrop {
+    transition: background-color 200ms ease-out;
+  }
+
+  @starting-style {
+    dialog.contents[open] {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.98;
+    }
+
+    dialog.contents[open]::backdrop {
+      background-color: rgba(43, 33, 24, 0);
+    }
+  }
+}
+
 .contents-inner {
   padding: 0 30px 30px;
 }
@@ -1669,6 +1721,10 @@ dialog.contents::backdrop {
   color: var(--ink);
   text-decoration: none;
   background: rgba(255, 250, 240, 0.45);
+  transition:
+    border-color 140ms,
+    background-color 140ms,
+    box-shadow 140ms;
 }
 
 a.entry-card:hover {
