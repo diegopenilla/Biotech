@@ -102,7 +102,7 @@ test("a lesson from its beginning to its recap", async ({ page }) => {
   await expect(page.locator(".step-next")).toHaveClass(/primary/);
   await waitForLabels(page);
   await page.screenshot({ path: shotPath("lesson-hemoglobin-predict") });
-  await page.locator(".dock-tools button", { hasText: "Reset view" }).click();
+  await page.locator(".dock [data-action='reset']").click();
   expect(await storeState(page, "[s.variant, s.view, s.selected]")).toEqual([o.variant ?? entry.default_variant, o.view, null]);
 
   // p goes back a step; the answered question stays answered there.

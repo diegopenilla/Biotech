@@ -2207,6 +2207,7 @@ a.entry-card:hover {
   color: var(--ink);
   text-align: start;
   white-space: normal;
+  overflow-wrap: anywhere;
   pointer-events: none;
   animation: coach-in 320ms 600ms ease-out both;
 }
@@ -2779,6 +2780,11 @@ button.key-row:hover,
   .seg button {
     padding: 3px 9px;
     white-space: nowrap;
+  }
+
+  /* The row scrolls here anyway: the variant's name stays whole. */
+  .variant-menu {
+    flex: none;
   }
 
   .scale {
