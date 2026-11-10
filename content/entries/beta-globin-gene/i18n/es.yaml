@@ -1,0 +1,103 @@
+title: Gen de la beta-globina
+subtitle: El tramo de ADN que deletrea una de las cadenas de tu hemoglobina
+habitat: Cromosoma 11 · se lee en las células que van a ser glóbulos rojos
+why:
+  lead:
+    text: La hemoglobina, la proteína que transporta el oxígeno en tu sangre, está hecha de dos tipos de cadena. Este gen es la receta de una de ellas, la β-globina. La célula copia sus letras en un mensaje, y un ribosoma lee el mensaje codón a codón y añade un aminoácido por cada uno.
+  points:
+    one-letter:
+      text: 'Cambia una letra de este gen, de A a T, y un codón dice GTG en lugar de GAG: entra una valina donde debería ir un ácido glutámico. Ese único cambio causa la anemia falciforme.'
+    lost-letter:
+      text: 'Si en cambio esa misma letra se pierde, todos los codones que la siguen se leen desplazados. La cadena termina antes de tiempo y no se fabrica β-globina: otra enfermedad, la β-talasemia.'
+    gene-editing:
+      text: Un tratamiento nuevo para la anemia falciforme edita las células madre de la sangre del paciente para que vuelvan a fabricar hemoglobina fetal, que tiene cadenas γ en lugar de las cadenas β que codifica este gen.
+wonder:
+  text: Corta la cadena por donde están las costuras del gen, y el trozo central sigue sujetando un grupo hemo él solo.
+hook:
+  question: ¿Cómo puede una sola letra cambiada en tu ADN cambiar la forma de tus glóbulos rojos?
+  text: Lee el gen de una de las cadenas de la hemoglobina, de tres en tres letras.
+recap:
+- 'El ADN codificante de un gen se lee en codones de tres letras: cada codón corresponde a un aminoácido, y un codón de terminación acaba la cadena.'
+- Este gen está en tres trozos, y el {exon-2|del medio} codifica la parte de la cadena que sujeta el {heme}.
+- 'Una letra cambiada cambia un codón y un aminoácido: de GAG a GTG pone una valina en la {residue-6|posición 6}, la causa de la anemia falciforme.'
+variants:
+  usual:
+    label: El gen habitual
+  sickle:
+    label: El alelo falciforme
+views:
+  side:
+    label: Lateral
+  heme:
+    label: De cara al grupo hemo
+  position-6:
+    label: De cara al aminoácido 6
+parts:
+  exon-1:
+    name: exón 1
+    note: 'El primer trozo codificante: los aminoácidos 1 a 30 de la cadena'
+  exon-2:
+    name: exón 2
+    note: 'El trozo codificante central: los aminoácidos 31 a 104, que sujetan el grupo hemo'
+  exon-3:
+    name: exón 3
+    note: 'El último trozo codificante: los aminoácidos 105 a 146'
+  residue-6:
+    name: aminoácido 6
+    short: '6'
+    note: Ácido glutámico en la cadena habitual; valina en la falciforme
+  heme:
+    name: grupo hemo
+    note: 'Un átomo de hierro en un anillo plano: une un O₂'
+  phosphate:
+    name: ion fosfato
+stats:
+  hbb_letters:
+    label: Letras de ADN codificante
+  hbb_codons:
+    label: Codones, con el de terminación
+  hbb_exons:
+    label: Exones
+tour:
+  three-letters:
+    title: Tres letras, un aminoácido
+    text: Bajo el modelo está el ADN codificante del gen, tres letras por columna. Cada columna es un codón. La fila de debajo es el mensaje que la célula copia del ADN, y la última fila es el aminoácido que corresponde a cada codón. Señala un codón y su aminoácido se ilumina en la cadena plegada; señala el modelo y se iluminan sus tres letras.
+    predict:
+      question: La cadena de β-globina terminada tiene 146 aminoácidos. ¿Cuántos codones necesita su gen?
+      options:
+      - '146: uno por cada aminoácido'
+      - '147: uno por cada uno, y uno de terminación'
+      - '148: uno por cada uno, uno de inicio y uno de terminación'
+      - '438: tres por cada aminoácido'
+      reveal: 148. El primer codón, ATG, indica al ribosoma dónde empezar, y pone una metionina que se corta de la cadena terminada. Después vienen 146 codones, uno por cada aminoácido, y un codón de terminación, que no añade nada. Por eso el aminoácido 1 del modelo es el codón 2 del gen.
+      feedback:
+      - Cada aminoácido necesita un codón, sí, pero al ribosoma también hay que decirle dónde empezar y dónde acabar.
+      - 'El de terminación es uno de ellos. Falta uno más: el codón en el que empieza el ribosoma.'
+      - 'Sí: el codón de inicio, 146 codones para la cadena y un codón de terminación que no añade nada.'
+      - 'Eso cuenta letras, no codones: tres letras forman un codón, y un codón corresponde a un aminoácido.'
+  three-pieces:
+    title: Un gen en tres trozos
+    text: 'En tu ADN, este gen viene en tres trozos codificantes, con tramos entre ellos que se cortan del mensaje antes de leerlo. Las barras sobre las letras los muestran: {exon-1}, {exon-2} y {exon-3}. Sigue cada uno hasta el plegamiento. El trozo central envuelve el {heme}; cortado y por sí solo, sigue uniendo uno.'
+  one-letter:
+    title: Una letra
+    text: 'El codón 7 dice GAG, ácido glutámico: el {residue-6} de la cadena terminada, en su superficie. Cambia arriba al alelo falciforme. Una letra es distinta, una T donde estaba la A, así que el codón dice GTG y el ribosoma pone una valina. Todas las demás letras del gen son iguales.'
+    predict:
+      question: La A cambia a T en el codón 7. ¿Qué les pasa a los aminoácidos que vienen después?
+      options:
+      - Cambian todos, porque cada codón posterior se lee de otra manera
+      - 'Nada: solo cambia ese aminoácido'
+      - 'Faltan: la cadena se detiene en el codón cambiado'
+      - 'Siguen igual, y también el aminoácido 6: los dos codones significan ácido glutámico'
+      reveal: 'Solo cambia un aminoácido. Cambiar una letra por otra deja todas las letras posteriores en su sitio, así que los codones siguientes se leen como antes. Perder una letra es distinto: todos los codones posteriores se desplazan una posición, y en este gen eso hace que la cadena termine antes de tiempo.'
+      feedback:
+      - Eso es lo que ocurre al perder una letra. Una letra cambiada por otra deja las siguientes en los mismos grupos de tres.
+      - 'Sí: las letras siguientes siguen cayendo en los mismos codones, así que el resto de la cadena se escribe como antes.'
+      - 'Solo un codón de terminación acaba la cadena, y GTG no lo es: corresponde a la valina.'
+      - Algunos codones comparten aminoácido, pero GAG es ácido glutámico y GTG es valina.
+    explain:
+      prompt: 'Con tus palabras: ¿cómo se convierte una letra cambiada en el ADN en una proteína cambiada?'
+      model: La letra está en un codón. La célula copia el gen en un mensaje, y el ribosoma lee el mensaje codón a codón. El codón cambiado corresponde a otro aminoácido, así que la cadena recibe una valina donde debería ir un ácido glutámico, en la {residue-6|posición 6}. El resto de la cadena se escribe como antes, pero ese aminoácido está en la superficie, donde puede hacer que las moléculas de hemoglobina se peguen entre sí.
+      points:
+      - El ADN se copia en un mensaje, que se lee en codones de tres letras.
+      - Una letra cambiada cambia un codón y, con él, un aminoácido.
+      - El lugar que ocupa ese aminoácido en el plegamiento decide qué efecto tiene el cambio.

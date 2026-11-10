@@ -1,0 +1,100 @@
+title: CFTR-Gen
+subtitle: Das lange Gen, dem bei den meisten Fällen von Mukoviszidose drei Buchstaben fehlen
+habitat: Chromosom 7 · abgelesen in den Zellen, die die Atemwege auskleiden
+why:
+  lead:
+    text: Mukoviszidose wird vererbt. Sie entsteht durch Veränderungen in diesem Gen. Es buchstabiert einen Kanal, der Chlorid aus den Zellen lässt, die deine Lunge auskleiden, und ihren Schleim feucht hält. Bei den meisten Menschen mit der Krankheit fehlen dieselben drei Buchstaben.
+  points:
+    long-gene:
+      text: Das Gen erstreckt sich über etwa 250.000 Buchstaben von Chromosom 7, doch seine 27 codierenden Stücke machen nur einen kleinen Teil davon aus. Das meiste Übrige liegt zwischen den Stücken und wird aus der Botschaft herausgeschnitten.
+    three-letters:
+      text: Drei Buchstaben bilden ein Codon. Gehen drei verloren, bleibt deshalb jedes spätere Codon an seinem Platz. Die Kette ist vollständig bis auf eine Aminosäure, das Phenylalanin 508, und sie faltet sich nicht mehr richtig und arbeitet nicht mehr, wie sie soll.
+    medicines:
+      text: Drei Medikamente, zusammen eingenommen, binden an den fehlerhaften Kanal und reparieren, wie seine Domänen zusammenpassen. Das Modell der F508del-Form auf dieser Seite zeigt alle drei.
+wonder:
+  text: Von den Tausenden Buchstaben, die diesen Kanal buchstabieren, genügt der Verlust von dreien, um die Krankheit auszulösen.
+hook:
+  question: Wie kann ein Gen drei Buchstaben verlieren und trotzdem bis zum Ende gelesen werden?
+  text: Scrolle durch ein langes menschliches Gen bis zu der Stelle, an der die meisten Fälle von Mukoviszidose beginnen.
+recap:
+- 'Gene können lang sein: Dieses hat mehr als tausend Codons, in 27 codierenden Stücken.'
+- Drei verlorene Buchstaben entfernen eine Aminosäure, {phe508|Phenylalanin 508}, und lassen jedes spätere Codon an seinem Platz.
+- Eine fehlende Aminosäure genügt, um die Faltung des Kanals zu stören; drei {medicines} zusammen halten ihn in Form.
+variants:
+  usual:
+    label: Das übliche Gen
+  f508del:
+    label: Das F508del-Allel, mit drei Medikamenten
+views:
+  side:
+    label: Seitenansicht
+  facing-508:
+    label: Blick auf Position 508
+parts:
+  tmd1:
+    name: Membrandomäne 1
+    short: TMD1
+    note: Sechs Helices, die die Membran durchqueren
+  tmd2:
+    name: Membrandomäne 2
+    short: TMD2
+    note: Sechs weitere Membranhelices; zusammen mit Domäne 1 kleidet sie die Chloridpore aus
+  nbd1:
+    name: Nukleotidbindungsdomäne 1
+    short: NBD1
+    note: Bindet ATP im Zellinneren; Codon 508 codiert für einen Teil von ihr
+  nbd2:
+    name: Nukleotidbindungsdomäne 2
+    short: NBD2
+    note: Bindet ATP im Zellinneren
+  phe508:
+    name: Phe508
+    note: 'Phenylalanin 508: die Aminosäure, die das F508del-Allel auslässt'
+  atp:
+    name: ATP
+    note: Im F508del-Modell zwischen den beiden Nukleotidbindungsdomänen gebunden
+  magnesium:
+    name: Magnesium-Ionen
+  lipids:
+    name: Lipide
+    note: Cholesterin und ein Bruchstück eines Membranlipids, die zusammen mit dem Protein erfasst wurden
+  medicines:
+    name: Medikamente
+    note: Elexacaftor, Tezacaftor und Ivacaftor, an den Kanal gebunden
+stats:
+  cftr_letters:
+    label: Buchstaben codierender DNA
+  cftr_codons:
+    label: Codons, mit dem Stoppcodon
+  cftr_exons:
+    label: Exons
+tour:
+  long-gene:
+    title: Ein langes Gen, in vielen Stücken
+    text: 'Scrolle durch den Leser: Dieses Gen hat etwa zehnmal so viele Codons wie das Gen für eine Kette des Hämoglobins. Die Balken über den Buchstaben sind seine 27 codierenden Stücke. In der gefalteten Kette bilden sich zwei Domänen, die die Membran durchqueren, die {tmd1} und die {tmd2}, und zwei im Zellinneren, die {nbd1} und die {nbd2}. Schraffierte Codons sind Abschnitte, die dieses Modell nicht zeigt.'
+  three-letters:
+    title: Drei Buchstaben
+    text: 'Codon 508 lautet TTT, Phenylalanin: {phe508}, in der {nbd1|Nukleotidbindungsdomäne 1}. Wechsle oben zum F508del-Allel. Drei Buchstaben sind weg: der letzte von Codon 507 und die ersten beiden von Codon 508. Was von den beiden Codons übrig ist, lautet ATT, weiterhin Isoleucin, und das Phenylalanin fehlt einfach. Die Buchstaben danach werden wie zuvor in Dreiergruppen gelesen.'
+    predict:
+      question: Mitten in diesem Gen gehen drei Buchstaben verloren. Was geschieht mit dem Protein hinter dieser Stelle?
+      options:
+      - Es wird verschoben gelesen und bis zum Ende falsch geschrieben
+      - Es wird geschrieben wie zuvor, nur eine Aminosäure kürzer
+      - Es endet an der Lücke
+      - Es ändert sich gar nichts
+      reveal: 'Der Rest wird geschrieben wie zuvor, nur eine Aminosäure kürzer. Ein Codon besteht aus drei Buchstaben. Gehen drei verloren, bleibt deshalb jedes spätere Codon an seinem Platz: In diesem Allel lautet Codon 507 ATT, und das nächste ist Codon 509 des üblichen Gens. Aber ohne Phenylalanin 508 faltet sich die Kette nicht richtig und arbeitet nicht, wie sie soll.'
+      feedback:
+      - Das passiert, wenn ein oder zwei Buchstaben verloren gehen. Drei Buchstaben sind genau ein ganzes Codon, also behalten die Codons hinter der Lücke ihre Plätze.
+      - 'Ja: Jedes spätere Codon wird gelesen wie zuvor, und der Kette fehlt ein Phenylalanin.'
+      - Nur ein Stoppcodon beendet eine Kette, und die Buchstaben rund um die Lücke ergeben keines.
+      - Die Buchstaben hinter der Lücke sind unverändert, aber eine Aminosäure fehlt, und bei diesem Protein genügt das, um krank zu machen.
+  held-in-shape:
+    title: Von Medikamenten in Form gehalten
+    text: Wähle oben das F508del-Allel. Sein Modell zeigt den Kanal, den dieses Allel herstellt, aufgenommen mit drei {medicines|Medikamenten} und mit gebundenem {atp}. Die beiden inneren Domänen liegen aneinander, weil ATP gebunden ist; das Modell des üblichen Kanals wurde ohne ATP aufgenommen. Die Medikamente liegen an den Membrandomänen an und helfen dem fehlerhaften Protein, seine Domänen zusammenzuhalten.
+    explain:
+      prompt: 'In deinen Worten: Warum schadet der Verlust von drei Buchstaben der Botschaft weniger als der Verlust von einem?'
+      model: 'Die Botschaft wird in Schritten von drei Buchstaben gelesen. Geht ein Buchstabe verloren, besteht jedes Codon dahinter aus den falschen drei Buchstaben, und der Rest der Kette wird falsch geschrieben. Gehen drei verloren, fehlt genau ein Codon, und die Codons hinter der Lücke sind dieselben wie zuvor: Der Kette fehlt nur eine Aminosäure, hier {phe508|Phenylalanin 508}.'
+      points:
+      - Die Botschaft wird in Codons aus drei Buchstaben gelesen.
+      - Der Verlust von einem oder zwei Buchstaben verschiebt jedes spätere Codon.
+      - Der Verlust von dreien entfernt eine Aminosäure und lässt den Rest an seinem Platz.

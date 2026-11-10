@@ -4,10 +4,10 @@ import { asset } from "../content/load";
 import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
 import { CUT_MAX, CUT_START, cutAt, cutDepth } from "../render/cut";
-import { COACH, isAtBaseline, LOOKS, type CodexStore } from "../state/codex";
+import { COACH, isAtBaseline, LOOKS, readerOpen, type CodexStore } from "../state/codex";
 import type { Molecule } from "../useMolecule";
 import { viewDirection } from "../views";
-import { CaretIcon, CheckIcon, CutIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
+import { CaretIcon, CheckIcon, CutIcon, GeneIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
 import { xrStore } from "./Specimen";
 
 const LOOK_NAMES = { shaded: "dock.shaded", illustration: "dock.illustration" } as const;
@@ -301,7 +301,9 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
   const look = store((s) => s.look);
   const cutOn = store((s) => s.cut !== null);
   const keyOpen = store((s) => s.keyOpen);
-  const { setVariant, setLod, setLook, toggleKey } = store.getState();
+  const hasBases = Boolean(molecule?.bases);
+  const seqOpen = store((s) => readerOpen(s, hasBases));
+  const { setVariant, setLod, setLook, toggleKey, toggleSeq } = store.getState();
   // Variants of one organism are its forms (states, conformations); otherwise they are organisms.
   const oneOrganism = entry.variants.every((v) => v.organism === entry.variants[0].organism);
   const toggleCut = () => {
@@ -418,6 +420,19 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
             </span>
           )}
         </button>
+        {(molecule?.seq || hasBases) && (
+          <button
+            className="tool"
+            data-action="seq"
+            onClick={() => toggleSeq(!seqOpen)}
+            aria-pressed={seqOpen}
+            aria-label={t(hasBases ? "dock.bases" : "dock.gene")}
+            data-tip={t(hasBases ? "dock.basesHint" : "dock.geneHint")}
+          >
+            <GeneIcon />
+            {word("other", t(hasBases ? "dock.bases" : "dock.gene"))}
+          </button>
+        )}
         <button
           className="tool"
           data-action="key"

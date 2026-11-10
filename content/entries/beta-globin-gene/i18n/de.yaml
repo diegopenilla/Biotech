@@ -1,0 +1,103 @@
+title: Beta-Globin-Gen
+subtitle: Das Stück DNA, das eine Kette deines Hämoglobins buchstabiert
+habitat: Chromosom 11 · abgelesen in Zellen, die zu roten Blutkörperchen werden
+why:
+  lead:
+    text: Hämoglobin, das Protein, das den Sauerstoff in deinem Blut trägt, besteht aus zwei Arten von Ketten. Dieses Gen ist das Rezept für eine davon, das β-Globin. Die Zelle schreibt seine Buchstaben in eine Botschaft ab, und ein Ribosom liest die Botschaft Codon für Codon und fügt für jedes eine Aminosäure an.
+  points:
+    one-letter:
+      text: 'Ändere einen Buchstaben dieses Gens von A zu T, und ein Codon lautet GTG statt GAG: Ein Valin kommt dorthin, wo eine Glutaminsäure hingehört. Diese eine Änderung verursacht die Sichelzellkrankheit.'
+    lost-letter:
+      text: 'Geht derselbe Buchstabe stattdessen verloren, wird jedes Codon dahinter verschoben gelesen. Die Kette endet zu früh, und es entsteht kein β-Globin: eine andere Krankheit, die β-Thalassämie.'
+    gene-editing:
+      text: Eine neue Behandlung der Sichelzellkrankheit verändert die Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. Es hat γ-Ketten anstelle der β-Ketten, für die dieses Gen codiert.
+wonder:
+  text: Schneide die Kette dort, wo die Nähte des Gens liegen, und das mittlere Stück hält ganz allein noch ein Häm fest.
+hook:
+  question: Wie kann ein einziger veränderter Buchstabe in deiner DNA die Form deiner roten Blutkörperchen verändern?
+  text: Lies das Gen für eine Kette des Hämoglobins, immer drei Buchstaben auf einmal.
+recap:
+- 'Die codierende DNA eines Gens wird in Codons aus drei Buchstaben gelesen: Jedes Codon steht für eine Aminosäure, und ein Stoppcodon beendet die Kette.'
+- Dieses Gen besteht aus drei Stücken, und {exon-2|das mittlere} codiert für den Teil der Kette, der die {heme} hält.
+- 'Ein veränderter Buchstabe verändert ein Codon und eine Aminosäure: GAG zu GTG setzt ein Valin an {residue-6|Position 6}, die Ursache der Sichelzellkrankheit.'
+variants:
+  usual:
+    label: Das übliche Gen
+  sickle:
+    label: Das Sichelzell-Allel
+views:
+  side:
+    label: Seitenansicht
+  heme:
+    label: Blick auf die Hämgruppe
+  position-6:
+    label: Blick auf Aminosäure 6
+parts:
+  exon-1:
+    name: Exon 1
+    note: 'Das erste codierende Stück: die Aminosäuren 1 bis 30 der Kette'
+  exon-2:
+    name: Exon 2
+    note: 'Das mittlere codierende Stück: die Aminosäuren 31 bis 104, die die Hämgruppe halten'
+  exon-3:
+    name: Exon 3
+    note: 'Das letzte codierende Stück: die Aminosäuren 105 bis 146'
+  residue-6:
+    name: Aminosäure 6
+    short: '6'
+    note: Glutaminsäure in der üblichen Kette; Valin in der Sichelzell-Kette
+  heme:
+    name: Hämgruppe
+    note: 'Ein Eisenatom in einem flachen Ring: Es bindet ein O₂'
+  phosphate:
+    name: Phosphat-Ion
+stats:
+  hbb_letters:
+    label: Buchstaben codierender DNA
+  hbb_codons:
+    label: Codons, mit dem Stoppcodon
+  hbb_exons:
+    label: Exons
+tour:
+  three-letters:
+    title: Drei Buchstaben, eine Aminosäure
+    text: Unter dem Modell steht die codierende DNA des Gens, drei Buchstaben pro Spalte. Jede Spalte ist ein Codon. Die Zeile darunter ist die Botschaft, die die Zelle von der DNA abschreibt, und die letzte Zeile zeigt die Aminosäure, für die jedes Codon steht. Zeig auf ein Codon, und seine Aminosäure leuchtet in der gefalteten Kette auf; zeig auf das Modell, und ihre drei Buchstaben leuchten auf.
+    predict:
+      question: Die fertige β-Globin-Kette hat 146 Aminosäuren. Wie viele Codons braucht ihr Gen?
+      options:
+      - '146: eines für jede Aminosäure'
+      - '147: eines für jede und ein Stopp'
+      - '148: eines für jede, ein Start und ein Stopp'
+      - '438: drei für jede Aminosäure'
+      reveal: 148. Das erste Codon, ATG, zeigt dem Ribosom, wo es anfangen soll, und setzt ein Methionin ein, das von der fertigen Kette abgespalten wird. Dann folgen 146 Codons, eines für jede Aminosäure, und ein Stoppcodon, das nichts hinzufügt. Deshalb ist Aminosäure 1 im Modell das Codon 2 des Gens.
+      feedback:
+      - Jede Aminosäure braucht zwar ein Codon, aber dem Ribosom muss auch gesagt werden, wo es anfängt und wo es aufhört.
+      - 'Das Stoppcodon ist eines davon. Eines fehlt noch: das Codon, bei dem das Ribosom anfängt.'
+      - 'Ja: das Startcodon, 146 Codons für die Kette und ein Stoppcodon, das nichts hinzufügt.'
+      - 'Das zählt Buchstaben, nicht Codons: Drei Buchstaben bilden ein Codon, und ein Codon steht für eine Aminosäure.'
+  three-pieces:
+    title: Ein Gen in drei Stücken
+    text: 'In deiner DNA liegt dieses Gen in drei codierenden Stücken vor; die Abschnitte dazwischen werden aus der Botschaft herausgeschnitten, bevor sie gelesen wird. Die Balken über den Buchstaben zeigen sie: {exon-1}, {exon-2} und {exon-3}. Folge jedem in die gefaltete Kette. Das mittlere Stück umschließt die {heme}; herausgeschnitten und für sich allein bindet es immer noch eine.'
+  one-letter:
+    title: Ein Buchstabe
+    text: 'Codon 7 lautet GAG, Glutaminsäure: {residue-6|die Aminosäure 6} der fertigen Kette, an ihrer Oberfläche. Wechsle oben zum Sichelzell-Allel. Ein Buchstabe ist anders, ein T, wo das A war; das Codon lautet nun GTG, und das Ribosom setzt ein Valin ein. Alle anderen Buchstaben des Gens sind gleich.'
+    predict:
+      question: In Codon 7 wird A zu T. Was geschieht mit den Aminosäuren danach?
+      options:
+      - Sie ändern sich alle, weil jedes Codon danach anders gelesen wird
+      - 'Nichts: Nur diese eine Aminosäure ändert sich'
+      - 'Sie fehlen: Die Kette endet am veränderten Codon'
+      - 'Sie bleiben gleich, und Aminosäure 6 auch: Beide Codons bedeuten Glutaminsäure'
+      reveal: 'Nur eine Aminosäure ändert sich. Wird ein Buchstabe ausgetauscht, bleiben alle späteren an ihrem Platz, und die Codons dahinter werden gelesen wie zuvor. Geht ein Buchstabe verloren, ist es anders: Jedes Codon dahinter verschiebt sich um eine Stelle, und in diesem Gen endet die Kette dann zu früh.'
+      feedback:
+      - Das passiert, wenn ein Buchstabe verloren geht. Ein ausgetauschter Buchstabe lässt die folgenden in denselben Dreiergruppen.
+      - 'Ja: Die Buchstaben danach fallen weiter in dieselben Codons, also wird der Rest der Kette geschrieben wie zuvor.'
+      - 'Nur ein Stoppcodon beendet die Kette, und GTG ist keines: Es steht für Valin.'
+      - Manche Codons stehen für dieselbe Aminosäure, aber GAG ist Glutaminsäure und GTG ist Valin.
+    explain:
+      prompt: 'In deinen Worten: Wie wird aus einem veränderten Buchstaben in der DNA ein verändertes Protein?'
+      model: Der Buchstabe steht in einem Codon. Die Zelle schreibt das Gen in eine Botschaft ab, und das Ribosom liest die Botschaft Codon für Codon. Das veränderte Codon steht für eine andere Aminosäure, also bekommt die Kette ein Valin, wo eine Glutaminsäure hingehört, an {residue-6|Position 6}. Der Rest der Kette wird geschrieben wie zuvor, aber diese eine Aminosäure sitzt an der Oberfläche, wo sie Hämoglobin-Moleküle aneinander haften lassen kann.
+      points:
+      - DNA wird in eine Botschaft abgeschrieben, die in Codons aus drei Buchstaben gelesen wird.
+      - Ein veränderter Buchstabe verändert ein Codon und damit eine Aminosäure.
+      - Wo diese Aminosäure in der gefalteten Kette sitzt, entscheidet, was die Änderung bewirkt.

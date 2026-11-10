@@ -1,0 +1,85 @@
+title: Lysozym-Gen
+subtitle: Das Rezept des Huhns für das Enzym im Eiklar, das Bakterien aufschneidet
+habitat: Huhn (Gallus gallus) · abgelesen in den Zellen, die das Eiklar bilden
+why:
+  lead:
+    text: 'Hühnereiklar enthält Lysozym, ein Enzym, das die Wand von Bakterien aufschneidet; du stellst dein eigenes in Tränen und Speichel her. Dies ist das Gen des Huhns dafür. Seine ersten Codons buchstabieren etwas, das gar nicht zum Enzym gehört: ein Signal am Anfang der neuen Kette, das danach abgeschnitten wird.'
+  points:
+    signals:
+      text: Proteine tragen eingebaute Signale, die bestimmen, wohin in der Zelle sie gelangen. Für diese Entdeckung erhielt Günter Blobel den Nobelpreis für Physiologie oder Medizin 1999.
+    working-pieces:
+      text: 'Das Gen besteht aus vier Stücken, und sie passen zu den arbeitenden Teilen des Enzyms: Das zweite Stück codiert für den Abschnitt, der seine katalytischen Reste trägt.'
+    structure-first:
+      text: Lysozym war das erste Enzym, dessen dreidimensionale Struktur aufgeklärt wurde, im Jahr 1965. Sein Gen wurde später gelesen und dann mit der Struktur verglichen, so wie auf dieser Seite.
+wonder:
+  text: Die ersten 18 Aminosäuren, die dieses Gen buchstabiert, gehören nie zum Enzym.
+hook:
+  question: Warum buchstabiert ein Gen 18 Aminosäuren, die das fertige Enzym nie hat?
+  text: Lies das Gen für das Enzym im Eiklar und finde den Teil, der abgeschnitten wird.
+recap:
+- 'Ein Gen kann mehr buchstabieren, als im Protein landet: Hier codieren die ersten 18 Codons für ein Signalpeptid, das abgeschnitten wird.'
+- 'Die vier codierenden Stücke des Gens passen zu arbeitenden Teilen des Enzyms: {exon-2} codiert für den Abschnitt mit den beiden katalytischen Resten, {glu35} und {asp52}.'
+- 'Die Nummer eines Codons und die seiner Aminosäure können sich unterscheiden: Aminosäure 1 dieses Enzyms ist Codon 19 des Gens.'
+variants:
+  hen:
+    label: Hühnereiklar
+views:
+  front:
+    label: In den Spalt
+  side:
+    label: Seitenansicht
+parts:
+  exon-1:
+    name: Exon 1
+    note: 'Nach dem Signalpeptid: die Aminosäuren 1 bis 27, ein Ende des Enzyms'
+  exon-2:
+    name: Exon 2
+    note: Die Aminosäuren 28 bis 81, mit den beiden katalytischen Resten
+  exon-3:
+    name: Exon 3
+    note: Die Aminosäuren 82 bis 108, die helfen, die Zuckerkette festzuhalten, die geschnitten wird
+  exon-4:
+    name: Exon 4
+    note: Die Aminosäuren 109 bis 129, das andere Ende des Enzyms
+  glu35:
+    name: Glutamat 35
+    short: Glu35
+    note: Einer der beiden Reste, die das Schneiden erledigen; Codon 53 des Gens
+  asp52:
+    name: Aspartat 52
+    short: Asp52
+    note: Der andere, an der gegenüberliegenden Wand des Spalts; Codon 70 des Gens
+stats:
+  lyz_letters:
+    label: Buchstaben codierender DNA
+  lyz_codons:
+    label: Codons, mit dem Stoppcodon
+  lyz_exons:
+    label: Exons
+tour:
+  cut-off-label:
+    title: Ein Etikett, das abgeschnitten wird
+    text: 'Die ersten 18 Codons sind im Gen-Leser schraffiert: Zeig auf eines, und im Modell leuchtet nichts auf. Sie buchstabieren ein Signalpeptid, ein Etikett am Anfang der neuen Kette. Das Etikett wird abgeschnitten, bevor das Enzym fertig ist. Deshalb beginnt das Enzym im Modell bei Codon 19: seiner Aminosäure 1.'
+    predict:
+      question: Das Gen buchstabiert 147 Aminosäuren, aber das Enzym im Modell hat 129. Wo sind die anderen 18?
+      options:
+      - Sie sind die Introns, die aus der Botschaft herausgeschnitten werden
+      - Sie sind ein Signalpeptid, das vom Anfang der Kette abgeschnitten wird
+      - Sie sind nach innen gefaltet, wo das Modell sie verbirgt
+      - Sie kommen nach dem Stoppcodon
+      reveal: 'Sie waren am Anfang. Die ersten 18 Codons buchstabieren ein Signalpeptid, und es wird abgeschnitten: Das Enzym im Modell beginnt bei Codon 19. Wo das Modell also Aminosäure 35 sagt, sagt das Gen Codon 53.'
+      feedback:
+      - Introns werden aus der Botschaft herausgeschnitten, bevor sie gelesen wird, also buchstabieren sie überhaupt keine Aminosäuren.
+      - 'Ja: Die ersten 18 Codons buchstabieren ein Signalpeptid, das von der neuen Kette abgeschnitten wird.'
+      - Das Modell zeigt jedes Atom des fertigen Enzyms, innen wie außen, und diese 18 Aminosäuren sind nicht darunter.
+      - 'Nach dem Stoppcodon wird nichts mehr gelesen: Dort wird die Kette losgelassen.'
+  working-pieces:
+    title: Stücke, die zu den Teilen des Enzyms passen
+    text: Die vier codierenden Stücke des Gens erscheinen als Balken über den Buchstaben und als vier Farben in der gefalteten Kette. {exon-2} codiert für den Abschnitt rund um den Spalt, in dem geschnitten wird, mit den beiden katalytischen Resten, {glu35} und {asp52}. {exon-1} und {exon-4} codieren für die beiden Enden der Kette, die das Enzym stabil halten, aber nichts schneiden.
+    explain:
+      prompt: 'In deinen Worten: Warum stammt Aminosäure 35 des Enzyms von Codon 53 des Gens?'
+      model: 'Das Gen buchstabiert mehr, als das fertige Enzym behält. Seine ersten 18 Codons codieren für ein Signalpeptid, ein Etikett am Anfang der neuen Kette, das abgeschnitten wird. Alles danach ist um 18 verschoben: Aminosäure 1 des Enzyms ist Codon 19, und {glu35}, im Spalt, ist Codon 53.'
+      points:
+      - Die ersten 18 Codons buchstabieren ein Signalpeptid.
+      - Das Signalpeptid wird vom fertigen Enzym abgeschnitten.
+      - Deshalb ist die Nummer einer Aminosäure die Nummer ihres Codons minus 18.

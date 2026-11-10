@@ -1,0 +1,384 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "beta-globin-gene",
+ "number": 61,
+ "title": "Beta-Globin-Gen",
+ "subtitle": "Das Stück DNA, das eine Kette deines Hämoglobins buchstabiert",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Proteinstruktur"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "Hämoglobin, das Protein, das den Sauerstoff in deinem Blut trägt, besteht aus zwei Arten von Ketten. Dieses Gen ist das Rezept für eine davon, das β-Globin. Die Zelle schreibt seine Buchstaben in eine Botschaft ab, und ein Ribosom liest die Botschaft Codon für Codon und fügt für jedes eine Aminosäure an.",
+   "facts": [
+    "hemoglobin_hemes",
+    "rna_polymerase_ii_mrna",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "one-letter",
+    "text": "Ändere einen Buchstaben dieses Gens von A zu T, und ein Codon lautet GTG statt GAG: Ein Valin kommt dorthin, wo eine Glutaminsäure hingehört. Diese eine Änderung verursacht die Sichelzellkrankheit.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "sickle_cell_one_amino_acid"
+    ]
+   },
+   {
+    "id": "lost-letter",
+    "text": "Geht derselbe Buchstabe stattdessen verloren, wird jedes Codon dahinter verschoben gelesen. Die Kette endet zu früh, und es entsteht kein β-Globin: eine andere Krankheit, die β-Thalassämie.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "beta_globin_gene_frameshift"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "Eine neue Behandlung der Sichelzellkrankheit verändert die Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. Es hat γ-Ketten anstelle der β-Ketten, für die dieses Gen codiert.",
+    "facts": [
+     "sickle_cell_gene_editing",
+     "hemoglobin_fetal_switch"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Schneide die Kette dort, wo die Nähte des Gens liegen, und das mittlere Stück hält ganz allein noch ein Häm fest.",
+  "fact": "beta_globin_gene_three_exons"
+ },
+ "habitat": "Chromosom 11 · abgelesen in Zellen, die zu roten Blutkörperchen werden",
+ "hook": {
+  "question": "Wie kann ein einziger veränderter Buchstabe in deiner DNA die Form deiner roten Blutkörperchen verändern?",
+  "text": "Lies das Gen für eine Kette des Hämoglobins, immer drei Buchstaben auf einmal."
+ },
+ "minutes": 6,
+ "recap": [
+  "Die codierende DNA eines Gens wird in Codons aus drei Buchstaben gelesen: Jedes Codon steht für eine Aminosäure, und ein Stoppcodon beendet die Kette.",
+  "Dieses Gen besteht aus drei Stücken, und {exon-2|das mittlere} codiert für den Teil der Kette, der die {heme} hält.",
+  "Ein veränderter Buchstabe verändert ein Codon und eine Aminosäure: GAG zu GTG setzt ein Valin an {residue-6|Position 6}, die Ursache der Sichelzellkrankheit."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA-Doppelhelix",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA-Polymerase II",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "Transfer-RNA",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "usual",
+ "variants": [
+  {
+   "id": "usual",
+   "label": "Das übliche Gen",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/beta-globin-gene/usual/"
+  },
+  {
+   "id": "sickle",
+   "label": "Das Sichelzell-Allel",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/beta-globin-gene/sickle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "Exon 1",
+   "short": null,
+   "note": "Das erste codierende Stück: die Aminosäuren 1 bis 30 der Kette",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "Exon 2",
+   "short": null,
+   "note": "Das mittlere codierende Stück: die Aminosäuren 31 bis 104, die die Hämgruppe halten",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "Exon 3",
+   "short": null,
+   "note": "Das letzte codierende Stück: die Aminosäuren 105 bis 146",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "residue-6",
+   "name": "Aminosäure 6",
+   "short": "6",
+   "note": "Glutaminsäure in der üblichen Kette; Valin in der Sichelzell-Kette",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "heme",
+   "name": "Hämgruppe",
+   "short": null,
+   "note": "Ein Eisenatom in einem flachen Ring: Es bindet ein O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "phosphate",
+   "name": "Phosphat-Ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "hbb_letters",
+   "label": "Buchstaben codierender DNA",
+   "measure": "hbb_letters"
+  },
+  {
+   "id": "hbb_codons",
+   "label": "Codons, mit dem Stoppcodon",
+   "measure": "hbb_codons"
+  },
+  {
+   "id": "hbb_exons",
+   "label": "Exons",
+   "measure": "hbb_exons",
+   "fact": "beta_globin_gene_three_exons"
+  }
+ ],
+ "facts": {
+  "beta_globin_gene_frameshift": {
+   "statement": "In einem β-Thalassämie-Gen aus Kalabrien (Italien) fehlt im Codon GAG an Position 6 des β-Globin-Gens ein einzelner Buchstabe (A). Der Verlust verschiebt das Leseraster, und die β-Globin-Kette endet zu früh.",
+   "source": {
+    "citation": "Chang JC, Alberti A, Kan YW (1983) A β-thalassemia lesion abolishes the same Mst II site as the sickle mutation. Nucleic Acids Res 11:7789–7794.",
+    "doi": "10.1093/nar/11.22.7789",
+    "pmid": 6316272
+   }
+  },
+  "beta_globin_gene_sickle_letter": {
+   "statement": "Die Sichelzellanämie entsteht durch einen Austausch von A gegen T im zweiten Buchstaben von Codon 6 des β-Globin-Gens, sodass aus GAG GTG wird. Eine andere Mutation löscht genau diesen Buchstaben, und dann wird kein β-Globin gebildet: Die Folge ist stattdessen eine β-Thalassämie.",
+   "source": {
+    "citation": "Kazazian HH Jr, Orkin SH, Boehm CD, Sexton JP, Antonarakis SE (1983) β-Thalassemia due to a deletion of the nucleotide which is substituted in the βS-globin gene. Am J Hum Genet 35:1028–1033.",
+    "pmid": 6310991
+   }
+  },
+  "beta_globin_gene_three_exons": {
+   "value": 3,
+   "unit": "count",
+   "measure": "hbb_exons",
+   "statement": "Das menschliche β-Globin-Gen hat drei Exons. Das Stück der Kette, für das das mittlere Exon codiert (Aminosäuren 31 bis 104), bindet für sich allein Häm fest und spezifisch; die Stücke der beiden äußeren Exons helfen der Kette offenbar, ihre native Form anzunehmen.",
+   "source": {
+    "citation": "Craik CS, Buchman SR, Beychok S (1980) Characterization of globin domains: heme binding to the central exon product. Proc Natl Acad Sci USA 77:1384–1388.",
+    "doi": "10.1073/pnas.77.3.1384",
+    "pmid": 6929492
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "Fetales Hämoglobin aus α-Ketten und γ-Ketten anstelle der β-Ketten ist während des größten Teils der Schwangerschaft das wichtigste Hämoglobin; kurz nach der Geburt wechselt die Bildung zu Erwachsenen-Hämoglobin. Wird fetales Hämoglobin wieder erhöht, mildert das die Beschwerden bei Sichelzellkrankheit und β-Thalassämie.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Menschliches Hämoglobin ist ein Tetramer aus zwei α- und zwei β-Globinketten, jede mit einer Hämgruppe.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "Die kleine Untereinheit (30S) weist Aminoacyl-tRNAs zurück, die nicht zum Codon der mRNA passen (Decodierung), und schiebt zusammen mit der großen Untereinheit tRNAs und mRNA um genau ein Codon weiter.",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "Die RNA-Polymerase II stellt Boten-RNA her, wenn sie die proteincodierenden Gene aller eukaryotischen Zellen transkribiert.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Die Behandlung exa-cel verändert mit CRISPR-Cas9 die eigenen Blutstammzellen der Patienten so, dass sie wieder fetales Hämoglobin bilden. Von 30 Patienten mit schwerer Sichelzellkrankheit, die lange genug beobachtet wurden, hatten 29 mindestens 12 Monate in Folge keine schweren vasookklusiven Krisen (Schmerzkrisen).",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram fand heraus, dass sich Sichelzellhämoglobin von normalem Erwachsenen-Hämoglobin in einer einzigen Aminosäure unterscheidet – einem Valin anstelle einer Glutaminsäure. Damit wurde zum ersten Mal eine Erbkrankheit auf eine einzige veränderte Aminosäure in einem Protein zurückgeführt.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "heme",
+   "label": "Blick auf die Hämgruppe"
+  },
+  {
+   "id": "position-6",
+   "label": "Blick auf Aminosäure 6"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-letters",
+   "view": "side",
+   "lod": 0,
+   "title": "Drei Buchstaben, eine Aminosäure",
+   "text": "Unter dem Modell steht die codierende DNA des Gens, drei Buchstaben pro Spalte. Jede Spalte ist ein Codon. Die Zeile darunter ist die Botschaft, die die Zelle von der DNA abschreibt, und die letzte Zeile zeigt die Aminosäure, für die jedes Codon steht. Zeig auf ein Codon, und seine Aminosäure leuchtet in der gefalteten Kette auf; zeig auf das Modell, und ihre drei Buchstaben leuchten auf.",
+   "predict": {
+    "question": "Die fertige β-Globin-Kette hat 146 Aminosäuren. Wie viele Codons braucht ihr Gen?",
+    "options": [
+     "146: eines für jede Aminosäure",
+     "147: eines für jede und ein Stopp",
+     "148: eines für jede, ein Start und ein Stopp",
+     "438: drei für jede Aminosäure"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Jede Aminosäure braucht zwar ein Codon, aber dem Ribosom muss auch gesagt werden, wo es anfängt und wo es aufhört.",
+     "Das Stoppcodon ist eines davon. Eines fehlt noch: das Codon, bei dem das Ribosom anfängt.",
+     "Ja: das Startcodon, 146 Codons für die Kette und ein Stoppcodon, das nichts hinzufügt.",
+     "Das zählt Buchstaben, nicht Codons: Drei Buchstaben bilden ein Codon, und ein Codon steht für eine Aminosäure."
+    ],
+    "reveal": "148. Das erste Codon, ATG, zeigt dem Ribosom, wo es anfangen soll, und setzt ein Methionin ein, das von der fertigen Kette abgespalten wird. Dann folgen 146 Codons, eines für jede Aminosäure, und ein Stoppcodon, das nichts hinzufügt. Deshalb ist Aminosäure 1 im Modell das Codon 2 des Gens.",
+    "observe": {
+     "view": "position-6",
+     "codon": 1
+    },
+    "key": "b153afd9289b"
+   }
+  },
+  {
+   "id": "three-pieces",
+   "view": "heme",
+   "lod": 0,
+   "title": "Ein Gen in drei Stücken",
+   "text": "In deiner DNA liegt dieses Gen in drei codierenden Stücken vor; die Abschnitte dazwischen werden aus der Botschaft herausgeschnitten, bevor sie gelesen wird. Die Balken über den Buchstaben zeigen sie: {exon-1}, {exon-2} und {exon-3}. Folge jedem in die gefaltete Kette. Das mittlere Stück umschließt die {heme}; herausgeschnitten und für sich allein bindet es immer noch eine."
+  },
+  {
+   "id": "one-letter",
+   "view": "position-6",
+   "lod": 0,
+   "codon": 7,
+   "title": "Ein Buchstabe",
+   "text": "Codon 7 lautet GAG, Glutaminsäure: {residue-6|die Aminosäure 6} der fertigen Kette, an ihrer Oberfläche. Wechsle oben zum Sichelzell-Allel. Ein Buchstabe ist anders, ein T, wo das A war; das Codon lautet nun GTG, und das Ribosom setzt ein Valin ein. Alle anderen Buchstaben des Gens sind gleich.",
+   "predict": {
+    "question": "In Codon 7 wird A zu T. Was geschieht mit den Aminosäuren danach?",
+    "options": [
+     "Sie ändern sich alle, weil jedes Codon danach anders gelesen wird",
+     "Nichts: Nur diese eine Aminosäure ändert sich",
+     "Sie fehlen: Die Kette endet am veränderten Codon",
+     "Sie bleiben gleich, und Aminosäure 6 auch: Beide Codons bedeuten Glutaminsäure"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Das passiert, wenn ein Buchstabe verloren geht. Ein ausgetauschter Buchstabe lässt die folgenden in denselben Dreiergruppen.",
+     "Ja: Die Buchstaben danach fallen weiter in dieselben Codons, also wird der Rest der Kette geschrieben wie zuvor.",
+     "Nur ein Stoppcodon beendet die Kette, und GTG ist keines: Es steht für Valin.",
+     "Manche Codons stehen für dieselbe Aminosäure, aber GAG ist Glutaminsäure und GTG ist Valin."
+    ],
+    "reveal": "Nur eine Aminosäure ändert sich. Wird ein Buchstabe ausgetauscht, bleiben alle späteren an ihrem Platz, und die Codons dahinter werden gelesen wie zuvor. Geht ein Buchstabe verloren, ist es anders: Jedes Codon dahinter verschiebt sich um eine Stelle, und in diesem Gen endet die Kette dann zu früh.",
+    "observe": {
+     "view": "position-6",
+     "variant": "sickle",
+     "codon": 7,
+     "part": "residue-6"
+    },
+    "key": "65f7919814b1"
+   },
+   "explain": {
+    "key": "4674b5a9e2bc",
+    "prompt": "In deinen Worten: Wie wird aus einem veränderten Buchstaben in der DNA ein verändertes Protein?",
+    "model": "Der Buchstabe steht in einem Codon. Die Zelle schreibt das Gen in eine Botschaft ab, und das Ribosom liest die Botschaft Codon für Codon. Das veränderte Codon steht für eine andere Aminosäure, also bekommt die Kette ein Valin, wo eine Glutaminsäure hingehört, an {residue-6|Position 6}. Der Rest der Kette wird geschrieben wie zuvor, aber diese eine Aminosäure sitzt an der Oberfläche, wo sie Hämoglobin-Moleküle aneinander haften lassen kann.",
+    "points": [
+     "DNA wird in eine Botschaft abgeschrieben, die in Codons aus drei Buchstaben gelesen wird.",
+     "Ein veränderter Buchstabe verändert ein Codon und damit eine Aminosäure.",
+     "Wo diese Aminosäure in der gefalteten Kette sitzt, entscheidet, was die Änderung bewirkt."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "hbb",
+  "symbol": "HBB",
+  "reader": true,
+  "products": [
+   {
+    "id": "hemoglobin",
+    "number": 23,
+    "title": "Hämoglobin",
+    "status": "available"
+   },
+   {
+    "id": "sickle-cell-hemoglobin",
+    "number": 24,
+    "title": "Sichelzellhämoglobin",
+    "status": "available"
+   }
+  ]
+ }
+}

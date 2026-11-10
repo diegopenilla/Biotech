@@ -1,0 +1,103 @@
+title: Gène de la bêta-globine
+subtitle: Le segment d’ADN qui épelle l’une des chaînes de votre hémoglobine
+habitat: Chromosome 11 · lu dans les cellules qui deviennent des globules rouges
+why:
+  lead:
+    text: L’hémoglobine, la protéine qui transporte l’oxygène dans votre sang, est faite de deux sortes de chaînes. Ce gène est la recette de l’une d’elles, la β-globine. La cellule copie ses lettres dans un message, et un ribosome lit ce message codon après codon, en ajoutant un acide aminé pour chacun.
+  points:
+    one-letter:
+      text: 'Changez une lettre de ce gène, un A en T, et un codon se lit GTG au lieu de GAG : une valine prend la place d’un acide glutamique. Ce seul changement cause la drépanocytose.'
+    lost-letter:
+      text: 'Si cette même lettre est perdue, tous les codons qui la suivent sont lus en décalé. La chaîne s’arrête trop tôt et aucune β-globine n’est produite : une autre maladie, la β-thalassémie.'
+    gene-editing:
+      text: Un nouveau traitement de la drépanocytose modifie les cellules souches sanguines du patient pour qu’elles fabriquent à nouveau de l’hémoglobine fœtale, qui a des chaînes γ à la place des chaînes β que code ce gène.
+wonder:
+  text: Coupez la chaîne là où se trouvent les coutures du gène, et le morceau du milieu retient encore un hème à lui seul.
+hook:
+  question: Comment une seule lettre changée dans votre ADN peut-elle changer la forme de vos globules rouges ?
+  text: Lisez le gène de l’une des chaînes de l’hémoglobine, trois lettres à la fois.
+recap:
+- 'L’ADN codant d’un gène se lit par codons de trois lettres : chaque codon correspond à un acide aminé, et un codon stop termine la chaîne.'
+- Ce gène est en trois morceaux, et {exon-2|celui du milieu} code la partie de la chaîne qui retient le {heme}.
+- 'Une lettre changée change un codon et un acide aminé : GAG devenu GTG place une valine en {residue-6|position 6}, la cause de la drépanocytose.'
+variants:
+  usual:
+    label: Le gène habituel
+  sickle:
+    label: L’allèle drépanocytaire
+views:
+  side:
+    label: Vue de côté
+  heme:
+    label: Face à l’hème
+  position-6:
+    label: Face à l’acide aminé 6
+parts:
+  exon-1:
+    name: exon 1
+    note: 'Le premier morceau codant : les acides aminés 1 à 30 de la chaîne'
+  exon-2:
+    name: exon 2
+    note: 'Le morceau codant du milieu : les acides aminés 31 à 104, qui retiennent l’hème'
+  exon-3:
+    name: exon 3
+    note: 'Le dernier morceau codant : les acides aminés 105 à 146'
+  residue-6:
+    name: acide aminé 6
+    short: '6'
+    note: Acide glutamique dans la chaîne habituelle ; valine dans la chaîne drépanocytaire
+  heme:
+    name: groupe hème
+    note: 'Un atome de fer dans un cycle plat : il fixe un O₂'
+  phosphate:
+    name: ion phosphate
+stats:
+  hbb_letters:
+    label: Lettres d’ADN codant
+  hbb_codons:
+    label: Codons, avec le codon stop
+  hbb_exons:
+    label: Exons
+tour:
+  three-letters:
+    title: Trois lettres, un acide aminé
+    text: 'Sous le modèle se trouve l’ADN codant du gène, trois lettres par colonne. Chaque colonne est un codon. La ligne du dessous est le message que la cellule copie à partir de l’ADN, et la dernière ligne donne l’acide aminé qui correspond à chaque codon. Pointez un codon : son acide aminé s’allume dans la chaîne repliée ; pointez le modèle : ses trois lettres s’allument.'
+    predict:
+      question: La chaîne de β-globine achevée compte 146 acides aminés. De combien de codons son gène a-t-il besoin ?
+      options:
+      - '146 : un par acide aminé'
+      - '147 : un par acide aminé, plus un codon stop'
+      - '148 : un par acide aminé, un codon de départ et un codon stop'
+      - '438 : trois par acide aminé'
+      reveal: 148. Le premier codon, ATG, indique au ribosome où commencer, et place une méthionine, qui est coupée de la chaîne achevée. Viennent ensuite 146 codons, un par acide aminé, puis un codon stop, qui n’ajoute rien. L’acide aminé 1 du modèle est donc le codon 2 du gène.
+      feedback:
+      - Chaque acide aminé a bien besoin d’un codon, mais il faut aussi dire au ribosome où commencer et où s’arrêter.
+      - 'Le codon stop en fait partie. Il en manque encore un : le codon sur lequel le ribosome démarre.'
+      - 'Oui : le codon de départ, 146 codons pour la chaîne et un codon stop, qui n’ajoute rien.'
+      - 'Cela compte des lettres, pas des codons : trois lettres font un codon, et un codon correspond à un acide aminé.'
+  three-pieces:
+    title: Un gène en trois morceaux
+    text: 'Dans votre ADN, ce gène est en trois morceaux codants, séparés par des segments qui sont retirés du message avant sa lecture. Les barres au-dessus des lettres les montrent : {exon-1}, {exon-2} et {exon-3}. Suivez chacun jusque dans la chaîne repliée. Le morceau du milieu enveloppe le {heme} ; découpé et isolé, il en fixe encore un.'
+  one-letter:
+    title: Une lettre
+    text: 'Le codon 7 se lit GAG, acide glutamique : c’est l’{residue-6} de la chaîne achevée, à sa surface. Passez ci-dessus à l’allèle drépanocytaire. Une lettre diffère, un T à la place du A : le codon se lit GTG et le ribosome place une valine. Toutes les autres lettres du gène sont les mêmes.'
+    predict:
+      question: Le A devient T dans le codon 7. Qu’arrive-t-il aux acides aminés qui le suivent ?
+      options:
+      - Ils changent tous, car chaque codon suivant est lu autrement
+      - 'Rien : seul cet acide aminé change'
+      - 'Ils manquent : la chaîne s’arrête au codon modifié'
+      - 'Ils restent les mêmes, et l’acide aminé 6 aussi : les deux codons signifient acide glutamique'
+      reveal: 'Un seul acide aminé change. Remplacer une lettre par une autre laisse toutes les lettres suivantes à leur place : les codons suivants se lisent comme avant. Perdre une lettre, c’est différent : tous les codons suivants se décalent d’un cran, et dans ce gène la chaîne s’arrête alors trop tôt.'
+      feedback:
+      - C’est ce qui arrive quand une lettre est perdue. Une lettre remplacée laisse les suivantes dans les mêmes groupes de trois.
+      - 'Oui : les lettres suivantes tombent toujours dans les mêmes codons, et le reste de la chaîne s’écrit comme avant.'
+      - 'Seul un codon stop termine la chaîne, et GTG n’en est pas un : il correspond à la valine.'
+      - Certains codons partagent le même acide aminé, mais GAG est l’acide glutamique et GTG la valine.
+    explain:
+      prompt: 'Avec vos mots : comment une lettre changée dans l’ADN devient-elle une protéine changée ?'
+      model: 'La lettre se trouve dans un codon. La cellule copie le gène dans un message, et le ribosome lit ce message codon après codon. Le codon modifié correspond à un autre acide aminé : la chaîne reçoit une valine là où il faudrait un acide glutamique, en {residue-6|position 6}. Le reste de la chaîne s’écrit comme avant, mais cet acide aminé se trouve à la surface, où il peut faire coller les molécules d’hémoglobine les unes aux autres.'
+      points:
+      - L’ADN est copié dans un message, qui se lit par codons de trois lettres.
+      - Une lettre changée change un codon, et donc un acide aminé.
+      - La place de cet acide aminé dans la chaîne repliée décide de l’effet du changement.

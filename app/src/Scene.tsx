@@ -19,6 +19,8 @@ import {
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { labelColumn, labelSides, type LabelInput, type LabelSides } from "./codex/labels";
 import type { Entry } from "./content/schema";
+import { baseRanges, pairBeads, pairMarks, pairOfBead } from "./content/bases";
+import { codonOfBead, marksAt, residuesAt } from "./content/sequence";
 import type { SpherePack } from "./io/spherePack";
 import { reaim, type Cut } from "./render/cut";
 import { pickSphere } from "./render/pick";
@@ -60,6 +62,18 @@ export interface SceneProps {
   cullBuried: boolean;
   readyKey: string;
   focus: { part: string; nonce: number } | null;
+  /**
+   * The reader's place lit in the model: a codon's residue (gene reader), in every copy of the
+   * chain the gene makes, or a base pair's two bases (base reader).
+   */
+  codon?: number | null;
+  /** Colour a duplex's bases by letter: the table column of each letter's colour (base reader open). */
+  baseColumns?: Record<string, number> | null;
+  /** Bumped when the camera should turn so that codon's residue faces the reader. */
+  codonFocus?: { codon: number; nonce: number } | null;
+  /** While the gene reader is open: the codon of the residue under the pointer, and of one clicked. */
+  onCodonHover?(codon: number | null): void;
+  onCodonPick?(codon: number): void;
   nudge?: { az: number; el: number; nonce: number } | null;
   /** Space the framing keeps clear for controls drawn over the canvas. */
   frame?: FrameReserve;
@@ -118,10 +132,38 @@ export function Scene(p: SceneProps) {
   const scale = inXR ? xrScale : DESKTOP_SCALE;
   const position = inXR ? XR_ANCHOR.clone().sub(spec.target.clone().multiplyScalar(xrScale)) : new Vector3();
 
+  const beadAt = (e: ThreeEvent<PointerEvent | MouseEvent>) =>
+    e.intersections.find((x) => x.object === meshRef.current)?.instanceId;
   const partAt = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
-    const i = e.intersections.find((x) => x.object === meshRef.current)?.instanceId;
+    const i = beadAt(e);
     return i === undefined ? null : (molecule.meta.parts[pickPack.attr[i * 4 + 3]]?.id ?? null);
   };
+  const codonAt = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
+    const i = beadAt(e);
+    if (i === undefined) return null;
+    return molecule.seq ? codonOfBead(molecule.seq, i) : molecule.bases ? pairOfBead(molecule.bases, i) : null;
+  };
+  // The lit residue, as sphere ranges of the level drawn (beads stand in while the atoms load).
+  const seq = molecule.seq;
+  const bases = molecule.bases;
+  const marks = useMemo(
+    () =>
+      !p.codon ? null
+      : seq ? marksAt(seq, p.codon, pack === pickPack)
+      : bases ? pairMarks(bases, p.codon, pack === pickPack)
+      : null,
+    [seq, bases, p.codon, pack, pickPack],
+  );
+  // Bases coloured by letter, where every atom is drawn (a residue bead is base and backbone at once).
+  const tints = useMemo(
+    () =>
+      bases && p.baseColumns && pack !== pickPack
+        ? baseRanges(bases).flatMap(([s, e, l]): [number, number, number][] =>
+            p.baseColumns![l] === undefined ? [] : [[s, e, p.baseColumns![l]]],
+          )
+        : null,
+    [bases, p.baseColumns, pack, pickPack],
+  );
 
   return (
     <>
@@ -164,14 +206,23 @@ export function Scene(p: SceneProps) {
           table={p.table}
           clip={clip}
           cullBuried={p.cullBuried}
+          marks={marks}
+          tints={tints}
           fade={fade}
           onPointerMove={(e) => {
             e.stopPropagation();
             p.onHover(partAt(e));
+            p.onCodonHover?.(codonAt(e));
           }}
-          onPointerOut={() => p.onHover(null)}
+          onPointerOut={() => {
+            p.onHover(null);
+            p.onCodonHover?.(null);
+          }}
           onClick={(e) => {
             if (e.delta > 2) return; // the end of an orbit drag, not a click
+            // With the gene reader open, a residue of the gene's chain picks its codon instead of its part.
+            const codon = p.onCodonPick ? codonAt(e) : null;
+            if (codon) return p.onCodonPick!(codon);
             const part = partAt(e);
             if (part) p.onSelect(part);
           }}
@@ -348,6 +399,27 @@ function CameraRig(p: SceneProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.focus?.nonce]);
 
+  // A codon was picked in the reader: turn the model so its residue faces the reader, keeping
+  // the framing. Of several copies of the chain, the one needing the smallest turn.
+  useEffect(() => {
+    const { seq, bases } = p.molecule;
+    const pick = p.molecule.lods[Math.min(1, p.molecule.lods.length - 1)];
+    if (!p.codonFocus || !pick || !(seq || bases)) return;
+    const cur = currentPose();
+    let best: Vector3 | null = null;
+    const beads = seq
+      ? residuesAt(seq, p.codonFocus.codon).map(({ chain, k }) => chain.bead0 + k)
+      : pairBeads(bases!, p.codonFocus.codon);
+    for (const bead of beads) {
+      const out = new Vector3().fromArray(pick.xyzr, bead * 4).sub(cur.target);
+      if (out.length() < 1) continue; // at the middle: every direction is as good
+      out.normalize();
+      if (!best || out.dot(cur.direction) > best.dot(cur.direction)) best = out;
+    }
+    if (best) p.onCam(camFromPose({ target: cur.target, direction: best, dist: cur.dist }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.codonFocus?.nonce]);
+
   // Keyboard orbit: turn around the current target.
   useEffect(() => {
     if (!p.nudge) return;
@@ -436,14 +508,16 @@ function Probe(p: ProbeProps & { meshRef: RefObject<Mesh | null> }) {
   }, [p.pickPack, p.molecule]);
 
   /** What a click at canvas px (x, y) hits: the part, and the residue bead (Å, model frame). */
-  const pickHit = (x: number, y: number): { part: string; bead: number[] } | null => {
+  const pickHit = (x: number, y: number): { part: string; bead: number[]; codon?: number } | null => {
     const mesh = p.meshRef.current;
     if (!mesh) return null;
     _raycaster.setFromCamera(_v2.set((x / size.width) * 2 - 1, -(y / size.height) * 2 + 1), camera);
     const hits = _raycaster.intersectObject(mesh, false);
     const i = hits[0]?.instanceId;
     const part = i === undefined ? null : p.molecule.meta.parts[p.pickPack.attr[i * 4 + 3]]?.id;
-    return part ? { part, bead: [...p.pickPack.xyzr.subarray(i! * 4, i! * 4 + 3)] } : null;
+    if (!part) return null;
+    const codon = p.molecule.seq ? codonOfBead(p.molecule.seq, i!) : p.molecule.bases ? pairOfBead(p.molecule.bases, i!) : null;
+    return { part, bead: [...p.pickPack.xyzr.subarray(i! * 4, i! * 4 + 3)], ...(codon ? { codon } : {}) };
   };
 
   useEffect(() => {
@@ -457,6 +531,17 @@ function Probe(p: ProbeProps & { meshRef: RefObject<Mesh | null> }) {
         if (!c || !mesh) return null;
         _world.set(...c).applyMatrix4(mesh.matrixWorld).project(camera);
         return [((_world.x + 1) / 2) * size.width, ((1 - _world.y) / 2) * size.height];
+      },
+      /** Canvas px of each residue bead a codon became (one per copy of the gene's chain). */
+      projectCodon: (codon: number) => {
+        const mesh = p.meshRef.current;
+        const { seq, bases } = p.molecule;
+        if (!mesh || !(seq || bases)) return [];
+        const beads = seq ? residuesAt(seq, codon).map(({ chain, k }) => chain.bead0 + k) : pairBeads(bases!, codon);
+        return beads.map((bead) => {
+          _world.fromArray(p.pickPack.xyzr, bead * 4).applyMatrix4(mesh.matrixWorld).project(camera);
+          return [((_world.x + 1) / 2) * size.width, ((1 - _world.y) / 2) * size.height];
+        });
       },
     };
   });

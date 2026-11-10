@@ -1,0 +1,15 @@
+# The human CFTR gene: the coding sequence of the cystic fibrosis transmembrane conductance
+# regulator. The record is the CDS of INSDC entry AH006034.2 (Zielenski et al. 1991): 27
+# coding pieces, 4,443 letters. Scaffolded with `python -m atlas_pipeline.new_gene`.
+gene: cftr
+symbol: CFTR
+organism: homo_sapiens
+page: cftr-gene
+source:
+  db: ENA
+  accession: AAC13657.1
+  sha256: de52065ae63cea0c72603193732de2bb79b89b6a8cb4a2d5a3c4dfe7b550e367
+alleles:
+  # The commonest cystic fibrosis allele (F508del): three letters, CTT, are missing. Codon 507
+  # still reads isoleucine (ATC becomes ATT), and the phenylalanine after it is left out.
+  f508del: ["c.1521_1523del"]

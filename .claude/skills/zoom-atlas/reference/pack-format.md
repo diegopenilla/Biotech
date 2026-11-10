@@ -13,6 +13,8 @@ Written by `pipeline/atlas_pipeline/build_molecule.py` (with `annotate.py` for u
 | `trace.bin` | per polymer residue: guide atoms + secondary structure (SPT1) | trace residue |
 | `chan.bin` | per l0 atom: element + residue class (SPC1) | l0 atom |
 | `ink/<view>.svg` | flat drawings per view and orbit angle, `path[data-part]` in Å | |
+| `bases.json` | `atlas.bases/1`, only where the recipe names a duplex's strands: letters, base pairs, and each base's atoms | nucleotide |
+| `seq.json` | `atlas.sequence/1`, only where the recipe binds a gene: the coding DNA, codon by codon, mapped to residue beads and atoms | codon |
 | `meta.json` | `atlas.molecule/3`: roles, parts, chains, trace, chan, lods, counts, measures, views, provenance | |
 
 All binaries are little-endian with a 16-byte header `char[4] magic, uint32 version, uint32 count, uint32 reserved`, padded to a multiple of 4 bytes.
@@ -55,6 +57,39 @@ For l1 beads a flag is set when every atom of the residue has it (buried) or any
 `uint8 chan[count*2]` per l0 atom: atomic number (0 = unknown), residue class.
 - Residue classes, in order: `chem_hydrophobic`, `chem_polar`, `chem_charged`, `chem_nucleotide`, `chem_ligand` (`meta.chan.classes`; each is a palette key, family `chemistry`). Amino acids (modified ones by their parent, from the CCD) split by the sign of the Kyte & Doolittle 1982 hydropathy index (I V L F C M A hydrophobic); D, E, K, R are charged; the rest polar. DNA/RNA residues are nucleotides; every hetero atom is a ligand.
 - `meta.chan = {file, count, elements, classes, detail}`; `elements` lists the symbols present (for a key that shows only what is there).
+
+## seq.json (`atlas.sequence/1`)
+
+Written by `gene.py` only for a variant whose recipe binds a gene ([adding-a-gene.md](adding-a-gene.md)); `meta.seq = {file, gene, codons}` names it, and it is in `output_sha256` like every pack file. Strings and integers only (compact JSON, ASCII), so it is the same on every platform. The app validates it with the strict `SequenceSchema`.
+
+| Field | Content |
+|---|---|
+| `gene` | `id`, `symbol`, `organism`, `source {db, accession, parent, url, sha256, terms}` |
+| `allele` | the named allele this structure carries, or null |
+| `cds` | this allele's coding strand, 5′→3′, start codon to stop codon |
+| `protein` | one letter per codon, `*` for the stop |
+| `chem` | `classes` (palette keys, the first three of `chan.bin`'s) and `codons`: a digit per codon indexing them, `-` for the stop |
+| `exons` | lengths in letters of the coding pieces of this allele, in reading order (one piece: the record does not say where the seams are) |
+| `removed` | pieces cut off the finished protein: `{kind, codons: [first, last]}` |
+| `changes` | what the allele changes: `{edit, kind: substitution \| deletion, codon, letters, ref, alt, aa_ref, aa_alt}`. `codon` is numbered along this allele, `letters` along the reference; `ref`/`aa_ref` are the usual codons and amino acids there, `alt`/`aa_alt` what the allele has instead |
+| `differences` | codons where the model's protein is not what the gene codes for: `{codon, coded, model}` (one-letter amino acids) |
+| `chains` | one per chain instance the gene makes |
+
+Each of `chains` maps residues to codons and to the packs:
+- `chain`: index into `meta.chains` (the spk `chain` column);
+- `bead0`: its first l1 bead. A chain's residues are consecutive beads, and bead `k` is exactly the l0 atoms `atoms[k] .. atoms[k+1]` (`atoms` has one more item than there are residues);
+- `codon[k]`: the residue's first codon, 1-based along `cds` (0 for a residue not from the gene, such as an expression tag); `span[k]`, present only where some residue stands for more than one codon (a chromophore fused from three amino acids);
+- `auth[k]`: the residue number the structure's authors gave it (what the page calls "amino acid 6").
+
+Residues the model leaves out simply have no entry, so a codon may map to no residue; a codon maps to one residue per copy of the chain. `test_gene.py` checks all of it against gemmi and against `l0.spk`, `l1.spk` and `chan.bin`.
+
+## bases.json (`atlas.bases/1`)
+
+Written by `bases.py` only for a variant whose recipe names a duplex's two strands (`bases: { strands: [A, B] }`, author chain ids; the DNA page); `meta.bases = {file, pairs}` names it and it is in `output_sha256`. Strings and integers only.
+
+- `strands` (two): `chain` (index into `meta.chains`), `bead0` (first l1 bead; nucleotides are consecutive beads), `letters` (5′→3′), `auth` (author numbers), `atoms` (l0 offsets, one more than there are nucleotides) and `base`: the l0 offset of each nucleotide's first base atom, so its base is `base[k] .. atoms[k+1]` (the build refuses a residue whose base atoms are not listed together after the sugar and phosphate).
+- `pairs`: `[index in the first strand, index in the second]`, along the first strand. A pair is a purine's N1 within 3.4 Å of a pyrimidine's N3, decided on integer milli-Ångström distances; each base pairs once.
+- `test_bases.py` checks letters, atom counts and base atoms against gemmi, and that the pairs are Watson–Crick and antiparallel.
 
 ## Index fields
 

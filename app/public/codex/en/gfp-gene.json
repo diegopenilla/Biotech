@@ -1,0 +1,302 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "gfp-gene",
+ "number": 63,
+ "title": "GFP gene",
+ "subtitle": "The jellyfish gene that scientists join to other genes to make their proteins glow",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnology"
+  },
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescence"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "The jellyfish Aequorea victoria gives off green light at the rim of its bell. This gene is the recipe for the protein behind the colour, and the recipe is all it takes: put these letters into a bacterium or a worm, and their cells glow green too.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "marker",
+    "text": "Because the gene needs no helpers, scientists join it to other genes. The protein they want to follow then carries its own green lamp, and they can watch where it goes in a living cell.",
+    "facts": [
+     "gfp_marker",
+     "gfp_nobel"
+    ]
+   },
+   {
+    "id": "three-codons",
+    "text": "Three codons in a row, for serine, tyrosine and glycine, become the part that glows: inside the folded protein, those three amino acids join into one ring-shaped group.",
+    "facts": [
+     "gfp_chromophore"
+    ]
+   },
+   {
+    "id": "other-colours",
+    "text": "Change the codon for tyrosine 66 into one for histidine and the protein glows blue. Mixes of such coloured proteins let scientists tell neighbouring nerve cells apart.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "This sequence was read from the message, so it shows no seams; in the jellyfish, the gene is in at least three pieces.",
+  "fact": "gfp_gene_cdna"
+ },
+ "habitat": "Jellyfish Aequorea victoria · read in the light-making cells at the rim of its bell",
+ "hook": {
+  "question": "How can three ordinary codons spell the part of a protein that glows?",
+  "text": "Read the jellyfish gene that biologists use as a marker."
+ },
+ "minutes": 5,
+ "recap": [
+  "The GFP gene alone is enough to make a cell glow green: its protein builds its own {chromophore}.",
+  "Codons 65 to 67 spell serine, tyrosine and glycine; in the fold those three join into one group, inside the {barrel}.",
+  "A structure's protein can differ from the gene: this model has a threonine where codon 65 codes for serine, a change made in the lab."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Green fluorescent protein",
+   "status": "available"
+  },
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorin",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Beta-globin gene",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Jellyfish GFP (brighter S65T form)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/gfp-gene/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "β-barrel",
+   "short": null,
+   "note": "Eleven β-strands wrapped into a can",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "caps",
+   "name": "caps",
+   "short": null,
+   "note": "Loops that close both ends of the can",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "central helix",
+   "short": null,
+   "note": "Runs up the middle of the can and carries the chromophore",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "chromophore",
+   "short": null,
+   "note": "Three amino acids joined into one group: the part that glows",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "gfp_letters",
+   "label": "Letters of coding DNA",
+   "measure": "gfp_letters"
+  },
+  {
+   "id": "gfp_codons",
+   "label": "Codons, with the stop",
+   "measure": "gfp_codons"
+  },
+  {
+   "id": "height",
+   "label": "Height",
+   "measure": "height",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "gfp_blue_variant": {
+   "statement": "Forming GFP's chromophore needs molecular oxygen but no enzymes or cofactors. Among mutants screened for changed colours, the most striking fluoresced blue: it had histidine in place of tyrosine 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "In Brainbow mice, each neuron makes a random mix of three or more fluorescent proteins, so neighbouring cells take on different colours; in one small volume of the cerebellum, hundreds of neighbouring axons were traced in about 90 colours.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "GFP's chromophore forms by spontaneous cyclization and oxidation of residues 65-67 (Ser or Thr, Tyr, Gly) and needs the native fold to form and to fluoresce; the protein is an 11-stranded β-barrel with a coaxial helix, and the chromophore forms from that central helix.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_gene_cdna": {
+   "statement": "The gfp10 cDNA of the jellyfish Aequorea victoria codes for a green fluorescent protein of 238 amino acids. A genomic clone shows that the gene itself is in at least three exons, spread over 2.6 kb.",
+   "source": {
+    "citation": "Prasher DC, Eckenrode VK, Ward WW, Prendergast FG, Cormier MJ (1992) Primary structure of the Aequorea victoria green-fluorescent protein. Gene 111:229–233.",
+    "doi": "10.1016/0378-1119(92)90691-H",
+    "pmid": 1347277
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "The jellyfish Aequorea victoria gives off greenish light (peak at 508 nm) when stimulated electrically or mechanically. The light comes from light-making cells along the margin of its umbrella and depends on two proteins working together: aequorin and green fluorescent protein.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "The cDNA for Aequorea GFP makes a fluorescent protein when expressed in bacteria (Escherichia coli) or in a roundworm (Caenorhabditis elegans). No other substrates or cofactors are needed, so GFP can be used to follow gene expression and where proteins go in living organisms.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
+   }
+  },
+  "gfp_nobel": {
+   "statement": "The Nobel Prize in Chemistry 2008 was awarded jointly to Osamu Shimomura, Martin Chalfie and Roger Y. Tsien for the discovery and development of the green fluorescent protein, GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Slice through the barrel"
+  }
+ ],
+ "tour": [
+  {
+   "id": "gene-alone",
+   "view": "side",
+   "lod": 0,
+   "title": "A gene that needs no help",
+   "text": "This is the coding sequence of jellyfish GFP: codons for 238 amino acids, and a stop. Read into a chain, it folds into a {barrel} closed at both ends by its {caps}, and nothing else from the jellyfish is needed for it to glow. That is why the gene works as a marker: a cell that reads these letters lights up green.",
+   "predict": {
+    "question": "Scientists put this jellyfish gene, and nothing else from the jellyfish, into bacteria. What happened?",
+    "options": [
+     "Nothing: bacteria cannot read a jellyfish gene",
+     "The bacteria made the protein, but it stayed dark",
+     "The bacteria glowed green",
+     "The bacteria glowed, but only when fed jellyfish extract"
+    ],
+    "answer": 2,
+    "feedback": [
+     "They could read it: a copy of the gene's message made GFP in the bacterium Escherichia coli.",
+     "The protein needs no helper to light up: its chromophore forms on its own once the chain has folded.",
+     "Yes: the gene alone was enough, in a bacterium and in a roundworm.",
+     "No extract was needed: GFP needs no other substrate or cofactor."
+    ],
+    "reveal": "They glowed green, and so did a roundworm given the same gene. The chain folds and builds its own chromophore, with no enzyme or cofactor from the jellyfish, so the gene alone is enough.",
+    "observe": {
+     "view": "barrel-slice",
+     "part": "chromophore",
+     "codon": 66
+    },
+    "key": "66cd88e68bcd"
+   }
+  },
+  {
+   "id": "three-codons",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 66,
+   "title": "Three codons become a lamp",
+   "text": "Codons 65, 66 and 67 read TCT TAT GGT: serine, tyrosine, glycine. Point at any of the three and the same group lights up in the middle of the barrel, on the {central-helix}: the {chromophore}. Once the chain has folded, these three amino acids join into a ring, and that ring is what glows."
+  },
+  {
+   "id": "model-and-gene",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 65,
+   "title": "The model is not quite the gene",
+   "text": "Codon 65 codes for serine, but the reader notes that this model has a threonine there. The protein in this structure was changed in the lab: it is the S65T form of GFP. A structure shows the protein that was made for the experiment; the gene's record shows the letters the jellyfish carries.",
+   "explain": {
+    "key": "b673f211ad53",
+    "prompt": "In your own words: why can the GFP gene be used to mark other proteins?",
+    "model": "The gene is all a cell needs to make the green light. Its chain folds into a barrel, and three of its own amino acids, spelled by codons 65 to 67, join into the {chromophore}, with no help from any other part of the jellyfish. So when the gene is joined to another gene, the protein made from both carries its own lamp.",
+    "points": [
+     "The protein builds its chromophore from its own amino acids.",
+     "No enzyme or cofactor from the jellyfish is needed.",
+     "Joined to another gene, it lights up that gene's protein."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "gfp",
+  "symbol": "GFP",
+  "reader": true,
+  "products": [
+   {
+    "id": "green-fluorescent-protein",
+    "number": 212,
+    "title": "Green fluorescent protein",
+    "status": "available"
+   }
+  ]
+ }
+}

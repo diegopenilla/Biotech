@@ -91,6 +91,16 @@ def test_an_allele_swaps_or_drops_letters():
     assert changes[0] | {"edit": 0} == {"edit": 0, "kind": "deletion", "codon": 4, "letters": [10, 12],
                                          "ref": "CTG", "alt": "", "aa_ref": "L", "aa_alt": ""}
     assert g.allele(None) == (g.cds, [])
+    # Letters lost inside two codons leave one codon in their place; the pieces they came from shrink.
+    g2 = _toy({"mid": ["c.12_14del"], "both": ["c.10_12del", "c.20A>T"], "shift": ["c.10del"]})
+    cds, changes = g2.allele("mid")
+    assert gene.translate(cds) == "MVHLPEEK*"
+    assert changes[0] | {"edit": 0} == {"edit": 0, "kind": "deletion", "codon": 4, "letters": [12, 14],
+                                         "ref": "CTGACT", "alt": "CTT", "aa_ref": "LT", "aa_alt": "L"}
+    assert gene.exons_after([11, 4, 15], changes) == [11, 1, 15] and gene.exons_after([13, 17], changes) == [11, 16]
+    cds, changes = g2.allele("both")
+    assert gene.translate(cds) == "MVHTPVEK*" and [c["codon"] for c in changes] == [4, 6]  # numbered along the allele
+    assert len(g2.allele("shift")[0]) % 3 == 2  # one letter lost: every later codon is read out of step
     with pytest.raises(ContentError, match="expects C at letter 20"):
         g.allele("wrong")
     with pytest.raises(ContentError, match="cannot read"):
@@ -265,3 +275,66 @@ def test_the_scaffolder_needs_the_allele_to_fit_a_variant_structure():
         new_gene.choose(["AAA16334.1"], new_gene.read_target("hemoglobin", "deoxy", ["A"]), [], fetch=_cached)
     with pytest.raises(ContentError, match="one polymer"):
         new_gene.read_target("hemoglobin", "deoxy", ["A", "B"])
+
+
+# --- what a bound entry's page and packs say about the gene ---------------------------------
+
+
+@pytest.mark.parametrize("key", BOUND, ids=IDS)
+def test_a_bound_pack_measures_its_gene(built, key):
+    meta, out = built[key]
+    doc = json.loads((out / "seq.json").read_text())
+    gid = doc["gene"]["id"]
+    got = {m: meta["measures"][m]["value"] for m in gene.measure_names(gid) if m in meta["measures"]}
+    assert got[f"{gid}_letters"] == len(doc["cds"]) == 3 * got[f"{gid}_codons"]
+    # An exon count is only claimed where the record keeps the coding pieces apart.
+    assert (f"{gid}_exons" in got) == (len(doc["exons"]) > 1)
+    if len(doc["exons"]) > 1:
+        assert got[f"{gid}_exons"] == len(doc["exons"])
+
+
+def test_pages_link_a_gene_and_what_it_builds():
+    from atlas_pipeline.compile import compile_entry
+
+    page = gene.gene("hbb").page
+    assert page == "beta-globin-gene"
+    own = compile_entry(page, APP_PUBLIC / "packs")["gene"]
+    assert own["reader"] is True and "page" not in own
+    assert [r["id"] for r in own["products"]] == ["hemoglobin", "sickle-cell-hemoglobin"]
+    for product in ("hemoglobin", "sickle-cell-hemoglobin"):
+        ref = compile_entry(product, APP_PUBLIC / "packs")["gene"]
+        assert ref == {"id": "hbb", "symbol": "HBB", "reader": False,
+                       "page": {"id": page, "number": 61, "title": "Beta-globin gene", "status": "available"}}
+    assert "gene" not in compile_entry("myoglobin", APP_PUBLIC / "packs")
+    # The linked titles are translated with the codex's own.
+    de = compile_entry("hemoglobin", APP_PUBLIC / "packs", "de")["gene"]["page"]["title"]
+    assert de == compile_entry(page, APP_PUBLIC / "packs", "de")["title"] != "Beta-globin gene"
+
+
+def test_a_stop_may_light_a_codon_of_the_bound_gene():
+    from atlas_pipeline.content import _check_codon, _check_stop
+
+    rec = recipe("beta-globin-gene")
+    stop = {"id": "s", "view": "side", "lod": 0, "title": "t", "text": "x", "codon": 7}
+    _check_stop("beta-globin-gene", stop, rec)
+    for bad in (0, 149, "7", True, 7.0):
+        with pytest.raises(ContentError, match="codon"):
+            _check_stop("beta-globin-gene", stop | {"codon": bad}, rec)
+    with pytest.raises(ContentError, match="bound to a gene"):
+        _check_codon("x", 7, recipe("myoglobin"))
+    with pytest.raises(ContentError, match="codon"):
+        _check_stop("beta-globin-gene", stop | {"predict": {
+            "question": "q", "options": ["a", "b"], "answer": 0, "reveal": "r",
+            "observe": {"view": "side", "codon": 999}}}, rec)
+
+
+def test_a_gene_page_keeps_one_chain_so_codons_and_residues_pair_up(built):
+    for vid in ("usual", "sickle"):
+        _, out = built[("beta-globin-gene", vid)]
+        doc = json.loads((out / "seq.json").read_text())
+        assert len(doc["chains"]) == 1
+        chain = doc["chains"][0]
+        assert chain["codon"] == list(range(2, 148)) and chain["auth"] == list(range(1, 147))
+    usual, sickle = (json.loads((built[("beta-globin-gene", v)][1] / "seq.json").read_text()) for v in ("usual", "sickle"))
+    differing = [i for i, (a, b) in enumerate(zip(usual["cds"], sickle["cds"]), start=1) if a != b]
+    assert differing == [20] and (usual["protein"][6], sickle["protein"][6]) == ("E", "V")

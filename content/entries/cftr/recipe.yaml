@@ -6,7 +6,10 @@ variants:
   # Human CFTR, dephosphorylated and without ATP (Liu et al. 2017, cryo-EM, 3.9 Å). Chain A
   # is the protein (residues 5–1436; not modelled: 403–438, the R domain 646–843, 884–908,
   # 1173–1206); chain R is a 19-residue helix of the R domain, built as unknown residues.
-  - { id: human, pdb: 5UAK, organism: homo_sapiens, lineage: eukaryotic }
+  # `gene`: codon 470 reads valine where the cached record has methionine, and the deposited
+  # sequence ends in an added tag.
+  - { id: human, pdb: 5UAK, organism: homo_sapiens, lineage: eukaryotic,
+      gene: { id: cftr, chains: [A], differences: [M470V], tags: true } }
 
 # Both entities are named after the whole protein, so roles go by chain, then by part.
 roles:

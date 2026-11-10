@@ -1,0 +1,14 @@
+# The hen lysozyme gene: the coding sequence of egg-white lysozyme (lysozyme C). The record is
+# the CDS of INSDC entry AH002457.2, four coding pieces of 136, 162, 79 and 67 letters; it
+# names no gene, so the symbol is given here. Scaffolded with `python -m atlas_pipeline.new_gene`.
+gene: lyz
+symbol: LYZ
+organism: gallus_gallus
+page: lysozyme-gene
+source:
+  db: ENA
+  accession: AAA48943.1
+  sha256: 211bca0be43911d47ba205272ac16f9eed8567d2d8e8603f7741b8124990987a
+removed:
+  # 1LYZ starts at codon 19: the 18 codons before it are the signal peptide of prelysozyme.
+  - { kind: signal_peptide, codons: [1, 18], fact: lysozyme_gene_exons }

@@ -96,6 +96,21 @@ function structures() {
   return [...seen.values()].sort((a, b) => a.pdb_id.localeCompare(b.pdb_id));
 }
 
+/** The coding records the gene reader spells out (public/packs/<entry>/<variant>/seq.json), one line each. */
+function genes() {
+  const seen = new Map();
+  const root = join(APP, "public/packs");
+  for (const entry of readdirSync(root)) {
+    for (const variant of readdirSync(join(root, entry))) {
+      const file = join(root, entry, variant, "seq.json");
+      if (!existsSync(file)) continue;
+      const g = JSON.parse(readFileSync(file, "utf8")).gene;
+      if (!seen.has(g.source.accession)) seen.set(g.source.accession, g);
+    }
+  }
+  return [...seen.values()].sort((a, b) => a.source.accession.localeCompare(b.source.accession));
+}
+
 /* ───────────── licenses.txt ───────────── */
 
 const LICENCE_FILE = /^(licen[cs]e|copying|notice)(\.(md|txt|markdown))?$/i;
@@ -138,7 +153,7 @@ function packages() {
   return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 }
 
-function licensesTxt(pkgs, structs) {
+function licensesTxt(pkgs, structs, seqs = genes()) {
   const rule = "=".repeat(78);
   const section = (title, body) => `${rule}\n${title}\n${rule}\n\n${body.trim()}\n`;
   const xr = read("public/xr-profiles/LICENSE");
@@ -150,6 +165,12 @@ function licensesTxt(pkgs, structs) {
     section(
       `DATA · Protein Data Bank · ${structs.length} structures · CC0 1.0`,
       `Atomic coordinates from the Protein Data Bank (wwPDB, https://www.wwpdb.org), fetched from RCSB PDB\n(https://www.rcsb.org). PDB data is free of all copyright restrictions (CC0 1.0 Universal,\nhttps://creativecommons.org/publicdomain/zero/1.0/; https://www.rcsb.org/pages/usage-policy).\nEach entry page names its structure and the paper that described it as source 1.\n\n${pdb}`,
+    ),
+    section(
+      `DATA · INSDC nucleotide records · ${seqs.length} coding ${seqs.length === 1 ? "sequence" : "sequences"} · no use restrictions`,
+      `Coding sequences from records of the International Nucleotide Sequence Database Collaboration (INSDC,\nhttps://www.insdc.org), fetched from the European Nucleotide Archive (https://www.ebi.ac.uk/ena). INSDC\nrecords carry no use restrictions or licensing requirements; credit is given by citing the record\n(https://www.insdc.org/policy/). The gene reader names the record it spells out and links to it.\n\n${seqs
+        .map((g) => `${g.source.accession}  ${g.symbol}, ${g.organism[0].toUpperCase()}${g.organism.slice(1).replaceAll("_", " ")}${g.source.parent ? `  (from ${g.source.parent})` : ""}  ${g.source.url}`)
+        .join("\n")}`,
     ),
     section("DATA · /xr-profiles/ · @webxr-input-profiles/assets · MIT", xr),
     section(`SOFTWARE · ${pkgs.length} packages`, pkgs.map((p) => `${p.name} ${p.version} · ${p.spdx}`).join("\n")),

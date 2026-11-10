@@ -1,0 +1,384 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "beta-globin-gene",
+ "number": 61,
+ "title": "Gen de la beta-globina",
+ "subtitle": "El tramo de ADN que deletrea una de las cadenas de tu hemoglobina",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "translation",
+   "label": "Traducción"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Estructura de proteínas"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "La hemoglobina, la proteína que transporta el oxígeno en tu sangre, está hecha de dos tipos de cadena. Este gen es la receta de una de ellas, la β-globina. La célula copia sus letras en un mensaje, y un ribosoma lee el mensaje codón a codón y añade un aminoácido por cada uno.",
+   "facts": [
+    "hemoglobin_hemes",
+    "rna_polymerase_ii_mrna",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "one-letter",
+    "text": "Cambia una letra de este gen, de A a T, y un codón dice GTG en lugar de GAG: entra una valina donde debería ir un ácido glutámico. Ese único cambio causa la anemia falciforme.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "sickle_cell_one_amino_acid"
+    ]
+   },
+   {
+    "id": "lost-letter",
+    "text": "Si en cambio esa misma letra se pierde, todos los codones que la siguen se leen desplazados. La cadena termina antes de tiempo y no se fabrica β-globina: otra enfermedad, la β-talasemia.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "beta_globin_gene_frameshift"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "Un tratamiento nuevo para la anemia falciforme edita las células madre de la sangre del paciente para que vuelvan a fabricar hemoglobina fetal, que tiene cadenas γ en lugar de las cadenas β que codifica este gen.",
+    "facts": [
+     "sickle_cell_gene_editing",
+     "hemoglobin_fetal_switch"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Corta la cadena por donde están las costuras del gen, y el trozo central sigue sujetando un grupo hemo él solo.",
+  "fact": "beta_globin_gene_three_exons"
+ },
+ "habitat": "Cromosoma 11 · se lee en las células que van a ser glóbulos rojos",
+ "hook": {
+  "question": "¿Cómo puede una sola letra cambiada en tu ADN cambiar la forma de tus glóbulos rojos?",
+  "text": "Lee el gen de una de las cadenas de la hemoglobina, de tres en tres letras."
+ },
+ "minutes": 6,
+ "recap": [
+  "El ADN codificante de un gen se lee en codones de tres letras: cada codón corresponde a un aminoácido, y un codón de terminación acaba la cadena.",
+  "Este gen está en tres trozos, y el {exon-2|del medio} codifica la parte de la cadena que sujeta el {heme}.",
+  "Una letra cambiada cambia un codón y un aminoácido: de GAG a GTG pone una valina en la {residue-6|posición 6}, la causa de la anemia falciforme."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "Doble hélice de ADN",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "ARN polimerasa II",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "ARN de transferencia",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "usual",
+ "variants": [
+  {
+   "id": "usual",
+   "label": "El gen habitual",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/beta-globin-gene/usual/"
+  },
+  {
+   "id": "sickle",
+   "label": "El alelo falciforme",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/beta-globin-gene/sickle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "exón 1",
+   "short": null,
+   "note": "El primer trozo codificante: los aminoácidos 1 a 30 de la cadena",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "exón 2",
+   "short": null,
+   "note": "El trozo codificante central: los aminoácidos 31 a 104, que sujetan el grupo hemo",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "exón 3",
+   "short": null,
+   "note": "El último trozo codificante: los aminoácidos 105 a 146",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "residue-6",
+   "name": "aminoácido 6",
+   "short": "6",
+   "note": "Ácido glutámico en la cadena habitual; valina en la falciforme",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "heme",
+   "name": "grupo hemo",
+   "short": null,
+   "note": "Un átomo de hierro en un anillo plano: une un O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "phosphate",
+   "name": "ion fosfato",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "hbb_letters",
+   "label": "Letras de ADN codificante",
+   "measure": "hbb_letters"
+  },
+  {
+   "id": "hbb_codons",
+   "label": "Codones, con el de terminación",
+   "measure": "hbb_codons"
+  },
+  {
+   "id": "hbb_exons",
+   "label": "Exones",
+   "measure": "hbb_exons",
+   "fact": "beta_globin_gene_three_exons"
+  }
+ ],
+ "facts": {
+  "beta_globin_gene_frameshift": {
+   "statement": "En un gen de β-talasemia de Calabria (Italia) falta una sola letra (A) del codón GAG de la posición 6 del gen de la β-globina. La pérdida desplaza el marco de lectura, y la cadena de β-globina termina antes de tiempo.",
+   "source": {
+    "citation": "Chang JC, Alberti A, Kan YW (1983) A β-thalassemia lesion abolishes the same Mst II site as the sickle mutation. Nucleic Acids Res 11:7789–7794.",
+    "doi": "10.1093/nar/11.22.7789",
+    "pmid": 6316272
+   }
+  },
+  "beta_globin_gene_sickle_letter": {
+   "statement": "La anemia falciforme se debe a un cambio de A por T en la segunda letra del codón 6 del gen de la β-globina, de modo que GAG pasa a ser GTG. Otra mutación elimina esa misma letra, y entonces no se fabrica β-globina: el resultado es, en cambio, una β-talasemia.",
+   "source": {
+    "citation": "Kazazian HH Jr, Orkin SH, Boehm CD, Sexton JP, Antonarakis SE (1983) β-Thalassemia due to a deletion of the nucleotide which is substituted in the βS-globin gene. Am J Hum Genet 35:1028–1033.",
+    "pmid": 6310991
+   }
+  },
+  "beta_globin_gene_three_exons": {
+   "value": 3,
+   "unit": "count",
+   "measure": "hbb_exons",
+   "statement": "El gen humano de la β-globina tiene tres exones. El trozo de la cadena codificado por el exón central (aminoácidos 31 a 104), aislado, une el grupo hemo con fuerza y de forma específica; los trozos codificados por los dos exones laterales parecen ayudar a que la cadena adopte su forma nativa.",
+   "source": {
+    "citation": "Craik CS, Buchman SR, Beychok S (1980) Characterization of globin domains: heme binding to the central exon product. Proc Natl Acad Sci USA 77:1384–1388.",
+    "doi": "10.1073/pnas.77.3.1384",
+    "pmid": 6929492
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "La hemoglobina fetal, formada por cadenas α y cadenas γ en lugar de β, es la hemoglobina principal durante la mayor parte del embarazo; poco después del nacimiento la producción pasa a la hemoglobina adulta. Volver a elevar la hemoglobina fetal alivia los síntomas de la anemia falciforme y de la β-talasemia.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "La hemoglobina humana es un tetrámero de dos cadenas de globina α y dos β, cada una con un grupo hemo.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "La subunidad pequeña (30S) rechaza los aminoacil-ARNt que no corresponden al codón del ARNm (decodificación) y, junto con la subunidad grande, hace avanzar los ARNt y el ARNm exactamente un codón cada vez.",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "La ARN polimerasa II produce el ARN mensajero al transcribir los genes que codifican proteínas en todas las células eucariotas.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "El tratamiento exa-cel usa CRISPR-Cas9 para editar las células madre de la sangre del propio paciente de modo que vuelvan a fabricar hemoglobina fetal. De 30 pacientes con enfermedad falciforme grave seguidos el tiempo suficiente, 29 no tuvieron crisis vasooclusivas (de dolor) graves durante al menos 12 meses seguidos.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram descubrió que la hemoglobina falciforme se diferencia de la hemoglobina adulta normal en un solo aminoácido, una valina en lugar de un ácido glutámico: la primera vez que una enfermedad hereditaria se atribuyó a un único aminoácido cambiado en una proteína.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "heme",
+   "label": "De cara al grupo hemo"
+  },
+  {
+   "id": "position-6",
+   "label": "De cara al aminoácido 6"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-letters",
+   "view": "side",
+   "lod": 0,
+   "title": "Tres letras, un aminoácido",
+   "text": "Bajo el modelo está el ADN codificante del gen, tres letras por columna. Cada columna es un codón. La fila de debajo es el mensaje que la célula copia del ADN, y la última fila es el aminoácido que corresponde a cada codón. Señala un codón y su aminoácido se ilumina en la cadena plegada; señala el modelo y se iluminan sus tres letras.",
+   "predict": {
+    "question": "La cadena de β-globina terminada tiene 146 aminoácidos. ¿Cuántos codones necesita su gen?",
+    "options": [
+     "146: uno por cada aminoácido",
+     "147: uno por cada uno, y uno de terminación",
+     "148: uno por cada uno, uno de inicio y uno de terminación",
+     "438: tres por cada aminoácido"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Cada aminoácido necesita un codón, sí, pero al ribosoma también hay que decirle dónde empezar y dónde acabar.",
+     "El de terminación es uno de ellos. Falta uno más: el codón en el que empieza el ribosoma.",
+     "Sí: el codón de inicio, 146 codones para la cadena y un codón de terminación que no añade nada.",
+     "Eso cuenta letras, no codones: tres letras forman un codón, y un codón corresponde a un aminoácido."
+    ],
+    "reveal": "148. El primer codón, ATG, indica al ribosoma dónde empezar, y pone una metionina que se corta de la cadena terminada. Después vienen 146 codones, uno por cada aminoácido, y un codón de terminación, que no añade nada. Por eso el aminoácido 1 del modelo es el codón 2 del gen.",
+    "observe": {
+     "view": "position-6",
+     "codon": 1
+    },
+    "key": "b153afd9289b"
+   }
+  },
+  {
+   "id": "three-pieces",
+   "view": "heme",
+   "lod": 0,
+   "title": "Un gen en tres trozos",
+   "text": "En tu ADN, este gen viene en tres trozos codificantes, con tramos entre ellos que se cortan del mensaje antes de leerlo. Las barras sobre las letras los muestran: {exon-1}, {exon-2} y {exon-3}. Sigue cada uno hasta el plegamiento. El trozo central envuelve el {heme}; cortado y por sí solo, sigue uniendo uno."
+  },
+  {
+   "id": "one-letter",
+   "view": "position-6",
+   "lod": 0,
+   "codon": 7,
+   "title": "Una letra",
+   "text": "El codón 7 dice GAG, ácido glutámico: el {residue-6} de la cadena terminada, en su superficie. Cambia arriba al alelo falciforme. Una letra es distinta, una T donde estaba la A, así que el codón dice GTG y el ribosoma pone una valina. Todas las demás letras del gen son iguales.",
+   "predict": {
+    "question": "La A cambia a T en el codón 7. ¿Qué les pasa a los aminoácidos que vienen después?",
+    "options": [
+     "Cambian todos, porque cada codón posterior se lee de otra manera",
+     "Nada: solo cambia ese aminoácido",
+     "Faltan: la cadena se detiene en el codón cambiado",
+     "Siguen igual, y también el aminoácido 6: los dos codones significan ácido glutámico"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Eso es lo que ocurre al perder una letra. Una letra cambiada por otra deja las siguientes en los mismos grupos de tres.",
+     "Sí: las letras siguientes siguen cayendo en los mismos codones, así que el resto de la cadena se escribe como antes.",
+     "Solo un codón de terminación acaba la cadena, y GTG no lo es: corresponde a la valina.",
+     "Algunos codones comparten aminoácido, pero GAG es ácido glutámico y GTG es valina."
+    ],
+    "reveal": "Solo cambia un aminoácido. Cambiar una letra por otra deja todas las letras posteriores en su sitio, así que los codones siguientes se leen como antes. Perder una letra es distinto: todos los codones posteriores se desplazan una posición, y en este gen eso hace que la cadena termine antes de tiempo.",
+    "observe": {
+     "view": "position-6",
+     "variant": "sickle",
+     "codon": 7,
+     "part": "residue-6"
+    },
+    "key": "65f7919814b1"
+   },
+   "explain": {
+    "key": "4674b5a9e2bc",
+    "prompt": "Con tus palabras: ¿cómo se convierte una letra cambiada en el ADN en una proteína cambiada?",
+    "model": "La letra está en un codón. La célula copia el gen en un mensaje, y el ribosoma lee el mensaje codón a codón. El codón cambiado corresponde a otro aminoácido, así que la cadena recibe una valina donde debería ir un ácido glutámico, en la {residue-6|posición 6}. El resto de la cadena se escribe como antes, pero ese aminoácido está en la superficie, donde puede hacer que las moléculas de hemoglobina se peguen entre sí.",
+    "points": [
+     "El ADN se copia en un mensaje, que se lee en codones de tres letras.",
+     "Una letra cambiada cambia un codón y, con él, un aminoácido.",
+     "El lugar que ocupa ese aminoácido en el plegamiento decide qué efecto tiene el cambio."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "hbb",
+  "symbol": "HBB",
+  "reader": true,
+  "products": [
+   {
+    "id": "hemoglobin",
+    "number": 23,
+    "title": "Hemoglobina",
+    "status": "available"
+   },
+   {
+    "id": "sickle-cell-hemoglobin",
+    "number": 24,
+    "title": "Hemoglobina S (falciforme)",
+    "status": "available"
+   }
+  ]
+ }
+}

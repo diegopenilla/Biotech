@@ -41,7 +41,7 @@ CODE = {a + b + c: _AMINO[16 * i + 4 * j + k]
 STOP = "*"
 
 REMOVED_KINDS = {"initiator_met", "signal_peptide", "propeptide", "transit_peptide"}
-GENE_KEYS = ({"gene", "symbol", "organism", "source"}, {"removed", "alleles", "exons"})
+GENE_KEYS = ({"gene", "symbol", "organism", "source"}, {"removed", "alleles", "exons", "page"})
 SOURCE_KEYS = {"db", "accession", "sha256"}
 BINDING_KEYS = ({"id", "chains"}, {"allele", "differences", "construct", "tags"})
 # c.20A>T (one letter swapped) and c.1521_1523del (letters lost), numbered along the coding DNA.
@@ -96,17 +96,23 @@ def parse_embl(text: str, where: str) -> Record:
     if not acc or not feature_lines or not seq:
         raise ContentError(f"{where}: not a coding record (needs ID, a CDS feature and a sequence)")
 
-    # The location runs until the first qualifier; a qualifier's value may wrap over lines.
-    location, quals, current = "", {}, None
+    # The location runs until the first qualifier; a quoted value may wrap over lines (words are
+    # rejoined with a space, a translation's letters without one).
+    location, quals, current, wrapped = "", {}, None, False
     for part in feature_lines:
-        if part.startswith("/"):
+        if wrapped and current is not None:
+            quals[current] += ("" if current == "translation" else " ") + part.rstrip('"')
+            wrapped = not part.endswith('"')
+        elif part.startswith("/"):
             name, _, value = part[1:].partition("=")
             current = name
-            quals.setdefault(name, value.strip('"'))
-        elif current is None:
+            wrapped = value.startswith('"') and not (len(value) > 1 and value.endswith('"'))
+            if name in quals:  # repeated qualifiers (db_xref): the first is kept
+                current = None if wrapped else name
+                continue
+            quals[name] = value.strip('"')
+        elif current is None and not quals:
             location += part
-        elif current in ("translation",):
-            quals[current] += part.strip('"')
     if "<" in location or ">" in location:
         raise ContentError(f"{where}: the coding sequence is partial ({location}); pick a complete record")
     spans = [(int(a), int(b)) for a, b in re.findall(r"(\d+)\.\.(\d+)", location)]
@@ -135,6 +141,9 @@ class Gene:
     exons: list[int]
     removed: list[dict]
     alleles: dict[str, list[str]] = field(default_factory=dict)
+    # The entry whose page is about the gene itself (it opens on the reader); pages of what
+    # the gene makes link to it.
+    page: str | None = None
 
     @property
     def codons(self) -> int:
@@ -149,40 +158,61 @@ class Gene:
         return n
 
     def allele(self, name: str | None) -> tuple[str, list[dict]]:
-        """This allele's coding DNA and what changed from the reference, one entry per edit."""
+        """This allele's coding DNA and what changed from the reference, one entry per edit.
+
+        A change's `codon` is numbered along this allele (where the reader shows it); `letters`
+        are the reference's. `ref` and `aa_ref` are the usual codons and amino acids there,
+        `alt` and `aa_alt` what this allele has instead (for lost letters, the codon they left)."""
         if name is None:
             return self.cds, []
         if name not in self.alleles:
             raise ContentError(f"genes/{self.id}.yaml: no allele {name!r} (has {sorted(self.alleles)})")
         where = f"genes/{self.id}.yaml: allele {name}"
-        ref_protein = translate(self.cds)
-        cds, changes, shift = self.cds, [], 0
+        cds, edits, shift = self.cds, [], 0
         for edit in sorted(self.alleles[name], key=_edit_position):
             if m := _SUBSTITUTION.fullmatch(edit):
-                pos, ref, alt = int(m.group(1)), m.group(2), m.group(3)
-                at = pos - 1 - shift
-                if not 0 <= at < len(cds) or cds[at] != ref:
+                first = last = int(m.group(1))
+                at = first - 1 - shift
+                if not 0 <= at < len(cds) or cds[at] != m.group(2):
                     got = cds[at] if 0 <= at < len(cds) else "nothing"
-                    raise ContentError(f"{where}: {edit} expects {ref} at letter {pos}, the record has {got}")
-                cds = cds[:at] + alt + cds[at + 1:]
-                codon = (pos - 1) // 3 + 1
-                was = self.cds[3 * codon - 3:3 * codon]
-                now = was[:(pos - 1) % 3] + alt + was[(pos - 1) % 3 + 1:]
-                changes.append({"edit": edit, "kind": "substitution", "codon": codon, "letters": [pos, pos],
-                                "ref": was, "alt": now, "aa_ref": CODE[was], "aa_alt": CODE[now]})
+                    raise ContentError(f"{where}: {edit} expects {m.group(2)} at letter {first}, the record has {got}")
+                cds = cds[:at] + m.group(3) + cds[at + 1:]
+                kind, kept = "substitution", 1
             elif m := _DELETION.fullmatch(edit):
                 first, last = int(m.group(1)), int(m.group(2) or m.group(1))
                 if not 1 <= first <= last <= len(self.cds):
                     raise ContentError(f"{where}: {edit} is outside the coding sequence")
-                cds = cds[:first - 1 - shift] + cds[last - shift:]
-                shift += last - first + 1
-                c0, c1 = (first - 1) // 3 + 1, (last - 1) // 3 + 1
-                changes.append({"edit": edit, "kind": "deletion", "codon": c0, "letters": [first, last],
-                                "ref": self.cds[3 * c0 - 3:3 * c1], "alt": "",
-                                "aa_ref": ref_protein[c0 - 1:c1], "aa_alt": ""})
+                at = first - 1 - shift
+                cds = cds[:at] + cds[at + last - first + 1:]
+                kind, kept = "deletion", 0
             else:
                 raise ContentError(f"{where}: cannot read {edit!r} (write c.20A>T or c.1521_1523del)")
+            edits.append((edit, kind, first, last, at, kept))
+            shift += last - first + 1 - kept
+        changes = []
+        for edit, kind, first, last, at, kept in edits:
+            c0, c1 = (first - 1) // 3 + 1, (last - 1) // 3 + 1  # the reference codons it touches
+            here = at // 3 + 1  # this allele's codon holding the changed letter, or the first after a gap
+            lost = (last - first + 1 - kept) // 3  # whole codons fewer
+            alt = cds[3 * here - 3:3 * (here + (c1 - c0) - lost)] if (last - first + 1 - kept) % 3 == 0 else ""
+            changes.append({"edit": edit, "kind": kind, "codon": here, "letters": [first, last],
+                            "ref": self.cds[3 * c0 - 3:3 * c1], "alt": alt,
+                            "aa_ref": translate(self.cds[3 * c0 - 3:3 * c1]), "aa_alt": translate(alt)})
         return cds, changes
+
+
+def exons_after(exons: list[int], changes: list[dict]) -> list[int]:
+    """The coding pieces' lengths in an allele: letters it lost come off the pieces they were in."""
+    out = list(exons)
+    for ch in changes:
+        if ch["kind"] != "deletion":
+            continue
+        start = 0
+        for i, n in enumerate(exons):
+            lo, hi = max(ch["letters"][0], start + 1), min(ch["letters"][1], start + n)
+            out[i] -= max(0, hi - lo + 1)
+            start += n
+    return [n for n in out if n > 0]
 
 
 def _edit_position(edit: str) -> int:
@@ -278,7 +308,7 @@ def gene(gene_id: str) -> Gene:
     out = Gene(gene_id, g["symbol"], g["organism"],
                {"db": "ENA", "accession": rec.accession, "parent": rec.parent,
                 "url": VIEW_URL.format(accession=rec.accession), "sha256": digest, "terms": TERMS},
-               rec.sequence, list(exons), removed, alleles)
+               rec.sequence, list(exons), removed, alleles, g.get("page"))
     for name in alleles:
         out.allele(name)  # every allele must apply to the record
     return out
@@ -308,7 +338,8 @@ def check_binding(where: str, binding) -> None:
         raise ContentError(f"{where}: tags must be true or false")
 
 
-def place(where: str, g: Gene, protein: str, letters: list[str | None], binding: dict) -> list[tuple[int, int]]:
+def place(where: str, g: Gene, protein: str, letters: list[str | None], binding: dict,
+          differences: list[dict] | None = None) -> list[tuple[int, int]]:
     """(first codon, codons) for each position of the structure's sequence; (0, 0) for a residue
     that is not from the gene (an added tag). `letters` holds each position's amino acid: one
     letter, or several where residues fused into one group (a chromophore).
@@ -335,6 +366,8 @@ def place(where: str, g: Gene, protein: str, letters: list[str | None], binding:
             if letter == coded:
                 continue
             if declared.get(c) == (coded, letter):
+                if c not in used and differences is not None:
+                    differences.append({"codon": c, "coded": coded, "model": letter})
                 used.add(c)
                 continue
             raise ContentError(f"{where}: codon {c} of {g.symbol} codes for {coded} but the structure has "
@@ -363,14 +396,18 @@ def sequence_doc(where: str, binding: dict, *, entity_letters: dict[str, list[st
     """
     g = gene(binding["id"])
     cds, changes = g.allele(binding.get("allele"))
-    if any(c["kind"] != "substitution" for c in changes):
-        raise ContentError(f"{where}: allele {binding['allele']} changes the length of the protein, so a "
-                           "structure cannot be bound to it codon for codon")
+    if len(cds) % 3:
+        raise ContentError(f"{where}: allele {binding['allele']} shifts the reading frame, so no structure "
+                           "can be bound to it codon for codon")
     protein = translate(cds)
     if not chains:
         raise ContentError(f"{where}: gene chains {binding['chains']} match no polymer chain in this variant")
-    placed = {e: place(f"{where} (entity {e})", g, protein, letters, binding)
-              for e, letters in sorted(entity_letters.items())}
+    differences: list[dict] = []
+    placed = {}
+    for e, letters in sorted(entity_letters.items()):
+        found: list[dict] = []
+        placed[e] = place(f"{where} (entity {e})", g, protein, letters, binding, found)
+        differences += [d for d in found if d not in differences]
     out_chains = []
     for ch in chains:
         spans = [placed[ch["entity"]][p - 1] for p in ch["positions"]]
@@ -386,11 +423,31 @@ def sequence_doc(where: str, binding: dict, *, entity_letters: dict[str, list[st
         "protein": protein,
         "chem": {"classes": list(CLASSES[:3]),
                  "codons": "".join("-" if a == STOP else str(amino_acid_class(a)) for a in protein)},
-        "exons": g.exons,
+        "exons": exons_after(g.exons, changes),
         "removed": [{"kind": r["kind"], "codons": r["codons"]} for r in g.removed],
         "changes": changes,
+        "differences": sorted(differences, key=lambda d: d["codon"]),
         "chains": out_chains,
     }
+
+
+MEASURES = ("letters", "codons", "exons")
+
+
+def measure_names(gene_id: str) -> set[str]:
+    """Measures a pack bound to this gene carries (named by gene: measure names are global)."""
+    return {f"{gene_id}_{m}" for m in MEASURES}
+
+
+def measures(doc: dict) -> dict[str, dict]:
+    """What can be counted in the coding record, as measures a page's stats may show. The exon
+    count is only given where the record keeps the coding pieces apart."""
+    gid, acc = doc["gene"]["id"], doc["gene"]["source"]["accession"]
+    counted = {"letters": len(doc["cds"]), "codons": len(doc["protein"])}
+    if len(doc["exons"]) > 1:
+        counted["exons"] = len(doc["exons"])
+    return {f"{gid}_{m}": {"value": n, "unit": "count", "method": f"counted in coding record {acc}"}
+            for m, n in counted.items()}
 
 
 def to_bytes(doc: dict) -> bytes:

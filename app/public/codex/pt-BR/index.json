@@ -154,6 +154,17 @@
    "sickle_valine": "#1d8a8f",
    "sickle_pocket": "#e0a526",
    "globin_neighbour": "#cfc6bf",
+   "exon_1": "#d9a441",
+   "exon_2": "#8fb08a",
+   "exon_3": "#7f9ec9",
+   "exon_4": "#c58fb5",
+   "beta_globin_residue_6": "#1d8a8f",
+   "cftr_modulator": "#2f8f6b",
+   "base_a": "#d9a441",
+   "base_t": "#c4505f",
+   "base_g": "#5f9a6b",
+   "base_c": "#8a63b8",
+   "base_u": "#d97b4a",
    "carbonic_anhydrase": "#e6cfa8",
    "active_site_lining": "#9fc6dc",
    "metal_histidine": "#2f7d6b",
@@ -367,6 +378,17 @@
    "sickle_valine": "Valina 6 da cadeia β (a mudança falciforme)",
    "sickle_pocket": "Bolso da cadeia β (Phe85, Leu88)",
    "globin_neighbour": "Hemoglobina vizinha",
+   "exon_1": "Codificado pelo éxon 1",
+   "exon_2": "Codificado pelo éxon 2",
+   "exon_3": "Codificado pelo éxon 3",
+   "exon_4": "Codificado pelo éxon 4",
+   "beta_globin_residue_6": "Aminoácido 6 (trocado na hemoglobina falciforme)",
+   "cftr_modulator": "Remédios para o CFTR (elexacaftor, tezacaftor, ivacaftor)",
+   "base_a": "Adenina (A)",
+   "base_t": "Timina (T)",
+   "base_g": "Guanina (G)",
+   "base_c": "Citosina (C)",
+   "base_u": "Uracila (U)",
    "carbonic_anhydrase": "Cadeia da anidrase carbônica",
    "active_site_lining": "Aminoácidos que revestem o sítio ativo",
    "metal_histidine": "Histidinas que prendem um íon metálico",
@@ -721,6 +743,104 @@
    "radius": 152.8,
    "parts": 9,
    "hook": "Como uma célula transforma uma mensagem escrita em RNA numa proteína?"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gene da beta-globina",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/beta-globin-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 3
+   },
+   "pack": "packs/beta-globin-gene/usual/",
+   "radius": 28.8,
+   "parts": 6,
+   "hook": "Como uma única letra trocada no seu DNA pode mudar a forma das suas hemácias?"
+  },
+  {
+   "id": "lysozyme-gene",
+   "number": 62,
+   "title": "Gene da lisozima",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/lysozyme-gene/hen/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 2,
+    "checks": 2
+   },
+   "pack": "packs/lysozyme-gene/hen/",
+   "radius": 28.0,
+   "parts": 6,
+   "hook": "Por que um gene soletra 18 aminoácidos que a enzima pronta nunca tem?"
+  },
+  {
+   "id": "gfp-gene",
+   "number": 63,
+   "title": "Gene da GFP",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/gfp-gene/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/gfp-gene/aequorea/",
+   "radius": 30.1,
+   "parts": 4,
+   "hook": "Como três códons comuns podem soletrar a parte de uma proteína que brilha?"
+  },
+  {
+   "id": "cftr-gene",
+   "number": 64,
+   "title": "Gene CFTR",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/cftr-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/cftr-gene/usual/",
+   "radius": 75.4,
+   "parts": 9,
+   "hook": "Como um gene pode perder três letras e ainda ser lido até o fim?"
   },
   {
    "id": "chloroplast",
@@ -2403,7 +2523,11 @@
     "rna-polymerase-ii",
     "trna",
     "trna-synthetase",
-    "ribosome"
+    "ribosome",
+    "beta-globin-gene",
+    "lysozyme-gene",
+    "gfp-gene",
+    "cftr-gene"
    ]
   },
   {

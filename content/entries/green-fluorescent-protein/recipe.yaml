@@ -5,7 +5,9 @@ variants:
   # deposited whole: one chain, residues 2-229 modelled. It is the brighter S65T variant,
   # crystallised with selenomethionine (MSE) in place of methionine. The chromophore, formed
   # from residues 65-67 (Thr-Tyr-Gly), is one modified residue, CRO 66.
-  - { id: aequorea, pdb: 1EMA, organism: aequorea_victoria, lineage: eukaryotic }
+  # `gene`: the protein in 1EMA was engineered at codons 65 (the S65T form) and 80.
+  - { id: aequorea, pdb: 1EMA, organism: aequorea_victoria, lineage: eukaryotic,
+      gene: { id: gfp, chains: [A], differences: [S65T, Q80R] } }
 
 roles:
   - { entity: '^green\ fluorescent\ protein$', role: gfp_barrel }

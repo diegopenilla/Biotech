@@ -1,0 +1,285 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme-gene",
+ "number": 62,
+ "title": "Gen de la lisozima",
+ "subtitle": "La receta de la gallina para la enzima de la clara de huevo que abre las bacterias",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "translation",
+   "label": "Traducción"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "La clara de huevo de gallina contiene lisozima, una enzima que abre la pared de las bacterias; tú fabricas la tuya en las lágrimas y la saliva. Este es el gen de la gallina para esa enzima. Sus primeros codones deletrean algo que no forma parte de la enzima: una señal al principio de la cadena nueva, que después se corta.",
+   "facts": [
+    "lysozyme_first_enzyme_structure",
+    "lysozyme_body_defence",
+    "lysozyme_gene_exons"
+   ]
+  },
+  "points": [
+   {
+    "id": "signals",
+    "text": "Las proteínas llevan señales incorporadas que deciden a qué lugar de la célula van. Descubrirlo le valió a Günter Blobel el Premio Nobel de Fisiología o Medicina de 1999.",
+    "facts": [
+     "protein_signals_nobel"
+    ]
+   },
+   {
+    "id": "working-pieces",
+    "text": "El gen está en cuatro trozos, y coinciden con las partes de la enzima que hacen el trabajo: el segundo trozo codifica el tramo que lleva sus residuos catalíticos.",
+    "facts": [
+     "lysozyme_gene_exons"
+    ]
+   },
+   {
+    "id": "structure-first",
+    "text": "La lisozima fue la primera enzima cuya estructura tridimensional se averiguó, en 1965. Su gen se leyó más tarde, y después se comparó con la estructura, como en esta página.",
+    "facts": [
+     "lysozyme_first_enzyme_structure",
+     "lysozyme_gene_exons"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Los primeros 18 aminoácidos que deletrea este gen nunca forman parte de la enzima.",
+  "fact": "lysozyme_gene_exons"
+ },
+ "habitat": "Gallina (Gallus gallus) · se lee en las células que fabrican la clara de huevo",
+ "hook": {
+  "question": "¿Por qué deletrea un gen 18 aminoácidos que la enzima terminada nunca tiene?",
+  "text": "Lee el gen de la enzima de la clara de huevo y encuentra la parte que se corta."
+ },
+ "minutes": 5,
+ "recap": [
+  "Un gen puede deletrear más de lo que acaba en la proteína: aquí los primeros 18 codones codifican un péptido señal, que se corta.",
+  "Los cuatro trozos codificantes del gen coinciden con partes de la enzima que hacen el trabajo: el {exon-2} codifica el tramo con los dos residuos catalíticos, el {glu35} y el {asp52}.",
+  "El número de un codón y el de su aminoácido pueden ser distintos: el aminoácido 1 de esta enzima es el codón 19 del gen."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lisozima",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gen de la beta-globina",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosoma",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Clara de huevo de gallina",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme-gene/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "exón 1",
+   "short": null,
+   "note": "Después del péptido señal: los aminoácidos 1 a 27, un extremo de la enzima",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "exón 2",
+   "short": null,
+   "note": "Los aminoácidos 28 a 81, con los dos residuos catalíticos",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "exón 3",
+   "short": null,
+   "note": "Los aminoácidos 82 a 108, que ayudan a sujetar la cadena de azúcares que se corta",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "exon-4",
+   "name": "exón 4",
+   "short": null,
+   "note": "Los aminoácidos 109 a 129, el otro extremo de la enzima",
+   "label": true,
+   "color": "#c58fb5"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamato 35",
+   "short": "Glu35",
+   "note": "Uno de los dos residuos que hacen el corte; codón 53 del gen",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartato 52",
+   "short": "Asp52",
+   "note": "El otro, en la pared opuesta de la hendidura; codón 70 del gen",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "lyz_letters",
+   "label": "Letras de ADN codificante",
+   "measure": "lyz_letters"
+  },
+  {
+   "id": "lyz_codons",
+   "label": "Codones, con el de terminación",
+   "measure": "lyz_codons"
+  },
+  {
+   "id": "lyz_exons",
+   "label": "Exones",
+   "measure": "lyz_exons",
+   "fact": "lysozyme_gene_exons"
+  }
+ ],
+ "facts": {
+  "lysozyme_body_defence": {
+   "statement": "La lisozima es un pilar de la inmunidad innata. En los mamíferos abunda en las lágrimas, la saliva, la leche y otras secreciones y en las superficies mucosas, y mata bacterias sobre todo cortando el peptidoglucano de su pared celular.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
+  "lysozyme_first_enzyme_structure": {
+   "statement": "La lisozima de clara de huevo de gallina fue la primera enzima cuya estructura tridimensional se determinó por difracción de rayos X (Blake y colaboradores, 1965, a 2 Å de resolución).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
+    "doi": "10.1038/206757a0",
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_gene_exons": {
+   "value": 4,
+   "unit": "count",
+   "measure": "lyz_exons",
+   "statement": "En el gen de la lisozima de gallina, el exón 2 codifica los aminoácidos 28 a 82, que incluyen los residuos con actividad catalítica, y el exón 3 los aminoácidos 82 a 108, que refuerzan la sujeción del sustrato por la enzima. Los exones 1 y 4 codifican el péptido señal de la prelisozima y los dos extremos de la enzima, que hacen la molécula más estable pero no participan directamente en la catálisis.",
+   "source": {
+    "citation": "Jung A, Sippel AE, Grez M, Schütz G (1980) Exons encode functional and structural units of chicken lysozyme. Proc Natl Acad Sci USA 77:5759–5763.",
+    "doi": "10.1073/pnas.77.10.5759",
+    "pmid": 6934509
+   }
+  },
+  "protein_signals_nobel": {
+   "statement": "El Premio Nobel de Fisiología o Medicina de 1999 se concedió a Günter Blobel por descubrir que las proteínas tienen señales intrínsecas que gobiernan su transporte y su localización en la célula.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1999. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1999/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Hacia la hendidura"
+  },
+  {
+   "id": "side",
+   "label": "Lateral"
+  }
+ ],
+ "tour": [
+  {
+   "id": "cut-off-label",
+   "view": "side",
+   "lod": 0,
+   "title": "Una etiqueta que se corta",
+   "text": "Los primeros 18 codones aparecen rayados en el lector: señala uno y no se ilumina nada en el modelo. Deletrean un péptido señal, una etiqueta al principio de la cadena nueva. La etiqueta se corta antes de que la enzima esté terminada, así que la enzima del modelo empieza en el codón 19: su aminoácido 1.",
+   "predict": {
+    "question": "El gen deletrea 147 aminoácidos, pero la enzima del modelo tiene 129. ¿Dónde están los otros 18?",
+    "options": [
+     "Son los intrones, que se cortan del mensaje",
+     "Son un péptido señal, que se corta del principio de la cadena",
+     "Están plegados en el interior, donde el modelo los oculta",
+     "Vienen después del codón de terminación"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Los intrones se cortan del mensaje antes de leerlo, así que nunca deletrean ningún aminoácido.",
+     "Sí: los primeros 18 codones deletrean un péptido señal, que se corta de la cadena nueva.",
+     "El modelo muestra todos los átomos de la enzima terminada, por dentro y por fuera, y estos 18 aminoácidos no están entre ellos.",
+     "Después del codón de terminación no se lee nada: ahí se suelta la cadena."
+    ],
+    "reveal": "Estaban al principio. Los primeros 18 codones deletrean un péptido señal, y este se corta: la enzima del modelo empieza en el codón 19. Por eso, donde el modelo dice aminoácido 35, el gen dice codón 53.",
+    "observe": {
+     "view": "side",
+     "codon": 10
+    },
+    "key": "d4dec46bb97e"
+   }
+  },
+  {
+   "id": "working-pieces",
+   "view": "front",
+   "lod": 0,
+   "codon": 53,
+   "title": "Trozos que coinciden con las partes de la enzima",
+   "text": "Los cuatro trozos codificantes del gen se ven como barras sobre las letras y como cuatro colores en el plegamiento. El {exon-2} codifica el tramo que rodea la hendidura donde se hace el corte, con los dos residuos catalíticos, el {glu35} y el {asp52}. El {exon-1} y el {exon-4} codifican los dos extremos de la cadena, que dan firmeza a la enzima pero no cortan nada.",
+   "explain": {
+    "key": "9c48bd12fdfc",
+    "prompt": "Con tus palabras: ¿por qué el aminoácido 35 de la enzima viene del codón 53 del gen?",
+    "model": "El gen deletrea más de lo que conserva la enzima terminada. Sus primeros 18 codones codifican un péptido señal, una etiqueta al principio de la cadena nueva que se corta. Todo lo que viene después está desplazado 18 posiciones: el aminoácido 1 de la enzima es el codón 19, y el {glu35}, en la hendidura, es el codón 53.",
+    "points": [
+     "Los primeros 18 codones deletrean un péptido señal.",
+     "El péptido señal se corta de la enzima terminada.",
+     "Por eso el número de un aminoácido es el número de su codón menos 18."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "lyz",
+  "symbol": "LYZ",
+  "reader": true,
+  "products": [
+   {
+    "id": "lysozyme",
+    "number": 100,
+    "title": "Lisozima",
+    "status": "available"
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+title: Gen CFTR
+subtitle: El gen largo al que le faltan tres letras en la mayoría de los casos de fibrosis quística
+habitat: Cromosoma 7 · se lee en las células que revisten las vías respiratorias
+why:
+  lead:
+    text: La fibrosis quística se hereda. Se debe a cambios en este gen, que deletrea un canal que deja salir el cloruro de las células que revisten tus pulmones y mantiene húmedo su moco. En la mayoría de las personas con la enfermedad faltan las mismas tres letras.
+  points:
+    long-gene:
+      text: El gen se extiende a lo largo de unas 250 000 letras del cromosoma 7, pero sus 27 trozos codificantes son una parte pequeña de ellas. Casi todo lo demás está entre los trozos y se corta del mensaje.
+    three-letters:
+      text: Tres letras forman un codón, así que al perderse tres, todos los codones posteriores siguen en su sitio. La cadena está entera, pero le falta un aminoácido, la fenilalanina 508, y ya no se pliega ni funciona como debería.
+    medicines:
+      text: Tres medicamentos tomados juntos se unen al canal defectuoso y reparan la manera en que encajan sus dominios. El modelo de la forma F508del de esta página muestra los tres.
+wonder:
+  text: De los miles de letras que deletrean este canal, basta perder tres para causar la enfermedad.
+hook:
+  question: ¿Cómo puede un gen perder tres letras y aun así leerse hasta el final?
+  text: Recorre un gen humano largo hasta el punto donde empieza la mayoría de los casos de fibrosis quística.
+recap:
+- 'Los genes pueden ser largos: este tiene más de mil codones, en 27 trozos codificantes.'
+- Tres letras perdidas quitan un aminoácido, la {phe508|fenilalanina 508}, y dejan todos los codones posteriores en su sitio.
+- Basta un aminoácido de menos para estropear el plegamiento del canal; tres {medicines} juntos lo mantienen en forma.
+variants:
+  usual:
+    label: El gen habitual
+  f508del:
+    label: El alelo F508del, con tres medicamentos
+views:
+  side:
+    label: Lateral
+  facing-508:
+    label: De cara a la posición 508
+parts:
+  tmd1:
+    name: dominio de membrana 1
+    short: TMD1
+    note: Seis hélices que cruzan la membrana
+  tmd2:
+    name: dominio de membrana 2
+    short: TMD2
+    note: Otras seis hélices de membrana; junto con el dominio 1 reviste el poro del cloruro
+  nbd1:
+    name: dominio de unión a nucleótidos 1
+    short: NBD1
+    note: Une ATP dentro de la célula; el codón 508 codifica una parte de él
+  nbd2:
+    name: dominio de unión a nucleótidos 2
+    short: NBD2
+    note: Une ATP dentro de la célula
+  phe508:
+    name: Phe508
+    note: 'Fenilalanina 508: el aminoácido que el alelo F508del deja fuera'
+  atp:
+    name: ATP
+    note: Unido entre los dos dominios de unión a nucleótidos en el modelo de F508del
+  magnesium:
+    name: iones de magnesio
+  lipids:
+    name: lípidos
+    note: Colesterol y un fragmento de lípido de membrana atrapados con la proteína
+  medicines:
+    name: medicamentos
+    note: Elexacaftor, tezacaftor e ivacaftor, unidos al canal
+stats:
+  cftr_letters:
+    label: Letras de ADN codificante
+  cftr_codons:
+    label: Codones, con el de terminación
+  cftr_exons:
+    label: Exones
+tour:
+  long-gene:
+    title: Un gen largo, en muchos trozos
+    text: 'Recorre el lector: este gen tiene unas diez veces más codones que el gen de una cadena de la hemoglobina. Las barras sobre las letras son sus 27 trozos codificantes. En el plegamiento, la cadena forma dos dominios que cruzan la membrana, el {tmd1} y el {tmd2}, y dos dentro de la célula, el {nbd1} y el {nbd2}. Los codones rayados son tramos que este modelo no muestra.'
+  three-letters:
+    title: Tres letras
+    text: 'El codón 508 dice TTT, fenilalanina: la {phe508}, en el {nbd1}. Cambia arriba al alelo F508del. Faltan tres letras: la última del codón 507 y las dos primeras del 508. Lo que queda de los dos codones dice ATT, que sigue siendo isoleucina, y la fenilalanina simplemente falta. Las letras que vienen después se leen de tres en tres, como antes.'
+    predict:
+      question: Se pierden tres letras en medio de este gen. ¿Qué le pasa a la proteína a partir de ese punto?
+      options:
+      - Se lee desplazada y se escribe mal hasta el final
+      - Se escribe como antes, con un aminoácido menos
+      - Se detiene en el hueco
+      - No cambia nada en absoluto
+      reveal: 'El resto se escribe como antes, con un aminoácido menos. Un codón son tres letras, así que al perderse tres, todos los codones posteriores siguen en su sitio: en este alelo, el codón 507 dice ATT y el siguiente es el codón 509 del gen habitual. Pero sin la fenilalanina 508, la cadena no se pliega ni funciona como debería.'
+      feedback:
+      - Eso ocurre cuando se pierden una o dos letras. Tres letras equivalen a un codón entero, así que los codones que siguen al hueco conservan su sitio.
+      - 'Sí: todos los codones posteriores se leen como antes, y a la cadena le falta una fenilalanina.'
+      - Solo un codón de terminación acaba una cadena, y las letras que rodean el hueco no forman ninguno.
+      - Las letras que siguen al hueco no cambian, pero falta un aminoácido, y en esta proteína eso basta para causar la enfermedad.
+  held-in-shape:
+    title: En forma gracias a los medicamentos
+    text: Elige arriba el alelo F508del. Su modelo muestra el canal que fabrica este alelo, captado con tres {medicines} y con {atp} unido. Los dos dominios interiores están juntos porque hay ATP unido; el modelo del canal habitual se obtuvo sin él. Los medicamentos se apoyan en los dominios de membrana y ayudan a la proteína defectuosa a mantener unidos sus dominios.
+    explain:
+      prompt: 'Con tus palabras: ¿por qué perder tres letras daña menos el mensaje que perder una?'
+      model: 'El mensaje se lee de tres en tres letras. Si se pierde una letra, todos los codones que la siguen quedan formados por tres letras equivocadas, y el resto de la cadena se escribe mal. Si se pierden tres, desaparece el equivalente a un codón y los codones que siguen al hueco son los mismos de antes: a la cadena solo le falta un aminoácido, aquí la {phe508|fenilalanina 508}.'
+      points:
+      - El mensaje se lee en codones de tres letras.
+      - Perder una o dos letras desplaza todos los codones posteriores.
+      - Perder tres quita un aminoácido y deja el resto en su sitio.

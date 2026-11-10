@@ -105,11 +105,16 @@ async function revealEverything(page: Page) {
   await page.locator(".progress-reset button").click(); // and its confirmation
   await page.locator(".dock [data-action='cut']").click(); // the cut slider
   await page.locator(".dock [data-action='key']").click();
+  const gene = page.locator(".dock [data-action='seq']"); // the gene reader, where the entry has a gene
+  if (await gene.count()) {
+    if ((await gene.getAttribute("aria-pressed")) !== "true") await gene.click();
+    await page.locator('.seq [data-codon="1"]').click();
+  }
   await page.locator(".contents-open").click();
   await page.locator(".contents input").fill("zzz"); // the empty-search message
 }
 
-for (const entry of ["atp-synthase", "ribosome", "hemoglobin", "myoglobin", "dna", "nucleosome", "rna-polymerase-ii", "trna", "sickle-cell-hemoglobin", "lysozyme", "chymotrypsin", "potassium-channel", "calmodulin", "cas9", "antibody", "cytochrome-c", "green-fluorescent-protein"]) {
+for (const entry of ["atp-synthase", "ribosome", "hemoglobin", "myoglobin", "dna", "nucleosome", "rna-polymerase-ii", "trna", "sickle-cell-hemoglobin", "lysozyme", "chymotrypsin", "potassium-channel", "calmodulin", "cas9", "antibody", "cytochrome-c", "green-fluorescent-protein", "beta-globin-gene", "lysozyme-gene", "gfp-gene", "cftr-gene"]) {
   test(`pseudo-locale: no untranslated text on the ${entry} page`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors: string[] = [];

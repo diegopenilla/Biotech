@@ -97,7 +97,7 @@ test("the colour key lights a part as its label does, and labels under it step a
   expect(await storeState(page, "s.hovered")).toBe(part);
   await expect(page.locator(`g.leader-label[data-part='${part}']`)).toHaveClass(/lit/);
   // Rows are 24px tall at least.
-  expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+  await expect.poll(async () => (await row.boundingBox())!.height).toBeGreaterThanOrEqual(24); // once the key has opened fully
   // No label shows through the key.
   const k = await key.boundingBox();
   const shown = await page.locator("g.leader-label:not(.covered) text").evaluateAll((els) =>

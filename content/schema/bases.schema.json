@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "type": "string",
+   "const": "atlas.bases/1"
+  },
+  "strands": {
+   "minItems": 2,
+   "maxItems": 2,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "chain": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "bead0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "letters": {
+      "type": "string",
+      "pattern": "^[ACGTU]+$"
+     },
+     "auth": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      }
+     },
+     "atoms": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "base": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     }
+    },
+    "required": [
+     "chain",
+     "bead0",
+     "letters",
+     "auth",
+     "atoms",
+     "base"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "pairs": {
+   "minItems": 1,
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     }
+    ]
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "strands",
+  "pairs"
+ ],
+ "additionalProperties": false
+}

@@ -84,6 +84,16 @@ export interface CodexState extends ViewState {
   nudge: { az: number; el: number; nonce: number } | null;
   /** Drawing style; a preference, so Reset and tour stops leave it alone. */
   look: Look;
+  /**
+   * The reader under the specimen (a gene's codons, or a duplex's base pairs): opened or closed
+   * by the learner or by a step, or null for the page's own default (`readerOpen`).
+   */
+  seqOpen: boolean | null;
+  /** The codon pointed at in the reader or on the model, and the one picked (1-based, along the coding sequence). */
+  codonHover: number | null;
+  codon: number | null;
+  /** Bumped when the camera should turn to face a codon's residue. */
+  codonFocus: { codon: number; nonce: number } | null;
 
   setVariant(v: string): void;
   setView(v: string): void;
@@ -91,6 +101,10 @@ export interface CodexState extends ViewState {
   setCam(c: Cam | null): void;
   setCut(c: Cut | null): void;
   setLook(l: Look): void;
+  toggleSeq(open: boolean): void;
+  hoverCodon(codon: number | null): void;
+  /** Pick a codon (null lets go); `face` also turns the model so its residue faces the reader. */
+  selectCodon(codon: number | null, face?: boolean): void;
   /** Go to a tour stop: marks it visited and records it as `last` in the progress. */
   goToStop(i: number): void;
   /** Go to a step of the lesson (`lessonSteps`); reaching the recap marks the entry done. */
@@ -152,16 +166,40 @@ export function baseline(entry: Entry, stop: number, observing = false, phase: P
   };
 }
 
+/**
+ * Whether the reader under the specimen is open. Left to itself it is open on a gene's own
+ * page and wherever the model's bases can be read (`hasBases`), except while a question whose
+ * answer the reader shows is still unanswered: then it waits for the answer.
+ */
+export function readerOpen(
+  s: Pick<CodexState, "seqOpen" | "entry" | "phase" | "stop" | "observing" | "progress">,
+  hasBases: boolean,
+): boolean {
+  if (s.seqOpen !== null) return s.seqOpen;
+  const stop = s.phase === "tour" ? s.entry.tour[s.stop] : undefined;
+  const asks = stop?.predict?.observe?.codon !== undefined && !s.observing &&
+    s.progress.answers[s.entry.id]?.[stop.id]?.key !== stop.predict.key;
+  // A gene's own page is about the reader: it stays open there.
+  return (s.entry.gene?.reader ?? false) || (hasBases && !asks);
+}
+
+/** The codon a step lights in the gene reader: the stop's own, or its question's once answered. */
+export function baselineCodon(entry: Entry, stop: number, observing = false, phase: Phase = "tour"): number | null {
+  if (phase !== "tour") return null;
+  const s = entry.tour[stop];
+  return (observing ? s?.predict?.observe?.codon : undefined) ?? s?.codon ?? null;
+}
+
 export function isAtBaseline(s: CodexState): boolean {
   const b = baseline(s.entry, s.stop, s.observing, s.phase);
   return s.variant === b.variant && s.view === b.view && s.lod === b.lod && s.cam === null && s.cut === null &&
-    s.selected === null;
+    s.selected === null && s.codon === baselineCodon(s.entry, s.stop, s.observing, s.phase);
 }
 
 export function createCodexStore(
   index: CodexIndex,
   entry: Entry,
-  initial: Partial<ViewState & { stop: number; phase: Phase; reviewing: boolean; look: Look }>,
+  initial: Partial<ViewState & { stop: number; phase: Phase; reviewing: boolean; look: Look; seqOpen: boolean }>,
   persist: boolean,
 ) {
   let nonce = 0;
@@ -194,6 +232,10 @@ export function createCodexStore(
     cam: initial.cam ?? null,
     cut: initial.cut ?? null,
     look: initial.look ?? "shaded",
+    seqOpen: initial.seqOpen ?? null,
+    codonHover: null,
+    codon: baselineCodon(entry, stop, false, phase),
+    codonFocus: null,
     hovered: null,
     selected: null,
     focus: null,
@@ -211,8 +253,18 @@ export function createCodexStore(
     setCam: (cam) => set({ cam }),
     setCut: (cut) => set({ cut }),
     setLook: (look) => set({ look }),
+    toggleSeq: (open) => set({ seqOpen: open, codon: null, codonHover: null }),
+    hoverCodon: (codon) => {
+      if (get().codonHover !== codon) set({ codonHover: codon });
+    },
+    selectCodon: (codon, face = false) =>
+      set({ codon, ...(codon !== null && face ? { codonFocus: { codon, nonce: ++nonce } } : {}) }),
     goToStop: (i) => {
-      set({ stop: i, phase: "tour", observing: false, ...baseline(get().entry, i), selected: null });
+      const codon = baselineCodon(get().entry, i);
+      // A stop that lights a codon opens the reader to show it; otherwise the reader goes back
+      // to the page's default (a question may be waiting to be answered without it).
+      set({ stop: i, phase: "tour", observing: false, ...baseline(get().entry, i), selected: null, codon,
+            seqOpen: codon ? true : null });
       commit((p) => visit(p, i));
     },
     goToStep: (k) => {
@@ -221,7 +273,7 @@ export function createCodexStore(
       if (step.phase === "tour") return get().goToStop(step.stop);
       const { stop } = get();
       set({ phase: step.phase, observing: false, ...baseline(entry, step.phase === "begin" ? 0 : stop, false, step.phase),
-            ...(step.phase === "begin" ? { stop: 0 } : {}), selected: null });
+            ...(step.phase === "begin" ? { stop: 0 } : {}), selected: null, codon: null });
       if (step.phase === "recap") {
         // The end of the lesson: the entry is done (the first day counts) and where the learner was is its last stop.
         commit((p) => ({
@@ -237,7 +289,7 @@ export function createCodexStore(
       const s = get();
       const o = s.phase === "tour" ? s.entry.tour[s.stop]?.predict?.observe : undefined;
       if (!o) return;
-      set({ observing: true, ...baseline(s.entry, s.stop, true) });
+      set({ observing: true, ...baseline(s.entry, s.stop, true), ...(o.codon ? { codon: o.codon, seqOpen: true } : {}) });
       if (o.part) get().select(o.part);
     },
     hover: (part) => {
@@ -270,7 +322,8 @@ export function createCodexStore(
     turn: (az, el) => set({ nudge: { az, el, nonce: ++nonce } }),
     reset: () => {
       const s = get();
-      set({ ...baseline(s.entry, s.stop, s.observing, s.phase), selected: null, hovered: null });
+      set({ ...baseline(s.entry, s.stop, s.observing, s.phase), selected: null, hovered: null,
+            codon: baselineCodon(s.entry, s.stop, s.observing, s.phase), codonHover: null });
     },
     resetProgress: () => {
       commit((p) => {

@@ -7,6 +7,7 @@ import { useMolecule, type MoleculeState } from "../useMolecule";
 import { InkPlate, InkSpecimen, SpecimenBoundary, useThumbnail } from "./InkPlate";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
+import { SequenceTrack } from "./SequenceTrack";
 import { ControlsDock, CutBar, FoundNote, OrbitStrip } from "./SpecimenChrome";
 import { Tips } from "./Tip";
 import { SkipLinks, TopBar } from "./TopBar";
@@ -97,6 +98,7 @@ function SpecimenPage({ store, state }: { store: CodexStore; state: MoleculeStat
   }
   const inkOnly = (
     <InkSpecimen store={store} molecule={molecule}>
+      <SequenceTrack store={store} molecule={molecule} />
       <OrbitStrip store={store} molecule={molecule} />
     </InkSpecimen>
   );
@@ -116,6 +118,7 @@ function SpecimenPage({ store, state }: { store: CodexStore; state: MoleculeStat
         }
       >
         <ControlsDock store={store} molecule={molecule} />
+        <SequenceTrack store={store} molecule={molecule} />
         <OrbitStrip store={store} molecule={molecule} />
       </Specimen>
     </SpecimenBoundary>
@@ -130,14 +133,15 @@ export function CodexPage({ store }: { store: CodexStore }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const turn = store((s) => s.turn);
   const select = store((s) => s.select);
+  const selectCodon = store((s) => s.selectCodon);
   useEffect(() => {
     // Escape lets go of the selected part, wherever focus is (inside a dialog it closes the dialog instead;
     // an open menu stops the key itself).
     const onKey = (e: KeyboardEvent) =>
-      e.key === "Escape" && !(e.target instanceof Element && e.target.closest("dialog")) && select(null);
+      e.key === "Escape" && !(e.target instanceof Element && e.target.closest("dialog")) && (select(null), selectCodon(null));
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [select]);
+  }, [select, selectCodon]);
   return (
     <div className="codex">
       <SkipLinks store={store} />

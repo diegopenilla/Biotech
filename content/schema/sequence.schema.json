@@ -211,6 +211,35 @@
     "additionalProperties": false
    }
   },
+  "differences": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "codon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+     },
+     "coded": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1
+     },
+     "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1
+     }
+    },
+    "required": [
+     "codon",
+     "coded",
+     "model"
+    ],
+    "additionalProperties": false
+   }
+  },
   "chains": {
    "type": "array",
    "items": {
@@ -280,6 +309,7 @@
   "exons",
   "removed",
   "changes",
+  "differences",
   "chains"
  ],
  "additionalProperties": false

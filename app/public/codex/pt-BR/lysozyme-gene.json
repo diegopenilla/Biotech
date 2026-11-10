@@ -1,0 +1,285 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme-gene",
+ "number": 62,
+ "title": "Gene da lisozima",
+ "subtitle": "A receita da galinha para a enzima da clara do ovo que abre as bactérias",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "translation",
+   "label": "Tradução"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzima"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "A clara do ovo de galinha contém lisozima, uma enzima que abre a parede das bactérias; você produz a sua nas lágrimas e na saliva. Este é o gene da galinha para essa enzima. Os primeiros códons dele soletram algo que não faz parte da enzima: um sinal no começo da cadeia nova, que depois é cortado.",
+   "facts": [
+    "lysozyme_first_enzyme_structure",
+    "lysozyme_body_defence",
+    "lysozyme_gene_exons"
+   ]
+  },
+  "points": [
+   {
+    "id": "signals",
+    "text": "As proteínas carregam sinais embutidos que decidem para que lugar da célula elas vão. Descobrir isso rendeu a Günter Blobel o Prêmio Nobel de Fisiologia ou Medicina de 1999.",
+    "facts": [
+     "protein_signals_nobel"
+    ]
+   },
+   {
+    "id": "working-pieces",
+    "text": "O gene vem em quatro pedaços, e eles correspondem às partes da enzima que fazem o trabalho: o segundo pedaço codifica o trecho que tem os resíduos catalíticos dela.",
+    "facts": [
+     "lysozyme_gene_exons"
+    ]
+   },
+   {
+    "id": "structure-first",
+    "text": "A lisozima foi a primeira enzima a ter a sua estrutura tridimensional desvendada, em 1965. O gene dela foi lido mais tarde, e depois comparado com a estrutura, como nesta página.",
+    "facts": [
+     "lysozyme_first_enzyme_structure",
+     "lysozyme_gene_exons"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Os primeiros 18 aminoácidos que este gene soletra nunca fazem parte da enzima.",
+  "fact": "lysozyme_gene_exons"
+ },
+ "habitat": "Galinha (Gallus gallus) · lido nas células que produzem a clara do ovo",
+ "hook": {
+  "question": "Por que um gene soletra 18 aminoácidos que a enzima pronta nunca tem?",
+  "text": "Leia o gene da enzima da clara do ovo e encontre a parte que é cortada."
+ },
+ "minutes": 5,
+ "recap": [
+  "Um gene pode soletrar mais do que acaba na proteína: aqui os primeiros 18 códons codificam um peptídeo sinal, que é cortado.",
+  "Os quatro pedaços codificantes do gene correspondem a partes da enzima que fazem o trabalho: o {exon-2} codifica o trecho com os dois resíduos catalíticos, o {glu35} e o {asp52}.",
+  "O número de um códon e o do aminoácido dele podem ser diferentes: o aminoácido 1 desta enzima é o códon 19 do gene."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lisozima",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gene da beta-globina",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribossomo",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Clara de ovo de galinha",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme-gene/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "éxon 1",
+   "short": null,
+   "note": "Depois do peptídeo sinal: os aminoácidos 1 a 27, uma ponta da enzima",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "éxon 2",
+   "short": null,
+   "note": "Os aminoácidos 28 a 81, com os dois resíduos catalíticos",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "éxon 3",
+   "short": null,
+   "note": "Os aminoácidos 82 a 108, que ajudam a segurar a cadeia de açúcares que é cortada",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "exon-4",
+   "name": "éxon 4",
+   "short": null,
+   "note": "Os aminoácidos 109 a 129, a outra ponta da enzima",
+   "label": true,
+   "color": "#c58fb5"
+  },
+  {
+   "id": "glu35",
+   "name": "glutamato 35",
+   "short": "Glu35",
+   "note": "Um dos dois resíduos que fazem o corte; códon 53 do gene",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "aspartato 52",
+   "short": "Asp52",
+   "note": "O outro, na parede oposta da fenda; códon 70 do gene",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "lyz_letters",
+   "label": "Letras de DNA codificante",
+   "measure": "lyz_letters"
+  },
+  {
+   "id": "lyz_codons",
+   "label": "Códons, com o de parada",
+   "measure": "lyz_codons"
+  },
+  {
+   "id": "lyz_exons",
+   "label": "Éxons",
+   "measure": "lyz_exons",
+   "fact": "lysozyme_gene_exons"
+  }
+ ],
+ "facts": {
+  "lysozyme_body_defence": {
+   "statement": "A lisozima é um pilar da imunidade inata. Nos mamíferos, ela é abundante nas lágrimas, na saliva, no leite e em outras secreções e nas superfícies mucosas, e mata bactérias principalmente cortando o peptidoglicano da sua parede celular.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
+  "lysozyme_first_enzyme_structure": {
+   "statement": "A lisozima da clara do ovo de galinha foi a primeira enzima cuja estrutura tridimensional foi determinada por difração de raios X (Blake e colaboradores, 1965, com resolução de 2 Å).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
+    "doi": "10.1038/206757a0",
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_gene_exons": {
+   "value": 4,
+   "unit": "count",
+   "measure": "lyz_exons",
+   "statement": "No gene da lisozima de galinha, o éxon 2 codifica os aminoácidos 28 a 82, que incluem os resíduos com atividade catalítica, e o éxon 3 os aminoácidos 82 a 108, que reforçam a ligação da enzima ao seu substrato. Os éxons 1 e 4 codificam o peptídeo sinal da pré-lisozima e as duas pontas da enzima, que tornam a molécula mais estável mas não participam diretamente da catálise.",
+   "source": {
+    "citation": "Jung A, Sippel AE, Grez M, Schütz G (1980) Exons encode functional and structural units of chicken lysozyme. Proc Natl Acad Sci USA 77:5759–5763.",
+    "doi": "10.1073/pnas.77.10.5759",
+    "pmid": 6934509
+   }
+  },
+  "protein_signals_nobel": {
+   "statement": "O Prêmio Nobel de Fisiologia ou Medicina de 1999 foi concedido a Günter Blobel pela descoberta de que as proteínas têm sinais intrínsecos que governam o seu transporte e a sua localização na célula.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1999. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1999/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "Para dentro da fenda"
+  },
+  {
+   "id": "side",
+   "label": "Lateral"
+  }
+ ],
+ "tour": [
+  {
+   "id": "cut-off-label",
+   "view": "side",
+   "lod": 0,
+   "title": "Uma etiqueta que é cortada",
+   "text": "Os primeiros 18 códons aparecem hachurados no leitor: aponte para um deles e nada se acende no modelo. Eles soletram um peptídeo sinal, uma etiqueta no começo da cadeia nova. A etiqueta é cortada antes de a enzima ficar pronta, então a enzima do modelo começa no códon 19: o aminoácido 1 dela.",
+   "predict": {
+    "question": "O gene soletra 147 aminoácidos, mas a enzima do modelo tem 129. Onde estão os outros 18?",
+    "options": [
+     "São os íntrons, cortados da mensagem",
+     "São um peptídeo sinal, cortado do começo da cadeia",
+     "Estão dobrados no interior, onde o modelo os esconde",
+     "Vêm depois do códon de parada"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Os íntrons são cortados da mensagem antes de ela ser lida, então nunca soletram aminoácido nenhum.",
+     "Sim: os primeiros 18 códons soletram um peptídeo sinal, que é cortado da cadeia nova.",
+     "O modelo mostra todos os átomos da enzima pronta, por dentro e por fora, e esses 18 aminoácidos não estão entre eles.",
+     "Nada depois do códon de parada é lido: a cadeia é solta ali."
+    ],
+    "reveal": "Eles estavam no começo. Os primeiros 18 códons soletram um peptídeo sinal, e ele é cortado: a enzima do modelo começa no códon 19. Por isso, onde o modelo diz aminoácido 35, o gene diz códon 53.",
+    "observe": {
+     "view": "side",
+     "codon": 10
+    },
+    "key": "d4dec46bb97e"
+   }
+  },
+  {
+   "id": "working-pieces",
+   "view": "front",
+   "lod": 0,
+   "codon": 53,
+   "title": "Pedaços que correspondem às partes da enzima",
+   "text": "Os quatro pedaços codificantes do gene aparecem como barras sobre as letras e como quatro cores na cadeia dobrada. O {exon-2} codifica o trecho em volta da fenda onde o corte é feito, com os dois resíduos catalíticos, o {glu35} e o {asp52}. O {exon-1} e o {exon-4} codificam as duas pontas da cadeia, que dão firmeza à enzima mas não cortam nada.",
+   "explain": {
+    "key": "9c48bd12fdfc",
+    "prompt": "Com suas palavras: por que o aminoácido 35 da enzima vem do códon 53 do gene?",
+    "model": "O gene soletra mais do que a enzima pronta mantém. Os primeiros 18 códons dele codificam um peptídeo sinal, uma etiqueta no começo da cadeia nova que é cortada. Tudo o que vem depois fica deslocado em 18 posições: o aminoácido 1 da enzima é o códon 19, e o {glu35}, na fenda, é o códon 53.",
+    "points": [
+     "Os primeiros 18 códons soletram um peptídeo sinal.",
+     "O peptídeo sinal é cortado da enzima pronta.",
+     "Por isso o número de um aminoácido é o número do códon dele menos 18."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "lyz",
+  "symbol": "LYZ",
+  "reader": true,
+  "products": [
+   {
+    "id": "lysozyme",
+    "number": 100,
+    "title": "Lisozima",
+    "status": "available"
+   }
+  ]
+ }
+}

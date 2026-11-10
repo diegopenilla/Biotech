@@ -26,7 +26,7 @@ import biotite.structure.transform as struc_transform
 import numpy as np
 from scipy.spatial import cKDTree
 
-from . import annotate, gene, ink
+from . import annotate, bases, gene, ink
 from .content import APP_PUBLIC, PART_OWN_KEYS, SOURCES, ContentError, palette, palette_colors, recipe
 from .frames import canonical_frame
 from .measures import generic, recipe_measures
@@ -502,6 +502,11 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         seq_doc = gene_sequence(f"{entry_id}/{variant_id}", var.gene, block, atoms, starts, ends,
                                 chain_idx, instances, chains)
 
+    bases_doc = None
+    if var.bases:
+        bases_doc = bases.bases_doc(f"{entry_id}/{variant_id}", var.bases, atoms, starts, ends, chain_idx,
+                                    instances, chains, one_letter)
+
     # --- parts ------------------------------------------------------------------
     parts_meta = []
     for k, pid in enumerate(part_ids):
@@ -527,6 +532,8 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
 
     # --- measures, views, ink -----------------------------------------------------
     measures = generic(xyz, radii, ~hetero) | recipe_measures(rec.measures, xyz, radii, chain_idx, masks)
+    if seq_doc:
+        measures |= gene.measures(seq_doc)
     views, orbit = resolve(rec.views, rec.orbit, xyz.astype(np.float64), radii, masks)
     part_colors = [colors[parts_meta[k]["roles"][0]] if parts_meta[k]["atoms"] else "#000000"
                    for k in range(len(part_ids))]
@@ -617,6 +624,8 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         "views": views,
         "orbit": orbit,
     }
+    if bases_doc:
+        meta["bases"] = {"file": "bases.json", "pairs": len(bases_doc["pairs"])}
     if seq_doc:
         meta["seq"] = {"file": "seq.json", "gene": seq_doc["gene"]["id"], "codons": len(seq_doc["protein"])}
 
@@ -625,6 +634,10 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     blobs: dict[str, bytes] = {"l0.spk": l0.to_bytes(), "l1.spk": l1.to_bytes(),
                                "trace.bin": trace.to_bytes(), "chan.bin": chan.to_bytes()}
     blobs |= {k: v.encode() for k, v in ink_files.items()}
+    if bases_doc:
+        blobs["bases.json"] = bases.to_bytes(bases_doc)
+    elif (out_dir / "bases.json").exists():
+        (out_dir / "bases.json").unlink()
     if seq_doc:
         blobs["seq.json"] = gene.to_bytes(seq_doc)
     elif (out_dir / "seq.json").exists():

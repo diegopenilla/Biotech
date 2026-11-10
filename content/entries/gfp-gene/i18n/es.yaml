@@ -1,0 +1,80 @@
+title: Gen de la GFP
+subtitle: El gen de medusa que los científicos unen a otros genes para que sus proteínas brillen
+habitat: Medusa Aequorea victoria · se lee en las células que producen luz en el borde de su campana
+why:
+  lead:
+    text: 'La medusa Aequorea victoria emite luz verde en el borde de su campana. Este gen es la receta de la proteína que da ese color, y con la receta basta: pon estas letras en una bacteria o en un gusano, y sus células también brillan en verde.'
+  points:
+    marker:
+      text: Como el gen no necesita ayudantes, los científicos lo unen a otros genes. La proteína que quieren seguir lleva entonces su propia lámpara verde, y pueden ver adónde va dentro de una célula viva.
+    three-codons:
+      text: 'Tres codones seguidos, los de serina, tirosina y glicina, se convierten en la parte que brilla: dentro de la proteína plegada, esos tres aminoácidos se unen en un solo grupo con forma de anillo.'
+    other-colours:
+      text: Cambia el codón de la tirosina 66 por uno de histidina y la proteína brilla en azul. Las mezclas de proteínas de colores como estas permiten a los científicos distinguir neuronas vecinas.
+wonder:
+  text: Esta secuencia se leyó del mensaje, así que no muestra costuras; en la medusa, el gen está en al menos tres trozos.
+hook:
+  question: ¿Cómo pueden tres codones corrientes deletrear la parte de una proteína que brilla?
+  text: Lee el gen de medusa que los biólogos usan como marcador.
+recap:
+- 'El gen de la GFP basta por sí solo para que una célula brille en verde: su proteína construye su propio {chromophore}.'
+- Los codones 65 a 67 deletrean serina, tirosina y glicina; en la cadena plegada, esos tres se unen en un solo grupo, dentro del {barrel}.
+- 'La proteína de una estructura puede ser distinta de la del gen: este modelo tiene una treonina donde el codón 65 codifica una serina, un cambio hecho en el laboratorio.'
+variants:
+  aequorea:
+    label: GFP de medusa (forma S65T, más brillante)
+views:
+  side:
+    label: Lateral
+  barrel-slice:
+    label: Corte a lo largo del barril
+parts:
+  barrel:
+    name: barril β
+    note: Once hebras β enrolladas en forma de lata
+  caps:
+    name: tapas
+    note: Bucles que cierran los dos extremos de la lata
+  central-helix:
+    name: hélice central
+    note: Recorre el centro de la lata de abajo arriba y lleva el cromóforo
+  chromophore:
+    name: cromóforo
+    note: 'Tres aminoácidos unidos en un solo grupo: la parte que brilla'
+stats:
+  gfp_letters:
+    label: Letras de ADN codificante
+  gfp_codons:
+    label: Codones, con el de terminación
+  height:
+    label: Altura
+tour:
+  gene-alone:
+    title: Un gen que no necesita ayuda
+    text: 'Esta es la secuencia codificante de la GFP de medusa: codones para 238 aminoácidos, y uno de terminación. Leída y convertida en cadena, se pliega en un {barrel} cerrado en ambos extremos por sus {caps}, y no hace falta nada más de la medusa para que brille. Por eso el gen sirve de marcador: una célula que lee estas letras se ilumina en verde.'
+    predict:
+      question: Unos científicos pusieron este gen de medusa, y nada más de la medusa, en bacterias. ¿Qué pasó?
+      options:
+      - 'Nada: las bacterias no pueden leer un gen de medusa'
+      - Las bacterias fabricaron la proteína, pero no brilló
+      - Las bacterias brillaron en verde
+      - Las bacterias brillaron, pero solo cuando recibían extracto de medusa
+      reveal: Brillaron en verde, y también lo hizo un gusano nematodo que recibió el mismo gen. La cadena se pliega y construye su propio cromóforo, sin ninguna enzima ni cofactor de la medusa, así que el gen solo es suficiente.
+      feedback:
+      - 'Sí pudieron leerlo: una copia del mensaje del gen fabricó GFP en la bacteria Escherichia coli.'
+      - 'La proteína no necesita ningún ayudante para iluminarse: su cromóforo se forma solo una vez que la cadena se ha plegado.'
+      - 'Sí: el gen solo fue suficiente, en una bacteria y en un gusano nematodo.'
+      - 'No hizo falta ningún extracto: la GFP no necesita ningún otro sustrato ni cofactor.'
+  three-codons:
+    title: Tres codones se convierten en una lámpara
+    text: 'Los codones 65, 66 y 67 dicen TCT TAT GGT: serina, tirosina, glicina. Señala cualquiera de los tres y se ilumina el mismo grupo en el centro del barril, sobre la {central-helix}: el {chromophore}. Una vez plegada la cadena, estos tres aminoácidos se unen en un anillo, y ese anillo es lo que brilla.'
+  model-and-gene:
+    title: El modelo no es exactamente el gen
+    text: 'El codón 65 codifica una serina, pero el lector indica que este modelo tiene ahí una treonina. La proteína de esta estructura se cambió en el laboratorio: es la forma S65T de la GFP. Una estructura muestra la proteína que se fabricó para el experimento; el registro del gen muestra las letras que lleva la medusa.'
+    explain:
+      prompt: 'Con tus palabras: ¿por qué se puede usar el gen de la GFP para marcar otras proteínas?'
+      model: El gen es todo lo que una célula necesita para producir la luz verde. Su cadena se pliega en un barril, y tres de sus propios aminoácidos, deletreados por los codones 65 a 67, se unen para formar el {chromophore}, sin ayuda de ninguna otra parte de la medusa. Así, cuando el gen se une a otro gen, la proteína hecha a partir de los dos lleva su propia lámpara.
+      points:
+      - La proteína construye su cromóforo con sus propios aminoácidos.
+      - No hace falta ninguna enzima ni cofactor de la medusa.
+      - Unido a otro gen, ilumina la proteína de ese gen.

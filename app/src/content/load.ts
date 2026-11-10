@@ -2,9 +2,13 @@ import {
   CodexIndexSchema,
   EntrySchema,
   MoleculeMetaSchema,
+  BasesSchema,
+  SequenceSchema,
+  type Bases,
   type CodexIndex,
   type Entry,
   type MoleculeMeta,
+  type Sequence,
 } from "./schema";
 
 /**
@@ -32,4 +36,14 @@ export async function loadEntry(id: string, lang: string): Promise<Entry> {
 
 export async function loadMeta(packPath: string): Promise<MoleculeMeta> {
   return MoleculeMetaSchema.parse(await getJson(`${packPath}meta.json`));
+}
+
+/** The gene bound to a pack (seq.json), for packs whose meta names one. */
+export async function loadSequence(packPath: string, file: string): Promise<Sequence> {
+  return SequenceSchema.parse(await getJson(`${packPath}${file}`));
+}
+
+/** The base pairs of a duplex (bases.json), for packs whose meta names them. */
+export async function loadBases(packPath: string, file: string): Promise<Bases> {
+  return BasesSchema.parse(await getJson(`${packPath}${file}`));
 }

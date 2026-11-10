@@ -246,6 +246,8 @@ class Variant:
     # The gene that codes for some of its chains (gene.py): {id, chains, allele?, differences?,
     # construct?, tags?}. The build then writes seq.json, tying each codon to its residue.
     gene: dict | None = None
+    # The two strands of a duplex whose base pairs the page reads (bases.py): {strands: [A, B]}.
+    bases: dict | None = None
 
 
 @dataclass
@@ -353,6 +355,9 @@ def recipe(entry_id: str) -> Recipe:
             raise ContentError(f"{path.name} variant {v.get('id')}: assembly must be a quoted id, e.g. \"1\"")
         if "coarse" in v and not isinstance(v["coarse"], bool):
             raise ContentError(f"{path.name} variant {v.get('id')}: coarse must be true or false")
+        if "bases" in v:
+            from .bases import check_binding as check_bases
+            check_bases(f"{r['entry']}/recipe.yaml variant {v.get('id')}", v["bases"])
         if "gene" in v:
             from .gene import check_binding  # gene.py reads facts from this module
             check_binding(f"{r['entry']}/recipe.yaml variant {v.get('id')}", v["gene"])
@@ -437,6 +442,10 @@ def entry_text(entry_id: str) -> dict:
             raise ContentError(f"{entry_id}/entry.yaml: stat {stat_id(s)} has no measure, and its fact "
                                f"{s['fact']} has no value or range to show")
     measures = set(rec.measures) | GENERIC_MEASURES
+    for v in rec.variants:
+        if v.gene:
+            from .gene import measure_names  # gene.py reads facts from this module
+            measures |= measure_names(v.gene["id"])
     for s in e.get("stats", []):
         if "measure" in s and s["measure"] not in measures:
             raise ContentError(f"{entry_id}/entry.yaml: stat {s['label']} uses unknown measure {s['measure']}")
@@ -481,11 +490,11 @@ GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}
 PART_KEYS = {"name", "note", "label", "short", "term"}
 # What a tour stop and its question may hold. A key outside these (a typo, or a field the app
 # doesn't know yet) stops the build instead of reaching the app's strict schema.
-STOP_KEYS = {"id", "view", "lod", "title", "text", "predict", "explain"}
+STOP_KEYS = {"id", "view", "lod", "title", "text", "predict", "explain", "codon"}
 PREDICT_KEYS = {"kind", "question", "options", "answer", "reveal", "feedback", "observe"}
 # The kinds of check a predict may be (only one choice so far; compile.py hashes each kind's key).
 PREDICT_KINDS = {"choice"}
-OBSERVE_KEYS = {"view", "lod", "variant", "part"}
+OBSERVE_KEYS = {"view", "lod", "variant", "part", "codon"}
 EXPLAIN_KEYS = {"prompt", "model", "points"}
 HOOK_KEYS = {"question", "text"}
 EXPLAIN_POINTS = (2, 3)
@@ -552,9 +561,23 @@ def _check_observe(where: str, observe, rec: Recipe) -> None:
         raise ContentError(f"{where}: predict observe uses unknown variant {observe['variant']!r}")
     if "part" in observe and observe["part"] not in rec.part_ids():
         raise ContentError(f"{where}: predict observe lights unknown part {observe['part']!r}")
+    if "codon" in observe:
+        _check_codon(where, observe["codon"], rec)
     lod = observe.get("lod")
     if lod is not None and (not isinstance(lod, int) or isinstance(lod, bool) or lod not in (0, 1)):
         raise ContentError(f"{where}: predict observe lod is 0 (atoms) or 1 (residues), not {lod!r}")
+
+
+def _check_codon(where: str, codon, rec: Recipe) -> None:
+    """A stop or an observe may light one codon of the gene the entry's variants are bound to."""
+    from .gene import gene  # gene.py reads facts from this module
+    bound = {v.gene["id"] for v in rec.variants if v.gene}
+    if not bound and not any(v.bases for v in rec.variants):
+        raise ContentError(f"{where}: codon needs a variant bound to a gene (or to its bases) in recipe.yaml")
+    # For a duplex the number is a base pair's; how many there are is only known once it is built.
+    limit = min(gene(g).codons for g in bound) if bound else 100000
+    if not isinstance(codon, int) or isinstance(codon, bool) or not 1 <= codon <= limit:
+        raise ContentError(f"{where}: codon is a codon number, 1 to {limit} (got {codon!r})")
 
 
 def _check_explain(where: str, ex) -> None:
@@ -577,6 +600,10 @@ def _check_stop(entry_id: str, stop: dict, rec: Recipe | None = None) -> None:
         raise ContentError(f"{where} has unknown keys {sorted(extra)} (a stop may have {sorted(STOP_KEYS)})")
     if stop.get("explain") is not None:
         _check_explain(where, stop["explain"])
+    if "codon" in stop:
+        if rec is None:
+            raise ContentError(f"{where}: codon cannot be checked without the recipe")
+        _check_codon(where, stop["codon"], rec)
     pr = stop.get("predict")
     if pr is None:
         return

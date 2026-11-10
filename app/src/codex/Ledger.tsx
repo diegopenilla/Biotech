@@ -272,25 +272,44 @@ function PartsList({ store, molecule }: { store: CodexStore; molecule: Molecule 
   );
 }
 
+/** Another entry by number and title: a link when it can be opened, greyed while it is only planned. */
+function RegistryLink({ entry }: { entry: Entry["related"][number] }) {
+  return entry.status === "available" ? (
+    <a href={entryHref(entry.id)} data-entry={entry.id}>
+      {entryNumber(entry.number)} {entry.title}
+    </a>
+  ) : (
+    <span className="locked" title={t("sources.locked")}>
+      {entryNumber(entry.number)} {entry.title}
+    </span>
+  );
+}
+
 function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null }) {
   if (!molecule) return null;
   return (
     <footer className="sources">
       <Provenance entry={entry} molecule={molecule} />
+      {entry.gene?.page && (
+        <div className="related gene-links">
+          <span>{t("sources.gene")}</span>
+          <RegistryLink entry={entry.gene.page} />
+        </div>
+      )}
+      {(entry.gene?.products?.length ?? 0) > 0 && (
+        <div className="related gene-links">
+          <span>{t("sources.builds")}</span>
+          {entry.gene!.products!.map((r) => (
+            <RegistryLink key={r.id} entry={r} />
+          ))}
+        </div>
+      )}
       {entry.related.length > 0 && (
         <div className="related">
           <span>{t("sources.related")}</span>
-          {entry.related.map((r) =>
-            r.status === "available" ? (
-              <a key={r.id} href={entryHref(r.id)}>
-                {entryNumber(r.number)} {r.title}
-              </a>
-            ) : (
-              <span key={r.id} className="locked" title={t("sources.locked")}>
-                {entryNumber(r.number)} {r.title}
-              </span>
-            ),
-          )}
+          {entry.related.map((r) => (
+            <RegistryLink key={r.id} entry={r} />
+          ))}
         </div>
       )}
     </footer>

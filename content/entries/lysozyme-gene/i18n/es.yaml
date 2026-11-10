@@ -1,0 +1,85 @@
+title: Gen de la lisozima
+subtitle: La receta de la gallina para la enzima de la clara de huevo que abre las bacterias
+habitat: Gallina (Gallus gallus) · se lee en las células que fabrican la clara de huevo
+why:
+  lead:
+    text: 'La clara de huevo de gallina contiene lisozima, una enzima que abre la pared de las bacterias; tú fabricas la tuya en las lágrimas y la saliva. Este es el gen de la gallina para esa enzima. Sus primeros codones deletrean algo que no forma parte de la enzima: una señal al principio de la cadena nueva, que después se corta.'
+  points:
+    signals:
+      text: Las proteínas llevan señales incorporadas que deciden a qué lugar de la célula van. Descubrirlo le valió a Günter Blobel el Premio Nobel de Fisiología o Medicina de 1999.
+    working-pieces:
+      text: 'El gen está en cuatro trozos, y coinciden con las partes de la enzima que hacen el trabajo: el segundo trozo codifica el tramo que lleva sus residuos catalíticos.'
+    structure-first:
+      text: La lisozima fue la primera enzima cuya estructura tridimensional se averiguó, en 1965. Su gen se leyó más tarde, y después se comparó con la estructura, como en esta página.
+wonder:
+  text: Los primeros 18 aminoácidos que deletrea este gen nunca forman parte de la enzima.
+hook:
+  question: ¿Por qué deletrea un gen 18 aminoácidos que la enzima terminada nunca tiene?
+  text: Lee el gen de la enzima de la clara de huevo y encuentra la parte que se corta.
+recap:
+- 'Un gen puede deletrear más de lo que acaba en la proteína: aquí los primeros 18 codones codifican un péptido señal, que se corta.'
+- 'Los cuatro trozos codificantes del gen coinciden con partes de la enzima que hacen el trabajo: el {exon-2} codifica el tramo con los dos residuos catalíticos, el {glu35} y el {asp52}.'
+- 'El número de un codón y el de su aminoácido pueden ser distintos: el aminoácido 1 de esta enzima es el codón 19 del gen.'
+variants:
+  hen:
+    label: Clara de huevo de gallina
+views:
+  front:
+    label: Hacia la hendidura
+  side:
+    label: Lateral
+parts:
+  exon-1:
+    name: exón 1
+    note: 'Después del péptido señal: los aminoácidos 1 a 27, un extremo de la enzima'
+  exon-2:
+    name: exón 2
+    note: Los aminoácidos 28 a 81, con los dos residuos catalíticos
+  exon-3:
+    name: exón 3
+    note: Los aminoácidos 82 a 108, que ayudan a sujetar la cadena de azúcares que se corta
+  exon-4:
+    name: exón 4
+    note: Los aminoácidos 109 a 129, el otro extremo de la enzima
+  glu35:
+    name: glutamato 35
+    short: Glu35
+    note: Uno de los dos residuos que hacen el corte; codón 53 del gen
+  asp52:
+    name: aspartato 52
+    short: Asp52
+    note: El otro, en la pared opuesta de la hendidura; codón 70 del gen
+stats:
+  lyz_letters:
+    label: Letras de ADN codificante
+  lyz_codons:
+    label: Codones, con el de terminación
+  lyz_exons:
+    label: Exones
+tour:
+  cut-off-label:
+    title: Una etiqueta que se corta
+    text: 'Los primeros 18 codones aparecen rayados en el lector: señala uno y no se ilumina nada en el modelo. Deletrean un péptido señal, una etiqueta al principio de la cadena nueva. La etiqueta se corta antes de que la enzima esté terminada, así que la enzima del modelo empieza en el codón 19: su aminoácido 1.'
+    predict:
+      question: El gen deletrea 147 aminoácidos, pero la enzima del modelo tiene 129. ¿Dónde están los otros 18?
+      options:
+      - Son los intrones, que se cortan del mensaje
+      - Son un péptido señal, que se corta del principio de la cadena
+      - Están plegados en el interior, donde el modelo los oculta
+      - Vienen después del codón de terminación
+      reveal: 'Estaban al principio. Los primeros 18 codones deletrean un péptido señal, y este se corta: la enzima del modelo empieza en el codón 19. Por eso, donde el modelo dice aminoácido 35, el gen dice codón 53.'
+      feedback:
+      - Los intrones se cortan del mensaje antes de leerlo, así que nunca deletrean ningún aminoácido.
+      - 'Sí: los primeros 18 codones deletrean un péptido señal, que se corta de la cadena nueva.'
+      - El modelo muestra todos los átomos de la enzima terminada, por dentro y por fuera, y estos 18 aminoácidos no están entre ellos.
+      - 'Después del codón de terminación no se lee nada: ahí se suelta la cadena.'
+  working-pieces:
+    title: Trozos que coinciden con las partes de la enzima
+    text: Los cuatro trozos codificantes del gen se ven como barras sobre las letras y como cuatro colores en el plegamiento. El {exon-2} codifica el tramo que rodea la hendidura donde se hace el corte, con los dos residuos catalíticos, el {glu35} y el {asp52}. El {exon-1} y el {exon-4} codifican los dos extremos de la cadena, que dan firmeza a la enzima pero no cortan nada.
+    explain:
+      prompt: 'Con tus palabras: ¿por qué el aminoácido 35 de la enzima viene del codón 53 del gen?'
+      model: 'El gen deletrea más de lo que conserva la enzima terminada. Sus primeros 18 codones codifican un péptido señal, una etiqueta al principio de la cadena nueva que se corta. Todo lo que viene después está desplazado 18 posiciones: el aminoácido 1 de la enzima es el codón 19, y el {glu35}, en la hendidura, es el codón 53.'
+      points:
+      - Los primeros 18 codones deletrean un péptido señal.
+      - El péptido señal se corta de la enzima terminada.
+      - Por eso el número de un aminoácido es el número de su codón menos 18.

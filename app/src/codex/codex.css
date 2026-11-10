@@ -4412,3 +4412,393 @@ html[data-turn="prev"]::view-transition-old(atlas-right) {
     animation: none;
   }
 }
+
+/* ---- the gene reader (codex/SequenceTrack.tsx): coding DNA, its message and the amino acids,
+   one codon per column, under the specimen ------------------------------------------------- */
+
+.seq {
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  background: var(--grain), var(--paper-deep);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.seq-head {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 8px 4px 12px;
+}
+
+.seq-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.seq-symbol {
+  font-family: var(--serif);
+  font-size: var(--fs-20);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.seq-count {
+  font-size: var(--fs-11);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  white-space: nowrap;
+}
+
+/* What the lit codon says: letters → letters → amino acid, and where it ends up. Always two
+   lines high, whatever it says: the stage above must not move as the pointer crosses codons
+   (the model would slide out from under it). */
+.seq-readout {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  height: 44px;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-13);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.seq-hint {
+  font-family: var(--hand);
+  font-size: 18px;
+}
+
+.seq-flow {
+  font-family: var(--mono);
+  color: var(--ink-2);
+}
+
+.seq-flow b {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.seq-name {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chem) 34%, var(--paper));
+  font-family: var(--serif);
+  font-size: var(--fs-17);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.seq-where {
+  font-variant-numeric: tabular-nums;
+}
+
+.seq-note {
+  font-family: var(--serif);
+  font-size: var(--fs-15);
+  font-style: italic;
+}
+
+.seq-note.changed {
+  color: var(--sanguine);
+}
+
+.seq-page {
+  font-size: var(--fs-13);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.seq-head > .seq-source {
+  grid-column: -3;
+}
+
+.seq-head > .seq-close {
+  grid-column: -2;
+}
+
+.seq-source {
+  font-size: var(--fs-11);
+  color: var(--sepia);
+  white-space: nowrap;
+}
+
+.seq-close {
+  background: none;
+}
+
+.seq-body {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* The rows' names, level with their letters. */
+.seq-rows {
+  display: grid;
+  grid-template-rows: 18px 18px 22px;
+  flex: none;
+  align-items: center;
+  margin-bottom: 26px; /* the numbers' row and the scrollbar */
+  padding: 0 8px 0 12px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+.seq-scroll {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+/* The coding pieces: a bar over each exon's letters; a gap and a notch where an intron was cut out. */
+.seq-exons {
+  position: relative;
+  height: 18px;
+}
+
+.seq-exon {
+  position: absolute;
+  top: 3px;
+  height: 11px;
+  border-top: 4px solid var(--exon, var(--ink-2));
+  box-shadow: inset 2px 0 0 var(--paper-deep);
+}
+
+.seq-exon + .seq-exon::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid var(--sanguine);
+}
+
+.seq-exon > span {
+  position: sticky;
+  left: 6px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-inline-start: 6px;
+  font-size: 10px;
+  line-height: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sepia);
+}
+
+.seq-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codon {
+  flex: none;
+  width: var(--codon);
+  content-visibility: auto;
+  contain-intrinsic-size: var(--codon) 74px;
+}
+
+.codon button {
+  position: relative;
+  display: grid;
+  grid-template-rows: 18px 18px 22px 16px;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+
+/* Every third column a hair darker, so the eye keeps its place along the codons. */
+.codon:nth-child(odd) button {
+  background: rgba(255, 250, 240, 0.35);
+}
+
+.seq-dna,
+.seq-rna {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-inline-end: -0.12em;
+}
+
+.seq-dna {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.seq-rna {
+  color: var(--ink-2);
+}
+
+.seq-dna b,
+.seq-rna b {
+  font-weight: 700;
+  color: var(--sanguine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.seq-aa {
+  min-width: 34px;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chem) 34%, var(--paper));
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.seq-stop {
+  background: var(--ink);
+  color: var(--paper);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seq-num {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--sepia);
+}
+
+/* Cut off the finished protein, or not in the model: hatched, the letters quieter. */
+.codon[data-state="removed"] button,
+.codon[data-state="unseen"] button {
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(119, 90, 61, 0.14) 4px 5px);
+}
+
+.codon[data-state="removed"] .seq-aa,
+.codon[data-state="unseen"] .seq-aa {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--ink-2);
+}
+
+.codon[data-state="removed"] .seq-aa {
+  text-decoration: line-through;
+}
+
+/* The codon this form of the gene changed. */
+.codon[data-changed] button {
+  box-shadow: inset 0 -3px 0 var(--sanguine);
+}
+
+/* Letters lost: a notch over the codon they left. */
+.codon[data-changed="deletion"] button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: calc(50% - 5px);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--sanguine);
+}
+
+/* The model's protein has another amino acid here than the gene codes for. */
+.codon[data-differs] .seq-aa {
+  box-shadow: inset 0 0 0 1.5px var(--ink-2);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.codon button:hover,
+.codon button[data-lit] {
+  background: rgba(255, 250, 240, 0.95);
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+
+.codon button[aria-pressed="true"] {
+  background: rgba(255, 250, 240, 0.95);
+  box-shadow: inset 0 0 0 2px var(--sanguine);
+}
+
+/* Phones: the reader takes the turnaround's place, and its line of words goes under its title. */
+@media (max-width: 900px) {
+  .specimen:has(.seq) .orbit-strip {
+    display: none;
+  }
+
+  .seq-rows {
+    padding: 0 4px 0 8px;
+  }
+}
+
+/* ---- the base reader (codex/BaseTrack.tsx): the two strands of a duplex, base against base ---- */
+
+.bases .seq-symbol {
+  font-style: italic;
+}
+
+.base-rows {
+  grid-template-rows: 26px 16px 26px;
+  max-width: 132px;
+  margin-bottom: 22px;
+  line-height: 1.1;
+}
+
+.base-rows b {
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.base-pair button {
+  grid-template-rows: 26px 16px 26px 16px;
+}
+
+.base {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--base) 62%, var(--paper));
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* The hydrogen bonds between a pair: two or three short strokes. */
+.base-bonds {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+}
+
+.base-bonds i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: repeating-linear-gradient(to bottom, var(--ink-2) 0 2px, transparent 2px 4px);
+}

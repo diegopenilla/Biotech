@@ -15,6 +15,7 @@ A free, multilingual, web-first (WebXR-ready) atlas of biology structures for st
 
 Read these before changing things:
 - [reference/adding-an-entry.md](reference/adding-an-entry.md): the full workflow for a new molecule.
+- [reference/adding-a-gene.md](reference/adding-a-gene.md): tying a gene's coding DNA to a structure (the gene reader), and a gene's own page.
 - [reference/app.md](reference/app.md): the React app (state, i18n, layout, tests).
 - [reference/writing-why.md](reference/writing-why.md): how a page says what the molecule is *for* (the cited `why` block), the voice, and how to research and verify sources.
 - [reference/pack-format.md](reference/pack-format.md): the binary packs (spk flags, units, trace.bin, chan.bin) and the determinism rules.
@@ -46,6 +47,7 @@ content/                 everything that is data (YAML), the only place molecule
   codex.yaml             registry: entries (id, number, title, status available|locked, curriculum, pdb for planned
                          ones); chapters (story, zoom order, one-line summary); units (course-shaped, Campbell's order)
   entries/<id>/          recipe.yaml (pipeline), entry.yaml (page text), i18n/<lang>.yaml (translations)
+  genes/<id>.yaml        a gene: its coding record, removed pieces, alleles (bound to variants in recipe.yaml)
   facts/*.yaml           cited numbers (the build refuses an unsourced fact)
   palette.yaml           semantic colours per role (never change existing ones; one owner-approved exception, noted in the file)
   types.yaml, glossary.yaml, curricula/*.yaml
@@ -53,10 +55,13 @@ content/                 everything that is data (YAML), the only place molecule
   i18n/<lang>/           shared translations (codex, palette, facts, types, curricula, glossary) + lock.yaml
   schema/*.schema.json   JSON Schema exported from the app's zod schemas (npm run schema)
 assets-src/pdb/          cached mmCIF files (CC0); CI has no network, so commit new ones
-pipeline/atlas_pipeline/ Python: fetch, new (scaffolder), build_molecule, compile, i18n, ink, views, measures
+assets-src/genes/        cached INSDC coding records (.embl, no use restrictions), one per gene
+pipeline/atlas_pipeline/ Python: fetch, new (scaffolder), build_molecule, compile, i18n, ink, views, measures,
+                         gene (seq.json), new_gene (gene scaffolder), bases (bases.json)
 app/                     Vite + React 19 + three.js/R3F + @react-three/xr + zustand + zod
   public/codex/<lang>/   compiled pages (committed; tests fail if stale)
-  public/packs/<e>/<v>/  l0/l1 .spk, trace.bin, chan.bin, ink/*.svg, meta.json (committed, hash-checked)
+  public/packs/<e>/<v>/  l0/l1 .spk, trace.bin, chan.bin, ink/*.svg, meta.json, seq.json where a gene is
+                         bound (committed, hash-checked)
   src/                   no molecule-specific code allowed (a test greps for it)
 .claude/skills/zoom-atlas/ this skill
 ```
@@ -99,7 +104,8 @@ The app's URL flags:
 - **No molecule-specific code in `app/src/`.**
   - `e2e/codex.spec.ts` fails if any `src` file matches `/c[-_]ring|f1[-_ ]|\batp\b|synthase|ribosom|bovine|6zqm|7k00/i`.
   - That includes comments and the i18n catalogs.
-- **Strict schemas.** `atlas.entry/2`, `atlas.codex/3` and `atlas.molecule/3` are zod `strictObject`s.
+- **A gene must spell its structure.** A variant bound to a gene (`gene:` in recipe.yaml) builds only if the cached record matches its sha256 and translates, residue for residue, to the structure's deposited sequence (declared alleles and differences aside). See [reference/adding-a-gene.md](reference/adding-a-gene.md).
+- **Strict schemas.** `atlas.entry/2`, `atlas.codex/3`, `atlas.molecule/3` and `atlas.sequence/1` are zod `strictObject`s.
   - A new field must be added in `app/src/content/schema.ts`, then `npm run schema`, or pytest (JSON Schema) fails.
   - `e2e/schema.spec.ts` fails if the export is stale.
 - **Every visible word is translatable.**

@@ -1,0 +1,137 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# This is a gene's page: it opens on the gene reader, and a stop or an observe may light a
+# codon there with `codon:` (see .claude/skills/zoom-atlas/reference/adding-a-gene.md).
+
+id: cftr-gene
+title: "CFTR gene"
+subtitle: "The long gene whose three missing letters cause most cystic fibrosis"
+why:
+  lead:
+    text: >-
+      Cystic fibrosis is inherited. It comes from changes in this gene, which
+      spells a channel that lets chloride out of the cells lining your lungs
+      and keeps their mucus wet. In most people with the disease, the same
+      three letters are missing.
+    facts: [cftr_mucus_disease, cftr_delta_f508, cftr_triple_therapy]
+  points:
+    - id: long-gene
+      text: >-
+        The gene is spread over about 250,000 letters of chromosome 7, yet its
+        27 coding pieces are a small part of that. Most of the rest lies
+        between the pieces and is cut out of the message.
+      facts: [cftr_gene_exons]
+    - id: three-letters
+      text: >-
+        Three letters make one codon, so losing three leaves every later codon
+        in step. The chain is whole but one amino acid short, phenylalanine
+        508, and it no longer folds and works as it should.
+      facts: [cftr_delta_f508, cftr_f508del_rescue]
+    - id: medicines
+      text: >-
+        Three medicines taken together bind the faulty channel and repair how
+        its domains fit together. The model of the F508del form on this page
+        shows all three.
+      facts: [cftr_f508del_rescue, cftr_triple_therapy]
+types: [nucleic-acid, medicine, membrane]
+wonder:
+  text: "Of the thousands of letters that spell this channel, losing three is enough to cause the disease."
+  fact: cftr_delta_f508
+habitat: "Chromosome 7 · read in the cells that line the airways"
+related: [cftr, beta-globin-gene, ribosome]
+
+hook:
+  question: "How can a gene lose three letters and still be read to the end?"
+  text: "Scroll a long human gene to the spot where most cystic fibrosis begins."
+minutes: 6
+recap:
+  - "Genes can be long: this one has more than a thousand codons, in 27 coding pieces."
+  - "Three lost letters remove one amino acid, {phe508|phenylalanine 508}, and leave every later codon in step."
+  - "One missing amino acid is enough to spoil how the channel folds; three {medicines} together hold it in shape."
+
+default_variant: usual
+variants:
+  usual: { label: "The usual gene" }
+  f508del: { label: "The F508del allele, with three medicines" }
+
+parts:
+  tmd1: { name: "membrane domain 1", short: "TMD1", note: "Six helices that cross the membrane" }
+  tmd2: { name: "membrane domain 2", short: "TMD2", note: "Six more membrane helices; with domain 1 it lines the chloride pore" }
+  nbd1: { name: "nucleotide-binding domain 1", short: "NBD1", note: "Binds ATP inside the cell; codon 508 codes for part of it" }
+  nbd2: { name: "nucleotide-binding domain 2", short: "NBD2", note: "Binds ATP inside the cell" }
+  phe508: { name: "Phe508", note: "Phenylalanine 508: the amino acid the F508del allele leaves out" }
+  atp: { name: "ATP", note: "Bound between the two nucleotide-binding domains in the F508del model" }
+  magnesium: { name: "magnesium ions", label: false }
+  lipids: { name: "lipids", label: false, note: "Cholesterol and a fragment of membrane lipid caught with the protein" }
+  medicines: { name: "medicines", note: "Elexacaftor, tezacaftor and ivacaftor, bound to the channel" }
+
+stats:
+  - { label: "Letters of coding DNA", measure: cftr_letters }
+  - { label: "Codons, with the stop", measure: cftr_codons }
+  - { label: "Exons", measure: cftr_exons, fact: cftr_gene_exons }
+
+default_view: side
+tour:
+  - id: long-gene
+    view: side
+    lod: 0
+    title: "A long gene, in many pieces"
+    text: >-
+      Scroll the reader: this gene has about ten times as many codons as the
+      gene for a chain of hemoglobin. The bars over the letters are its 27
+      coding pieces. In the fold, the chain makes two domains that cross the
+      membrane, {tmd1} and {tmd2}, and two inside the cell, {nbd1} and {nbd2}.
+      Hatched codons are stretches this model does not show.
+  - id: three-letters
+    view: facing-508
+    lod: 0
+    codon: 508
+    title: "Three letters"
+    text: >-
+      Codon 508 reads TTT, phenylalanine: {phe508}, in {nbd1}. Switch to the
+      F508del allele above. Three letters are gone: the last of codon 507 and
+      the first two of 508. What is left of the two codons reads ATT, still
+      isoleucine, and the phenylalanine is simply missing. The letters after it
+      are read in threes as before.
+    predict:
+      question: "Three letters are lost from the middle of this gene. What happens to the protein after that point?"
+      options:
+        - "It is read out of step and spelled wrong to the end"
+        - "It is spelled as before, one amino acid short"
+        - "It stops at the gap"
+        - "Nothing changes at all"
+      answer: 1
+      feedback:
+        - "That happens when one or two letters are lost. Three letters are a whole codon's worth, so the codons after the gap keep their places."
+        - "Yes: every later codon is read as before, and the chain is one phenylalanine short."
+        - "Only a stop codon ends a chain, and the letters around the gap do not spell one."
+        - "The letters after the gap are unchanged, but one amino acid is missing, and for this protein that is enough to cause disease."
+      reveal: >-
+        The rest is spelled as before, one amino acid short. A codon is three
+        letters, so losing three keeps every later codon in step: in this
+        allele, codon 507 reads ATT and the next one is the usual gene's codon
+        509. But without phenylalanine 508, the chain does not fold and work as
+        it should.
+      observe: { view: facing-508, variant: f508del, codon: 507 }
+  - id: held-in-shape
+    view: side
+    lod: 0
+    title: "Held in shape by medicines"
+    text: >-
+      Choose the F508del allele above. Its model shows the channel this allele
+      makes, taken with three {medicines} and with {atp} bound. The two inner
+      domains sit together because ATP is bound; the model of the usual channel
+      was taken without it. The medicines sit against the membrane domains and
+      help the faulty protein keep its domains together.
+    explain:
+      prompt: "In your own words: why does losing three letters do less damage to the message than losing one?"
+      model: >-
+        The message is read three letters at a time. If one letter is lost,
+        every codon after it is made of the wrong three letters, and the rest of
+        the chain is spelled wrong. If three are lost, one codon's worth is gone
+        and the codons after the gap are the same as before: the chain is only
+        one amino acid short, here {phe508|phenylalanine 508}.
+      points:
+        - "The message is read in codons of three letters."
+        - "Losing one or two letters shifts every later codon."
+        - "Losing three removes one amino acid and leaves the rest in step."

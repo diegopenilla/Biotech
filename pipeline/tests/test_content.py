@@ -27,6 +27,8 @@ PINNED_KEYS = {
     ("atp-synthase", "count-the-ring"): "55708b915c6c",
     ("dna", "inside-the-helix"): "ae3031c4be9f",
     ("hemoglobin", "how-much-oxygen"): "0a461bacc85b",
+    ("beta-globin-gene", "three-letters"): "b153afd9289b",
+    ("beta-globin-gene", "one-letter"): "65f7919814b1",
     ("myoglobin", "store-not-carrier"): "08d690a9834a",
     ("nucleosome", "what-holds-it"): "4577dac9c90f",
     ("rna-polymerase-ii", "reading-the-template"): "8748848161b2",
