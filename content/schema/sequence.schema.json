@@ -1,0 +1,286 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "type": "string",
+   "const": "atlas.sequence/1"
+  },
+  "gene": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "organism": {
+     "type": "string"
+    },
+    "source": {
+     "type": "object",
+     "properties": {
+      "db": {
+       "type": "string"
+      },
+      "accession": {
+       "type": "string"
+      },
+      "parent": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "url": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string"
+      },
+      "terms": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "db",
+      "accession",
+      "parent",
+      "url",
+      "sha256",
+      "terms"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "id",
+    "symbol",
+    "organism",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "allele": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "cds": {
+   "type": "string",
+   "pattern": "^([ACGT]{3})+$"
+  },
+  "protein": {
+   "type": "string",
+   "pattern": "^[A-Z]+\\*$"
+  },
+  "chem": {
+   "type": "object",
+   "properties": {
+    "classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "codons": {
+     "type": "string",
+     "pattern": "^[0-9-]+$"
+    }
+   },
+   "required": [
+    "classes",
+    "codons"
+   ],
+   "additionalProperties": false
+  },
+  "exons": {
+   "minItems": 1,
+   "type": "array",
+   "items": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 9007199254740991
+   }
+  },
+  "removed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "initiator_met",
+       "signal_peptide",
+       "propeptide",
+       "transit_peptide"
+      ]
+     },
+     "codons": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       }
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "codons"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "edit": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "substitution",
+       "deletion"
+      ]
+     },
+     "codon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+     },
+     "letters": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       }
+      ]
+     },
+     "ref": {
+      "type": "string"
+     },
+     "alt": {
+      "type": "string"
+     },
+     "aa_ref": {
+      "type": "string"
+     },
+     "aa_alt": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "edit",
+     "kind",
+     "codon",
+     "letters",
+     "ref",
+     "alt",
+     "aa_ref",
+     "aa_alt"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "chains": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "chain": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "bead0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "codon": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "span": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "auth": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      }
+     },
+     "atoms": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     }
+    },
+    "required": [
+     "chain",
+     "bead0",
+     "codon",
+     "auth",
+     "atoms"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "gene",
+  "allele",
+  "cds",
+  "protein",
+  "chem",
+  "exons",
+  "removed",
+  "changes",
+  "chains"
+ ],
+ "additionalProperties": false
+}

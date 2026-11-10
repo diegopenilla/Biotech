@@ -1,0 +1,16 @@
+# The human beta-globin gene: the coding sequence of the β chain of adult hemoglobin.
+# The record is the CDS of INSDC entry U01317.1 (the β-globin region of chromosome 11), three
+# coding pieces of 92, 223 and 129 letters. Scaffolded with `python -m atlas_pipeline.new_gene`.
+gene: hbb
+symbol: HBB
+organism: homo_sapiens
+source:
+  db: ENA
+  accession: AAA16334.1
+  sha256: e8f2605a4cada2c381a7046dbb007ce49204abf103143ec1f32615f8d37c0bda
+removed:
+  - { kind: initiator_met, codons: [1, 1], fact: beta_globin_initiator_met_removed }
+alleles:
+  # Hemoglobin S: the 20th letter, A, is T, so codon 7 reads GTG (valine) instead of GAG
+  # (glutamate). Counted without the removed methionine, that is amino acid 6.
+  sickle: ["c.20A>T"]

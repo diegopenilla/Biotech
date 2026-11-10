@@ -26,7 +26,7 @@ import biotite.structure.transform as struc_transform
 import numpy as np
 from scipy.spatial import cKDTree
 
-from . import annotate, ink
+from . import annotate, gene, ink
 from .content import APP_PUBLIC, PART_OWN_KEYS, SOURCES, ContentError, palette, palette_colors, recipe
 from .frames import canonical_frame
 from .measures import generic, recipe_measures
@@ -341,6 +341,44 @@ def residue_chemistry(res_names: np.ndarray) -> tuple[list[str], list[str | None
     return [link[r] for r in res_names.tolist()], [one[r] for r in res_names.tolist()]
 
 
+def gene_sequence(where: str, binding: dict, block, atoms, starts, ends, chain_idx, instances,
+                  chains: dict[str, Chain]) -> dict:
+    """seq.json for a variant bound to a gene: each of the gene's chain instances with its
+    residues' codons, beads and atoms. Positions are label_seq_id, the index into the entity's
+    deposited sequence, so residues the model leaves out simply have no bead."""
+    wanted = set(binding["chains"])
+    present = {chains[c].auth_id for c, _ in instances if chains[c].polymer}
+    if wanted - present:
+        raise ContentError(f"{where}: gene chains {sorted(wanted - present)} are not polymer chains of this variant")
+    poly = block["entity_poly_seq"]
+    sequence: dict[str, list[str]] = {}
+    for ent, mon in zip(poly["entity_id"].as_array().tolist(), poly["mon_id"].as_array().tolist()):
+        sequence.setdefault(str(ent), []).append(str(mon))
+    bead_chain = chain_idx[starts]
+    entity_letters, out = {}, []
+    for i, (c, _) in enumerate(instances):
+        ch = chains[c]
+        if not ch.polymer or ch.auth_id not in wanted:
+            continue
+        mons = sequence[ch.entity_id]
+        if ch.entity_id not in entity_letters:
+            entity_letters[ch.entity_id] = residue_chemistry(np.array(mons))[1]
+        beads = np.flatnonzero(bead_chain == i)
+        if len(beads) == 0 or beads[-1] - beads[0] + 1 != len(beads):
+            raise ContentError(f"{where}: chain {ch.auth_id} is not one run of residues in the pack")
+        positions = atoms.res_id[starts[beads]].tolist()
+        for p, name in zip(positions, atoms.res_name[starts[beads]].tolist()):
+            if not 1 <= p <= len(mons) or mons[p - 1] != name:
+                raise ContentError(f"{where}: chain {ch.auth_id} residue {name} at position {p} is not in "
+                                   "the entity's deposited sequence")
+        out.append({
+            "chain": i, "entity": ch.entity_id, "bead0": int(beads[0]), "positions": positions,
+            "auth": [int(a) if a.lstrip("-").isdigit() else 0 for a in atoms.auth_seq_id[starts[beads]].tolist()],
+            "atoms": starts[beads].tolist() + [int(ends[beads[-1]])],
+        })
+    return gene.sequence_doc(where, binding, entity_letters=entity_letters, chains=out)
+
+
 def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     rec = recipe(entry_id)
     var = rec.variant(variant_id)
@@ -458,6 +496,12 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
     chan = annotate.build_chan(atoms, starts, ends, hetero, link, one_letter)
     elements_present = sorted(set(chan.element.tolist()) - {0})
 
+    # --- the gene behind some of the chains -----------------------------------------
+    seq_doc = None
+    if var.gene:
+        seq_doc = gene_sequence(f"{entry_id}/{variant_id}", var.gene, block, atoms, starts, ends,
+                                chain_idx, instances, chains)
+
     # --- parts ------------------------------------------------------------------
     parts_meta = []
     for k, pid in enumerate(part_ids):
@@ -573,12 +617,18 @@ def build_variant(entry_id: str, variant_id: str, out_root: Path = OUT) -> dict:
         "views": views,
         "orbit": orbit,
     }
+    if seq_doc:
+        meta["seq"] = {"file": "seq.json", "gene": seq_doc["gene"]["id"], "codons": len(seq_doc["protein"])}
 
     out_dir = out_root / entry_id / variant_id
     (out_dir / "ink").mkdir(parents=True, exist_ok=True)
     blobs: dict[str, bytes] = {"l0.spk": l0.to_bytes(), "l1.spk": l1.to_bytes(),
                                "trace.bin": trace.to_bytes(), "chan.bin": chan.to_bytes()}
     blobs |= {k: v.encode() for k, v in ink_files.items()}
+    if seq_doc:
+        blobs["seq.json"] = gene.to_bytes(seq_doc)
+    elif (out_dir / "seq.json").exists():
+        (out_dir / "seq.json").unlink()
     for stale in (out_dir / "ink").glob("*.svg"):
         if f"ink/{stale.name}" not in blobs:
             stale.unlink()

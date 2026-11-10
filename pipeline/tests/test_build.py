@@ -30,17 +30,6 @@ VARIANTS = [(e, v.id) for e in available_entries() for v in recipe(e).variants]
 IDS = [f"{e}/{v}" for e, v in VARIANTS]
 
 
-@pytest.fixture(scope="session")
-def built(tmp_path_factory) -> dict[tuple[str, str], tuple[dict, Path]]:
-    out = tmp_path_factory.mktemp("packs")
-    return {(e, v): (build_variant(e, v, out), out / e / v) for e, v in VARIANTS}
-
-
-@pytest.fixture(scope="session")
-def packs_root(built) -> Path:
-    return next(iter(built.values()))[1].parent.parent
-
-
 def load_pack(path: Path) -> SpherePack:
     return SpherePack.from_bytes(path.read_bytes())
 

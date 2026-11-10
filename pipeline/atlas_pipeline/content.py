@@ -243,6 +243,9 @@ class Variant:
     assembly: str | None = None
     # Allow chains deposited as one atom per residue (Cα-only); they are drawn as residue beads.
     coarse: bool = False
+    # The gene that codes for some of its chains (gene.py): {id, chains, allele?, differences?,
+    # construct?, tags?}. The build then writes seq.json, tying each codon to its residue.
+    gene: dict | None = None
 
 
 @dataclass
@@ -350,6 +353,9 @@ def recipe(entry_id: str) -> Recipe:
             raise ContentError(f"{path.name} variant {v.get('id')}: assembly must be a quoted id, e.g. \"1\"")
         if "coarse" in v and not isinstance(v["coarse"], bool):
             raise ContentError(f"{path.name} variant {v.get('id')}: coarse must be true or false")
+        if "gene" in v:
+            from .gene import check_binding  # gene.py reads facts from this module
+            check_binding(f"{r['entry']}/recipe.yaml variant {v.get('id')}", v["gene"])
     return Recipe(
         entry=r["entry"],
         variants=[Variant(**v) for v in r["variants"]],

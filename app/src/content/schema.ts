@@ -306,6 +306,8 @@ export const MoleculeMetaSchema = z.object({
     }),
   ),
   counts: z.record(z.string(), z.number()),
+  /** seq.json: the gene that codes for some of the chains, codon by codon (only where a gene is bound). */
+  seq: z.object({ file: z.string(), gene: z.string(), codons: z.number().int().min(1) }).optional(),
   measures: z.record(z.string(), z.object({ value: z.number(), unit: z.string(), method: z.string() })),
   // Packs are language-neutral: view names come from the entry (Entry.views).
   views: z.array(ResolvedView.extend({ kind: z.enum(["elevation", "slice"]) })),
@@ -313,3 +315,75 @@ export const MoleculeMetaSchema = z.object({
 });
 export type MoleculeMeta = z.infer<typeof MoleculeMetaSchema>;
 export type ResolvedView = z.infer<typeof ResolvedView>;
+
+const codonSpan = z.tuple([z.number().int().min(1), z.number().int().min(1)]);
+
+/**
+ * seq.json, written per variant by gene.py where the recipe binds a gene: the coding DNA
+ * and, for each chain the gene makes, which codon every residue bead and atom comes from.
+ * Language-neutral: letters, numbers and ids only.
+ */
+export const SequenceSchema = z.strictObject({
+  schema: z.literal("atlas.sequence/1"),
+  gene: z.strictObject({
+    id: z.string(),
+    symbol: z.string(),
+    organism: z.string(),
+    source: z.strictObject({
+      db: z.string(),
+      accession: z.string(),
+      /** The record the coding sequence was taken from. */
+      parent: z.string().nullable(),
+      url: z.string(),
+      sha256: z.string(),
+      terms: z.string(),
+    }),
+  }),
+  /** The named allele this structure carries; null for the reference sequence. */
+  allele: z.string().nullable(),
+  /** Coding strand, 5'→3', start codon to stop codon. */
+  cds: z.string().regex(/^([ACGT]{3})+$/),
+  /** One letter per codon; `*` is the stop. */
+  protein: z.string().regex(/^[A-Z]+\*$/),
+  /** Residue class per codon: a digit indexing `classes` (palette keys), `-` for the stop. */
+  chem: z.strictObject({ classes: z.array(z.string()), codons: z.string().regex(/^[0-9-]+$/) }),
+  /** Lengths, in letters, of the coding pieces in reading order; the seams are where introns were. */
+  exons: z.array(z.number().int().min(1)).min(1),
+  /** Stretches the cell cuts off, so the finished protein lacks them. */
+  removed: z.array(
+    z.strictObject({
+      kind: z.enum(["initiator_met", "signal_peptide", "propeptide", "transit_peptide"]),
+      codons: codonSpan,
+    }),
+  ),
+  /** What this allele changes from the reference. */
+  changes: z.array(
+    z.strictObject({
+      edit: z.string(),
+      kind: z.enum(["substitution", "deletion"]),
+      codon: z.number().int().min(1),
+      letters: codonSpan,
+      ref: z.string(),
+      alt: z.string(),
+      aa_ref: z.string(),
+      aa_alt: z.string(),
+    }),
+  ),
+  chains: z.array(
+    z.strictObject({
+      /** Index into meta.chains (the spk `chain` column). */
+      chain: z.number().int().min(0),
+      /** The chain's first l1 bead; its residues are consecutive beads. */
+      bead0: z.number().int().min(0),
+      /** Per residue: its first codon (1-based); 0 for a residue that is not from the gene. */
+      codon: z.array(z.number().int().min(0)),
+      /** Per residue: how many codons it stands for, where that is not always 1. */
+      span: z.array(z.number().int().min(0)).optional(),
+      /** Per residue: the number the structure's authors gave it. */
+      auth: z.array(z.number().int()),
+      /** l0 offsets: residue k is atoms[k] .. atoms[k+1]. */
+      atoms: z.array(z.number().int().min(0)),
+    }),
+  ),
+});
+export type Sequence = z.infer<typeof SequenceSchema>;

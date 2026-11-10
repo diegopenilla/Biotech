@@ -65,3 +65,11 @@ entries:
   1BGY: { use: "Bovine heart cytochrome bc1 (complex III) dimer (deposited whole: 22 chains; one Rieske head unmodelled)", organism: bos_taurus, doi: "10.1126/science.281.5373.64" }
   1HRC: { use: "Horse heart cytochrome c, oxidized (deposited whole: one chain + heme c)", organism: equus_caballus, doi: "10.1016/0022-2836(90)90200-6" }
   1OCC: { use: "Bovine heart cytochrome c oxidase (complex IV), oxidized; one 13-subunit copy (chains A–M) of the deposited dimer", organism: bos_taurus, doi: "10.1126/science.272.5265.1136" }
+
+# Cached coding records (genes/<protein id>.embl): INSDC records as served by the European
+# Nucleotide Archive. INSDC policy: no use restrictions or licensing requirements; credit is
+# given by citing the record (https://www.insdc.org/policy/). Each is named by a
+# content/genes/<id>.yaml, with its sha256.
+# Fetch with: .venv/bin/python -m atlas_pipeline.new_gene --entry <id> --chains <ids> (run from pipeline/)
+genes:
+  AAA16334.1: { use: "Human beta-globin (HBB) coding sequence, three exons", gene: hbb, organism: homo_sapiens, parent: U01317.1 }
