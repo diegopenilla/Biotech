@@ -79,7 +79,7 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   await page.locator(".step-bar button[data-step='1']").click();
   await page.locator(".study").nth(2).click();
   await page.locator(".dock [data-action='key']").click();
-  await page.locator(".dock [role='radio']").last().click(); // detail level / organism
+  await page.locator(".dock [role='radio']:visible").last().click(); // detail level / organism (one in view; the organisms may sit in a closed menu)
   await page.locator(".contents-open").click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   await page.keyboard.press("Escape");
