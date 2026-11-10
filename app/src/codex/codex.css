@@ -3579,12 +3579,16 @@ button.key-row:hover,
 
 /* Long course names (and long words) wrap within the window: the pill goes under its label, then onto two rows. */
 .contents-browse .seg {
+  flex: 0 1 auto; /* not the phone dock's single scrolling row (.seg under max-width 900px) */
+  flex-wrap: wrap;
   max-width: 100%;
   background: rgba(255, 250, 240, 0.6);
 }
 
 .contents-browse .seg button {
   padding: 4px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .contents-trademarks {
