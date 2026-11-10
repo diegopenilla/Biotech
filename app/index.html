@@ -4,9 +4,61 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zoomarium · Biology Zoom Atlas</title>
+    <meta name="description" content="A free atlas of the molecules of life in 3D, for students from about 10 to college. Turn each one, open it up and find out how it works: every model is built from real atomic structures, and every number cites its source." />
+    <meta name="theme-color" content="#f3ebdd" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- No canonical link here: the app sets it for the page it shows (src/state/head.ts), because this one file
+         serves the home page and every entry. Share cards name the home page. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zoomarium" />
+    <meta property="og:title" content="Zoomarium · Biology Zoom Atlas" />
+    <meta property="og:description" content="The molecules of life in 3D, built from real atomic structures. Free, in five languages, for students from about 10 to college." />
+    <meta property="og:url" content="https://zoomarium.com/" />
+    <meta property="og:image" content="https://zoomarium.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zoomarium: molecules of life drawn in ink, side by side at one scale." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zoomarium · Biology Zoom Atlas" />
+    <meta name="twitter:description" content="The molecules of life in 3D, built from real atomic structures. Free, in five languages, for students from about 10 to college." />
+    <meta name="twitter:image" content="https://zoomarium.com/og.png" />
+    <!-- The opening (src/codex/Boot.tsx draws the same until the codex is read): styled here, so a slow
+         connection sees paper, the top bar and the mark from the first byte, before the stylesheet or a script. -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #f3ebdd; color: #2b2118; }
+      .boot { display: grid; grid-template-rows: auto 1fr; height: 100vh; height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .boot-top { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 14px 6px 20px; border-bottom: 1px solid #d8c9b0; box-sizing: border-box; font: 600 19px/1 "EB Garamond", Garamond, "Times New Roman", serif; }
+      .boot-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 24px 12vh; text-align: center; }
+      .boot-mark { display: flex; animation: boot-pulse 1.6s ease-in-out infinite alternate; }
+      .boot-mark.still { animation: none; opacity: 0.6; }
+      .boot-note { max-width: 36ch; margin: 0; font-size: 15px; line-height: 1.5; color: #5b4c3d; }
+      .boot-note + .boot-note { margin-top: 8px; }
+      @keyframes boot-pulse { from { opacity: 0.3; } to { opacity: 0.85; } }
+      @media (prefers-reduced-motion: reduce) { .boot-mark { animation: none; opacity: 0.6; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot">
+        <header class="boot-top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="#a0412d"/><path d="M15.2 15.2 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Zoomarium</span>
+        </header>
+        <div class="boot-stage">
+          <span class="boot-mark"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="#a0412d"/><path d="M15.2 15.2 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <noscript>
+            <p class="boot-note" lang="en">Zoomarium needs JavaScript to open its pages.</p>
+            <p class="boot-note" lang="es">Zoomarium necesita JavaScript para abrir sus páginas.</p>
+            <p class="boot-note" lang="pt-BR">O Zoomarium precisa de JavaScript para abrir suas páginas.</p>
+            <p class="boot-note" lang="fr">Zoomarium a besoin de JavaScript pour ouvrir ses pages.</p>
+            <p class="boot-note" lang="de">Zoomarium braucht JavaScript, um seine Seiten zu öffnen.</p>
+          </noscript>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

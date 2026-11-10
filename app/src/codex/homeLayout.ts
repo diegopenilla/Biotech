@@ -23,6 +23,8 @@ export interface Shelf {
   y: number;
   /** The unit whose specimens start on this shelf (a long unit carries on onto the next one). */
   unit?: string;
+  /** Where that unit's name sits (its top edge, in pixels): above the specimens, as a row's title. */
+  label?: number;
 }
 
 export interface Layout {
@@ -79,7 +81,7 @@ function packCloud(order: Specimen[], width: number, height: number, scale: numb
 }
 
 const GAP = 8;
-/** Room under a shelf for its unit's name. */
+/** Room above a unit's first shelf for its name. */
 const LABEL = 30;
 
 /**
@@ -127,14 +129,16 @@ function stack(units: { id: string; specs: Specimen[] }[], width: number, scale:
   const shelves: Shelf[] = [];
   let top = 0;
   for (const row of rows) {
+    const label = row.unit ? top : undefined;
+    if (row.unit) top += LABEL;
     const base = top + Math.max(...row.specs.map((s) => s.h * scale));
     let x = 0;
     for (const s of row.specs) {
       at.set(s.id, { x: x + (s.w * scale) / 2, y: base - (s.h * scale) / 2 });
       x += s.w * scale + GAP;
     }
-    shelves.push({ y: base, unit: row.unit });
-    top = base + (row.unit ? LABEL : 12) + 10;
+    shelves.push({ y: base, unit: row.unit, label });
+    top = base + 22;
   }
   return { scale, at, shelves, height: top };
 }

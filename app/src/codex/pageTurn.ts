@@ -6,8 +6,8 @@ import { chapterGroups } from "./nav";
  * (a same-document view transition, drawn in codex.css under `html[data-turn]`). Forward,
  * the right-hand page lifts at its outer edge and falls over the spine, its back becoming the
  * new left-hand page; backward, the left-hand page turns the other way. On phones the whole
- * page turns away at its left edge. Without view transitions, or with reduced motion, the
- * new page simply replaces the old one (codex.css fades it).
+ * screen turns away at its left edge as one sheet. Without view transitions the new page simply
+ * replaces the old one; with reduced motion the old page fades out, then the new one fades in.
  */
 export type TurnDir = "next" | "prev";
 
@@ -45,18 +45,23 @@ function specimenDrawn(ms: number): Promise<void> {
 export async function turnPage(dir: TurnDir, update: () => void): Promise<void> {
   running?.skipTransition();
   const root = document.documentElement;
-  const swap = async () => {
-    document.body.dataset.ready = "0";
-    update();
-    await specimenDrawn(READY_WAIT_MS);
-  };
   if (!document.startViewTransition) {
     update();
     return;
   }
+  const swap = async () => {
+    const begun = performance.now();
+    document.body.dataset.ready = "0";
+    update();
+    // The wait counts from the swap's start, so a page that is slow to render never waits on
+    // top of it: Chrome allows 4 s from here until the new page is captured, then drops the turn.
+    await specimenDrawn(READY_WAIT_MS - (performance.now() - begun));
+  };
   root.dataset.turn = dir;
   const transition = document.startViewTransition(swap);
   running = transition;
+  // A turn skipped (by the next one) or dropped (out of time) still swaps the page; it only loses the leaf.
+  transition.ready.catch(() => undefined);
   try {
     await transition.finished;
   } finally {

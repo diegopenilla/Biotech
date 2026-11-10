@@ -6,17 +6,22 @@
 1. Negotiate the language: `?lang=`, then `navigator.languages`, then English (`i18n/negotiate.ts`). The compiled languages come from `content/i18n/locales.yaml` at build time as `__LOCALES__`.
 2. `initI18n(lang)`, then set `<html lang dir>`.
 3. Load `codex/<lang>/index.json`.
-4. Pick the entry: `?entry`, then the hash `e=`. With neither (or one not openable), the page is the **home page** (`codex/Home.tsx`); only `?ui=0` and `?review=1` still fall back to the first available entry.
+4. Pick the entry: `?entry`, then the hash `e=`. With neither (or one not openable), the page is the **home page** (`codex/Home.tsx`); only `?ui=0` still falls back to the first available entry, and `?review=1` opens the first entry in reading order with cards due (`Journal.tsx entriesDue`).
 5. Load `codex/<lang>/<entry>.json` and create the zustand store (`state/codex.ts`).
 6. `?teacher=1` renders `codex/TeacherSlips.tsx` instead.
 
-**Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting). Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`).
+**Fetching:** `content/load.ts` `asset()` appends `?v=<build id>` to every fetch (cache busting), so `public/_headers` lets browsers keep `/codex/*` and `/packs/*` for a year (immutable); `.spk` files are sent as `application/x-protobuf`, a type Cloudflare compresses. Packs load via `useMolecule.ts` (`l0.spk` atoms, `l1.spk` residue beads, `meta.json`): meta and the lightest level first (the model is drawn as beads, `Molecule.partial`), then the atoms, which dissolve in over them; `body[data-ready]` waits for the atoms. Both stages stream, with a percentage in the inking caption.
+
+**Loading and failing (never a blank page):**
+- `index.html` draws the opening before any script (paper, top bar, the mark; inline `.boot` styles; a `<noscript>` line in five languages); `codex/Boot.tsx` draws the same until the codex is read, and "Try again" if it can't be.
+- While a pack loads, the stage shows the entry's index `thumbnail` pulsing (`codex/InkPlate.tsx`), the dock (inert) and the turnaround strip at their heights; the canvas dissolves in over it once measured (`.specimen[data-drawn]`; the scale waits too). A failed pack says so with Try again (`useMolecule().retry`).
+- No WebGL 2 (`render/webgl.ts canDrawWebGL`), a canvas that throws (`SpecimenBoundary`) or a graphics context lost for 3 s: `InkSpecimen` shows the current view's ink study with a note; the ledger, lesson, turnaround strip and page turns keep working, and no `.spk` is fetched. Tested in `e2e/resilience.spec.ts`.
 The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.bin` (element + residue class per atom), units per chain and flag bit 3 (buried within its piece); the app does not read them yet. Formats: [pack-format.md](pack-format.md).
 
 **URL state:**
 - The hash (`state/urlHash.ts`) carries the view: `e v view lod stop sel cam`, plus `cut=nx,ny,nz,w` (only while a cut is on) and `look=illustration` (only when not shaded). A `?view=` query drops the hash's `cam` and `cut`.
 - Query flags are in `state/params.ts`. `entryHref(id)` keeps the flags, including `lang`; `homeHref()` keeps them but drops the entry and its view.
-- **Turning to another entry** happens in place (`App.tsx useEntryTurns`, `codex/pageTurn.ts`): a click on any link that `entryHref()` would make (previous/next, Contents, related entries, the home page's specimens and its way in), and the browser's back/forward (`popstate`), load the entry JSON, its second-language page and its default pack (`fetchPage`, cached; `preloadMolecule`) while the old page stays up (the pages on either side are prefetched once the page is drawn and idle, and any entry link on hover or focus), then `pushState` and swap in a fresh store (`CodexPage` is keyed by entry, so the specimen remounts). The swap runs inside a same-document view transition that waits for `body[data-ready]` (≤ 150 ms, so a click never feels slow) and turns the spread like a book leaf (codex.css, "turning the page": `html[data-turn=next|prev]` names `.topbar`, `.page-left`, `.page-right`; phones turn the whole page at its left edge; reduced motion fades). The drawing style carries over; back restores the view from that history entry's hash. A link that changes other query flags (the language) still reloads. **Home** works the same way: a link `homeHref()` would make (the top bar's wordmark) or back to an address without an entry turns back (`prev`) to the home page; there the leaf names are `.home-top`, `.home-copy`, `.home-field`. Entry links prefetch on focus at once but on hover only after the pointer rests 150 ms, so sweeping across the home cabinet fetches nothing.
+- **Turning to another entry** happens in place (`App.tsx useEntryTurns`, `codex/pageTurn.ts`): a click on any link that `entryHref()` would make (previous/next, Contents, related entries, the home page's specimens and its way in), and the browser's back/forward (`popstate`), load the entry JSON, its second-language page and its default pack (`fetchPage`, cached; `preloadMolecule`) while the old page stays up (the pages on either side are prefetched once the page is drawn and idle, and any entry link on hover or focus), then `pushState` and swap in a fresh store (`CodexPage` is keyed by entry, so the specimen remounts). The swap runs inside a same-document view transition that waits for `body[data-ready]` (≤ 150 ms, so a click never feels slow) and turns the spread like a book leaf (codex.css, "turning the page": `html[data-turn=next|prev]` names `.topbar`, `.page-left`, `.page-right`; every leaf is opaque, home's pieces carry their own paper while turning; phones turn the whole screen as one sheet at its left edge, top bar included; reduced motion fades the old page out, then the new one in; the wait counts from the swap's start, because Chrome drops a turn whose update and new capture take over 4 s). After a turn focus goes to the new page's `h1` (kept on the pager when paging from it). The drawing style carries over; back restores the view from that history entry's hash. A link that changes other query flags (the language) still reloads. **Home** works the same way: a link `homeHref()` would make (the top bar's wordmark) or back to an address without an entry turns back (`prev`) to the home page; there the leaf names are `.home-top`, `.home-copy`, `.home-field`. Entry links prefetch on focus at once but on hover only after the pointer rests 150 ms, so sweeping across the home cabinet fetches nothing.
 
 ## Home page (`codex/Home.tsx`, `codex/homeLayout.ts`)
 
@@ -71,6 +76,7 @@ Otherwise:
 ## Page layout
 
 `codex/CodexPage.tsx` is a top bar over the spread:
+- Skip links before it (`.skip-link`, seen only on focus): "Skip to the lesson" (`#lesson`, hidden while reviewing) and "Skip to the specimen" (`#specimen`, the `.page-right` region; the next Tab reaches the dock). They focus without touching the hash.
 - **`TopBar.tsx`** (`.topbar`, a running head across both pages):
   - the wordmark (`app.name`), a link home (`homeHref()`);
   - the breadcrumb, chapter › № entry (`.crumbs`; the chapter is a button that opens Contents at that chapter);
@@ -89,23 +95,25 @@ Otherwise:
 - On phones (≤ 900 px) the specimen sits on top and the ledger is a bottom sheet.
 - Icons are inline SVG in `icons.tsx` (decorative; the control carries the name).
 
-`Ledger.tsx` contains, top to bottom:
-- **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills, wonder, habitat.
+`Ledger.tsx` contains, top to bottom (the lesson comes right under the title, above the fold at 1440×900; on phones it is the first thing in the bottom sheet: the number and h1 are screen-reader only there, the running head names the entry, and the header follows the lesson):
+- **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills.
+- **ReviewDue** (`Journal.tsx`, `.review-due[data-action=review]`): "3 cards to review" while any card in any entry is due; a button opening the review here when this entry has some, else a link (`reviewHref`) to the first entry that does.
 - **Lesson** (`Lesson.tsx`, `section.lesson[data-phase]`):
   - **StepBar** (`nav.step-bar`, `button[data-step=k]`, `aria-current="step"`; Begin and Recap are diamonds, stops dots) and "2 of 5". Always shown, even for a one-stop entry.
   - **Begin** (`.begin`): "The question", the hook (h2), its line, "about 6 min · 3 steps · 2 checks", the Begin button (`data-action=begin`, the one primary action) and, when the learner was further on before, "Continue at step N" (`data-action=resume`).
   - **A stop** (`.narrative`): title, text through `LiveText`, its checks (`Checks.tsx`), then Back / Next (`.step-nav`, `data-action=back|next`; Next is the filled primary action once the stop's question is answered, "Finish" before the recap). The `n` / `p` keys do the same, except in inputs, dialogs, with modifiers or while reviewing. A new step focuses its heading.
-  - **Recap** (`.recap`): an ink stamp (`.stamp`, pressed in; static under reduced motion or `?motion=0`), "What you now know" and the recap lines, "Your surprise" (a wrong answer given fairly sure or certain), "Come back on <weekday> to keep it" (the entry's next due card, else tomorrow), the next entry in reading order with its hook (`a.recap-next[data-entry]`), and "Go through it again".
+  - **Recap** (`.recap`): an ink stamp (`.stamp`, pressed in; static under reduced motion or `?motion=0`), "What you now know" and the recap lines (an entry without recap lines heads it "End of the lesson" instead), "Your surprise" (a wrong answer given fairly sure or certain), "Come back on <weekday> to keep it" (the entry's next due card, else tomorrow), the next entry in reading order with its hook (`a.recap-next[data-entry]`), and "Go through it again".
   - `LiveText.tsx` turns `{part}` / `{part|words}` into live-word buttons (lit with the part, click frames it); hook lines, feedback, reveals, model answers, points and recap lines all go through it.
 - **Checks** (`Checks.tsx`, `aside.check`):
   - **PredictCheck** (`.check.predict`): options (`button[data-option]`, `aria-pressed`); a pick shows "How sure are you?" (`.confidence button[data-conf=0|1|2]`), which locks the answer. Then, in a `role=status` region, the verdict as icon + words (`.verdict.right|.wrong`, never colour alone; "you were sure" for a confident miss), "You said: …", that option's `feedback`, the reveal, and the model flies to `observe`. "Show it on the model" (`data-action=observe`) flies there again. A question answered before opens locked.
   - **ExplainCheck** (`.check.explain`): the prompt, a textarea that lives only in component state, "Show the model answer", the model answer and key points, and "How did yours compare?" (`.grade button[data-grade]`).
 - **StatsLedger.**
 - **PartsList:** found count, reset, alt names.
+- **EntryAbout** (`.about`): the cited `why` block (lead, "Why it matters" points), wonder, habitat.
 - **FieldJournal** (`Journal.tsx`): due cards, review, completion slip, save/load progress.
 - **Sources:** PDB line, a "How do we know?" `Provenance` drawer, related entries.
 
-While reviewing, the ledger shows only the header and `ReviewSession`, and labels are hidden.
+While reviewing, the ledger shows only the header and `ReviewSession` (once the specimen is loaded, since part cards ask about parts present in it), and labels are hidden. The review goes entry by entry: a session asks this entry's due cards, then offers the next entry with cards due (`a.review-onward[data-entry]`, a `reviewHref` link that loads afresh); when none is left, the recap's stamp and when the next card comes back. `state/progress.ts` counts due cards from progress alone (`dueByEntry`, `dueCount`, `nextDueDay`), for the home page too; the session, which has the entry's page, skips a card whose part or question has gone. `entryHref` drops `review`; `reviewHref(id?)` adds it.
 
 Other components:
 - **`Contents.tsx`:** a `<dialog>` listing the codex's units (`section.contents-unit[data-unit]`, h3 "Unit N · title", "n of m ready") and their chapters (`section.contents-group[data-group]`, h4 + one-line summary), with a unit rail (`nav.unit-rail`, `button[data-unit]`; a sticky column on desktop, a sideways-scrolling row of chips ≤ 900 px; hidden while searching); or flat groups by curriculum framework ("Browse by", h3). Groups come from `nav.ts` (`unitGroups`, `chapterGroups`, `curriculumGroups`). Ready entries are responsive cards (`a.entry-card[data-entry]`, titles wrap and hyphenate); locked ones are quiet chips (`li.entry-locked[data-entry]`). The open entry has `aria-current="page"`, its group `.contents-group.here`, its unit `.contents-unit.here` (and `aria-current="location"` in the rail), and each unit, group and card shows "3 of 9 parts found": labelled parts found (`labelledFound`: discoveries with a part card, which only labelled parts get) out of the index's `entries[].counts.parts`. The head (title, search, browse by) is sticky. Search is accent-folded and matches numbers. Opening scrolls to the current entry, or to a chapter (`ContentsHandle.open(id)`).
@@ -125,9 +133,17 @@ Other components:
   - Never put molecule words in catalogs.
   - Quote provenance with `translate="no" lang="en"`.
 
+## Site pages (`app/site/`)
+
+- `site/site.mjs` (the Vite plugin `sitePlugin`) writes `/privacy`, `/licenses`, `/impressum` (English) and `/<lang>/…` for every live language, `sitemap.xml`, `robots.txt` and `licenses.txt` into `dist/`; `npm run dev` serves them from memory. It also writes a 404 page per language (`/404.html`, `/<lang>/404.html`: noindex, the way into the atlas and every ready entry by unit); Cloudflare serves the nearest one with status 404 (`wrangler.jsonc` `not_found_handling: "404-page"`), and so does `vite preview`. Plain HTML with an inline stylesheet and no script (CSP `script-src 'self'`); fonts are the app's own built files.
+- `site/words.mjs` holds their text in every language (`OPERATOR`, `IMPRESSUM`; Claude translates, as for the app). Inline markup: `[label](url)`, `[label](@page)`, `` `code` ``, `{structures}`/`{packages}` counted at build.
+- The app links to them through `codex/LegalLinks.tsx` (home footer, end of the Contents), with the catalog keys `legal.nav`, `legal.privacy`, `legal.licenses`, `legal.impressum`.
+- `state/head.ts` sets the canonical link for the page shown (home or entry, `?entry=&lang=` as in the sitemap); `index.html` has none of its own because it serves every page.
+- Icons and the share card: `npm run icons` (`scripts/build-icons.mjs`), committed PNGs in `public/`.
+
 ## Styles
 
-Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 --sepia --rule --sanguine --ok --serif --sans --hand`. Fonts are self-hosted (@fontsource): EB Garamond, Inter, Caveat. Caveat has no Greek, so it falls back to EB Garamond.
+Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 --sepia --rule --sanguine --ok --serif --sans --hand`, and one type scale `--fs-11 --fs-13 --fs-15 --fs-17 --fs-20 --fs-26 --fs-34 --fs-44` (the ledger and review use it; other components can adopt it). The ledger's running text (why, stop text, questions' feedback and reveals, recap lines) is EB Garamond at `--fs-text` (17.5 px / 1.5); questions are serif at 20; Inter is for controls and labels; Caveat only for labels and short handwritten touches (wonder, "come back on…"). `--sepia` is #775a3d (4.85:1 on `--paper-deep`, AA at 11 px). Tiny controls get 44 px hit areas from a `::after` (step dots, source notes). Fonts are self-hosted (@fontsource): EB Garamond, Inter, Caveat. Caveat has no Greek, so it falls back to EB Garamond.
 
 ## Tests (`app/e2e/`)
 
@@ -141,9 +157,10 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `fidelity.spec.ts` | GPU impostor silhouette vs CPU (IoU ≥ 0.98), whole and with an arbitrary cut; role colours; outlines |
 | `views.spec.ts` | a screenshot per tour stop (to `test-results/shots`), each entry in Illustration (`*-illustration`), cuts (`*-cut`); phone layout with and without the cut (`phone`, `phone-cut`); emulated VR |
 | `i18n.spec.ts` | AST scan for hard-coded text; catalog completeness; pseudo-locale sweep (entries and the home page); label fit (also with the cut slider open, which covers no label, dock or ruler); each language; language control; bilingual on/off; browse by unit; provenance |
-| `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
-| `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); first answer + teacher page; export/import |
-| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry |
+| `lesson.spec.ts` | Begin → steps (n/p) → predict with confidence → feedback → observe (and Reset back to it) → explain (never stored) → recap (`done`, surprise, next hook, weekday); resume; an entry without a hook (and its recap heading); the lesson first (above the fold, first in the phone sheet); 44 px targets for dots and notes; reduced motion; the lesson in `xx`; labels and overflow at 1440/390 in en and de (screenshots `lesson-*`) |
+| `journal.spec.ts` | slips; migration and corrupt backup; an older tab keeps unknown slices and fields; `last`; merging `done`/`last`; review cards (frozen clock); the review across entries (`?review=1`, the count, the hand-off, the stamp); first answer + teacher page; export/import |
+| `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link; the 404 page; the opening in `index.html` |
+| `resilience.spec.ts` | the loading plate (nothing moves when the model arrives); beads before atoms with a percentage; a failed pack or codex with Try again; no WebGL; a lost graphics context |
 | `schema.spec.ts` | the JSON Schema export is fresh |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.

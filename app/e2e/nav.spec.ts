@@ -87,6 +87,31 @@ test("pages turn in place: no reload, the style carries on, back and forward ret
   expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
 });
 
+test("skip links take the keyboard to the lesson, or past the ledger straight to the specimen's controls", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openView(page, `entry=${readingOrder()[0]}`);
+  const [lesson, specimen] = [page.locator(".skip-link[href='#lesson']"), page.locator(".skip-link[href='#specimen']")];
+  await expect(specimen).not.toBeInViewport(); // seen only while focused
+
+  await page.keyboard.press("Tab");
+  await expect(lesson).toBeFocused();
+  await expect(lesson).toBeInViewport();
+  await page.keyboard.press("Tab");
+  await expect(specimen).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".page-right")).toBeFocused();
+  // The next key reaches the specimen's first control, not the ledger's notes and sources.
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".dock"))).toBe(true);
+  expect(new URL(page.url()).hash).not.toContain("specimen"); // the address keeps its view
+
+  await lesson.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("section.lesson")).toBeFocused();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".lesson"))).toBe(true);
+});
+
 test("the breadcrumb names the chapter and the entry, and opens the contents at that chapter", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const index = codexIndex();
@@ -112,12 +137,12 @@ test("the breadcrumb names the chapter and the entry, and opens the contents at 
 
   // Browsing by course first: the chapter crumb goes back to chapters, at this one.
   await page.locator(".contents-open").click();
-  await page.locator(".contents-browse select").selectOption({ index: 1 });
+  await page.locator(".contents-browse [role='radio']").nth(1).click();
   await page.keyboard.press("Escape");
   await crumbs.locator(".crumb-chapter button").click();
   const dialog = page.getByRole("dialog", { name: "Contents" });
   await expect(dialog).toBeVisible();
-  await expect(page.locator(".contents-browse select")).toHaveValue("chapters");
+  await expect(page.locator(".contents-browse [data-by='chapters']")).toHaveAttribute("aria-checked", "true");
   const group = dialog.locator(`.contents-group[data-group='${chapter.id}']`);
   await expect(group).toHaveClass(/here/);
   await expect(group).toBeInViewport();
@@ -144,6 +169,21 @@ test("the unit rail jumps to each unit of the contents", async ({ page }) => {
   // Searching hides the rail, and units with no match.
   await dialog.getByRole("searchbox").fill("zzz");
   await expect(rail).toHaveCount(0);
+});
+
+test("pointing at a contents card turns its specimen round, as on the home page; it rests again after", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const [here, other] = readingOrder();
+  await openView(page, `entry=${here}`);
+  await page.locator(".contents-open").click();
+  const card = page.locator(`dialog.contents .entry-card[data-entry='${other}']`);
+  await card.scrollIntoViewIfNeeded();
+  const rest = await card.locator(".thumb img").getAttribute("src");
+  await card.hover();
+  // The pack's orbit drawings, shown in turn.
+  await expect(card.locator(".thumb img")).toHaveAttribute("src", /^blob:/);
+  await page.mouse.move(2, 2);
+  await expect(card.locator(".thumb img")).toHaveAttribute("src", rest!);
 });
 
 /** No two contents items overlap, and every title stays inside its own item. */

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, type MouseEvent } from "react";
 import { t } from "../i18n";
 import type { CodexStore } from "../state/codex";
 import { entryHref, homeHref } from "../state/params";
@@ -51,20 +51,47 @@ export function TopBar({ store }: { store: CodexStore }) {
   );
 }
 
+/**
+ * Ways past what comes first for the keyboard (the running head; the ledger with its notes and
+ * sources, before the specimen's controls), seen only while they have focus. They move focus
+ * without touching the address, whose hash holds the view.
+ */
+export function SkipLinks({ store }: { store: CodexStore }) {
+  const reviewing = store((s) => s.reviewing);
+  const skip = (e: MouseEvent, to: string) => {
+    e.preventDefault();
+    const target = document.getElementById(to);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest" });
+  };
+  return (
+    <>
+      {!reviewing && (
+        <a className="skip-link" href="#lesson" onClick={(e) => skip(e, "lesson")}>
+          {t("nav.skipLesson")}
+        </a>
+      )}
+      <a className="skip-link" href="#specimen" onClick={(e) => skip(e, "specimen")}>
+        {t("nav.skipSpecimen")}
+      </a>
+    </>
+  );
+}
+
 /** Previous or next entry: a link that keeps the session's flags (language too), or a dim stub at either end. */
 function PageLink({ to, dir }: { to?: IndexEntry; dir: "prev" | "next" }) {
   const icon = dir === "prev" ? <PrevIcon /> : <NextIcon />;
   if (!to) {
     const none = t(dir === "prev" ? "nav.prevNone" : "nav.nextNone");
     return (
-      <a className="pager-link" data-action={dir} aria-disabled="true" aria-label={none} title={none}>
+      <a className="pager-link" data-action={dir} aria-disabled="true" aria-label={none} data-tip={none}>
         {icon}
       </a>
     );
   }
   const name = t(dir === "prev" ? "nav.prev" : "nav.next", { title: `${entryNumber(to.number)} ${to.title}` });
   return (
-    <a className="pager-link" data-action={dir} data-entry={to.id} href={entryHref(to.id)} rel={dir} aria-label={name} title={name}>
+    <a className="pager-link" data-action={dir} data-entry={to.id} href={entryHref(to.id)} rel={dir} aria-label={name} data-tip={name}>
       {icon}
     </a>
   );

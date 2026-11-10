@@ -142,11 +142,11 @@ test("a selected part can be let go, so the whole model is in full colour again"
 test("studies, Reset and the shareable hash", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await expect(page.locator(".reset")).toHaveCount(0);
-  await page.locator(".study[data-view='orbit-3']").click();
-  await expect.poll(() => storeState(page, "s.view")).toBe("orbit-3");
+  await page.locator(".study[data-view='orbit-6']").click();
+  await expect.poll(() => storeState(page, "s.view")).toBe("orbit-6");
   const dir = (await page.evaluate(() => (window as any).__atlas.view.direction)) as number[];
-  expect((Math.atan2(dir[0], dir[2]) * 180) / Math.PI).toBeCloseTo(135, 0);
-  await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=orbit-3");
+  expect((Math.atan2(dir[0], dir[2]) * 180) / Math.PI).toBeCloseTo(-90, 0); // 270°
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=orbit-6");
   await expect(page.locator(".reset")).toBeVisible();
   await page.locator(".reset").click();
   await expect.poll(() => page.evaluate(() => location.hash)).toContain("view=side");
@@ -160,7 +160,8 @@ test("studies, Reset and the shareable hash", async ({ page }) => {
   expect(cam.az).toBeCloseTo(30, 0);
   expect(cam.el).toBeCloseTo(10, 0);
   expect(cam.dist).toBeCloseTo(600, -1);
-  await expect(page.locator(".seg [aria-checked='true']", { hasText: "E. coli" })).toBeVisible();
+  // The organism is chosen in the dock, as a row of options or (short of room) in its menu.
+  await expect(page.locator(".dock [role='radio'][aria-checked='true']", { hasText: "E. coli" })).toBeAttached();
 });
 
 test("the cut: perpendicular to the view, picked on its face, re-aimed by a turn, kept in the link", async ({ page }) => {
@@ -234,7 +235,8 @@ test("the cut: perpendicular to the view, picked on its face, re-aimed by a turn
 
 test("drawing style: Shaded or Illustration, kept in the link", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
-  await expect(page.getByRole("radiogroup", { name: "Organism" })).toBeVisible();
+  // The organisms: a row of options, or (short of room) a menu named for them.
+  await expect(page.getByRole("radiogroup", { name: "Organism" }).or(page.getByRole("button", { name: /^Organism: / }))).toBeVisible();
   const style = page.getByRole("radiogroup", { name: "Style" });
   await expect(style.getByRole("radio", { name: "Shaded" })).toHaveAttribute("aria-checked", "true");
   const { canvas } = await labelGeometry(page);

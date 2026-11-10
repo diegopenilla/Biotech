@@ -79,7 +79,7 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   await page.locator(".step-bar button[data-step='1']").click();
   await page.locator(".study").nth(2).click();
   await page.locator(".dock [data-action='key']").click();
-  await page.locator(".dock [role='radio']").last().click(); // detail level / organism
+  await page.locator(".dock [role='radio']:visible").last().click(); // detail level / organism (one in view; the organisms may sit in a closed menu)
   await page.locator(".contents-open").click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -135,4 +135,85 @@ test("VR mode contacts no other origin", async ({ page }) => {
   expect(offsite, "requests to other origins").toEqual([]);
   expect(violations, "Content-Security-Policy violations").toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("the privacy, licence and Impressum pages load nothing from elsewhere, in every language, and the app links to them", async ({ page, context, request }) => {
+  const { offsite, violations } = watch(page);
+  const langs = ["en", "es", "pt-BR", "fr", "de"];
+  const path = (lang: string, p: string) => (lang === "en" ? `/${p}` : `/${lang}/${p}`);
+  for (const lang of langs) {
+    for (const p of ["privacy", "licenses", "impressum"]) {
+      const res = await page.goto(path(lang, p));
+      expect(res?.status(), path(lang, p)).toBe(200);
+      expect(res?.headers()["content-security-policy"], path(lang, p)).toContain("default-src 'self'");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toBeVisible();
+      // The page names itself and each of its languages; the Impressum alone asks not to be indexed.
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://zoomarium.com${path(lang, p)}`);
+      await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(p === "impressum" ? 1 : 0);
+      expect(await page.locator("script").count(), "no script on a static page").toBe(0);
+    }
+  }
+  // The privacy notice names the one thing the app stores.
+  await page.goto("/privacy");
+  await expect(page.locator("main")).toContainText("codex:v2");
+  await expect(page.locator("main")).toContainText("?persist=0");
+  expect((await request.get("/licenses.txt")).ok()).toBe(true);
+
+  // The home page's footer and the contents link to the pages in the page's language.
+  await page.goto("/?persist=0&lang=de");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator(".home-legal a")).toHaveCount(3);
+  await page.locator(".home-legal a[data-page='privacy']").click();
+  await page.waitForURL("**/de/privacy");
+  await expect(page.locator("h1")).toHaveText("Datenschutz");
+
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+  expect(await storageKeys(page)).toEqual([]);
+});
+
+test("search engines get a sitemap of real pages and a canonical address for each page the app shows", async ({ page, request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://zoomarium.com/sitemap.xml");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<loc>https://zoomarium.com/?entry=atp-synthase&amp;lang=fr</loc>");
+  expect(sitemap).not.toContain("impressum");
+  // index.html serves every page, so the app names the one it shows.
+  await page.goto("/?persist=0&entry=atp-synthase&lang=fr&view=side");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/?entry=atp-synthase&lang=fr");
+  await page.goto("/?persist=0");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/");
+});
+
+test("an unknown address gets a real 404 page in its language, leading to the atlas and every entry", async ({ page }) => {
+  const { offsite, violations } = watch(page);
+  for (const [path, lang, home] of [
+    ["/lysozyme", "en", "/"],
+    ["/de/nirgendwo", "de", "/?lang=de"],
+  ]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+    expect(res?.headers()["content-security-policy"], path).toContain("default-src 'self'");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    expect(await page.locator("script").count(), "no script on a static page").toBe(0);
+    await expect(page.locator(`a.open[href="${home}"]`)).toBeVisible();
+    expect(await page.locator(".entries a").count()).toBeGreaterThan(40);
+  }
+  await page.locator(".entries a").first().click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+});
+
+test("before any script has run, the page shows paper, the top bar and the mark, and says when JavaScript is off", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const root = html.slice(html.indexOf('<div id="root">'));
+  expect(root).toContain('class="boot"');
+  expect(root).toMatch(/<noscript>[\s\S]*JavaScript[\s\S]*<\/noscript>/);
 });

@@ -34,7 +34,7 @@ export function Lesson({ store }: { store: CodexStore }) {
     heading.current?.focus();
   }, [current]);
   return (
-    <section className="lesson" data-phase={phase} aria-label={t("lesson.nav")}>
+    <section id="lesson" className="lesson" data-phase={phase} aria-label={t("lesson.nav")} tabIndex={-1}>
       <StepBar store={store} />
       {phase === "begin" ? (
         <BeginCard store={store} heading={heading} />
@@ -214,17 +214,19 @@ function Recap({ store, heading }: { store: CodexStore } & HeadingRef) {
   const goToStep = store((s) => s.goToStep);
   const { next } = useMemo(() => neighbours(index, entry.id), [index, entry.id]);
   const surprised = surprise(entry, progress);
+  // "What you now know" heads the recap lines; a page without any just ends its lesson.
+  const lines = entry.recap?.length ? entry.recap : null;
   return (
     <div className="recap">
       <div className="recap-head">
         <h2 ref={heading} tabIndex={-1}>
-          {t("recap.title")}
+          {t(lines ? "recap.title" : "recap.end")}
         </h2>
-        <Stamp number={entry.number} />
+        <Stamp label={t("recap.stampLabel", { number: entryNumber(entry.number) })} />
       </div>
-      {entry.recap && (
+      {lines && (
         <ul className="recap-lines">
-          {entry.recap.map((line, i) => (
+          {lines.map((line, i) => (
             <li key={i}>
               <LiveText store={store} text={line} />
             </li>
@@ -261,9 +263,9 @@ function Recap({ store, heading }: { store: CodexStore } & HeadingRef) {
 }
 
 /** An ink stamp pressed onto the page; it simply appears, without the press, under reduced motion. */
-function Stamp({ number }: { number: number }) {
+export function Stamp({ label }: { label: string }) {
   return (
-    <div className={`stamp${params.motion ? "" : " still"}`} role="img" aria-label={t("recap.stampLabel", { number: entryNumber(number) })}>
+    <div className={`stamp${params.motion ? "" : " still"}`} role="img" aria-label={label}>
       <svg viewBox="0 0 100 100" aria-hidden focusable={false}>
         <circle cx="50" cy="50" r="45" />
         <circle cx="50" cy="50" r="38" className="inner" />

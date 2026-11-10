@@ -6,29 +6,35 @@ import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { entryNumber } from "./Contents";
-import { FieldJournal, ReviewSession } from "./Journal";
+import { FieldJournal, ReviewDue, ReviewSession } from "./Journal";
 import { Lesson } from "./Lesson";
 import { LiveText } from "./LiveText";
 import { jumpTo, pageNotes, sourceHref, splitCitation, STRUCTURE_NOTE, type PageNotes } from "./sources";
 
-/** Left page of the spread: identity, the lesson (its steps, text with live words and checks), stats, parts, sources. */
+/**
+ * Left page of the spread: the title and the job in a line, then the lesson (its steps, text
+ * with live words and checks) at once; why it matters, stats, parts and sources follow.
+ */
 export function Ledger({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const reviewing = store((s) => s.reviewing);
   const notes = useMemo(() => pageNotes(entry), [entry]);
   if (reviewing) {
     // Reviewing hides every part name on the page: the question is which part is lit up.
+    // The session waits for the specimen: its part cards ask about parts present in it.
     return (
-      <div className="ledger">
-        <EntryHeader store={store} notes={notes} reviewing />
-        <ReviewSession store={store} molecule={molecule} />
+      <div className="ledger reviewing">
+        <EntryHeader store={store} />
+        {molecule && <ReviewSession store={store} molecule={molecule} />}
       </div>
     );
   }
   return (
     <div className="ledger">
-      <EntryHeader store={store} notes={notes} />
+      <EntryHeader store={store} />
+      <ReviewDue store={store} molecule={molecule} />
       <Lesson store={store} />
+      <EntryAbout store={store} notes={notes} />
       <StatsLedger entry={entry} molecule={molecule} notes={notes} />
       <PartsList store={store} molecule={molecule} />
       <FieldJournal store={store} molecule={molecule} />
@@ -70,10 +76,8 @@ function statementsOf(entry: Entry, facts: readonly string[]): string {
   return facts.map((f) => entry.facts[f]?.statement).filter(Boolean).join(" ");
 }
 
-function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: PageNotes; reviewing?: boolean }) {
+function EntryHeader({ store }: { store: CodexStore }) {
   const entry = store((s) => s.entry);
-  const wonder = entry.wonder;
-  const why = entry.why;
   return (
     <header className="entry-header">
       <div className="entry-number">{entryNumber(entry.number)}</div>
@@ -82,15 +86,25 @@ function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: Pa
           {t("entry.reviewBadge")}
         </p>
       )}
-      <h1>{entry.title}</h1>
+      <h1 tabIndex={-1}>{entry.title}</h1>
       {entry.subtitle && <p className="subtitle">{entry.subtitle}</p>}
       <ul className="types" aria-label={t("entry.types")}>
         {entry.types.map((t) => (
           <li key={t.id}>{t.label}</li>
         ))}
       </ul>
-      {/* Reviewing hides part names, and the why block's live words would give them away. */}
-      {why && !reviewing && (
+    </header>
+  );
+}
+
+/** What the molecule does for a living thing (the cited why block), its wonder and where it lives. */
+function EntryAbout({ store, notes }: { store: CodexStore; notes: PageNotes }) {
+  const entry = store((s) => s.entry);
+  const { why, wonder, habitat } = entry;
+  if (!why && !wonder && !habitat) return null;
+  return (
+    <div className="about">
+      {why && (
         <div className="why">
           <p className="why-lead">
             <LiveText store={store} text={why.lead.text} />
@@ -117,12 +131,12 @@ function EntryHeader({ store, notes, reviewing }: { store: CodexStore; notes: Pa
           <Notes ns={notes.numbers([wonder.fact])} site="wonder" title={statementsOf(entry, [wonder.fact])} />
         </p>
       )}
-      {entry.habitat && (
+      {habitat && (
         <p className="habitat">
-          <span>{t("entry.habitat")}</span> {entry.habitat}
+          <span>{t("entry.habitat")}</span> {habitat}
         </p>
       )}
-    </header>
+    </div>
   );
 }
 

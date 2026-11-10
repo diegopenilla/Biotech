@@ -2,6 +2,7 @@ import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import { parse } from "yaml";
+import { SITE, sitePlugin } from "./site/site.mjs";
 
 /** The `/*` block of public/_headers (Cloudflare Pages' format), so `vite preview` serves what production does. */
 function siteHeaders(): Record<string, string> {
@@ -30,12 +31,16 @@ function compiledLocales() {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  // sitePlugin: the privacy, licence and Impressum pages, sitemap.xml, robots.txt and licenses.txt (site/site.mjs).
+  plugins: [react(), sitePlugin()],
   define: {
-    // The deploy's commit (Cloudflare Workers Builds or Pages), else the build time.
+    // The deploy's commit (GitHub Actions, or Cloudflare's own builds), else the build time.
     __BUILD_ID__: JSON.stringify(
-      (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA)?.slice(0, 12) ?? Date.now().toString(36),
+      (process.env.GITHUB_SHA ?? process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA)?.slice(0, 12) ??
+        Date.now().toString(36),
     ),
+    // The production address, for the canonical link the app sets on each page.
+    __SITE__: JSON.stringify(SITE),
     __LOCALES__: JSON.stringify(compiledLocales()),
   },
   // The XR emulator (iwer devui/sem) and drei's stats-gl pin older three versions; force one copy.

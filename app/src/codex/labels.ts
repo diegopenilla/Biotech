@@ -5,11 +5,30 @@
  * Labels sit in two margin columns. Each label goes to the side its anchor is on,
  * is stacked by anchor height with a minimum gap, and crossing leaders on a side
  * are untangled by swapping slots (each swap shortens the total ink, so it ends).
+ * On narrow canvases they all share the left column when they fit there (labelSides).
  */
 
 /** Width reserved for each margin column of labels (px), shared by layout and camera framing. */
 export function labelColumn(width: number): number {
   return width < 560 ? 112 : 176;
+}
+
+/** Space kept free above and below the stacks of labels, px. */
+export const LABEL_MARGIN = 56;
+/** Room one label may need in a stack, px: a name wrapped onto two lines, at the narrow size. */
+const ONE_SIDE_PITCH = 32;
+
+/** Margins that hold labels: both, or (phones) only the left one. */
+export type LabelSides = "both" | "left";
+
+/**
+ * Narrow canvases (phones) put every label in the left margin when they all fit there, so the
+ * framing keeps only that column clear and the model gets the other column's width.
+ * `count` is how many labels the model can have; shared by layout and camera framing.
+ */
+export function labelSides(width: number, height: number, count: number): LabelSides {
+  if (width >= 560) return "both";
+  return count * ONE_SIDE_PITCH <= height - 2 * LABEL_MARGIN ? "left" : "both";
 }
 
 export interface LabelInput {
@@ -113,6 +132,7 @@ export interface LayoutOptions {
   column: number; // px from each edge to the leader end
   gap: number; // min vertical distance between labels
   margin: number; // top/bottom margin
+  sides?: LabelSides; // "left": all in the left column, if they fit there
 }
 
 function segmentsCross(a: PlacedLabel, b: PlacedLabel): boolean {
@@ -148,10 +168,21 @@ function stack(labels: PlacedLabel[], o: LayoutOptions, target: (l: PlacedLabel)
   }
 }
 
+/** Whether these labels, stacked in one column, fit between the margins. */
+function fitsOneColumn(inputs: LabelInput[], o: LayoutOptions): boolean {
+  const sorted = [...inputs].sort((a, b) => a.ay - b.ay) as PlacedLabel[];
+  const half = (l: PlacedLabel) => Math.max(0, (heightOf(l, o.gap) - o.gap) / 2);
+  let need = sorted.length ? half(sorted[0]) + half(sorted[sorted.length - 1]) : 0;
+  for (let i = 1; i < sorted.length; i++) need += spacing(sorted[i - 1], sorted[i], o.gap);
+  return need <= o.height - 2 * o.margin;
+}
+
 export function layoutLabels(inputs: LabelInput[], o: LayoutOptions): PlacedLabel[] {
   const sides: Record<"left" | "right", PlacedLabel[]> = { left: [], right: [] };
+  // One column when asked and there is room (wrapped names may need more than was guessed).
+  const oneSide = o.sides === "left" && fitsOneColumn(inputs, o);
   for (const l of inputs) {
-    const side = l.ax < o.width / 2 ? "left" : "right";
+    const side = oneSide || l.ax < o.width / 2 ? "left" : "right";
     sides[side].push({ ...l, side, x: side === "left" ? o.column : o.width - o.column, y: l.ay });
   }
   for (const group of Object.values(sides)) {

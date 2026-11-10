@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Boot } from "./codex/Boot";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
 import { Home } from "./codex/Home";
+import { entriesDue } from "./codex/Journal";
 import { neighbours } from "./codex/nav";
 import { turnDirection, turnPage } from "./codex/pageTurn";
 import { TeacherSlips } from "./codex/TeacherSlips";
@@ -10,6 +12,7 @@ import { loadEntry, loadIndex } from "./content/load";
 import { currentLang, initI18n, t } from "./i18n";
 import { negotiate } from "./i18n/negotiate";
 import { createCodexStore, type CodexStore, type Look } from "./state/codex";
+import { setCanonical } from "./state/head";
 import { entryHref, homeHref, params, readParams, type Params } from "./state/params";
 import { readProgress } from "./state/progress";
 import { parseHash, syncHash, type HashState } from "./state/urlHash";
@@ -77,10 +80,14 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   // The bare address is the home page (the bare specimen and the journal review still open an entry).
   if (!found && params.ui && !params.review) {
     document.title = t("home.title");
+    setCanonical(null);
     return { index };
   }
-  const entry = await loadEntry(found ?? available[0], lang);
+  // The review with no entry asked for starts at the first entry with cards due.
+  const due = !found && params.review ? entriesDue(index, readProgress(params.persist))[0]?.entry.id : undefined;
+  const entry = await loadEntry(found ?? due ?? available[0], lang);
   document.title = t("app.title", { title: entry.title });
+  setCanonical(entry.id);
   return { index, store: openStore(index, entry, hash, params) };
 }
 
@@ -105,6 +112,13 @@ function fetchPage(index: CodexIndex, id: string, second: string | undefined) {
   }
   return page;
 }
+
+/**
+ * After a turn, focus goes to the new page's title (as a new step's heading takes it in the
+ * lesson), so the keyboard and a screen reader start at the top of the page just opened.
+ * The page is not scrolled to it: it opens at its top anyway.
+ */
+const focusTitle = () => document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
 
 /**
  * Links to other entries (previous/next, Contents, related entries, the home page's specimens),
@@ -140,11 +154,12 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
           if (push !== null) history.pushState(null, "", push);
           flushSync(() => show(next));
           document.title = t("app.title", { title: entry.title });
+          setCanonical(entry.id);
           // Paging with the keyboard keeps focus on the pager.
           if (pager) {
             const again = document.querySelector<HTMLElement>(`.pager-link[data-action="${pager}"][href]`);
             (again ?? document.querySelector<HTMLElement>(".pager-link[href]"))?.focus();
-          }
+          } else focusTitle();
         });
       } catch {
         if (push !== null) window.location.assign(push);
@@ -158,6 +173,8 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
         if (push !== null) history.pushState(null, "", push);
         flushSync(() => show(null));
         document.title = t("home.title");
+        setCanonical(null);
+        focusTitle();
       });
     };
 
@@ -236,10 +253,18 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
 
 export function App() {
   const [state, setState] = useState<{ store?: CodexStore; index?: CodexIndex; error?: string }>({});
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     boot()
       .then((booted) => setState(booted))
-      .catch((e: unknown) => setState({ error: String(e) }));
+      .catch((e: unknown) => {
+        console.warn(e); // the page says it calmly; the details are for whoever opens the console
+        setState({ error: String(e) });
+      });
+  }, [attempt]);
+  const retry = useCallback(() => {
+    setState({});
+    setAttempt((a) => a + 1);
   }, []);
   const store = state.store;
   useEffect(() => {
@@ -248,10 +273,10 @@ export function App() {
   }, [store]);
   const show = useCallback((next: CodexStore | null) => setState((s) => ({ index: s.index, store: next ?? undefined })), []);
   useEntryTurns(state.index, store, show);
-  if (state.error) return <div className="error">{t("app.error", { error: state.error })}</div>;
+  if (state.error) return <Boot retry={retry} />;
   if (state.index && params.teacher) return <TeacherSlips index={state.index} />;
   if (state.index && !store) return <Home index={state.index} />;
-  if (!store) return <div className="loading">{t("app.loading")}</div>;
+  if (!store) return <Boot />;
   // Keyed by entry: another entry is a fresh page (its own specimen, scroll and sheet).
   const id = store.getState().entry.id;
   return params.ui ? <CodexPage key={id} store={store} /> : <BareSpecimen store={store} />;

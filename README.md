@@ -113,6 +113,20 @@ The free app is for every age, including children under 13, so it is private by 
 
 `app/public/_headers` enforces this in production with a Content-Security-Policy, and `e2e/privacy.spec.ts` checks it against the production build (`vite preview` serves the same headers).
 
+## Site pages, icons and search
+
+The build writes the site around the app from one source, `app/site/` (`sitePlugin` in `vite.config.ts`; served from memory by `npm run dev`):
+
+| | |
+|---|---|
+| Legal pages | `/privacy`, `/licenses` and `/impressum` in English, and the same under `/es/`, `/pt-BR/`, `/fr/`, `/de/` (the locale id as the app spells it everywhere: `?lang=pt-BR`, `public/codex/pt-BR/`, `hreflang`). Plain HTML, no script, the app's paper, ink and fonts. The text is `app/site/words.mjs` (`OPERATOR`, `IMPRESSUM`, every language); the link names are the catalog keys `legal.*`. The home page's footer and the Contents link to them. |
+| Privacy notice | Must stay true: it names `codex:v2` (and the `codex:v2:corrupt` backup), `?persist=0`, no cookies or third parties, no referrer, and Cloudflare's hosting logs. A new storage key, cookie or third party goes into `words.mjs` (all five languages) and `_headers` before it ships. |
+| Impressum | § 18 MStV: Diego Penilla, Stephanstraße 14, 10559 Berlin; `hello@zoomarium.com`. `noindex` and kept out of the sitemap, as the address is a home address. |
+| Licences | `/licenses` credits the PDB (CC0), the cited sources, the fonts (OFL), the VR models (MIT) and the software; `/licenses.txt` carries every runtime package's licence text (from `package-lock.json`) and the list of PDB structures (from the packs' `meta.json`). |
+| Head and icons | `index.html`: description, theme colour, icons, `manifest.webmanifest`, Open Graph and Twitter cards naming `https://zoomarium.com/og.png`. No static canonical: the app sets it for the page it shows (`src/state/head.ts`, the same address as the sitemap). `npm run icons` renders `icon-192/512`, `icon-maskable-512`, `apple-touch-icon` and the 1200×630 share card `og.png` from `public/favicon.svg` and the ready specimens (Playwright's Chromium; the PNGs are committed). |
+| Search | `robots.txt` and `sitemap.xml`: the home page, every ready entry as the app addresses it (`/?entry=<id>&lang=<lang>`, English without `lang`) with its alternates in every language, and the privacy and licence pages. |
+| Checks | `npm run build` ends with `scripts/check-site.mjs`: the head tags, icon sizes, every page in every language, no inline scripts, every sitemap URL a real page or ready entry, no Impressum in the sitemap. `e2e/privacy.spec.ts` loads every page on the production build. |
+
 ## Production
 
 | | |
@@ -133,4 +147,5 @@ Workflow: build locally → pull request (its preview link) → review → merge
 - **Structures:** RCSB PDB, CC0 1.0. Each pack's `meta.json` records the PDB ID, method, resolution, DOI, revision date and SHA-256 of the source file.
 - **Fact sheet values:** cited in `content/facts/`.
 - **Fonts:** EB Garamond, Inter and Caveat, self-hosted via `@fontsource` (OFL).
+- **Software:** every runtime package's licence text is written to `/licenses.txt` at build time; the credits page is `/licenses`.
 - **XR controller and hand models:** a self-hosted subset of `@webxr-input-profiles/assets` (MIT).

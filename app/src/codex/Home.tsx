@@ -1,19 +1,22 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { asset, loadMeta } from "../content/load";
 import type { CodexIndex } from "../content/schema";
 import { t } from "../i18n";
-import { entryHref, params } from "../state/params";
-import { commitProgress, readProgress } from "../state/progress";
+import { entryHref, params, reviewHref } from "../state/params";
+import { commitProgress, dueByEntry, readProgress, type Progress } from "../state/progress";
 import { entryNumber } from "./Contents";
 import { cloudLayout, shelfLayout, type Layout, type Specimen } from "./homeLayout";
 import { MarkIcon, NextIcon } from "./icons";
+import { loadInk, reducedMotion, turnRound, type Ink } from "./inks";
 import { LanguageControl } from "./LanguageMenu";
+import { LegalLinks } from "./LegalLinks";
 import { chapterOf, readingOrder, unitGroups, type IndexEntry } from "./nav";
 
 /**
  * The home page, at the bare address: what the atlas is, a way in (where the learner left
- * off, or the first page), and the cabinet: every specimen ready to open, drawn to one true
- * scale. Each specimen is a link to its page; pointing at one turns it round and names it.
+ * off, or the first page with a lesson's opening question), the review cards due, and the
+ * cabinet: every specimen ready to open, drawn to one true scale. Each specimen is a link to
+ * its page; pointing at one turns it round and names it (on a touch screen the first tap
+ * names it and the second opens it). The ones already opened carry a small mark.
  */
 export function Home({ index }: { index: CodexIndex }) {
   const [progress, setProgress] = useState(() => readProgress(params.persist));
@@ -26,7 +29,21 @@ export function Home({ index }: { index: CodexIndex }) {
     );
   const ready = useMemo(() => readingOrder(index).filter((e) => e.status === "available"), [index]);
   const last = ready.find((e) => e.id === progress.last?.entry);
-  const start = last ?? ready[0];
+  // Nothing read yet: the first page that opens with a question (a hook), else the first page.
+  const start = last ?? ready.find((e) => e.hook) ?? ready[0];
+  // Review cards due today, and the page with the most of them to start the review on.
+  const due = dueByEntry(progress);
+  const dueHere = ready.filter((e) => due.has(e.id));
+  const dueCount = dueHere.reduce((n, e) => n + due.get(e.id)!, 0);
+  const review = [...dueHere].sort((a, b) => due.get(b.id)! - due.get(a.id)!)[0];
+  const phone = useNarrow();
+  const steps = (
+    <ol className="home-steps" aria-label={t("home.steps")}>
+      <li>{t("home.step1")}</li>
+      <li>{t("home.step2")}</li>
+      <li>{t("home.step3")}</li>
+    </ol>
+  );
 
   return (
     <div className="home">
@@ -42,7 +59,7 @@ export function Home({ index }: { index: CodexIndex }) {
       <main className="home-main">
         <section className="home-copy">
           <p className="home-eyebrow">{t("home.eyebrow")}</p>
-          <h1 className="home-headline">{t("home.headline")}</h1>
+          <h1 className="home-headline" tabIndex={-1}>{t("home.headline")}</h1>
           <p className="home-lede">{t("home.lede")}</p>
           {start && (
             <p className="home-way-in">
@@ -53,54 +70,24 @@ export function Home({ index }: { index: CodexIndex }) {
               <span className="home-or">{t("home.orPick")}</span>
             </p>
           )}
-          <ol className="home-steps" aria-label={t("home.steps")}>
-            <li>{t("home.step1")}</li>
-            <li>{t("home.step2")}</li>
-            <li>{t("home.step3")}</li>
-          </ol>
+          {review && (
+            <p className="home-due">
+              <a className="home-review" href={reviewHref(review.id)} data-action="review">
+                {t("home.due", { n: dueCount })}
+                <NextIcon />
+              </a>
+            </p>
+          )}
+          {/* On phones the steps follow the cabinet, so the cabinet starts in the first screen. */}
+          {!phone && steps}
         </section>
-        <Cabinet index={index} entries={ready} />
+        <Cabinet index={index} entries={ready} progress={progress} after={phone ? steps : null} />
       </main>
+      <footer className="home-foot">
+        <LegalLinks className="home-legal" />
+      </footer>
     </div>
   );
-}
-
-/** One ink drawing, ready to show: an object URL and its size in ångström (its viewBox). */
-interface Ink {
-  url: string;
-  w: number;
-  h: number;
-}
-
-const inks = new Map<string, Promise<Ink>>();
-
-function loadInk(path: string): Promise<Ink> {
-  let ink = inks.get(path);
-  if (!ink) {
-    ink = fetch(asset(path))
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${path}: HTTP ${r.status}`))))
-      .then((svg) => {
-        const box = /viewBox="([^"]+)"/.exec(svg)?.[1].split(/[\s,]+/).map(Number) ?? [];
-        if (box.length !== 4 || !(box[2] > 0 && box[3] > 0)) throw new Error(`${path}: no viewBox`);
-        return { url: URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), w: box[2], h: box[3] };
-      });
-    ink.catch(() => inks.delete(path));
-    inks.set(path, ink);
-  }
-  return ink;
-}
-
-/** The drawings of a specimen turning round (its pack's orbit views), loaded on first use. */
-const orbits = new Map<string, Promise<Ink[]>>();
-
-function loadOrbit(pack: string): Promise<Ink[]> {
-  let frames = orbits.get(pack);
-  if (!frames) {
-    frames = loadMeta(pack).then((meta) => Promise.all(meta.orbit.map((o) => loadInk(pack + o.ink))));
-    frames.catch(() => orbits.delete(pack));
-    orbits.set(pack, frames);
-  }
-  return frames;
 }
 
 /** Slide a specimen's name sideways, if need be, so all of it stays on screen (long names, narrow phones). */
@@ -121,15 +108,41 @@ function fitTag(spec: HTMLElement) {
 
 type Arrangement = "cloud" | "shelves";
 const ARRANGEMENTS: Arrangement[] = ["cloud", "shelves"];
-const FRAME_MS = 130;
 const SPOTLIGHT_MS = 3400;
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const narrow = () => window.matchMedia("(max-width: 900px)").matches;
+const NARROW = "(max-width: 900px)";
+const narrow = () => window.matchMedia(NARROW).matches;
 
-function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] }) {
+/** Whether the page is laid out for a phone (one column), kept up to date. */
+function useNarrow() {
+  const [phone, setPhone] = useState(narrow);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const change = () => setPhone(mq.matches);
+    mq.addEventListener("change", change);
+    return () => mq.removeEventListener("change", change);
+  }, []);
+  return phone;
+}
+
+/** What the learner has done with a specimen: opened its page, or finished its lesson. */
+function markOf(progress: Progress, id: string): "seen" | "done" | null {
+  if (progress.done[id] !== undefined) return "done";
+  return progress.visited[id]?.length || progress.discovered[id]?.length ? "seen" : null;
+}
+
+function Cabinet({ index, entries, progress, after }: {
+  index: CodexIndex;
+  entries: IndexEntry[];
+  progress: Progress;
+  /** Shown under the cabinet and its scale. */
+  after?: React.ReactNode;
+}) {
   const field = useRef<HTMLDivElement>(null);
   const [arrange, setArrange] = useState<Arrangement>("cloud");
+  // On a touch screen the first tap names a specimen and the second opens it.
+  const [named, setNamed] = useState<string | null>(null);
+  const pointer = useRef("");
   const [size, setSize] = useState<{ w: number; h: number; phone: boolean } | null>(null);
   const [drawn, setDrawn] = useState<Map<string, Ink> | null>(null);
 
@@ -214,38 +227,17 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
     if (!e.pack || !layout || reducedMotion()) return;
     const scale = layout.scale;
     const rest = drawn?.get(e.id);
-    let timer = 0;
-    let stopped = false;
-    const show = (ink: Ink | undefined) => {
+    const show = (ink: Ink | null) => {
       const img = imgs.current.get(e.id);
-      if (!img || !ink) return;
-      img.src = ink.url;
+      const now = ink ?? rest;
+      if (!img || !now) return;
+      img.src = now.url;
       // At rest the drawing fills its place (codex.css); a turning view has its own size.
-      img.style.width = ink === rest ? "" : `${ink.w * scale}px`;
-      img.style.height = ink === rest ? "" : `${ink.h * scale}px`;
-    };
-    const stop = () => {
-      stopped = true;
-      window.clearInterval(timer);
-      show(rest);
+      img.style.width = ink ? `${ink.w * scale}px` : "";
+      img.style.height = ink ? `${ink.h * scale}px` : "";
     };
     stopSpin(e.id);
-    spins.current.set(e.id, stop);
-    loadOrbit(e.pack).then(
-      (frames) => {
-        if (stopped || !frames.length) return;
-        let frame = 0;
-        let left = turns * frames.length;
-        timer = window.setInterval(() => {
-          show(frames[++frame % frames.length]);
-          if (--left <= 0) {
-            stop();
-            done?.();
-          }
-        }, FRAME_MS);
-      },
-      () => undefined, // no orbit drawings: the specimen stays still
-    );
+    spins.current.set(e.id, turnRound(e.pack, turns, show, done));
   };
   // A new arrangement or scale: every specimen back at rest.
   useEffect(() => () => [...spins.current.keys()].forEach(stopSpin), [layout]);
@@ -257,7 +249,7 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
     let fade = 0;
     const timer = window.setInterval(() => {
       const el = field.current;
-      if (!el || document.hidden || el.querySelector(".cab-spec:hover, .cab-spec:focus-visible")) return;
+      if (!el || document.hidden || el.querySelector(".cab-spec:hover, .cab-spec:focus-visible, .cab-spec.named")) return;
       const all = el.querySelectorAll<HTMLElement>(".cab-spec");
       const pick = all[Math.floor(Math.random() * all.length)];
       const e = entries.find((x) => x.id === pick?.dataset.entry);
@@ -275,6 +267,18 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
       lit?.classList.remove("lit");
     };
   }, [layout, entries]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A tap anywhere but the specimen just named puts its name away.
+  useEffect(() => {
+    if (!named) return;
+    const away = (e: PointerEvent) => {
+      if ((e.target as Element | null)?.closest?.(".cab-spec")?.getAttribute("data-entry") === named) return;
+      stopSpin(named);
+      setNamed(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [named]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The specimens drift a little against the pointer, the small ones more, as if nearer.
   const drift = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -315,7 +319,11 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
           arrange === "shelves" &&
           layout.shelves.map((s, i) => (
             <div key={i} className="cab-shelf" style={{ top: s.y }}>
-              {s.unit && <span className="cab-unit">{unitTitle.get(s.unit)}</span>}
+              {s.unit && s.label !== undefined && (
+                <span className="cab-unit" style={{ top: s.label - s.y }}>
+                  {unitTitle.get(s.unit)}
+                </span>
+              )}
             </div>
           ))}
         {layout &&
@@ -328,13 +336,15 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
             const chapter = chapterOf(index, e.id);
             const name = `${entryNumber(e.number)} ${e.title}`;
             const n = rank.get(e.id) ?? 0;
+            const mark = markOf(progress, e.id);
             return (
               <a
                 key={e.id}
-                className="cab-spec"
+                className={`cab-spec${named === e.id ? " named" : ""}`}
                 href={entryHref(e.id)}
                 data-entry={e.id}
-                aria-label={name}
+                data-mark={mark ?? undefined}
+                aria-label={mark ? t(mark === "done" ? "home.specDone" : "home.specSeen", { name }) : name}
                 style={
                   {
                     left: at.x - w / 2,
@@ -346,11 +356,24 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
                     "--bob": `${(-((n * 0.618) % 1) * 7).toFixed(2)}s`,
                   } as React.CSSProperties
                 }
+                onPointerDown={(ev) => void (pointer.current = ev.pointerType)}
+                onPointerCancel={() => void (pointer.current = "")}
                 onPointerEnter={(ev) => {
+                  if (ev.pointerType === "touch") return; // a tap names it instead (onClick)
                   fitTag(ev.currentTarget);
                   spin(e, Infinity);
                 }}
-                onPointerLeave={() => stopSpin(e.id)}
+                onPointerLeave={(ev) => ev.pointerType !== "touch" && stopSpin(e.id)}
+                onClick={(ev) => {
+                  const touch = pointer.current === "touch";
+                  pointer.current = "";
+                  if (!touch || named === e.id) return; // opens the page (App.tsx turns to it)
+                  ev.preventDefault();
+                  if (named) stopSpin(named);
+                  setNamed(e.id);
+                  fitTag(ev.currentTarget);
+                  spin(e, Infinity);
+                }}
                 onFocus={(ev) => {
                   fitTag(ev.currentTarget);
                   spin(e, Infinity);
@@ -365,6 +388,7 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
                       alt=""
                       draggable={false}
                     />
+                    {mark && <CabMark mark={mark} />}
                   </span>
                 </span>
                 <span className="cab-tag" aria-hidden>
@@ -385,6 +409,18 @@ function Cabinet({ index, entries }: { index: CodexIndex; entries: IndexEntry[] 
           <span className="home-scale-note">{t("home.scaleNote")}</span>
         </p>
       )}
+      {after}
     </section>
+  );
+}
+
+/** A specimen's mark: a small ink tick once its page was opened, the recap's seal once its lesson is done. */
+function CabMark({ mark }: { mark: "seen" | "done" }) {
+  return (
+    <svg className={`cab-mark ${mark}`} viewBox="0 0 100 100" aria-hidden focusable={false}>
+      {mark === "done" && <circle cx="50" cy="50" r="44" />}
+      {mark === "done" && <circle cx="50" cy="50" r="35" className="inner" />}
+      <path d={mark === "done" ? "M33 52 45 63 68 38" : "M22 54 42 74 80 28"} className="tick" />
+    </svg>
   );
 }
