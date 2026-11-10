@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CodexIndex } from "../content/schema";
 import { t } from "../i18n";
-import { entryHref, params } from "../state/params";
+import { entryHref, params, reviewHref } from "../state/params";
 import { commitProgress, dueByEntry, readProgress, type Progress } from "../state/progress";
 import { entryNumber } from "./Contents";
 import { cloudLayout, shelfLayout, type Layout, type Specimen } from "./homeLayout";
@@ -72,7 +72,7 @@ export function Home({ index }: { index: CodexIndex }) {
           )}
           {review && (
             <p className="home-due">
-              <a className="home-review" href={`${entryHref(review.id)}&review=1`} data-action="review">
+              <a className="home-review" href={reviewHref(review.id)} data-action="review">
                 {t("home.due", { n: dueCount })}
                 <NextIcon />
               </a>
