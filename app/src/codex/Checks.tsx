@@ -151,14 +151,18 @@ export function ExplainCheck({ store, stop, explain }: { store: CodexStore; stop
           <p>
             <LiveText store={store} text={explain.model} />
           </p>
-          <h4>{t("explain.points")}</h4>
-          <ul>
-            {explain.points.map((p, i) => (
-              <li key={i}>
-                <LiveText store={store} text={p} />
-              </li>
-            ))}
-          </ul>
+          {explain.points.length > 0 && (
+            <>
+              <h4>{t("explain.points")}</h4>
+              <ul>
+                {explain.points.map((p, i) => (
+                  <li key={i}>
+                    <LiveText store={store} text={p} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <div className="grade" role="group" aria-labelledby={`${id}-g`}>
             <p id={`${id}-g`}>{t("explain.grade")}</p>
             <div className="grade-options">

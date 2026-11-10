@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { exportProgress, importProgress, mergeProgress, parseProgress } from "../src/state/progress";
 import { decodeSlip, encodeSlip } from "../src/state/slip";
-import { openView, storeState } from "./helpers";
+import { entryJson, openView, storeState } from "./helpers";
 
 /**
  * The learner's progress on this device: kept safely, reviewed on a schedule, carried to
@@ -155,6 +155,55 @@ test("a discovered part comes back the next day as a review card", async ({ page
   await expect(page.locator(".review")).toContainText("Nothing more to review today");
   await page.locator(".review-back").click();
   await expect(page.locator(".journal-status")).toHaveText("Next review tomorrow");
+});
+
+test("the review goes through every entry with cards due, then says when the next comes back", async ({ page }) => {
+  await page.clock.setFixedTime(MONDAY);
+  const day = Math.floor(MONDAY.getTime() / DAY);
+  const due = { "atp-synthase": "c-ring", hemoglobin: "heme" } as Record<string, string>;
+  const nameOf = (entry: string) => entryJson(entry).parts.find((p: { id: string }) => p.id === due[entry]).name;
+  await page.goto("/?entry=dna");
+  await page.evaluate((day) => {
+    localStorage.clear();
+    localStorage.setItem("codex:v2", JSON.stringify({
+      v: 2,
+      discovered: { "atp-synthase": ["c-ring"], hemoglobin: ["heme"] },
+      cards: { "part:atp-synthase:c-ring": { box: 0, due: day }, "part:hemoglobin:heme": { box: 1, due: day - 2 }, "part:dna:strand-1": { box: 2, due: day + 3 } },
+    }));
+  }, day);
+
+  // From an entry with nothing due, the count covers every entry and leads to the review.
+  await openView(page, "entry=dna", [], true);
+  const pill = page.locator(".review-due");
+  await expect(pill).toHaveText("2 cards to review");
+  await expect(pill).toHaveAttribute("href", /review=1/);
+
+  // ?review=1 alone opens the first entry (in reading order) with cards due, its part cards included.
+  await page.goto("/?review=1");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  const first = await storeState<string>(page, "s.entry.id");
+  const second = Object.keys(due).find((e) => e !== first)!;
+  expect(Object.keys(due)).toContain(first);
+  await expect(page.locator(".review .q")).toHaveText("Which part is lit up?");
+  await page.locator(".review .options button", { hasText: new RegExp(`^${nameOf(first)}$`) }).click();
+  await page.locator(".review-next").click();
+
+  // This entry is done; the review carries on at the other one.
+  const onward = page.locator(".review-onward");
+  await expect(onward).toHaveAttribute("data-entry", second);
+  await expect(onward).toContainText("1 card to review");
+  await onward.click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  expect(await storeState(page, "[s.entry.id, s.reviewing]")).toEqual([second, true]);
+  await page.locator(".review .options button", { hasText: new RegExp(`^${nameOf(second)}$`) }).click();
+  await page.locator(".review-next").click();
+
+  // Every card is done: the stamp, and when the next one comes back.
+  await expect(page.locator(".review-done .stamp")).toHaveAttribute("aria-label", "Today's review done");
+  await expect(page.locator(".review-done .come-back")).toHaveText("The next card comes back tomorrow.");
+  await expect(page.locator(".review-onward")).toHaveCount(0);
+  await page.locator(".review-back").click();
+  await expect(page.locator(".review-due")).toHaveCount(0);
 });
 
 test("the first answer to a question is kept; finishing the tour gives a slip the teacher page reads", async ({ page, context }) => {

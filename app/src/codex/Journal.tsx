@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Entry } from "../content/schema";
+import type { CodexIndex, Entry } from "../content/schema";
 import { t } from "../i18n";
 import type { CodexStore } from "../state/codex";
-import { exportProgress, importProgress, today, type Progress } from "../state/progress";
+import { reviewHref } from "../state/params";
+import { dueByEntry, exportProgress, importProgress, nextDueDay, today, type Progress } from "../state/progress";
 import { encodeSlip } from "../state/slip";
 import type { Molecule } from "../useMolecule";
+import { entryNumber } from "./Contents";
+import { NextIcon, ResetIcon } from "./icons";
+import { Stamp } from "./Lesson";
+import { readingOrder, type IndexEntry } from "./nav";
 
 /**
  * The field journal: what a learner found comes back for review on a spaced schedule
@@ -40,6 +45,47 @@ function entryCards(entry: Entry, progress: Progress, molecule: Molecule | null)
     }
   }
   return out.sort((a, b) => a.due - b.due || a.id.localeCompare(b.id));
+}
+
+/**
+ * The ready entries with review cards due, in reading order, and how many each has. The
+ * review goes through them one entry at a time, each on its own page with its specimen.
+ */
+export function entriesDue(index: CodexIndex, progress: Progress, day = today()): { entry: IndexEntry; n: number }[] {
+  const ready = readingOrder(index).filter((e) => e.status === "available");
+  const due = dueByEntry(progress, ready.map((e) => e.id), day);
+  return ready.filter((e) => due.has(e.id)).map((e) => ({ entry: e, n: due.get(e.id)! }));
+}
+
+/**
+ * "3 cards to review", near the top of every entry while any card is due, in any entry: it
+ * opens the review here when this entry has some, otherwise at the first entry that does.
+ */
+export function ReviewDue({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
+  const entry = store((s) => s.entry);
+  const index = store((s) => s.index);
+  const progress = store((s) => s.progress);
+  const setReviewing = store((s) => s.setReviewing);
+  const day = today();
+  const here = entryCards(entry, progress, molecule).filter((c) => c.due <= day).length;
+  const others = entriesDue(index, progress, day).filter((d) => d.entry.id !== entry.id);
+  const total = others.reduce((n, d) => n + d.n, here);
+  if (!total) return null;
+  const label = (
+    <>
+      <ResetIcon />
+      <span>{t("journal.due", { n: total })}</span>
+    </>
+  );
+  return here > 0 ? (
+    <button className="review-due" data-action="review" onClick={() => setReviewing(true)}>
+      {label}
+    </button>
+  ) : (
+    <a className="review-due" data-action="review" href={reviewHref(others[0].entry.id)}>
+      {label}
+    </a>
+  );
 }
 
 /** A stable pseudo-random number for shuffling options the same way all day. */
@@ -130,7 +176,10 @@ export function FieldJournal({ store, molecule }: { store: CodexStore; molecule:
   );
 }
 
-/** One review session: the cards due now, each asked once; then back to the tour. */
+/**
+ * One review session: this entry's cards due now, each asked once; then on to the next entry
+ * with cards due, or, when every one is done, the day the next card comes back.
+ */
 export function ReviewSession({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
   const grade = store((s) => s.grade);
@@ -165,17 +214,7 @@ export function ReviewSession({ store, molecule }: { store: CodexStore; molecule
     select(card?.kind === "part" ? card.target : null);
   }, [card, select]);
 
-  if (!card || !question) {
-    return (
-      <section className="review" aria-label={t("review.title")}>
-        <h2>{t("review.title")}</h2>
-        <p>{t("review.done")}</p>
-        <button className="review-back" onClick={() => setReviewing(false)}>
-          {t("review.back")}
-        </button>
-      </section>
-    );
-  }
+  if (!card || !question) return <ReviewDone store={store} />;
   const answered = picked !== null;
   return (
     <section className="review" aria-label={t("review.title")} aria-live="polite">
@@ -214,6 +253,49 @@ export function ReviewSession({ store, molecule }: { store: CodexStore; molecule
           >
             {t("review.next")}
           </button>
+        </>
+      )}
+      <button className="review-back quiet" onClick={() => setReviewing(false)}>
+        {t("review.back")}
+      </button>
+    </section>
+  );
+}
+
+/** The end of a session: the next entry with cards due, or the stamp and when the next card comes back. */
+function ReviewDone({ store }: { store: CodexStore }) {
+  const entry = store((s) => s.entry);
+  const index = store((s) => s.index);
+  const progress = store((s) => s.progress);
+  const setReviewing = store((s) => s.setReviewing);
+  const day = today();
+  const onward = entriesDue(index, progress, day).find((d) => d.entry.id !== entry.id);
+  const next = nextDueDay(progress, day);
+  const any = Object.keys(progress.cards).length > 0;
+  return (
+    <section className="review review-done" aria-label={t("review.title")}>
+      <div className="review-head">
+        <h2>{t("review.title")}</h2>
+        {any && !onward && <Stamp label={t("review.stampLabel")} />}
+      </div>
+      {onward ? (
+        <>
+          <p>{t("review.doneHere")}</p>
+          <a className="recap-next review-onward" href={reviewHref(onward.entry.id)} data-entry={onward.entry.id}>
+            <span className="recap-next-label">
+              {t("recap.next")}
+              <NextIcon />
+            </span>
+            <span className="recap-next-title">
+              {entryNumber(onward.entry.number)} {onward.entry.title}
+            </span>
+            <span className="review-onward-count">{t("journal.due", { n: onward.n })}</span>
+          </a>
+        </>
+      ) : (
+        <>
+          <p>{t(any ? "review.done" : "journal.empty")}</p>
+          {next !== null && <p className="come-back">{t("review.nextIn", { days: next - day })}</p>}
         </>
       )}
       <button className="review-back quiet" onClick={() => setReviewing(false)}>

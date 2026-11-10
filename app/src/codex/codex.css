@@ -5,7 +5,7 @@
   --paper-deep: #ebe0cc;
   --ink: #2b2118;
   --ink-2: #5b4c3d;
-  --sepia: #8a6a4a;
+  --sepia: #775a3d; /* 4.85:1 on --paper-deep: small capitals at 11 px pass AA */
   --rule: #d8c9b0;
   --sanguine: #a0412d;
   --ok: #3f7a4f;
@@ -13,6 +13,16 @@
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Caveat has no Greek: α, β, γ fall back to EB Garamond (loaded with Greek), not to whatever cursive the OS has. */
   --hand: Caveat, "EB Garamond", "Segoe Print", "Bradley Hand", cursive;
+  /* One type scale. The ledger's running text is EB Garamond at --fs-text (it sets small, so half a pixel over 17). */
+  --fs-11: 11px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-17: 17px;
+  --fs-20: 20px;
+  --fs-26: 26px;
+  --fs-34: 34px;
+  --fs-44: 44px;
+  --fs-text: 17.5px;
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   color-scheme: light;
   font-family: var(--sans);
@@ -504,9 +514,29 @@ a {
   max-width: 560px;
   margin: 0 auto;
   padding: 30px 36px 32px;
-  font-size: 15px;
+  font-size: var(--fs-15);
   line-height: 1.55;
   overflow-wrap: break-word; /* a long compound word wraps instead of running off the page */
+}
+
+/* The ledger's prose reads in one face at one size; Inter is for the controls and labels around it. */
+.why-lead,
+.why-points li,
+.hook-text,
+.narrative > p,
+.check .feedback,
+.check .reveal,
+.explain-model p,
+.explain-model li,
+.recap-lines li,
+.surprise p,
+.recap-next-hook,
+.stats th,
+.review .reveal,
+.review-done > p:not(.come-back) {
+  font-family: var(--serif);
+  font-size: var(--fs-text);
+  line-height: 1.5;
 }
 
 /* ---- header ---------------------------------------------------------------- */
@@ -517,13 +547,13 @@ a {
   padding: 2px 9px;
   border: 1px dashed var(--sanguine);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--fs-13);
   color: var(--sanguine);
 }
 
 .entry-number {
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: var(--fs-15);
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--sepia);
@@ -533,7 +563,7 @@ a {
   margin: 0;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 44px;
+  font-size: var(--fs-44);
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -547,7 +577,7 @@ a {
 .subtitle {
   margin: 6px 0 0;
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: var(--fs-20);
   font-style: italic;
   color: var(--ink-2);
 }
@@ -565,7 +595,7 @@ a {
   padding: 1px 9px;
   border: 1px solid var(--sepia);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--fs-11);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -574,22 +604,21 @@ a {
 .wonder {
   margin: 16px 0 0;
   font-family: var(--hand);
-  font-size: 25px;
+  font-size: var(--fs-26);
   line-height: 1.2;
   color: var(--ink);
 }
 
-/* ---- why it matters: the job before the shape --------------------------------- */
+/* ---- why it matters: the job, after the lesson that opens the page ---------------- */
 
-.why {
-  margin-top: 18px;
+.about {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
 }
 
 .why-lead {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 18.5px;
-  line-height: 1.5;
   color: var(--ink);
 }
 
@@ -607,8 +636,6 @@ a {
   position: relative;
   margin: 0 0 9px;
   padding-left: 16px;
-  font-size: 15px;
-  line-height: 1.5;
 }
 
 .why-points li::before {
@@ -625,7 +652,7 @@ a {
 .notes {
   margin-left: 2px;
   font-family: var(--sans);
-  font-size: 10.5px;
+  font-size: var(--fs-11);
   font-style: normal;
   line-height: 0;
   letter-spacing: 0;
@@ -633,18 +660,34 @@ a {
 }
 
 .notes .note {
+  position: relative;
   padding: 0 1px;
   border-radius: 3px;
   text-decoration: none;
   font-variant-numeric: lining-nums;
 }
 
-.notes .note:hover {
-  text-decoration: underline;
+/* A finger-sized target (44 px tall) around a tiny number; side by side, notes share the space between them. */
+.notes .note::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  right: -3px;
+  height: 44px;
+  transform: translateY(-50%);
 }
 
-.wonder .notes {
-  font-size: 11px;
+.notes > span:first-child .note::after {
+  left: -16px;
+}
+
+.notes > span:last-child .note::after {
+  right: -16px;
+}
+
+.notes .note:hover {
+  text-decoration: underline;
 }
 
 .references {
@@ -664,14 +707,14 @@ a {
   margin: 0 -6px 2px;
   padding: 5px 6px;
   border-radius: 4px;
-  font-size: 12.5px;
+  font-size: var(--fs-13);
   line-height: 1.45;
   color: var(--ink-2);
 }
 
 .references .ref-n {
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: var(--fs-15);
   line-height: 1.3;
   color: var(--sepia);
   font-variant-numeric: lining-nums;
@@ -688,7 +731,7 @@ a {
 
 .references .ref-links a {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: var(--fs-11);
   white-space: nowrap;
 }
 
@@ -719,13 +762,13 @@ a {
 
 .habitat {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
 .habitat span,
 .ledger h3 {
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -781,10 +824,18 @@ a {
 }
 
 .step-bar button {
+  position: relative;
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
+}
+
+/* A 44 px target around each dot, without spreading the bar out. */
+.step-bar button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .step-bar .dot {
@@ -814,7 +865,7 @@ a {
 }
 
 .step-count {
-  font-size: 12px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -842,7 +893,7 @@ a {
   padding: 6px 16px;
   border: 1px solid var(--ink-2);
   border-radius: 999px;
-  font-size: 15px;
+  font-size: var(--fs-15);
 }
 
 .step-back {
@@ -873,7 +924,7 @@ a {
 
 .check-kind {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -882,7 +933,7 @@ a {
 .begin h2.hook {
   margin: 0;
   font-family: var(--serif);
-  font-size: 27px;
+  font-size: var(--fs-26);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -893,7 +944,7 @@ a {
 
 .lesson-meta {
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -908,7 +959,7 @@ a {
 .narrative h2 {
   margin: 0 0 6px;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: var(--fs-26);
   font-weight: 600;
 }
 
@@ -941,11 +992,14 @@ a {
   background: rgba(255, 250, 240, 0.55);
 }
 
-.check .q {
+/* A question is read closely, so it is set in the text face, a step larger (handwriting is for labels and short asides). */
+.check .q,
+.review .q {
   margin: 0;
-  font-family: var(--hand);
-  font-size: 23px;
-  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: var(--fs-20);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .check .options,
@@ -1014,7 +1068,7 @@ a {
 
 .confidence .hint {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-13);
   font-weight: 400;
   color: var(--ink-2);
 }
@@ -1038,7 +1092,7 @@ a {
 
 .you-said {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -1049,7 +1103,7 @@ a {
 .check-show,
 .explain-show {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: var(--fs-15);
 }
 
 .explain-show {
@@ -1062,7 +1116,7 @@ a {
 .explain-draft {
   display: block;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -1075,7 +1129,7 @@ a {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.5);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-15);
   color: var(--ink);
   resize: vertical;
 }
@@ -1088,7 +1142,7 @@ a {
 .explain-model h3,
 .explain-model h4 {
   margin: 14px 0 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -1111,21 +1165,19 @@ a {
 
 .graded {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
 .reveal {
   margin: 10px 0 0;
-  font-family: var(--hand);
-  font-size: 21px;
-  line-height: 1.25;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 /* ---- Recap and its stamp ---------------------------------------------------------------- */
 
-.recap-head {
+.recap-head,
+.review-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1133,10 +1185,11 @@ a {
   margin-bottom: 8px;
 }
 
-.recap h2 {
+.recap h2,
+.review h2 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: var(--fs-26);
   font-weight: 600;
 }
 
@@ -1164,9 +1217,7 @@ a {
 
 .surprise .q {
   margin: 0 0 4px;
-  font-family: var(--hand);
-  font-size: 20px;
-  line-height: 1.2;
+  font-style: italic;
 }
 
 .surprise p {
@@ -1176,7 +1227,7 @@ a {
 .come-back {
   margin: 18px 0 0;
   font-family: var(--hand);
-  font-size: 22px;
+  font-size: var(--fs-20);
   line-height: 1.2;
   color: var(--ink-2);
 }
@@ -1201,7 +1252,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -1209,14 +1260,12 @@ a {
 
 .recap-next-title {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: var(--fs-20);
   font-weight: 600;
 }
 
 .recap-next-hook {
-  font-family: var(--hand);
-  font-size: 20px;
-  line-height: 1.2;
+  font-style: italic;
   color: var(--ink-2);
 }
 
@@ -1267,7 +1316,7 @@ a {
   position: relative;
   max-width: 64px;
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: var(--fs-13);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1315,7 +1364,7 @@ a {
 .stats .value {
   text-align: right;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: var(--fs-20);
   white-space: nowrap; /* a value and its unit stay together; the label wraps instead */
 }
 
@@ -1323,7 +1372,7 @@ a {
   width: 34%;
   padding-left: 12px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--fs-13);
 }
 
 .stats .ok {
@@ -1343,7 +1392,7 @@ a {
   justify-content: flex-end;
   gap: 8px;
   margin: -2px 0 8px;
-  font-size: 12px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -1397,7 +1446,7 @@ a {
 }
 
 .part .note {
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -1413,7 +1462,7 @@ a {
   margin-top: 28px;
   padding-top: 10px;
   border-top: 1px solid var(--rule);
-  font-size: 12px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -1425,7 +1474,7 @@ a {
 }
 
 .related > span:first-child {
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sepia);
@@ -2942,8 +2991,53 @@ button.key-row:hover,
     padding: 4px 16px 24px;
   }
 
+  /*
+   * The sheet opens on the lesson. The running head above already names the entry, so the
+   * number and title stay for screen readers only, and the job line and types follow the lesson.
+   */
+  .ledger:not(.reviewing) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ledger > .review-due,
+  .ledger > .lesson {
+    order: -1;
+  }
+
+  .ledger > .review-due {
+    align-self: flex-start;
+    margin: 4px 0 6px;
+  }
+
+  .ledger section.lesson {
+    margin-top: 6px;
+  }
+
+  .ledger:not(.reviewing) > .entry-header {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry-header .entry-number,
   .entry-header h1 {
-    font-size: 34px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .entry-header .subtitle {
+    margin-top: 0;
+  }
+
+  .about {
+    margin-top: 18px;
+    padding-top: 0;
+    border-top: 0;
   }
 
   /* One row: what is shown scrolls sideways if it must; the tools are icons. */
@@ -3230,13 +3324,32 @@ button.key-row:hover,
   color: var(--ink-2);
 }
 
+/* "3 cards to review": above the lesson while any card, in any entry, is due. */
+.review-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 16px;
+  padding: 4px 14px 4px 10px;
+  border: 1px solid var(--sanguine);
+  border-radius: 999px;
+  font-size: var(--fs-13);
+  color: var(--sanguine);
+  text-decoration: none;
+}
+
+.review-due:hover {
+  background: color-mix(in srgb, var(--sanguine) 8%, transparent);
+}
+
 .journal button,
 .review button.review-next,
 .review button.review-back {
   padding: 4px 12px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink);
   background: transparent;
   cursor: pointer;
@@ -3253,7 +3366,7 @@ button.key-row:hover,
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 
 .journal-file label {
@@ -3279,7 +3392,7 @@ button.key-row:hover,
 
 .journal-note {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -3297,12 +3410,12 @@ button.key-row:hover,
 .slip code {
   display: block;
   margin: 6px 0;
-  font-size: 17px;
+  font-size: var(--fs-17);
   letter-spacing: 0.06em;
 }
 
 .slip .hint {
-  font-size: 12px;
+  font-size: var(--fs-13);
   color: var(--ink-2);
 }
 
@@ -3314,15 +3427,31 @@ button.key-row:hover,
 
 .review-count {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--fs-13);
   font-weight: 400;
   color: var(--ink-2);
 }
 
 .review .q {
-  font-family: var(--hand);
-  font-size: 22px;
-  margin: 8px 0 12px;
+  margin: 12px 0;
+}
+
+/* The end of a session: the stamp beside the heading, the day the next card comes back, or the next entry. */
+.review-done .review-head {
+  margin-bottom: 10px;
+}
+
+.review-done > p {
+  margin: 0;
+}
+
+.review-done > p.come-back {
+  margin-top: 12px;
+}
+
+.review-onward-count {
+  font-size: var(--fs-13);
+  color: var(--sanguine);
 }
 
 .review .options {
@@ -3356,8 +3485,7 @@ button.key-row:hover,
 }
 
 .review .reveal {
-  font-family: var(--hand);
-  font-size: 19px;
+  margin-top: 6px;
 }
 
 .review button.review-back.quiet {

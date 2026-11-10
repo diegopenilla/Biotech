@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { Boot } from "./codex/Boot";
 import { BareSpecimen, CodexPage } from "./codex/CodexPage";
 import { Home } from "./codex/Home";
+import { entriesDue } from "./codex/Journal";
 import { neighbours } from "./codex/nav";
 import { turnDirection, turnPage } from "./codex/pageTurn";
 import { TeacherSlips } from "./codex/TeacherSlips";
@@ -82,7 +83,9 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
     setCanonical(null);
     return { index };
   }
-  const entry = await loadEntry(found ?? available[0], lang);
+  // The review with no entry asked for starts at the first entry with cards due.
+  const due = !found && params.review ? entriesDue(index, readProgress(params.persist))[0]?.entry.id : undefined;
+  const entry = await loadEntry(found ?? due ?? available[0], lang);
   document.title = t("app.title", { title: entry.title });
   setCanonical(entry.id);
   return { index, store: openStore(index, entry, hash, params) };

@@ -85,7 +85,7 @@ test("a lesson from its beginning to its recap", async ({ page }) => {
   await expect(verdict.locator("svg")).toHaveCount(1);
   await expect(verdict).toContainText(`Not quite: the answer is “${predict.options[predict.answer]}”.`);
   await expect(verdict).toContainText("You were sure");
-  await expect(page.locator(".you-said")).toHaveText("You said: Certain");
+  await expect(page.locator(".you-said")).toHaveText("How sure you were: Certain");
   await expect(page.locator(".check .feedback")).toHaveText(predict.feedback[wrong]);
   await expect(options.nth(predict.answer)).toHaveClass(/right/);
   await expect(options.nth(wrong)).toHaveClass(/wrong/);
@@ -168,7 +168,41 @@ test("an entry without a hook starts at its first stop, and still ends on a reca
   await expect(page.locator(".step-bar li").last()).toHaveAttribute("data-phase", "recap");
   for (let i = 0; i < entry.tour.length; i++) await page.keyboard.press("n");
   await expect(page.locator(".lesson")).toHaveAttribute("data-phase", "recap");
-  await expect(page.locator(".recap h2")).toHaveText("What you now know");
+  // "What you now know" only heads recap lines; a page without them just ends its lesson.
+  await expect(page.locator(".recap h2")).toHaveText(entry.recap?.length ? "What you now know" : "End of the lesson");
+  await expect(page.locator(".recap-lines")).toHaveCount(entry.recap?.length ? 1 : 0);
+});
+
+test("the lesson comes first: Begin above the fold on a desktop, first in the phone's sheet", async ({ page }) => {
+  await openView(page, `entry=${ENTRY}`);
+  // Under the title and the job line, before why it matters, the measurements and the sources.
+  const order = await page.locator(".ledger > *").evaluateAll((els) => els.map((el) => el.className.split(" ")[0]));
+  expect(order.indexOf("lesson")).toBeLessThan(order.indexOf("about"));
+  expect(order.indexOf("entry-header")).toBeLessThan(order.indexOf("lesson"));
+  const begin = await page.locator("[data-action='begin']").boundingBox();
+  expect(begin!.y + begin!.height).toBeLessThanOrEqual(900);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const sheet = await page.locator(".page-left").boundingBox();
+  const lesson = await page.locator(".lesson").boundingBox();
+  expect(lesson!.y - sheet!.y).toBeLessThan(60); // straight under the sheet's handle
+  const hook = await page.locator(".begin .hook").boundingBox();
+  expect(hook!.y + hook!.height).toBeLessThanOrEqual(sheet!.y + sheet!.height);
+  await expect(page.locator(".entry-header h1")).toHaveText(entryJson(ENTRY).title); // named for screen readers
+});
+
+test("the dots and the source notes are finger-sized targets", async ({ page }) => {
+  await openView(page, `entry=${ENTRY}`);
+  // 22 px above and below its middle, a tap still lands on it (its own box is far smaller).
+  const reach = (sel: string) => page.locator(sel).first().evaluate((el) => {
+    el.scrollIntoView({ block: "center" });
+    const r = el.getBoundingClientRect();
+    const x = r.x + r.width / 2;
+    const y = r.y + r.height / 2;
+    return [y - 21, y + 21].every((at) => el.contains(document.elementFromPoint(x, at))) && r.height < 44;
+  });
+  expect(await reach(".step-bar button")).toBe(true);
+  expect(await reach(".notes .note")).toBe(true);
 });
 
 test("with reduced motion, the stamp is simply there", async ({ page }) => {
