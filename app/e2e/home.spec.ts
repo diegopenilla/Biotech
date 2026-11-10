@@ -91,6 +91,8 @@ test("pointing at a specimen names it; Shelves puts the same specimens on one sh
 test("a specimen opens its page in place; the wordmark and back turn home, forward turns again", async ({ page }) => {
   test.slow(); // three page turns
   await page.setViewportSize({ width: 1440, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message)); // a turn that runs long is cut short, never an error
   await openHome(page);
   await markSameDocument(page);
   const target = readingOrder()[1];
@@ -101,12 +103,16 @@ test("a specimen opens its page in place; the wordmark and back turn home, forwa
   await expect(page.locator(".ledger h1, .page-left h1").first()).toHaveText(target.title);
   expect(await sameDocument(page)).toBe(true);
   await expect(page).toHaveTitle(`${target.title} · ${en["app.name"]}`);
+  // Focus starts on the new page's title, which was not scrolled to (the page opens at its top).
+  await expect(page.locator(".page-left h1")).toBeFocused();
+  expect(await page.locator(".page-left").evaluate((el) => el.scrollTop)).toBe(0);
 
   await page.locator(".topbar .wordmark").click();
   await expect(page.locator(".home")).toBeVisible();
   expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
   await expect(page).toHaveTitle(en["home.title"]);
   expect(await sameDocument(page)).toBe(true);
+  await expect(page.locator(".home h1")).toBeFocused();
 
   await page.goBack();
   await expect(page.locator(".page-left h1").first()).toHaveText(target.title);
@@ -116,7 +122,86 @@ test("a specimen opens its page in place; the wordmark and back turn home, forwa
   await expect(page.locator(".page-left h1").first()).toHaveText(target.title);
   expect(await sameDocument(page)).toBe(true);
   await expect(page.locator("html")).not.toHaveAttribute("data-turn");
+  expect(errors).toEqual([]);
 });
+
+/**
+ * The view transition's animations for one turn of the page, as the browser runs them: which
+ * pseudo-element, its keyframes' opacity at either end, and when it starts and ends (ms).
+ */
+async function turnAnimations(page: Page, turn: () => Promise<unknown>) {
+  await page.evaluate(() => {
+    const w = window as unknown as { __turn?: Promise<unknown> };
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (update) => {
+      const vt = start(update);
+      w.__turn = vt.ready.then(() =>
+        document
+          .getAnimations()
+          .map((a) => a.effect as KeyframeEffect)
+          .filter((e) => e.pseudoElement?.startsWith("::view-transition"))
+          .map((e) => {
+            const { delay = 0, duration } = e.getTiming();
+            const frames = e.getKeyframes();
+            return {
+              on: e.pseudoElement!,
+              from: Number(frames[0]?.opacity ?? 1),
+              to: Number(frames[frames.length - 1]?.opacity ?? 1),
+              start: delay,
+              end: delay + Number(duration),
+            };
+          }),
+      );
+      return vt;
+    };
+  });
+  await turn();
+  await page.waitForFunction(() => (window as unknown as { __turn?: Promise<unknown> }).__turn);
+  return page.evaluate(() => (window as unknown as { __turn: Promise<{ on: string; from: number; to: number; start: number; end: number }[]> }).__turn);
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`a turn shows one page at a time (${viewport.width}px)`, async ({ page }) => {
+    test.slow(); // two page turns
+    await page.setViewportSize(viewport);
+    await openHome(page);
+    const phone = viewport.width < 900;
+    // While a turn runs, home's pieces each carry the paper (it lies on .home), so no leaf is see-through.
+    const pieces = await page.evaluate(() => {
+      document.documentElement.dataset.turn = "next";
+      const out = [".home-top", ".home-copy", ".home-field"].map((s) => {
+        const style = getComputedStyle(document.querySelector(s)!);
+        return { s, background: style.backgroundColor, name: style.viewTransitionName };
+      });
+      delete document.documentElement.dataset.turn;
+      return out;
+    });
+    for (const p of pieces) {
+      expect(p.background, p.s).not.toBe("rgba(0, 0, 0, 0)");
+      // A phone turns the whole screen as one sheet: home's pieces and an entry's don't line up.
+      if (phone) expect(p.name, p.s).toBe("none");
+    }
+    const target = readingOrder()[1];
+    const spec = page.locator(`.cab-spec[data-entry='${target.id}']`);
+    await spec.hover(); // resting on it fetches its page, so the turn starts at once
+    await page.waitForTimeout(600);
+    const forward = await turnAnimations(page, () => spec.click());
+    if (phone) expect(forward.map((a) => a.on).filter((on) => !on.endsWith("(root)"))).toEqual([]);
+    await expect(page.locator(".page-left h1")).toHaveText(target.title);
+    await expect(page.locator("html")).not.toHaveAttribute("data-turn");
+
+    // Reduced motion: nothing turns; the old page has faded out before the new one fades in.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const back = await turnAnimations(page, () => page.locator(".topbar .wordmark").click());
+    const out = back.filter((a) => a.on.includes("-old(") && a.to === 0);
+    const inn = back.filter((a) => a.on.includes("-new(") && a.from === 0);
+    expect(out.length).toBeGreaterThan(0);
+    expect(inn.map((a) => a.on).sort()).toEqual(out.map((a) => a.on.replace("-old(", "-new(")).sort());
+    expect(Math.max(...out.map((a) => a.end))).toBeLessThanOrEqual(Math.min(...inn.map((a) => a.start)));
+    expect(back.filter((a) => a.on.includes("-group(") && a.end > 0)).toEqual([]);
+    await expect(page.locator(".home")).toBeVisible();
+  });
+}
 
 test("the way in carries on where the learner left off", async ({ page }) => {
   const ready = readingOrder();
