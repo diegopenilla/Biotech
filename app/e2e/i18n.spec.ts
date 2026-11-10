@@ -17,7 +17,7 @@ import {
 const en: Record<string, string> = JSON.parse(readFileSync(`${APP}/src/i18n/catalogs/en.json`, "utf8"));
 
 /** Attributes that people read (or hear) and so must come from the catalog. */
-const READ_ATTRIBUTES = new Set(["aria-label", "title", "placeholder", "alt"]);
+const READ_ATTRIBUTES = new Set(["aria-label", "title", "placeholder", "alt", "data-tip"]);
 
 test("components have no hard-coded words (they use t())", () => {
   const offenders: string[] = [];

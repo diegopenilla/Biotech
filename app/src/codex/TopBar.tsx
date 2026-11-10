@@ -84,14 +84,14 @@ function PageLink({ to, dir }: { to?: IndexEntry; dir: "prev" | "next" }) {
   if (!to) {
     const none = t(dir === "prev" ? "nav.prevNone" : "nav.nextNone");
     return (
-      <a className="pager-link" data-action={dir} aria-disabled="true" aria-label={none} title={none}>
+      <a className="pager-link" data-action={dir} aria-disabled="true" aria-label={none} data-tip={none}>
         {icon}
       </a>
     );
   }
   const name = t(dir === "prev" ? "nav.prev" : "nav.next", { title: `${entryNumber(to.number)} ${to.title}` });
   return (
-    <a className="pager-link" data-action={dir} data-entry={to.id} href={entryHref(to.id)} rel={dir} aria-label={name} title={name}>
+    <a className="pager-link" data-action={dir} data-entry={to.id} href={entryHref(to.id)} rel={dir} aria-label={name} data-tip={name}>
       {icon}
     </a>
   );

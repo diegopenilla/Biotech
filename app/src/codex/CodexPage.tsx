@@ -7,7 +7,8 @@ import { useMolecule, type MoleculeState } from "../useMolecule";
 import { InkPlate, InkSpecimen, SpecimenBoundary, useThumbnail } from "./InkPlate";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
-import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
+import { ControlsDock, CutBar, FoundNote, OrbitStrip } from "./SpecimenChrome";
+import { Tips } from "./Tip";
 import { SkipLinks, TopBar } from "./TopBar";
 
 const KEY_TURN: Record<string, [number, number]> = {
@@ -110,6 +111,7 @@ function SpecimenPage({ store, state }: { store: CodexStore; state: MoleculeStat
           <>
             <CutBar store={store} molecule={molecule} />
             <InkingNote state={state} />
+            <FoundNote store={store} />
           </>
         }
       >
@@ -162,6 +164,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
           <SpecimenPage store={store} state={pack} />
         </section>
       </main>
+      <Tips />
     </div>
   );
 }

@@ -33,6 +33,9 @@ export const LOOKS: readonly Look[] = ["shaded", "illustration"];
 export type Phase = "begin" | "tour" | "recap";
 export const PHASES: readonly Phase[] = ["begin", "tour", "recap"];
 
+/** Coach marks, one bit each in `settings.coach`: each is shown once on this device, then never again. */
+export const COACH = { cut: 1 } as const;
+
 /** One step of the lesson, in order: Begin (when there is a hook), each stop, then Recap. */
 export type Step = { phase: "begin" } | { phase: "tour"; stop: number } | { phase: "recap" };
 
@@ -122,6 +125,8 @@ export interface CodexState extends ViewState {
   mergeProgress(p: Progress): void;
   /** The second language shown beside the page's (null: none). */
   setSecondLanguage(lang: string | null): void;
+  /** Remember that a coach mark (one bit of COACH) has been seen, so it is not shown again. */
+  seeCoach(mark: number): void;
   setAlt(alt: Entry | null): void;
 }
 
@@ -317,6 +322,8 @@ export function createCodexStore(
         const { second: _, ...settings } = p.settings; // the other settings stay
         return { ...p, settings: lang ? { ...settings, second: lang } : settings };
       }),
+    seeCoach: (mark) =>
+      commit((p) => ((p.settings.coach ?? 0) & mark ? p : { ...p, settings: { ...p.settings, coach: (p.settings.coach ?? 0) | mark } })),
     setAlt: (alt) => set({ alt }),
     };
   });

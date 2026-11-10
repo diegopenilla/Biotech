@@ -17,7 +17,7 @@ import {
   type Mesh,
 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { labelColumn, type LabelInput } from "./codex/labels";
+import { labelColumn, labelSides, type LabelInput, type LabelSides } from "./codex/labels";
 import type { Entry } from "./content/schema";
 import type { SpherePack } from "./io/spherePack";
 import { reaim, type Cut } from "./render/cut";
@@ -70,8 +70,12 @@ export interface SceneProps {
   onHover(part: string | null): void;
   onSelect(part: string): void;
   onScale?(pxPerAngstrom: number): void;
-  onLabels?(labels: LabelInput[] | null, width: number, height: number): void;
+  onLabels?(labels: LabelInput[] | null, width: number, height: number, sides?: LabelSides): void;
 }
+
+/** Labelled parts this model has: how many leader labels its framing may need room for. */
+const labelCount = (p: SceneProps) =>
+  p.entry.parts.filter((part) => part.label && p.molecule.meta.parts.some((x) => x.id === part.id && x.atoms > 0)).length;
 
 /** Everything the probe and the anchors need: the props plus the clip actually drawn. */
 type ProbeProps = SceneProps & { clip: Vector4 | null; pickPack: SpherePack };
@@ -255,15 +259,19 @@ function CameraRig(p: SceneProps) {
   // right after the controls are rebuilt (drei recreates them when the default camera mounts).
   const placedWith = useRef<OrbitControlsImpl | null>(null);
   const aspect = size.width / size.height;
-  // With labels on, presets frame the model between the two label columns, and below the dock
-  // and above the scale ruler: the drawing is centred in that free band (a view offset), not
-  // on the canvas, so a tall model never runs under the controls.
-  const fitWidth = p.onLabels ? Math.max(size.width - 2 * labelColumn(size.width), size.width * 0.5) : size.width;
+  // With labels on, presets frame the model between the label columns (only the left one on a
+  // phone whose labels all fit there), and below the dock and above the scale ruler: the drawing
+  // is centred in that free band (a view offset), not on the canvas, so a tall model never runs
+  // under the controls.
+  const columns = !p.onLabels ? 0 : labelSides(size.width, size.height, labelCount(p)) === "left" ? 1 : 2;
+  const column = labelColumn(size.width);
+  const fitWidth = Math.max(size.width - columns * column, columns ? size.width * 0.5 : size.width);
   const fitAspect = fitWidth / size.height;
   const top = p.frame?.top ?? 0;
   const bottom = p.frame?.bottom ?? 0;
   const fitHeight = Math.max(size.height - top - bottom, size.height * 0.5);
   const shift = Math.round((bottom - top) / 2);
+  const shiftX = columns === 1 ? -Math.round(column / 2) : 0;
   // The next page's specimen starts unplaced (turning to another entry remounts the scene).
   useEffect(() => () => void (rig.placed = rig.flying = false), []);
 
@@ -274,7 +282,7 @@ function CameraRig(p: SceneProps) {
 
   useLayoutEffect(() => {
     const cam = camera as PerspCam | OrthoCam;
-    if (shift) cam.setViewOffset(size.width, size.height, 0, shift, size.width, size.height);
+    if (shift || shiftX) cam.setViewOffset(size.width, size.height, shiftX, shift, size.width, size.height);
     else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     invalidate();
@@ -282,7 +290,7 @@ function CameraRig(p: SceneProps) {
       cam.clearViewOffset();
       cam.updateProjectionMatrix();
     };
-  }, [camera, size.width, size.height, shift, invalidate]);
+  }, [camera, size.width, size.height, shift, shiftX, invalidate]);
 
   const apply = (pose: Pose) => {
     const s = DESKTOP_SCALE;
@@ -500,7 +508,8 @@ function Probe(p: ProbeProps & { meshRef: RefObject<Mesh | null> }) {
       return;
     }
     lastLayoutKey.current = layoutKey;
-    p.onLabels(placeAnchors(p, beadsByPart, mesh, camera, size.width, size.height), size.width, size.height);
+    const sides = labelSides(size.width, size.height, labelCount(p));
+    p.onLabels(placeAnchors(p, beadsByPart, mesh, camera, size.width, size.height, sides), size.width, size.height, sides);
   });
 
   // The anchor computation depends on the clip plane, detail level and model too. Labels
@@ -524,7 +533,8 @@ const CUT_DEPTH = 4; // Å below the cut plane that count as the cut face
  * Pick one visible anchor per labelled part. Candidates are the pipeline's surface
  * anchors plus a stride of the part's residue beads (and, in a slab view, beads on the
  * cut face). A candidate counts when it faces the camera and the first thing on its
- * line of sight is the same part, at that depth. Outward candidates win, so leaders stay short.
+ * line of sight is the same part, at that depth. Candidates towards the labels' margin win
+ * (outward, or leftward when they all sit on the left), so leaders stay short.
  */
 function placeAnchors(
   p: ProbeProps,
@@ -533,6 +543,7 @@ function placeAnchors(
   camera: Camera,
   width: number,
   height: number,
+  sides: LabelSides,
 ): LabelInput[] {
   const out: LabelInput[] = [];
   const clip = p.clip;
@@ -589,7 +600,7 @@ function placeAnchors(
       if (Math.abs(hit.t - tAnchor) > 8) continue;
       const x = ((_ndc.x + 1) / 2) * width;
       const y = ((1 - _ndc.y) / 2) * height;
-      const outward = Math.abs(x - width / 2) / (width / 2);
+      const outward = sides === "left" ? 1 - x / width : Math.abs(x - width / 2) / (width / 2);
       const score = facing + 0.6 * outward;
       if (!best || score > best.score) best = { score, x, y };
     }

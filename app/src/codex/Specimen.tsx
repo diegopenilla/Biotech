@@ -11,7 +11,7 @@ import type { CodexStore, Look } from "../state/codex";
 import { params } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { viewSpec } from "../views";
-import type { LabelInput } from "./labels";
+import type { LabelInput, LabelSides } from "./labels";
 import { LeaderLabels } from "./LeaderLabels";
 import { ScaleRuler, type ScaleRulerHandle } from "./ScaleRuler";
 
@@ -208,8 +208,13 @@ export function Specimen({
 
   const style = useMemo(() => impostorStyle(pal, look), [pal, look]);
 
-  const [labels, setLabels] = useState<{ items: LabelInput[] | null; w: number; h: number }>({ items: null, w: 0, h: 0 });
-  const onLabels = useCallback((items: LabelInput[] | null, w: number, h: number) => setLabels({ items, w, h }), []);
+  const [labels, setLabels] = useState<{ items: LabelInput[] | null; w: number; h: number; sides?: LabelSides }>({
+    items: null, w: 0, h: 0,
+  });
+  const onLabels = useCallback(
+    (items: LabelInput[] | null, w: number, h: number, sides?: LabelSides) => setLabels({ items, w, h, sides }),
+    [],
+  );
   const ruler = useRef<ScaleRulerHandle>(null);
   const root = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -267,7 +272,7 @@ export function Specimen({
           />
         </XR>
       </Canvas>
-      {params.ui && <LeaderLabels store={store} labels={labels.items} width={labels.w} height={labels.h} />}
+      {params.ui && <LeaderLabels store={store} labels={labels.items} width={labels.w} height={labels.h} sides={labels.sides} />}
       {params.ui && <ScaleRuler ref={ruler} index={index} meta={meta} />}
       {overlay}
       </div>
