@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../content/load";
 import { t } from "../i18n";
@@ -7,6 +7,7 @@ import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
 import { labelledFound } from "../state/progress";
 import { ContentsIcon } from "./icons";
+import { reducedMotion, turnRound, type Ink } from "./inks";
 import { LegalLinks } from "./LegalLinks";
 import { chapterGroups, curriculumGroups, unitGroups, type EntryGroup, type IndexEntry, type UnitGroup } from "./nav";
 
@@ -30,6 +31,7 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
   const current = store((s) => s.entry.id);
   const progress = store((s) => s.progress);
   const dialog = useRef<HTMLDialogElement>(null);
+  const browseId = useId();
   const [query, setQuery] = useState("");
   // "chapters" or a course framework id: AP Biology units, NGSS, textbook chapters.
   const [by, setBy] = useState("chapters");
@@ -176,17 +178,16 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
                   aria-label={t("contents.searchLabel")}
                 />
                 {index.curricula.length > 0 && (
-                  <label className="contents-browse">
-                    <span>{t("contents.browse")}</span>
-                    <select value={by} onChange={(e) => setBy(e.target.value)}>
-                      <option value="chapters">{t("contents.byChapter")}</option>
-                      {index.curricula.map((c) => (
-                        <option key={c.id} value={c.id}>
+                  <div className="contents-browse">
+                    <span id={browseId}>{t("contents.browse")}</span>
+                    <div className="seg" role="radiogroup" aria-labelledby={browseId}>
+                      {[{ id: "chapters", name: t("contents.byChapter") }, ...index.curricula].map((c) => (
+                        <button key={c.id} role="radio" aria-checked={by === c.id} data-by={c.id} onClick={() => setBy(c.id)}>
                           {c.name}
-                        </option>
+                        </button>
                       ))}
-                    </select>
-                  </label>
+                    </div>
+                  </div>
                 )}
               </div>
             </header>
@@ -272,6 +273,27 @@ function EntryCard({ entry, current, found, total, onCurrent }: {
   total: number;
   onCurrent(): void;
 }) {
+  // Pointing at a card turns its specimen round, as on the home page (its pack's orbit drawings).
+  const img = useRef<HTMLImageElement>(null);
+  const stop = useRef<(() => void) | null>(null);
+  const still = () => {
+    stop.current?.();
+    stop.current = null;
+  };
+  const turn = () => {
+    if (!entry.pack || !entry.thumbnail || stop.current || reducedMotion()) return;
+    const show = (ink: Ink | null, all: Ink[]) => {
+      const el = img.current;
+      if (!el) return;
+      // Every view at the scale that fits the widest one, so the specimen turns without swelling.
+      const scale = el.parentElement!.clientWidth / Math.max(...all.map((i) => Math.max(i.w, i.h)));
+      el.src = ink ? ink.url : asset(entry.thumbnail!);
+      el.style.width = ink ? `${ink.w * scale}px` : "";
+      el.style.height = ink ? `${ink.h * scale}px` : "";
+    };
+    stop.current = turnRound(entry.pack, Infinity, show);
+  };
+  useEffect(() => still, []);
   return (
     <a
       className={`entry-card${current ? " current" : ""}`}
@@ -283,9 +305,13 @@ function EntryCard({ entry, current, found, total, onCurrent }: {
         e.preventDefault(); // already here: just close, don't reload and lose the view
         onCurrent();
       }}
+      onPointerEnter={(e) => e.pointerType !== "touch" && turn()}
+      onPointerLeave={still}
+      onFocus={turn}
+      onBlur={still}
     >
       <span className="thumb" aria-hidden>
-        {entry.thumbnail && <img src={asset(entry.thumbnail)} alt="" draggable={false} />}
+        {entry.thumbnail && <img ref={img} src={asset(entry.thumbnail)} alt="" draggable={false} />}
       </span>
       <span className="card-text">
         <span className="number">{entryNumber(entry.number)}</span>

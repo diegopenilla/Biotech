@@ -226,6 +226,10 @@ a {
   width: 36px;
   height: 30px;
   color: var(--ink);
+  transition:
+    color 140ms,
+    background-color 140ms,
+    transform 80ms;
 }
 
 .pager-link:first-child {
@@ -270,6 +274,27 @@ a {
   font-size: 13px;
   color: var(--ink-2);
   white-space: nowrap;
+  transition:
+    color 140ms,
+    background-color 140ms,
+    border-color 140ms,
+    box-shadow 140ms,
+    transform 80ms;
+}
+
+/* Pressed: the control gives a little under the finger. */
+.pager-link[href]:active,
+.contents-open:active,
+.lang-button:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager-link[href]:active,
+  .contents-open:active,
+  .lang-button:active {
+    transform: none;
+  }
 }
 
 .contents-open:hover,
@@ -350,6 +375,7 @@ a {
   font-size: 15px;
   color: var(--ink);
   text-decoration: none;
+  transition: background-color 140ms;
 }
 
 .lang-list a:hover {
@@ -1403,6 +1429,32 @@ dialog.contents::backdrop {
   background: rgba(43, 33, 24, 0.32);
 }
 
+/* Opening, the contents rise into place over a darkening page (closing is at once). */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.contents[open] {
+    transition:
+      opacity 160ms ease-out,
+      translate 160ms ease-out,
+      scale 160ms ease-out;
+  }
+
+  dialog.contents[open]::backdrop {
+    transition: background-color 200ms ease-out;
+  }
+
+  @starting-style {
+    dialog.contents[open] {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.98;
+    }
+
+    dialog.contents[open]::backdrop {
+      background-color: rgba(43, 33, 24, 0);
+    }
+  }
+}
+
 .contents-inner {
   padding: 0 30px 30px;
 }
@@ -1694,6 +1746,10 @@ dialog.contents::backdrop {
   color: var(--ink);
   text-decoration: none;
   background: rgba(255, 250, 240, 0.45);
+  transition:
+    border-color 140ms,
+    background-color 140ms,
+    box-shadow 140ms;
 }
 
 a.entry-card:hover {
@@ -1707,8 +1763,11 @@ a.entry-card:hover {
   background: rgba(255, 250, 240, 0.8);
 }
 
+/* At rest the drawing fills the thumb; while it turns (Contents.tsx), each view sets its own size. */
 .entry-card .thumb {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 76px;
   height: 76px;
 }
@@ -2970,23 +3029,23 @@ a.entry-card:hover {
 .contents-browse {
   display: flex;
   flex: 0 1 auto;
+  flex-wrap: wrap;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
   max-width: 100%;
   font-size: 13px;
   color: var(--ink-2);
 }
 
-.contents-browse select {
-  min-width: 0;
+/* Long course names (and long words) wrap within the window: the pill goes under its label, then onto two rows. */
+.contents-browse .seg {
   max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  color: var(--ink);
+  background: rgba(255, 250, 240, 0.6);
+}
+
+.contents-browse .seg button {
+  padding: 4px 12px;
 }
 
 .contents-trademarks {
@@ -3166,6 +3225,39 @@ a.entry-card:hover {
   color: var(--ink-2);
 }
 
+/* Review cards due: a quieter way in, under the first. */
+.home-due {
+  margin: 16px 0 0;
+}
+
+.home-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font: 500 14px/1.2 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 140ms,
+    background-color 140ms;
+}
+
+.home-review::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sanguine);
+}
+
+.home-review:hover {
+  border-color: var(--ink-2);
+  background: rgba(255, 250, 240, 0.85);
+}
+
 .home-steps {
   display: flex;
   flex-wrap: wrap;
@@ -3205,10 +3297,12 @@ a.entry-card:hover {
   padding: 12px clamp(20px, 3vw, 44px) 18px 8px;
 }
 
+/* Its right edge lines up with the language button's, above it (.home-top's padding). */
 .home-arrange {
   position: relative;
   z-index: 6;
   align-self: flex-end;
+  margin-right: calc(14px - clamp(20px, 3vw, 44px));
   margin-bottom: 8px;
   font-size: 13px;
 }
@@ -3268,20 +3362,67 @@ a.entry-card:hover {
   transition: filter 0.3s;
 }
 
+/* Named: pointed at, focused, lit by the spotlight, or tapped once on a touch screen. */
 .cab-spec:hover,
 .cab-spec:focus-visible,
-.cab-spec.lit {
+.cab-spec.lit,
+.cab-spec.named {
   z-index: 4;
 }
 
 .cab-spec:hover img,
 .cab-spec:focus-visible img,
-.cab-spec.lit img {
+.cab-spec.lit img,
+.cab-spec.named img {
   filter: drop-shadow(0 8px 12px rgba(43, 33, 24, 0.28));
 }
 
-.cab:has(.cab-spec:hover, .cab-spec:focus-visible) .cab-spec:not(:hover, :focus-visible) .cab-ink {
+.cab:has(.cab-spec:hover, .cab-spec:focus-visible, .cab-spec.named) .cab-spec:not(:hover, :focus-visible, .named) .cab-ink {
   opacity: 0.42;
+}
+
+/* What the learner has done here, in a corner: a small tick once its page was opened, the
+   recap's seal once its lesson is done. A specimen never opened looks as it always did. */
+.cab-mark {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--ink-2);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.cab-mark .tick {
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cab-mark.done {
+  top: -9px;
+  right: -9px;
+  width: 21px;
+  height: 21px;
+  stroke: var(--sanguine);
+  opacity: 0.85;
+  transform: rotate(-12deg);
+}
+
+.cab-mark.done circle {
+  stroke-width: 7;
+}
+
+.cab-mark.done .inner {
+  stroke-width: 3;
+  stroke-dasharray: 5 7;
+}
+
+.cab-mark.done .tick {
+  stroke-width: 10;
+  opacity: 0.55;
 }
 
 .cab-tag {
@@ -3293,7 +3434,7 @@ a.entry-card:hover {
   padding: 5px 12px 6px;
   border: 1px solid var(--rule);
   border-radius: 10px;
-  background: rgba(250, 245, 236, 0.95);
+  background: #faf5ec;
   box-shadow: 0 6px 16px -8px rgba(43, 33, 24, 0.35);
   text-align: center;
   white-space: nowrap;
@@ -3319,7 +3460,8 @@ a.entry-card:hover {
 
 .cab-spec:hover .cab-tag,
 .cab-spec:focus-visible .cab-tag,
-.cab-spec.lit .cab-tag {
+.cab-spec.lit .cab-tag,
+.cab-spec.named .cab-tag {
   opacity: 1;
   translate: calc(-50% + var(--shift, 0px)) 10px;
 }
@@ -3336,10 +3478,10 @@ a.entry-card:hover {
   animation: cab-shelf 0.6s ease-out both;
 }
 
+/* A unit's name, above its first shelf's specimens (homeLayout.ts places it). */
 .cab-unit {
   position: absolute;
   left: 10px;
-  top: 6px;
   font: 500 20px/1.1 var(--hand);
   color: var(--sepia);
   white-space: nowrap;
@@ -3353,6 +3495,11 @@ a.entry-card:hover {
   margin: 12px 0 0;
   font: 500 19px/1.1 var(--hand);
   color: var(--ink-2);
+}
+
+/* Under the cloud, centred with it; under the shelves, at their left edge. */
+.cab[data-arrange="cloud"] ~ .home-scale {
+  justify-content: center;
 }
 
 .home-scale-bar {
@@ -3413,8 +3560,19 @@ a.entry-card:hover {
     padding: 20px 20px 32px;
   }
 
+  .home-arrange {
+    margin-right: -6px;
+  }
+
+  /* Smaller, so the cabinet starts in the first screen. */
   .home-headline {
-    font-size: clamp(32px, 8.4vw, 44px);
+    margin-bottom: 14px;
+    font-size: clamp(30px, 7.6vw, 40px);
+  }
+
+  .home-lede {
+    margin-bottom: 22px;
+    font-size: 18px;
   }
 
   .home-steps {

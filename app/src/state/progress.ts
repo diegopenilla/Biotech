@@ -103,6 +103,16 @@ export const INTERVALS = [0, 1, 3, 7, 21];
 export const partCard = (entry: string, part: string) => `part:${entry}:${part}`;
 export const predictCard = (entry: string, stop: string) => `predict:${entry}:${stop}`;
 
+/** How many review cards are due by `day`, per entry (read from the card ids above). */
+export function dueByEntry(p: Progress, day = today()): Map<string, number> {
+  const due = new Map<string, number>();
+  for (const [id, card] of Object.entries(p.cards)) {
+    const entry = id.split(":")[1];
+    if (entry && card.due <= day) due.set(entry, (due.get(entry) ?? 0) + 1);
+  }
+  return due;
+}
+
 /**
  * Parse stored data slice by slice; `damaged` if any slice had to be dropped. Slices this
  * version doesn't know are kept as they are (all but `v`, the format version, rewritten on save).
