@@ -93,12 +93,16 @@ export function Scene(p: SceneProps) {
   const { molecule, spec, lod } = p;
   const level = Math.min(lod, molecule.lods.length - 1);
   const pack = molecule.lods[level];
+  // While the atoms are still loading, the residue beads hold their place: the layer is keyed by
+  // the level actually drawn, so the atoms dissolve in over the beads when they arrive.
+  const drawn = molecule.lods.lastIndexOf(pack);
+  const waiting = molecule.partial?.includes(level) ?? false;
   const pickPack = molecule.lods[Math.min(1, molecule.lods.length - 1)];
   const meshRef = useRef<Mesh>(null);
   // The plane actually drawn: the learner's cut wins over a slice view's own clip. Picking and
   // label anchors use the same one, so they work on the cut face.
   const clip = useMemo(() => (p.cut ? new Vector4(...p.cut) : spec.clip), [p.cut, spec.clip]);
-  const { outgoing, fade } = useCrossFade({ key: `${molecule.path}|${level}`, pack, table: p.table }, p.animate);
+  const { outgoing, fade } = useCrossFade({ key: `${molecule.path}|${drawn}`, pack, table: p.table }, p.animate);
   useEffect(() => {
     document.body.dataset.xr = inXR ? "1" : "0";
     // Margin labels are a desktop overlay; in a headset they would float meaninglessly.
@@ -148,7 +152,7 @@ export function Scene(p: SceneProps) {
           />
         )}
         <SpherePackMesh
-          key={`${molecule.path}|${level}`}
+          key={`${molecule.path}|${drawn}`}
           meshRef={meshRef}
           pack={pack}
           pickPack={pickPack}
@@ -170,7 +174,7 @@ export function Scene(p: SceneProps) {
         />
       </group>
       {!inXR && <Probe {...p} clip={clip} meshRef={meshRef} pickPack={pickPack} />}
-      <ReadySignal readyKey={`${p.readyKey}|${inXR ? "xr" : "desktop"}`} needsRig={!inXR} />
+      <ReadySignal readyKey={`${p.readyKey}|${inXR ? "xr" : "desktop"}${waiting ? "|beads" : ""}`} needsRig={!inXR} waiting={waiting} />
     </>
   );
 }
@@ -594,8 +598,11 @@ function placeAnchors(
   return out;
 }
 
-/** Sets <body data-ready> once the requested framing has been drawn (used by e2e tests). */
-function ReadySignal({ readyKey, needsRig }: { readyKey: string; needsRig: boolean }) {
+/**
+ * Sets <body data-ready> once the requested framing has been drawn (used by e2e tests). Not
+ * while `waiting`: residue beads standing in for atoms still on their way are not that framing.
+ */
+function ReadySignal({ readyKey, needsRig, waiting }: { readyKey: string; needsRig: boolean; waiting: boolean }) {
   const frames = useRef(0);
   const key = useRef("");
   useFrame(({ invalidate }) => {
@@ -604,6 +611,7 @@ function ReadySignal({ readyKey, needsRig }: { readyKey: string; needsRig: boole
       frames.current = 0;
       document.body.dataset.ready = "0";
     }
+    if (waiting) return;
     if (frames.current < 3) invalidate();
     if (document.fonts && document.fonts.status !== "loaded") return;
     if (rig.fading || (needsRig && (!rig.placed || rig.flying))) return void invalidate();

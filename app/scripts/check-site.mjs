@@ -4,6 +4,8 @@
 //   · the icons and the share card exist at their sizes, and the manifest's icons exist
 //   · the privacy, licence and Impressum pages exist in every live language, each with a title, a description, a
 //     canonical link, hreflang alternates that are pages, and links that resolve; the Impressum is noindex
+//   · the 404 page exists in every live language (noindex, no canonical), lists every ready entry, and Cloudflare
+//     is told to serve it (wrangler.jsonc not_found_handling)
 //   · no HTML file carries an inline script or an inline event handler (the CSP allows script-src 'self' only)
 //   · sitemap.xml lists exactly the home page and every ready entry in every language, as the app addresses them,
 //     plus the indexable static pages; every URL resolves to a page or a real entry; no Impressum
@@ -11,7 +13,7 @@
 // Usage: node scripts/check-site.mjs   (after vite build)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { NOINDEX, PAGES, SITE, appPath, pagePath, siteLocales } from "../site/site.mjs";
+import { NOINDEX, NOT_FOUND, PAGES, SITE, appPath, pagePath, siteLocales } from "../site/site.mjs";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const problems = [];
@@ -73,7 +75,7 @@ const served = (path) => {
   const p = path.replace(/^\//, "");
   return p === "" || html.includes(`${p}.html`) || files.includes(p);
 };
-for (const { id } of locales) for (const page of PAGES) {
+for (const { id } of locales) for (const page of [...PAGES, NOT_FOUND]) {
   const f = `${pagePath(id, page, source).slice(1)}.html`;
   if (!has(f)) fail(`no ${page} page in ${id} (${f})`);
 }
@@ -89,19 +91,21 @@ for (const f of html) {
   if (f === "index.html") continue;
   const lang = /<html lang="([\w-]+)"/.exec(doc)?.[1];
   const page = f.replace(/\.html$/, "").split("/").pop();
+  const missing = page === NOT_FOUND;
   const want = [
     ["<title>", /<title>[^<]{8,}<\/title>/],
     ["description", /<meta name="description" content="[^"]{30,}"/],
     ["canonical", new RegExp(`<link rel="canonical" href="${site}${pagePath(lang, page, source)}"`)],
     ["hreflang x-default", /hreflang="x-default"/],
     ["og:image", new RegExp(`<meta property="og:image" content="${site}/og\\.png"`)],
-  ];
+  ].filter(([what]) => !missing || !/canonical|hreflang/.test(what)); // the 404 page answers for any address
   for (const [what, re] of want) if (!re.test(doc)) fail(`${f}: no ${what}`);
+  if (missing && /rel="(canonical|alternate)"/.test(doc)) fail(`${f}: the 404 page names an address of its own`);
   if (!lang || !locales.some((l) => l.id === lang)) fail(`${f}: language ${lang} is not offered`);
   for (const m of doc.matchAll(/<link rel="alternate" hreflang="([\w-]+)" href="https:\/\/[^/"]+([^"]*)"/g))
     if (!served(m[2])) fail(`${f}: hreflang ${m[1]} points at ${m[2]}, which is not a page`);
   const noindex = /<meta name="robots" content="noindex">/.test(doc);
-  if (noindex !== NOINDEX.has(page)) fail(`${f}: ${noindex ? "noindex but should be indexed" : "should be noindex"}`);
+  if (noindex !== (missing || NOINDEX.has(page))) fail(`${f}: ${noindex ? "noindex but should be indexed" : "should be noindex"}`);
   for (const m of doc.matchAll(/href="(\/[^"#]*)"/g)) {
     const [path, query] = m[1].split("?");
     if (path === "/" && query) continue; // the app (home in a language): checked through the sitemap below
@@ -124,6 +128,7 @@ for (const { id } of locales) {
   for (const p of PAGES) if (!NOINDEX.has(p)) expected.add(SITE + pagePath(id, p, source));
 }
 for (const u of expected) if (!listed.has(u)) fail(`sitemap.xml: missing ${u}`);
+if (listed.has(`${SITE}/${NOT_FOUND}`)) fail("sitemap.xml lists the 404 page");
 for (const u of listed) if (!expected.has(u)) fail(`sitemap.xml: lists ${u}, which it should not`);
 for (const [hreflang, u] of [...[...listed].map((u) => ["loc", u]), ...alternates]) {
   if (!u.startsWith(`${SITE}/`)) { fail(`sitemap.xml: ${u} is not on ${SITE}`); continue; }
@@ -136,6 +141,16 @@ for (const [hreflang, u] of [...[...listed].map((u) => ["loc", u]), ...alternate
   const entry = url.searchParams.get("entry");
   if (entry !== null && !readyBy[lang].has(entry)) fail(`sitemap.xml: ${u}: no ready entry "${entry}" in ${lang}`);
 }
+
+/* The 404 page: every ready entry, and Cloudflare told to serve it. */
+for (const { id } of locales) {
+  const f = `${pagePath(id, NOT_FOUND, source).slice(1)}.html`;
+  if (!has(f)) continue;
+  const linked = new Set([...read(f).matchAll(/href="\/\?([^"]+)"/g)].map((m) => new URLSearchParams(unescape(m[1])).get("entry")));
+  for (const e of readyBy[id]) if (!linked.has(e)) fail(`${f}: no link to ${e}`);
+}
+const wrangler = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+if (!/"not_found_handling":\s*"404-page"/.test(wrangler)) fail('wrangler.jsonc: assets.not_found_handling is not "404-page", so unknown addresses get an empty page');
 
 /* robots.txt, licenses.txt, _headers. */
 if (!has("robots.txt") || !read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt does not name the sitemap");

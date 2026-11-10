@@ -2,6 +2,9 @@
 // compiled codex in public/codex/):
 //   /privacy, /licenses, /impressum            the static pages, in English
 //   /<lang>/privacy, /<lang>/licenses, …       the same pages in every other live language (/es, /pt-BR, /fr, /de)
+//   /404.html, /<lang>/404.html                the page for an address that has none, with the atlas's contents;
+//                                              Cloudflare serves the nearest one with status 404 (wrangler.jsonc
+//                                              not_found_handling), and so does `vite preview` (sitePlugin below)
 //   /sitemap.xml                               the home page and every ready entry, as the app addresses them
 //                                              (?entry=<id>&lang=<lang>), with their language alternates, and the
 //                                              privacy and licence pages. The Impressum is noindex and left out.
@@ -16,7 +19,7 @@
 // The pages are plain HTML with an inline stylesheet and no script at all (the CSP allows script-src 'self' only).
 // Vite builds them (sitePlugin in vite.config.ts) and serves them in dev; scripts/check-site.mjs checks dist/.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parse } from "yaml";
 import { IMPRESSUM, OPERATOR, WORDS } from "./words.mjs";
 
@@ -25,6 +28,8 @@ export const SITE = "https://zoomarium.com";
 export const PAGES = ["privacy", "licenses", "impressum"];
 /** Pages search engines are asked to skip (and the sitemap leaves out). */
 export const NOINDEX = new Set(["impressum"]);
+/** The page served for an address that has none, as `404.html` in each language's folder. */
+export const NOT_FOUND = "404";
 const CATALOG_KEY = { privacy: "legal.privacy", licenses: "legal.licenses", impressum: "legal.impressum" };
 
 const APP = new URL("..", import.meta.url).pathname;
@@ -193,20 +198,31 @@ address{font-style:normal}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot a{color:var(--ink-2)}
 .foot a[aria-current]{color:var(--ink);text-decoration:none;font-weight:600}
-.foot .back{margin-inline-start:auto}`,
+.foot .back{margin-inline-start:auto}
+.open{display:inline-block;margin:6px 0 4px;padding:9px 18px;border:1px solid var(--sanguine);border-radius:999px;text-decoration:none;font-weight:600}
+.open:hover{background:var(--sanguine);color:var(--paper)}
+h3{font:600 19px/1.3 "EB Garamond",Garamond,"Times New Roman",serif;margin:24px 0 6px}
+.entries{list-style:none;margin:0;padding:0;columns:2 15rem;column-gap:28px;font-size:16px}
+.entries li{break-inside:avoid;padding:3px 0}
+.entries .no{display:inline-block;min-width:4.6em;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}`,
   ].join("\n");
 }
 
 function shell({ lang, source, locales, page, title, description, body, cat, fonts }) {
+  // The 404 page answers for any address: it names no address of its own, and its languages lead to the atlas.
+  const missing = page === NOT_FOUND;
   const path = pagePath(lang, page, source);
-  const noindex = NOINDEX.has(page);
-  const alternates = [
-    ...locales.map((l) => `<link rel="alternate" hreflang="${l.id}" href="${SITE}${pagePath(l.id, page, source)}">`),
-    `<link rel="alternate" hreflang="x-default" href="${SITE}${pagePath(source, page, source)}">`,
-  ].join("\n");
+  const noindex = missing || NOINDEX.has(page);
+  const alternates = missing
+    ? ""
+    : [
+        `<link rel="canonical" href="${SITE}${path}">`,
+        ...locales.map((l) => `<link rel="alternate" hreflang="${l.id}" href="${SITE}${pagePath(l.id, page, source)}">`),
+        `<link rel="alternate" hreflang="x-default" href="${SITE}${pagePath(source, page, source)}">`,
+      ].join("\n") + "\n";
   const ogLocale = lang.replace("-", "_");
   const langs = locales
-    .map((l) => `<a href="${pagePath(l.id, page, source)}" hreflang="${l.id}" lang="${l.id}"${l.id === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`)
+    .map((l) => `<a href="${missing ? appPath(l.id, null, source) : pagePath(l.id, page, source)}" hreflang="${l.id}" lang="${l.id}"${l.id === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`)
     .join("");
   const foot = PAGES.map(
     (p) => `<a href="${pagePath(lang, p, source)}"${p === page ? ' aria-current="page"' : ""}>${esc(cat[CATALOG_KEY[p]])}</a>`,
@@ -219,9 +235,7 @@ function shell({ lang, source, locales, page, title, description, body, cat, fon
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(`${title} · ${cat["app.name"]}`)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${SITE}${path}">
-${alternates}
-<meta name="theme-color" content="#f3ebdd">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}${alternates}<meta name="theme-color" content="#f3ebdd">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -230,8 +244,7 @@ ${alternates}
 <meta property="og:locale" content="${ogLocale}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png">
+${missing ? "" : `<meta property="og:url" content="${SITE}${path}">\n`}<meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 ${style(fonts)}
@@ -260,6 +273,38 @@ function proseBody(w, lang, source, vars, extra = "") {
     `<p class="intro">${inline(w.intro, lang, source, vars)}</p>`,
     ...w.sections.map((s) => `<h2>${esc(s.h)}</h2>\n${s.p.map((p) => `<p>${inline(p, lang, source, vars)}</p>`).join("\n")}`),
     extra,
+  ].join("\n");
+}
+
+/** The 404 page: what happened, the way into the atlas, and every ready entry by unit, in reading order. */
+function notFoundBody(w, cat, index, lang, source) {
+  const list = (heading, entries) => {
+    const items = entries.map((e) => {
+      const no = cat["entry.number"].replace("{number}", String(e.number).padStart(3, "0"));
+      return `<li><a href="${esc(appPath(lang, e.id, source))}"><span class="no">${esc(no)}</span>${esc(e.title)}</a></li>`;
+    });
+    return `<h3>${esc(heading)}</h3>\n<ul class="entries">\n${items.join("\n")}\n</ul>`;
+  };
+  const byId = new Map(index.entries.map((e) => [e.id, e]));
+  const chapters = new Map(index.chapters.map((c) => [c.id, c]));
+  const units = index.units
+    .map((u, i) => {
+      const ready = u.chapters
+        .flatMap((c) => chapters.get(c)?.entries ?? [])
+        .map((id) => byId.get(id))
+        .filter((e) => e?.status === "available");
+      return ready.length ? list(`${cat["contents.unit"].replace("{number}", i + 1)} · ${u.title}`, ready) : "";
+    })
+    .filter(Boolean);
+  const placed = new Set(index.chapters.flatMap((c) => c.entries));
+  const rest = index.entries.filter((e) => e.status === "available" && !placed.has(e.id)).sort((a, b) => a.number - b.number);
+  if (rest.length) units.push(list(cat["contents.more"], rest));
+  return [
+    `<h1>${esc(w.title)}</h1>`,
+    `<p class="intro">${esc(w.intro)}</p>`,
+    `<p><a class="open" href="${appPath(lang, null, source)}">${esc(w.home)}</a></p>`,
+    `<h2>${esc(cat["contents.title"])}</h2>`,
+    ...units,
   ].join("\n");
 }
 
@@ -305,6 +350,10 @@ export function buildSite({ fonts = {} } = {}) {
       description: `${w.impressum.title}: ${w.impressum.intro} ${cat["app.name"]}, zoomarium.com.`,
       body: impressumBody(w.impressum),
     });
+    files[file(NOT_FOUND)] = shell({
+      ...common, page: NOT_FOUND, title: w.notFound.title, description: w.notFound.description,
+      body: notFoundBody(w.notFound, cat, JSON.parse(read(`public/codex/${lang}/index.json`)), lang, source),
+    });
   }
 
   // The sitemap: the app's pages (home and every ready entry) and the indexable static pages, each with its
@@ -349,10 +398,46 @@ const FONT_FILES = {
   "inter-600": "inter-latin-600-normal",
 };
 
-/** Builds the site's files into dist/, and serves the pages from memory in dev. */
+/**
+ * Whether `vite preview` would find a file for this path in dist/ (as Cloudflare's assets do, with
+ * html_handling's default: /privacy is privacy.html, /es/ is es/index.html).
+ */
+function servedFrom(dist, path) {
+  const at = join(dist, path);
+  if (!at.startsWith(dist)) return true; // not ours to answer
+  if (path.endsWith("/")) return existsSync(join(at, "index.html"));
+  return existsSync(at) || existsSync(`${at}.html`) || existsSync(join(at, "index.html"));
+}
+
+/** Builds the site's files into dist/, serves the pages from memory in dev, and the 404 page in preview. */
 export function sitePlugin() {
   return {
     name: "zoomarium-site",
+    // An address with no file gets the nearest 404.html up its path, with status 404, as Cloudflare does
+    // (wrangler.jsonc: not_found_handling "404-page"). Without this, preview would answer with the app.
+    configurePreviewServer(server) {
+      const dist = resolve(server.config.root, server.config.build.outDir);
+      server.middlewares.use((req, res, next) => {
+        let path;
+        try {
+          path = decodeURIComponent((req.url ?? "/").split("?")[0]);
+        } catch {
+          return next();
+        }
+        if (path === "/" || servedFrom(dist, path)) return next();
+        const parts = path.split("/").filter(Boolean);
+        const dirs = path.endsWith("/") ? parts : parts.slice(0, -1);
+        for (let n = dirs.length; n >= 0; n--) {
+          const page = join(dist, ...dirs.slice(0, n), "404.html");
+          if (!existsSync(page)) continue;
+          for (const [k, v] of Object.entries(server.config.preview.headers ?? {})) res.setHeader(k, v);
+          res.statusCode = 404;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          return res.end(readFileSync(page));
+        }
+        next();
+      });
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = (req.url ?? "").split("?")[0];

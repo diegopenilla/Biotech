@@ -187,3 +187,33 @@ test("search engines get a sitemap of real pages and a canonical address for eac
   await page.goto("/?persist=0");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/");
 });
+
+test("an unknown address gets a real 404 page in its language, leading to the atlas and every entry", async ({ page }) => {
+  const { offsite, violations } = watch(page);
+  for (const [path, lang, home] of [
+    ["/lysozyme", "en", "/"],
+    ["/de/nirgendwo", "de", "/?lang=de"],
+  ]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+    expect(res?.headers()["content-security-policy"], path).toContain("default-src 'self'");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    expect(await page.locator("script").count(), "no script on a static page").toBe(0);
+    await expect(page.locator(`a.open[href="${home}"]`)).toBeVisible();
+    expect(await page.locator(".entries a").count()).toBeGreaterThan(40);
+  }
+  await page.locator(".entries a").first().click();
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+});
+
+test("before any script has run, the page shows paper, the top bar and the mark, and says when JavaScript is off", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const root = html.slice(html.indexOf('<div id="root">'));
+  expect(root).toContain('class="boot"');
+  expect(root).toMatch(/<noscript>[\s\S]*JavaScript[\s\S]*<\/noscript>/);
+});

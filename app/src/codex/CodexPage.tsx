@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { loadEntry } from "../content/load";
 import { currentLang, t } from "../i18n";
+import { formatPercent } from "../i18n/format";
 import type { CodexStore } from "../state/codex";
-import { useMolecule } from "../useMolecule";
+import { useMolecule, type MoleculeState } from "../useMolecule";
+import { InkPlate, InkSpecimen, SpecimenBoundary, useThumbnail } from "./InkPlate";
 import { Ledger } from "./Ledger";
 import { Specimen } from "./Specimen";
 import { ControlsDock, CutBar, OrbitStrip } from "./SpecimenChrome";
@@ -40,9 +42,88 @@ function useSecondLanguage(store: CodexStore) {
   }, [second, offered, id, setAlt]);
 }
 
+/**
+ * At the foot of the stage while a drawn model is still loading: its atoms (residue beads stand
+ * in), or another form of it (the one before stays up). Says so calmly if they don't arrive.
+ */
+function InkingNote({ state }: { state: MoleculeState }) {
+  const { molecule, error, progress, retry } = state;
+  if (error) {
+    return (
+      <p className="inking" role="status">
+        {t(molecule?.partial ? "page.atomsError" : "page.specimenError")}
+        <button className="retry" data-action="retry" onClick={retry}>
+          {t("app.retry")}
+        </button>
+      </p>
+    );
+  }
+  if (progress === null) return null;
+  return (
+    <p className="inking" role="status">
+      {t(molecule?.partial ? "page.atomsLoading" : "page.specimenLoading")}
+      {progress > 0 && <span className="pct" aria-hidden>{formatPercent(progress)}</span>}
+    </p>
+  );
+}
+
+/**
+ * The right-hand page: the living specimen, or while its pack loads the entry's ink drawing in
+ * the same place (the dock and the turnaround strip already at their heights, so nothing jumps),
+ * or, where the browser cannot draw in 3D, the ink drawings with the turnaround to page through.
+ */
+function SpecimenPage({ store, state }: { store: CodexStore; state: MoleculeState }) {
+  const { molecule, error, progress, retry } = state;
+  const thumbnail = useThumbnail(store);
+  if (!molecule) {
+    return (
+      <div className="specimen waiting">
+        <div className="specimen-stage">
+          <InkPlate
+            src={thumbnail}
+            caption={t(error ? "page.specimenError" : "page.specimenLoading")}
+            progress={error ? null : progress}
+            pulse={!error}
+            retry={error ? retry : undefined}
+          />
+          <div inert>
+            <ControlsDock store={store} molecule={null} />
+          </div>
+        </div>
+        <div className="orbit-strip" aria-hidden />
+      </div>
+    );
+  }
+  const inkOnly = (
+    <InkSpecimen store={store} molecule={molecule}>
+      <OrbitStrip store={store} molecule={molecule} />
+    </InkSpecimen>
+  );
+  if (!molecule.lods.length) return inkOnly;
+  return (
+    <SpecimenBoundary fallback={inkOnly}>
+      <Specimen
+        store={store}
+        molecule={molecule}
+        plate={<InkPlate src={thumbnail} caption={t("page.specimenLoading")} pulse />}
+        overlay={
+          <>
+            <CutBar store={store} molecule={molecule} />
+            <InkingNote state={state} />
+          </>
+        }
+      >
+        <ControlsDock store={store} molecule={molecule} />
+        <OrbitStrip store={store} molecule={molecule} />
+      </Specimen>
+    </SpecimenBoundary>
+  );
+}
+
 /** A codex entry as a two-page spread: ledger on the left, living specimen on the right. */
 export function CodexPage({ store }: { store: CodexStore }) {
-  const { molecule, error } = usePackMolecule(store);
+  const pack = usePackMolecule(store);
+  const molecule = pack.molecule;
   useSecondLanguage(store);
   const [sheetOpen, setSheetOpen] = useState(false);
   const turn = store((s) => s.turn);
@@ -78,14 +159,7 @@ export function CodexPage({ store }: { store: CodexStore }) {
             turn(d[0], d[1]);
           }}
         >
-          {molecule ? (
-            <Specimen store={store} molecule={molecule} overlay={<CutBar store={store} molecule={molecule} />}>
-              <ControlsDock store={store} molecule={molecule} />
-              <OrbitStrip store={store} molecule={molecule} />
-            </Specimen>
-          ) : (
-            <div className="loading">{error ? t("page.specimenError", { error }) : t("page.specimenLoading")}</div>
-          )}
+          <SpecimenPage store={store} state={pack} />
         </section>
       </main>
     </div>
@@ -96,6 +170,15 @@ export function CodexPage({ store }: { store: CodexStore }) {
 export function BareSpecimen({ store }: { store: CodexStore }) {
   const { molecule, error } = usePackMolecule(store);
   if (error) return <div className="error">{error}</div>;
-  return <div className="bare">{molecule && <Specimen store={store} molecule={molecule} />}</div>;
+  if (molecule && !molecule.lods.length) return <div className="error">{t("page.noWebgl")}</div>;
+  return (
+    <div className="bare">
+      {molecule && (
+        <SpecimenBoundary fallback={<div className="error">{t("page.noWebgl")}</div>}>
+          <Specimen store={store} molecule={molecule} />
+        </SpecimenBoundary>
+      )}
+    </div>
+  );
 }
 
