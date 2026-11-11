@@ -33,7 +33,7 @@ async function turnTo(page: Page, dir: "prev" | "next") {
 }
 
 test("previous and next turn through the codex in reading order, skipping entries not drawn yet", async ({ page }) => {
-  test.slow(); // every entry, each with its page-turn animation
+  test.setTimeout(25 * 60_000); // every entry, each with its page-turn animation: about 10 s a turn on CI's software WebGL
   await page.setViewportSize({ width: 1440, height: 900 });
   const order = readingOrder("de");
   expect(order.length).toBeGreaterThanOrEqual(2);

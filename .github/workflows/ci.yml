@@ -51,7 +51,7 @@ jobs:
   app:
     name: App (build + Playwright)
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: app
