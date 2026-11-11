@@ -348,6 +348,10 @@
         "type": "null"
        }
       ]
+     },
+     "review": {
+      "type": "boolean",
+      "const": false
      }
     },
     "required": [
@@ -613,6 +617,11 @@
          },
          "part": {
           "type": "string"
+         },
+         "codon": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
          }
         },
         "required": [
@@ -660,6 +669,11 @@
        "points"
       ],
       "additionalProperties": false
+     },
+     "codon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
      }
     },
     "required": [
@@ -671,6 +685,89 @@
     ],
     "additionalProperties": false
    }
+  },
+  "gene": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "reader": {
+     "type": "boolean"
+    },
+    "page": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "number": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "title": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "available",
+        "locked"
+       ]
+      }
+     },
+     "required": [
+      "id",
+      "number",
+      "title",
+      "status"
+     ],
+     "additionalProperties": false
+    },
+    "products": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "number": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "title": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "available",
+         "locked"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "number",
+       "title",
+       "status"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "id",
+    "symbol",
+    "reader"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

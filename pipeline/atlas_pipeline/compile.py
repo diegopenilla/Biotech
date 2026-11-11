@@ -27,6 +27,7 @@ import yaml
 from . import content
 from .build_molecule import OUT, build_variant
 from . import i18n
+from .gene import gene as gene_of
 from .i18n import PSEUDO, entry_units, index_units, pseudo_document
 from .content import (
     APP_PUBLIC, CONTENT, available_entries, codex, compiled_locales, entry_text, facts, locales, palette,
@@ -42,6 +43,27 @@ def _registry_ref(eid: str) -> dict:
         if e["id"] == eid:
             return {"id": eid, "number": e["number"], "title": e["title"], "status": e["status"]}
     raise ValueError(f"unknown codex entry {eid}")
+
+
+def _gene(entry_id: str, rec) -> dict | None:
+    """The gene an entry's variants are bound to, and the pages on the other side of it: on the
+    gene's own page (it opens on the reader), the entries it builds; on those, the gene's page."""
+    bound = list(dict.fromkeys(v.gene["id"] for v in rec.variants if v.gene))
+    if not bound:
+        return None
+    if len(bound) > 1:
+        raise content.ContentError(f"{entry_id}/recipe.yaml: its variants are bound to several genes {bound}; one per entry")
+    g = gene_of(bound[0])
+    out = {"id": g.id, "symbol": g.symbol, "reader": g.page == entry_id}
+    if g.page is None:
+        return out
+    if g.page not in {e["id"] for e in codex()["entries"]}:
+        raise content.ContentError(f"genes/{g.id}.yaml: page {g.page!r} is not a codex entry")
+    if g.page != entry_id:
+        return out | {"page": _registry_ref(g.page)}
+    others = [e for e in available_entries() if e != entry_id
+              and any(v.gene and v.gene["id"] == g.id for v in recipe(e).variants)]
+    return out | {"products": [_registry_ref(e) for e in others]}
 
 
 def _stat(s: dict) -> dict:
@@ -126,6 +148,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
             "note": t.get("note"),
             "label": t.get("label", True),
             "color": colors[roles[0]] if roles else None,
+            **({"review": False} if t.get("review") is False else {}),
         })
 
     used_facts = {s["fact"] for s in text.get("stats", []) if "fact" in s}
@@ -164,6 +187,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "default_view": text["default_view"],
         "views": [{"id": v["id"], "label": v["label"]} for v in rec.views],
         "tour": [_stop(t) for t in text.get("tour", [])],
+        **({"gene": g} if (g := _gene(entry_id, rec)) else {}),
     }
 
 

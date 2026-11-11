@@ -1,0 +1,119 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# This is a gene's page: it opens on the gene reader, and a stop or an observe may light a
+# codon there with `codon:` (see .claude/skills/zoom-atlas/reference/adding-a-gene.md).
+
+id: lysozyme-gene
+title: "Lysozyme gene"
+subtitle: "The hen's recipe for the egg-white enzyme that cuts open bacteria"
+why:
+  lead:
+    text: >-
+      Hen egg white contains lysozyme, an enzyme that cuts open the walls of
+      bacteria; you make your own in tears and saliva. This is the hen's gene
+      for it. Its first codons spell something that is not part of the enzyme at
+      all: a signal at the front of the new chain, which is then cut off.
+    facts: [lysozyme_first_enzyme_structure, lysozyme_body_defence, lysozyme_gene_exons]
+  points:
+    - id: signals
+      text: >-
+        Proteins carry built-in signals that decide where in the cell they go.
+        Finding that out earned Günter Blobel the 1999 Nobel Prize in Physiology
+        or Medicine.
+      facts: [protein_signals_nobel]
+    - id: working-pieces
+      text: >-
+        The gene is in four pieces, and they match the enzyme's working parts:
+        the second piece codes for the stretch that holds its catalytic
+        residues.
+      facts: [lysozyme_gene_exons]
+    - id: structure-first
+      text: >-
+        Lysozyme was the first enzyme whose three-dimensional structure was
+        worked out, in 1965. Its gene was read later, and then laid against the
+        structure, as on this page.
+      facts: [lysozyme_first_enzyme_structure, lysozyme_gene_exons]
+types: [nucleic-acid, translation, enzyme]
+wonder:
+  text: "The first 18 amino acids this gene spells are never part of the enzyme."
+  fact: lysozyme_gene_exons
+habitat: "Hen (Gallus gallus) · read in the cells that make egg white"
+related: [lysozyme, beta-globin-gene, ribosome]
+
+hook:
+  question: "Why would a gene spell 18 amino acids that the finished enzyme never has?"
+  text: "Read the gene for the enzyme in egg white, and find the part that is cut off."
+minutes: 5
+recap:
+  - "A gene can spell more than ends up in the protein: here the first 18 codons code for a signal peptide, which is cut off."
+  - "The gene's four coding pieces match working parts of the enzyme: {exon-2} codes for the stretch with both catalytic residues, {glu35} and {asp52}."
+  - "Codon numbers and amino-acid numbers can differ: this enzyme's amino acid 1 is the gene's codon 19."
+
+default_variant: hen
+variants:
+  hen: { label: "Hen egg white" }
+
+parts:
+  exon-1: { name: "exon 1", note: "After the signal peptide: amino acids 1 to 27, one end of the enzyme" }
+  exon-2: { name: "exon 2", note: "Amino acids 28 to 81, with both catalytic residues" }
+  exon-3: { name: "exon 3", note: "Amino acids 82 to 108, which help hold the sugar chain being cut" }
+  exon-4: { name: "exon 4", note: "Amino acids 109 to 129, the other end of the enzyme" }
+  glu35: { name: "glutamate 35", short: "Glu35", note: "One of the two residues that do the cutting; codon 53 of the gene" }
+  asp52: { name: "aspartate 52", short: "Asp52", note: "The other one, on the opposite wall of the cleft; codon 70 of the gene" }
+
+stats:
+  - { label: "Letters of coding DNA", measure: lyz_letters }
+  - { label: "Codons, with the stop", measure: lyz_codons }
+  - { label: "Exons", measure: lyz_exons, fact: lysozyme_gene_exons }
+
+default_view: front
+tour:
+  - id: cut-off-label
+    view: side
+    lod: 0
+    title: "A label that is cut off"
+    text: >-
+      The first 18 codons are hatched in the reader: point at one and nothing
+      lights up in the model. They spell a signal peptide, a label at the front
+      of the new chain. The label is cut off before the enzyme is finished, so
+      the enzyme in the model starts at codon 19: its amino acid 1.
+    predict:
+      question: "The gene spells 147 amino acids, but the enzyme in the model has 129. Where are the other 18?"
+      options:
+        - "They are the introns, cut out of the message"
+        - "They are a signal peptide, cut off the front of the chain"
+        - "They are folded inside, where the model hides them"
+        - "They come after the stop codon"
+      answer: 1
+      feedback:
+        - "Introns are cut out of the message before it is read, so they never spell amino acids at all."
+        - "Yes: the first 18 codons spell a signal peptide, which is cut off the new chain."
+        - "The model shows every atom of the finished enzyme, inside and out, and these 18 amino acids are not among them."
+        - "Nothing after the stop codon is read: the chain is let go there."
+      reveal: >-
+        They were at the front. The first 18 codons spell a signal peptide, and
+        it is cut off: the enzyme in the model begins at codon 19. So where the
+        model says amino acid 35, the gene says codon 53.
+      observe: { view: side, codon: 10 }
+  - id: working-pieces
+    view: front
+    lod: 0
+    codon: 53
+    title: "Pieces that match the enzyme's parts"
+    text: >-
+      The gene's four coding pieces show as bars over the letters and as four
+      colours in the fold. {exon-2} codes for the stretch around the cleft where
+      the cutting is done, with both catalytic residues, {glu35} and {asp52}.
+      {exon-1} and {exon-4} code for the two ends of the chain, which steady the
+      enzyme but do none of the cutting.
+    explain:
+      prompt: "In your own words: why does amino acid 35 of the enzyme come from codon 53 of the gene?"
+      model: >-
+        The gene spells more than the finished enzyme keeps. Its first 18 codons
+        code for a signal peptide, a label at the front of the new chain that is
+        cut off. Everything after it is shifted by 18: the enzyme's amino acid 1
+        is codon 19, and {glu35}, in the cleft, is codon 53.
+      points:
+        - "The first 18 codons spell a signal peptide."
+        - "The signal peptide is cut off the finished enzyme."
+        - "So an amino acid's number is its codon's number minus 18."

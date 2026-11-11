@@ -133,3 +133,10 @@ export const ResetIcon = (p: IconProps) => (
     <path d="M3 2.5v2.5h2.5" />
   </Icon>
 );
+
+/** A stretch of double helix: the gene reader. */
+export const GeneIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 1.5c0 4 7 3.5 7 6.5s-7 2.5-7 6.5M11.5 1.5c0 4-7 3.5-7 6.5s7 2.5 7 6.5M6 4h4M6 12h4" />
+  </Icon>
+);

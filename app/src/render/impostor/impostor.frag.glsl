@@ -21,9 +21,11 @@ varying float vPixel;
 varying vec3 vColor;
 varying float vDim;
 varying float vHighlight;
+varying float vMark;
 
 const float DIM_FILL = 0.72;
 const float DIM_INK = 0.6;
+const float MARK_DEPTH = 0.02;
 
 void main() {
   screenDoor(); // dither.glsl, prepended: drops this layer's share of a cross-dissolve
@@ -59,6 +61,9 @@ void main() {
 
   vec4 clip = projectionMatrix * vec4(hit, 1.0);
   gl_FragDepth = 0.5 * (clip.z / clip.w) + 0.5;
+  // Marked spheres keep their order among themselves but sit in front of everything else, so a
+  // residue inside the fold shows through the dimmed model around it.
+  if (vMark > 0.5) gl_FragDepth *= MARK_DEPTH;
 
   float fog = smoothstep(uFogNear, uFogFar, -hit.z) * uFogStrength;
   gl_FragColor = vec4(mix(color, uBackground, fog), alpha);

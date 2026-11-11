@@ -1,0 +1,302 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "gfp-gene",
+ "number": 63,
+ "title": "GFP-Gen",
+ "subtitle": "Das Quallen-Gen, das Forschende an andere Gene koppeln, damit deren Proteine leuchten",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotechnologie"
+  },
+  {
+   "id": "bioluminescence",
+   "label": "Biolumineszenz"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "Die Qualle Aequorea victoria gibt am Rand ihres Schirms grünes Licht ab. Dieses Gen ist das Rezept für das Protein hinter der Farbe, und mehr als das Rezept braucht es nicht: Bring diese Buchstaben in ein Bakterium oder einen Wurm, und auch ihre Zellen leuchten grün.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "marker",
+    "text": "Weil das Gen keine Helfer braucht, koppeln Forschende es an andere Gene. Das Protein, das sie verfolgen wollen, trägt dann seine eigene grüne Lampe, und sie können beobachten, wohin es in einer lebenden Zelle wandert.",
+    "facts": [
+     "gfp_marker",
+     "gfp_nobel"
+    ]
+   },
+   {
+    "id": "three-codons",
+    "text": "Drei Codons hintereinander, für Serin, Tyrosin und Glycin, werden zu dem Teil, der leuchtet: Im gefalteten Protein verbinden sich diese drei Aminosäuren zu einer einzigen ringförmigen Gruppe.",
+    "facts": [
+     "gfp_chromophore"
+    ]
+   },
+   {
+    "id": "other-colours",
+    "text": "Ändere das Codon für Tyrosin 66 in eines für Histidin, und das Protein leuchtet blau. Mit Mischungen solcher farbigen Proteine können Forschende benachbarte Nervenzellen voneinander unterscheiden.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Diese Sequenz wurde von der Botschaft abgelesen, darum zeigt sie keine Nähte; in der Qualle besteht das Gen aus mindestens drei Stücken.",
+  "fact": "gfp_gene_cdna"
+ },
+ "habitat": "Qualle Aequorea victoria · abgelesen in den lichterzeugenden Zellen am Rand ihres Schirms",
+ "hook": {
+  "question": "Wie können drei gewöhnliche Codons den Teil eines Proteins buchstabieren, der leuchtet?",
+  "text": "Lies das Quallen-Gen, das Biologen als Markierung nutzen."
+ },
+ "minutes": 5,
+ "recap": [
+  "Das GFP-Gen allein genügt, damit eine Zelle grün leuchtet: Sein Protein baut sich seinen eigenen {chromophore}.",
+  "Die Codons 65 bis 67 buchstabieren Serin, Tyrosin und Glycin; in der gefalteten Kette verbinden sich diese drei zu einer einzigen Gruppe, im Inneren des {barrel|β-Fasses}.",
+  "Das Protein einer Struktur kann vom Gen abweichen: Dieses Modell hat ein Threonin, wo Codon 65 für Serin codiert, eine Änderung aus dem Labor."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Grün fluoreszierendes Protein",
+   "status": "available"
+  },
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorin",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Beta-Globin-Gen",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "Quallen-GFP (hellere Form S65T)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/gfp-gene/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "β-Fass",
+   "short": null,
+   "note": "Elf β-Stränge, zu einer Dose gerollt",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "caps",
+   "name": "Deckel",
+   "short": null,
+   "note": "Schleifen, die beide Enden der Dose schließen",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "zentrale Helix",
+   "short": null,
+   "note": "Läuft mitten durch die Dose nach oben und trägt den Chromophor",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "Chromophor",
+   "short": null,
+   "note": "Drei Aminosäuren, zu einer einzigen Gruppe verbunden: der Teil, der leuchtet",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "gfp_letters",
+   "label": "Buchstaben codierender DNA",
+   "measure": "gfp_letters"
+  },
+  {
+   "id": "gfp_codons",
+   "label": "Codons, mit dem Stoppcodon",
+   "measure": "gfp_codons"
+  },
+  {
+   "id": "height",
+   "label": "Höhe",
+   "measure": "height",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "gfp_blue_variant": {
+   "statement": "Die Bildung des GFP-Chromophors braucht molekularen Sauerstoff, aber keine Enzyme oder Cofaktoren. Unter den auf veränderte Farben durchmusterten Mutanten fluoreszierte die auffälligste blau: Sie trug Histidin anstelle von Tyrosin 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "In Brainbow-Mäusen stellt jedes Neuron eine zufällige Mischung aus drei oder mehr fluoreszierenden Proteinen her, sodass benachbarte Zellen verschiedene Farben annehmen; in einem kleinen Volumen des Kleinhirns wurden Hunderte benachbarter Axone in etwa 90 Farben verfolgt.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "Der Chromophor des GFP entsteht durch spontane Zyklisierung und Oxidation der Reste 65–67 (Ser oder Thr, Tyr, Gly) und braucht die native Faltung, um sich zu bilden und zu fluoreszieren; das Protein ist ein β-Fass aus 11 Strängen mit einer koaxialen Helix, und der Chromophor bildet sich aus dieser zentralen Helix.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_gene_cdna": {
+   "statement": "Die cDNA gfp10 der Qualle Aequorea victoria codiert für ein grün fluoreszierendes Protein aus 238 Aminosäuren. Ein genomischer Klon zeigt, dass das Gen selbst aus mindestens drei Exons besteht, verteilt über 2,6 kb.",
+   "source": {
+    "citation": "Prasher DC, Eckenrode VK, Ward WW, Prendergast FG, Cormier MJ (1992) Primary structure of the Aequorea victoria green-fluorescent protein. Gene 111:229–233.",
+    "doi": "10.1016/0378-1119(92)90691-H",
+    "pmid": 1347277
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "Die Qualle Aequorea victoria gibt grünliches Licht ab (Maximum bei 508 nm), wenn sie elektrisch oder mechanisch gereizt wird. Das Licht stammt aus lichterzeugenden Zellen am Schirmrand und beruht auf zwei Proteinen, die zusammenarbeiten: Aequorin und grün fluoreszierendem Protein.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "Die cDNA für das GFP von Aequorea erzeugt ein fluoreszierendes Protein, wenn sie in Bakterien (Escherichia coli) oder in einem Fadenwurm (Caenorhabditis elegans) exprimiert wird. Weitere Substrate oder Cofaktoren sind nicht nötig, daher lässt sich mit GFP verfolgen, wann Gene abgelesen werden und wohin Proteine in lebenden Organismen gelangen.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
+   }
+  },
+  "gfp_nobel": {
+   "statement": "Der Nobelpreis für Chemie 2008 wurde gemeinsam an Osamu Shimomura, Martin Chalfie und Roger Y. Tsien für die Entdeckung und Weiterentwicklung des grün fluoreszierenden Proteins, GFP, verliehen.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Schnitt längs durch das Fass"
+  }
+ ],
+ "tour": [
+  {
+   "id": "gene-alone",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Gen, das keine Hilfe braucht",
+   "text": "Das ist die codierende Sequenz des Quallen-GFP: Codons für 238 Aminosäuren und ein Stoppcodon. Zu einer Kette abgelesen, faltet sie sich zu einem {barrel}, das an beiden Enden von seinen {caps|Deckeln} verschlossen wird, und sonst ist nichts aus der Qualle nötig, damit es leuchtet. Darum taugt das Gen als Markierung: Eine Zelle, die diese Buchstaben liest, leuchtet grün auf.",
+   "predict": {
+    "question": "Forschende brachten dieses Quallen-Gen, und sonst nichts aus der Qualle, in Bakterien ein. Was geschah?",
+    "options": [
+     "Nichts: Bakterien können ein Quallen-Gen nicht lesen",
+     "Die Bakterien stellten das Protein her, aber es blieb dunkel",
+     "Die Bakterien leuchteten grün",
+     "Die Bakterien leuchteten, aber nur, wenn sie Quallenextrakt bekamen"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Sie konnten es lesen: Eine Kopie der Botschaft des Gens erzeugte GFP im Bakterium Escherichia coli.",
+     "Das Protein braucht keinen Helfer, um zu leuchten: Sein Chromophor bildet sich von selbst, sobald sich die Kette gefaltet hat.",
+     "Ja: Das Gen allein genügte, in einem Bakterium und in einem Fadenwurm.",
+     "Es war kein Extrakt nötig: GFP braucht kein weiteres Substrat und keinen Cofaktor."
+    ],
+    "reveal": "Sie leuchteten grün, und ebenso ein Fadenwurm, der dasselbe Gen bekam. Die Kette faltet sich und baut ihren eigenen Chromophor, ohne Enzym oder Cofaktor aus der Qualle, also genügt das Gen allein.",
+    "observe": {
+     "view": "barrel-slice",
+     "part": "chromophore",
+     "codon": 66
+    },
+    "key": "66cd88e68bcd"
+   }
+  },
+  {
+   "id": "three-codons",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 66,
+   "title": "Aus drei Codons wird eine Lampe",
+   "text": "Die Codons 65, 66 und 67 lauten TCT TAT GGT: Serin, Tyrosin, Glycin. Zeig auf eines der drei, egal welches, und dieselbe Gruppe leuchtet in der Mitte des Fasses auf, an der {central-helix|zentralen Helix}: der {chromophore}. Sobald sich die Kette gefaltet hat, verbinden sich diese drei Aminosäuren zu einem Ring, und dieser Ring ist es, der leuchtet."
+  },
+  {
+   "id": "model-and-gene",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 65,
+   "title": "Das Modell ist nicht ganz das Gen",
+   "text": "Codon 65 codiert für Serin, aber der Gen-Leser vermerkt, dass dieses Modell dort ein Threonin hat. Das Protein in dieser Struktur wurde im Labor verändert: Es ist die Form S65T des GFP. Eine Struktur zeigt das Protein, das für das Experiment hergestellt wurde; der Eintrag des Gens zeigt die Buchstaben, die die Qualle trägt.",
+   "explain": {
+    "key": "b673f211ad53",
+    "prompt": "In deinen Worten: Warum lassen sich mit dem GFP-Gen andere Proteine markieren?",
+    "model": "Das Gen ist alles, was eine Zelle braucht, um das grüne Licht zu erzeugen. Seine Kette faltet sich zu einem Fass, und drei ihrer eigenen Aminosäuren, buchstabiert von den Codons 65 bis 67, verbinden sich zum {chromophore}, ohne Hilfe von irgendeinem anderen Teil der Qualle. Wird das Gen also an ein anderes Gen gekoppelt, trägt das Protein, das aus beiden entsteht, seine eigene Lampe.",
+    "points": [
+     "Das Protein baut seinen Chromophor aus seinen eigenen Aminosäuren.",
+     "Es ist kein Enzym oder Cofaktor aus der Qualle nötig.",
+     "An ein anderes Gen gekoppelt, lässt es das Protein dieses Gens leuchten."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "gfp",
+  "symbol": "GFP",
+  "reader": true,
+  "products": [
+   {
+    "id": "green-fluorescent-protein",
+    "number": 212,
+    "title": "Grün fluoreszierendes Protein",
+    "status": "available"
+   }
+  ]
+ }
+}

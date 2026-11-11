@@ -1,0 +1,46 @@
+entry: beta-globin-gene
+
+# One β chain of hemoglobin with its heme: what the beta-globin gene (content/genes/hbb.yaml)
+# codes for. A gene makes one chain, so every codon in the reader has one amino acid here.
+variants:
+  # Chain B of deoxyhemoglobin (4HHB), the usual sequence.
+  - { id: usual, pdb: 4HHB, organism: homo_sapiens, lineage: eukaryotic, chains: [B],
+      gene: { id: hbb, chains: [B] } }
+  # Chain B of deoxyhemoglobin S (2HBS): one letter of the gene differs (c.20A>T).
+  - { id: sickle, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic, chains: [B],
+      gene: { id: hbb, chains: [B], allele: sickle } }
+
+# Every entity of the deposited molecule needs a role, though only chain B is kept.
+roles:
+  - { entity: 'subunit alpha|alpha chain', role: globin_alpha }
+  - { entity: 'subunit beta|beta chain', role: globin_beta }
+  - { ligand: [HEM], role: heme }
+  - { ligand: [PO4], role: small_molecule }
+
+# The chain, by the exon that codes for each stretch. The gene's coding pieces are 92, 223 and
+# 129 letters long, and the first codon's methionine is cut off: exon 1 codes for amino acids
+# 1–30 (its last two letters start codon 31, which exon 2 finishes), exon 2 for 31–104 and
+# exon 3 for 105–146 (Craik, Buchman & Beychok 1980). Amino acid 6 is its own part: the one
+# the sickle-cell allele changes.
+parts:
+  - { id: exon-1, any: [{ roles: [globin_beta], residues: [1, 5] }, { roles: [globin_beta], residues: [7, 30] }],
+      role: exon_1 }
+  - { id: exon-2, roles: [globin_beta], residues: [31, 104], role: exon_2 }
+  - { id: exon-3, roles: [globin_beta], residues: [105, 146], role: exon_3 }
+  - { id: residue-6, roles: [globin_beta], residues: [6, 6], role: beta_globin_residue_6 }
+  - { id: heme, roles: [heme] }
+  - { id: phosphate, roles: [small_molecule] }
+
+# +Y from the start of the chain (exon 1) towards its end (exon 3), so both alleles face the same way.
+frame:
+  strategy: principal
+  up_from: [exon-1, residue-6]
+  up_toward: [exon-3]
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # The heme sits at about (5, 1, 7) and amino acid 6 at about (-21, -8, -5) in this frame.
+  - { id: heme, label: "Facing the heme", kind: elevation, direction: [0.6, 0.15, 0.8], up: [0, 1, 0] }
+  - { id: position-6, label: "Facing amino acid 6", kind: elevation, direction: [-0.92, -0.3, -0.25], up: [0, 1, 0] }
+
+orbit: { steps: 8 }

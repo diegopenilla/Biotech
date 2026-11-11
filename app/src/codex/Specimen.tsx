@@ -7,7 +7,7 @@ import { hexToRgb } from "../content/style";
 import type { ImpostorStyle } from "../render/impostor/SphereImpostorMaterial";
 import { createTable, writePartStates, writeRoleColors } from "../render/table";
 import { Scene, type FrameReserve } from "../Scene";
-import type { CodexStore, Look } from "../state/codex";
+import { readerOpen, type CodexStore, type Look } from "../state/codex";
 import { params } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { viewSpec } from "../views";
@@ -55,6 +55,9 @@ function impostorStyle(pal: CodexIndex["palette"], look: Look): ImpostorStyle {
     fogStrength: flat ? 0 : 0.45,
   };
 }
+
+/** The palette key of each base's colour, by its letter. */
+export const BASE_KEYS = [["A", "base_a"], ["C", "base_c"], ["G", "base_g"], ["T", "base_t"], ["U", "base_u"]] as const;
 
 /** How long a lost graphics context may take to come back before the page falls back to ink, ms. */
 const RESTORE_MS = 3000;
@@ -147,6 +150,10 @@ export function Specimen({
   const look = store((s) => s.look);
   const focus = store((s) => s.focus);
   const nudge = store((s) => s.nudge);
+  const hasBases = molecule.bases !== null;
+  const seqOpen = store((s) => readerOpen(s, hasBases)) && (hasBases || molecule.seq !== null);
+  const codon = store((s) => s.codonHover ?? s.codon);
+  const codonFocus = store((s) => s.codonFocus);
   const meta = molecule.meta;
   const spec = useMemo(() => viewSpec(meta, view), [meta, view]);
   const pal = index.palette;
@@ -159,11 +166,16 @@ export function Specimen({
     let tex = tables.current.get(meta);
     if (!tex) {
       tex = createTable();
-      writeRoleColors(tex, meta.roles, pal.colors);
+      // After the pack's own roles, a column for each base's colour (the base reader's lens).
+      writeRoleColors(tex, [...meta.roles, ...BASE_KEYS.map(([, key]) => key)], pal.colors);
       tables.current.set(meta, tex);
     }
     return tex;
   }, [meta, pal]);
+  const baseColumns = useMemo(
+    () => (hasBases && seqOpen ? Object.fromEntries(BASE_KEYS.map(([letter], i) => [letter, meta.roles.length + i])) : null),
+    [hasBases, seqOpen, meta],
+  );
 
   // Hover / selection / pulse -> per-part dim and highlight, written to the shader's table.
   useEffect(() => {
@@ -242,7 +254,7 @@ export function Specimen({
         gl={{ antialias: true }}
         onCreated={({ gl }) => watch(gl.domElement)}
         // A click on the paper (not a drag) lets go of the selected part.
-        onPointerMissed={(e) => e.type === "click" && s.select(null)}
+        onPointerMissed={(e) => e.type === "click" && (s.select(null), s.selectCodon(null))}
       >
         <PaperBackground hex={pal.background} />
         <XR store={xrStore}>
@@ -260,6 +272,11 @@ export function Specimen({
             cullBuried={params.cull}
             readyKey={`${meta.id}|${view}|${lod}`}
             focus={focus}
+            codon={seqOpen ? codon : null}
+            baseColumns={baseColumns}
+            codonFocus={codonFocus}
+            onCodonHover={seqOpen ? s.hoverCodon : undefined}
+            onCodonPick={seqOpen ? s.selectCodon : undefined}
             nudge={nudge}
             frame={frame}
             onCam={s.setCam}

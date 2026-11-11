@@ -1,0 +1,103 @@
+title: Gene da beta-globina
+subtitle: O trecho de DNA que soletra uma das cadeias da sua hemoglobina
+habitat: Cromossomo 11 · lido nas células que vão se tornar hemácias
+why:
+  lead:
+    text: A hemoglobina, a proteína que transporta o oxigênio no seu sangue, é feita de dois tipos de cadeia. Este gene é a receita de uma delas, a β-globina. A célula copia suas letras numa mensagem, e um ribossomo lê a mensagem códon por códon, acrescentando um aminoácido para cada um.
+  points:
+    one-letter:
+      text: 'Troque uma letra deste gene, de A para T, e um códon passa a dizer GTG em vez de GAG: entra uma valina onde deveria ir um ácido glutâmico. Essa única troca causa a doença falciforme.'
+    lost-letter:
+      text: 'Se, em vez disso, essa mesma letra se perde, todos os códons depois dela são lidos fora de passo. A cadeia termina cedo e nenhuma β-globina é produzida: outra doença, a β-talassemia.'
+    gene-editing:
+      text: Um tratamento novo para a doença falciforme edita as células-tronco do sangue do paciente para que voltem a produzir hemoglobina fetal, que tem cadeias γ no lugar das cadeias β que este gene codifica.
+wonder:
+  text: Corte a cadeia onde ficam as emendas do gene, e o pedaço do meio ainda segura um grupo heme sozinho.
+hook:
+  question: Como uma única letra trocada no seu DNA pode mudar a forma das suas hemácias?
+  text: Leia o gene de uma das cadeias da hemoglobina, de três em três letras.
+recap:
+- 'O DNA codificante de um gene é lido em códons de três letras: cada códon corresponde a um aminoácido, e um códon de parada encerra a cadeia.'
+- Este gene vem em três pedaços, e o {exon-2|do meio} codifica a parte da cadeia que segura o {heme}.
+- 'Uma letra trocada muda um códon e um aminoácido: de GAG para GTG põe uma valina na {residue-6|posição 6}, a causa da doença falciforme.'
+variants:
+  usual:
+    label: O gene habitual
+  sickle:
+    label: O alelo falciforme
+views:
+  side:
+    label: Lateral
+  heme:
+    label: De frente para o grupo heme
+  position-6:
+    label: De frente para o aminoácido 6
+parts:
+  exon-1:
+    name: éxon 1
+    note: 'O primeiro pedaço codificante: os aminoácidos 1 a 30 da cadeia'
+  exon-2:
+    name: éxon 2
+    note: 'O pedaço codificante do meio: os aminoácidos 31 a 104, que seguram o grupo heme'
+  exon-3:
+    name: éxon 3
+    note: 'O último pedaço codificante: os aminoácidos 105 a 146'
+  residue-6:
+    name: aminoácido 6
+    short: '6'
+    note: Ácido glutâmico na cadeia habitual; valina na falciforme
+  heme:
+    name: grupo heme
+    note: 'Um átomo de ferro num anel plano: liga um O₂'
+  phosphate:
+    name: íon fosfato
+stats:
+  hbb_letters:
+    label: Letras de DNA codificante
+  hbb_codons:
+    label: Códons, com o de parada
+  hbb_exons:
+    label: Éxons
+tour:
+  three-letters:
+    title: Três letras, um aminoácido
+    text: Abaixo do modelo está o DNA codificante do gene, três letras por coluna. Cada coluna é um códon. A linha de baixo é a mensagem que a célula copia do DNA, e a última linha é o aminoácido que corresponde a cada códon. Aponte para um códon e o aminoácido dele se acende na cadeia dobrada; aponte para o modelo e as três letras dele se acendem.
+    predict:
+      question: A cadeia de β-globina pronta tem 146 aminoácidos. De quantos códons o gene dela precisa?
+      options:
+      - '146: um para cada aminoácido'
+      - '147: um para cada um, e um de parada'
+      - '148: um para cada um, um de início e um de parada'
+      - '438: três para cada aminoácido'
+      reveal: 148. O primeiro códon, ATG, diz ao ribossomo onde começar, e coloca uma metionina que é cortada da cadeia pronta. Depois vêm 146 códons, um para cada aminoácido, e um códon de parada, que não acrescenta nada. Por isso o aminoácido 1 do modelo é o códon 2 do gene.
+      feedback:
+      - Cada aminoácido precisa mesmo de um códon, mas o ribossomo também precisa saber onde começar e onde terminar.
+      - 'O de parada é um deles. Falta mais um: o códon em que o ribossomo começa.'
+      - 'Sim: o códon de início, 146 códons para a cadeia e um códon de parada, que não acrescenta nada.'
+      - 'Isso conta letras, não códons: três letras formam um códon, e um códon corresponde a um aminoácido.'
+  three-pieces:
+    title: Um gene em três pedaços
+    text: 'No seu DNA, este gene vem em três pedaços codificantes, com trechos entre eles que são cortados da mensagem antes de ela ser lida. As barras sobre as letras mostram os três: {exon-1}, {exon-2} e {exon-3}. Siga cada um até a cadeia dobrada. O pedaço do meio envolve o {heme}; cortado e sozinho, ele ainda se liga a um.'
+  one-letter:
+    title: Uma letra
+    text: 'O códon 7 diz GAG, ácido glutâmico: o {residue-6} da cadeia pronta, na superfície dela. Mude acima para o alelo falciforme. Uma letra é diferente, um T onde estava o A, então o códon diz GTG e o ribossomo coloca uma valina. Todas as outras letras do gene são iguais.'
+    predict:
+      question: O A muda para T no códon 7. O que acontece com os aminoácidos que vêm depois?
+      options:
+      - Todos mudam, porque cada códon depois dele é lido de outro jeito
+      - 'Nada: só aquele aminoácido muda'
+      - 'Eles faltam: a cadeia para no códon trocado'
+      - 'Continuam iguais, e o aminoácido 6 também: os dois códons significam ácido glutâmico'
+      reveal: 'Só um aminoácido muda. Trocar uma letra por outra deixa todas as letras seguintes no lugar, então os códons depois dela são lidos como antes. Perder uma letra é diferente: todos os códons seguintes se deslocam uma posição, e neste gene isso faz a cadeia terminar cedo.'
+      feedback:
+      - Isso é o que acontece quando se perde uma letra. Uma letra trocada por outra deixa as seguintes nos mesmos grupos de três.
+      - 'Sim: as letras seguintes continuam caindo nos mesmos códons, então o resto da cadeia é escrito como antes.'
+      - 'Só um códon de parada encerra a cadeia, e GTG não é um deles: corresponde à valina.'
+      - Alguns códons compartilham o mesmo aminoácido, mas GAG é ácido glutâmico e GTG é valina.
+    explain:
+      prompt: 'Com suas palavras: como uma letra trocada no DNA se torna uma proteína trocada?'
+      model: A letra fica num códon. A célula copia o gene numa mensagem, e o ribossomo lê a mensagem códon por códon. O códon trocado corresponde a outro aminoácido, então a cadeia recebe uma valina onde deveria ir um ácido glutâmico, na {residue-6|posição 6}. O resto da cadeia é escrito como antes, mas esse aminoácido fica na superfície, onde pode fazer as moléculas de hemoglobina grudarem umas nas outras.
+      points:
+      - O DNA é copiado numa mensagem, que é lida em códons de três letras.
+      - Uma letra trocada muda um códon e, com ele, um aminoácido.
+      - O lugar desse aminoácido na cadeia dobrada decide o efeito da troca.

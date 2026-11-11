@@ -33,6 +33,8 @@ export function createSphereImpostorMaterial(style: ImpostorStyle, table: DataTe
       uHaloDepth: { value: style.haloDepth },
       uClip: { value: DISABLED_CLIP.clone() },
       uCullBuried: { value: 1 },
+      uMark: { value: 0 },
+      uTint: { value: 0 },
       uInterfaceDarken: { value: style.interfaceDarken },
       uAOStrength: { value: style.aoStrength },
       uShade: { value: style.shade },

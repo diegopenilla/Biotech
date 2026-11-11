@@ -154,6 +154,17 @@
    "sickle_valine": "#1d8a8f",
    "sickle_pocket": "#e0a526",
    "globin_neighbour": "#cfc6bf",
+   "exon_1": "#d9a441",
+   "exon_2": "#8fb08a",
+   "exon_3": "#7f9ec9",
+   "exon_4": "#c58fb5",
+   "beta_globin_residue_6": "#1d8a8f",
+   "cftr_modulator": "#2f8f6b",
+   "base_a": "#d9a441",
+   "base_t": "#c4505f",
+   "base_g": "#5f9a6b",
+   "base_c": "#8a63b8",
+   "base_u": "#d97b4a",
    "carbonic_anhydrase": "#e6cfa8",
    "active_site_lining": "#9fc6dc",
    "metal_histidine": "#2f7d6b",
@@ -367,6 +378,17 @@
    "sickle_valine": "Valine 6 de la chaîne β (la mutation drépanocytaire)",
    "sickle_pocket": "Poche de la chaîne β (Phe85, Leu88)",
    "globin_neighbour": "Hémoglobine voisine",
+   "exon_1": "Codé par l’exon 1",
+   "exon_2": "Codé par l’exon 2",
+   "exon_3": "Codé par l’exon 3",
+   "exon_4": "Codé par l’exon 4",
+   "beta_globin_residue_6": "Acide aminé 6 (changé dans l’hémoglobine drépanocytaire)",
+   "cftr_modulator": "Médicaments du CFTR (élexacaftor, tézacaftor, ivacaftor)",
+   "base_a": "Adénine (A)",
+   "base_t": "Thymine (T)",
+   "base_g": "Guanine (G)",
+   "base_c": "Cytosine (C)",
+   "base_u": "Uracile (U)",
    "carbonic_anhydrase": "Chaîne de l’anhydrase carbonique",
    "active_site_lining": "Acides aminés qui tapissent le site actif",
    "metal_histidine": "Histidines qui tiennent un ion métallique",
@@ -618,7 +640,7 @@
    "counts": {
     "parts": 2,
     "stops": 3,
-    "checks": 2
+    "checks": 3
    },
    "pack": "packs/dna/b-dna/",
    "radius": 24.7,
@@ -721,6 +743,104 @@
    "radius": 152.8,
    "parts": 9,
    "hook": "Comment une cellule transforme-t-elle un message écrit en ARN en protéine ?"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gène de la bêta-globine",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/beta-globin-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 3
+   },
+   "pack": "packs/beta-globin-gene/usual/",
+   "radius": 28.8,
+   "parts": 6,
+   "hook": "Comment une seule lettre changée dans votre ADN peut-elle changer la forme de vos globules rouges ?"
+  },
+  {
+   "id": "lysozyme-gene",
+   "number": 62,
+   "title": "Gène du lysozyme",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/lysozyme-gene/hen/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 2,
+    "checks": 2
+   },
+   "pack": "packs/lysozyme-gene/hen/",
+   "radius": 28.0,
+   "parts": 6,
+   "hook": "Pourquoi un gène épelle-t-il 18 acides aminés que l’enzyme achevée n’a jamais ?"
+  },
+  {
+   "id": "gfp-gene",
+   "number": 63,
+   "title": "Gène de la GFP",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/gfp-gene/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/gfp-gene/aequorea/",
+   "radius": 30.1,
+   "parts": 4,
+   "hook": "Comment trois codons ordinaires peuvent-ils épeler la partie d’une protéine qui brille ?"
+  },
+  {
+   "id": "cftr-gene",
+   "number": 64,
+   "title": "Gène CFTR",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/cftr-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/cftr-gene/usual/",
+   "radius": 75.4,
+   "parts": 9,
+   "hook": "Comment un gène peut-il perdre trois lettres et être quand même lu jusqu’au bout ?"
   },
   {
    "id": "chloroplast",
@@ -2403,7 +2523,11 @@
     "rna-polymerase-ii",
     "trna",
     "trna-synthetase",
-    "ribosome"
+    "ribosome",
+    "beta-globin-gene",
+    "lysozyme-gene",
+    "gfp-gene",
+    "cftr-gene"
    ]
   },
   {

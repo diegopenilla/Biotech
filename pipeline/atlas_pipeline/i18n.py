@@ -113,6 +113,9 @@ def entry_units(doc: dict) -> Iterator[Unit]:
     for group in ("zoom_trail", "related"):
         for ref in doc[group]:
             yield f"{group}.{ref['id']}.title", ref, "title"
+    gene = doc.get("gene") or {}
+    for ref in [*gene.get("products", []), *([gene["page"]] if "page" in gene else [])]:
+        yield f"gene.{ref['id']}.title", ref, "title"
 
 
 def index_units(doc: dict) -> Iterator[Unit]:
@@ -267,7 +270,7 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
             return f"types:{rest.rsplit('.', 1)[0]}"
         if head == "facts":
             return f"facts:{rest}"
-        if head in ("zoom_trail", "related"):
+        if head in ("zoom_trail", "related", "gene"):
             return f"codex:entries.{rest.rsplit('.', 1)[0]}"
         return f"entry/{doc_id}:{path}"
     if head == "entries" and rest.endswith(".hook"):

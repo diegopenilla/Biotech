@@ -1,0 +1,47 @@
+entry: cftr-gene
+
+# The CFTR channel, one chain: what the CFTR gene (content/genes/cftr.yaml) codes for.
+variants:
+  # 5UAK: the usual protein, without ATP (Zhang & Chen 2017). Its codon 470 reads valine where
+  # the cached record has methionine (both are common in people), and its deposited sequence
+  # ends in an added tag of nine residues.
+  - { id: usual, pdb: 5UAK, organism: homo_sapiens, lineage: eukaryotic, chains: [A],
+      gene: { id: cftr, chains: [A], differences: [M470V], tags: true } }
+  # 8EIQ: the protein of the F508del allele, held together by the three medicines of Trikafta,
+  # with ATP bound (Fiedorczuk & Chen 2022). Codons after the gap are numbered one lower than
+  # the amino acids' usual numbers: the engineered E1371Q is codon 1370 here.
+  - { id: f508del, pdb: 8EIQ, organism: homo_sapiens, lineage: eukaryotic, chains: [A],
+      gene: { id: cftr, chains: [A], allele: f508del, differences: [M470V, E1370Q] } }
+
+roles:
+  - { entity: 'cystic fibrosis', role: cftr_tmd1 }
+  - { ligand: [ATP], role: nucleotide }
+  - { ligand: [MG], role: ion }
+  - { ligand: [CLR, D12], role: lipid }
+  - { ligand: [VX7, WJX, CV6], role: cftr_modulator }
+
+# The chain by domain, as on the protein's own page (content/entries/cftr), and Phe508, which
+# the F508del allele leaves out (that variant has no atoms for it).
+parts:
+  - { id: tmd1, roles: [cftr_tmd1], residues: [1, 388] }
+  - { id: nbd1, role: cftr_nbd1, any: [{ roles: [cftr_tmd1], residues: [389, 507] }, { roles: [cftr_tmd1], residues: [509, 645] }] }
+  - { id: tmd2, role: cftr_tmd2, roles: [cftr_tmd1], residues: [844, 1171] }
+  - { id: nbd2, role: cftr_nbd2, roles: [cftr_tmd1], residues: [1172, 1480] }
+  - { id: phe508, role: disease_site, roles: [cftr_tmd1], residues: [508, 508] }
+  - { id: atp, roles: [nucleotide] }
+  - { id: magnesium, roles: [ion] }
+  - { id: lipids, roles: [lipid] }
+  - { id: medicines, roles: [cftr_modulator] }
+
+# +Y from the two nucleotide-binding domains (inside the cell) up to the membrane domains.
+frame:
+  strategy: principal
+  up_from: [nbd1, nbd2]
+  up_toward: [tmd1, tmd2]
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  # Phe508 sits at about (25, -16, -10) in this frame, on the outside of NBD1.
+  - { id: facing-508, label: "Facing position 508", kind: elevation, direction: [0.8, -0.35, -0.45], up: [0, 1, 0] }
+
+orbit: { steps: 8 }

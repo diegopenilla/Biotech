@@ -31,7 +31,17 @@ export function Lesson({ store }: { store: CodexStore }) {
   useEffect(() => {
     if (shown.current === current) return;
     shown.current = current;
-    heading.current?.focus();
+    // Focus without the browser's own scroll (it stops wherever the heading first shows), then
+    // bring the step to the top of its page if its heading is out of sight: the lesson's step
+    // bar and heading, the same place every time.
+    const h = heading.current;
+    h?.focus({ preventScroll: true });
+    const page = h?.closest<HTMLElement>(".page-left");
+    const lesson = h?.closest<HTMLElement>(".lesson");
+    if (!h || !page || !lesson) return;
+    const view = page.getBoundingClientRect();
+    const at = h.getBoundingClientRect();
+    if (at.top < view.top || at.bottom > view.bottom) page.scrollTop += lesson.getBoundingClientRect().top - view.top - 32; // clear of the sheet's handle on a phone
   }, [current]);
   return (
     <section id="lesson" className="lesson" data-phase={phase} aria-label={t("lesson.nav")} tabIndex={-1}>

@@ -95,7 +95,8 @@
    "short": null,
    "note": "Von 5′ nach 3′ gelesen: CGCGAATTCGCG",
    "label": true,
-   "color": "#4f7cb5"
+   "color": "#4f7cb5",
+   "review": false
   },
   {
    "id": "strand-2",
@@ -103,7 +104,8 @@
    "short": null,
    "note": "Dieselbe Sequenz, in Gegenrichtung",
    "label": true,
-   "color": "#9dc0e4"
+   "color": "#9dc0e4",
+   "review": false
   }
  ],
  "groups": [],
@@ -228,7 +230,7 @@
     "reveal": "In der Mitte. Jede Base zeigt nach innen und paart sich mit einer Base des anderen Strangs, A mit T und G mit C, über Wasserstoffbrücken. Die Rückgrate bleiben außen, und die gestapelten Paare füllen den Kern: DNA ist ein massiver Stab, keine hohle Röhre.",
     "observe": {
      "view": "base-pair-slice",
-     "part": "strand-1"
+     "codon": 6
     },
     "key": "ae3031c4be9f"
    }
@@ -239,6 +241,27 @@
    "lod": 0,
    "title": "Eine volle Windung",
    "text": "Von der Stirnseite gesehen stapeln sich alle zwölf Basenpaare zu einer Rosette. Jedes Paar ist um etwa 36° gegen das darunterliegende verdreht, daher ergeben etwa zehn Paare eine volle Windung; diese zwölf ergeben etwas mehr als eine. Jedes Paar ist ein Buchstabe des Codes, also windet sich ein Satz deiner DNA durch etwa 300 Millionen solcher Windungen.",
+   "predict": {
+    "question": "Entlang eines Strangs lauten die Basen A, T, G, C. Welche Basen liegen ihnen auf dem anderen Strang gegenüber?",
+    "options": [
+     "A, T, G, C: dieselben",
+     "T, A, C, G",
+     "U, A, C, G",
+     "G, C, A, T"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Eine Base paart sich nie mit ihresgleichen: Gegenüber einem A liegt immer ein T und gegenüber einem G ein C.",
+     "Ja: T gegenüber A, A gegenüber T, C gegenüber G und G gegenüber C.",
+     "U steht in der RNA an der Stelle von T. In der DNA ist T der Partner von A.",
+     "G und C paaren sich miteinander, nicht mit A oder T."
+    ],
+    "reveal": "T, A, C, G. Jede Base hat nur einen Partner: A paart sich mit T und G mit C. So legt jeder Strang den anderen fest, Buchstabe für Buchstabe, wie das Band der Basenpaare unter dem Modell zeigt.",
+    "observe": {
+     "view": "side"
+    },
+    "key": "51c82005513c"
+   },
    "explain": {
     "key": "2893515b499e",
     "prompt": "Warum ist es wichtig, dass sich die Basen im Inneren der Helix paaren, A nur mit T und G nur mit C?",

@@ -63,6 +63,9 @@ export const WORDS = {
         { h: "Structures", p: [
           "Every 3D model and drawing is built from atomic coordinates in the [Protein Data Bank](https://www.wwpdb.org), the archive kept by the wwPDB and served by [RCSB PDB](https://www.rcsb.org). PDB data is free of all copyright restrictions ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). Each page names its structure as source 1, with the paper that described it and its DOI. All {structures} structures are listed in [licenses.txt](/licenses.txt).",
         ] },
+        { h: "Gene sequences", p: [
+          "Where a page reads a gene, its coding DNA comes from a record of the International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org)), fetched from the [European Nucleotide Archive](https://www.ebi.ac.uk/ena). INSDC records carry no use restrictions or licensing requirements; credit is given by citing the record, so the gene reader names its accession and links to it. The records are listed in [licenses.txt](/licenses.txt).",
+        ] },
         { h: "Facts and figures", p: [
           "Every number and claim on a page cites its published source in the numbered list at the bottom of that page: research papers, reference works such as BioNumbers and the NCBI Bookshelf, and official sites. We quote figures with their source rather than copying text, and each source keeps its own terms.",
         ] },
@@ -132,6 +135,9 @@ export const WORDS = {
       sections: [
         { h: "Estructuras", p: [
           "Cada modelo 3D y cada dibujo se construye a partir de coordenadas atómicas del [Protein Data Bank](https://www.wwpdb.org), el archivo que mantiene el wwPDB y que sirve [RCSB PDB](https://www.rcsb.org). Los datos del PDB están libres de toda restricción de derechos de autor ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)). Cada página nombra su estructura como fuente 1, con el artículo que la describió y su DOI. Las {structures} estructuras aparecen en [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Secuencias de genes", p: [
+          "Cuando una página lee un gen, su ADN codificante procede de un registro de la International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org)), obtenido del [European Nucleotide Archive](https://www.ebi.ac.uk/ena). Los registros de la INSDC no tienen restricciones de uso ni requisitos de licencia; el crédito se da citando el registro, por eso el lector del gen indica su número de acceso y enlaza con él. Los registros figuran en [licenses.txt](/licenses.txt).",
         ] },
         { h: "Datos y cifras", p: [
           "Cada cifra y cada afirmación de una página cita su fuente publicada en la lista numerada del final de esa página: artículos de investigación, obras de referencia como BioNumbers y NCBI Bookshelf, y sitios oficiales. Citamos las cifras con su fuente en lugar de copiar textos, y cada fuente conserva sus propias condiciones.",
@@ -203,6 +209,9 @@ export const WORDS = {
         { h: "Estruturas", p: [
           "Cada modelo 3D e cada desenho é construído a partir de coordenadas atômicas do [Protein Data Bank](https://www.wwpdb.org), o arquivo mantido pelo wwPDB e servido pelo [RCSB PDB](https://www.rcsb.org). Os dados do PDB são livres de qualquer restrição de direitos autorais ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br)). Cada página nomeia sua estrutura como fonte 1, com o artigo que a descreveu e seu DOI. As {structures} estruturas estão listadas em [licenses.txt](/licenses.txt).",
         ] },
+        { h: "Sequências de genes", p: [
+          "Quando uma página lê um gene, seu DNA codificante vem de um registro da International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org)), obtido do [European Nucleotide Archive](https://www.ebi.ac.uk/ena). Os registros da INSDC não têm restrições de uso nem exigências de licença; o crédito é dado citando o registro, por isso o leitor do gene mostra seu número de acesso e leva até ele. Os registros estão listados em [licenses.txt](/licenses.txt).",
+        ] },
         { h: "Dados e números", p: [
           "Cada número e cada afirmação de uma página cita sua fonte publicada na lista numerada no fim dessa página: artigos científicos, obras de referência como BioNumbers e NCBI Bookshelf, e sites oficiais. Citamos os números com a fonte em vez de copiar textos, e cada fonte mantém seus próprios termos.",
         ] },
@@ -273,6 +282,9 @@ export const WORDS = {
         { h: "Structures", p: [
           "Chaque modèle 3D et chaque dessin est construit à partir des coordonnées atomiques de la [Protein Data Bank](https://www.wwpdb.org), l’archive tenue par le wwPDB et diffusée par [RCSB PDB](https://www.rcsb.org). Les données de la PDB sont libres de toute restriction de droit d’auteur ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)). Chaque page nomme sa structure en source 1, avec l’article qui l’a décrite et son DOI. Les {structures} structures sont listées dans [licenses.txt](/licenses.txt).",
         ] },
+        { h: "Séquences de gènes", p: [
+          "Lorsqu’une page lit un gène, son ADN codant provient d’un enregistrement de l’International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org)), obtenu auprès de l’[European Nucleotide Archive](https://www.ebi.ac.uk/ena). Les enregistrements de l’INSDC ne comportent ni restriction d’usage ni exigence de licence ; on les crédite en les citant : le lecteur du gène indique donc leur numéro d’accession et y renvoie. Ils sont listés dans [licenses.txt](/licenses.txt).",
+        ] },
         { h: "Données et chiffres", p: [
           "Chaque chiffre et chaque affirmation d’une page cite sa source publiée dans la liste numérotée en bas de cette page : articles de recherche, ouvrages de référence comme BioNumbers et le NCBI Bookshelf, et sites officiels. Nous citons les chiffres avec leur source plutôt que de copier des textes, et chaque source garde ses propres conditions.",
         ] },
@@ -342,6 +354,9 @@ export const WORDS = {
       sections: [
         { h: "Strukturen", p: [
           "Jedes 3D-Modell und jede Zeichnung ist nach Atomkoordinaten aus der [Protein Data Bank](https://www.wwpdb.org) gebaut, dem Archiv, das die wwPDB pflegt und [RCSB PDB](https://www.rcsb.org) bereitstellt. PDB-Daten sind frei von allen urheberrechtlichen Einschränkungen ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de)). Jede Seite nennt ihre Struktur als Quelle 1, mit dem Fachartikel, der sie beschrieben hat, und seiner DOI. Alle {structures} Strukturen stehen in [licenses.txt](/licenses.txt).",
+        ] },
+        { h: "Gensequenzen", p: [
+          "Wo eine Seite ein Gen liest, stammt dessen codierende DNA aus einem Eintrag der International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org)), abgerufen vom [European Nucleotide Archive](https://www.ebi.ac.uk/ena). INSDC-Einträge unterliegen keinen Nutzungsbeschränkungen oder Lizenzauflagen; gewürdigt werden sie, indem man sie zitiert. Deshalb nennt der Gen-Leser die Zugangsnummer und verlinkt den Eintrag. Die Einträge stehen in [licenses.txt](/licenses.txt).",
         ] },
         { h: "Fakten und Zahlen", p: [
           "Jede Zahl und jede Aussage auf einer Seite nennt ihre veröffentlichte Quelle in der nummerierten Liste unten auf dieser Seite: Fachartikel, Nachschlagewerke wie BioNumbers und das NCBI Bookshelf sowie offizielle Websites. Wir zitieren Zahlen mit ihrer Quelle, statt Texte zu kopieren, und jede Quelle behält ihre eigenen Bedingungen.",

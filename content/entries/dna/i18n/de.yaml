@@ -55,6 +55,19 @@ tour:
       - Jede Base hat einen Partner, also legt ein Strang den anderen fest.
       - Beim Kopieren trennen sich die Stränge, und jeder bekommt einen neuen Partner.
       - Die Kanten der Paare zeigen sich in den Furchen, wo Proteine sie lesen.
+    predict:
+      question: Entlang eines Strangs lauten die Basen A, T, G, C. Welche Basen liegen ihnen auf dem anderen Strang gegenüber?
+      options:
+      - 'A, T, G, C: dieselben'
+      - T, A, C, G
+      - U, A, C, G
+      - G, C, A, T
+      reveal: 'T, A, C, G. Jede Base hat nur einen Partner: A paart sich mit T und G mit C. So legt jeder Strang den anderen fest, Buchstabe für Buchstabe, wie das Band der Basenpaare unter dem Modell zeigt.'
+      feedback:
+      - 'Eine Base paart sich nie mit ihresgleichen: Gegenüber einem A liegt immer ein T und gegenüber einem G ein C.'
+      - 'Ja: T gegenüber A, A gegenüber T, C gegenüber G und G gegenüber C.'
+      - U steht in der RNA an der Stelle von T. In der DNA ist T der Partner von A.
+      - G und C paaren sich miteinander, nicht mit A oder T.
 why:
   lead:
     text: 'Die DNA enthält die Anleitung, nach der dein Körper gebaut wird und funktioniert, geschrieben mit vier chemischen Buchstaben: A, T, G und C. Ein Satz davon ist etwa 3 Milliarden Buchstaben lang, und fast jede Zelle deines Körpers trägt zwei Sätze, einen von jedem Elternteil.'

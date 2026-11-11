@@ -23,6 +23,10 @@ entries:
   - { id: rna-polymerase-ii, number: 54, title: "RNA polymerase II", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1] } }
   - { id: trna, number: 58, title: "Transfer RNA", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1] } }
   - { id: ribosome, number: 60, title: "Ribosome", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1] } }
+  - { id: beta-globin-gene, number: 61, title: "Beta-globin gene", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1, HS-LS3-1] } }
+  - { id: lysozyme-gene, number: 62, title: "Lysozyme gene", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1] } }
+  - { id: gfp-gene, number: 63, title: "GFP gene", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1] } }
+  - { id: cftr-gene, number: 64, title: "CFTR gene", status: available, curriculum: { ap-bio: ["6"], ngss: [HS-LS1-1, HS-LS3-1] } }
   - { id: chloroplast, number: 88, title: "Chloroplast", status: locked, curriculum: { ap-bio: ["2", "3"], ngss: [HS-LS1-5] } }
   - { id: lysozyme, number: 100, title: "Lysozyme", status: available, curriculum: { ap-bio: ["1", "3"], ngss: [HS-LS1-1] } }
   - { id: collagen, number: 101, title: "Collagen", status: available, curriculum: { ap-bio: ["1"], ngss: [HS-LS1-1] } }
@@ -143,7 +147,7 @@ chapters:
   - id: central-dogma
     title: "The Central Dogma"
     summary: "How the DNA of a gene is packed, read and turned into protein."
-    entries: [dna, nucleosome, rna-polymerase-ii, trna, trna-synthetase, ribosome]
+    entries: [dna, nucleosome, rna-polymerase-ii, trna, trna-synthetase, ribosome, beta-globin-gene, lysozyme-gene, gfp-gene, cftr-gene]
   - id: copying-dna
     title: "Copying DNA"
     summary: "The machines that copy a genome before a cell divides."

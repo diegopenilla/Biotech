@@ -1,0 +1,107 @@
+# Fact sheet: genes (content/genes/*.yaml) and the gene pages. Every DOI was checked on
+# CrossRef and its abstract read on PubMed.
+
+facts:
+  # --- Beta-globin (HBB) -------------------------------------------------------------------
+  beta_globin_initiator_met_removed:
+    statement: >-
+      The finished β-globin chain starts with valine: the methionine that every chain is begun
+      with has been cut off. In hemoglobin South Florida, where that valine is replaced by a
+      methionine, the starting methionine stays on. Across many proteins, the starting
+      methionine is commonly removed when the next residue is serine, alanine, glycine or valine.
+    source:
+      citation: "Boissel JP, Kasper TJ, Shah SC, Malone JI, Bunn HF (1985) Amino-terminal processing of proteins: hemoglobin South Florida, a variant with retention of initiator methionine and N alpha-acetylation. Proc Natl Acad Sci USA 82:8448–8452."
+      doi: "10.1073/pnas.82.24.8448"
+      pmid: 3866233
+
+  beta_globin_gene_three_exons:
+    value: 3
+    unit: count
+    measure: hbb_exons
+    statement: >-
+      The human β-globin gene has three exons. The piece of the chain coded by the central exon
+      (amino acids 31 to 104), cut out on its own, binds heme tightly and specifically; the
+      pieces coded by the two side exons appear to help the chain take its native shape.
+    source:
+      citation: "Craik CS, Buchman SR, Beychok S (1980) Characterization of globin domains: heme binding to the central exon product. Proc Natl Acad Sci USA 77:1384–1388."
+      doi: "10.1073/pnas.77.3.1384"
+      pmid: 6929492
+
+  beta_globin_gene_sickle_letter:
+    statement: >-
+      Sickle-cell anemia results from a change of A to T in the second letter of codon 6 of the
+      β-globin gene, so that GAG becomes GTG. A different mutation deletes that same letter, and
+      then no β-globin is made: the result is β-thalassemia instead.
+    source:
+      citation: "Kazazian HH Jr, Orkin SH, Boehm CD, Sexton JP, Antonarakis SE (1983) β-Thalassemia due to a deletion of the nucleotide which is substituted in the βS-globin gene. Am J Hum Genet 35:1028–1033."
+      pmid: 6310991
+
+  beta_globin_gene_frameshift:
+    statement: >-
+      In a β-thalassemia gene from Calabria, Italy, a single letter (A) is missing from the GAG
+      codon at position 6 of the β-globin gene. The loss shifts the reading frame, and the
+      β-globin chain ends early.
+    source:
+      citation: "Chang JC, Alberti A, Kan YW (1983) A β-thalassemia lesion abolishes the same Mst II site as the sickle mutation. Nucleic Acids Res 11:7789–7794."
+      doi: "10.1093/nar/11.22.7789"
+      pmid: 6316272
+
+  # --- Hen lysozyme (LYZ) ------------------------------------------------------------------
+  lysozyme_gene_exons:
+    value: 4
+    unit: count
+    measure: lyz_exons
+    statement: >-
+      In the chicken lysozyme gene, exon 2 codes for amino acids 28 to 82, which include the
+      catalytically active residues, and exon 3 for amino acids 82 to 108, which add to the
+      enzyme's grip on its substrate. Exons 1 and 4 code for the signal peptide of prelysozyme
+      and for the two ends of the enzyme, which make the molecule more stable but take no direct
+      part in catalysis.
+    source:
+      citation: "Jung A, Sippel AE, Grez M, Schütz G (1980) Exons encode functional and structural units of chicken lysozyme. Proc Natl Acad Sci USA 77:5759–5763."
+      doi: "10.1073/pnas.77.10.5759"
+      pmid: 6934509
+
+  protein_signals_nobel:
+    statement: >-
+      The 1999 Nobel Prize in Physiology or Medicine was awarded to Günter Blobel for the
+      discovery that proteins have intrinsic signals that govern their transport and
+      localization in the cell.
+    source:
+      citation: "The Nobel Prize in Physiology or Medicine 1999. NobelPrize.org, Nobel Prize Outreach."
+      url: "https://www.nobelprize.org/prizes/medicine/1999/summary/"
+
+  # --- Jellyfish GFP -----------------------------------------------------------------------
+  gfp_gene_cdna:
+    statement: >-
+      The gfp10 cDNA of the jellyfish Aequorea victoria codes for a green fluorescent protein
+      of 238 amino acids. A genomic clone shows that the gene itself is in at least three exons,
+      spread over 2.6 kb.
+    source:
+      citation: "Prasher DC, Eckenrode VK, Ward WW, Prendergast FG, Cormier MJ (1992) Primary structure of the Aequorea victoria green-fluorescent protein. Gene 111:229–233."
+      doi: "10.1016/0378-1119(92)90691-H"
+      pmid: 1347277
+
+  # --- CFTR --------------------------------------------------------------------------------
+  cftr_gene_exons:
+    value: 27
+    unit: count
+    measure: cftr_exons
+    statement: >-
+      The gene behind cystic fibrosis lies on the long arm of human chromosome 7 and is about
+      250,000 base pairs in size. Its coding sequence is split into 27 exons.
+    source:
+      citation: "Zielenski J, Rozmahel R, Bozon D, Kerem B, Grzelczak Z, Riordan JR, Rommens J, Tsui LC (1991) Genomic DNA sequence of the cystic fibrosis transmembrane conductance regulator (CFTR) gene. Genomics 10:214–228."
+      doi: "10.1016/0888-7543(91)90503-7"
+      pmid: 1710598
+
+  cftr_f508del_rescue:
+    statement: >-
+      Deleting phenylalanine 508, the predominant mutation causing cystic fibrosis, leads to
+      severe defects in how CFTR is made and how it works. Cryo-electron microscopy structures
+      of this CFTR with the medicines of Trikafta (elexacaftor, tezacaftor and ivacaftor) show
+      how, together, they repair the faulty assembly of its domains.
+    source:
+      citation: "Fiedorczuk K, Chen J (2022) Molecular structures reveal synergistic rescue of Δ508 CFTR by Trikafta modulators. Science 378:284–290."
+      doi: "10.1126/science.ade2216"
+      pmid: 36264792

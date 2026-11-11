@@ -1,0 +1,33 @@
+entry: lysozyme-gene
+
+# Hen egg-white lysozyme, one chain: what the hen lysozyme gene (content/genes/lyz.yaml) codes
+# for, once its 18-codon signal peptide is cut off.
+variants:
+  - { id: hen, pdb: 1LYZ, organism: gallus_gallus, lineage: eukaryotic, gene: { id: lyz, chains: [A] } }
+
+roles:
+  - { entity: 'lysozyme', role: lysozyme }
+
+# The chain, by the exon that codes for each stretch (author numbers: the finished enzyme's).
+# The coding pieces are 136, 162, 79 and 67 letters and the first 18 codons are the signal
+# peptide, so exon 1 ends inside codon 46 (amino acid 28), exon 2 inside codon 100 (amino acid
+# 82) and exon 3 inside codon 126 (amino acid 108); a split codon goes with the exon holding
+# two of its letters. Jung et al. 1980 give exon 2 as amino acids 28–82 and exon 3 as 82–108.
+# The two catalytic residues, both in exon 2, are their own parts.
+parts:
+  - { id: exon-1, roles: [lysozyme], residues: [1, 27], role: exon_1 }
+  - { id: exon-2, any: [{ roles: [lysozyme], residues: [28, 34] }, { roles: [lysozyme], residues: [36, 51] },
+                        { roles: [lysozyme], residues: [53, 81] }], role: exon_2 }
+  - { id: exon-3, roles: [lysozyme], residues: [82, 108], role: exon_3 }
+  - { id: exon-4, roles: [lysozyme], residues: [109, 129], role: exon_4 }
+  - { id: glu35, roles: [lysozyme], residues: [35, 35], role: catalytic_acid }
+  - { id: asp52, roles: [lysozyme], residues: [52, 52], role: catalytic_acid }
+
+frame:
+  strategy: principal
+
+views:
+  - { id: front, label: "Into the cleft", kind: elevation, direction: [0.75, 0.15, 0.65], up: [0, 1, 0] }
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+
+orbit: { steps: 8 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { asset, loadMeta } from "./content/load";
-import type { MoleculeMeta } from "./content/schema";
+import { asset, loadBases, loadMeta, loadSequence } from "./content/load";
+import type { Bases, MoleculeMeta, Sequence } from "./content/schema";
 import { loadSpherePack, packBytes, type SpherePack } from "./io/spherePack";
 import { canDrawWebGL } from "./render/webgl";
 
@@ -16,6 +16,10 @@ export interface Molecule {
   lods: SpherePack[];
   /** Levels still loading, whose places the lightest level holds meanwhile. */
   partial?: number[];
+  /** The gene that codes for some of its chains, codon by codon; null when the pack names none (or it failed to load). */
+  seq: Sequence | null;
+  /** The base pairs of a duplex, strand against strand; null when the pack names none (or it failed to load). */
+  bases: Bases | null;
 }
 
 /**
@@ -50,12 +54,19 @@ function start(path: string): Load {
   const first = before?.partial
     ? Promise.resolve(before) // asked again after the atoms failed: the beads are already here
     : loadMeta(path).then(async (meta) => {
-        if (!canDrawWebGL()) return keep({ path, meta, lods: [] });
+        // The gene reader works without the model, and the model without it: a failure only leaves it out.
+        const sequence = meta.seq
+          ? loadSequence(path, meta.seq.file).catch((e: unknown) => (console.warn(e), null))
+          : Promise.resolve(null);
+        const pairs = meta.bases
+          ? loadBases(path, meta.bases.file).catch((e: unknown) => (console.warn(e), null))
+          : Promise.resolve(null);
+        if (!canDrawWebGL()) return keep({ path, meta, lods: [], seq: await sequence, bases: await pairs });
         const light = meta.lods.reduce((best, l, i) => (l.count < meta.lods[best].count ? i : best), 0);
         const total = packBytes(meta.lods[light].count);
         const pack = await loadSpherePack(asset(path + meta.lods[light].file), (got) => report(got, total));
         const partial = meta.lods.map((_, i) => i).filter((i) => i !== light);
-        return keep({ path, meta, lods: meta.lods.map(() => pack), ...(partial.length ? { partial } : {}) });
+        return keep({ path, meta, lods: meta.lods.map(() => pack), ...(partial.length ? { partial } : {}), seq: await sequence, bases: await pairs });
       });
   const whole = first.then(async (drawn) => {
     if (!drawn.partial) return drawn;
@@ -73,7 +84,7 @@ function start(path: string): Load {
     );
     const lods = drawn.lods.slice();
     rest.forEach((i, k) => (lods[i] = packs[k]));
-    return keep({ path, meta: drawn.meta, lods });
+    return keep({ path, meta: drawn.meta, lods, seq: drawn.seq, bases: drawn.bases });
   });
   const load: Load = {
     first,

@@ -172,11 +172,11 @@ test("the review goes through every entry with cards due, then says when the nex
     }));
   }, day);
 
-  // From an entry with nothing due, the count covers every entry and leads to the review.
+  // An entry with nothing of its own due shows no count: a page only offers the review it can give.
   await openView(page, "entry=dna", [], true);
-  const pill = page.locator(".review-due");
-  await expect(pill).toHaveText("2 cards to review");
-  await expect(pill).toHaveAttribute("href", /review=1/);
+  await expect(page.locator(".review-due")).toHaveCount(0);
+  await openView(page, "entry=hemoglobin", [], true);
+  await expect(page.locator(".review-due")).toHaveText("1 card to review");
 
   // ?review=1 alone opens the first entry (in reading order) with cards due, its part cards included.
   await page.goto("/?review=1");

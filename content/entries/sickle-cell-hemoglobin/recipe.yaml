@@ -4,10 +4,12 @@ variants:
   # Deoxyhemoglobin S (β Glu6→Val) at 2.05 Å (Harrington, Adachi & Royer 1997). The crystal
   # deposits two tetramers: assembly 1 is chains A–D with their hemes, assembly 2 is E–H.
   # The page opens on one tetramer, framed like hemoglobin's 4HHB so the two can be compared.
-  - { id: one-molecule, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic, chains: [A, B, C, D] }
+  - { id: one-molecule, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic, chains: [A, B, C, D],
+      gene: { id: hbb, chains: [B, D], allele: sickle } }
   # Both deposited tetramers: Val6 of chain H (the second tetramer) sits 3.9 Å from Phe85 and
   # Leu88 of chain B (the first), the lateral contact of the fibre's double strand.
-  - { id: two-molecules, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic }
+  - { id: two-molecules, pdb: 2HBS, organism: homo_sapiens, lineage: eukaryotic,
+      gene: { id: hbb, chains: [B, D, F, H], allele: sickle } }
 
 roles:
   - { entity: 'alpha chain', role: globin_alpha }

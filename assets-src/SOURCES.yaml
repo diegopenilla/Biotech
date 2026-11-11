@@ -45,6 +45,8 @@ entries:
   1BL8: { use: "KcsA potassium channel, 3.2 Å (deposited whole: 4 chains, residues 23–119, 3 K⁺)", organism: streptomyces_lividans, doi: "10.1126/science.280.5360.69" }
   3B8E: { use: "Na⁺,K⁺-ATPase, E2·MgF₄²⁻ with 2 occluded Rb⁺, 3.5 Å (two copies deposited; chains A, B, G used)", organism: sus_scrofa, doi: "10.1038/nature06419" }
   5UAK: { use: "Human CFTR, dephosphorylated and ATP-free, cryo-EM 3.9 Å (deposited whole: chain A and an R-domain helix, chain R)", organism: homo_sapiens, doi: "10.1016/j.cell.2017.02.024" }
+  # The CFTR gene's page: the protein of the F508del allele.
+  8EIQ: { use: "Human F508del CFTR with elexacaftor, tezacaftor, ivacaftor and ATP/Mg, cryo-EM 3.0 Å (chain A and its ligands used)", organism: homo_sapiens, doi: "10.1126/science.ade2216" }
   # Folded to Fit chapter.
   1LYZ: { use: "Hen egg-white lysozyme (deposited whole: one 129-residue chain)", organism: gallus_gallus, doi: "10.1016/0022-2836(74)90598-1" }
   1CGD: { use: "Collagen-like peptide (Pro-Hyp-Gly)4-Pro-Hyp-Ala-(Pro-Hyp-Gly)5 (deposited whole: three chains)", organism: synthetic_construct, doi: "10.1016/S0969-2126(01)00224-6" }
@@ -65,3 +67,14 @@ entries:
   1BGY: { use: "Bovine heart cytochrome bc1 (complex III) dimer (deposited whole: 22 chains; one Rieske head unmodelled)", organism: bos_taurus, doi: "10.1126/science.281.5373.64" }
   1HRC: { use: "Horse heart cytochrome c, oxidized (deposited whole: one chain + heme c)", organism: equus_caballus, doi: "10.1016/0022-2836(90)90200-6" }
   1OCC: { use: "Bovine heart cytochrome c oxidase (complex IV), oxidized; one 13-subunit copy (chains A–M) of the deposited dimer", organism: bos_taurus, doi: "10.1126/science.272.5265.1136" }
+
+# Cached coding records (genes/<protein id>.embl): INSDC records as served by the European
+# Nucleotide Archive. INSDC policy: no use restrictions or licensing requirements; credit is
+# given by citing the record (https://www.insdc.org/policy/). Each is named by a
+# content/genes/<id>.yaml, with its sha256.
+# Fetch with: .venv/bin/python -m atlas_pipeline.new_gene --entry <id> --chains <ids> (run from pipeline/)
+genes:
+  AAA16334.1: { use: "Human beta-globin (HBB) coding sequence, three exons", gene: hbb, organism: homo_sapiens, parent: U01317.1 }
+  AAA48943.1: { use: "Hen egg-white lysozyme coding sequence, four exons (Jung et al. 1980)", gene: lyz, organism: gallus_gallus, parent: AH002457.2 }
+  AAA27721.1: { use: "Aequorea victoria GFP coding sequence, from the gfp10 cDNA (Prasher et al. 1992)", gene: gfp, organism: aequorea_victoria, parent: M62653.1 }
+  AAC13657.1: { use: "Human CFTR coding sequence, 27 exons (Zielenski et al. 1991)", gene: cftr, organism: homo_sapiens, parent: AH006034.2 }

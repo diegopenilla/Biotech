@@ -1,0 +1,85 @@
+title: Gene da lisozima
+subtitle: A receita da galinha para a enzima da clara do ovo que abre as bactérias
+habitat: Galinha (Gallus gallus) · lido nas células que produzem a clara do ovo
+why:
+  lead:
+    text: 'A clara do ovo de galinha contém lisozima, uma enzima que abre a parede das bactérias; você produz a sua nas lágrimas e na saliva. Este é o gene da galinha para essa enzima. Os primeiros códons dele soletram algo que não faz parte da enzima: um sinal no começo da cadeia nova, que depois é cortado.'
+  points:
+    signals:
+      text: As proteínas carregam sinais embutidos que decidem para que lugar da célula elas vão. Descobrir isso rendeu a Günter Blobel o Prêmio Nobel de Fisiologia ou Medicina de 1999.
+    working-pieces:
+      text: 'O gene vem em quatro pedaços, e eles correspondem às partes da enzima que fazem o trabalho: o segundo pedaço codifica o trecho que tem os resíduos catalíticos dela.'
+    structure-first:
+      text: A lisozima foi a primeira enzima a ter a sua estrutura tridimensional desvendada, em 1965. O gene dela foi lido mais tarde, e depois comparado com a estrutura, como nesta página.
+wonder:
+  text: Os primeiros 18 aminoácidos que este gene soletra nunca fazem parte da enzima.
+hook:
+  question: Por que um gene soletra 18 aminoácidos que a enzima pronta nunca tem?
+  text: Leia o gene da enzima da clara do ovo e encontre a parte que é cortada.
+recap:
+- 'Um gene pode soletrar mais do que acaba na proteína: aqui os primeiros 18 códons codificam um peptídeo sinal, que é cortado.'
+- 'Os quatro pedaços codificantes do gene correspondem a partes da enzima que fazem o trabalho: o {exon-2} codifica o trecho com os dois resíduos catalíticos, o {glu35} e o {asp52}.'
+- 'O número de um códon e o do aminoácido dele podem ser diferentes: o aminoácido 1 desta enzima é o códon 19 do gene.'
+variants:
+  hen:
+    label: Clara de ovo de galinha
+views:
+  front:
+    label: Para dentro da fenda
+  side:
+    label: Lateral
+parts:
+  exon-1:
+    name: éxon 1
+    note: 'Depois do peptídeo sinal: os aminoácidos 1 a 27, uma ponta da enzima'
+  exon-2:
+    name: éxon 2
+    note: Os aminoácidos 28 a 81, com os dois resíduos catalíticos
+  exon-3:
+    name: éxon 3
+    note: Os aminoácidos 82 a 108, que ajudam a segurar a cadeia de açúcares que é cortada
+  exon-4:
+    name: éxon 4
+    note: Os aminoácidos 109 a 129, a outra ponta da enzima
+  glu35:
+    name: glutamato 35
+    short: Glu35
+    note: Um dos dois resíduos que fazem o corte; códon 53 do gene
+  asp52:
+    name: aspartato 52
+    short: Asp52
+    note: O outro, na parede oposta da fenda; códon 70 do gene
+stats:
+  lyz_letters:
+    label: Letras de DNA codificante
+  lyz_codons:
+    label: Códons, com o de parada
+  lyz_exons:
+    label: Éxons
+tour:
+  cut-off-label:
+    title: Uma etiqueta que é cortada
+    text: 'Os primeiros 18 códons aparecem hachurados no leitor: aponte para um deles e nada se acende no modelo. Eles soletram um peptídeo sinal, uma etiqueta no começo da cadeia nova. A etiqueta é cortada antes de a enzima ficar pronta, então a enzima do modelo começa no códon 19: o aminoácido 1 dela.'
+    predict:
+      question: O gene soletra 147 aminoácidos, mas a enzima do modelo tem 129. Onde estão os outros 18?
+      options:
+      - São os íntrons, cortados da mensagem
+      - São um peptídeo sinal, cortado do começo da cadeia
+      - Estão dobrados no interior, onde o modelo os esconde
+      - Vêm depois do códon de parada
+      reveal: 'Eles estavam no começo. Os primeiros 18 códons soletram um peptídeo sinal, e ele é cortado: a enzima do modelo começa no códon 19. Por isso, onde o modelo diz aminoácido 35, o gene diz códon 53.'
+      feedback:
+      - Os íntrons são cortados da mensagem antes de ela ser lida, então nunca soletram aminoácido nenhum.
+      - 'Sim: os primeiros 18 códons soletram um peptídeo sinal, que é cortado da cadeia nova.'
+      - O modelo mostra todos os átomos da enzima pronta, por dentro e por fora, e esses 18 aminoácidos não estão entre eles.
+      - 'Nada depois do códon de parada é lido: a cadeia é solta ali.'
+  working-pieces:
+    title: Pedaços que correspondem às partes da enzima
+    text: Os quatro pedaços codificantes do gene aparecem como barras sobre as letras e como quatro cores na cadeia dobrada. O {exon-2} codifica o trecho em volta da fenda onde o corte é feito, com os dois resíduos catalíticos, o {glu35} e o {asp52}. O {exon-1} e o {exon-4} codificam as duas pontas da cadeia, que dão firmeza à enzima mas não cortam nada.
+    explain:
+      prompt: 'Com suas palavras: por que o aminoácido 35 da enzima vem do códon 53 do gene?'
+      model: 'O gene soletra mais do que a enzima pronta mantém. Os primeiros 18 códons dele codificam um peptídeo sinal, uma etiqueta no começo da cadeia nova que é cortada. Tudo o que vem depois fica deslocado em 18 posições: o aminoácido 1 da enzima é o códon 19, e o {glu35}, na fenda, é o códon 53.'
+      points:
+      - Os primeiros 18 códons soletram um peptídeo sinal.
+      - O peptídeo sinal é cortado da enzima pronta.
+      - Por isso o número de um aminoácido é o número do códon dele menos 18.

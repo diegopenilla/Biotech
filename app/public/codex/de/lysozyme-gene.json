@@ -1,0 +1,285 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "de",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "lysozyme-gene",
+ "number": 62,
+ "title": "Lysozym-Gen",
+ "subtitle": "Das Rezept des Huhns für das Enzym im Eiklar, das Bakterien aufschneidet",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nukleinsäure"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  },
+  {
+   "id": "enzyme",
+   "label": "Enzym"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "Hühnereiklar enthält Lysozym, ein Enzym, das die Wand von Bakterien aufschneidet; du stellst dein eigenes in Tränen und Speichel her. Dies ist das Gen des Huhns dafür. Seine ersten Codons buchstabieren etwas, das gar nicht zum Enzym gehört: ein Signal am Anfang der neuen Kette, das danach abgeschnitten wird.",
+   "facts": [
+    "lysozyme_first_enzyme_structure",
+    "lysozyme_body_defence",
+    "lysozyme_gene_exons"
+   ]
+  },
+  "points": [
+   {
+    "id": "signals",
+    "text": "Proteine tragen eingebaute Signale, die bestimmen, wohin in der Zelle sie gelangen. Für diese Entdeckung erhielt Günter Blobel den Nobelpreis für Physiologie oder Medizin 1999.",
+    "facts": [
+     "protein_signals_nobel"
+    ]
+   },
+   {
+    "id": "working-pieces",
+    "text": "Das Gen besteht aus vier Stücken, und sie passen zu den arbeitenden Teilen des Enzyms: Das zweite Stück codiert für den Abschnitt, der seine katalytischen Reste trägt.",
+    "facts": [
+     "lysozyme_gene_exons"
+    ]
+   },
+   {
+    "id": "structure-first",
+    "text": "Lysozym war das erste Enzym, dessen dreidimensionale Struktur aufgeklärt wurde, im Jahr 1965. Sein Gen wurde später gelesen und dann mit der Struktur verglichen, so wie auf dieser Seite.",
+    "facts": [
+     "lysozyme_first_enzyme_structure",
+     "lysozyme_gene_exons"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Die ersten 18 Aminosäuren, die dieses Gen buchstabiert, gehören nie zum Enzym.",
+  "fact": "lysozyme_gene_exons"
+ },
+ "habitat": "Huhn (Gallus gallus) · abgelesen in den Zellen, die das Eiklar bilden",
+ "hook": {
+  "question": "Warum buchstabiert ein Gen 18 Aminosäuren, die das fertige Enzym nie hat?",
+  "text": "Lies das Gen für das Enzym im Eiklar und finde den Teil, der abgeschnitten wird."
+ },
+ "minutes": 5,
+ "recap": [
+  "Ein Gen kann mehr buchstabieren, als im Protein landet: Hier codieren die ersten 18 Codons für ein Signalpeptid, das abgeschnitten wird.",
+  "Die vier codierenden Stücke des Gens passen zu arbeitenden Teilen des Enzyms: {exon-2} codiert für den Abschnitt mit den beiden katalytischen Resten, {glu35} und {asp52}.",
+  "Die Nummer eines Codons und die seiner Aminosäure können sich unterscheiden: Aminosäure 1 dieses Enzyms ist Codon 19 des Gens."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "lysozyme",
+   "number": 100,
+   "title": "Lysozym",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Beta-Globin-Gen",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosom",
+   "status": "available"
+  }
+ ],
+ "default_variant": "hen",
+ "variants": [
+  {
+   "id": "hen",
+   "label": "Hühnereiklar",
+   "organism": "gallus_gallus",
+   "pdb": "1LYZ",
+   "pack": "packs/lysozyme-gene/hen/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "Exon 1",
+   "short": null,
+   "note": "Nach dem Signalpeptid: die Aminosäuren 1 bis 27, ein Ende des Enzyms",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "Exon 2",
+   "short": null,
+   "note": "Die Aminosäuren 28 bis 81, mit den beiden katalytischen Resten",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "Exon 3",
+   "short": null,
+   "note": "Die Aminosäuren 82 bis 108, die helfen, die Zuckerkette festzuhalten, die geschnitten wird",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "exon-4",
+   "name": "Exon 4",
+   "short": null,
+   "note": "Die Aminosäuren 109 bis 129, das andere Ende des Enzyms",
+   "label": true,
+   "color": "#c58fb5"
+  },
+  {
+   "id": "glu35",
+   "name": "Glutamat 35",
+   "short": "Glu35",
+   "note": "Einer der beiden Reste, die das Schneiden erledigen; Codon 53 des Gens",
+   "label": true,
+   "color": "#c2417e"
+  },
+  {
+   "id": "asp52",
+   "name": "Aspartat 52",
+   "short": "Asp52",
+   "note": "Der andere, an der gegenüberliegenden Wand des Spalts; Codon 70 des Gens",
+   "label": true,
+   "color": "#c2417e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "lyz_letters",
+   "label": "Buchstaben codierender DNA",
+   "measure": "lyz_letters"
+  },
+  {
+   "id": "lyz_codons",
+   "label": "Codons, mit dem Stoppcodon",
+   "measure": "lyz_codons"
+  },
+  {
+   "id": "lyz_exons",
+   "label": "Exons",
+   "measure": "lyz_exons",
+   "fact": "lysozyme_gene_exons"
+  }
+ ],
+ "facts": {
+  "lysozyme_body_defence": {
+   "statement": "Lysozym ist ein Grundpfeiler der angeborenen Immunität. Bei Säugetieren kommt es reichlich in Tränen, Speichel, Milch und anderen Sekreten sowie auf Schleimhäuten vor, und es tötet Bakterien vor allem, indem es das Peptidoglycan ihrer Zellwand spaltet.",
+   "source": {
+    "citation": "Ragland SA, Criss AK (2017) From bacterial killing to immune modulation: recent insights into the functions of lysozyme. PLoS Pathog 13:e1006512.",
+    "doi": "10.1371/journal.ppat.1006512",
+    "pmid": 28934357
+   }
+  },
+  "lysozyme_first_enzyme_structure": {
+   "statement": "Hühnereiweiß-Lysozym war das erste Enzym, dessen dreidimensionale Struktur durch Röntgenbeugung bestimmt wurde (Blake et al. 1965, mit 2 Å Auflösung).",
+   "source": {
+    "citation": "Blake CCF, Koenig DF, Mair GA, North ACT, Phillips DC, Sarma VR (1965) Structure of hen egg-white lysozyme: a three-dimensional Fourier synthesis at 2 Å resolution. Nature 206:757–761.",
+    "doi": "10.1038/206757a0",
+    "pmid": 5891407
+   }
+  },
+  "lysozyme_gene_exons": {
+   "value": 4,
+   "unit": "count",
+   "measure": "lyz_exons",
+   "statement": "Im Lysozym-Gen des Huhns codiert Exon 2 für die Aminosäuren 28 bis 82, zu denen die katalytisch aktiven Reste gehören, und Exon 3 für die Aminosäuren 82 bis 108, die den Halt des Enzyms an seinem Substrat verstärken. Die Exons 1 und 4 codieren für das Signalpeptid des Prälysozyms und für die beiden Enden des Enzyms, die das Molekül stabiler machen, aber nicht direkt an der Katalyse beteiligt sind.",
+   "source": {
+    "citation": "Jung A, Sippel AE, Grez M, Schütz G (1980) Exons encode functional and structural units of chicken lysozyme. Proc Natl Acad Sci USA 77:5759–5763.",
+    "doi": "10.1073/pnas.77.10.5759",
+    "pmid": 6934509
+   }
+  },
+  "protein_signals_nobel": {
+   "statement": "Der Nobelpreis für Physiologie oder Medizin 1999 wurde Günter Blobel für die Entdeckung verliehen, dass Proteine eingebaute Signale besitzen, die ihren Transport und ihren Ort in der Zelle steuern.",
+   "source": {
+    "citation": "The Nobel Prize in Physiology or Medicine 1999. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/medicine/1999/summary/"
+   }
+  }
+ },
+ "default_view": "front",
+ "views": [
+  {
+   "id": "front",
+   "label": "In den Spalt"
+  },
+  {
+   "id": "side",
+   "label": "Seitenansicht"
+  }
+ ],
+ "tour": [
+  {
+   "id": "cut-off-label",
+   "view": "side",
+   "lod": 0,
+   "title": "Ein Etikett, das abgeschnitten wird",
+   "text": "Die ersten 18 Codons sind im Gen-Leser schraffiert: Zeig auf eines, und im Modell leuchtet nichts auf. Sie buchstabieren ein Signalpeptid, ein Etikett am Anfang der neuen Kette. Das Etikett wird abgeschnitten, bevor das Enzym fertig ist. Deshalb beginnt das Enzym im Modell bei Codon 19: seiner Aminosäure 1.",
+   "predict": {
+    "question": "Das Gen buchstabiert 147 Aminosäuren, aber das Enzym im Modell hat 129. Wo sind die anderen 18?",
+    "options": [
+     "Sie sind die Introns, die aus der Botschaft herausgeschnitten werden",
+     "Sie sind ein Signalpeptid, das vom Anfang der Kette abgeschnitten wird",
+     "Sie sind nach innen gefaltet, wo das Modell sie verbirgt",
+     "Sie kommen nach dem Stoppcodon"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Introns werden aus der Botschaft herausgeschnitten, bevor sie gelesen wird, also buchstabieren sie überhaupt keine Aminosäuren.",
+     "Ja: Die ersten 18 Codons buchstabieren ein Signalpeptid, das von der neuen Kette abgeschnitten wird.",
+     "Das Modell zeigt jedes Atom des fertigen Enzyms, innen wie außen, und diese 18 Aminosäuren sind nicht darunter.",
+     "Nach dem Stoppcodon wird nichts mehr gelesen: Dort wird die Kette losgelassen."
+    ],
+    "reveal": "Sie waren am Anfang. Die ersten 18 Codons buchstabieren ein Signalpeptid, und es wird abgeschnitten: Das Enzym im Modell beginnt bei Codon 19. Wo das Modell also Aminosäure 35 sagt, sagt das Gen Codon 53.",
+    "observe": {
+     "view": "side",
+     "codon": 10
+    },
+    "key": "d4dec46bb97e"
+   }
+  },
+  {
+   "id": "working-pieces",
+   "view": "front",
+   "lod": 0,
+   "codon": 53,
+   "title": "Stücke, die zu den Teilen des Enzyms passen",
+   "text": "Die vier codierenden Stücke des Gens erscheinen als Balken über den Buchstaben und als vier Farben in der gefalteten Kette. {exon-2} codiert für den Abschnitt rund um den Spalt, in dem geschnitten wird, mit den beiden katalytischen Resten, {glu35} und {asp52}. {exon-1} und {exon-4} codieren für die beiden Enden der Kette, die das Enzym stabil halten, aber nichts schneiden.",
+   "explain": {
+    "key": "9c48bd12fdfc",
+    "prompt": "In deinen Worten: Warum stammt Aminosäure 35 des Enzyms von Codon 53 des Gens?",
+    "model": "Das Gen buchstabiert mehr, als das fertige Enzym behält. Seine ersten 18 Codons codieren für ein Signalpeptid, ein Etikett am Anfang der neuen Kette, das abgeschnitten wird. Alles danach ist um 18 verschoben: Aminosäure 1 des Enzyms ist Codon 19, und {glu35}, im Spalt, ist Codon 53.",
+    "points": [
+     "Die ersten 18 Codons buchstabieren ein Signalpeptid.",
+     "Das Signalpeptid wird vom fertigen Enzym abgeschnitten.",
+     "Deshalb ist die Nummer einer Aminosäure die Nummer ihres Codons minus 18."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "lyz",
+  "symbol": "LYZ",
+  "reader": true,
+  "products": [
+   {
+    "id": "lysozyme",
+    "number": 100,
+    "title": "Lysozym",
+    "status": "available"
+   }
+  ]
+ }
+}

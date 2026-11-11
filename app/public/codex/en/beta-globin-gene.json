@@ -1,0 +1,384 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "en",
+ "i18n": {
+  "status": "source",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "beta-globin-gene",
+ "number": 61,
+ "title": "Beta-globin gene",
+ "subtitle": "The stretch of DNA that spells one chain of your hemoglobin",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Nucleic acid"
+  },
+  {
+   "id": "translation",
+   "label": "Translation"
+  },
+  {
+   "id": "protein-structure",
+   "label": "Protein structure"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "Hemoglobin, the protein that carries oxygen in your blood, is built from two kinds of chain. This gene is the recipe for one of them, β-globin. A cell copies its letters into a message, and a ribosome reads the message one codon at a time, adding an amino acid for each.",
+   "facts": [
+    "hemoglobin_hemes",
+    "rna_polymerase_ii_mrna",
+    "ribosome_decoding"
+   ]
+  },
+  "points": [
+   {
+    "id": "one-letter",
+    "text": "Change one letter of this gene from A to T and a codon reads GTG instead of GAG: valine goes in where glutamic acid should be. That one change causes sickle-cell disease.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "sickle_cell_one_amino_acid"
+    ]
+   },
+   {
+    "id": "lost-letter",
+    "text": "Lose that same letter instead, and every codon after it is read out of step. The chain ends early and no β-globin is made: a different disease, β-thalassemia.",
+    "facts": [
+     "beta_globin_gene_sickle_letter",
+     "beta_globin_gene_frameshift"
+    ]
+   },
+   {
+    "id": "gene-editing",
+    "text": "A new treatment for sickle-cell disease edits a patient's blood stem cells so that they make fetal hemoglobin again, which has γ chains in place of the β chains this gene codes for.",
+    "facts": [
+     "sickle_cell_gene_editing",
+     "hemoglobin_fetal_switch"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Cut the chain where the gene's seams are, and the middle piece still holds a heme on its own.",
+  "fact": "beta_globin_gene_three_exons"
+ },
+ "habitat": "Chromosome 11 · read in cells that are becoming red blood cells",
+ "hook": {
+  "question": "How can one changed letter in your DNA change the shape of your blood cells?",
+  "text": "Read the gene for one chain of hemoglobin, three letters at a time."
+ },
+ "minutes": 6,
+ "recap": [
+  "A gene's coding DNA is read in codons of three letters: each codon stands for one amino acid, and a stop codon ends the chain.",
+  "This gene is in three pieces, and the {exon-2|middle one} codes for the part of the chain that holds the {heme}.",
+  "One changed letter changes one codon and one amino acid: GAG to GTG puts a valine at {residue-6|position 6}, the cause of sickle-cell disease."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "dna",
+   "number": 50,
+   "title": "DNA double helix",
+   "status": "available"
+  },
+  {
+   "id": "rna-polymerase-ii",
+   "number": 54,
+   "title": "RNA polymerase II",
+   "status": "available"
+  },
+  {
+   "id": "trna",
+   "number": 58,
+   "title": "Transfer RNA",
+   "status": "available"
+  },
+  {
+   "id": "ribosome",
+   "number": 60,
+   "title": "Ribosome",
+   "status": "available"
+  }
+ ],
+ "default_variant": "usual",
+ "variants": [
+  {
+   "id": "usual",
+   "label": "The usual gene",
+   "organism": "homo_sapiens",
+   "pdb": "4HHB",
+   "pack": "packs/beta-globin-gene/usual/"
+  },
+  {
+   "id": "sickle",
+   "label": "The sickle-cell allele",
+   "organism": "homo_sapiens",
+   "pdb": "2HBS",
+   "pack": "packs/beta-globin-gene/sickle/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "exon-1",
+   "name": "exon 1",
+   "short": null,
+   "note": "The first coding piece: amino acids 1 to 30 of the chain",
+   "label": true,
+   "color": "#d9a441"
+  },
+  {
+   "id": "exon-2",
+   "name": "exon 2",
+   "short": null,
+   "note": "The middle coding piece: amino acids 31 to 104, which hold the heme",
+   "label": true,
+   "color": "#8fb08a"
+  },
+  {
+   "id": "exon-3",
+   "name": "exon 3",
+   "short": null,
+   "note": "The last coding piece: amino acids 105 to 146",
+   "label": true,
+   "color": "#7f9ec9"
+  },
+  {
+   "id": "residue-6",
+   "name": "amino acid 6",
+   "short": "6",
+   "note": "Glutamic acid in the usual chain; valine in the sickle-cell one",
+   "label": true,
+   "color": "#1d8a8f"
+  },
+  {
+   "id": "heme",
+   "name": "heme group",
+   "short": null,
+   "note": "An iron atom in a flat ring: it binds one O₂",
+   "label": true,
+   "color": "#6e1f2e"
+  },
+  {
+   "id": "phosphate",
+   "name": "phosphate ion",
+   "short": null,
+   "note": null,
+   "label": false,
+   "color": "#c9a27e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "hbb_letters",
+   "label": "Letters of coding DNA",
+   "measure": "hbb_letters"
+  },
+  {
+   "id": "hbb_codons",
+   "label": "Codons, with the stop",
+   "measure": "hbb_codons"
+  },
+  {
+   "id": "hbb_exons",
+   "label": "Exons",
+   "measure": "hbb_exons",
+   "fact": "beta_globin_gene_three_exons"
+  }
+ ],
+ "facts": {
+  "beta_globin_gene_frameshift": {
+   "statement": "In a β-thalassemia gene from Calabria, Italy, a single letter (A) is missing from the GAG codon at position 6 of the β-globin gene. The loss shifts the reading frame, and the β-globin chain ends early.",
+   "source": {
+    "citation": "Chang JC, Alberti A, Kan YW (1983) A β-thalassemia lesion abolishes the same Mst II site as the sickle mutation. Nucleic Acids Res 11:7789–7794.",
+    "doi": "10.1093/nar/11.22.7789",
+    "pmid": 6316272
+   }
+  },
+  "beta_globin_gene_sickle_letter": {
+   "statement": "Sickle-cell anemia results from a change of A to T in the second letter of codon 6 of the β-globin gene, so that GAG becomes GTG. A different mutation deletes that same letter, and then no β-globin is made: the result is β-thalassemia instead.",
+   "source": {
+    "citation": "Kazazian HH Jr, Orkin SH, Boehm CD, Sexton JP, Antonarakis SE (1983) β-Thalassemia due to a deletion of the nucleotide which is substituted in the βS-globin gene. Am J Hum Genet 35:1028–1033.",
+    "pmid": 6310991
+   }
+  },
+  "beta_globin_gene_three_exons": {
+   "value": 3,
+   "unit": "count",
+   "measure": "hbb_exons",
+   "statement": "The human β-globin gene has three exons. The piece of the chain coded by the central exon (amino acids 31 to 104), cut out on its own, binds heme tightly and specifically; the pieces coded by the two side exons appear to help the chain take its native shape.",
+   "source": {
+    "citation": "Craik CS, Buchman SR, Beychok S (1980) Characterization of globin domains: heme binding to the central exon product. Proc Natl Acad Sci USA 77:1384–1388.",
+    "doi": "10.1073/pnas.77.3.1384",
+    "pmid": 6929492
+   }
+  },
+  "hemoglobin_fetal_switch": {
+   "statement": "Fetal hemoglobin, made of α chains with γ chains in place of β, is the main hemoglobin for most of pregnancy; shortly after birth production switches to adult hemoglobin. Raising fetal hemoglobin again lessens the symptoms of sickle-cell disease and β-thalassemia.",
+   "source": {
+    "citation": "Sankaran VG, Orkin SH (2013) The switch from fetal to adult hemoglobin. Cold Spring Harb Perspect Med 3:a011643.",
+    "doi": "10.1101/cshperspect.a011643",
+    "pmid": 23209159
+   }
+  },
+  "hemoglobin_hemes": {
+   "value": 4,
+   "unit": "count",
+   "measure": "heme_count",
+   "statement": "Human hemoglobin is a tetramer of two α and two β globin chains, each holding one heme group.",
+   "source": {
+    "citation": "Fermi G, Perutz MF, Shaanan B, Fourme R (1984) The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. J Mol Biol 175:159–174.",
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "pmid": 6726807
+   }
+  },
+  "ribosome_decoding": {
+   "statement": "The small (30S) subunit rejects aminoacyl-tRNAs that do not match the mRNA codon (decoding), and with the large subunit moves the tRNAs and mRNA on by exactly one codon at a time.",
+   "source": {
+    "citation": "Carter AP, Clemons WM, Brodersen DE, Morgan-Warren RJ, Wimberly BT, Ramakrishnan V (2000) Functional insights from the structure of the 30S ribosomal subunit and its interactions with antibiotics. Nature 407:340–348.",
+    "doi": "10.1038/35030019",
+    "pmid": 11014183
+   }
+  },
+  "rna_polymerase_ii_mrna": {
+   "statement": "RNA polymerase II produces messenger RNA when it transcribes the protein-coding genes of all eukaryotic cells.",
+   "source": {
+    "citation": "Bernecky C, Herzog F, Baumeister W, Plitzko JM, Cramer P (2016) Structure of transcribing mammalian RNA polymerase II. Nature 529:551–554.",
+    "doi": "10.1038/nature16482",
+    "pmid": 26789250
+   }
+  },
+  "sickle_cell_gene_editing": {
+   "statement": "Exagamglogene autotemcel (exa-cel) uses CRISPR-Cas9 to edit a patient's own blood stem cells so that they make fetal hemoglobin again. Of 30 patients with severe sickle-cell disease followed long enough, 29 had no severe vaso-occlusive (pain) crises for at least 12 consecutive months.",
+   "source": {
+    "citation": "Frangoul H, Locatelli F, Sharma A, Bhatia M, Mapara M, Molinari L, Wall D, Liem RI, Telfer P, Shah AJ, Cavazzana M, Corbacioglu S, Rondelli D, Meisel R, Dedeken L, Lobitz S, de Montalembert M, Steinberg MH, Walters MC, Eckrich MJ, Imren S, Bower L, Simard C, Zhou W, Xuan F, Morrow PK, Hobbs WE, Grupp SA (2024) Exagamglogene autotemcel for severe sickle cell disease. N Engl J Med 390:1649–1662.",
+    "doi": "10.1056/NEJMoa2309676",
+    "pmid": 38661449
+   }
+  },
+  "sickle_cell_one_amino_acid": {
+   "statement": "Ingram found that sickle-cell hemoglobin differs from normal adult hemoglobin by a single amino acid, a valine in place of a glutamic acid: the first time an inherited disease was traced to one changed amino acid in a protein.",
+   "source": {
+    "citation": "Ingram VM (1957) Gene mutations in human haemoglobin: the chemical difference between normal and sickle cell haemoglobin. Nature 180:326–328.",
+    "doi": "10.1038/180326a0",
+    "pmid": 13464827
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "heme",
+   "label": "Facing the heme"
+  },
+  {
+   "id": "position-6",
+   "label": "Facing amino acid 6"
+  }
+ ],
+ "tour": [
+  {
+   "id": "three-letters",
+   "view": "side",
+   "lod": 0,
+   "title": "Three letters, one amino acid",
+   "text": "Under the model is the gene's coding DNA, three letters to a column. Each column is a codon. The row below it is the message a cell copies from the DNA, and the last row is the amino acid each codon stands for. Point at a codon and its amino acid lights up in the folded chain; point at the model and its three letters light up.",
+   "predict": {
+    "question": "The finished β-globin chain has 146 amino acids. How many codons does its gene need?",
+    "options": [
+     "146: one for each amino acid",
+     "147: one for each, and a stop",
+     "148: one for each, a start and a stop",
+     "438: three for each amino acid"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Each amino acid does need one codon, but the ribosome also has to be told where to begin and where to end.",
+     "The stop is one of them. One more is missing: the codon the ribosome starts on.",
+     "Yes: the start codon, 146 codons for the chain, and a stop codon that adds nothing.",
+     "That counts letters, not codons: three letters make one codon, and one codon stands for one amino acid."
+    ],
+    "reveal": "148. The first codon, ATG, tells the ribosome where to start, and it puts in a methionine, which is cut off the finished chain. Then come 146 codons, one for each amino acid, and a stop codon, which adds nothing. So the model's amino acid 1 is the gene's codon 2.",
+    "observe": {
+     "view": "position-6",
+     "codon": 1
+    },
+    "key": "b153afd9289b"
+   }
+  },
+  {
+   "id": "three-pieces",
+   "view": "heme",
+   "lod": 0,
+   "title": "A gene in three pieces",
+   "text": "In your DNA this gene comes in three coding pieces, with stretches between them that are cut out of the message before it is read. The bars over the letters show them: {exon-1}, {exon-2} and {exon-3}. Follow each into the fold. The middle piece wraps the {heme}; cut out on its own, it still binds one."
+  },
+  {
+   "id": "one-letter",
+   "view": "position-6",
+   "lod": 0,
+   "codon": 7,
+   "title": "One letter",
+   "text": "Codon 7 reads GAG, glutamic acid: {residue-6} of the finished chain, on its surface. Switch to the sickle-cell allele above. One letter differs, a T where the A was, so the codon reads GTG and the ribosome puts in a valine. Every other letter of the gene is the same.",
+   "predict": {
+    "question": "A changes to T in codon 7. What happens to the amino acids after it?",
+    "options": [
+     "They all change, because every codon after it is read differently",
+     "Nothing: only that one amino acid changes",
+     "They are missing: the chain stops at the changed codon",
+     "They are the same, and so is amino acid 6: both codons mean glutamic acid"
+    ],
+    "answer": 1,
+    "feedback": [
+     "That is what losing a letter does. A swapped letter leaves the ones after it in the same groups of three.",
+     "Yes: the letters after it still fall into the same codons, so the rest of the chain is spelled as before.",
+     "Only a stop codon ends the chain, and GTG is not one: it stands for valine.",
+     "Some codons do share an amino acid, but GAG is glutamic acid and GTG is valine."
+    ],
+    "reveal": "Only one amino acid changes. Swapping a letter leaves every later letter in its place, so the codons after it read as before. Losing a letter is different: every codon after it shifts by one, and in this gene that ends the chain early.",
+    "observe": {
+     "view": "position-6",
+     "variant": "sickle",
+     "codon": 7,
+     "part": "residue-6"
+    },
+    "key": "65f7919814b1"
+   },
+   "explain": {
+    "key": "4674b5a9e2bc",
+    "prompt": "In your own words: how does one changed letter in DNA become a changed protein?",
+    "model": "The letter sits in a codon. The cell copies the gene into a message, and the ribosome reads the message one codon at a time. The changed codon stands for a different amino acid, so the chain gets a valine where a glutamic acid should be, at {residue-6|position 6}. The rest of the chain is spelled as before, but that one amino acid sits on the surface, where it can make hemoglobin molecules stick to each other.",
+    "points": [
+     "DNA is copied into a message, which is read in codons of three letters.",
+     "A changed letter changes one codon, and so one amino acid.",
+     "Where that amino acid sits in the fold decides what the change does."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "hbb",
+  "symbol": "HBB",
+  "reader": true,
+  "products": [
+   {
+    "id": "hemoglobin",
+    "number": 23,
+    "title": "Hemoglobin",
+    "status": "available"
+   },
+   {
+    "id": "sickle-cell-hemoglobin",
+    "number": 24,
+    "title": "Sickle-cell hemoglobin",
+    "status": "available"
+   }
+  ]
+ }
+}

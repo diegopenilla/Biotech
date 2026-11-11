@@ -1,0 +1,80 @@
+title: GFP-Gen
+subtitle: Das Quallen-Gen, das Forschende an andere Gene koppeln, damit deren Proteine leuchten
+habitat: Qualle Aequorea victoria · abgelesen in den lichterzeugenden Zellen am Rand ihres Schirms
+why:
+  lead:
+    text: 'Die Qualle Aequorea victoria gibt am Rand ihres Schirms grünes Licht ab. Dieses Gen ist das Rezept für das Protein hinter der Farbe, und mehr als das Rezept braucht es nicht: Bring diese Buchstaben in ein Bakterium oder einen Wurm, und auch ihre Zellen leuchten grün.'
+  points:
+    marker:
+      text: Weil das Gen keine Helfer braucht, koppeln Forschende es an andere Gene. Das Protein, das sie verfolgen wollen, trägt dann seine eigene grüne Lampe, und sie können beobachten, wohin es in einer lebenden Zelle wandert.
+    three-codons:
+      text: 'Drei Codons hintereinander, für Serin, Tyrosin und Glycin, werden zu dem Teil, der leuchtet: Im gefalteten Protein verbinden sich diese drei Aminosäuren zu einer einzigen ringförmigen Gruppe.'
+    other-colours:
+      text: Ändere das Codon für Tyrosin 66 in eines für Histidin, und das Protein leuchtet blau. Mit Mischungen solcher farbigen Proteine können Forschende benachbarte Nervenzellen voneinander unterscheiden.
+wonder:
+  text: Diese Sequenz wurde von der Botschaft abgelesen, darum zeigt sie keine Nähte; in der Qualle besteht das Gen aus mindestens drei Stücken.
+hook:
+  question: Wie können drei gewöhnliche Codons den Teil eines Proteins buchstabieren, der leuchtet?
+  text: Lies das Quallen-Gen, das Biologen als Markierung nutzen.
+recap:
+- 'Das GFP-Gen allein genügt, damit eine Zelle grün leuchtet: Sein Protein baut sich seinen eigenen {chromophore}.'
+- Die Codons 65 bis 67 buchstabieren Serin, Tyrosin und Glycin; in der gefalteten Kette verbinden sich diese drei zu einer einzigen Gruppe, im Inneren des {barrel|β-Fasses}.
+- 'Das Protein einer Struktur kann vom Gen abweichen: Dieses Modell hat ein Threonin, wo Codon 65 für Serin codiert, eine Änderung aus dem Labor.'
+variants:
+  aequorea:
+    label: Quallen-GFP (hellere Form S65T)
+views:
+  side:
+    label: Seitenansicht
+  barrel-slice:
+    label: Schnitt längs durch das Fass
+parts:
+  barrel:
+    name: β-Fass
+    note: Elf β-Stränge, zu einer Dose gerollt
+  caps:
+    name: Deckel
+    note: Schleifen, die beide Enden der Dose schließen
+  central-helix:
+    name: zentrale Helix
+    note: Läuft mitten durch die Dose nach oben und trägt den Chromophor
+  chromophore:
+    name: Chromophor
+    note: 'Drei Aminosäuren, zu einer einzigen Gruppe verbunden: der Teil, der leuchtet'
+stats:
+  gfp_letters:
+    label: Buchstaben codierender DNA
+  gfp_codons:
+    label: Codons, mit dem Stoppcodon
+  height:
+    label: Höhe
+tour:
+  gene-alone:
+    title: Ein Gen, das keine Hilfe braucht
+    text: 'Das ist die codierende Sequenz des Quallen-GFP: Codons für 238 Aminosäuren und ein Stoppcodon. Zu einer Kette abgelesen, faltet sie sich zu einem {barrel}, das an beiden Enden von seinen {caps|Deckeln} verschlossen wird, und sonst ist nichts aus der Qualle nötig, damit es leuchtet. Darum taugt das Gen als Markierung: Eine Zelle, die diese Buchstaben liest, leuchtet grün auf.'
+    predict:
+      question: Forschende brachten dieses Quallen-Gen, und sonst nichts aus der Qualle, in Bakterien ein. Was geschah?
+      options:
+      - 'Nichts: Bakterien können ein Quallen-Gen nicht lesen'
+      - Die Bakterien stellten das Protein her, aber es blieb dunkel
+      - Die Bakterien leuchteten grün
+      - Die Bakterien leuchteten, aber nur, wenn sie Quallenextrakt bekamen
+      reveal: Sie leuchteten grün, und ebenso ein Fadenwurm, der dasselbe Gen bekam. Die Kette faltet sich und baut ihren eigenen Chromophor, ohne Enzym oder Cofaktor aus der Qualle, also genügt das Gen allein.
+      feedback:
+      - 'Sie konnten es lesen: Eine Kopie der Botschaft des Gens erzeugte GFP im Bakterium Escherichia coli.'
+      - 'Das Protein braucht keinen Helfer, um zu leuchten: Sein Chromophor bildet sich von selbst, sobald sich die Kette gefaltet hat.'
+      - 'Ja: Das Gen allein genügte, in einem Bakterium und in einem Fadenwurm.'
+      - 'Es war kein Extrakt nötig: GFP braucht kein weiteres Substrat und keinen Cofaktor.'
+  three-codons:
+    title: Aus drei Codons wird eine Lampe
+    text: 'Die Codons 65, 66 und 67 lauten TCT TAT GGT: Serin, Tyrosin, Glycin. Zeig auf eines der drei, egal welches, und dieselbe Gruppe leuchtet in der Mitte des Fasses auf, an der {central-helix|zentralen Helix}: der {chromophore}. Sobald sich die Kette gefaltet hat, verbinden sich diese drei Aminosäuren zu einem Ring, und dieser Ring ist es, der leuchtet.'
+  model-and-gene:
+    title: Das Modell ist nicht ganz das Gen
+    text: 'Codon 65 codiert für Serin, aber der Gen-Leser vermerkt, dass dieses Modell dort ein Threonin hat. Das Protein in dieser Struktur wurde im Labor verändert: Es ist die Form S65T des GFP. Eine Struktur zeigt das Protein, das für das Experiment hergestellt wurde; der Eintrag des Gens zeigt die Buchstaben, die die Qualle trägt.'
+    explain:
+      prompt: 'In deinen Worten: Warum lassen sich mit dem GFP-Gen andere Proteine markieren?'
+      model: Das Gen ist alles, was eine Zelle braucht, um das grüne Licht zu erzeugen. Seine Kette faltet sich zu einem Fass, und drei ihrer eigenen Aminosäuren, buchstabiert von den Codons 65 bis 67, verbinden sich zum {chromophore}, ohne Hilfe von irgendeinem anderen Teil der Qualle. Wird das Gen also an ein anderes Gen gekoppelt, trägt das Protein, das aus beiden entsteht, seine eigene Lampe.
+      points:
+      - Das Protein baut seinen Chromophor aus seinen eigenen Aminosäuren.
+      - Es ist kein Enzym oder Cofaktor aus der Qualle nötig.
+      - An ein anderes Gen gekoppelt, lässt es das Protein dieses Gens leuchten.

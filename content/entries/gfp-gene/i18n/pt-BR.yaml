@@ -1,0 +1,80 @@
+title: Gene da GFP
+subtitle: O gene de água-viva que os cientistas unem a outros genes para fazer as proteínas deles brilharem
+habitat: Água-viva Aequorea victoria · lido nas células que produzem luz na borda do seu sino
+why:
+  lead:
+    text: 'A água-viva Aequorea victoria emite luz verde na borda do seu sino. Este gene é a receita da proteína por trás dessa cor, e a receita é tudo o que é preciso: coloque estas letras numa bactéria ou num verme, e as células deles também brilham em verde.'
+  points:
+    marker:
+      text: Como o gene não precisa de ajudantes, os cientistas o unem a outros genes. A proteína que eles querem acompanhar passa então a carregar sua própria lâmpada verde, e eles podem ver para onde ela vai numa célula viva.
+    three-codons:
+      text: 'Três códons seguidos, os de serina, tirosina e glicina, se tornam a parte que brilha: dentro da proteína dobrada, esses três aminoácidos se unem num único grupo em forma de anel.'
+    other-colours:
+      text: Troque o códon da tirosina 66 por um de histidina e a proteína brilha em azul. Misturas dessas proteínas coloridas permitem aos cientistas distinguir neurônios vizinhos.
+wonder:
+  text: Esta sequência foi lida da mensagem, por isso não mostra emendas; na água-viva, o gene está em pelo menos três pedaços.
+hook:
+  question: Como três códons comuns podem soletrar a parte de uma proteína que brilha?
+  text: Leia o gene de água-viva que os biólogos usam como marcador.
+recap:
+- 'O gene da GFP sozinho basta para fazer uma célula brilhar em verde: a proteína dele constrói seu próprio {chromophore}.'
+- Os códons 65 a 67 soletram serina, tirosina e glicina; na cadeia dobrada, esses três se unem num único grupo, dentro do {barrel}.
+- 'A proteína de uma estrutura pode ser diferente da do gene: este modelo tem uma treonina onde o códon 65 codifica uma serina, uma troca feita no laboratório.'
+variants:
+  aequorea:
+    label: GFP de água-viva (forma S65T, mais brilhante)
+views:
+  side:
+    label: Lateral
+  barrel-slice:
+    label: Corte ao longo do barril
+parts:
+  barrel:
+    name: barril β
+    note: Onze fitas β enroladas em forma de lata
+  caps:
+    name: tampas
+    note: Alças que fecham as duas pontas da lata
+  central-helix:
+    name: hélice central
+    note: Percorre o meio da lata de baixo para cima e carrega o cromóforo
+  chromophore:
+    name: cromóforo
+    note: 'Três aminoácidos unidos num único grupo: a parte que brilha'
+stats:
+  gfp_letters:
+    label: Letras de DNA codificante
+  gfp_codons:
+    label: Códons, com o de parada
+  height:
+    label: Altura
+tour:
+  gene-alone:
+    title: Um gene que não precisa de ajuda
+    text: 'Esta é a sequência codificante da GFP de água-viva: códons para 238 aminoácidos, e um de parada. Lida e transformada em cadeia, ela se dobra em um {barrel} fechado nas duas pontas por suas {caps}, e nada mais da água-viva é necessário para que ela brilhe. É por isso que o gene funciona como marcador: uma célula que lê estas letras se acende em verde.'
+    predict:
+      question: Cientistas colocaram este gene de água-viva, e nada mais da água-viva, em bactérias. O que aconteceu?
+      options:
+      - 'Nada: bactérias não conseguem ler um gene de água-viva'
+      - As bactérias produziram a proteína, mas ela não brilhou
+      - As bactérias brilharam em verde
+      - As bactérias brilharam, mas só quando recebiam extrato de água-viva
+      reveal: Elas brilharam em verde, e o mesmo aconteceu com um verme nematoide que recebeu o mesmo gene. A cadeia se dobra e constrói seu próprio cromóforo, sem nenhuma enzima nem cofator da água-viva, então o gene sozinho é suficiente.
+      feedback:
+      - 'Elas conseguiram ler: uma cópia da mensagem do gene produziu GFP na bactéria Escherichia coli.'
+      - 'A proteína não precisa de nenhum ajudante para se acender: o cromóforo dela se forma sozinho depois que a cadeia se dobra.'
+      - 'Sim: o gene sozinho foi suficiente, numa bactéria e num verme nematoide.'
+      - 'Nenhum extrato foi necessário: a GFP não precisa de nenhum outro substrato nem cofator.'
+  three-codons:
+    title: Três códons viram uma lâmpada
+    text: 'Os códons 65, 66 e 67 dizem TCT TAT GGT: serina, tirosina, glicina. Aponte para qualquer um dos três e o mesmo grupo se acende no meio do barril, sobre a {central-helix}: o {chromophore}. Depois que a cadeia se dobra, esses três aminoácidos se unem num anel, e é esse anel que brilha.'
+  model-and-gene:
+    title: O modelo não é exatamente o gene
+    text: 'O códon 65 codifica uma serina, mas o leitor avisa que este modelo tem uma treonina ali. A proteína desta estrutura foi alterada no laboratório: é a forma S65T da GFP. Uma estrutura mostra a proteína que foi produzida para o experimento; o registro do gene mostra as letras que a água-viva carrega.'
+    explain:
+      prompt: 'Com suas palavras: por que o gene da GFP pode ser usado para marcar outras proteínas?'
+      model: O gene é tudo de que uma célula precisa para produzir a luz verde. A cadeia dele se dobra em um barril, e três dos seus próprios aminoácidos, soletrados pelos códons 65 a 67, se unem para formar o {chromophore}, sem ajuda de nenhuma outra parte da água-viva. Assim, quando o gene é unido a outro gene, a proteína feita a partir dos dois carrega sua própria lâmpada.
+      points:
+      - A proteína constrói seu cromóforo com seus próprios aminoácidos.
+      - Nenhuma enzima nem cofator da água-viva é necessário.
+      - Unido a outro gene, ele ilumina a proteína desse gene.

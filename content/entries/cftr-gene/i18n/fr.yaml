@@ -1,0 +1,100 @@
+title: Gène CFTR
+subtitle: Le long gène auquel il manque trois lettres dans la plupart des cas de mucoviscidose
+habitat: Chromosome 7 · lu dans les cellules qui tapissent les voies respiratoires
+why:
+  lead:
+    text: La mucoviscidose est héréditaire. Elle vient de changements dans ce gène, qui épelle un canal laissant sortir le chlorure des cellules qui tapissent vos poumons et gardant leur mucus humide. Chez la plupart des personnes atteintes, ce sont les trois mêmes lettres qui manquent.
+  points:
+    long-gene:
+      text: Le gène s’étend sur environ 250 000 lettres du chromosome 7, mais ses 27 morceaux codants n’en sont qu’une petite partie. Presque tout le reste se trouve entre les morceaux et est retiré du message.
+    three-letters:
+      text: 'Trois lettres font un codon : en perdre trois laisse donc tous les codons suivants à leur place. La chaîne est entière, mais il lui manque un acide aminé, la phénylalanine 508, et elle ne se replie plus et ne fonctionne plus comme elle le devrait.'
+    medicines:
+      text: Trois médicaments pris ensemble se fixent sur le canal défectueux et réparent la façon dont ses domaines s’ajustent les uns aux autres. Le modèle de la forme F508del présenté sur cette page les montre tous les trois.
+wonder:
+  text: Sur les milliers de lettres qui épellent ce canal, il suffit d’en perdre trois pour causer la maladie.
+hook:
+  question: Comment un gène peut-il perdre trois lettres et être quand même lu jusqu’au bout ?
+  text: Faites défiler un long gène humain jusqu’à l’endroit où commencent la plupart des cas de mucoviscidose.
+recap:
+- 'Les gènes peuvent être longs : celui-ci compte plus de mille codons, en 27 morceaux codants.'
+- Trois lettres perdues retirent un acide aminé, la {phe508|phénylalanine 508}, et laissent tous les codons suivants à leur place.
+- Un seul acide aminé manquant suffit à gâcher le repliement du canal ; trois {medicines} pris ensemble le maintiennent en forme.
+variants:
+  usual:
+    label: Le gène habituel
+  f508del:
+    label: L’allèle F508del, avec trois médicaments
+views:
+  side:
+    label: Vue de côté
+  facing-508:
+    label: Face à la position 508
+parts:
+  tmd1:
+    name: domaine membranaire 1
+    short: TMD1
+    note: Six hélices qui traversent la membrane
+  tmd2:
+    name: domaine membranaire 2
+    short: TMD2
+    note: Six autres hélices membranaires ; avec le domaine 1, il borde le pore du chlorure
+  nbd1:
+    name: domaine de liaison aux nucléotides 1
+    short: NBD1
+    note: Fixe l’ATP à l’intérieur de la cellule ; le codon 508 en code une partie
+  nbd2:
+    name: domaine de liaison aux nucléotides 2
+    short: NBD2
+    note: Fixe l’ATP à l’intérieur de la cellule
+  phe508:
+    name: Phe508
+    note: 'Phénylalanine 508 : l’acide aminé que l’allèle F508del laisse de côté'
+  atp:
+    name: ATP
+    note: Fixé entre les deux domaines de liaison aux nucléotides dans le modèle F508del
+  magnesium:
+    name: ions magnésium
+  lipids:
+    name: lipides
+    note: Du cholestérol et un fragment de lipide membranaire capturés avec la protéine
+  medicines:
+    name: médicaments
+    note: Élexacaftor, tézacaftor et ivacaftor, fixés sur le canal
+stats:
+  cftr_letters:
+    label: Lettres d’ADN codant
+  cftr_codons:
+    label: Codons, avec le codon stop
+  cftr_exons:
+    label: Exons
+tour:
+  long-gene:
+    title: Un long gène, en de nombreux morceaux
+    text: 'Faites défiler le lecteur : ce gène compte environ dix fois plus de codons que le gène d’une chaîne de l’hémoglobine. Les barres au-dessus des lettres sont ses 27 morceaux codants. Dans la chaîne repliée, on trouve deux domaines qui traversent la membrane, le {tmd1} et le {tmd2}, et deux à l’intérieur de la cellule, le {nbd1} et le {nbd2}. Les codons hachurés sont des segments que ce modèle ne montre pas.'
+  three-letters:
+    title: Trois lettres
+    text: 'Le codon 508 se lit TTT, phénylalanine : c’est {phe508}, dans le {nbd1}. Passez ci-dessus à l’allèle F508del. Trois lettres ont disparu : la dernière du codon 507 et les deux premières du codon 508. Ce qui reste des deux codons se lit ATT, toujours une isoleucine, et la phénylalanine manque, tout simplement. Les lettres suivantes se lisent par trois, comme avant.'
+    predict:
+      question: Trois lettres sont perdues au milieu de ce gène. Qu’arrive-t-il à la protéine après cet endroit ?
+      options:
+      - Elle est lue en décalé et mal écrite jusqu’au bout
+      - Elle s’écrit comme avant, avec un acide aminé en moins
+      - Elle s’arrête au trou
+      - Rien ne change du tout
+      reveal: 'Le reste s’écrit comme avant, avec un acide aminé en moins. Un codon, c’est trois lettres : en perdre trois laisse donc tous les codons suivants à leur place. Dans cet allèle, le codon 507 se lit ATT et le suivant est le codon 509 du gène habituel. Mais sans la phénylalanine 508, la chaîne ne se replie pas et ne fonctionne pas comme elle le devrait.'
+      feedback:
+      - 'C’est ce qui arrive quand une ou deux lettres sont perdues. Trois lettres, c’est l’équivalent d’un codon entier : les codons qui suivent le trou gardent leur place.'
+      - 'Oui : tous les codons suivants se lisent comme avant, et il manque une phénylalanine à la chaîne.'
+      - Seul un codon stop termine une chaîne, et les lettres autour du trou n’en forment pas un.
+      - Les lettres qui suivent le trou sont inchangées, mais il manque un acide aminé, et pour cette protéine cela suffit à causer la maladie.
+  held-in-shape:
+    title: Maintenu en forme par des médicaments
+    text: Choisissez ci-dessus l’allèle F508del. Son modèle montre le canal que fabrique cet allèle, saisi avec trois {medicines} et avec de l’{atp} fixé. Les deux domaines intérieurs sont accolés parce que de l’ATP est fixé ; le modèle du canal habituel a été obtenu sans ATP. Les médicaments sont logés contre les domaines membranaires et aident la protéine défectueuse à garder ses domaines ensemble.
+    explain:
+      prompt: 'Avec vos mots : pourquoi perdre trois lettres abîme-t-il moins le message que d’en perdre une ?'
+      model: 'Le message se lit trois lettres à la fois. Si une lettre est perdue, tous les codons qui la suivent sont faits des trois mauvaises lettres, et le reste de la chaîne est mal écrit. Si trois lettres sont perdues, c’est l’équivalent d’un codon qui disparaît, et les codons qui suivent le trou sont les mêmes qu’avant : il ne manque à la chaîne qu’un acide aminé, ici la {phe508|phénylalanine 508}.'
+      points:
+      - Le message se lit par codons de trois lettres.
+      - Perdre une ou deux lettres décale tous les codons suivants.
+      - En perdre trois retire un acide aminé et laisse le reste à sa place.

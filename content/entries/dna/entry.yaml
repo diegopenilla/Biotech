@@ -53,8 +53,9 @@ variants:
   b-dna: { label: "Synthetic DNA, 12 base pairs" }
 
 parts:
-  strand-1: { name: "strand 1", note: "Read from 5′ to 3′: CGCGAATTCGCG" }
-  strand-2: { name: "strand 2", note: "The same sequence, running the opposite way" }
+  # No review cards for the strands: they spell the same sequence, and which is "1" is arbitrary.
+  strand-1: { name: "strand 1", note: "Read from 5′ to 3′: CGCGAATTCGCG", review: false }
+  strand-2: { name: "strand 2", note: "The same sequence, running the opposite way", review: false }
 
 stats:
   - { label: "Length", measure: height, unit: nm }
@@ -100,7 +101,7 @@ tour:
         other strand, A with T and G with C, held by hydrogen bonds. The
         backbones stay outside, and the stacked pairs fill the core: DNA is a
         solid rod, not a hollow tube.
-      observe: { view: base-pair-slice, part: strand-1 }
+      observe: { view: base-pair-slice, codon: 6 }
   - id: one-turn
     view: down-the-axis
     lod: 0
@@ -110,6 +111,25 @@ tour:
       turned about 36° from the one below, so about ten pairs make one full
       turn; these twelve make just over one. Each pair is one letter of the
       code, so one set of your DNA winds through about 300 million such turns.
+    # Answered by reading the band of base pairs under the model.
+    predict:
+      question: "Along one strand the bases read A, T, G, C. Which bases sit opposite them on the other strand?"
+      options:
+        - "A, T, G, C: the same ones"
+        - "T, A, C, G"
+        - "U, A, C, G"
+        - "G, C, A, T"
+      answer: 1
+      feedback:
+        - "A base never pairs with its own kind: opposite an A there is always a T, and opposite a G a C."
+        - "Yes: T opposite A, A opposite T, C opposite G and G opposite C."
+        - "U stands in for T in RNA. In DNA, the partner of A is T."
+        - "G and C pair with each other, not with A or T."
+      reveal: >-
+        T, A, C, G. Each base has only one partner: A pairs with T, and G with
+        C. So either strand fixes the other, letter for letter, which is what
+        the band of base pairs under the model shows.
+      observe: { view: side }
     explain:
       prompt: "Why does it matter that the bases pair inside the helix, A only with T and G only with C?"
       model: >-

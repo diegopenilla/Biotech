@@ -2,9 +2,11 @@ entry: hemoglobin
 
 variants:
   # Deoxyhemoglobin (T state), deposited whole.
-  - { id: deoxy, pdb: 4HHB, organism: homo_sapiens, lineage: eukaryotic }
+  # `gene`: the β chains are what the beta-globin gene codes for (content/genes/hbb.yaml).
+  - { id: deoxy, pdb: 4HHB, organism: homo_sapiens, lineage: eukaryotic, gene: { id: hbb, chains: [B, D] } }
   # Oxyhemoglobin (R state): 1HHO deposits one α and one β, so build the biological assembly.
-  - { id: oxy, pdb: 1HHO, organism: homo_sapiens, lineage: eukaryotic, assembly: "1" }
+  - { id: oxy, pdb: 1HHO, organism: homo_sapiens, lineage: eukaryotic, assembly: "1",
+      gene: { id: hbb, chains: [B] } }
 
 roles:
   - { entity: 'subunit alpha|alpha chain', role: globin_alpha }

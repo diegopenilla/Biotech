@@ -111,6 +111,8 @@ const Observe = z.strictObject({
   lod: z.number().int().min(0).optional(),
   variant: z.string().optional(),
   part: z.string().optional(),
+  /** A codon to light in the gene reader (1-based), with its amino acid in the model. */
+  codon: z.number().int().min(1).optional(),
 });
 
 const Predict = z.strictObject({
@@ -180,6 +182,8 @@ export const EntrySchema = z.strictObject({
       note: z.string().nullish(),
       label: z.boolean(),
       color: hex.nullable(),
+      /** false: the review never asks "which part is lit up?" about it (it would be a pointless question). */
+      review: z.literal(false).optional(),
     }),
   ),
   groups: z.array(z.strictObject({ id: z.string(), parts: z.array(z.string()) })),
@@ -207,8 +211,24 @@ export const EntrySchema = z.strictObject({
       text: z.string(),
       predict: Predict.optional(),
       explain: Explain.optional(),
+      /** A codon the stop lights in the gene reader (1-based), with its amino acid in the model. */
+      codon: z.number().int().min(1).optional(),
     }),
   ),
+  /**
+   * The gene some of the entry's chains are made from (its letters are in the packs' seq.json).
+   * `reader`: this is the gene's own page, which opens on the gene reader and lists what the
+   * gene builds (`products`); otherwise `page` is where the gene is read.
+   */
+  gene: z
+    .strictObject({
+      id: z.string(),
+      symbol: z.string(),
+      reader: z.boolean(),
+      page: RegistryRef.optional(),
+      products: z.array(RegistryRef).optional(),
+    })
+    .optional(),
 });
 export type Entry = z.infer<typeof EntrySchema>;
 export type TourStop = Entry["tour"][number];
@@ -306,6 +326,10 @@ export const MoleculeMetaSchema = z.object({
     }),
   ),
   counts: z.record(z.string(), z.number()),
+  /** bases.json: the base pairs of a duplex, strand against strand (only where the recipe names its strands). */
+  bases: z.object({ file: z.string(), pairs: z.number().int().min(1) }).optional(),
+  /** seq.json: the gene that codes for some of the chains, codon by codon (only where a gene is bound). */
+  seq: z.object({ file: z.string(), gene: z.string(), codons: z.number().int().min(1) }).optional(),
   measures: z.record(z.string(), z.object({ value: z.number(), unit: z.string(), method: z.string() })),
   // Packs are language-neutral: view names come from the entry (Entry.views).
   views: z.array(ResolvedView.extend({ kind: z.enum(["elevation", "slice"]) })),
@@ -313,3 +337,113 @@ export const MoleculeMetaSchema = z.object({
 });
 export type MoleculeMeta = z.infer<typeof MoleculeMetaSchema>;
 export type ResolvedView = z.infer<typeof ResolvedView>;
+
+const codonSpan = z.tuple([z.number().int().min(1), z.number().int().min(1)]);
+
+/**
+ * seq.json, written per variant by gene.py where the recipe binds a gene: the coding DNA
+ * and, for each chain the gene makes, which codon every residue bead and atom comes from.
+ * Language-neutral: letters, numbers and ids only.
+ */
+export const SequenceSchema = z.strictObject({
+  schema: z.literal("atlas.sequence/1"),
+  gene: z.strictObject({
+    id: z.string(),
+    symbol: z.string(),
+    organism: z.string(),
+    source: z.strictObject({
+      db: z.string(),
+      accession: z.string(),
+      /** The record the coding sequence was taken from. */
+      parent: z.string().nullable(),
+      url: z.string(),
+      sha256: z.string(),
+      terms: z.string(),
+    }),
+  }),
+  /** The named allele this structure carries; null for the reference sequence. */
+  allele: z.string().nullable(),
+  /** Coding strand, 5'→3', start codon to stop codon. */
+  cds: z.string().regex(/^([ACGT]{3})+$/),
+  /** One letter per codon; `*` is the stop. */
+  protein: z.string().regex(/^[A-Z]+\*$/),
+  /** Residue class per codon: a digit indexing `classes` (palette keys), `-` for the stop. */
+  chem: z.strictObject({ classes: z.array(z.string()), codons: z.string().regex(/^[0-9-]+$/) }),
+  /** Lengths, in letters, of the coding pieces in reading order; the seams are where introns were. */
+  exons: z.array(z.number().int().min(1)).min(1),
+  /** Stretches the cell cuts off, so the finished protein lacks them. */
+  removed: z.array(
+    z.strictObject({
+      kind: z.enum(["initiator_met", "signal_peptide", "propeptide", "transit_peptide"]),
+      codons: codonSpan,
+    }),
+  ),
+  /**
+   * What this allele changes from the reference. `codon` is numbered along this allele and
+   * `letters` along the reference; `ref`/`aa_ref` are the usual codons and amino acids there,
+   * `alt`/`aa_alt` what this allele has instead (after lost letters: the codon they left).
+   */
+  changes: z.array(
+    z.strictObject({
+      edit: z.string(),
+      kind: z.enum(["substitution", "deletion"]),
+      codon: z.number().int().min(1),
+      letters: codonSpan,
+      ref: z.string(),
+      alt: z.string(),
+      aa_ref: z.string(),
+      aa_alt: z.string(),
+    }),
+  ),
+  /** Codons where the protein in the model is not what the gene codes for (engineered, or another common form). */
+  differences: z.array(
+    z.strictObject({ codon: z.number().int().min(1), coded: z.string().length(1), model: z.string().length(1) }),
+  ),
+  chains: z.array(
+    z.strictObject({
+      /** Index into meta.chains (the spk `chain` column). */
+      chain: z.number().int().min(0),
+      /** The chain's first l1 bead; its residues are consecutive beads. */
+      bead0: z.number().int().min(0),
+      /** Per residue: its first codon (1-based); 0 for a residue that is not from the gene. */
+      codon: z.array(z.number().int().min(0)),
+      /** Per residue: how many codons it stands for, where that is not always 1. */
+      span: z.array(z.number().int().min(0)).optional(),
+      /** Per residue: the number the structure's authors gave it. */
+      auth: z.array(z.number().int()),
+      /** l0 offsets: residue k is atoms[k] .. atoms[k+1]. */
+      atoms: z.array(z.number().int().min(0)),
+    }),
+  ),
+});
+export type Sequence = z.infer<typeof SequenceSchema>;
+
+/**
+ * bases.json, written per variant by bases.py where the recipe names a duplex's two strands:
+ * each strand's letters with where every nucleotide, and the base within it, sits in the
+ * packs, and which bases pair.
+ */
+export const BasesSchema = z.strictObject({
+  schema: z.literal("atlas.bases/1"),
+  strands: z
+    .array(
+      z.strictObject({
+        /** Index into meta.chains (the spk `chain` column). */
+        chain: z.number().int().min(0),
+        /** The strand's first l1 bead; its nucleotides are consecutive beads. */
+        bead0: z.number().int().min(0),
+        /** One letter per nucleotide, 5'→3'. */
+        letters: z.string().regex(/^[ACGTU]+$/),
+        /** Per nucleotide: the number the structure's authors gave it. */
+        auth: z.array(z.number().int()),
+        /** l0 offsets: nucleotide k is atoms[k] .. atoms[k+1]. */
+        atoms: z.array(z.number().int().min(0)),
+        /** l0 offset of each nucleotide's first base atom: its base is base[k] .. atoms[k+1]. */
+        base: z.array(z.number().int().min(0)),
+      }),
+    )
+    .length(2),
+  /** [index in the first strand, index in the second] of each pair, along the first strand. */
+  pairs: z.array(z.tuple([z.number().int().min(0), z.number().int().min(0)])).min(1),
+});
+export type Bases = z.infer<typeof BasesSchema>;

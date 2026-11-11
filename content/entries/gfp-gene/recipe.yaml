@@ -1,0 +1,40 @@
+entry: gfp-gene
+
+# Green fluorescent protein, one chain: what the jellyfish GFP gene (content/genes/gfp.yaml)
+# codes for. The protein in 1EMA was engineered: threonine for serine 65 (the brighter S65T
+# form) and arginine for glutamine 80, so those two codons are declared as differences. Its
+# chromophore is one group (CRO, numbered 66) fused from the amino acids of codons 65 to 67.
+variants:
+  - { id: aequorea, pdb: 1EMA, organism: aequorea_victoria, lineage: eukaryotic,
+      gene: { id: gfp, chains: [A], differences: [S65T, Q80R] } }
+
+roles:
+  - { entity: '^green\ fluorescent\ protein$', role: gfp_barrel }
+
+# The same parts as the protein's own page (content/entries/green-fluorescent-protein).
+parts:
+  - { id: barrel, any: [{ roles: [gfp_barrel], residues: [12, 22] }, { roles: [gfp_barrel], residues: [25, 36] },
+                        { roles: [gfp_barrel], residues: [41, 48] }, { roles: [gfp_barrel], residues: [92, 100] },
+                        { roles: [gfp_barrel], residues: [105, 115] }, { roles: [gfp_barrel], residues: [118, 128] },
+                        { roles: [gfp_barrel], residues: [148, 152] }, { roles: [gfp_barrel], residues: [160, 170] },
+                        { roles: [gfp_barrel], residues: [176, 187] }, { roles: [gfp_barrel], residues: [199, 207] },
+                        { roles: [gfp_barrel], residues: [220, 227] }] }
+  - { id: caps, role: gfp_cap,
+      any: [{ roles: [gfp_barrel], residues: [1, 11] }, { roles: [gfp_barrel], residues: [23, 24] },
+            { roles: [gfp_barrel], residues: [37, 40] }, { roles: [gfp_barrel], residues: [49, 55] },
+            { roles: [gfp_barrel], residues: [73, 91] }, { roles: [gfp_barrel], residues: [101, 104] },
+            { roles: [gfp_barrel], residues: [116, 117] }, { roles: [gfp_barrel], residues: [129, 147] },
+            { roles: [gfp_barrel], residues: [153, 159] }, { roles: [gfp_barrel], residues: [171, 175] },
+            { roles: [gfp_barrel], residues: [188, 198] }, { roles: [gfp_barrel], residues: [208, 219] },
+            { roles: [gfp_barrel], residues: [228, 238] }] }
+  - { id: central-helix, role: gfp_central_helix,
+      any: [{ roles: [gfp_barrel], residues: [56, 65] }, { roles: [gfp_barrel], residues: [67, 72] }] }
+  - { id: chromophore, roles: [gfp_barrel], residues: [66, 66], role: gfp_chromophore }
+
+frame: { strategy: principal }
+
+views:
+  - { id: side, label: "Side", kind: elevation, direction: [0, 0, 1], up: [0, 1, 0] }
+  - { id: barrel-slice, label: "Slice through the barrel", kind: slice, normal: [0, 0, 1], through: { y: 4.6 }, depth: 26 }
+
+orbit: { steps: 8 }

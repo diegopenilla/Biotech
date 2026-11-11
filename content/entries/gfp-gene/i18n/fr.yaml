@@ -1,0 +1,80 @@
+title: Gène de la GFP
+subtitle: Le gène de méduse que les scientifiques accolent à d’autres gènes pour faire briller leurs protéines
+habitat: Méduse Aequorea victoria · lu dans les cellules qui produisent la lumière au bord de son ombrelle
+why:
+  lead:
+    text: 'La méduse Aequorea victoria émet une lumière verte au bord de son ombrelle. Ce gène est la recette de la protéine à l’origine de cette couleur, et la recette suffit : mettez ces lettres dans une bactérie ou dans un ver, et leurs cellules brillent en vert elles aussi.'
+  points:
+    marker:
+      text: Comme le gène n’a besoin d’aucune aide, les scientifiques l’accolent à d’autres gènes. La protéine qu’ils veulent suivre porte alors sa propre lampe verte, et ils peuvent observer où elle va dans une cellule vivante.
+    three-codons:
+      text: 'Trois codons à la suite, ceux de la sérine, de la tyrosine et de la glycine, deviennent la partie qui brille : dans la protéine repliée, ces trois acides aminés se lient en un seul groupe en forme d’anneau.'
+    other-colours:
+      text: Remplacez le codon de la tyrosine 66 par un codon de l’histidine, et la protéine brille en bleu. Des mélanges de telles protéines colorées permettent aux scientifiques de distinguer des neurones voisins.
+wonder:
+  text: Cette séquence a été lue à partir du message, elle ne montre donc aucune couture ; chez la méduse, le gène est en au moins trois morceaux.
+hook:
+  question: Comment trois codons ordinaires peuvent-ils épeler la partie d’une protéine qui brille ?
+  text: Lisez le gène de méduse que les biologistes utilisent comme marqueur.
+recap:
+- 'Le gène de la GFP suffit à lui seul pour qu’une cellule brille en vert : sa protéine construit son propre {chromophore}.'
+- Les codons 65 à 67 épellent sérine, tyrosine et glycine ; dans la chaîne repliée, ces trois acides aminés se lient en un seul groupe, à l’intérieur du {barrel}.
+- 'La protéine d’une structure peut différer de celle du gène : ce modèle a une thréonine là où le codon 65 code une sérine, un changement fait au laboratoire.'
+variants:
+  aequorea:
+    label: GFP de méduse (forme S65T, plus brillante)
+views:
+  side:
+    label: Vue de côté
+  barrel-slice:
+    label: Coupe le long du tonneau
+parts:
+  barrel:
+    name: tonneau β
+    note: Onze brins β enroulés en forme de boîte
+  caps:
+    name: couvercles
+    note: Boucles qui ferment les deux bouts de la boîte
+  central-helix:
+    name: hélice centrale
+    note: Remonte le milieu de la boîte et porte le chromophore
+  chromophore:
+    name: chromophore
+    note: 'Trois acides aminés liés en un seul groupe : la partie qui brille'
+stats:
+  gfp_letters:
+    label: Lettres d’ADN codant
+  gfp_codons:
+    label: Codons, avec le codon stop
+  height:
+    label: Hauteur
+tour:
+  gene-alone:
+    title: Un gène qui n’a besoin d’aucune aide
+    text: 'Voici la séquence codante de la GFP de méduse : des codons pour 238 acides aminés, et un codon stop. Lue et traduite en chaîne, elle se replie en un {barrel} fermé aux deux bouts par ses {caps}, et il ne faut rien d’autre de la méduse pour qu’elle brille. C’est pourquoi le gène sert de marqueur : une cellule qui lit ces lettres s’allume en vert.'
+    predict:
+      question: Des scientifiques ont mis ce gène de méduse, et rien d’autre de la méduse, dans des bactéries. Que s’est-il passé ?
+      options:
+      - 'Rien : les bactéries ne peuvent pas lire un gène de méduse'
+      - Les bactéries ont fabriqué la protéine, mais elle n’a pas brillé
+      - Les bactéries ont brillé en vert
+      - Les bactéries ont brillé, mais seulement quand on leur donnait de l’extrait de méduse
+      reveal: 'Elles ont brillé en vert, tout comme un ver nématode qui avait reçu le même gène. La chaîne se replie et construit son propre chromophore, sans enzyme ni cofacteur de la méduse : le gène seul suffit donc.'
+      feedback:
+      - 'Elles ont pu le lire : une copie du message du gène a produit de la GFP dans la bactérie Escherichia coli.'
+      - 'La protéine n’a besoin d’aucune aide pour s’allumer : son chromophore se forme tout seul une fois la chaîne repliée.'
+      - 'Oui : le gène seul a suffi, chez une bactérie et chez un ver nématode.'
+      - 'Aucun extrait n’a été nécessaire : la GFP n’a besoin d’aucun autre substrat ni cofacteur.'
+  three-codons:
+    title: Trois codons deviennent une lampe
+    text: 'Les codons 65, 66 et 67 se lisent TCT TAT GGT : sérine, tyrosine, glycine. Pointez l’un des trois, n’importe lequel : le même groupe s’allume au milieu du tonneau, sur l’{central-helix} : le {chromophore}. Une fois la chaîne repliée, ces trois acides aminés se lient en un anneau, et c’est cet anneau qui brille.'
+  model-and-gene:
+    title: Le modèle n’est pas tout à fait le gène
+    text: 'Le codon 65 code une sérine, mais le lecteur signale que ce modèle a une thréonine à cet endroit. La protéine de cette structure a été modifiée au laboratoire : c’est la forme S65T de la GFP. Une structure montre la protéine fabriquée pour l’expérience ; la fiche du gène montre les lettres que porte la méduse.'
+    explain:
+      prompt: 'Avec vos mots : pourquoi le gène de la GFP peut-il servir à marquer d’autres protéines ?'
+      model: Le gène est tout ce qu’il faut à une cellule pour produire la lumière verte. Sa chaîne se replie en tonneau, et trois de ses propres acides aminés, épelés par les codons 65 à 67, se lient pour former le {chromophore}, sans l’aide d’aucune autre partie de la méduse. Ainsi, quand le gène est accolé à un autre gène, la protéine fabriquée à partir des deux porte sa propre lampe.
+      points:
+      - La protéine construit son chromophore à partir de ses propres acides aminés.
+      - Il ne faut ni enzyme ni cofacteur de la méduse.
+      - Accolé à un autre gène, il fait briller la protéine de ce gène.

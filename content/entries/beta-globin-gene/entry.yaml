@@ -1,0 +1,152 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# This is a gene's page: it opens on the gene reader (content/genes/hbb.yaml names it as the
+# gene's page), and a stop or an observe may light a codon there with `codon:`.
+
+id: beta-globin-gene
+title: "Beta-globin gene"
+subtitle: "The stretch of DNA that spells one chain of your hemoglobin"
+why:
+  lead:
+    text: >-
+      Hemoglobin, the protein that carries oxygen in your blood, is built from
+      two kinds of chain. This gene is the recipe for one of them, β-globin. A
+      cell copies its letters into a message, and a ribosome reads the message
+      one codon at a time, adding an amino acid for each.
+    facts: [hemoglobin_hemes, rna_polymerase_ii_mrna, ribosome_decoding]
+  points:
+    - id: one-letter
+      text: >-
+        Change one letter of this gene from A to T and a codon reads GTG instead
+        of GAG: valine goes in where glutamic acid should be. That one change
+        causes sickle-cell disease.
+      facts: [beta_globin_gene_sickle_letter, sickle_cell_one_amino_acid]
+    - id: lost-letter
+      text: >-
+        Lose that same letter instead, and every codon after it is read out of
+        step. The chain ends early and no β-globin is made: a different disease,
+        β-thalassemia.
+      facts: [beta_globin_gene_sickle_letter, beta_globin_gene_frameshift]
+    - id: gene-editing
+      text: >-
+        A new treatment for sickle-cell disease edits a patient's blood stem
+        cells so that they make fetal hemoglobin again, which has γ chains in
+        place of the β chains this gene codes for.
+      facts: [sickle_cell_gene_editing, hemoglobin_fetal_switch]
+types: [nucleic-acid, translation, protein-structure]
+wonder:
+  text: "Cut the chain where the gene's seams are, and the middle piece still holds a heme on its own."
+  fact: beta_globin_gene_three_exons
+habitat: "Chromosome 11 · read in cells that are becoming red blood cells"
+related: [dna, rna-polymerase-ii, trna, ribosome]
+
+hook:
+  question: "How can one changed letter in your DNA change the shape of your blood cells?"
+  text: "Read the gene for one chain of hemoglobin, three letters at a time."
+minutes: 6
+recap:
+  - "A gene's coding DNA is read in codons of three letters: each codon stands for one amino acid, and a stop codon ends the chain."
+  - "This gene is in three pieces, and the {exon-2|middle one} codes for the part of the chain that holds the {heme}."
+  - "One changed letter changes one codon and one amino acid: GAG to GTG puts a valine at {residue-6|position 6}, the cause of sickle-cell disease."
+
+default_variant: usual
+variants:
+  usual: { label: "The usual gene" }
+  sickle: { label: "The sickle-cell allele" }
+
+parts:
+  exon-1: { name: "exon 1", note: "The first coding piece: amino acids 1 to 30 of the chain" }
+  exon-2: { name: "exon 2", note: "The middle coding piece: amino acids 31 to 104, which hold the heme" }
+  exon-3: { name: "exon 3", note: "The last coding piece: amino acids 105 to 146" }
+  residue-6: { name: "amino acid 6", short: "6", note: "Glutamic acid in the usual chain; valine in the sickle-cell one" }
+  heme: { name: "heme group", note: "An iron atom in a flat ring: it binds one O₂" }
+  phosphate: { name: "phosphate ion", label: false }
+
+stats:
+  - { label: "Letters of coding DNA", measure: hbb_letters }
+  - { label: "Codons, with the stop", measure: hbb_codons }
+  - { label: "Exons", measure: hbb_exons, fact: beta_globin_gene_three_exons }
+
+default_view: side
+tour:
+  - id: three-letters
+    view: side
+    lod: 0
+    title: "Three letters, one amino acid"
+    text: >-
+      Under the model is the gene's coding DNA, three letters to a column. Each
+      column is a codon. The row below it is the message a cell copies from the
+      DNA, and the last row is the amino acid each codon stands for. Point at a
+      codon and its amino acid lights up in the folded chain; point at the model
+      and its three letters light up.
+    predict:
+      question: "The finished β-globin chain has 146 amino acids. How many codons does its gene need?"
+      options:
+        - "146: one for each amino acid"
+        - "147: one for each, and a stop"
+        - "148: one for each, a start and a stop"
+        - "438: three for each amino acid"
+      answer: 2
+      feedback:
+        - "Each amino acid does need one codon, but the ribosome also has to be told where to begin and where to end."
+        - "The stop is one of them. One more is missing: the codon the ribosome starts on."
+        - "Yes: the start codon, 146 codons for the chain, and a stop codon that adds nothing."
+        - "That counts letters, not codons: three letters make one codon, and one codon stands for one amino acid."
+      reveal: >-
+        148. The first codon, ATG, tells the ribosome where to start, and it
+        puts in a methionine, which is cut off the finished chain. Then come
+        146 codons, one for each amino acid, and a stop codon, which adds
+        nothing. So the model's amino acid 1 is the gene's codon 2.
+      observe: { view: position-6, codon: 1 }
+  - id: three-pieces
+    view: heme
+    lod: 0
+    title: "A gene in three pieces"
+    text: >-
+      In your DNA this gene comes in three coding pieces, with stretches between
+      them that are cut out of the message before it is read. The bars over the
+      letters show them: {exon-1}, {exon-2} and {exon-3}. Follow each into the
+      fold. The middle piece wraps the {heme}; cut out on its own, it still
+      binds one.
+  - id: one-letter
+    view: position-6
+    lod: 0
+    codon: 7
+    title: "One letter"
+    text: >-
+      Codon 7 reads GAG, glutamic acid: {residue-6} of the finished chain, on
+      its surface. Switch to the sickle-cell allele above. One letter differs,
+      a T where the A was, so the codon reads GTG and the ribosome puts in a
+      valine. Every other letter of the gene is the same.
+    predict:
+      question: "A changes to T in codon 7. What happens to the amino acids after it?"
+      options:
+        - "They all change, because every codon after it is read differently"
+        - "Nothing: only that one amino acid changes"
+        - "They are missing: the chain stops at the changed codon"
+        - "They are the same, and so is amino acid 6: both codons mean glutamic acid"
+      answer: 1
+      feedback:
+        - "That is what losing a letter does. A swapped letter leaves the ones after it in the same groups of three."
+        - "Yes: the letters after it still fall into the same codons, so the rest of the chain is spelled as before."
+        - "Only a stop codon ends the chain, and GTG is not one: it stands for valine."
+        - "Some codons do share an amino acid, but GAG is glutamic acid and GTG is valine."
+      reveal: >-
+        Only one amino acid changes. Swapping a letter leaves every later
+        letter in its place, so the codons after it read as before. Losing a
+        letter is different: every codon after it shifts by one, and in this
+        gene that ends the chain early.
+      observe: { view: position-6, variant: sickle, codon: 7, part: residue-6 }
+    explain:
+      prompt: "In your own words: how does one changed letter in DNA become a changed protein?"
+      model: >-
+        The letter sits in a codon. The cell copies the gene into a message, and
+        the ribosome reads the message one codon at a time. The changed codon
+        stands for a different amino acid, so the chain gets a valine where a
+        glutamic acid should be, at {residue-6|position 6}. The rest of the
+        chain is spelled as before, but that one amino acid sits on the surface,
+        where it can make hemoglobin molecules stick to each other.
+      points:
+        - "DNA is copied into a message, which is read in codons of three letters."
+        - "A changed letter changes one codon, and so one amino acid."
+        - "Where that amino acid sits in the fold decides what the change does."

@@ -497,6 +497,57 @@ keys:
     family: protein_transport
     color: "#cfc6bf"
     label: "Neighbouring hemoglobin"
+  # Gene pages: a chain coloured by the exon that codes for each stretch (the same four colours
+  # on every gene's page), and the amino acid of β-globin that one letter changes (the teal of
+  # `sickle_valine`, whose page shows it changed).
+  - id: exon_1
+    family: protein
+    color: "#d9a441"
+    label: "Coded by exon 1"
+  - id: exon_2
+    family: protein
+    color: "#8fb08a"
+    label: "Coded by exon 2"
+  - id: exon_3
+    family: protein
+    color: "#7f9ec9"
+    label: "Coded by exon 3"
+  - id: exon_4
+    family: protein
+    color: "#c58fb5"
+    label: "Coded by exon 4"
+  - id: beta_globin_residue_6
+    family: protein_transport
+    color: "#1d8a8f"
+    label: "Amino acid 6 (changed in sickle-cell hemoglobin)"
+  # The CFTR gene's page: the three medicines bound to the channel made by the F508del allele.
+  - id: cftr_modulator
+    family: small_molecule
+    color: "#2f8f6b"
+    label: "CFTR medicines (elexacaftor, tezacaftor, ivacaftor)"
+  # The four bases of DNA (and uracil, RNA's stand-in for thymine), as the base reader colours
+  # them in the model and in its letters. A lens, not the role of any part. None is blue: the
+  # strands of DNA are, and the bases must stand out from the backbones.
+  - id: base_a
+    family: nucleic_acid
+    color: "#d9a441"
+    label: "Adenine (A)"
+  - id: base_t
+    family: nucleic_acid
+    color: "#c4505f"
+    label: "Thymine (T)"
+  - id: base_g
+    family: nucleic_acid
+    color: "#5f9a6b"
+    label: "Guanine (G)"
+  - id: base_c
+    family: nucleic_acid
+    color: "#8a63b8"
+    label: "Cytosine (C)"
+  - id: base_u
+    family: nucleic_acid
+    color: "#d97b4a"
+    label: "Uracil (U)"
   # Carbonic anhydrase and hemocyanin: metal sites.
   - id: carbonic_anhydrase
     family: protein_transport

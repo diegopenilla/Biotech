@@ -2,7 +2,7 @@ entry: lysozyme
 
 variants:
   # Hen egg-white lysozyme at 2.0 Å (Diamond 1974), deposited whole: one chain of 129 amino acids.
-  - { id: hen, pdb: 1LYZ, organism: gallus_gallus, lineage: eukaryotic }
+  - { id: hen, pdb: 1LYZ, organism: gallus_gallus, lineage: eukaryotic, gene: { id: lyz, chains: [A] } }
 
 roles:
   - { entity: 'lysozyme', role: lysozyme }

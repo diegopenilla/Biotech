@@ -2,7 +2,8 @@ entry: dna
 
 variants:
   # The Drew–Dickerson dodecamer: two copies of 5'-CGCGAATTCGCG-3', deposited whole.
-  - { id: b-dna, pdb: 1BNA, organism: synthetic_construct, lineage: synthetic }
+  # `bases`: the page reads the two strands base against base (bases.json).
+  - { id: b-dna, pdb: 1BNA, organism: synthetic_construct, lineage: synthetic, bases: { strands: [A, B] } }
 
 roles:
   - { entity: '^dna', role: dna_strand }

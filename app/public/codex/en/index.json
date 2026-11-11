@@ -154,6 +154,17 @@
    "sickle_valine": "#1d8a8f",
    "sickle_pocket": "#e0a526",
    "globin_neighbour": "#cfc6bf",
+   "exon_1": "#d9a441",
+   "exon_2": "#8fb08a",
+   "exon_3": "#7f9ec9",
+   "exon_4": "#c58fb5",
+   "beta_globin_residue_6": "#1d8a8f",
+   "cftr_modulator": "#2f8f6b",
+   "base_a": "#d9a441",
+   "base_t": "#c4505f",
+   "base_g": "#5f9a6b",
+   "base_c": "#8a63b8",
+   "base_u": "#d97b4a",
    "carbonic_anhydrase": "#e6cfa8",
    "active_site_lining": "#9fc6dc",
    "metal_histidine": "#2f7d6b",
@@ -367,6 +378,17 @@
    "sickle_valine": "Valine 6 of the β chain (the sickle-cell change)",
    "sickle_pocket": "Pocket of the β chain (Phe85, Leu88)",
    "globin_neighbour": "Neighbouring hemoglobin",
+   "exon_1": "Coded by exon 1",
+   "exon_2": "Coded by exon 2",
+   "exon_3": "Coded by exon 3",
+   "exon_4": "Coded by exon 4",
+   "beta_globin_residue_6": "Amino acid 6 (changed in sickle-cell hemoglobin)",
+   "cftr_modulator": "CFTR medicines (elexacaftor, tezacaftor, ivacaftor)",
+   "base_a": "Adenine (A)",
+   "base_t": "Thymine (T)",
+   "base_g": "Guanine (G)",
+   "base_c": "Cytosine (C)",
+   "base_u": "Uracil (U)",
    "carbonic_anhydrase": "Carbonic anhydrase chain",
    "active_site_lining": "Amino acids lining the active site",
    "metal_histidine": "Histidines holding a metal ion",
@@ -618,7 +640,7 @@
    "counts": {
     "parts": 2,
     "stops": 3,
-    "checks": 2
+    "checks": 3
    },
    "pack": "packs/dna/b-dna/",
    "radius": 24.7,
@@ -721,6 +743,104 @@
    "radius": 152.8,
    "parts": 9,
    "hook": "How does a cell turn a message written in RNA into a protein?"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Beta-globin gene",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/beta-globin-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 3
+   },
+   "pack": "packs/beta-globin-gene/usual/",
+   "radius": 28.8,
+   "parts": 6,
+   "hook": "How can one changed letter in your DNA change the shape of your blood cells?"
+  },
+  {
+   "id": "lysozyme-gene",
+   "number": 62,
+   "title": "Lysozyme gene",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/lysozyme-gene/hen/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 2,
+    "checks": 2
+   },
+   "pack": "packs/lysozyme-gene/hen/",
+   "radius": 28.0,
+   "parts": 6,
+   "hook": "Why would a gene spell 18 amino acids that the finished enzyme never has?"
+  },
+  {
+   "id": "gfp-gene",
+   "number": 63,
+   "title": "GFP gene",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/gfp-gene/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/gfp-gene/aequorea/",
+   "radius": 30.1,
+   "parts": 4,
+   "hook": "How can three ordinary codons spell the part of a protein that glows?"
+  },
+  {
+   "id": "cftr-gene",
+   "number": 64,
+   "title": "CFTR gene",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/cftr-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/cftr-gene/usual/",
+   "radius": 75.4,
+   "parts": 9,
+   "hook": "How can a gene lose three letters and still be read to the end?"
   },
   {
    "id": "chloroplast",
@@ -2403,7 +2523,11 @@
     "rna-polymerase-ii",
     "trna",
     "trna-synthetase",
-    "ribosome"
+    "ribosome",
+    "beta-globin-gene",
+    "lysozyme-gene",
+    "gfp-gene",
+    "cftr-gene"
    ]
   },
   {

@@ -1,0 +1,128 @@
+# Codex entry: what the page says. Geometry and data come from recipe.yaml.
+# In tour text, {part-id} becomes a live word and {part-id|words} sets its wording.
+# This is a gene's page: it opens on the gene reader, and a stop or an observe may light a
+# codon there with `codon:` (see .claude/skills/zoom-atlas/reference/adding-a-gene.md).
+
+id: gfp-gene
+title: "GFP gene"
+subtitle: "The jellyfish gene that scientists join to other genes to make their proteins glow"
+why:
+  lead:
+    text: >-
+      The jellyfish Aequorea victoria gives off green light at the rim of its
+      bell. This gene is the recipe for the protein behind the colour, and the
+      recipe is all it takes: put these letters into a bacterium or a worm, and
+      their cells glow green too.
+    facts: [gfp_jellyfish_light, gfp_marker]
+  points:
+    - id: marker
+      text: >-
+        Because the gene needs no helpers, scientists join it to other genes.
+        The protein they want to follow then carries its own green lamp, and
+        they can watch where it goes in a living cell.
+      facts: [gfp_marker, gfp_nobel]
+    - id: three-codons
+      text: >-
+        Three codons in a row, for serine, tyrosine and glycine, become the
+        part that glows: inside the folded protein, those three amino acids
+        join into one ring-shaped group.
+      facts: [gfp_chromophore]
+    - id: other-colours
+      text: >-
+        Change the codon for tyrosine 66 into one for histidine and the protein
+        glows blue. Mixes of such coloured proteins let scientists tell
+        neighbouring nerve cells apart.
+      facts: [gfp_blue_variant, gfp_brainbow]
+types: [nucleic-acid, biotechnology, bioluminescence]
+wonder:
+  text: "This sequence was read from the message, so it shows no seams; in the jellyfish, the gene is in at least three pieces."
+  fact: gfp_gene_cdna
+habitat: "Jellyfish Aequorea victoria · read in the light-making cells at the rim of its bell"
+related: [green-fluorescent-protein, aequorin, beta-globin-gene]
+
+hook:
+  question: "How can three ordinary codons spell the part of a protein that glows?"
+  text: "Read the jellyfish gene that biologists use as a marker."
+minutes: 5
+recap:
+  - "The GFP gene alone is enough to make a cell glow green: its protein builds its own {chromophore}."
+  - "Codons 65 to 67 spell serine, tyrosine and glycine; in the fold those three join into one group, inside the {barrel}."
+  - "A structure's protein can differ from the gene: this model has a threonine where codon 65 codes for serine, a change made in the lab."
+
+default_variant: aequorea
+variants:
+  aequorea: { label: "Jellyfish GFP (brighter S65T form)" }
+
+parts:
+  barrel: { name: "β-barrel", term: beta-barrel, note: "Eleven β-strands wrapped into a can" }
+  caps: { name: "caps", note: "Loops that close both ends of the can" }
+  central-helix: { name: "central helix", note: "Runs up the middle of the can and carries the chromophore" }
+  chromophore: { name: "chromophore", term: chromophore, note: "Three amino acids joined into one group: the part that glows" }
+
+stats:
+  - { label: "Letters of coding DNA", measure: gfp_letters }
+  - { label: "Codons, with the stop", measure: gfp_codons }
+  - { label: "Height", measure: height, unit: nm }
+
+default_view: side
+tour:
+  - id: gene-alone
+    view: side
+    lod: 0
+    title: "A gene that needs no help"
+    text: >-
+      This is the coding sequence of jellyfish GFP: codons for 238 amino acids,
+      and a stop. Read into a chain, it folds into a {barrel} closed at both
+      ends by its {caps}, and nothing else from the jellyfish is needed for it
+      to glow. That is why the gene works as a marker: a cell that reads these
+      letters lights up green.
+    predict:
+      question: "Scientists put this jellyfish gene, and nothing else from the jellyfish, into bacteria. What happened?"
+      options:
+        - "Nothing: bacteria cannot read a jellyfish gene"
+        - "The bacteria made the protein, but it stayed dark"
+        - "The bacteria glowed green"
+        - "The bacteria glowed, but only when fed jellyfish extract"
+      answer: 2
+      feedback:
+        - "They could read it: a copy of the gene's message made GFP in the bacterium Escherichia coli."
+        - "The protein needs no helper to light up: its chromophore forms on its own once the chain has folded."
+        - "Yes: the gene alone was enough, in a bacterium and in a roundworm."
+        - "No extract was needed: GFP needs no other substrate or cofactor."
+      reveal: >-
+        They glowed green, and so did a roundworm given the same gene. The
+        chain folds and builds its own chromophore, with no enzyme or cofactor
+        from the jellyfish, so the gene alone is enough.
+      observe: { view: barrel-slice, part: chromophore, codon: 66 }
+  - id: three-codons
+    view: barrel-slice
+    lod: 0
+    codon: 66
+    title: "Three codons become a lamp"
+    text: >-
+      Codons 65, 66 and 67 read TCT TAT GGT: serine, tyrosine, glycine. Point at
+      any of the three and the same group lights up in the middle of the barrel,
+      on the {central-helix}: the {chromophore}. Once the chain has folded,
+      these three amino acids join into a ring, and that ring is what glows.
+  - id: model-and-gene
+    view: barrel-slice
+    lod: 0
+    codon: 65
+    title: "The model is not quite the gene"
+    text: >-
+      Codon 65 codes for serine, but the reader notes that this model has a
+      threonine there. The protein in this structure was changed in the lab: it
+      is the S65T form of GFP. A structure shows the protein that was made for
+      the experiment; the gene's record shows the letters the jellyfish carries.
+    explain:
+      prompt: "In your own words: why can the GFP gene be used to mark other proteins?"
+      model: >-
+        The gene is all a cell needs to make the green light. Its chain folds
+        into a barrel, and three of its own amino acids, spelled by codons 65 to
+        67, join into the {chromophore}, with no help from any other part of the
+        jellyfish. So when the gene is joined to another gene, the protein made
+        from both carries its own lamp.
+      points:
+        - "The protein builds its chromophore from its own amino acids."
+        - "No enzyme or cofactor from the jellyfish is needed."
+        - "Joined to another gene, it lights up that gene's protein."

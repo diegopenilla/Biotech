@@ -1,0 +1,85 @@
+title: Gène du lysozyme
+subtitle: La recette de la poule pour l’enzyme du blanc d’œuf qui perce les bactéries
+habitat: Poule (Gallus gallus) · lu dans les cellules qui fabriquent le blanc d’œuf
+why:
+  lead:
+    text: 'Le blanc d’œuf de poule contient du lysozyme, une enzyme qui perce la paroi des bactéries ; vous fabriquez le vôtre dans vos larmes et votre salive. Voici le gène de la poule pour cette enzyme. Ses premiers codons épellent quelque chose qui ne fait pas partie de l’enzyme : un signal à l’avant de la nouvelle chaîne, qui est ensuite coupé.'
+  points:
+    signals:
+      text: Les protéines portent des signaux intégrés qui décident de l’endroit de la cellule où elles vont. Cette découverte a valu à Günter Blobel le prix Nobel de physiologie ou médecine 1999.
+    working-pieces:
+      text: 'Le gène est en quatre morceaux, et ils correspondent aux parties de l’enzyme qui font le travail : le deuxième morceau code le segment qui porte ses résidus catalytiques.'
+    structure-first:
+      text: Le lysozyme est la première enzyme dont on a établi la structure tridimensionnelle, en 1965. Son gène a été lu plus tard, puis comparé à la structure, comme sur cette page.
+wonder:
+  text: Les 18 premiers acides aminés qu’épelle ce gène ne font jamais partie de l’enzyme.
+hook:
+  question: Pourquoi un gène épelle-t-il 18 acides aminés que l’enzyme achevée n’a jamais ?
+  text: Lisez le gène de l’enzyme du blanc d’œuf, et trouvez la partie qui est coupée.
+recap:
+- 'Un gène peut épeler plus que ce qui reste dans la protéine : ici, les 18 premiers codons codent un peptide signal, qui est coupé.'
+- 'Les quatre morceaux codants du gène correspondent à des parties de l’enzyme qui font le travail : l’{exon-2} code le segment qui porte les deux résidus catalytiques, le {glu35} et l’{asp52}.'
+- 'Le numéro d’un codon et celui de son acide aminé peuvent différer : l’acide aminé 1 de cette enzyme est le codon 19 du gène.'
+variants:
+  hen:
+    label: Blanc d’œuf de poule
+views:
+  front:
+    label: Dans la fente
+  side:
+    label: Vue de côté
+parts:
+  exon-1:
+    name: exon 1
+    note: 'Après le peptide signal : les acides aminés 1 à 27, un bout de l’enzyme'
+  exon-2:
+    name: exon 2
+    note: Les acides aminés 28 à 81, avec les deux résidus catalytiques
+  exon-3:
+    name: exon 3
+    note: Les acides aminés 82 à 108, qui aident à tenir la chaîne de sucres à couper
+  exon-4:
+    name: exon 4
+    note: Les acides aminés 109 à 129, l’autre bout de l’enzyme
+  glu35:
+    name: glutamate 35
+    short: Glu35
+    note: L’un des deux résidus qui font la coupure ; codon 53 du gène
+  asp52:
+    name: aspartate 52
+    short: Asp52
+    note: L’autre, sur la paroi opposée de la fente ; codon 70 du gène
+stats:
+  lyz_letters:
+    label: Lettres d’ADN codant
+  lyz_codons:
+    label: Codons, avec le codon stop
+  lyz_exons:
+    label: Exons
+tour:
+  cut-off-label:
+    title: Une étiquette qui est coupée
+    text: 'Les 18 premiers codons sont hachurés dans le lecteur : pointez-en un, et rien ne s’allume dans le modèle. Ils épellent un peptide signal, une étiquette à l’avant de la nouvelle chaîne. L’étiquette est coupée avant que l’enzyme soit achevée : l’enzyme du modèle commence donc au codon 19, son acide aminé 1.'
+    predict:
+      question: Le gène épelle 147 acides aminés, mais l’enzyme du modèle en compte 129. Où sont les 18 autres ?
+      options:
+      - Ce sont les introns, retirés du message
+      - Ils forment un peptide signal, coupé à l’avant de la chaîne
+      - Ils sont repliés à l’intérieur, là où le modèle les cache
+      - Ils viennent après le codon stop
+      reveal: 'Ils étaient à l’avant. Les 18 premiers codons épellent un peptide signal, et il est coupé : l’enzyme du modèle commence au codon 19. Là où le modèle dit acide aminé 35, le gène dit donc codon 53.'
+      feedback:
+      - 'Les introns sont retirés du message avant sa lecture : ils n’épellent donc jamais aucun acide aminé.'
+      - 'Oui : les 18 premiers codons épellent un peptide signal, qui est coupé de la nouvelle chaîne.'
+      - Le modèle montre tous les atomes de l’enzyme achevée, dedans comme dehors, et ces 18 acides aminés n’en font pas partie.
+      - 'Rien n’est lu après le codon stop : la chaîne y est relâchée.'
+  working-pieces:
+    title: Des morceaux qui correspondent aux parties de l’enzyme
+    text: Les quatre morceaux codants du gène apparaissent comme des barres au-dessus des lettres et comme quatre couleurs dans la chaîne repliée. L’{exon-2} code le segment qui entoure la fente où se fait la coupure, avec les deux résidus catalytiques, le {glu35} et l’{asp52}. L’{exon-1} et l’{exon-4} codent les deux bouts de la chaîne, qui stabilisent l’enzyme mais ne coupent rien.
+    explain:
+      prompt: 'Avec vos mots : pourquoi l’acide aminé 35 de l’enzyme vient-il du codon 53 du gène ?'
+      model: 'Le gène épelle plus que ce que garde l’enzyme achevée. Ses 18 premiers codons codent un peptide signal, une étiquette à l’avant de la nouvelle chaîne, qui est coupée. Tout ce qui suit est décalé de 18 : l’acide aminé 1 de l’enzyme est le codon 19, et le {glu35}, dans la fente, est le codon 53.'
+      points:
+      - Les 18 premiers codons épellent un peptide signal.
+      - Le peptide signal est coupé de l’enzyme achevée.
+      - Le numéro d’un acide aminé est donc le numéro de son codon moins 18.

@@ -1,0 +1,885 @@
+{
+ "schema": "atlas.molecule/3",
+ "id": "gfp-gene/aequorea",
+ "entry": "gfp-gene",
+ "variant": "aequorea",
+ "units": "angstrom",
+ "frame": {
+  "strategy": "principal",
+  "source_origin": [
+   25.332,
+   28.682,
+   38.886
+  ],
+  "source_rotation": [
+   [
+    -0.409408,
+    -0.642015,
+    -0.648229
+   ],
+   [
+    0.2045,
+    -0.757002,
+    0.620587
+   ],
+   [
+    -0.889137,
+    0.12151,
+    0.441215
+   ]
+  ]
+ },
+ "source": {
+  "pdb_id": "1EMA",
+  "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+  "organism": "aequorea_victoria",
+  "method": "x-ray diffraction",
+  "resolution": 1.9,
+  "doi": null,
+  "pmid": 8703075,
+  "citation_title": "Crystal structure of the Aequorea victoria green fluorescent protein.",
+  "journal": "Science",
+  "year": 1996,
+  "revision_date": "2026-03-18",
+  "sha256": "f0ee6a1440be2cfded2cd472b369a15e0bb19ed0973c17400628314a45daa0e4",
+  "license": "CC0-1.0",
+  "url": "https://www.rcsb.org/structure/1EMA",
+  "chain_selection": null,
+  "assembly": null,
+  "coarse_chains": []
+ },
+ "roles": [
+  "gfp_barrel",
+  "gfp_central_helix",
+  "gfp_cap",
+  "gfp_chromophore"
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "roles": [
+    "gfp_barrel"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 859,
+   "residues": 107,
+   "centroid": [
+    -0.45,
+    -0.67,
+    1.25
+   ],
+   "radius": 24.59,
+   "aabb": [
+    [
+     -18.57,
+     -23.75,
+     -17.53
+    ],
+    [
+     19.51,
+     16.65,
+     19.03
+    ]
+   ],
+   "anchors": [
+    [
+     0.78,
+     -22.11,
+     9.34,
+     0.21,
+     -0.92,
+     0.33
+    ],
+    [
+     -6.92,
+     12.14,
+     -11.41,
+     -0.46,
+     -0.03,
+     -0.89
+    ],
+    [
+     13.08,
+     8.54,
+     12.98,
+     0.45,
+     -0.01,
+     0.89
+    ],
+    [
+     6.85,
+     -9.22,
+     -11.67,
+     0.25,
+     -0.25,
+     -0.93
+    ],
+    [
+     -10.74,
+     5.06,
+     10.8,
+     -0.61,
+     -0.19,
+     0.77
+    ],
+    [
+     -13.53,
+     -8.51,
+     -5.8,
+     -0.89,
+     0.1,
+     -0.45
+    ],
+    [
+     12.33,
+     10.63,
+     -9.87,
+     0.69,
+     0.25,
+     -0.68
+    ],
+    [
+     9.81,
+     -7.22,
+     6.28,
+     0.77,
+     0.01,
+     0.64
+    ],
+    [
+     -10.8,
+     -12.17,
+     12.87,
+     -0.62,
+     0.01,
+     0.78
+    ],
+    [
+     1.78,
+     1.43,
+     -5.46,
+     -0.67,
+     0.6,
+     0.44
+    ],
+    [
+     -0.41,
+     -3.56,
+     13.93,
+     -0.07,
+     -0.01,
+     1.0
+    ],
+    [
+     -14.76,
+     3.86,
+     -2.09,
+     -0.99,
+     0.05,
+     -0.15
+    ]
+   ]
+  },
+  {
+   "id": "caps",
+   "roles": [
+    "gfp_cap"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 776,
+   "residues": 104,
+   "centroid": [
+    0.2,
+    1.1,
+    -1.19
+   ],
+   "radius": 30.82,
+   "aabb": [
+    [
+     -20.05,
+     -27.6,
+     -16.51
+    ],
+    [
+     23.51,
+     26.03,
+     18.38
+    ]
+   ],
+   "anchors": [
+    [
+     -11.03,
+     -25.86,
+     1.7,
+     -0.57,
+     -0.82,
+     0.02
+    ],
+    [
+     -0.19,
+     23.97,
+     -11.48,
+     0.31,
+     0.82,
+     -0.49
+    ],
+    [
+     21.9,
+     -13.46,
+     -9.3,
+     0.82,
+     -0.01,
+     -0.58
+    ],
+    [
+     -13.01,
+     14.68,
+     13.36,
+     -0.5,
+     0.13,
+     0.86
+    ],
+    [
+     15.76,
+     11.62,
+     9.03,
+     0.79,
+     0.33,
+     0.52
+    ],
+    [
+     -4.35,
+     -3.16,
+     -12.56,
+     -0.1,
+     -0.07,
+     -0.99
+    ],
+    [
+     10.29,
+     -13.68,
+     11.04,
+     0.64,
+     -0.36,
+     0.68
+    ],
+    [
+     -14.76,
+     13.09,
+     -4.45,
+     -0.98,
+     0.18,
+     -0.1
+    ],
+    [
+     -4.7,
+     -20.88,
+     -13.26,
+     0.16,
+     -0.7,
+     -0.7
+    ],
+    [
+     10.24,
+     11.04,
+     -12.37,
+     0.51,
+     0.28,
+     -0.81
+    ],
+    [
+     -18.17,
+     -12.22,
+     -3.96,
+     -0.95,
+     -0.17,
+     -0.25
+    ],
+    [
+     -0.73,
+     18.35,
+     3.3,
+     -0.05,
+     0.99,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "central-helix",
+   "roles": [
+    "gfp_central_helix"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 114,
+   "residues": 14,
+   "centroid": [
+    2.06,
+    -2.58,
+    -0.91
+   ],
+   "radius": 16.74,
+   "aabb": [
+    [
+     -5.25,
+     -18.1,
+     -8.3
+    ],
+    [
+     10.54,
+     13.26,
+     6.73
+    ]
+   ],
+   "anchors": [
+    [
+     -0.07,
+     -15.33,
+     -2.26,
+     0.53,
+     -0.84,
+     -0.1
+    ],
+    [
+     1.65,
+     9.49,
+     -5.95,
+     -0.76,
+     0.54,
+     -0.37
+    ],
+    [
+     1.56,
+     -1.19,
+     3.32,
+     0.03,
+     -0.59,
+     -0.81
+    ],
+    [
+     -3.5,
+     4.53,
+     -1.64,
+     0.96,
+     0.25,
+     0.13
+    ],
+    [
+     -2.11,
+     -8.16,
+     0.4,
+     0.78,
+     -0.56,
+     0.26
+    ],
+    [
+     4.98,
+     3.98,
+     -0.47,
+     -0.93,
+     0.37,
+     0.06
+    ],
+    [
+     6.22,
+     -13.6,
+     -2.24,
+     0.16,
+     -0.9,
+     -0.41
+    ],
+    [
+     -3.37,
+     -2.85,
+     -2.44,
+     0.89,
+     0.42,
+     0.16
+    ],
+    [
+     -0.27,
+     -10.85,
+     -5.18,
+     0.94,
+     -0.34,
+     0.0
+    ],
+    [
+     0.65,
+     7.09,
+     -1.07,
+     0.5,
+     -0.81,
+     0.3
+    ],
+    [
+     5.53,
+     7.81,
+     -3.69,
+     -0.79,
+     -0.53,
+     0.32
+    ],
+    [
+     2.58,
+     -13.27,
+     -1.85,
+     0.43,
+     -0.84,
+     -0.33
+    ]
+   ]
+  },
+  {
+   "id": "chromophore",
+   "roles": [
+    "gfp_chromophore"
+   ],
+   "chains": [
+    "A"
+   ],
+   "instances": 1,
+   "atoms": 22,
+   "residues": 1,
+   "centroid": [
+    -0.02,
+    0.7,
+    -1.98
+   ],
+   "radius": 7.97,
+   "aabb": [
+    [
+     -5.67,
+     -2.71,
+     -8.77
+    ],
+    [
+     6.7,
+     5.05,
+     4.18
+    ]
+   ],
+   "anchors": [
+    [
+     1.8,
+     3.63,
+     2.76,
+     -0.33,
+     -0.02,
+     -0.94
+    ],
+    [
+     -2.01,
+     1.17,
+     -2.17,
+     0.48,
+     -0.11,
+     0.87
+    ],
+    [
+     1.26,
+     0.88,
+     -0.83,
+     0.78,
+     -0.58,
+     0.22
+    ],
+    [
+     0.37,
+     0.64,
+     -1.87,
+     0.23,
+     -0.27,
+     0.94
+    ]
+   ]
+  }
+ ],
+ "groups": [],
+ "chains": [
+  {
+   "id": "A",
+   "label_id": "A",
+   "entity": "1",
+   "description": "GREEN FLUORESCENT PROTEIN",
+   "polymer": true,
+   "role": "gfp_barrel",
+   "unit": 0
+  }
+ ],
+ "trace": {
+  "file": "trace.bin",
+  "count": 225,
+  "method": "deposited",
+  "detail": "one record per polymer residue: guide atoms into l0, kind from the deposited struct_conf (right-handed helices) and struct_sheet_range; nucleotides from P, C1' and base-ring atoms"
+ },
+ "chan": {
+  "file": "chan.bin",
+  "count": 1771,
+  "elements": [
+   "C",
+   "N",
+   "O",
+   "S",
+   "Se"
+  ],
+  "classes": [
+   "chem_hydrophobic",
+   "chem_polar",
+   "chem_charged",
+   "chem_nucleotide",
+   "chem_ligand"
+  ],
+  "detail": "per l0 atom: atomic number, residue class (amino acids by the sign of the Kyte & Doolittle 1982 hydropathy index; D, E, K, R charged)"
+ },
+ "lods": [
+  {
+   "level": 0,
+   "file": "l0.spk",
+   "count": 1771,
+   "method": "measured",
+   "detail": "heavy atoms; ProtOr united-atom radii (Tsai et al. 1999) for proteins, element van der Waals radii otherwise"
+  },
+  {
+   "level": 1,
+   "file": "l1.spk",
+   "count": 226,
+   "method": "derived",
+   "detail": "residue centroids; volume-matched radius ×1.1 (Zamyatnin 1972 for amino acids, 18.0 Å³ per heavy atom otherwise)"
+  }
+ ],
+ "counts": {
+  "heavy_atoms": 1771,
+  "exposed_atoms": 874,
+  "residues": 226,
+  "chains": 1,
+  "units": 1
+ },
+ "measures": {
+  "height": {
+   "value": 53.6,
+   "unit": "angstrom",
+   "method": "y extent of polymer atom surfaces"
+  },
+  "width": {
+   "value": 43.6,
+   "unit": "angstrom",
+   "method": "largest x/z extent of polymer atom surfaces"
+  },
+  "y_min": {
+   "value": -27.6,
+   "unit": "angstrom",
+   "method": "lowest atom surface"
+  },
+  "y_max": {
+   "value": 26.0,
+   "unit": "angstrom",
+   "method": "highest atom surface"
+  },
+  "bounding_radius": {
+   "value": 30.1,
+   "unit": "angstrom",
+   "method": "max distance of an atom surface from the origin"
+  },
+  "gfp_letters": {
+   "value": 717,
+   "unit": "count",
+   "method": "counted in coding record AAA27721.1"
+  },
+  "gfp_codons": {
+   "value": 239,
+   "unit": "count",
+   "method": "counted in coding record AAA27721.1"
+  }
+ },
+ "views": [
+  {
+   "id": "side",
+   "kind": "elevation",
+   "target": [
+    1.732,
+    -0.787,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    47.049
+   ],
+   "clip": null,
+   "ink": "ink/side.svg"
+  },
+  {
+   "id": "barrel-slice",
+   "kind": "slice",
+   "target": [
+    1.732,
+    -1.088,
+    4.6
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.271,
+    47.049
+   ],
+   "clip": [
+    0.0,
+    0.0,
+    1.0,
+    4.6
+   ],
+   "ink": "ink/barrel-slice.svg"
+  }
+ ],
+ "orbit": [
+  {
+   "id": "orbit-0",
+   "angle": 0.0,
+   "target": [
+    1.732,
+    -0.787,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    47.049
+   ],
+   "clip": null,
+   "ink": "ink/orbit-0.svg"
+  },
+  {
+   "id": "orbit-1",
+   "angle": 45.0,
+   "target": [
+    1.188,
+    -0.787,
+    -1.187
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    47.514
+   ],
+   "clip": null,
+   "ink": "ink/orbit-1.svg"
+  },
+  {
+   "id": "orbit-2",
+   "angle": 90.0,
+   "target": [
+    0.001,
+    -0.787,
+    0.751
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    39.483
+   ],
+   "clip": null,
+   "ink": "ink/orbit-2.svg"
+  },
+  {
+   "id": "orbit-3",
+   "angle": 135.0,
+   "target": [
+    0.43,
+    -0.787,
+    0.429
+   ],
+   "direction": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    41.563
+   ],
+   "clip": null,
+   "ink": "ink/orbit-3.svg"
+  },
+  {
+   "id": "orbit-4",
+   "angle": 180.0,
+   "target": [
+    1.732,
+    -0.787,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    47.049
+   ],
+   "clip": null,
+   "ink": "ink/orbit-4.svg"
+  },
+  {
+   "id": "orbit-5",
+   "angle": 225.0,
+   "target": [
+    1.188,
+    -0.787,
+    -1.187
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    47.514
+   ],
+   "clip": null,
+   "ink": "ink/orbit-5.svg"
+  },
+  {
+   "id": "orbit-6",
+   "angle": 270.0,
+   "target": [
+    0.001,
+    -0.787,
+    0.751
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    39.483
+   ],
+   "clip": null,
+   "ink": "ink/orbit-6.svg"
+  },
+  {
+   "id": "orbit-7",
+   "angle": 315.0,
+   "target": [
+    0.43,
+    -0.787,
+    0.429
+   ],
+   "direction": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "extent": [
+    57.921,
+    41.563
+   ],
+   "clip": null,
+   "ink": "ink/orbit-7.svg"
+  }
+ ],
+ "seq": {
+  "file": "seq.json",
+  "gene": "gfp",
+  "codons": 239
+ },
+ "output_sha256": {
+  "chan.bin": "20dce5eec350b82eeebd6118aca153c8e609bf335f8c05d02985387c9dea340f",
+  "ink/barrel-slice.svg": "b78641aa1b3e1283fce9f5696d24d7353e4af6822eb1eaed40550cfed5b221bf",
+  "ink/orbit-0.svg": "31642c9992cc059bcba856c003f57ab392e3d105aa1e95d9affa831d9d420978",
+  "ink/orbit-1.svg": "97f0187754ad62a46371fd3a6f85789fb0e31ff50ec236ddb007562d7e2b2ef7",
+  "ink/orbit-2.svg": "bd7dea41b41bc091cccc999aecbdc28d68532732f2a30cdbcc6f52c1e889c68f",
+  "ink/orbit-3.svg": "5922eca7c81e92faf9da87b521a99a5c692aa8cce9e1cd8465134351b3f30909",
+  "ink/orbit-4.svg": "b78fa29b193213b16260c3cab3eec5578f01f2b00c25fbeede39f64e4b15a031",
+  "ink/orbit-5.svg": "e044e57abc6d6209ca199644d801cec80f1ded9253788896f94befac4c3f7251",
+  "ink/orbit-6.svg": "23868e014c8590a9c902937d4cedd8e6c23fcd50a735df2672909f0bea992f84",
+  "ink/orbit-7.svg": "9acf4035e2d18d8277b198f91f80e4582df838a05d2e26858760ff19bdc98e87",
+  "ink/side.svg": "79402e4bea48f26f5b55b22604a22ff4f081a2d7b1cbd8d0c191925d5c3cc724",
+  "l0.spk": "eae507c7d95651bdf3ad73fa1ff11ce62e04cf3c3e62297dcabc5584e92c2f54",
+  "l1.spk": "40736db846c1f73d2aaaa67a7686889619b3f4bbc90abaa77cbeb020356d96ff",
+  "seq.json": "27b509fda604befdd17070123ad02486c6da26694c9535608deb576142f22be4",
+  "trace.bin": "0a66800d0092ffe189c69b1db5d0444ce7e31b097d6d45c94d11a2a358788e23"
+ }
+}

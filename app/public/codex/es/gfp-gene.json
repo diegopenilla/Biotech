@@ -1,0 +1,302 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "es",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "gfp-gene",
+ "number": 63,
+ "title": "Gen de la GFP",
+ "subtitle": "El gen de medusa que los científicos unen a otros genes para que sus proteínas brillen",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnología"
+  },
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminiscencia"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "La medusa Aequorea victoria emite luz verde en el borde de su campana. Este gen es la receta de la proteína que da ese color, y con la receta basta: pon estas letras en una bacteria o en un gusano, y sus células también brillan en verde.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "marker",
+    "text": "Como el gen no necesita ayudantes, los científicos lo unen a otros genes. La proteína que quieren seguir lleva entonces su propia lámpara verde, y pueden ver adónde va dentro de una célula viva.",
+    "facts": [
+     "gfp_marker",
+     "gfp_nobel"
+    ]
+   },
+   {
+    "id": "three-codons",
+    "text": "Tres codones seguidos, los de serina, tirosina y glicina, se convierten en la parte que brilla: dentro de la proteína plegada, esos tres aminoácidos se unen en un solo grupo con forma de anillo.",
+    "facts": [
+     "gfp_chromophore"
+    ]
+   },
+   {
+    "id": "other-colours",
+    "text": "Cambia el codón de la tirosina 66 por uno de histidina y la proteína brilla en azul. Las mezclas de proteínas de colores como estas permiten a los científicos distinguir neuronas vecinas.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Esta secuencia se leyó del mensaje, así que no muestra costuras; en la medusa, el gen está en al menos tres trozos.",
+  "fact": "gfp_gene_cdna"
+ },
+ "habitat": "Medusa Aequorea victoria · se lee en las células que producen luz en el borde de su campana",
+ "hook": {
+  "question": "¿Cómo pueden tres codones corrientes deletrear la parte de una proteína que brilla?",
+  "text": "Lee el gen de medusa que los biólogos usan como marcador."
+ },
+ "minutes": 5,
+ "recap": [
+  "El gen de la GFP basta por sí solo para que una célula brille en verde: su proteína construye su propio {chromophore}.",
+  "Los codones 65 a 67 deletrean serina, tirosina y glicina; en la cadena plegada, esos tres se unen en un solo grupo, dentro del {barrel}.",
+  "La proteína de una estructura puede ser distinta de la del gen: este modelo tiene una treonina donde el codón 65 codifica una serina, un cambio hecho en el laboratorio."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  },
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorina",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gen de la beta-globina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "GFP de medusa (forma S65T, más brillante)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/gfp-gene/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "barril β",
+   "short": null,
+   "note": "Once hebras β enrolladas en forma de lata",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "caps",
+   "name": "tapas",
+   "short": null,
+   "note": "Bucles que cierran los dos extremos de la lata",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice central",
+   "short": null,
+   "note": "Recorre el centro de la lata de abajo arriba y lleva el cromóforo",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "cromóforo",
+   "short": null,
+   "note": "Tres aminoácidos unidos en un solo grupo: la parte que brilla",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "gfp_letters",
+   "label": "Letras de ADN codificante",
+   "measure": "gfp_letters"
+  },
+  {
+   "id": "gfp_codons",
+   "label": "Codones, con el de terminación",
+   "measure": "gfp_codons"
+  },
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "gfp_blue_variant": {
+   "statement": "La formación del cromóforo de la GFP necesita oxígeno molecular, pero no enzimas ni cofactores. Entre los mutantes examinados en busca de colores distintos, el más llamativo emitía fluorescencia azul: tenía histidina en lugar de la tirosina 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "En los ratones Brainbow, cada neurona produce una mezcla al azar de tres o más proteínas fluorescentes, de modo que las células vecinas adquieren colores distintos; en un pequeño volumen del cerebelo se siguieron cientos de axones vecinos en unos 90 colores.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "El cromóforo de la GFP se forma por ciclación y oxidación espontáneas de los residuos 65-67 (Ser o Thr, Tyr, Gly) y necesita el plegamiento nativo para formarse y para emitir fluorescencia; la proteína es un barril β de 11 hebras con una hélice coaxial, y el cromóforo se forma a partir de esa hélice central.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_gene_cdna": {
+   "statement": "El ADNc gfp10 de la medusa Aequorea victoria codifica una proteína verde fluorescente de 238 aminoácidos. Un clon genómico muestra que el gen en sí está en al menos tres exones, repartidos a lo largo de 2,6 kb.",
+   "source": {
+    "citation": "Prasher DC, Eckenrode VK, Ward WW, Prendergast FG, Cormier MJ (1992) Primary structure of the Aequorea victoria green-fluorescent protein. Gene 111:229–233.",
+    "doi": "10.1016/0378-1119(92)90691-H",
+    "pmid": 1347277
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "La medusa Aequorea victoria emite una luz verdosa (con un máximo a 508 nm) cuando se la estimula eléctrica o mecánicamente. La luz procede de células productoras de luz situadas a lo largo del borde de su umbrela y depende de dos proteínas que trabajan juntas: la ecuorina y la proteína verde fluorescente.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "El ADNc de la GFP de Aequorea produce una proteína fluorescente cuando se expresa en bacterias (Escherichia coli) o en un nematodo (Caenorhabditis elegans). No hacen falta otros sustratos ni cofactores, así que la GFP sirve para seguir la expresión génica y adónde van las proteínas en organismos vivos.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
+   }
+  },
+  "gfp_nobel": {
+   "statement": "El Premio Nobel de Química 2008 se concedió conjuntamente a Osamu Shimomura, Martin Chalfie y Roger Y. Tsien por el descubrimiento y desarrollo de la proteína verde fluorescente, GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Corte a lo largo del barril"
+  }
+ ],
+ "tour": [
+  {
+   "id": "gene-alone",
+   "view": "side",
+   "lod": 0,
+   "title": "Un gen que no necesita ayuda",
+   "text": "Esta es la secuencia codificante de la GFP de medusa: codones para 238 aminoácidos, y uno de terminación. Leída y convertida en cadena, se pliega en un {barrel} cerrado en ambos extremos por sus {caps}, y no hace falta nada más de la medusa para que brille. Por eso el gen sirve de marcador: una célula que lee estas letras se ilumina en verde.",
+   "predict": {
+    "question": "Unos científicos pusieron este gen de medusa, y nada más de la medusa, en bacterias. ¿Qué pasó?",
+    "options": [
+     "Nada: las bacterias no pueden leer un gen de medusa",
+     "Las bacterias fabricaron la proteína, pero no brilló",
+     "Las bacterias brillaron en verde",
+     "Las bacterias brillaron, pero solo cuando recibían extracto de medusa"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Sí pudieron leerlo: una copia del mensaje del gen fabricó GFP en la bacteria Escherichia coli.",
+     "La proteína no necesita ningún ayudante para iluminarse: su cromóforo se forma solo una vez que la cadena se ha plegado.",
+     "Sí: el gen solo fue suficiente, en una bacteria y en un gusano nematodo.",
+     "No hizo falta ningún extracto: la GFP no necesita ningún otro sustrato ni cofactor."
+    ],
+    "reveal": "Brillaron en verde, y también lo hizo un gusano nematodo que recibió el mismo gen. La cadena se pliega y construye su propio cromóforo, sin ninguna enzima ni cofactor de la medusa, así que el gen solo es suficiente.",
+    "observe": {
+     "view": "barrel-slice",
+     "part": "chromophore",
+     "codon": 66
+    },
+    "key": "66cd88e68bcd"
+   }
+  },
+  {
+   "id": "three-codons",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 66,
+   "title": "Tres codones se convierten en una lámpara",
+   "text": "Los codones 65, 66 y 67 dicen TCT TAT GGT: serina, tirosina, glicina. Señala cualquiera de los tres y se ilumina el mismo grupo en el centro del barril, sobre la {central-helix}: el {chromophore}. Una vez plegada la cadena, estos tres aminoácidos se unen en un anillo, y ese anillo es lo que brilla."
+  },
+  {
+   "id": "model-and-gene",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 65,
+   "title": "El modelo no es exactamente el gen",
+   "text": "El codón 65 codifica una serina, pero el lector indica que este modelo tiene ahí una treonina. La proteína de esta estructura se cambió en el laboratorio: es la forma S65T de la GFP. Una estructura muestra la proteína que se fabricó para el experimento; el registro del gen muestra las letras que lleva la medusa.",
+   "explain": {
+    "key": "b673f211ad53",
+    "prompt": "Con tus palabras: ¿por qué se puede usar el gen de la GFP para marcar otras proteínas?",
+    "model": "El gen es todo lo que una célula necesita para producir la luz verde. Su cadena se pliega en un barril, y tres de sus propios aminoácidos, deletreados por los codones 65 a 67, se unen para formar el {chromophore}, sin ayuda de ninguna otra parte de la medusa. Así, cuando el gen se une a otro gen, la proteína hecha a partir de los dos lleva su propia lámpara.",
+    "points": [
+     "La proteína construye su cromóforo con sus propios aminoácidos.",
+     "No hace falta ninguna enzima ni cofactor de la medusa.",
+     "Unido a otro gen, ilumina la proteína de ese gen."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "gfp",
+  "symbol": "GFP",
+  "reader": true,
+  "products": [
+   {
+    "id": "green-fluorescent-protein",
+    "number": 212,
+    "title": "Proteína verde fluorescente",
+    "status": "available"
+   }
+  ]
+ }
+}

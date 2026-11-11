@@ -1,0 +1,302 @@
+{
+ "schema": "atlas.entry/2",
+ "lang": "pt-BR",
+ "i18n": {
+  "status": "reviewed",
+  "fallback": [],
+  "draft": []
+ },
+ "id": "gfp-gene",
+ "number": 63,
+ "title": "Gene da GFP",
+ "subtitle": "O gene de água-viva que os cientistas unem a outros genes para fazer as proteínas deles brilharem",
+ "types": [
+  {
+   "id": "nucleic-acid",
+   "label": "Ácido nucleico"
+  },
+  {
+   "id": "biotechnology",
+   "label": "Biotecnologia"
+  },
+  {
+   "id": "bioluminescence",
+   "label": "Bioluminescência"
+  }
+ ],
+ "why": {
+  "lead": {
+   "text": "A água-viva Aequorea victoria emite luz verde na borda do seu sino. Este gene é a receita da proteína por trás dessa cor, e a receita é tudo o que é preciso: coloque estas letras numa bactéria ou num verme, e as células deles também brilham em verde.",
+   "facts": [
+    "gfp_jellyfish_light",
+    "gfp_marker"
+   ]
+  },
+  "points": [
+   {
+    "id": "marker",
+    "text": "Como o gene não precisa de ajudantes, os cientistas o unem a outros genes. A proteína que eles querem acompanhar passa então a carregar sua própria lâmpada verde, e eles podem ver para onde ela vai numa célula viva.",
+    "facts": [
+     "gfp_marker",
+     "gfp_nobel"
+    ]
+   },
+   {
+    "id": "three-codons",
+    "text": "Três códons seguidos, os de serina, tirosina e glicina, se tornam a parte que brilha: dentro da proteína dobrada, esses três aminoácidos se unem num único grupo em forma de anel.",
+    "facts": [
+     "gfp_chromophore"
+    ]
+   },
+   {
+    "id": "other-colours",
+    "text": "Troque o códon da tirosina 66 por um de histidina e a proteína brilha em azul. Misturas dessas proteínas coloridas permitem aos cientistas distinguir neurônios vizinhos.",
+    "facts": [
+     "gfp_blue_variant",
+     "gfp_brainbow"
+    ]
+   }
+  ]
+ },
+ "wonder": {
+  "text": "Esta sequência foi lida da mensagem, por isso não mostra emendas; na água-viva, o gene está em pelo menos três pedaços.",
+  "fact": "gfp_gene_cdna"
+ },
+ "habitat": "Água-viva Aequorea victoria · lido nas células que produzem luz na borda do seu sino",
+ "hook": {
+  "question": "Como três códons comuns podem soletrar a parte de uma proteína que brilha?",
+  "text": "Leia o gene de água-viva que os biólogos usam como marcador."
+ },
+ "minutes": 5,
+ "recap": [
+  "O gene da GFP sozinho basta para fazer uma célula brilhar em verde: a proteína dele constrói seu próprio {chromophore}.",
+  "Os códons 65 a 67 soletram serina, tirosina e glicina; na cadeia dobrada, esses três se unem num único grupo, dentro do {barrel}.",
+  "A proteína de uma estrutura pode ser diferente da do gene: este modelo tem uma treonina onde o códon 65 codifica uma serina, uma troca feita no laboratório."
+ ],
+ "zoom_trail": [],
+ "related": [
+  {
+   "id": "green-fluorescent-protein",
+   "number": 212,
+   "title": "Proteína verde fluorescente",
+   "status": "available"
+  },
+  {
+   "id": "aequorin",
+   "number": 213,
+   "title": "Aequorina",
+   "status": "available"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "Gene da beta-globina",
+   "status": "available"
+  }
+ ],
+ "default_variant": "aequorea",
+ "variants": [
+  {
+   "id": "aequorea",
+   "label": "GFP de água-viva (forma S65T, mais brilhante)",
+   "organism": "aequorea_victoria",
+   "pdb": "1EMA",
+   "pack": "packs/gfp-gene/aequorea/"
+  }
+ ],
+ "parts": [
+  {
+   "id": "barrel",
+   "name": "barril β",
+   "short": null,
+   "note": "Onze fitas β enroladas em forma de lata",
+   "label": true,
+   "color": "#b7dcae"
+  },
+  {
+   "id": "caps",
+   "name": "tampas",
+   "short": null,
+   "note": "Alças que fecham as duas pontas da lata",
+   "label": true,
+   "color": "#d8b26e"
+  },
+  {
+   "id": "central-helix",
+   "name": "hélice central",
+   "short": null,
+   "note": "Percorre o meio da lata de baixo para cima e carrega o cromóforo",
+   "label": true,
+   "color": "#4f7fbf"
+  },
+  {
+   "id": "chromophore",
+   "name": "cromóforo",
+   "short": null,
+   "note": "Três aminoácidos unidos num único grupo: a parte que brilha",
+   "label": true,
+   "color": "#0e8a3e"
+  }
+ ],
+ "groups": [],
+ "stats": [
+  {
+   "id": "gfp_letters",
+   "label": "Letras de DNA codificante",
+   "measure": "gfp_letters"
+  },
+  {
+   "id": "gfp_codons",
+   "label": "Códons, com o de parada",
+   "measure": "gfp_codons"
+  },
+  {
+   "id": "height",
+   "label": "Altura",
+   "measure": "height",
+   "unit": "nm"
+  }
+ ],
+ "facts": {
+  "gfp_blue_variant": {
+   "statement": "A formação do cromóforo da GFP precisa de oxigênio molecular, mas não de enzimas nem de cofatores. Entre os mutantes examinados em busca de cores diferentes, o mais marcante tinha fluorescência azul: tinha histidina no lugar da tirosina 66.",
+   "source": {
+    "citation": "Heim R, Prasher DC, Tsien RY (1994) Wavelength mutations and posttranslational autoxidation of green fluorescent protein. PNAS 91:12501–12504.",
+    "doi": "10.1073/pnas.91.26.12501",
+    "pmid": 7809066
+   }
+  },
+  "gfp_brainbow": {
+   "statement": "Nos camundongos Brainbow, cada neurônio produz uma mistura aleatória de três ou mais proteínas fluorescentes, de modo que células vizinhas ganham cores diferentes; num pequeno volume do cerebelo, centenas de axônios vizinhos foram acompanhados em cerca de 90 cores.",
+   "source": {
+    "citation": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, Sanes JR, Lichtman JW (2007) Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. Nature 450:56–62.",
+    "doi": "10.1038/nature06293",
+    "pmid": 17972876
+   }
+  },
+  "gfp_chromophore": {
+   "value": 1,
+   "unit": "count",
+   "measure": "gfp_chromophore_count",
+   "statement": "O cromóforo da GFP se forma por ciclização e oxidação espontâneas dos resíduos 65-67 (Ser ou Thr, Tyr, Gly) e precisa do enovelamento nativo para se formar e para fluorescer; a proteína é um barril β de 11 fitas com uma hélice coaxial, e o cromóforo se forma a partir dessa hélice central.",
+   "source": {
+    "citation": "Ormö M, Cubitt AB, Kallio K, Gross LA, Tsien RY, Remington SJ (1996) Crystal structure of the Aequorea victoria green fluorescent protein. Science 273:1392–1395.",
+    "doi": "10.1126/science.273.5280.1392",
+    "pmid": 8703075
+   }
+  },
+  "gfp_gene_cdna": {
+   "statement": "O cDNA gfp10 da água-viva Aequorea victoria codifica uma proteína verde fluorescente de 238 aminoácidos. Um clone genômico mostra que o gene em si está em pelo menos três éxons, espalhados por 2,6 kb.",
+   "source": {
+    "citation": "Prasher DC, Eckenrode VK, Ward WW, Prendergast FG, Cormier MJ (1992) Primary structure of the Aequorea victoria green-fluorescent protein. Gene 111:229–233.",
+    "doi": "10.1016/0378-1119(92)90691-H",
+    "pmid": 1347277
+   }
+  },
+  "gfp_jellyfish_light": {
+   "statement": "A água-viva Aequorea victoria emite uma luz esverdeada (com pico em 508 nm) quando estimulada elétrica ou mecanicamente. A luz vem de células produtoras de luz ao longo da borda da sua umbrela e depende de duas proteínas trabalhando juntas: a aequorina e a proteína verde fluorescente.",
+   "source": {
+    "citation": "Tsuji FI (2010) Early history, discovery, and expression of Aequorea green fluorescent protein, with a note on an unfinished experiment. Microsc Res Tech 73:785–796.",
+    "doi": "10.1002/jemt.20821",
+    "pmid": 20169618
+   }
+  },
+  "gfp_marker": {
+   "statement": "O cDNA da GFP de Aequorea produz uma proteína fluorescente quando expresso em bactérias (Escherichia coli) ou num nematoide (Caenorhabditis elegans). Não são necessários outros substratos nem cofatores, então a GFP pode ser usada para acompanhar a expressão gênica e para onde vão as proteínas em organismos vivos.",
+   "source": {
+    "citation": "Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC (1994) Green fluorescent protein as a marker for gene expression. Science 263:802–805.",
+    "doi": "10.1126/science.8303295",
+    "pmid": 8303295
+   }
+  },
+  "gfp_nobel": {
+   "statement": "O Prêmio Nobel de Química de 2008 foi concedido conjuntamente a Osamu Shimomura, Martin Chalfie e Roger Y. Tsien pela descoberta e desenvolvimento da proteína verde fluorescente, GFP.",
+   "source": {
+    "citation": "The Nobel Prize in Chemistry 2008. NobelPrize.org, Nobel Prize Outreach.",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2008/summary/"
+   }
+  }
+ },
+ "default_view": "side",
+ "views": [
+  {
+   "id": "side",
+   "label": "Lateral"
+  },
+  {
+   "id": "barrel-slice",
+   "label": "Corte ao longo do barril"
+  }
+ ],
+ "tour": [
+  {
+   "id": "gene-alone",
+   "view": "side",
+   "lod": 0,
+   "title": "Um gene que não precisa de ajuda",
+   "text": "Esta é a sequência codificante da GFP de água-viva: códons para 238 aminoácidos, e um de parada. Lida e transformada em cadeia, ela se dobra em um {barrel} fechado nas duas pontas por suas {caps}, e nada mais da água-viva é necessário para que ela brilhe. É por isso que o gene funciona como marcador: uma célula que lê estas letras se acende em verde.",
+   "predict": {
+    "question": "Cientistas colocaram este gene de água-viva, e nada mais da água-viva, em bactérias. O que aconteceu?",
+    "options": [
+     "Nada: bactérias não conseguem ler um gene de água-viva",
+     "As bactérias produziram a proteína, mas ela não brilhou",
+     "As bactérias brilharam em verde",
+     "As bactérias brilharam, mas só quando recebiam extrato de água-viva"
+    ],
+    "answer": 2,
+    "feedback": [
+     "Elas conseguiram ler: uma cópia da mensagem do gene produziu GFP na bactéria Escherichia coli.",
+     "A proteína não precisa de nenhum ajudante para se acender: o cromóforo dela se forma sozinho depois que a cadeia se dobra.",
+     "Sim: o gene sozinho foi suficiente, numa bactéria e num verme nematoide.",
+     "Nenhum extrato foi necessário: a GFP não precisa de nenhum outro substrato nem cofator."
+    ],
+    "reveal": "Elas brilharam em verde, e o mesmo aconteceu com um verme nematoide que recebeu o mesmo gene. A cadeia se dobra e constrói seu próprio cromóforo, sem nenhuma enzima nem cofator da água-viva, então o gene sozinho é suficiente.",
+    "observe": {
+     "view": "barrel-slice",
+     "part": "chromophore",
+     "codon": 66
+    },
+    "key": "66cd88e68bcd"
+   }
+  },
+  {
+   "id": "three-codons",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 66,
+   "title": "Três códons viram uma lâmpada",
+   "text": "Os códons 65, 66 e 67 dizem TCT TAT GGT: serina, tirosina, glicina. Aponte para qualquer um dos três e o mesmo grupo se acende no meio do barril, sobre a {central-helix}: o {chromophore}. Depois que a cadeia se dobra, esses três aminoácidos se unem num anel, e é esse anel que brilha."
+  },
+  {
+   "id": "model-and-gene",
+   "view": "barrel-slice",
+   "lod": 0,
+   "codon": 65,
+   "title": "O modelo não é exatamente o gene",
+   "text": "O códon 65 codifica uma serina, mas o leitor avisa que este modelo tem uma treonina ali. A proteína desta estrutura foi alterada no laboratório: é a forma S65T da GFP. Uma estrutura mostra a proteína que foi produzida para o experimento; o registro do gene mostra as letras que a água-viva carrega.",
+   "explain": {
+    "key": "b673f211ad53",
+    "prompt": "Com suas palavras: por que o gene da GFP pode ser usado para marcar outras proteínas?",
+    "model": "O gene é tudo de que uma célula precisa para produzir a luz verde. A cadeia dele se dobra em um barril, e três dos seus próprios aminoácidos, soletrados pelos códons 65 a 67, se unem para formar o {chromophore}, sem ajuda de nenhuma outra parte da água-viva. Assim, quando o gene é unido a outro gene, a proteína feita a partir dos dois carrega sua própria lâmpada.",
+    "points": [
+     "A proteína constrói seu cromóforo com seus próprios aminoácidos.",
+     "Nenhuma enzima nem cofator da água-viva é necessário.",
+     "Unido a outro gene, ele ilumina a proteína desse gene."
+    ]
+   }
+  }
+ ],
+ "gene": {
+  "id": "gfp",
+  "symbol": "GFP",
+  "reader": true,
+  "products": [
+   {
+    "id": "green-fluorescent-protein",
+    "number": 212,
+    "title": "Proteína verde fluorescente",
+    "status": "available"
+   }
+  ]
+ }
+}

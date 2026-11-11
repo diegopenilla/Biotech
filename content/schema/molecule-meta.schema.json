@@ -384,6 +384,44 @@
     "type": "number"
    }
   },
+  "bases": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "pairs": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "file",
+    "pairs"
+   ]
+  },
+  "seq": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "gene": {
+     "type": "string"
+    },
+    "codons": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "file",
+    "gene",
+    "codons"
+   ]
+  },
   "measures": {
    "type": "object",
    "propertyNames": {

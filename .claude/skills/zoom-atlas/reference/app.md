@@ -16,6 +16,8 @@
 - `index.html` draws the opening before any script (paper, top bar, the mark; inline `.boot` styles; a `<noscript>` line in five languages); `codex/Boot.tsx` draws the same until the codex is read, and "Try again" if it can't be.
 - While a pack loads, the stage shows the entry's index `thumbnail` pulsing (`codex/InkPlate.tsx`), the dock (inert) and the turnaround strip at their heights; the canvas dissolves in over it once measured (`.specimen[data-drawn]`; the scale waits too). A failed pack says so with Try again (`useMolecule().retry`).
 - No WebGL 2 (`render/webgl.ts canDrawWebGL`), a canvas that throws (`SpecimenBoundary`) or a graphics context lost for 3 s: `InkSpecimen` shows the current view's ink study with a note; the ledger, lesson, turnaround strip and page turns keep working, and no `.spk` is fetched. Tested in `e2e/resilience.spec.ts`.
+- A pack whose `meta.seq` names a gene also loads `seq.json` (`Molecule.seq`, strict `SequenceSchema`), alongside the lightest level and independently of WebGL; if it fails, the page simply has no gene reader.
+
 The packs also carry `trace.bin` (backbone guides + secondary structure), `chan.bin` (element + residue class per atom), units per chain and flag bit 3 (buried within its piece); the app does not read them yet. Formats: [pack-format.md](pack-format.md).
 
 **URL state:**
@@ -34,7 +36,8 @@ At the bare address. Left (`.home-copy`): eyebrow, headline, lede, the way in (`
 
 ## Store (`state/codex.ts`) and progress (`state/progress.ts`)
 
-**Store:** view state (variant, view, lod, cam, `cut`), `look`, stop, `phase` (`begin | tour | recap`), `observing`, `resume`, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting.
+**Store:** view state (variant, view, lod, cam, `cut`), `look`, stop, `phase` (`begin | tour | recap`), `observing`, `resume`, hovered/selected part, focus/pulse nonces, `progress`, `reviewing`, `alt` (the second-language entry), keyOpen, orbiting, and the gene reader's `seqOpen`, `codon`, `codonHover`, `codonFocus`.
+- **The gene reader:** `seqOpen` starts true on a gene's own page (`entry.gene.reader`). `hoverCodon(c)` and `selectCodon(c, face?)` light a codon (1-based); `face` bumps `codonFocus`, and the camera turns so the residue faces the reader. A stop or an observe with `codon:` selects it and opens the reader (`baselineCodon`); Reset returns to it, and Escape or a click on the paper lets go. Nothing about the reader is stored in progress or the hash.
 - **The lesson:** `lessonSteps(entry)` is Begin (only with a `hook`) → each stop → Recap; `stepIndex(s)` is where the learner is. `goToStep(k)`, `nextStep()`, `prevStep()` walk it. Opening with no `?stop=` and no hash stop starts at Begin; the hash carries `at=begin|recap` while there. Reaching the recap sets `done[entry]` (first day kept) and `last` (the last stop).
 - `observe()` flies to the current stop's `predict.observe` (variant, view, lod) and selects its part; `observing` makes `baseline()` (Reset) return there instead of the stop's own view. Going to a stop clears it.
 - `cut: [nx, ny, nz, w] | null` (`render/cut.ts`): spheres with `dot(xyz, n) > w` are removed, n pointing at the camera. Reset and tour stops clear it; `setView` keeps it (re-aimed, below).
@@ -87,9 +90,16 @@ Otherwise:
 - `.page-left`: the `Ledger`.
 - `.page-right`: the `Specimen` canvas, with `ControlsDock` and `OrbitStrip`. The dock is one row:
   - `.dock-view` on the left: segmented controls (`.seg`, radiogroups) for the variant (named "Form" when every variant has the same `organism`, otherwise "Organism"), the detail (Atoms / Residues) and the style (`.seg-icons`, `button[data-look=shaded|illustration]`, icon-only with translated `aria-label`s);
-  - `.dock-tools` on the right: Reset view, then icon buttons Cut, Key, Copy link, VR (`data-action=cut|key|copy|vr`, translated `aria-label`s; Cut is `aria-pressed`; the colour key drops below).
+  - `.dock-tools` on the right: Reset view, then icon buttons Cut, Gene (only where the pack has a gene), Key, Copy link, VR (`data-action=cut|seq|key|copy|vr`, translated `aria-label`s; Cut and Gene are `aria-pressed`; the colour key drops below).
   - Clicks pass through the empty middle to the model. On phones `.dock-view` scrolls sideways.
 - **The cut:** the Cut tool sets a plane perpendicular to the current view, halfway in. While it is on, `CutBar` (`.cut-bar`, a `<label>` around an `<input type=range>` 0–95, "Cut depth", `aria-valuetext` "45% cut away") sits at the foot of the canvas: bottom-right on desktops (opposite the scale ruler), centred on phones; it lies below the label columns' margin, so it never covers a label. `Specimen`'s `overlay` prop draws it inside the stage.
+- **The gene reader** (`codex/SequenceTrack.tsx`, `section.seq`, between the stage and the turnaround; on phones it takes the turnaround's place): the head (gene symbol, "148 codons in 3 exons", a link to the gene's page, the record's accession linking to ENA, close) with the readout line under it (`.seq-readout`, `role=status`: letters → message → amino acid, codon and residue numbers, a note for a changed, removed or unseen codon), then the band: row names, exon bars (`.seq-exon`, coloured like the part holding each exon's middle residue, a notch at each seam) and one `li.codon > button[data-codon]` per codon (46 px wide: DNA, mRNA, amino-acid symbol, a number every tenth).
+  - `data-state=removed|unseen|stop` and `data-changed` mark codons; lit and picked ones are marked on their own elements (`data-lit`, `aria-pressed`, roving `tabindex`), so pointing along a long gene redraws nothing else. Arrow keys, Home and End move along it.
+  - The lit residue is drawn by `SpherePackMesh`'s `marks` (sphere ranges from `content/sequence.ts marksAt`: residue beads, or the residue's atoms): the per-instance `aMark` attribute and `uMark` uniform light it (sanguine outline), dim everything else and pull it in front of the model (`MARK_DEPTH`), so a buried residue shows through. With no marks the shader draws exactly as before.
+  - With the reader open, pointing at the model lights the residue's codon (`Scene` `onCodonHover`) and a click picks it instead of the part (`onCodonPick`). `__atlas.projectCodon(n)` gives the canvas px of a codon's residue beads; `__atlas.pickHit` also returns the `codon`.
+  - Letters, symbols and accessions carry `translate="no"`; amino-acid names and every other word come from the catalog (`seq.*`, `dock.gene`).
+- **The base reader** (`codex/BaseTrack.tsx`, `section.seq.bases`, the same band and styles): for a pack with `bases.json` (the DNA page). One column per base pair: the first strand's letter, two or three strokes for the hydrogen bonds (A·T two, G·C three; `content/bases.ts hydrogenBonds`), the partner's letter; rows are named by the strands' own part names. While it is open the model's bases take their letters' colours: `Specimen` adds the palette's `base_a|c|g|t|u` colours as extra columns of the colour table and `SpherePackMesh`'s `tints` (`aTint`, `uTint`) paints each base's atoms from them, with baked shadow eased; residue beads are not tinted. A lit pair marks both bases. The dock tool is the same `data-action=seq`, named "Bases" here.
+- **When the reader is open** (`state/codex.ts readerOpen`): what the learner or a step last chose (`seqOpen` true or false), else the page's default: open on a gene's own page, and wherever the pack has bases, except while a question whose `observe` lights a place in the reader is still unanswered (the DNA page asks where the bases are before showing them). Going to a step resets the choice to that default.
 - **Framing reserve:** `Specimen` measures the dock (top) and the scale ruler or the cut slider's row (bottom) and passes `frame` to `Scene`. Presets fit the model into the free band (`presetPose(…, heightShare)`, the ortho zoom likewise) and a camera view offset centres it there, so tall models (DNA side) clear the controls. `?ui=0` has no reserve.
 - **Styles:** `Specimen.impostorStyle()`. Shaded: AO, facing shade, chain-interface darkening, depth fog, ink halo. Illustration: flat colour plus the ink halo. `?flat=1` (fidelity tests) wins over both: flat colour, no halo. Slab views and cuts are always drawn without AO and shade.
 - On phones (≤ 900 px) the specimen sits on top and the ledger is a bottom sheet.
@@ -97,7 +107,7 @@ Otherwise:
 
 `Ledger.tsx` contains, top to bottom (the lesson comes right under the title, above the fold at 1440×900; on phones it is the first thing in the bottom sheet: the number and h1 are screen-reader only there, the running head names the entry, and the header follows the lesson):
 - **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills.
-- **ReviewDue** (`Journal.tsx`, `.review-due[data-action=review]`): "3 cards to review" while any card in any entry is due; a button opening the review here when this entry has some, else a link (`reviewHref`) to the first entry that does.
+- **ReviewDue** (`Journal.tsx`, `.review-due[data-action=review]`): "3 cards to review" while cards of this entry are due (the ones its review will really ask); a button opening the review here. Cards of other entries are counted on the home page and offered when a session ends. A part with `review: false` in entry.yaml never gets a "which part is lit up?" card (the DNA page's two strands), and cards made for it earlier are dropped when the page opens.
 - **Lesson** (`Lesson.tsx`, `section.lesson[data-phase]`):
   - **StepBar** (`nav.step-bar`, `button[data-step=k]`, `aria-current="step"`; Begin and Recap are diamonds, stops dots) and "2 of 5". Always shown, even for a one-stop entry.
   - **Begin** (`.begin`): "The question", the hook (h2), its line, "about 6 min · 3 steps · 2 checks", the Begin button (`data-action=begin`, the one primary action) and, when the learner was further on before, "Continue at step N" (`data-action=resume`).
@@ -111,7 +121,7 @@ Otherwise:
 - **PartsList:** found count, reset, alt names.
 - **EntryAbout** (`.about`): the cited `why` block (lead, "Why it matters" points), wonder, habitat.
 - **FieldJournal** (`Journal.tsx`): due cards, review, completion slip, save/load progress.
-- **Sources:** PDB line, a "How do we know?" `Provenance` drawer, related entries.
+- **Sources:** PDB line, a "How do we know?" `Provenance` drawer, the gene's page ("Its gene") or what a gene builds ("What it builds", from `entry.gene`), related entries.
 
 While reviewing, the ledger shows only the header and `ReviewSession` (once the specimen is loaded, since part cards ask about parts present in it), and labels are hidden. The review goes entry by entry: a session asks this entry's due cards, then offers the next entry with cards due (`a.review-onward[data-entry]`, a `reviewHref` link that loads afresh); when none is left, the recap's stamp and when the next card comes back. `state/progress.ts` counts due cards from progress alone (`dueByEntry`, `dueCount`, `nextDueDay`), for the home page too; the session, which has the entry's page, skips a card whose part or question has gone. `entryHref` drops `review`; `reviewHref(id?)` adds it.
 
@@ -162,6 +172,7 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link; the 404 page; the opening in `index.html` |
 | `resilience.spec.ts` | the loading plate (nothing moves when the model arrives); beads before atoms with a percentage; a failed pack or codex with Try again; no WebGL; a lost graphics context |
 | `schema.spec.ts` | the JSON Schema export is fresh |
+| `sequence.spec.ts` | the gene reader: opens from the dock and spells the gene; a codon lights its residue and turns the model; the model lights its codon and a click picks it; scrolling to a far codon; keyboard; phone fit and 44 px codons (en, de); the gene's own page (opens on the reader, a stop's codon, the allele swaps the letters, links both ways, no WebGL); an entry without a gene has no tool |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.
 

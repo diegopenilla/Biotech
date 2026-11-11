@@ -25,6 +25,14 @@
    "entries.trna.hook",
    "entries.ribosome.title",
    "entries.ribosome.hook",
+   "entries.beta-globin-gene.title",
+   "entries.beta-globin-gene.hook",
+   "entries.lysozyme-gene.title",
+   "entries.lysozyme-gene.hook",
+   "entries.gfp-gene.title",
+   "entries.gfp-gene.hook",
+   "entries.cftr-gene.title",
+   "entries.cftr-gene.hook",
    "entries.chloroplast.title",
    "entries.lysozyme.title",
    "entries.collagen.title",
@@ -269,6 +277,17 @@
    "palette.labels.sickle_valine",
    "palette.labels.sickle_pocket",
    "palette.labels.globin_neighbour",
+   "palette.labels.exon_1",
+   "palette.labels.exon_2",
+   "palette.labels.exon_3",
+   "palette.labels.exon_4",
+   "palette.labels.beta_globin_residue_6",
+   "palette.labels.cftr_modulator",
+   "palette.labels.base_a",
+   "palette.labels.base_t",
+   "palette.labels.base_g",
+   "palette.labels.base_c",
+   "palette.labels.base_u",
    "palette.labels.carbonic_anhydrase",
    "palette.labels.active_site_lining",
    "palette.labels.metal_histidine",
@@ -542,6 +561,17 @@
    "sickle_valine": "#1d8a8f",
    "sickle_pocket": "#e0a526",
    "globin_neighbour": "#cfc6bf",
+   "exon_1": "#d9a441",
+   "exon_2": "#8fb08a",
+   "exon_3": "#7f9ec9",
+   "exon_4": "#c58fb5",
+   "beta_globin_residue_6": "#1d8a8f",
+   "cftr_modulator": "#2f8f6b",
+   "base_a": "#d9a441",
+   "base_t": "#c4505f",
+   "base_g": "#5f9a6b",
+   "base_c": "#8a63b8",
+   "base_u": "#d97b4a",
    "carbonic_anhydrase": "#e6cfa8",
    "active_site_lining": "#9fc6dc",
    "metal_histidine": "#2f7d6b",
@@ -755,6 +785,17 @@
    "sickle_valine": "⦃Válíñé 6 óf ţhé β çháíñ (ţhé šíçklé-çéll çháñgé)~~~~~~~~~~~~~~~~~~~~⦄",
    "sickle_pocket": "⦃Póçkéţ óf ţhé β çháíñ (Phé85, Léú88)~~~~~~~~~~~~~~~⦄",
    "globin_neighbour": "⦃Ñéíghbóúŕíñg hémóglóbíñ~~~~~~~~~~⦄",
+   "exon_1": "⦃Çódéd bý éxóñ 1~~~~~~⦄",
+   "exon_2": "⦃Çódéd bý éxóñ 2~~~~~~⦄",
+   "exon_3": "⦃Çódéd bý éxóñ 3~~~~~~⦄",
+   "exon_4": "⦃Çódéd bý éxóñ 4~~~~~~⦄",
+   "beta_globin_residue_6": "⦃Ámíñó áçíd 6 (çháñgéd íñ šíçklé-çéll hémóglóbíñ)~~~~~~~~~~~~~~~~~~~~⦄",
+   "cftr_modulator": "⦃ÇFŢŔ médíçíñéš (éléxáçáfţóŕ, ţézáçáfţóŕ, íváçáfţóŕ)~~~~~~~~~~~~~~~~~~~~~⦄",
+   "base_a": "⦃Ádéñíñé (Á)~~~~~⦄",
+   "base_t": "⦃Ţhýmíñé (Ţ)~~~~~⦄",
+   "base_g": "⦃Gúáñíñé (G)~~~~~⦄",
+   "base_c": "⦃Çýţóšíñé (Ç)~~~~~⦄",
+   "base_u": "⦃Úŕáçíl (Ú)~~~~⦄",
    "carbonic_anhydrase": "⦃Çáŕbóñíç áñhýdŕášé çháíñ~~~~~~~~~~⦄",
    "active_site_lining": "⦃Ámíñó áçídš líñíñg ţhé áçţívé šíţé~~~~~~~~~~~~~~⦄",
    "metal_histidine": "⦃Híšţídíñéš hóldíñg á méţál íóñ~~~~~~~~~~~~⦄",
@@ -1006,7 +1047,7 @@
    "counts": {
     "parts": 2,
     "stops": 3,
-    "checks": 2
+    "checks": 3
    },
    "pack": "packs/dna/b-dna/",
    "radius": 24.7,
@@ -1109,6 +1150,104 @@
    "radius": 152.8,
    "parts": 9,
    "hook": "⦃Hów dóéš á çéll ţúŕñ á méššágé wŕíţţéñ íñ ŔÑÁ íñţó á pŕóţéíñ?~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "beta-globin-gene",
+   "number": 61,
+   "title": "⦃Béţá-glóbíñ géñé~~~~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/beta-globin-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 5,
+    "stops": 3,
+    "checks": 3
+   },
+   "pack": "packs/beta-globin-gene/usual/",
+   "radius": 28.8,
+   "parts": 6,
+   "hook": "⦃Hów çáñ óñé çháñgéd léţţéŕ íñ ýóúŕ DÑÁ çháñgé ţhé šhápé óf ýóúŕ blóód çéllš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "lysozyme-gene",
+   "number": 62,
+   "title": "⦃Lýšózýmé géñé~~~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/lysozyme-gene/hen/ink/front.svg",
+   "counts": {
+    "parts": 6,
+    "stops": 2,
+    "checks": 2
+   },
+   "pack": "packs/lysozyme-gene/hen/",
+   "radius": 28.0,
+   "parts": 6,
+   "hook": "⦃Whý wóúld á géñé špéll 18 ámíñó áçídš ţháţ ţhé fíñíšhéd éñzýmé ñévéŕ háš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "gfp-gene",
+   "number": 63,
+   "title": "⦃GFP géñé~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1"
+    ]
+   },
+   "thumbnail": "packs/gfp-gene/aequorea/ink/side.svg",
+   "counts": {
+    "parts": 4,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/gfp-gene/aequorea/",
+   "radius": 30.1,
+   "parts": 4,
+   "hook": "⦃Hów çáñ ţhŕéé óŕdíñáŕý çódóñš špéll ţhé páŕţ óf á pŕóţéíñ ţháţ glówš?~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
+  },
+  {
+   "id": "cftr-gene",
+   "number": 64,
+   "title": "⦃ÇFŢŔ géñé~~~~⦄",
+   "status": "available",
+   "curriculum": {
+    "ap-bio": [
+     "6"
+    ],
+    "ngss": [
+     "HS-LS1-1",
+     "HS-LS3-1"
+    ]
+   },
+   "thumbnail": "packs/cftr-gene/usual/ink/side.svg",
+   "counts": {
+    "parts": 7,
+    "stops": 3,
+    "checks": 2
+   },
+   "pack": "packs/cftr-gene/usual/",
+   "radius": 75.4,
+   "parts": 9,
+   "hook": "⦃Hów çáñ á géñé lóšé ţhŕéé léţţéŕš áñd šţíll bé ŕéád ţó ţhé éñd?~~~~~~~~~~~~~~~~~~~~~~~~~~⦄"
   },
   {
    "id": "chloroplast",
@@ -2791,7 +2930,11 @@
     "rna-polymerase-ii",
     "trna",
     "trna-synthetase",
-    "ribosome"
+    "ribosome",
+    "beta-globin-gene",
+    "lysozyme-gene",
+    "gfp-gene",
+    "cftr-gene"
    ]
   },
   {
