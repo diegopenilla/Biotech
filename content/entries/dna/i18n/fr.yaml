@@ -55,6 +55,19 @@ tour:
       - 'Chaque base a un partenaire : un brin dicte donc l’autre.'
       - Pour copier l’ADN, les brins se séparent et chacun reçoit un nouveau partenaire.
       - Les bords des paires apparaissent dans les sillons, où les protéines les lisent.
+    predict:
+      question: Le long d’un brin, les bases se lisent A, T, G, C. Quelles bases leur font face sur l’autre brin ?
+      options:
+      - 'A, T, G, C : les mêmes'
+      - T, A, C, G
+      - U, A, C, G
+      - G, C, A, T
+      reveal: 'T, A, C, G. Chaque base n’a qu’un partenaire : A s’apparie avec T, et G avec C. Chaque brin fixe donc l’autre, lettre pour lettre, comme le montre la bande de paires de bases sous le modèle.'
+      feedback:
+      - 'Une base ne s’apparie jamais avec sa pareille : face à un A il y a toujours un T, et face à un G, un C.'
+      - 'Oui : T face à A, A face à T, C face à G et G face à C.'
+      - Le U remplace le T dans l’ARN. Dans l’ADN, le partenaire de A est T.
+      - G et C s’apparient entre eux, pas avec A ni avec T.
 why:
   lead:
     text: 'L’ADN contient les instructions pour construire et faire fonctionner votre corps, écrites avec quatre lettres chimiques : A, T, G et C. Un jeu complet compte environ 3 milliards de lettres, et presque toutes les cellules de votre corps en portent deux jeux, un de chaque parent.'

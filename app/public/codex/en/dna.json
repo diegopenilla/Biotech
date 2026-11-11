@@ -95,7 +95,8 @@
    "short": null,
    "note": "Read from 5′ to 3′: CGCGAATTCGCG",
    "label": true,
-   "color": "#4f7cb5"
+   "color": "#4f7cb5",
+   "review": false
   },
   {
    "id": "strand-2",
@@ -103,7 +104,8 @@
    "short": null,
    "note": "The same sequence, running the opposite way",
    "label": true,
-   "color": "#9dc0e4"
+   "color": "#9dc0e4",
+   "review": false
   }
  ],
  "groups": [],
@@ -239,6 +241,27 @@
    "lod": 0,
    "title": "One full turn",
    "text": "Seen end-on, all twelve base pairs stack into a rosette. Each pair is turned about 36° from the one below, so about ten pairs make one full turn; these twelve make just over one. Each pair is one letter of the code, so one set of your DNA winds through about 300 million such turns.",
+   "predict": {
+    "question": "Along one strand the bases read A, T, G, C. Which bases sit opposite them on the other strand?",
+    "options": [
+     "A, T, G, C: the same ones",
+     "T, A, C, G",
+     "U, A, C, G",
+     "G, C, A, T"
+    ],
+    "answer": 1,
+    "feedback": [
+     "A base never pairs with its own kind: opposite an A there is always a T, and opposite a G a C.",
+     "Yes: T opposite A, A opposite T, C opposite G and G opposite C.",
+     "U stands in for T in RNA. In DNA, the partner of A is T.",
+     "G and C pair with each other, not with A or T."
+    ],
+    "reveal": "T, A, C, G. Each base has only one partner: A pairs with T, and G with C. So either strand fixes the other, letter for letter, which is what the band of base pairs under the model shows.",
+    "observe": {
+     "view": "side"
+    },
+    "key": "51c82005513c"
+   },
    "explain": {
     "key": "2893515b499e",
     "prompt": "Why does it matter that the bases pair inside the helix, A only with T and G only with C?",

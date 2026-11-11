@@ -95,7 +95,8 @@
    "short": null,
    "note": "Leída de 5′ a 3′: CGCGAATTCGCG",
    "label": true,
-   "color": "#4f7cb5"
+   "color": "#4f7cb5",
+   "review": false
   },
   {
    "id": "strand-2",
@@ -103,7 +104,8 @@
    "short": null,
    "note": "La misma secuencia, en sentido contrario",
    "label": true,
-   "color": "#9dc0e4"
+   "color": "#9dc0e4",
+   "review": false
   }
  ],
  "groups": [],
@@ -239,6 +241,27 @@
    "lod": 0,
    "title": "Una vuelta completa",
    "text": "Vistos de frente, los doce pares de bases se apilan formando una roseta. Cada par está girado unos 36° respecto al de abajo, así que unos diez pares dan una vuelta completa; estos doce dan algo más de una. Cada par es una letra del código, así que un juego de tu ADN da unos 300 millones de vueltas como esta.",
+   "predict": {
+    "question": "A lo largo de una cadena, las bases dicen A, T, G, C. ¿Qué bases tienen enfrente, en la otra cadena?",
+    "options": [
+     "A, T, G, C: las mismas",
+     "T, A, C, G",
+     "U, A, C, G",
+     "G, C, A, T"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Una base nunca se empareja con otra igual: frente a una A hay siempre una T, y frente a una G, una C.",
+     "Sí: T frente a A, A frente a T, C frente a G y G frente a C.",
+     "La U ocupa el lugar de la T en el ARN. En el ADN, la pareja de la A es la T.",
+     "G y C se emparejan entre sí, no con A ni con T."
+    ],
+    "reveal": "T, A, C, G. Cada base tiene una sola pareja: A se empareja con T, y G con C. Así, cada cadena determina la otra, letra por letra, como muestra la banda de pares de bases bajo el modelo.",
+    "observe": {
+     "view": "side"
+    },
+    "key": "51c82005513c"
+   },
    "explain": {
     "key": "2893515b499e",
     "prompt": "¿Por qué importa que las bases se emparejen dentro de la hélice, A solo con T y G solo con C?",

@@ -107,7 +107,7 @@ Otherwise:
 
 `Ledger.tsx` contains, top to bottom (the lesson comes right under the title, above the fold at 1440×900; on phones it is the first thing in the bottom sheet: the number and h1 are screen-reader only there, the running head names the entry, and the header follows the lesson):
 - **EntryHeader:** number (never wraps), review badge, h1, subtitle, type pills.
-- **ReviewDue** (`Journal.tsx`, `.review-due[data-action=review]`): "3 cards to review" while any card in any entry is due; a button opening the review here when this entry has some, else a link (`reviewHref`) to the first entry that does.
+- **ReviewDue** (`Journal.tsx`, `.review-due[data-action=review]`): "3 cards to review" while cards of this entry are due (the ones its review will really ask); a button opening the review here. Cards of other entries are counted on the home page and offered when a session ends. A part with `review: false` in entry.yaml never gets a "which part is lit up?" card (the DNA page's two strands), and cards made for it earlier are dropped when the page opens.
 - **Lesson** (`Lesson.tsx`, `section.lesson[data-phase]`):
   - **StepBar** (`nav.step-bar`, `button[data-step=k]`, `aria-current="step"`; Begin and Recap are diamonds, stops dots) and "2 of 5". Always shown, even for a one-stop entry.
   - **Begin** (`.begin`): "The question", the hook (h2), its line, "about 6 min · 3 steps · 2 checks", the Begin button (`data-action=begin`, the one primary action) and, when the learner was further on before, "Continue at step N" (`data-action=resume`).

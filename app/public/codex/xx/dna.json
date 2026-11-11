@@ -45,6 +45,16 @@
    "tour.inside-the-helix.predict.feedback.3",
    "tour.one-turn.title",
    "tour.one-turn.text",
+   "tour.one-turn.predict.question",
+   "tour.one-turn.predict.options.0",
+   "tour.one-turn.predict.options.1",
+   "tour.one-turn.predict.options.2",
+   "tour.one-turn.predict.options.3",
+   "tour.one-turn.predict.reveal",
+   "tour.one-turn.predict.feedback.0",
+   "tour.one-turn.predict.feedback.1",
+   "tour.one-turn.predict.feedback.2",
+   "tour.one-turn.predict.feedback.3",
    "tour.one-turn.explain.prompt",
    "tour.one-turn.explain.model",
    "tour.one-turn.explain.points.0",
@@ -150,7 +160,8 @@
    "short": null,
    "note": "⦃Ŕéád fŕóm 5′ ţó 3′: ÇGÇGÁÁŢŢÇGÇG~~~~~~~~~~~~~⦄",
    "label": true,
-   "color": "#4f7cb5"
+   "color": "#4f7cb5",
+   "review": false
   },
   {
    "id": "strand-2",
@@ -158,7 +169,8 @@
    "short": null,
    "note": "⦃Ţhé šámé šéqúéñçé, ŕúññíñg ţhé óppóšíţé wáý~~~~~~~~~~~~~~~~~~⦄",
    "label": true,
-   "color": "#9dc0e4"
+   "color": "#9dc0e4",
+   "review": false
   }
  ],
  "groups": [],
@@ -294,6 +306,27 @@
    "lod": 0,
    "title": "⦃Óñé fúll ţúŕñ~~~~~~⦄",
    "text": "⦃Šééñ éñd-óñ, áll ţwélvé bášé páíŕš šţáçk íñţó á ŕóšéţţé. Éáçh páíŕ íš ţúŕñéd ábóúţ 36° fŕóm ţhé óñé bélów, šó ábóúţ ţéñ páíŕš máké óñé fúll ţúŕñ; ţhéšé ţwélvé máké júšţ óvéŕ óñé. Éáçh páíŕ íš óñé léţţéŕ óf ţhé çódé, šó óñé šéţ óf ýóúŕ DÑÁ wíñdš ţhŕóúgh ábóúţ 300 míllíóñ šúçh ţúŕñš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+   "predict": {
+    "question": "⦃Álóñg óñé šţŕáñd ţhé bášéš ŕéád Á, Ţ, G, Ç. Whíçh bášéš šíţ óppóšíţé ţhém óñ ţhé óţhéŕ šţŕáñd?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "options": [
+     "⦃Á, Ţ, G, Ç: ţhé šámé óñéš~~~~~~~~~~⦄",
+     "⦃Ţ, Á, Ç, G~~~~⦄",
+     "⦃Ú, Á, Ç, G~~~~⦄",
+     "⦃G, Ç, Á, Ţ~~~~⦄"
+    ],
+    "answer": 1,
+    "feedback": [
+     "⦃Á bášé ñévéŕ páíŕš wíţh íţš ówñ kíñd: óppóšíţé áñ Á ţhéŕé íš álwáýš á Ţ, áñd óppóšíţé á G á Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ýéš: Ţ óppóšíţé Á, Á óppóšíţé Ţ, Ç óppóšíţé G áñd G óppóšíţé Ç.~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃Ú šţáñdš íñ fóŕ Ţ íñ ŔÑÁ. Íñ DÑÁ, ţhé páŕţñéŕ óf Á íš Ţ.~~~~~~~~~~~~~~~~~~~~~~~⦄",
+     "⦃G áñd Ç páíŕ wíţh éáçh óţhéŕ, ñóţ wíţh Á óŕ Ţ.~~~~~~~~~~~~~~~~~~~⦄"
+    ],
+    "reveal": "⦃Ţ, Á, Ç, G. Éáçh bášé háš óñlý óñé páŕţñéŕ: Á páíŕš wíţh Ţ, áñd G wíţh Ç. Šó éíţhéŕ šţŕáñd fíxéš ţhé óţhéŕ, léţţéŕ fóŕ léţţéŕ, whíçh íš wháţ ţhé báñd óf bášé páíŕš úñdéŕ ţhé módél šhówš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",
+    "observe": {
+     "view": "side"
+    },
+    "key": "51c82005513c"
+   },
    "explain": {
     "key": "2893515b499e",
     "prompt": "⦃Whý dóéš íţ máţţéŕ ţháţ ţhé bášéš páíŕ íñšídé ţhé hélíx, Á óñlý wíţh Ţ áñd G óñlý wíţh Ç?~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⦄",

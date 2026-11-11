@@ -182,6 +182,8 @@ export const EntrySchema = z.strictObject({
       note: z.string().nullish(),
       label: z.boolean(),
       color: hex.nullable(),
+      /** false: the review never asks "which part is lit up?" about it (it would be a pointless question). */
+      review: z.literal(false).optional(),
     }),
   ),
   groups: z.array(z.strictObject({ id: z.string(), parts: z.array(z.string()) })),

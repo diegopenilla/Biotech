@@ -95,7 +95,8 @@
    "short": null,
    "note": "Lida de 5′ para 3′: CGCGAATTCGCG",
    "label": true,
-   "color": "#4f7cb5"
+   "color": "#4f7cb5",
+   "review": false
   },
   {
    "id": "strand-2",
@@ -103,7 +104,8 @@
    "short": null,
    "note": "A mesma sequência, no sentido oposto",
    "label": true,
-   "color": "#9dc0e4"
+   "color": "#9dc0e4",
+   "review": false
   }
  ],
  "groups": [],
@@ -239,6 +241,27 @@
    "lod": 0,
    "title": "Uma volta completa",
    "text": "Vistos de frente, os doze pares de bases se empilham numa roseta. Cada par está girado cerca de 36° em relação ao de baixo, então uns dez pares fazem uma volta completa; estes doze fazem pouco mais de uma. Cada par é uma letra do código, então um conjunto do seu DNA dá cerca de 300 milhões de voltas como esta.",
+   "predict": {
+    "question": "Ao longo de uma fita, as bases dizem A, T, G, C. Que bases ficam em frente a elas, na outra fita?",
+    "options": [
+     "A, T, G, C: as mesmas",
+     "T, A, C, G",
+     "U, A, C, G",
+     "G, C, A, T"
+    ],
+    "answer": 1,
+    "feedback": [
+     "Uma base nunca pareia com outra igual: em frente a um A há sempre um T, e em frente a um G, um C.",
+     "Sim: T em frente a A, A em frente a T, C em frente a G e G em frente a C.",
+     "O U fica no lugar do T no RNA. No DNA, o par do A é o T.",
+     "G e C pareiam entre si, não com A nem com T."
+    ],
+    "reveal": "T, A, C, G. Cada base tem um único par: A pareia com T, e G com C. Assim, cada fita determina a outra, letra por letra, como mostra a faixa de pares de bases abaixo do modelo.",
+    "observe": {
+     "view": "side"
+    },
+    "key": "51c82005513c"
+   },
    "explain": {
     "key": "2893515b499e",
     "prompt": "Por que é importante que as bases se pareiem dentro da hélice, A só com T e G só com C?",

@@ -28,7 +28,7 @@ interface ReviewCard {
 /** Parts a card can ask about: labelled and present in the model on screen. */
 function askable(entry: Entry, molecule: Molecule | null) {
   const present = new Set(molecule?.meta.parts.filter((p) => p.atoms > 0).map((p) => p.id) ?? []);
-  return entry.parts.filter((p) => p.label && present.has(p.id));
+  return entry.parts.filter((p) => p.label && p.review !== false && present.has(p.id));
 }
 
 function entryCards(entry: Entry, progress: Progress, molecule: Molecule | null): (ReviewCard & { due: number })[] {
@@ -58,33 +58,23 @@ export function entriesDue(index: CodexIndex, progress: Progress, day = today())
 }
 
 /**
- * "3 cards to review", near the top of every entry while any card is due, in any entry: it
- * opens the review here when this entry has some, otherwise at the first entry that does.
+ * "3 cards to review", near the top of an entry while cards of its own are due: it opens the
+ * review here.
  */
 export function ReviewDue({ store, molecule }: { store: CodexStore; molecule: Molecule | null }) {
   const entry = store((s) => s.entry);
-  const index = store((s) => s.index);
   const progress = store((s) => s.progress);
   const setReviewing = store((s) => s.setReviewing);
   const day = today();
+  // Only this page's own cards: the ones the review here will really ask. Cards of other
+  // entries are counted on the home page, and offered when a review session ends.
   const here = entryCards(entry, progress, molecule).filter((c) => c.due <= day).length;
-  const others = entriesDue(index, progress, day).filter((d) => d.entry.id !== entry.id);
-  const total = others.reduce((n, d) => n + d.n, here);
-  if (!total) return null;
-  const label = (
-    <>
-      <ResetIcon />
-      <span>{t("journal.due", { n: total })}</span>
-    </>
-  );
-  return here > 0 ? (
+  if (!here) return null;
+  return (
     <button className="review-due" data-action="review" onClick={() => setReviewing(true)}>
-      {label}
+      <ResetIcon />
+      <span>{t("journal.due", { n: here })}</span>
     </button>
-  ) : (
-    <a className="review-due" data-action="review" href={reviewHref(others[0].entry.id)}>
-      {label}
-    </a>
   );
 }
 

@@ -487,7 +487,9 @@ def why_lines(entry_id: str, why: dict | None) -> list[dict]:
 
 
 GENERIC_MEASURES = {"height", "width", "bounding_radius", "y_min", "y_max"}
-PART_KEYS = {"name", "note", "label", "short", "term"}
+# `review: false`: no "which part is lit up?" card for it (two parts that only differ by an
+# arbitrary number, such as the strands of a palindromic duplex, make a pointless question).
+PART_KEYS = {"name", "note", "label", "short", "term", "review"}
 # What a tour stop and its question may hold. A key outside these (a typo, or a field the app
 # doesn't know yet) stops the build instead of reaching the app's strict schema.
 STOP_KEYS = {"id", "view", "lod", "title", "text", "predict", "explain", "codon"}

@@ -55,6 +55,19 @@ tour:
       - Cada base tem um par; assim, uma fita determina a outra.
       - Para copiar o DNA, as fitas se separam e cada uma ganha uma nova parceira.
       - As bordas dos pares aparecem nos sulcos, onde proteínas as leem.
+    predict:
+      question: Ao longo de uma fita, as bases dizem A, T, G, C. Que bases ficam em frente a elas, na outra fita?
+      options:
+      - 'A, T, G, C: as mesmas'
+      - T, A, C, G
+      - U, A, C, G
+      - G, C, A, T
+      reveal: 'T, A, C, G. Cada base tem um único par: A pareia com T, e G com C. Assim, cada fita determina a outra, letra por letra, como mostra a faixa de pares de bases abaixo do modelo.'
+      feedback:
+      - 'Uma base nunca pareia com outra igual: em frente a um A há sempre um T, e em frente a um G, um C.'
+      - 'Sim: T em frente a A, A em frente a T, C em frente a G e G em frente a C.'
+      - O U fica no lugar do T no RNA. No DNA, o par do A é o T.
+      - G e C pareiam entre si, não com A nem com T.
 why:
   lead:
     text: 'O DNA guarda as instruções para construir e fazer funcionar o seu corpo, escritas com quatro letras químicas: A, T, G e C. Um conjunto completo tem cerca de 3 bilhões de letras, e quase todas as células do seu corpo carregam dois conjuntos, um de cada um dos pais.'

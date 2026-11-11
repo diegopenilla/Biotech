@@ -22,7 +22,18 @@ const baseColour = (palette: CodexIndex["palette"], letter: string) =>
  * at the model lights the pair. The store keeps the pair lit or picked where a gene's page
  * keeps its codon.
  */
-export function BaseTrack({ store, bases, molecule }: { store: CodexStore; bases: Bases; molecule: Molecule }) {
+export function BaseTrack({
+  store,
+  bases,
+  molecule,
+  waiting = false,
+}: {
+  store: CodexStore;
+  bases: Bases;
+  molecule: Molecule;
+  /** A question about the bases is still open: the band keeps its place but shows no letters yet. */
+  waiting?: boolean;
+}) {
   const cells = useMemo(() => pairs(bases), [bases]);
   const palette = store((s) => s.index.palette);
   const parts = store((s) => s.entry.parts);
@@ -81,6 +92,21 @@ export function BaseTrack({ store, bases, molecule }: { store: CodexStore; bases
   };
 
   const info = shown ? cells[shown - 1] : null;
+  if (waiting) {
+    return (
+      <section className="seq bases" data-waiting="" aria-label={t("bases.label")}>
+        <div className="seq-head">
+          <p className="seq-title">
+            <span className="seq-symbol">{t("bases.label")}</span>
+          </p>
+          <p className="seq-readout">
+            <span className="seq-hint">{t("bases.waiting")}</span>
+          </p>
+        </div>
+        <div className="seq-body base-waiting" aria-hidden />
+      </section>
+    );
+  }
   return (
     <section className="seq bases" aria-label={t("bases.label")} style={{ "--codon": `${PAIR_PX}px` } as React.CSSProperties}>
       <div className="seq-head">

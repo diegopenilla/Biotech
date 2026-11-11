@@ -29,6 +29,7 @@ PINNED_KEYS = {
     ("hemoglobin", "how-much-oxygen"): "0a461bacc85b",
     ("beta-globin-gene", "three-letters"): "b153afd9289b",
     ("beta-globin-gene", "one-letter"): "65f7919814b1",
+    ("dna", "one-turn"): "51c82005513c",
     ("myoglobin", "store-not-carrier"): "08d690a9834a",
     ("nucleosome", "what-holds-it"): "4577dac9c90f",
     ("rna-polymerase-ii", "reading-the-template"): "8748848161b2",
@@ -247,4 +248,4 @@ def test_lesson_fields_compile_and_leave_the_question_key_alone(sandbox):
     assert tour["one-turn"]["explain"]["key"] == i18n.h("explain\x1fWhy a rod?")
     item = next(e for e in compile_index()["entries"] if e["id"] == "dna")
     assert item["hook"] == "How is a gene stored?"
-    assert item["counts"]["checks"] == 2  # the question and the explain
+    assert item["counts"]["checks"] == 3  # the two questions and the explain

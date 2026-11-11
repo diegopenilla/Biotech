@@ -171,17 +171,22 @@ export function baseline(entry: Entry, stop: number, observing = false, phase: P
  * page and wherever the model's bases can be read (`hasBases`), except while a question whose
  * answer the reader shows is still unanswered: then it waits for the answer.
  */
-export function readerOpen(
+export function readerState(
   s: Pick<CodexState, "seqOpen" | "entry" | "phase" | "stop" | "observing" | "progress">,
   hasBases: boolean,
-): boolean {
-  if (s.seqOpen !== null) return s.seqOpen;
+): "open" | "waiting" | "closed" {
+  if (s.seqOpen !== null) return s.seqOpen ? "open" : "closed";
+  // A gene's own page is about the reader: it stays open there.
+  if (s.entry.gene?.reader) return "open";
+  if (!hasBases) return "closed";
   const stop = s.phase === "tour" ? s.entry.tour[s.stop] : undefined;
   const asks = stop?.predict?.observe?.codon !== undefined && !s.observing &&
     s.progress.answers[s.entry.id]?.[stop.id]?.key !== stop.predict.key;
-  // A gene's own page is about the reader: it stays open there.
-  return (s.entry.gene?.reader ?? false) || (hasBases && !asks);
+  // Waiting keeps the reader's place on the page (nothing moves when the answer opens it).
+  return asks ? "waiting" : "open";
 }
+
+export const readerOpen = (s: Parameters<typeof readerState>[0], hasBases: boolean) => readerState(s, hasBases) === "open";
 
 /** The codon a step lights in the gene reader: the stop's own, or its question's once answered. */
 export function baselineCodon(entry: Entry, stop: number, observing = false, phase: Phase = "tour"): number | null {
@@ -300,7 +305,8 @@ export function createCodexStore(
       set({ selected: part, pulse: { part, nonce: ++nonce } });
       if (get().reviewing || get().progress.discovered[entry.id]?.includes(part)) return;
       // A discovery also starts a field-journal card for that part (if it is one with a label).
-      const labelled = entry.parts.find((p) => p.id === part)?.label ?? false;
+      const found = entry.parts.find((p) => p.id === part);
+      const labelled = (found?.label ?? false) && found?.review !== false;
       commit((p) => {
         const found = p.discovered[entry.id] ?? [];
         if (found.includes(part)) return p;
@@ -380,6 +386,17 @@ export function createCodexStore(
     setAlt: (alt) => set({ alt }),
     };
   });
+  // Cards made before a part was taken out of the review (`review: false`) are let go, so they
+  // are neither counted as due nor asked.
+  const retired = entry.parts.filter((p) => p.review === false).map((p) => partCard(entry.id, p.id));
+  if (retired.some((id) => store.getState().progress.cards[id])) {
+    store.setState({
+      progress: commitProgress(persist, store.getState().progress, (p) => ({
+        ...p,
+        cards: Object.fromEntries(Object.entries(p.cards).filter(([id]) => !retired.includes(id))),
+      })),
+    });
+  }
   // The page counts as visiting the stop it opens on, and becomes where the learner was last.
   // Opening on the lesson's Begin card keeps where the learner was in this entry, so it can offer to continue.
   store.setState({

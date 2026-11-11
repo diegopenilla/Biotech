@@ -3,7 +3,7 @@ import type { CodexIndex, Sequence } from "../content/schema";
 import { aminoSymbol, codons, residuesAt, STOP, toRna, type CodonInfo } from "../content/sequence";
 import { t, type MessageKey } from "../i18n";
 import { formatNumber } from "../i18n/format";
-import { readerOpen, type CodexStore } from "../state/codex";
+import { readerState, type CodexStore } from "../state/codex";
 import { BaseTrack } from "./BaseTrack";
 import { entryHref } from "../state/params";
 import type { Molecule } from "../useMolecule";
@@ -22,10 +22,10 @@ const aminoName = (letter: string) => (letter === STOP ? t("seq.stop") : t(`seq.
  */
 export function SequenceTrack({ store, molecule }: { store: CodexStore; molecule: Molecule }) {
   const hasBases = molecule.bases !== null;
-  const open = store((s) => readerOpen(s, hasBases));
-  if (!open) return null;
-  if (molecule.seq) return <Reader store={store} seq={molecule.seq} molecule={molecule} />;
-  return molecule.bases ? <BaseTrack store={store} bases={molecule.bases} molecule={molecule} /> : null;
+  const state = store((s) => readerState(s, hasBases));
+  if (state === "closed") return null;
+  if (molecule.bases) return <BaseTrack store={store} bases={molecule.bases} molecule={molecule} waiting={state === "waiting"} />;
+  return molecule.seq && state === "open" ? <Reader store={store} seq={molecule.seq} molecule={molecule} /> : null;
 }
 
 /**

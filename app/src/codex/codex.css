@@ -4825,3 +4825,15 @@ html[data-turn="prev"]::view-transition-old(atlas-right) {
 .base-more span:last-child {
   grid-row: 3;
 }
+
+/* Waiting for the page's question: the band keeps its height, hatched, with no letters. */
+.base-waiting {
+  height: 88px;
+  margin: 0 12px 4px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(119, 90, 61, 0.1) 6px 7px);
+}
+
+.bases[data-waiting] .seq-head {
+  min-height: 82px;
+}

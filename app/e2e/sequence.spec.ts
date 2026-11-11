@@ -376,13 +376,52 @@ test("DNA shows its bases: letter against letter below, coloured in the model", 
 
 test("the bases wait for the question that asks where they are", async ({ page }) => {
   await openView(page, "entry=dna&stop=1");
-  await expect(page.locator(".seq")).toHaveCount(0);
+  // The band keeps its place, with no letters yet, so nothing moves when the answer opens it.
+  const band = page.locator(".seq.bases");
+  await expect(band).toHaveAttribute("data-waiting", "");
+  await expect(band.locator(".base")).toHaveCount(0);
   await expect(page.locator(".dock [data-action='seq']")).toHaveAttribute("aria-pressed", "false");
+  const before = (await page.locator(".specimen-stage").boundingBox())!;
   await page.locator(".check.predict [data-option='1']").click();
   await page.locator(".confidence [data-conf='2']").click();
-  await expect(page.locator(".seq.bases")).toBeVisible();
+  await expect(band.locator(".base-pair")).toHaveCount(12);
   await expect(cell(page, 6)).toHaveAttribute("aria-pressed", "true");
+  expect((await page.locator(".specimen-stage").boundingBox())!.height).toBe(before.height);
   // The next step shows them from the start.
   await page.locator(".step-nav [data-action='next']").click();
   await expect(page.locator(".seq.bases")).toBeVisible();
+});
+
+test("in a narrow window, Next lands each step at the same place and the model does not move", async ({ page }) => {
+  await page.setViewportSize({ width: 750, height: 950 });
+  await openView(page, "entry=dna&stop=0");
+  const place = () =>
+    page.evaluate(() => {
+      const sheet = document.querySelector(".page-left")!.getBoundingClientRect();
+      return {
+        stage: Math.round(document.querySelector(".specimen-stage")!.getBoundingClientRect().height),
+        bar: Math.round(document.querySelector(".step-bar")!.getBoundingClientRect().top - sheet.top),
+      };
+    });
+  const seen = [];
+  for (let i = 0; i < 2; i++) {
+    await page.locator(".page-left").evaluate((el) => (el.scrollTop = el.scrollHeight)); // down at the Next button
+    await page.locator(".step-nav [data-action='next']").click();
+    await expect(page.locator(".lesson h2, .lesson h3").first()).toBeInViewport();
+    seen.push(await place());
+  }
+  expect(seen[1]).toEqual(seen[0]);
+  expect(seen[0].bar).toBeGreaterThanOrEqual(24); // the step bar clear of the sheet's handle
+});
+
+test("the DNA review asks about base pairing, never which strand is which", async ({ page }) => {
+  await page.addInitScript(() => {
+    // Cards from before the strands were taken out of the review.
+    localStorage.setItem("codex:v2", JSON.stringify({ v: 2, cards: { "part:dna:strand-1": { box: 0, due: 0 }, "part:dna:strand-2": { box: 0, due: 0 } }, discovered: { dna: ["strand-1", "strand-2"] } }));
+  });
+  await openView(page, "entry=dna&stop=0", [], true);
+  await expect(page.locator(".review-due")).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("codex:v2")!).cards))).toEqual([]);
+  await page.locator(".part").first().click(); // finding a strand starts no card
+  expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("codex:v2")!).cards))).toEqual([]);
 });

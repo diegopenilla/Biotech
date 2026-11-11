@@ -148,6 +148,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
             "note": t.get("note"),
             "label": t.get("label", True),
             "color": colors[roles[0]] if roles else None,
+            **({"review": False} if t.get("review") is False else {}),
         })
 
     used_facts = {s["fact"] for s in text.get("stats", []) if "fact" in s}
