@@ -114,6 +114,10 @@ export function BaseTrack({ store, bases, molecule }: { store: CodexStore; bases
             hoverCodon(null);
           }}
         >
+          <span className="base-more" title={t("bases.more")} aria-hidden>
+            <span>(…)</span>
+            <span>(…)</span>
+          </span>
           <ol
             className="seq-track"
             ref={track}
@@ -158,6 +162,11 @@ export function BaseTrack({ store, bases, molecule }: { store: CodexStore; bases
               </li>
             ))}
           </ol>
+          <span className="base-more" title={t("bases.more")} aria-hidden>
+            <span>(…)</span>
+            <span>(…)</span>
+          </span>
+          <span className="sr">{t("bases.more")}</span>
         </div>
       </div>
     </section>

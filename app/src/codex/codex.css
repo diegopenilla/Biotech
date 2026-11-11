@@ -4802,3 +4802,26 @@ html[data-turn="prev"]::view-transition-old(atlas-right) {
   border-radius: 1px;
   background: repeating-linear-gradient(to bottom, var(--ink-2) 0 2px, transparent 2px 4px);
 }
+
+/* Both ends of the band trail off: the model is a short piece of a molecule that runs on. */
+.bases .seq-scroll {
+  display: flex;
+  align-items: flex-start;
+}
+
+.base-more {
+  display: grid;
+  grid-template-rows: 26px 16px 26px;
+  flex: none;
+  align-items: center;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  color: var(--sepia);
+  cursor: help;
+}
+
+.base-more span:last-child {
+  grid-row: 3;
+}
