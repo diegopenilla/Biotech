@@ -8,7 +8,7 @@ why:
     long-gene:
       text: O gene se espalha por cerca de 250.000 letras do cromossomo 7, mas seus 27 pedaços codificantes são uma parte pequena disso. Quase todo o resto fica entre os pedaços e é cortado da mensagem.
     three-letters:
-      text: Três letras formam um códon, então perder três deixa todos os códons seguintes no passo. A cadeia fica inteira, mas com um aminoácido a menos, a fenilalanina 508, e já não se dobra nem funciona como deveria.
+      text: Três letras formam um códon, então perder três deixa todos os códons seguintes no lugar. A cadeia fica inteira, mas com um aminoácido a menos, a fenilalanina 508, e já não se dobra nem funciona como deveria.
     medicines:
       text: Três remédios tomados juntos se ligam ao canal defeituoso e consertam o encaixe dos seus domínios. O modelo da forma F508del nesta página mostra os três.
 wonder:
@@ -18,7 +18,7 @@ hook:
   text: Percorra um gene humano longo até o ponto onde começa a maioria dos casos de fibrose cística.
 recap:
 - 'Os genes podem ser longos: este tem mais de mil códons, em 27 pedaços codificantes.'
-- Três letras perdidas tiram um aminoácido, a {phe508|fenilalanina 508}, e deixam todos os códons seguintes no passo.
+- Três letras perdidas tiram um aminoácido, a {phe508|fenilalanina 508}, e deixam todos os códons seguintes no lugar.
 - Um aminoácido a menos basta para estragar o dobramento do canal; três {medicines} juntos o mantêm em forma.
 variants:
   usual:
@@ -74,7 +74,7 @@ tour:
     text: 'Percorra o leitor: este gene tem cerca de dez vezes mais códons que o gene de uma cadeia da hemoglobina. As barras sobre as letras são seus 27 pedaços codificantes. Na cadeia dobrada, formam-se dois domínios que atravessam a membrana, o {tmd1} e o {tmd2}, e dois dentro da célula, o {nbd1} e o {nbd2}. Os códons hachurados são trechos que este modelo não mostra.'
   three-letters:
     title: Três letras
-    text: 'O códon 508 diz TTT, fenilalanina: a {phe508}, no {nbd1}. Mude acima para o alelo F508del. Três letras sumiram: a última do códon 507 e as duas primeiras do 508. O que sobra dos dois códons diz ATT, ainda isoleucina, e a fenilalanina simplesmente falta. As letras depois dela são lidas de três em três, como antes.'
+    text: 'O códon 508 diz TTT, fenilalanina: {phe508}, no {nbd1}. Mude acima para o alelo F508del. Três letras sumiram: a última do códon 507 e as duas primeiras do 508. O que sobra dos dois códons diz ATT, ainda isoleucina, e a fenilalanina simplesmente falta. As letras depois dela são lidas de três em três, como antes.'
     predict:
       question: Três letras se perdem no meio deste gene. O que acontece com a proteína depois desse ponto?
       options:
@@ -82,7 +82,7 @@ tour:
       - Ela é escrita como antes, com um aminoácido a menos
       - Ela para na lacuna
       - Não muda nada
-      reveal: 'O resto é escrito como antes, com um aminoácido a menos. Um códon são três letras, então perder três mantém todos os códons seguintes no passo: neste alelo, o códon 507 diz ATT e o seguinte é o códon 509 do gene habitual. Mas, sem a fenilalanina 508, a cadeia não se dobra nem funciona como deveria.'
+      reveal: 'O resto é escrito como antes, com um aminoácido a menos. Um códon são três letras, então perder três mantém todos os códons seguintes no lugar: neste alelo, o códon 507 diz ATT e o seguinte é o códon 509 do gene habitual. Mas, sem a fenilalanina 508, a cadeia não se dobra nem funciona como deveria.'
       feedback:
       - Isso acontece quando se perdem uma ou duas letras. Três letras equivalem a um códon inteiro, então os códons depois da lacuna continuam no lugar.
       - 'Sim: todos os códons seguintes são lidos como antes, e a cadeia fica com uma fenilalanina a menos.'
@@ -97,4 +97,4 @@ tour:
       points:
       - A mensagem é lida em códons de três letras.
       - Perder uma ou duas letras desloca todos os códons seguintes.
-      - Perder três tira um aminoácido e deixa o resto no passo.
+      - Perder três tira um aminoácido e deixa o resto no lugar.
