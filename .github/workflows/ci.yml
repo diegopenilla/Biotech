@@ -4,8 +4,11 @@ name: CI and deploy
 # static-assets Worker in app/wrangler.jsonc: main goes to production, every pull request to its own
 # preview URL (pr-<number>-biotech.<account>.workers.dev). Nothing is published unless the tests pass.
 #
-# Pull requests run the quick browser checks (npm run test:e2e:quick, about 10 minutes); main runs
-# the whole suite (about 50 minutes) before it goes live.
+# Pull requests run the quick browser checks (npm run test:e2e:quick, about 10 minutes). Main runs
+# what its changes can break before it goes live: the whole suite (about 75 minutes, most of it 3D
+# screenshots of every entry and a walk through every language) unless only translations, facts or
+# docs changed since the last main commit that passed (app/scripts/e2e-scope.ts decides, and
+# defaults to the whole suite whenever it is unsure). A nightly run of the whole suite is the net.
 #
 # One-time setup: the Worker "biotech" exists; add the repository secrets CLOUDFLARE_API_TOKEN
 # (dashboard → My Profile → API Tokens → template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
@@ -16,8 +19,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"  # the whole suite every night: tests nothing is published from, so any bug a rule let by shows up here
 
 permissions:
+  actions: read  # e2e-scope.ts asks which main commit last passed
   contents: read
   deployments: write
   pull-requests: write
@@ -66,14 +72,28 @@ jobs:
         run: npm ci
       - name: Typecheck + build
         run: npm run build
+      - name: Which browser tests these changes need (main)
+        id: scope
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/e2e-scope.ts
       - name: Install Chromium
+        if: github.event_name == 'pull_request' || steps.scope.outputs.mode != 'none'
         run: npx playwright install --with-deps chromium
       - name: Playwright, quick checks (pull requests)
         if: github.event_name == 'pull_request'
         run: npm run test:e2e:quick
-      - name: Playwright, every test (main; WebGL on SwiftShader; privacy checks run on the production build)
-        if: github.event_name != 'pull_request'
+      - name: "Playwright, every test (main, WebGL on SwiftShader; privacy checks run on the production build)"
+        # Fail-safe: anything but a clear "some" or "none" (an empty result too) is the whole suite.
+        if: github.event_name != 'pull_request' && steps.scope.outputs.mode != 'some' && steps.scope.outputs.mode != 'none'
         run: npm run test:e2e
+      - name: "Playwright, what changed words can break (main, when only translations, facts or docs changed)"
+        if: github.event_name != 'pull_request' && steps.scope.outputs.mode == 'some'
+        env:
+          SPECS: ${{ steps.scope.outputs.specs }}
+          SKIP: ${{ steps.scope.outputs.skip }}
+        run: npx playwright test $SPECS --grep-invert "$SKIP"
       - name: Keep the tested build for the deploy
         uses: actions/upload-artifact@v4
         with:
@@ -92,6 +112,7 @@ jobs:
   deploy:
     name: Deploy (Cloudflare)
     needs: [pipeline, app]
+    if: github.event_name != 'schedule'  # the nightly run only tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
