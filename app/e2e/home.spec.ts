@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { APP, codexIndex, entryJson } from "./helpers";
+import { APP, codexIndex, entryJson, entryOf } from "./helpers";
 
 /**
  * The home page at the bare address: what the atlas is, a way in, the review cards due, and
@@ -54,7 +54,7 @@ test("the bare address is the home page: every ready specimen, each a link to it
   // In reading order, so the keyboard goes through them as the contents do.
   expect(await specs.evaluateAll((els) => els.map((el) => el.getAttribute("data-entry")))).toEqual(ready.map((e) => e.id));
   for (const e of ready.slice(0, 3)) {
-    await expect(page.locator(`.cab-spec[data-entry='${e.id}']`)).toHaveAttribute("href", `?persist=0&entry=${e.id}`);
+    await expect(page.locator(`.cab-spec[data-entry='${e.id}']`)).toHaveAttribute("href", `/${e.id}?persist=0`);
   }
   // The way in starts at the first page with a lesson's opening question when nothing has been read yet.
   const first = ready.find((e) => e.hook) ?? ready[0];
@@ -115,14 +115,14 @@ test("on a touch screen the first tap names a specimen and the second opens it",
   await spec(a).tap();
   await expect(spec(a)).toHaveClass(/named/);
   await expect(spec(a).locator(".cab-tag")).toHaveCSS("opacity", "1");
-  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  expect(entryOf(page.url())).toBeNull();
   // Another specimen takes the name over.
   await spec(b).tap();
   await expect(spec(b)).toHaveClass(/named/);
   await expect(spec(a)).not.toHaveClass(/named/);
-  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  expect(entryOf(page.url())).toBeNull();
   await spec(b).tap();
-  await page.waitForURL((url) => url.searchParams.get("entry") === b.id);
+  await page.waitForURL((url) => entryOf(url) === b.id);
   await context.close();
 });
 
@@ -143,7 +143,7 @@ test("cards due for review are on the home page, a link to the review", async ({
   await openHome(page, "");
   const review = page.locator(".home-review");
   await expect(review).toHaveText("2 cards to review");
-  await expect(review).toHaveAttribute("href", `?entry=${a.id}&review=1`);
+  await expect(review).toHaveAttribute("href", `/${a.id}?review=1`);
   await review.click();
   await page.waitForURL((url) => url.searchParams.get("review") === "1");
   await expect(page.locator(".review")).toBeVisible();
@@ -172,7 +172,7 @@ test("the cabinet remembers what was opened: a mark once opened, the recap's sea
 
   // Opening a page marks its specimen; nothing but the one progress record is stored.
   await spec(opened).click();
-  await page.waitForURL((url) => url.searchParams.get("entry") === opened.id);
+  await page.waitForURL((url) => entryOf(url) === opened.id);
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await page.locator(".topbar .wordmark").click();
   await expect(page.locator(".home")).toBeVisible();
@@ -190,7 +190,7 @@ test("a specimen opens its page in place; the wordmark and back turn home, forwa
   const target = readingOrder()[1];
 
   await page.locator(`.cab-spec[data-entry='${target.id}']`).click();
-  await page.waitForURL((url) => url.searchParams.get("entry") === target.id);
+  await page.waitForURL((url) => entryOf(url) === target.id);
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await expect(page.locator(".ledger h1, .page-left h1").first()).toHaveText(target.title);
   expect(await sameDocument(page)).toBe(true);
@@ -201,7 +201,7 @@ test("a specimen opens its page in place; the wordmark and back turn home, forwa
 
   await page.locator(".topbar .wordmark").click();
   await expect(page.locator(".home")).toBeVisible();
-  expect(new URL(page.url()).searchParams.get("entry")).toBeNull();
+  expect(entryOf(page.url())).toBeNull();
   await expect(page).toHaveTitle(en["home.title"]);
   expect(await sameDocument(page)).toBe(true);
   await expect(page.locator(".home h1")).toBeFocused();

@@ -2,9 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import ts from "typescript";
-import {
-  APP, boxesOverlap, codexIndex, expectTidyLabels, labelGeometry, openView, sourceFiles, storeState, waitForLabels,
-} from "./helpers";
+import { APP, boxesOverlap, codexIndex, expectTidyLabels, labelGeometry, langOf, openView, sourceFiles, storeState, waitForLabels } from "./helpers";
 
 /**
  * Every word on the page is translatable, and longer languages still fit.
@@ -263,7 +261,7 @@ test("the language control switches language and keeps the entry and the view", 
   await expect(panel.locator(".lang-list a[aria-current]")).toHaveAttribute("data-lang", "en");
   await panel.locator(".lang-list a[data-lang='fr']").click();
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
-  expect(new URL(page.url()).searchParams.get("lang")).toBe("fr");
+  expect(langOf(page.url())).toBe("fr");
   expect(new URL(page.url()).searchParams.get("persist")).toBe("0");
   await expect(page.locator("h1")).toHaveText("Ribosome");
   await expect(page.locator(".parts h3")).toContainText("Parties");
@@ -272,10 +270,10 @@ test("the language control switches language and keeps the entry and the view", 
   await expect(button).toHaveAccessibleName("Langue : Français");
   // Entry links carry the language: the contents, and previous / next.
   await page.locator(".contents-open").click();
-  expect(new URL(await page.locator(".entry-card[data-entry='atp-synthase']").getAttribute("href") ?? "", page.url()).searchParams.get("lang")).toBe("fr");
+  expect(langOf(new URL(await page.locator(".entry-card[data-entry='atp-synthase']").getAttribute("href") ?? "", page.url()))).toBe("fr");
   await page.keyboard.press("Escape");
   for (const link of await page.locator(".pager-link[href]").all()) {
-    expect(new URL((await link.getAttribute("href"))!, page.url()).searchParams.get("lang")).toBe("fr");
+    expect(langOf(new URL((await link.getAttribute("href"))!, page.url()))).toBe("fr");
   }
 });
 

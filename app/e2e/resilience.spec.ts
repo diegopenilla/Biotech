@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openView } from "./helpers";
+import { entryOf, openView } from "./helpers";
 
 /**
  * When the network is slow or something fails, the page never goes blank: the ledger stays, the
@@ -127,7 +127,7 @@ test("without WebGL the page shows the ink drawings, with the ledger, the lesson
   const next = page.locator(".pager-link[data-action='next'][href]");
   const id = await next.getAttribute("data-entry");
   await next.click();
-  await page.waitForURL((url) => url.searchParams.get("entry") === id);
+  await page.waitForURL((url) => entryOf(url) === id);
   await expect(page.locator(".ink-only .ink-plate img")).toBeVisible();
   expect(errors).toEqual([]);
 });

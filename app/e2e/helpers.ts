@@ -25,6 +25,20 @@ export const entryJson = (id: string, lang = "en") => json(`codex/${lang}/${id}.
 export const availableEntries = (): string[] =>
   codexIndex().entries.filter((e: { status: string }) => e.status === "available").map((e: { id: string }) => e.id);
 
+/**
+ * The entry and the language an address names, as the app reads it (src/state/params.ts): /<entry> and
+ * /<lang>/<entry>, or the older ?entry=<id>&lang=<lang>.
+ */
+function addressOf(address: URL | string): { entry: string | null; lang: string | null } {
+  const url = typeof address === "string" ? new URL(address) : address;
+  const parts = url.pathname.split("/").filter(Boolean);
+  const langs: string[] = codexIndex().locales.map((l: { id: string }) => l.id);
+  const lang = langs.includes(parts[0]) ? parts.shift()! : null;
+  return { entry: url.searchParams.get("entry") ?? (parts.length === 1 ? parts[0] : null), lang: url.searchParams.get("lang") ?? lang };
+}
+export const entryOf = (address: URL | string) => addressOf(address).entry;
+export const langOf = (address: URL | string) => addressOf(address).lang;
+
 export function readPack(packDir: string, file = "l0.spk"): SpherePack {
   const buf = readFileSync(resolve(APP, "public/packs", packDir, file));
   return decodeSpherePack(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));

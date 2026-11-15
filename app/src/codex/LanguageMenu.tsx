@@ -2,13 +2,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CodexIndex } from "../content/schema";
 import { currentLang, t } from "../i18n";
 import type { CodexStore } from "../state/codex";
+import { pageHref, readParams } from "../state/params";
 import { CaretIcon, CheckIcon, GlobeIcon } from "./icons";
 
 /** This page in another language: same entry, same flags, same view (the hash). */
 export function languageHref(lang: string, search = window.location.search, hash = window.location.hash): string {
-  const q = new URLSearchParams(search);
-  q.set("lang", lang);
-  return `?${q.toString()}${hash}`;
+  return `${pageHref(readParams(search).entry, new URLSearchParams(search), lang)}${hash}`;
 }
 
 const code = (id: string) => id.split("-")[0].toUpperCase();

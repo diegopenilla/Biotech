@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { entryJson, openView, storeState } from "./helpers";
+import { entryJson, entryOf, openView, storeState } from "./helpers";
 
 /**
  * The gene reader: the coding DNA behind a chain of the model, one codon per column under the
@@ -230,7 +230,7 @@ test("a gene and what it builds link to each other, and the page turns in place"
   await expect(builds.first()).toHaveAttribute("data-entry", "hemoglobin");
   await builds.first().click();
   await expect(page.locator("h1")).toHaveText(entryJson("hemoglobin").title);
-  expect(new URL(page.url()).searchParams.get("entry")).toBe("hemoglobin");
+  expect(entryOf(page.url())).toBe("hemoglobin");
   // A protein's page keeps the reader closed until asked, and points back to the gene.
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await expect(page.locator(".seq")).toHaveCount(0);
