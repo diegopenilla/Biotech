@@ -13,7 +13,7 @@ import { currentLang, initI18n, t } from "./i18n";
 import { negotiate } from "./i18n/negotiate";
 import { createCodexStore, type CodexStore, type Look } from "./state/codex";
 import { setCanonical } from "./state/head";
-import { entryHref, homeHref, params, readParams, type Params } from "./state/params";
+import { entryHref, homeHref, pageHref, params, readParams, type Params } from "./state/params";
 import { readProgress } from "./state/progress";
 import { parseHash, syncHash, type HashState } from "./state/urlHash";
 import { preloadMolecule } from "./useMolecule";
@@ -58,6 +58,16 @@ const openable = (index: CodexIndex) =>
   index.entries.filter((e) => params.draft || e.status === "available").map((e) => e.id);
 
 /**
+ * Spell the address bar as the page's own address (/<entry>, /<lang>/<entry>), keeping the flags and the hash: an
+ * older ?entry=<id>&lang=<lang> link, a link whose hash names the entry, and a page shown in the browser's language
+ * rather than the one its path names all end up at the address the site lists for that page.
+ */
+function settleAddress(entry: string | null) {
+  const want = pageHref(entry, new URLSearchParams(location.search));
+  if (want !== location.pathname + location.search) history.replaceState(history.state, "", want + location.hash);
+}
+
+/**
  * Boot: read the codex index, pick the entry (query > hash), restore the shared view from
  * the hash, and render its page; with no entry asked for, the home page. Nothing here knows
  * which molecule it is showing: every entry is data under public/codex and public/packs.
@@ -81,6 +91,7 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   if (!found && params.ui && !params.review) {
     document.title = t("home.title");
     setCanonical(null);
+    settleAddress(null);
     return { index };
   }
   // The review with no entry asked for starts at the first entry with cards due.
@@ -88,6 +99,7 @@ async function boot(): Promise<{ store?: CodexStore; index?: CodexIndex }> {
   const entry = await loadEntry(found ?? due ?? available[0], lang);
   document.title = t("app.title", { title: entry.title });
   setCanonical(entry.id);
+  if (found) settleAddress(found);
   return { index, store: openStore(index, entry, hash, params) };
 }
 
@@ -183,11 +195,12 @@ function useEntryTurns(index: CodexIndex | undefined, store: CodexStore | undefi
       const a = target instanceof Element ? target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
       const url = new URL(a.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname) return null;
-      const id = url.searchParams.get("entry");
-      const href = url.pathname + url.search + url.hash;
-      if (!id) return url.search === new URL(homeHref(), location.href).search ? { id: null, href } : null;
-      if (url.search !== entryHref(id) || !openable(index).includes(id)) return null;
+      if (url.origin !== location.origin) return null;
+      const id = readParams(url.search, url.pathname).entry;
+      const page = url.pathname + url.search;
+      const href = page + url.hash;
+      if (!id) return page === homeHref() ? { id: null, href } : null;
+      if (page !== entryHref(id) || !openable(index).includes(id)) return null;
       return { id, href };
     };
     const onClick = (e: MouseEvent) => {

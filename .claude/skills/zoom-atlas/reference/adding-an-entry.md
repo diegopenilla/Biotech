@@ -128,4 +128,5 @@ cd ../app && npm run build && npm run test:e2e
   - colours distinguishable;
   - the phone layout.
 - Add the entry to the pseudo-locale sweep list in `e2e/i18n.spec.ts`.
+- `npm run icons` draws the entry's share card (`app/public/og/<id>.png`) and redraws the home card with the new specimen on its shelf; commit both. The entry's own page (`/<id>`, `/<lang>/<id>`) and its sitemap lines come from the build with nothing to do, but its id must not be a name the site already uses (the build says so).
 - `UPDATE_DOCS=1 npm run test:e2e` refreshes `docs/codex/` when you want new README pictures.

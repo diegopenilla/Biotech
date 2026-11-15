@@ -5,9 +5,14 @@
 //   /404.html, /<lang>/404.html                the page for an address that has none, with the atlas's contents;
 //                                              Cloudflare serves the nearest one with status 404 (wrangler.jsonc
 //                                              not_found_handling), and so does `vite preview` (sitePlugin below)
-//   /sitemap.xml                               the home page and every ready entry, as the app addresses them
-//                                              (?entry=<id>&lang=<lang>), with their language alternates, and the
-//                                              privacy and licence pages. The Impressum is noindex and left out.
+//   /<entry>, /<lang>/<entry>                  every ready entry's page: the app's own index.html with that page's
+//   /, /<lang>/                                head (title, description, canonical, alternates, share card, JSON-LD)
+//                                              and its words as plain HTML under the opening screen, so a search
+//                                              engine, a link preview and a browser without script all get the page
+//                                              (appPages below; written after the build, from dist/index.html).
+//                                              The home pages carry the contents: a link to every ready entry.
+//   /sitemap.xml                               those pages with their language alternates, and the privacy and
+//                                              licence pages. The Impressum is noindex and left out.
 //   /robots.txt                                points at the sitemap
 //   /licenses.txt                              every copyright notice and licence text the build ships, and the list
 //                                              of PDB structures
@@ -16,10 +21,11 @@
 // public/codex/pt-BR/, hreflang="pt-BR"), so one spelling serves the URL, the files and the alternates. English, the
 // source language, has no prefix, as the bare address is English.
 //
-// The pages are plain HTML with an inline stylesheet and no script at all (the CSP allows script-src 'self' only).
+// The static pages are plain HTML with an inline stylesheet and no script at all (the CSP allows script-src 'self'
+// only); the app's pages add nothing executable either (JSON-LD is a data block, which no browser runs).
 // Vite builds them (sitePlugin in vite.config.ts) and serves them in dev; scripts/check-site.mjs checks dist/.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { parse } from "yaml";
 import { IMPRESSUM, OPERATOR, WORDS } from "./words.mjs";
 
@@ -44,14 +50,15 @@ export function siteLocales() {
 }
 
 export const pagePath = (lang, page, source) => (lang === source ? `/${page}` : `/${lang}/${page}`);
-/** The app's address for the home page or an entry, in a language (the source language needs no ?lang). */
-export function appPath(lang, entry, source) {
-  const q = new URLSearchParams();
-  if (entry) q.set("entry", entry);
-  if (lang !== source) q.set("lang", lang);
-  const s = q.toString();
-  return s ? `/?${s}` : "/";
-}
+/**
+ * The app's address for the home page or an entry, in a language (the source language has no prefix), as the app
+ * spells it too (src/state/params.ts pageHref). An older link, /?entry=<id>&lang=<lang>, still opens the same page.
+ */
+export const appPath = (lang, entry, source) => `/${lang === source ? "" : `${lang}/`}${entry ?? ""}`;
+/** The file that answers an app address: /es/ is es/index.html, /es/<entry> is es/<entry>.html. */
+export const appFile = (lang, entry, source) => `${appPath(lang, entry ?? "index", source).slice(1)}.html`;
+/** Names an entry cannot take, because the address /<name> already means something else. */
+const RESERVED = new Set([...PAGES, NOT_FOUND, "index", "assets", "codex", "packs", "og", "xr-profiles"]);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -297,8 +304,8 @@ function proseBody(w, lang, source, vars, extra = "") {
   ].join("\n");
 }
 
-/** The 404 page: what happened, the way into the atlas, and every ready entry by unit, in reading order. */
-function notFoundBody(w, cat, index, lang, source) {
+/** Every ready entry by unit, in reading order, each a link to its page. */
+function contents(cat, index, lang, source) {
   const list = (heading, entries) => {
     const items = entries.map((e) => {
       const no = cat["entry.number"].replace("{number}", String(e.number).padStart(3, "0"));
@@ -320,6 +327,12 @@ function notFoundBody(w, cat, index, lang, source) {
   const placed = new Set(index.chapters.flatMap((c) => c.entries));
   const rest = index.entries.filter((e) => e.status === "available" && !placed.has(e.id)).sort((a, b) => a.number - b.number);
   if (rest.length) units.push(list(cat["contents.more"], rest));
+  return units;
+}
+
+/** The 404 page: what happened, the way into the atlas, and every ready entry by unit, in reading order. */
+function notFoundBody(w, cat, index, lang, source) {
+  const units = contents(cat, index, lang, source);
   return [
     `<h1>${esc(w.title)}</h1>`,
     `<p class="intro">${esc(w.intro)}</p>`,
@@ -342,6 +355,237 @@ function impressumBody(w) {
     who,
     w.binding ? `<p class="muted">${esc(w.binding)}</p>` : "",
   ].join("\n");
+}
+
+/* ───────────── The app's pages ───────────── */
+
+/** Page text with live words: `{part-id}` is the part's name, `{part-id|words}` the words given (src/codex/LiveText.tsx). */
+const plain = (text, parts) =>
+  text.replace(/\{([a-z0-9-]+)(?:\|([^}]*))?\}/g, (_, id, words) => words ?? parts.find((p) => p.id === id)?.name ?? id);
+
+const clip = (text, max) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max >> 1)).replace(/[\s,;:.·–-]+$/, "")}…`;
+};
+
+const sourceKey = (s) => s.doi?.toLowerCase() ?? (s.pmid ? `pmid:${s.pmid}` : (s.url ?? s.citation));
+const sourceLink = (s) => (s.doi ? `https://doi.org/${s.doi}` : s.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/` : s.url);
+
+/**
+ * An entry's sources as the page numbers them (src/codex/sources.ts): the structure first, then each paper once, in
+ * the order the page cites them (the why block, the wonder line, the measurements), then any other fact's.
+ */
+function entrySources(entry, cat) {
+  const out = [];
+  const seen = new Set();
+  const pack = entry.variants.find((v) => v.id === entry.default_variant) ?? entry.variants[0];
+  const meta = pack && existsSync(join(APP, "public", pack.pack, "meta.json")) ? JSON.parse(read(`public/${pack.pack}meta.json`)).source : null;
+  if (meta?.pdb_id) {
+    const words = [cat["sources.pdb"].replace("{id}", meta.pdb_id), meta.citation_title ?? meta.title, meta.journal, meta.year].filter(Boolean);
+    out.push({ text: words.join(" · "), href: meta.url });
+  }
+  const cited = [
+    ...(entry.why ? [entry.why.lead.facts, ...entry.why.points.map((p) => p.facts)].flat() : []),
+    ...(entry.wonder ? [entry.wonder.fact] : []),
+    ...entry.stats.map((s) => s.fact).filter(Boolean),
+  ];
+  for (const id of [...cited, ...Object.keys(entry.facts)]) {
+    const f = entry.facts[id];
+    if (!f) continue;
+    for (const s of f.source ? [f.source] : Object.values(f.by_organism ?? {}).map((o) => o.source)) {
+      if (!s || seen.has(sourceKey(s))) continue;
+      seen.add(sourceKey(s));
+      out.push({ text: s.citation, href: sourceLink(s), doi: s.doi });
+    }
+  }
+  return out;
+}
+
+/** An entry's page as plain HTML: what it is for, the lesson's steps, its parts, where to go next, its sources. */
+function entryBody(entry, row, cat, lang, source) {
+  const say = (text) => esc(plain(text, entry.parts));
+  const no = cat["entry.number"].replace("{number}", String(entry.number).padStart(3, "0"));
+  const types = entry.types.map((t) => t.label).join(" · ");
+  const ready = [entry.gene?.page, ...entry.related].filter((r) => r?.status === "available" && r.id !== entry.id);
+  const sources = entrySources(entry, cat);
+  const section = (heading, html) => (html ? `<h2>${esc(heading)}</h2>\n${html}` : "");
+  return [
+    `<p class="pre-no">${esc([no, types].filter(Boolean).join(" · "))}</p>`,
+    `<h1>${esc(entry.title)}</h1>`,
+    `<p class="pre-sub">${esc(entry.subtitle)}</p>`,
+    row.thumbnail ? `<img class="pre-ink" src="/${esc(row.thumbnail)}" alt="" width="280" height="220">` : "",
+    entry.hook ? section(cat["lesson.hook"], `<p>${say(entry.hook.question)}</p>${entry.hook.text ? `\n<p>${say(entry.hook.text)}</p>` : ""}`) : "",
+    entry.why
+      ? section(cat["why.label"], `<p>${say(entry.why.lead.text)}</p>\n<ul>\n${entry.why.points.map((p) => `<li>${say(p.text)}</li>`).join("\n")}\n</ul>`)
+      : "",
+    entry.wonder ? `<p>${say(entry.wonder.text)}</p>` : "",
+    entry.habitat ? `<p><b>${esc(cat["entry.habitat"])}:</b> ${esc(entry.habitat)}</p>` : "",
+    ...entry.tour.map((stop) => `<h2>${say(stop.title)}</h2>\n<p>${say(stop.text)}</p>`),
+    section(
+      cat["parts.label"],
+      entry.parts.length ? `<ul>\n${entry.parts.map((p) => `<li><b>${esc(p.name)}</b>${p.note ? `: ${esc(p.note)}` : ""}</li>`).join("\n")}\n</ul>` : "",
+    ),
+    entry.recap?.length ? section(cat["recap.title"], `<ul>\n${entry.recap.map((r) => `<li>${say(r)}</li>`).join("\n")}\n</ul>`) : "",
+    section(
+      cat["sources.related"],
+      ready.length ? `<ul>\n${ready.map((r) => `<li><a href="${esc(appPath(lang, r.id, source))}">${esc(r.title)}</a></li>`).join("\n")}\n</ul>` : "",
+    ),
+    section(
+      cat["sources.list"],
+      `<ol>\n${sources.map((s) => `<li>${esc(s.text)}${s.href ? ` <a href="${esc(s.href)}" rel="noopener noreferrer">${esc(s.doi ?? new URL(s.href).host)}</a>` : ""}</li>`).join("\n")}\n</ol>`,
+    ),
+    `<p><a href="${appPath(lang, null, source)}">${esc(cat["contents.title"])}</a></p>`,
+  ].filter(Boolean).join("\n");
+}
+
+/** What a search engine may say about an entry: a lesson, free, in this language, what it aligns to and cites. */
+function entryData(entry, row, index, lang, url, image, description, cat) {
+  const alignments = Object.entries(row.curriculum ?? {}).flatMap(([framework, groups]) => {
+    const cur = index.curricula.find((c) => c.id === framework);
+    return groups.map((g) => ({
+      "@type": "AlignmentObject",
+      alignmentType: "educationalSubject",
+      educationalFramework: cur?.name ?? framework,
+      targetName: cur?.groups.find((x) => x.id === g)?.title ?? g,
+    }));
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: entry.title,
+    description,
+    url,
+    image,
+    inLanguage: lang,
+    isAccessibleForFree: true,
+    learningResourceType: "lesson",
+    ...(entry.minutes ? { timeRequired: `PT${entry.minutes}M` } : {}),
+    ...(alignments.length ? { educationalAlignment: alignments } : {}),
+    citation: entrySources(entry, cat).map((s) => s.href).filter(Boolean),
+    publisher: { "@type": "Organization", name: cat["app.name"], url: `${SITE}/` },
+  };
+}
+
+const PRE_STYLE = `.pre{max-width:44rem;margin:0 auto;padding:28px 20px 56px;font:400 17px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pre h1{font:600 clamp(32px,6vw,44px)/1.1 "EB Garamond",Garamond,"Times New Roman",serif;margin:4px 0 10px}
+.pre h2{font:600 23px/1.25 "EB Garamond",Garamond,"Times New Roman",serif;margin:30px 0 8px}
+.pre h3{font:600 19px/1.3 "EB Garamond",Garamond,"Times New Roman",serif;margin:22px 0 6px}
+.pre p{margin:0 0 12px}
+.pre a{color:#a0412d;text-underline-offset:2px}
+.pre-no,.pre-langs{font-size:14px;color:#5b4c3d}
+.pre-sub{font-size:19px;color:#5b4c3d}
+.pre-ink{display:block;width:min(280px,70%);height:auto;margin:18px 0}
+.pre li{margin-bottom:6px}
+.pre ol{padding-inline-start:1.4em;font-size:15px;overflow-wrap:anywhere}
+.pre .entries{list-style:none;margin:0;padding:0;columns:2 15rem;column-gap:28px;font-size:16px}
+.pre .entries li{break-inside:avoid;margin:0;padding:3px 0}
+.pre .entries .no{display:inline-block;min-width:4.6em;font-size:14px;color:#5b4c3d;font-variant-numeric:tabular-nums}
+.pre-langs a{margin-inline-end:12px}`;
+
+const between = (html, name, fill) => {
+  const open = `<!--${name}-->`;
+  const close = `<!--/${name}-->`;
+  const a = html.indexOf(open);
+  const b = html.indexOf(close);
+  if (a < 0 || b < a) throw new Error(`index.html has lost its ${open} … ${close} marks (site/site.mjs fills them)`);
+  return html.slice(0, a) + fill + html.slice(b + close.length);
+};
+
+/**
+ * The app's own pages, as { fileName: html }: `template` is the built index.html, and each page is that file with
+ * its head rewritten and its words under the opening screen (inside #root, so the app replaces them when it starts;
+ * without script the opening screen steps aside and the words are the page).
+ */
+export function appPages(template) {
+  const locales = siteLocales();
+  const source = locales[0].id;
+  const cats = catalogs(locales);
+  const files = {};
+  const indexOf = (lang) => JSON.parse(read(`public/codex/${lang}/index.json`));
+  const ready = indexOf(source).entries.filter((e) => e.status === "available").map((e) => e.id);
+  for (const id of ready) {
+    if (RESERVED.has(id) || locales.some((l) => l.id === id)) throw new Error(`entry "${id}" cannot have the address /${id}: it is taken`);
+  }
+
+  const page = ({ lang, entry, title, description, image, imageAlt, body, data }) => {
+    const cat = cats[lang];
+    const path = appPath(lang, entry, source);
+    const share = clip(description, 200);
+    const head = [
+      `<title>${esc(title)}</title>`,
+      `<meta name="description" content="${esc(description)}" />`,
+      `<meta name="theme-color" content="#f3ebdd" />`,
+      `<link rel="icon" href="/favicon.svg" type="image/svg+xml" />`,
+      `<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />`,
+      `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
+      `<link rel="manifest" href="/manifest.webmanifest" />`,
+      `<link rel="canonical" href="${SITE}${path}" />`,
+      ...locales.map((l) => `<link rel="alternate" hreflang="${l.id}" href="${SITE}${appPath(l.id, entry, source)}" />`),
+      `<link rel="alternate" hreflang="x-default" href="${SITE}${appPath(source, entry, source)}" />`,
+      `<meta property="og:type" content="${entry ? "article" : "website"}" />`,
+      `<meta property="og:site_name" content="${esc(cat["app.name"])}" />`,
+      `<meta property="og:locale" content="${lang.replace("-", "_")}" />`,
+      `<meta property="og:title" content="${esc(title)}" />`,
+      `<meta property="og:description" content="${esc(share)}" />`,
+      `<meta property="og:url" content="${SITE}${path}" />`,
+      `<meta property="og:image" content="${SITE}${image}" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
+      `<meta name="twitter:title" content="${esc(title)}" />`,
+      `<meta name="twitter:description" content="${esc(share)}" />`,
+      `<meta name="twitter:image" content="${SITE}${image}" />`,
+      data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : "",
+      `<style>${PRE_STYLE}</style>`,
+      // Without script the opening screen keeps its top bar and gives the room to the words below it (`html` in
+      // front, to outweigh the opening screen's own rules, which come later in the head).
+      `<noscript><style>html .boot{height:auto}html .boot-stage{padding:20px 24px 0}html .boot-mark{display:none}</style></noscript>`,
+    ].filter(Boolean).join("\n    ");
+    const langs = locales
+      .map((l) => `<a href="${appPath(l.id, entry, source)}" hreflang="${l.id}" lang="${l.id}"${l.id === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`)
+      .join("");
+    const legal = PAGES.map((p) => `<a href="${pagePath(lang, p, source)}">${esc(cat[CATALOG_KEY[p]])}</a>`).join("");
+    const article = `<article class="pre">\n${body}\n<p class="pre-langs">${langs}</p>\n<p class="pre-langs">${legal}</p>\n</article>`;
+    let html = template.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
+    if (html === template && lang !== source) throw new Error("index.html has no <html lang> to rewrite");
+    html = between(html, "page-head", head);
+    html = between(html, "boot-note", `<noscript><p class="boot-note">${esc(WORDS[lang].textOnly)}</p></noscript>`);
+    if (!html.includes("<!--page-body-->")) throw new Error("index.html has lost its <!--page-body--> mark");
+    return html.replace("<!--page-body-->", article);
+  };
+
+  for (const { id: lang } of locales) {
+    const cat = cats[lang];
+    if (!WORDS[lang]?.textOnly) throw new Error(`site/words.mjs has no textOnly line for ${lang}`);
+    const index = indexOf(lang);
+    files[appFile(lang, null, source)] = page({
+      lang, entry: null, title: cat["home.title"], description: `${cat["home.headline"]} ${cat["home.lede"]}`,
+      image: "/og.png", imageAlt: cat["home.title"],
+      body: [
+        `<p class="pre-no">${esc(cat["home.eyebrow"])}</p>`,
+        `<h1>${esc(cat["home.headline"])}</h1>`,
+        `<p class="pre-sub">${esc(cat["home.lede"])}</p>`,
+        `<h2>${esc(cat["contents.title"])}</h2>`,
+        ...contents(cat, index, lang, source),
+      ].join("\n"),
+    });
+    for (const id of ready) {
+      const entry = JSON.parse(read(`public/codex/${lang}/${id}.json`));
+      const row = index.entries.find((e) => e.id === id);
+      const description = clip([entry.subtitle.replace(/[.。]$/, ""), entry.why?.lead.text].filter(Boolean).join(". "), 220);
+      const image = existsSync(join(APP, "public/og", `${id}.png`)) ? `/og/${id}.png` : "/og.png";
+      const url = `${SITE}${appPath(lang, id, source)}`;
+      files[appFile(lang, id, source)] = page({
+        lang, entry: id, title: cat["app.title"].replace("{title}", entry.title), description,
+        image, imageAlt: entry.title,
+        body: entryBody(entry, row, cat, lang, source),
+        data: entryData(entry, row, index, lang, url, `${SITE}${image}`, description, cat),
+      });
+    }
+  }
+  return files;
 }
 
 /**
@@ -472,6 +716,16 @@ export function sitePlugin() {
         res.setHeader("Content-Type", `${type}; charset=utf-8`);
         res.end(body);
       });
+    },
+    // The app's pages need the built index.html (its hashed script and stylesheet), which exists only now.
+    writeBundle(options) {
+      const dist = options.dir ?? resolve("dist");
+      const pages = appPages(readFileSync(join(dist, "index.html"), "utf8"));
+      for (const [fileName, html] of Object.entries(pages)) {
+        if (fileName !== "index.html" && existsSync(join(dist, fileName))) throw new Error(`${fileName} is already a file of the site`);
+        mkdirSync(dirname(join(dist, fileName)), { recursive: true });
+        writeFileSync(join(dist, fileName), html);
+      }
     },
     generateBundle(_options, bundle) {
       const built = Object.keys(bundle);

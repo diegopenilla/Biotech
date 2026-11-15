@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openView } from "./helpers";
+import { entryOf, openView } from "./helpers";
 
 /**
  * The free app is for every age, including under-13s, so it must be private by construction:
@@ -94,13 +94,13 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   await page.locator(".contents-open").click();
   await page.locator(".entry-card[data-entry='ribosome']").click();
   // The page turns in place once the entry has loaded: until then the old page is still up.
-  await page.waitForURL((url) => url.searchParams.get("entry") === "ribosome");
+  await page.waitForURL((url) => entryOf(url) === "ribosome");
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await page.locator(".part").first().click();
   const turn = page.locator(".pager-link[href]").first();
   const next = await turn.getAttribute("data-entry");
   await turn.click();
-  await page.waitForURL((url) => url.searchParams.get("entry") === next);
+  await page.waitForURL((url) => entryOf(url) === next);
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
 
   expect(offsite, "requests to other origins").toEqual([]);
@@ -178,12 +178,14 @@ test("search engines get a sitemap of real pages and a canonical address for eac
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://zoomarium.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://zoomarium.com/?entry=atp-synthase&amp;lang=fr</loc>");
+  expect(sitemap).toContain("<loc>https://zoomarium.com/fr/atp-synthase</loc>");
+  expect(sitemap).not.toContain("?entry=");
   expect(sitemap).not.toContain("impressum");
-  // index.html serves every page, so the app names the one it shows.
+  // An older link (?entry=&lang=) opens the same page, which names its own address and moves the address bar to it.
   await page.goto("/?persist=0&entry=atp-synthase&lang=fr&view=side");
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/?entry=atp-synthase&lang=fr");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/fr/atp-synthase");
+  expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe("/fr/atp-synthase?persist=0&view=side");
   await page.goto("/?persist=0");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zoomarium.com/");
 });
@@ -191,8 +193,8 @@ test("search engines get a sitemap of real pages and a canonical address for eac
 test("an unknown address gets a real 404 page in its language, leading to the atlas and every entry", async ({ page }) => {
   const { offsite, violations } = watch(page);
   for (const [path, lang, home] of [
-    ["/lysozyme", "en", "/"],
-    ["/de/nirgendwo", "de", "/?lang=de"],
+    ["/no-such-page", "en", "/"],
+    ["/de/nirgendwo", "de", "/de/"],
   ]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
@@ -207,6 +209,56 @@ test("an unknown address gets a real 404 page in its language, leading to the at
   await page.locator(".entries a").first().click();
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+});
+
+test("every entry has an address of its own whose HTML carries the page's words, head and sources", async ({ page, request, browser }) => {
+  for (const [path, lang, title, why] of [
+    ["/hemoglobin", "en", "Hemoglobin", "Each breath brings oxygen into your lungs"],
+    ["/es/hemoglobin", "es", "Hemoglobina", "Cada vez que respiras"],
+  ]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    const html = await res.text();
+    expect(html).toContain(`<html lang="${lang}"`);
+    expect(html).toContain(`<title>${title} · Zoomarium</title>`);
+    expect(html).toContain(`<link rel="canonical" href="https://zoomarium.com${path}" />`);
+    expect(html).toContain(`<link rel="alternate" hreflang="de" href="https://zoomarium.com/de/hemoglobin" />`);
+    expect(html).toContain(`<h1>${title}</h1>`);
+    expect(html).toContain(why);
+    expect(html).toContain("https://doi.org/10.1016/0022-2836(84)90472-8"); // a source, as a link
+    const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1]);
+    expect(data).toMatchObject({ "@type": "LearningResource", name: title, inLanguage: lang, isAccessibleForFree: true });
+  }
+  // The home page lists every ready entry, in its language.
+  const home = await (await request.get("/de/")).text();
+  expect(home).toContain('<html lang="de"');
+  expect(home).toContain('<a href="/de/hemoglobin">');
+
+  // Without script: the words are the page, and its links lead to other pages of words.
+  const plain = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
+  const reader = await plain.newPage();
+  await reader.goto("/es/hemoglobin");
+  await expect(reader.locator("article h1")).toHaveText("Hemoglobina");
+  await expect(reader.locator(".boot-mark")).toBeHidden();
+  await expect(reader.locator(".boot-note")).toContainText("JavaScript");
+  await reader.locator("article a[href='/es/myoglobin']").click();
+  await expect(reader.locator("article h1")).toHaveText("Mioglobina");
+  await plain.close();
+
+  // With script: the app opens on the same address, in the path's language, and loads nothing from elsewhere.
+  const { offsite, violations } = watch(page);
+  await page.goto("/es/hemoglobin?persist=0");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("article.pre")).toHaveCount(0); // the app has taken the words' place
+  await expect(page.locator("h1")).toHaveText("Hemoglobina");
+  expect(new URL(page.url()).pathname).toBe("/es/hemoglobin");
+  // Turning the page keeps to addresses of this kind, in place.
+  await page.locator(".pager-link[data-action='next']").click();
+  await page.waitForURL((url) => /^\/es\/[a-z0-9-]+$/.test(url.pathname) && url.pathname !== "/es/hemoglobin");
+  expect(new URL(page.url()).search).toBe("?persist=0");
   expect(offsite).toEqual([]);
   expect(violations).toEqual([]);
 });

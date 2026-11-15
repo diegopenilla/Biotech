@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { codexIndex, entryJson, openView, storeState } from "./helpers";
+import { codexIndex, entryJson, entryOf, langOf, openView, storeState } from "./helpers";
 
 /**
  * Finding your way: the top bar says where you are (chapter › entry) and turns to the entry
@@ -28,7 +28,7 @@ async function turnTo(page: Page, dir: "prev" | "next") {
   const link = page.locator(`.pager-link[data-action='${dir}']`);
   const target = await link.getAttribute("data-entry");
   await link.click();
-  await page.waitForURL((url) => url.searchParams.get("entry") === target);
+  await page.waitForURL((url) => entryOf(url) === target);
   await expect(page.locator('body[data-ready="1"]')).toBeAttached();
 }
 
@@ -50,7 +50,7 @@ test("previous and next turn through the codex in reading order, skipping entrie
     await turnTo(page, "next");
     seen.push(await storeState<string>(page, "s.entry.id"));
     // The session's flags come along: the language, and not saving progress.
-    expect(new URL(page.url()).searchParams.get("lang")).toBe("de");
+    expect(langOf(page.url())).toBe("de");
     expect(new URL(page.url()).searchParams.get("persist")).toBe("0");
     expect(seen.length, "no loop").toBeLessThanOrEqual(order.length);
   }

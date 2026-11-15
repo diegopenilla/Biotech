@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--page-head-->
     <title>Zoomarium · Biology Zoom Atlas</title>
     <meta name="description" content="A free atlas of the molecules of life in 3D, for students from about 10 to college. Turn each one, open it up and find out how it works: every model is built from real atomic structures, and every number cites its source." />
     <meta name="theme-color" content="#f3ebdd" />
@@ -10,8 +11,9 @@
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <!-- No canonical link here: the app sets it for the page it shows (src/state/head.ts), because this one file
-         serves the home page and every entry. Share cards name the home page. -->
+    <!-- The tags between the page-head marks are this file's own in dev only. The build writes them afresh for
+         every page (the home page and each entry, in each language: site/site.mjs appPages), with a canonical link
+         and the page's own words; the app then keeps the canonical link current (src/state/head.ts). -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Zoomarium" />
     <meta property="og:title" content="Zoomarium · Biology Zoom Atlas" />
@@ -25,6 +27,7 @@
     <meta name="twitter:title" content="Zoomarium · Biology Zoom Atlas" />
     <meta name="twitter:description" content="The molecules of life in 3D, built from real atomic structures. Free, in five languages, for students from about 10 to college." />
     <meta name="twitter:image" content="https://zoomarium.com/og.png" />
+    <!--/page-head-->
     <!-- The opening (src/codex/Boot.tsx draws the same until the codex is read): styled here, so a slow
          connection sees paper, the top bar and the mark from the first byte, before the stylesheet or a script. -->
     <style>
@@ -49,6 +52,7 @@
         </header>
         <div class="boot-stage">
           <span class="boot-mark"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="#a0412d"/><path d="M15.2 15.2 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <!--boot-note-->
           <noscript>
             <p class="boot-note" lang="en">Zoomarium needs JavaScript to open its pages.</p>
             <p class="boot-note" lang="es">Zoomarium necesita JavaScript para abrir sus páginas.</p>
@@ -56,8 +60,10 @@
             <p class="boot-note" lang="fr">Zoomarium a besoin de JavaScript pour ouvrir ses pages.</p>
             <p class="boot-note" lang="de">Zoomarium braucht JavaScript, um seine Seiten zu öffnen.</p>
           </noscript>
+          <!--/boot-note-->
         </div>
       </div>
+      <!--page-body-->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

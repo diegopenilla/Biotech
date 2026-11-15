@@ -84,13 +84,14 @@ npm run test:e2e       # Playwright, ~10 min: "dev" project + "prod" project (pr
 npm run schema         # after editing src/content/schema.ts
 ```
 
-The app's URL flags:
-- `?entry=` `&lang=` `&variant=` `&view=` `&lod=` `&stop=`
+The app's addresses and URL flags:
+- A page's address is its path: `/` (home) and `/<entry>` in English, `/<lang>/` and `/<lang>/<entry>` in the other languages. The older `?entry=` and `&lang=` still open the same pages (and win over the path); the app then moves the address bar to the path.
+- `&variant=` `&view=` `&lod=` `&stop=`
 - `?persist=0`: don't save progress.
 - `?review=1`: open the journal review.
 - `?teacher=1`: decode completion slips.
 - `?draft=1`: preview a locked entry compiled with `--draft`.
-- `?lang=xx`: the pseudo-locale.
+- `?lang=xx`: the pseudo-locale (it has no path of its own, so it stays in the query).
 - `?xremu=1`: emulated Quest.
 - `?ui=0&flat=1&ortho=1`: the bare specimen, as the fidelity tests use it.
 
@@ -114,7 +115,7 @@ The app's URL flags:
   - Every catalog in `app/src/i18n/catalogs/*.json` must have every key of `en.json`, with the same placeholders.
 - **Labels must fit.** Leader labels stay inside the canvas, don't overlap and don't cross (tested in en, xx, de; 1440 and 390 px).
 - **Privacy** (`privacy.spec.ts`, prod build): no request to another origin, no CSP violation, no cookies, only `codex:v2` in localStorage. It also loads the static pages (privacy, licences, Impressum) in every language.
-- **The site checks** (`scripts/check-site.mjs`, the last step of `npm run build`): head tags and icons, the static pages in every language with no inline script, and `sitemap.xml` listing exactly the home page and every ready entry (`?entry=<id>&lang=<lang>`) plus the indexable pages. A language made live needs its words in `app/site/words.mjs` or the build stops. See [reference/app.md](reference/app.md#site-pages-appsite).
+- **The site checks** (`scripts/check-site.mjs`, the last step of `npm run build`): head tags and icons, the static pages in every language with no inline script, a page of real HTML for the home page and every ready entry in every language (title, description, canonical, alternates, JSON-LD, the entry's title and why block in the text), and `sitemap.xml` listing exactly those pages plus the indexable static pages. An entry id cannot be a name the site already uses (`privacy`, `licenses`, `impressum`, `assets`, `codex`, `packs`, `og`, a language id). A language made live needs its words in `app/site/words.mjs` or the build stops. See [reference/app.md](reference/app.md#site-pages-appsite).
 - **Translations.**
   - A translated unit needs a line in `content/i18n/<lang>/lock.yaml` (`i18n sync`).
   - Its `{live-word}` ids must match the English, and every option of a question must be translated.
@@ -144,6 +145,6 @@ The app's URL flags:
 - **M6 Catalog:** the whole map is planned in `content/codex.yaml`: 8 course-shaped units (Campbell's order, our titles), 21 story chapters, ~95 entries, each planned one with its `pdb:` (IDs checked on RCSB 2026-10-29). Build them chapter by chapter with `python -m atlas_pipeline.new --id <planned id>` and the steps in [reference/adding-an-entry.md](reference/adding-an-entry.md). **44 entries live (2026-10-30)**: Breath, Central Dogma, Folded to Fit, Enzymes at Work, Gates and Pumps, Signals, Tools of Biotech, Defenders, Powerhouse (molecules) and Tree of Life (except the flagellar motor) are complete. Next: Copying DNA, Gene Switches (proteasome 1RYP), Invaders, Light to Sugar, Tracks and Motors, One Cell Becomes Two, Messengers, Nerves and Senses, Molecular Fossils, Green Machinery, Earth's Chemists. Lessons from parallel chapter agents: measure names are global (facts are checked against every entry with that measure name), so use entry-specific names; palette ids and glossary concepts are global too, so check before adding one; merges that move a planned registry line can leave it twice in codex.yaml. **Why-first rewrite (2026-11-04):** all 44 live pages lead with a cited `why` block (the build now requires one); ~250 sources, checked with `atlas_pipeline.sources check`. Parallel chapter agents all append to `content/i18n/<lang>/{facts,lock}.yaml` and sometimes to the same `content/facts/*.yaml`: merge the i18n files key by key, and a facts file by keeping both appended blocks (never by re-dumping it, which drops its comments).
 - **Learning track (the plan's appendix):** L0 foundations and L1 the lesson arc are done (Begin → stops → Recap, checks with confidence, per-option feedback, observe, explain, recap; see [reference/adding-an-entry.md](reference/adding-an-entry.md) §4). The first eight entries (hemoglobin, myoglobin, DNA, nucleosome, RNA polymerase II, tRNA, ribosome, ATP synthase) have full lessons; the other 36 still need their hook, feedback, observe, explain and recap backfilled. Next: L2 tasks on the model.
 - **M7 Motion:** interpolate between deposited states (hemoglobin 4HHB↔1HHO; ATP synthase 6ZPO/6ZQM/6ZQN), build-it puzzles, reading levels (explorer, student, scholar).
-- **M8 Reach:** a prerendered page per language and entry with hreflang, sitemap and OG images; a same-origin service worker for offline use; a Meta Quest store listing.
+- **M8 Reach:** started 2026-11-15, ahead of the remaining waves, because nothing else pays off while nobody can find the site (the ranking is in `~/.claude/plans/we-ve-got-a-project-groovy-firefly.md`). Done: a page per language and entry with its words in the HTML, hreflang, sitemap, JSON-LD and a share image per entry ([reference/app.md](reference/app.md#site-pages-appsite)). Left: a home page that does not load the 3D code, Search Console and Bing (the owner's step, README "Production"), a same-origin service worker for offline use, a Meta Quest store listing. After it, in order: a teacher front door with no backend (a For teachers page, browse by standard from home, slips kept and exported as CSV, a print sheet per entry, AP Unit 5 tags), then the lesson backfill.
 - **M9 Teacher plan:** Neon + Stripe, nickname-only class codes, a legal review first.
 - **Navigation and UI polish** (requested 2026-10-28): top bar, language control, Contents and dock reworked; what is left is in [reference/app.md](reference/app.md#known-ui-issues).

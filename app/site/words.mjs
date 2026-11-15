@@ -27,6 +27,8 @@ export const WORDS = {
   en: {
     back: "Back to the atlas",
     language: "Language",
+    // Shown above a page's text when the browser runs no script (site/site.mjs appPages).
+    textOnly: "This is the page as text. The 3D model and the lesson need JavaScript.",
     privacy: {
       title: "Privacy",
       description: "What Zoomarium keeps and what it does not: no accounts, no cookies, no tracking. Your progress stays in your own browser.",
@@ -100,6 +102,8 @@ export const WORDS = {
   es: {
     back: "Volver al atlas",
     language: "Idioma",
+    // Shown above a page's text when the browser runs no script (site/site.mjs appPages).
+    textOnly: "Esta es la página en texto. El modelo 3D y la lección necesitan JavaScript.",
     privacy: {
       title: "Privacidad",
       description: "Qué guarda Zoomarium y qué no: sin cuentas, sin cookies y sin rastreo. Tu progreso se queda en tu propio navegador.",
@@ -173,6 +177,8 @@ export const WORDS = {
   "pt-BR": {
     back: "Voltar ao atlas",
     language: "Idioma",
+    // Shown above a page's text when the browser runs no script (site/site.mjs appPages).
+    textOnly: "Esta é a página em texto. O modelo 3D e a lição precisam de JavaScript.",
     privacy: {
       title: "Privacidade",
       description: "O que o Zoomarium guarda e o que não guarda: sem contas, sem cookies, sem rastreamento. Seu progresso fica no seu próprio navegador.",
@@ -246,6 +252,8 @@ export const WORDS = {
   fr: {
     back: "Retour à l’atlas",
     language: "Langue",
+    // Shown above a page's text when the browser runs no script (site/site.mjs appPages).
+    textOnly: "Voici la page sous forme de texte. Le modèle 3D et la leçon ont besoin de JavaScript.",
     privacy: {
       title: "Confidentialité",
       description: "Ce que Zoomarium conserve et ce qu’il ne conserve pas : ni compte, ni cookie, ni pistage. Votre progression reste dans votre propre navigateur.",
@@ -319,6 +327,8 @@ export const WORDS = {
   de: {
     back: "Zurück zum Atlas",
     language: "Sprache",
+    // Shown above a page's text when the browser runs no script (site/site.mjs appPages).
+    textOnly: "Das ist die Seite als Text. Das 3D-Modell und die Lektion brauchen JavaScript.",
     privacy: {
       title: "Datenschutz",
       description: "Was Zoomarium speichert und was nicht: keine Konten, keine Cookies, kein Tracking. Dein Fortschritt bleibt in deinem eigenen Browser.",
