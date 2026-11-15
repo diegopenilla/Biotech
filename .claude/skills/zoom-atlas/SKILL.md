@@ -92,7 +92,7 @@ The app's addresses and URL flags:
 - `?teacher=1`: decode completion slips.
 - `?draft=1`: preview a locked entry compiled with `--draft`.
 - `?lang=xx`: the pseudo-locale (it has no path of its own, so it stays in the query).
-- `?xremu=1`: emulated Quest.
+- `?xremu=1`: emulated Quest, and the only place the dock's VR button shows (VR is untested on a real headset, so it is hidden from visitors).
 - `?ui=0&flat=1&ortho=1`: the bare specimen, as the fidelity tests use it.
 
 ## Invariants that tests enforce (know them before you edit)

@@ -5,6 +5,7 @@ import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
 import { CUT_MAX, CUT_START, cutAt, cutDepth } from "../render/cut";
 import { COACH, isAtBaseline, LOOKS, readerOpen, type CodexStore } from "../state/codex";
+import { params } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { viewDirection } from "../views";
 import { CaretIcon, CheckIcon, CutIcon, GeneIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
@@ -448,10 +449,13 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
           {copied ? <CheckIcon /> : <LinkIcon />}
           {word("other", t("dock.copy"))}
         </button>
-        <button className="tool" data-action="vr" onClick={() => xrStore.enterVR()} aria-label={t("dock.vr")} data-tip={t("dock.vr")}>
-          <HeadsetIcon />
-          {word("other", t("dock.vr"))}
-        </button>
+        {/* VR has only ever run in the emulator, never on a headset, so the button is offered there alone (?xremu=1). */}
+        {params.xremu && (
+          <button className="tool" data-action="vr" onClick={() => xrStore.enterVR()} aria-label={t("dock.vr")} data-tip={t("dock.vr")}>
+            <HeadsetIcon />
+            {word("other", t("dock.vr"))}
+          </button>
+        )}
         <span className="tool-note" role="status">
           {copied ? t("dock.copied") : ""}
         </span>
