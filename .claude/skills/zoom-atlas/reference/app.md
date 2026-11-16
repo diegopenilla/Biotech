@@ -173,7 +173,6 @@ Everything is in `codex/codex.css`. Tokens: `--paper --paper-deep --ink --ink-2 
 | `privacy.spec.ts` | prod project, `vite preview` with `_headers`; the home page and an entry; the static pages in every language and the home page's links to them; sitemap, robots and the canonical link; the entry pages (their HTML, with script off, and the app opening on them); the 404 page; the opening in `index.html` |
 | `resilience.spec.ts` | the loading plate (nothing moves when the model arrives); beads before atoms with a percentage; a failed pack or codex with Try again; no WebGL; a lost graphics context |
 | `schema.spec.ts` | the JSON Schema export is fresh |
-| `scope.spec.ts` | no browser: the rules that choose which tests `main` runs (`app/scripts/e2e-scope.ts`): code, structure, data and the workflow run everything; translations, facts and docs skip the 3D and per-entry specs; unknown files and unclear diffs run everything; every spec a rule names exists |
 | `sequence.spec.ts` | the gene reader: opens from the dock and spells the gene; a codon lights its residue and turns the model; the model lights its codon and a click picks it; scrolling to a far codon; keyboard; phone fit and 44 px codons (en, de); the gene's own page (opens on the reader, a stop's codon, the allele swaps the letters, links both ways, no WebGL); an entry without a gene has no tool |
 
 **Selectors:** prefer stable hooks (`data-part`, `data-action`, class names) over English text, because pages may be translated.
