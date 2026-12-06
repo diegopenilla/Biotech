@@ -4,7 +4,8 @@ import { entryOf, openView } from "./helpers";
 /**
  * The free app is for every age, including under-13s, so it must be private by construction:
  * no request to any other origin, no cookies, nothing stored but discoveries (and nothing at
- * all with ?persist=0), and no referrer on outbound citation links.
+ * all with ?persist=0), no referrer on outbound citation links, and a page counter that sends
+ * this site a page's address and nothing about the visitor.
  *
  * Runs against the production build (`vite preview`), which serves public/_headers, so a
  * Content-Security-Policy violation also fails here before it can reach a deploy.
@@ -118,6 +119,60 @@ test("exploring an entry contacts no other origin and stores only discoveries", 
   for (const rel of outbound) expect(rel).toContain("noreferrer");
 });
 
+/**
+ * The page counter (src/state/count.ts): each page shown sends one POST /hit to this site, with its address as the
+ * sitemap spells it and where the visit came from, and nothing else. Browsers driven by automation send nothing, so
+ * these tests unset navigator.webdriver to see what a visitor's browser sends.
+ */
+async function countedHits(page: Page, privacy?: "gpc" | "dnt") {
+  await page.addInitScript((p) => {
+    Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false });
+    if (p === "gpc") Object.defineProperty(Navigator.prototype, "globalPrivacyControl", { get: () => true });
+    if (p === "dnt") Object.defineProperty(Navigator.prototype, "doNotTrack", { get: () => "1" });
+  }, privacy);
+  const hits: { url: string; method: string; body: unknown; cookie?: string }[] = [];
+  await page.route("**/hit", async (route) => {
+    const r = route.request();
+    hits.push({ url: r.url(), method: r.method(), body: JSON.parse(r.postData() ?? "null"), cookie: (await r.allHeaders()).cookie });
+    await route.fulfill({ status: 204 });
+  });
+  return hits;
+}
+
+test("each page shown counts itself once, on this site, with its address and where the visit came from", async ({ page }) => {
+  const hits = await countedHits(page);
+  const { offsite, violations } = watch(page);
+  await page.goto("/es/hemoglobin?persist=0&view=side");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect.poll(() => hits.length).toBe(1);
+  expect(new URL(hits[0].url).origin).toBe(new URL(page.url()).origin);
+  expect(new URL(hits[0].url).pathname + new URL(hits[0].url).search).toBe("/hit");
+  expect(hits[0].method).toBe("POST");
+  expect(hits[0].cookie).toBeUndefined();
+  // The address without its query, and no referrer: the visit started here.
+  expect(hits[0].body).toEqual({ p: "/es/hemoglobin", f: "" });
+
+  // A page turned inside the app counts as a step of the same visit.
+  await page.locator(".pager-link[data-action='next']").click();
+  await page.waitForURL((url) => url.pathname !== "/es/hemoglobin");
+  await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+  await expect.poll(() => hits.length).toBe(2);
+  expect(hits[1].body).toEqual({ p: new URL(page.url()).pathname, f: "app" });
+
+  expect(offsite).toEqual([]);
+  expect(violations).toEqual([]);
+});
+
+for (const privacy of ["gpc", "dnt"] as const) {
+  test(`a browser that asks for privacy (${privacy}) sends no count`, async ({ page }) => {
+    const hits = await countedHits(page, privacy);
+    await page.goto("/hemoglobin?persist=0");
+    await expect(page.locator('body[data-ready="1"]')).toBeAttached();
+    await page.waitForTimeout(500);
+    expect(hits).toEqual([]);
+  });
+}
+
 test("with ?persist=0 nothing is written to the device", async ({ page }) => {
   await openView(page, "entry=atp-synthase");
   await page.locator(".part[data-part='c-ring']").click();
@@ -158,6 +213,8 @@ test("the privacy, licence and Impressum pages load nothing from elsewhere, in e
   await page.goto("/privacy");
   await expect(page.locator("main")).toContainText("codex:v2");
   await expect(page.locator("main")).toContainText("?persist=0");
+  // …and what the page counter sends.
+  await expect(page.locator("main h2", { hasText: "What we count" })).toBeVisible();
   expect((await request.get("/licenses.txt")).ok()).toBe(true);
 
   // The home page's footer and the contents link to the pages in the page's language.
