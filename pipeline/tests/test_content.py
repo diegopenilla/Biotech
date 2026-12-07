@@ -220,6 +220,8 @@ def test_a_recap_has_two_to_four_lines(sandbox, recap):
     ({"question": "Why?", "subtitle": "x"}, 6, "hook needs a question"),
     ({"question": "Why?"}, 0, "minutes is a whole number"),
     ({"question": "Why?"}, "six", "minutes is a whole number"),
+    ({"question": "Why?", "invite": ""}, 6, "hook invite must be a line of text"),
+    ({"question": "Why?", "invite": "the {strand-1}"}, 6, "invite is shown on the home page, so it may not link parts"),
 ])
 def test_a_hook_is_a_question_and_minutes_a_whole_number(sandbox, hook, minutes, error):
     edit_entry(sandbox, "dna", lambda e: e.update(hook=hook, minutes=minutes))
@@ -249,3 +251,14 @@ def test_lesson_fields_compile_and_leave_the_question_key_alone(sandbox):
     item = next(e for e in compile_index()["entries"] if e["id"] == "dna")
     assert item["hook"] == "How is a gene stored?"
     assert item["counts"]["checks"] == 3  # the two questions and the explain
+
+
+def test_the_hook_invite_and_minutes_reach_the_index_but_not_the_page(sandbox):
+    """The invite follows "Start with" on the home page; the page's hook stays question and text."""
+    edit_entry(sandbox, "dna", lambda e: e.update(
+        hook={"question": "How is a gene stored?", "text": "In a long twisted ladder.",
+              "invite": "the long molecule that stores your genes"}, minutes=5))
+    page = compile_entry("dna")
+    assert page["hook"] == {"question": "How is a gene stored?", "text": "In a long twisted ladder."}
+    item = next(e for e in compile_index()["entries"] if e["id"] == "dna")
+    assert item["invite"] == "the long molecule that stores your genes" and item["minutes"] == 5
