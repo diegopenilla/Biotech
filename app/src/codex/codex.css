@@ -2282,6 +2282,12 @@ a.entry-card:hover {
   max-width: 260px;
 }
 
+/* The drawing style folded into a menu: its icon and a caret. */
+.variant-menu:has([data-action="look"]) {
+  flex: none;
+  min-width: 0;
+}
+
 .variant-button {
   position: relative;
   display: inline-flex;
@@ -2343,6 +2349,12 @@ a.entry-card:hover {
 
 .dock-menu button[aria-checked="true"] {
   color: var(--ink);
+}
+
+.dock-menu-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .dock-tools {
@@ -2429,6 +2441,11 @@ a.entry-card:hover {
     content: "";
     position: absolute;
     inset: -6px;
+  }
+
+  /* In the row that may scroll, only taller: a wider press would widen what scrolls. */
+  .variant-button::after {
+    inset: -6px 0;
   }
 
   .seg button::after {
@@ -3052,13 +3069,13 @@ button.key-row:hover,
     flex: 0 1 auto;
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-inline-end: 18px;
     scrollbar-width: none;
     pointer-events: auto;
   }
 
   /* fades out at the edge: there is more to scroll to */
   .dock-view[data-more] {
+    padding-inline-end: 18px;
     mask-image: linear-gradient(to left, transparent, #000 18px);
   }
 
@@ -3076,9 +3093,15 @@ button.key-row:hover,
     white-space: nowrap;
   }
 
-  /* The row scrolls here anyway: the variant's name stays whole. */
+  /* The row scrolls here anyway: the variant's name stays whole... */
   .variant-menu {
     flex: none;
+  }
+
+  /* ...until Atoms or Residues is a menu too (the narrowest step): then the name gives way, cut
+     short, so the row fits and nothing is cut in half at its edge. */
+  .dock-view:has([data-action="detail"]) .variant-menu:has([data-action="variants"]) {
+    flex: 0 1 auto;
   }
 
   .scale {
@@ -3095,6 +3118,21 @@ button.key-row:hover,
 
   .cut-bar input {
     width: min(150px, calc(100vw - 120px));
+  }
+
+  /* Beside Cut, over the dock's own row, pointing at it: not over the specimen. */
+  .coach {
+    top: 0;
+    right: calc(100% + 12px);
+    max-width: min(210px, calc(100vw - 190px));
+  }
+
+  .coach::before {
+    top: 11px;
+    right: -6px;
+    border-top: 1px solid var(--sanguine);
+    border-right: 1px solid var(--sanguine);
+    border-left: 0;
   }
 
   .orbit-strip {
