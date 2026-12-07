@@ -2436,6 +2436,18 @@ a.entry-card:hover {
 
 /* On touch screens each control takes a 44px press without looking any bigger. */
 @media (pointer: coarse) {
+  .contents-open,
+  .lang-button {
+    position: relative;
+  }
+
+  .contents-open::after,
+  .lang-button::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
   .tool::after,
   .variant-button::after {
     content: "";
@@ -3360,6 +3372,7 @@ button.key-row:hover,
 .journal-status {
   margin: 0 0 10px;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 /* "3 cards to review": above the lesson while any card, in any entry, is due. */
@@ -3724,6 +3737,13 @@ button.key-row:hover,
   flex: 1;
 }
 
+.home-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
 .home-main {
   display: grid;
   grid-template-columns: minmax(340px, 40%) minmax(0, 1fr);
@@ -3786,6 +3806,19 @@ button.key-row:hover,
   transition:
     transform 0.2s,
     box-shadow 0.2s;
+}
+
+/* A first visit's way in: what the lesson is about in plain words, its name and length under them. */
+.home-start-words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-wrap: balance;
+}
+
+.home-start-words small {
+  font: 500 12.5px/1.2 var(--sans);
+  color: color-mix(in srgb, var(--paper) 74%, var(--ink));
 }
 
 .home-start:hover {
@@ -3895,19 +3928,22 @@ button.key-row:hover,
   min-height: 360px;
 }
 
+/* A name being put away keeps its specimen above the others while it fades (z-index steps down
+   over the fade), so the fading card is never drawn under a neighbour. */
 .cab-spec {
+  --cab-move:
+    left 0.8s cubic-bezier(0.65, 0, 0.35, 1), top 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.8s cubic-bezier(0.65, 0, 0.35, 1), height 0.8s cubic-bezier(0.65, 0, 0.35, 1), translate 0.3s ease-out;
   position: absolute;
+  z-index: 0;
   display: block;
   border-radius: 8px;
   color: inherit;
   text-decoration: none;
   translate: calc(var(--mx, 0) * var(--depth) * -16px) calc(var(--my, 0) * var(--depth) * -16px);
   transition:
-    left 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-    top 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-    width 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-    height 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-    translate 0.3s ease-out;
+    var(--cab-move),
+    z-index 0.3s linear;
 }
 
 .cab-spec:focus-visible {
@@ -3925,8 +3961,9 @@ button.key-row:hover,
   animation-delay: var(--arrive, 0s);
 }
 
+/* A gentle bob as they arrive, twice, then still: nothing keeps moving beside the words. */
 .cab-ink {
-  animation: cab-bob 7s ease-in-out infinite;
+  animation: cab-bob 7s ease-in-out 2;
   animation-delay: var(--bob, 0s);
   transition: opacity 0.3s;
 }
@@ -3949,6 +3986,9 @@ button.key-row:hover,
 .cab-spec.lit,
 .cab-spec.named {
   z-index: 4;
+  transition:
+    var(--cab-move),
+    z-index 0s;
 }
 
 .cab-spec:hover img,
@@ -4037,6 +4077,58 @@ button.key-row:hover,
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sepia);
+}
+
+/* Tapped once on a touch screen: the second tap opens it. */
+.cab-again {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+  font: 600 13px/1.2 var(--sans);
+  color: var(--sanguine);
+}
+
+/* While the drawings arrive, or if none could: the mark, and a line, where the cabinet will be. */
+.cab-wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.cab-wait p {
+  max-width: 32ch;
+  margin: 0;
+  font: 500 22px/1.2 var(--hand);
+}
+
+.cab-wait-mark {
+  display: flex;
+  animation: cab-wait 1.6s ease-in-out infinite alternate;
+}
+
+.cab-wait-mark.still {
+  animation: none;
+  opacity: 0.6;
+}
+
+@keyframes cab-wait {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 0.85;
+  }
 }
 
 .cab-spec:hover .cab-tag,
@@ -4183,12 +4275,49 @@ button.key-row:hover,
 @media (prefers-reduced-motion: reduce) {
   .cab-arrive,
   .cab-ink,
-  .cab-shelf {
+  .cab-shelf,
+  .cab-wait-mark {
     animation: none;
   }
 
+  .cab-wait-mark {
+    opacity: 0.6;
+  }
+
   .cab-spec {
+    transition: z-index 0.3s step-end;
+  }
+
+  .cab-spec:hover,
+  .cab-spec:focus-visible,
+  .cab-spec.lit,
+  .cab-spec.named {
     transition: none;
+  }
+}
+
+/* On touch screens: a press up to 44px across for every specimen, however small its drawing
+   (Home.tsx --hit: never over a neighbour's drawing), and 44px for the footer's links, without
+   either looking any different. */
+@media (pointer: coarse) {
+  .cab-spec::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--hit, 44px));
+    height: max(100%, var(--hit, 44px));
+    translate: -50% -50%;
+  }
+
+  .home-legal a {
+    position: relative;
+  }
+
+  .home-legal a::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
   }
 }
 
