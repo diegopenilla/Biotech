@@ -1,4 +1,6 @@
-// The site on Cloudflare: a static-assets Worker serving the built app (dist/). No server code.
+// The site on Cloudflare: a Worker serving the built app (dist/) as static assets. Cloudflare serves files without
+// running any code; the one script, worker/index.js, runs only for /hit, the page counter (src/state/count.ts), and
+// adds 1 to a day's count in the D1 database zoomarium-counts.
 // Published by .github/workflows/ci.yml once the tests pass: main → production, every pull request →
 // its own preview URL (pr-<number>-biotech.<account>.workers.dev). The Worker keeps its first name,
 // `biotech`; visitors see the domain.
@@ -6,12 +8,21 @@
 {
   "name": "biotech",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Only the counter reaches the script; every other address is a file or the 404 page below.
+    "run_worker_first": ["/hit"],
     // An address with no file gets the nearest 404.html up its path (dist/404.html, dist/es/404.html, …:
     // site/site.mjs) with status 404, instead of an empty 404.
     "not_found_handling": "404-page"
   },
+  // The counts: one row per day, page and source (worker/migrations/). Create the table once with
+  // npx wrangler d1 migrations apply zoomarium-counts --remote; read it with npm run counts.
+  "d1_databases": [
+    { "binding": "COUNTS", "database_name": "zoomarium-counts", "database_id": "e2c93505-56ae-48f6-b312-3f40ace4b60a", "migrations_dir": "worker/migrations" }
+  ],
   "workers_dev": true,
   "preview_urls": true,
   // zoomarium.com, and www (a dashboard Redirect Rule sends it to the bare domain with a 301).

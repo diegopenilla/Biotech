@@ -1,6 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { parse } from "yaml";
 import { SITE, sitePlugin } from "./site/site.mjs";
 
@@ -20,6 +20,20 @@ function siteHeaders(): Record<string, string> {
   return headers;
 }
 
+/** The page counter's address answers as in production (204) under npm run dev and vite preview, and counts nothing. */
+function counterStub(): Plugin {
+  const stub = (req: { url?: string }, res: { statusCode: number; end(): void }, next: () => void) => {
+    if (req.url?.split("?")[0] !== "/hit") return next();
+    res.statusCode = 204;
+    res.end();
+  };
+  return {
+    name: "counter-stub",
+    configureServer: (server) => void server.middlewares.use(stub),
+    configurePreviewServer: (server) => void server.middlewares.use(stub),
+  };
+}
+
 /** Languages the pipeline compiles (content/i18n/locales.yaml): the source first, never the hidden ones. */
 function compiledLocales() {
   const file = parse(readFileSync(new URL("../content/i18n/locales.yaml", import.meta.url), "utf8"));
@@ -32,7 +46,8 @@ function compiledLocales() {
 
 export default defineConfig({
   // sitePlugin: the privacy, licence and Impressum pages, sitemap.xml, robots.txt and licenses.txt (site/site.mjs).
-  plugins: [react(), sitePlugin()],
+  // counterStub: /hit, which worker/index.js answers in production.
+  plugins: [react(), sitePlugin(), counterStub()],
   define: {
     // The deploy's commit (GitHub Actions, or Cloudflare's own builds), else the build time.
     __BUILD_ID__: JSON.stringify(

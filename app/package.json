@@ -5,8 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --open",
-    "build": "tsc --noEmit && vite build && node scripts/check-site.mjs",
+    "build": "tsc --noEmit && node --test worker/*.test.js && vite build && node scripts/check-site.mjs",
     "check:site": "node scripts/check-site.mjs",
+    "test:worker": "node --test worker/*.test.js",
+    "counts": "npx --yes wrangler@4.171.0 d1 execute zoomarium-counts --remote --command \"SELECT day, SUM(n) AS pages, SUM(CASE WHEN src NOT IN ('app', 'site') THEN n ELSE 0 END) AS visits, SUM(CASE WHEN src NOT IN ('app', 'site', 'direct') THEN n ELSE 0 END) AS referred FROM hits GROUP BY day ORDER BY day DESC LIMIT 30\"",
+    "counts:pages": "npx --yes wrangler@4.171.0 d1 execute zoomarium-counts --remote --command \"SELECT path, SUM(n) AS shown FROM hits WHERE day >= date('now', '-30 days') GROUP BY path ORDER BY shown DESC LIMIT 40\"",
+    "counts:sources": "npx --yes wrangler@4.171.0 d1 execute zoomarium-counts --remote --command \"SELECT src, SUM(n) AS visits FROM hits WHERE day >= date('now', '-30 days') AND src NOT IN ('app', 'site') GROUP BY src ORDER BY visits DESC LIMIT 40\"",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test:e2e": "playwright test",

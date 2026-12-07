@@ -27,7 +27,8 @@ Read these before changing things:
 - **Free forever, no ads.** Every entry, language and learning feature stays free. Later, teachers and schools will pay for classroom tools: classes, assignments, progress. That backend is planned on Neon Postgres + Stripe and isn't built yet.
 - **Safe for under-13s by construction.**
   - No accounts in the free app, no personal data, no cookies.
-  - **Zero requests to any other origin.** `app/public/_headers` sets a CSP, and `app/e2e/privacy.spec.ts` checks the production build. Never add analytics, CDNs, web fonts from Google, or third-party embeds.
+  - **Zero requests to any other origin.** `app/public/_headers` sets a CSP, and `app/e2e/privacy.spec.ts` checks the production build. Never add third-party analytics, CDNs, web fonts from Google, or third-party embeds.
+  - **The one usage signal is the site's own page counter** (decided by the owner 2026-12-06): `src/state/count.ts` → `POST /hit` → `worker/index.js` → D1 `zoomarium-counts`. It sends a page's address and its referring host, nothing about the visitor, and nothing under GPC, Do Not Track or automation. Widening what it sends needs the owner's yes and the privacy notice ("What we count") in all five languages.
   - Progress lives only in `localStorage` key `codex:v2`.
   - The privacy notice (`app/site/words.mjs`, served at `/privacy` in every language) says exactly this; anything new the app stores or contacts must be written there, in all five languages, before it ships.
 - **Languages:** English is the source; es, pt-BR, fr and de are live. **Claude translates and reviews** (`i18n review --by claude`); there are no human reviewers. Check science terms against published sources in each language and keep to `content/glossary.yaml`.

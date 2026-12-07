@@ -9,7 +9,8 @@
 //
 // Claude writes and reviews the translations (as for the rest of the app). Keep every statement true: the privacy
 // notice describes what the app really does (src/state/progress.ts, public/_headers, e2e/privacy.spec.ts). A new
-// third party, a new storage key or a cookie must be written here before it ships.
+// third party, a new storage key, a cookie or a change to what the page counter sends (src/state/count.ts) must be
+// written here before it ships.
 
 /** Who runs the site: the controller under the GDPR and the provider under § 18 MStV. */
 export const OPERATOR = { name: "Diego Penilla", email: "hello@zoomarium.com" };
@@ -35,13 +36,17 @@ export const WORDS = {
       intro: "Zoomarium is a free atlas of the structures of life, made for every age, children included. It is built so that there is nothing about you to collect.",
       sections: [
         { h: "In short", p: [
-          "No accounts, no ads, no analytics and no cookies. Nothing you do here is tracked, profiled or sold.",
+          "No accounts, no ads, no cookies and no tracking. We count how often each page is opened, and nothing more (see “What we count”). Nothing you do here is tracked, profiled or sold.",
           "Every page, picture and 3D model comes from this website itself. While you use Zoomarium your browser contacts no other company or site, and the site’s security policy (its Content-Security-Policy) tells the browser to refuse anything else.",
         ] },
         { h: "What stays on your device", p: [
           "Your progress (the parts you found, your answers, your review cards, a second language for part names, and where you left off) is kept in your own browser’s local storage, under the name `codex:v2`. If that record is ever damaged, a copy is kept beside it as `codex:v2:corrupt`, so that nothing is lost. It never leaves your device, and clearing this site’s data in your browser removes it.",
           "Add `?persist=0` to a page’s address and nothing is stored at all.",
           "What you write in an “In your own words” box stays on the screen and is never saved. A completion code holds no name, only what you did, and goes only where you show it. “Save progress to a file” writes a file on your device and nowhere else.",
+        ] },
+        { h: "What we count", p: [
+          "To learn which pages are read, each page you open sends one short message to this website itself, not to any other company: the address of that page, without anything after a “?”, and, for the first page of a visit, the name of the site that linked to it (such as google.com) if your browser passes it on. The site adds 1 to that day’s count for that page and keeps nothing else: no IP address, no browser details, no identifier and no cookie. The counts cannot be traced back to you, or linked to each other.",
+          "If your browser sends Global Privacy Control or “Do Not Track”, nothing is sent.",
         ] },
         { h: "Hosting", p: [
           "The site is hosted by Cloudflare. Like any web host, Cloudflare receives your IP address and the address of the page you ask for, to deliver it and to keep attacks out. We keep no logs of our own. Cloudflare, Inc. is based in the United States and certified under the EU–U.S. Data Privacy Framework.",
@@ -50,7 +55,7 @@ export const WORDS = {
           "The numbered sources on each page link to journals, databases and other sites, which open under their own privacy policies. Your browser sends them no referrer: they are not told which page you came from.",
         ] },
         { h: "Your rights", p: [
-          "Under the GDPR, delivering the site securely is our legitimate interest (Art. 6(1)(f)). You may ask what data about you exists, have it corrected or erased, and complain to a data protection authority.",
+          "Under the GDPR, delivering the site securely, and counting which pages are read so that we can improve them, are our legitimate interests (Art. 6(1)(f)). You may ask what data about you exists, have it corrected or erased, and complain to a data protection authority.",
         ] },
         { h: "Who is responsible", p: [
           "Diego Penilla, Berlin (postal address in the [legal notice](@impressum)). Questions and requests: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
@@ -110,13 +115,17 @@ export const WORDS = {
       intro: "Zoomarium es un atlas gratuito de las estructuras de la vida, hecho para todas las edades, también para niñas y niños. Está construido para que no haya nada tuyo que recoger.",
       sections: [
         { h: "En resumen", p: [
-          "Sin cuentas, sin anuncios, sin analítica y sin cookies. Nada de lo que haces aquí se rastrea, se perfila ni se vende.",
+          "Sin cuentas, sin anuncios, sin cookies y sin rastreo. Contamos cuántas veces se abre cada página, y nada más (lo explicamos en «Lo que contamos»). Nada de lo que haces aquí se rastrea, se perfila ni se vende.",
           "Cada página, imagen y modelo 3D sale de este mismo sitio web. Mientras usas Zoomarium, tu navegador no contacta con ninguna otra empresa ni sitio, y la política de seguridad del sitio (su Content-Security-Policy) le indica que rechace todo lo demás.",
         ] },
         { h: "Lo que se queda en tu dispositivo", p: [
           "Tu progreso (las partes que encontraste, tus respuestas, tus tarjetas de repaso, un segundo idioma para los nombres de las partes y dónde lo dejaste) se guarda en el almacenamiento local de tu propio navegador, con el nombre `codex:v2`. Si ese registro llegara a dañarse, se guarda una copia a su lado como `codex:v2:corrupt`, para que no se pierda nada. Nunca sale de tu dispositivo, y al borrar los datos de este sitio en tu navegador desaparece.",
           "Añade `?persist=0` a la dirección de una página y no se guarda nada en absoluto.",
           "Lo que escribes en un recuadro «Con tus palabras» se queda en la pantalla y nunca se guarda. Un código de finalización no lleva ningún nombre, solo lo que hiciste, y va únicamente adonde tú lo enseñes. «Guardar el progreso en un archivo» escribe un archivo en tu dispositivo y en ningún otro sitio.",
+        ] },
+        { h: "Lo que contamos", p: [
+          "Para saber qué páginas se leen, cada página que abres envía un breve mensaje a este mismo sitio web, no a ninguna otra empresa: la dirección de esa página, sin nada de lo que va después de un «?», y, en la primera página de una visita, el nombre del sitio que te trajo (por ejemplo, google.com) si tu navegador lo indica. El sitio suma 1 al recuento de ese día para esa página y no guarda nada más: ni dirección IP, ni datos del navegador, ni identificador, ni cookie. Los recuentos no se pueden relacionar contigo ni entre sí.",
+          "Si tu navegador envía Global Privacy Control o «No rastrear» (Do Not Track), no se envía nada.",
         ] },
         { h: "Alojamiento", p: [
           "El sitio está alojado en Cloudflare. Como cualquier alojamiento web, Cloudflare recibe tu dirección IP y la dirección de la página que pides, para servirla y frenar ataques. Nosotros no guardamos registros propios. Cloudflare, Inc. tiene su sede en Estados Unidos y está certificada en el Marco de Privacidad de Datos UE-EE. UU.",
@@ -125,7 +134,7 @@ export const WORDS = {
           "Las fuentes numeradas de cada página enlazan con revistas, bases de datos y otros sitios, que se abren con sus propias políticas de privacidad. Tu navegador no les envía la página de procedencia: no saben desde qué página llegaste.",
         ] },
         { h: "Tus derechos", p: [
-          "Según el RGPD, servir el sitio de forma segura es nuestro interés legítimo (art. 6.1.f). Puedes preguntar qué datos tuyos existen, pedir que se corrijan o se borren y reclamar ante una autoridad de protección de datos (en España, la AEPD).",
+          "Según el RGPD, servir el sitio de forma segura y contar qué páginas se leen para poder mejorarlas son nuestros intereses legítimos (art. 6.1.f). Puedes preguntar qué datos tuyos existen, pedir que se corrijan o se borren y reclamar ante una autoridad de protección de datos (en España, la AEPD).",
         ] },
         { h: "Responsable", p: [
           "Diego Penilla, Berlín (dirección postal en el [aviso legal](@impressum)). Preguntas y solicitudes: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
@@ -185,13 +194,17 @@ export const WORDS = {
       intro: "O Zoomarium é um atlas gratuito das estruturas da vida, feito para todas as idades, inclusive para crianças. Ele foi construído para que não exista nada sobre você para coletar.",
       sections: [
         { h: "Em resumo", p: [
-          "Sem contas, sem anúncios, sem ferramentas de análise e sem cookies. Nada do que você faz aqui é rastreado, perfilado ou vendido.",
+          "Sem contas, sem anúncios, sem cookies e sem rastreamento. Contamos quantas vezes cada página é aberta, e nada mais (veja “O que contamos”). Nada do que você faz aqui é rastreado, perfilado ou vendido.",
           "Cada página, imagem e modelo 3D vem deste próprio site. Enquanto você usa o Zoomarium, seu navegador não entra em contato com nenhuma outra empresa ou site, e a política de segurança do site (sua Content-Security-Policy) manda o navegador recusar todo o resto.",
         ] },
         { h: "O que fica no seu dispositivo", p: [
           "Seu progresso (as partes que você encontrou, suas respostas, seus cartões de revisão, um segundo idioma para os nomes das partes e onde você parou) fica guardado no armazenamento local do seu próprio navegador, com o nome `codex:v2`. Se esse registro for danificado, uma cópia é guardada ao lado dele como `codex:v2:corrupt`, para que nada se perca. Ele nunca sai do seu dispositivo, e apagar os dados deste site no navegador o remove.",
           "Acrescente `?persist=0` ao endereço de uma página e nada é guardado.",
           "O que você escreve em uma caixa “Com suas palavras” fica na tela e nunca é salvo. Um código de conclusão não traz nenhum nome, só o que você fez, e vai apenas para onde você o mostrar. “Salvar o progresso em um arquivo” grava um arquivo no seu dispositivo e em nenhum outro lugar.",
+        ] },
+        { h: "O que contamos", p: [
+          "Para saber quais páginas são lidas, cada página que você abre envia uma mensagem curta a este próprio site, e não a nenhuma outra empresa: o endereço dessa página, sem nada do que vem depois de um “?”, e, na primeira página de uma visita, o nome do site que trouxe você até aqui (por exemplo, google.com), se o seu navegador informar. O site soma 1 à contagem daquele dia para aquela página e não guarda mais nada: nem endereço IP, nem dados do navegador, nem identificador, nem cookie. As contagens não podem ser ligadas a você nem umas às outras.",
+          "Se o seu navegador envia Global Privacy Control ou “Não rastrear” (Do Not Track), nada é enviado.",
         ] },
         { h: "Hospedagem", p: [
           "O site é hospedado pela Cloudflare. Como qualquer serviço de hospedagem, a Cloudflare recebe seu endereço IP e o endereço da página que você pede, para entregá-la e barrar ataques. Nós não guardamos registros próprios. A Cloudflare, Inc. tem sede nos Estados Unidos e é certificada no Quadro de Privacidade de Dados UE-EUA.",
@@ -200,7 +213,7 @@ export const WORDS = {
           "As fontes numeradas de cada página levam a revistas científicas, bancos de dados e outros sites, que abrem sob suas próprias políticas de privacidade. Seu navegador não envia a eles a página de origem: eles não ficam sabendo de qual página você veio.",
         ] },
         { h: "Seus direitos", p: [
-          "Pelo RGPD, o regulamento europeu de proteção de dados, entregar o site com segurança é nosso interesse legítimo (art. 6(1)(f)). Você pode perguntar quais dados sobre você existem, pedir que sejam corrigidos ou apagados e reclamar junto a uma autoridade de proteção de dados.",
+          "Pelo RGPD, o regulamento europeu de proteção de dados, entregar o site com segurança e contar quais páginas são lidas para poder melhorá-las são nossos interesses legítimos (art. 6(1)(f)). Você pode perguntar quais dados sobre você existem, pedir que sejam corrigidos ou apagados e reclamar junto a uma autoridade de proteção de dados.",
         ] },
         { h: "Responsável", p: [
           "Diego Penilla, Berlim (endereço postal no [aviso legal](@impressum)). Perguntas e pedidos: [hello@zoomarium.com](mailto:hello@zoomarium.com).",
@@ -260,13 +273,17 @@ export const WORDS = {
       intro: "Zoomarium est un atlas gratuit des structures du vivant, fait pour tous les âges, enfants compris. Il est conçu pour qu’il n’y ait rien à collecter sur vous.",
       sections: [
         { h: "En bref", p: [
-          "Ni compte, ni publicité, ni outil d’analyse, ni cookie. Rien de ce que vous faites ici n’est suivi, profilé ou vendu.",
+          "Ni compte, ni publicité, ni cookie, ni pistage. Nous comptons combien de fois chaque page est ouverte, et rien de plus (voir « Ce que nous comptons »). Rien de ce que vous faites ici n’est suivi, profilé ou vendu.",
           "Chaque page, chaque image et chaque modèle 3D vient de ce site lui-même. Pendant que vous utilisez Zoomarium, votre navigateur ne contacte aucune autre entreprise ni aucun autre site, et la politique de sécurité du site (sa Content-Security-Policy) lui demande de refuser tout le reste.",
         ] },
         { h: "Ce qui reste sur votre appareil", p: [
           "Votre progression (les parties trouvées, vos réponses, vos cartes de révision, une seconde langue pour les noms des parties et l’endroit où vous vous êtes arrêté) est conservée dans le stockage local de votre propre navigateur, sous le nom `codex:v2`. Si cet enregistrement venait à être endommagé, une copie est gardée à côté sous le nom `codex:v2:corrupt`, pour que rien ne soit perdu. Il ne quitte jamais votre appareil, et effacer les données de ce site dans votre navigateur le supprime.",
           "Ajoutez `?persist=0` à l’adresse d’une page et rien n’est conservé.",
           "Ce que vous écrivez dans une case « Avec vos mots » reste à l’écran et n’est jamais enregistré. Un code de fin ne contient aucun nom, seulement ce que vous avez fait, et ne va que là où vous le montrez. « Enregistrer la progression dans un fichier » écrit un fichier sur votre appareil, et nulle part ailleurs.",
+        ] },
+        { h: "Ce que nous comptons", p: [
+          "Pour savoir quelles pages sont lues, chaque page que vous ouvrez envoie un court message à ce site lui-même, et à aucune autre entreprise : l’adresse de cette page, sans ce qui suit un « ? », et, pour la première page d’une visite, le nom du site qui vous y a mené (par exemple google.com) si votre navigateur le transmet. Le site ajoute 1 au compte du jour pour cette page et ne garde rien d’autre : ni adresse IP, ni détails du navigateur, ni identifiant, ni cookie. Les comptes ne peuvent être rattachés ni à vous, ni les uns aux autres.",
+          "Si votre navigateur envoie Global Privacy Control ou « Ne pas me pister » (Do Not Track), rien n’est envoyé.",
         ] },
         { h: "Hébergement", p: [
           "Le site est hébergé par Cloudflare. Comme tout hébergeur, Cloudflare reçoit votre adresse IP et l’adresse de la page demandée, pour la livrer et bloquer les attaques. Nous ne conservons aucun journal de notre côté. Cloudflare, Inc. est établie aux États-Unis et certifiée au titre du cadre de protection des données UE-États-Unis.",
@@ -275,7 +292,7 @@ export const WORDS = {
           "Les sources numérotées de chaque page renvoient à des revues, des bases de données et d’autres sites, qui s’ouvrent sous leur propre politique de confidentialité. Votre navigateur ne leur transmet pas la page d’origine : ils ne savent pas de quelle page vous venez.",
         ] },
         { h: "Vos droits", p: [
-          "Au titre du RGPD, la mise à disposition sécurisée du site relève de notre intérêt légitime (art. 6, paragraphe 1, point f). Vous pouvez demander quelles données vous concernant existent, les faire rectifier ou effacer, et introduire une réclamation auprès d’une autorité de protection des données (en France, la CNIL).",
+          "Au titre du RGPD, la mise à disposition sécurisée du site, ainsi que le comptage des pages lues pour pouvoir les améliorer, relèvent de nos intérêts légitimes (art. 6, paragraphe 1, point f). Vous pouvez demander quelles données vous concernant existent, les faire rectifier ou effacer, et introduire une réclamation auprès d’une autorité de protection des données (en France, la CNIL).",
         ] },
         { h: "Responsable", p: [
           "Diego Penilla, Berlin (adresse postale dans les [mentions légales](@impressum)). Questions et demandes : [hello@zoomarium.com](mailto:hello@zoomarium.com).",
@@ -335,13 +352,17 @@ export const WORDS = {
       intro: "Zoomarium ist ein kostenloser Atlas der Strukturen des Lebens, gemacht für jedes Alter, auch für Kinder. Er ist so gebaut, dass es über dich nichts zu sammeln gibt.",
       sections: [
         { h: "Kurz gesagt", p: [
-          "Keine Konten, keine Werbung, keine Analyse-Tools und keine Cookies. Nichts, was du hier tust, wird verfolgt, ausgewertet oder verkauft.",
+          "Keine Konten, keine Werbung, keine Cookies und kein Tracking. Wir zählen, wie oft jede Seite geöffnet wird, und sonst nichts (siehe „Was wir zählen“). Nichts, was du hier tust, wird verfolgt, ausgewertet oder verkauft.",
           "Jede Seite, jedes Bild und jedes 3D-Modell kommt von dieser Website selbst. Während du Zoomarium nutzt, kontaktiert dein Browser kein anderes Unternehmen und keine andere Website, und die Sicherheitsrichtlinie der Website (ihre Content-Security-Policy) weist den Browser an, alles andere abzulehnen.",
         ] },
         { h: "Was auf deinem Gerät bleibt", p: [
           "Dein Fortschritt (die Teile, die du gefunden hast, deine Antworten, deine Lernkarten, eine zweite Sprache für die Namen der Teile und wo du aufgehört hast) liegt im lokalen Speicher deines eigenen Browsers, unter dem Namen `codex:v2`. Falls dieser Eintrag je beschädigt wird, bleibt daneben eine Kopie als `codex:v2:corrupt`, damit nichts verloren geht. Er verlässt dein Gerät nie; wenn du die Daten dieser Website im Browser löschst, ist er weg.",
           "Häng `?persist=0` an die Adresse einer Seite, und es wird gar nichts gespeichert.",
           "Was du in ein Feld „In deinen Worten“ schreibst, bleibt auf dem Bildschirm und wird nie gespeichert. Ein Abschlusscode enthält keinen Namen, nur was du getan hast, und geht nur dorthin, wo du ihn zeigst. „Fortschritt in einer Datei speichern“ schreibt eine Datei auf dein Gerät und nirgendwo sonst hin.",
+        ] },
+        { h: "Was wir zählen", p: [
+          "Damit wir wissen, welche Seiten gelesen werden, schickt jede Seite, die du öffnest, eine kurze Nachricht an diese Website selbst, an kein anderes Unternehmen: die Adresse der Seite, ohne alles, was nach einem „?“ folgt, und bei der ersten Seite eines Besuchs den Namen der Website, die dich hergeführt hat (etwa google.com), falls dein Browser ihn mitteilt. Die Website zählt für diese Seite an diesem Tag 1 dazu und speichert sonst nichts: keine IP-Adresse, keine Browserdaten, keine Kennung und kein Cookie. Die Zählungen lassen sich weder dir noch einander zuordnen.",
+          "Sendet dein Browser Global Privacy Control oder „Do Not Track“, wird nichts gesendet.",
         ] },
         { h: "Hosting", p: [
           "Die Website wird von Cloudflare gehostet. Wie jeder Webhoster erhält Cloudflare deine IP-Adresse und die Adresse der angefragten Seite, um sie auszuliefern und Angriffe abzuwehren. Wir selbst speichern keine Logs. Cloudflare, Inc. hat ihren Sitz in den USA und ist nach dem EU-US-Datenschutzrahmen (Data Privacy Framework) zertifiziert.",
@@ -350,7 +371,7 @@ export const WORDS = {
           "Die nummerierten Quellen jeder Seite führen zu Fachzeitschriften, Datenbanken und anderen Websites, die mit ihren eigenen Datenschutzerklärungen öffnen. Dein Browser sendet ihnen keinen Referrer: Sie erfahren nicht, von welcher Seite du kommst.",
         ] },
         { h: "Deine Rechte", p: [
-          "Nach der DSGVO ist die sichere Bereitstellung der Website unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f). Du kannst erfragen, welche Daten über dich vorliegen, sie berichtigen oder löschen lassen und dich bei einer Datenschutzaufsichtsbehörde beschweren.",
+          "Nach der DSGVO sind die sichere Bereitstellung der Website und das Zählen gelesener Seiten, um sie zu verbessern, unsere berechtigten Interessen (Art. 6 Abs. 1 lit. f). Du kannst erfragen, welche Daten über dich vorliegen, sie berichtigen oder löschen lassen und dich bei einer Datenschutzaufsichtsbehörde beschweren.",
         ] },
         { h: "Verantwortlich", p: [
           "Diego Penilla, Berlin (Postanschrift im [Impressum](@impressum)). Fragen und Anliegen: [hello@zoomarium.com](mailto:hello@zoomarium.com).",

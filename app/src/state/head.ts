@@ -1,4 +1,5 @@
 import { currentLang } from "../i18n";
+import { countPage } from "./count";
 import { pageHref } from "./params";
 
 /**
@@ -12,7 +13,7 @@ export function canonicalUrl(entry: string | null, lang = currentLang()): string
   return `${__SITE__}${pageHref(entry, new URLSearchParams(), lang).split("?")[0]}`;
 }
 
-/** Point the document's canonical link at this page (the home page when `entry` is null). */
+/** Point the document's canonical link at this page (the home page when `entry` is null), and count it (./count.ts). */
 export function setCanonical(entry: string | null) {
   let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!link) {
@@ -21,4 +22,5 @@ export function setCanonical(entry: string | null) {
     document.head.append(link);
   }
   link.href = canonicalUrl(entry);
+  countPage(new URL(link.href).pathname);
 }
