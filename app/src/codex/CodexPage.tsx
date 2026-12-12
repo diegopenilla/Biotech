@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { loadEntry } from "../content/load";
 import { currentLang, t } from "../i18n";
 import { formatPercent } from "../i18n/format";
@@ -125,12 +125,98 @@ function SpecimenPage({ store, state }: { store: CodexStore; state: MoleculeStat
   );
 }
 
+/** How far the handle must travel before a press counts as a drag, not a tap, px. */
+const DRAG_SLOP = 6;
+
+/**
+ * Phones: the notes are a bottom sheet, opened and closed by its handle. A tap (or Enter) toggles
+ * it; a drag moves it with the finger and settles open or closed, whichever is nearer or the way
+ * it was flung. A second finger is ignored; a drag the browser takes back (pointercancel), lost
+ * capture or the window losing focus puts the sheet back where it was, and the next drag works.
+ */
+function useSheetDrag(open: boolean, setOpen: (open: boolean) => void) {
+  const sheet = useRef<HTMLElement>(null);
+  const drag = useRef<{ id: number; y0: number; h0: number; lo: number; hi: number; y: number; t: number; v: number; moved: boolean } | null>(null);
+  const swallowUntil = useRef(0);
+  const release = () => {
+    const el = sheet.current;
+    drag.current = null;
+    if (!el) return;
+    el.style.removeProperty("height");
+    el.removeAttribute("data-dragging");
+  };
+  useEffect(() => {
+    // Switching away mid-drag (a call, another app) leaves no sheet stuck under a finger that is gone.
+    const cancel = () => drag.current && release();
+    window.addEventListener("blur", cancel);
+    return () => window.removeEventListener("blur", cancel);
+  }, []);
+  const onPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const el = sheet.current;
+    if (drag.current || !el || (e.pointerType === "mouse" && e.button !== 0)) return;
+    // The sheet's two resting heights, read from the stylesheet (codex.css), so the drag stays between them.
+    const h0 = el.getBoundingClientRect().height;
+    const style = getComputedStyle(el);
+    // Registered as lengths (@property), so they compute to px; where they can't, the handle only taps.
+    const px = (name: string) => {
+      const v = style.getPropertyValue(name).trim();
+      return (v.endsWith("px") && parseFloat(v)) || h0;
+    };
+    const lo = px("--sheet-closed");
+    const hi = px("--sheet-open");
+    drag.current = { id: e.pointerId, y0: e.clientY, h0, lo: Math.min(lo, hi), hi: Math.max(lo, hi), y: e.clientY, t: e.timeStamp, v: 0, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const d = drag.current;
+    const el = sheet.current;
+    if (!d || !el || e.pointerId !== d.id) return;
+    const dy = e.clientY - d.y0;
+    if (!d.moved && Math.abs(dy) < DRAG_SLOP) return;
+    d.moved = true;
+    const dt = Math.max(1, e.timeStamp - d.t);
+    d.v = (e.clientY - d.y) / dt; // px per ms, down is positive
+    d.y = e.clientY;
+    d.t = e.timeStamp;
+    el.setAttribute("data-dragging", "");
+    el.style.height = `${Math.min(d.hi, Math.max(d.lo, d.h0 - dy))}px`;
+  };
+  const onPointerUp = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    if (d.moved) {
+      // A drag never doubles as a tap: a click that follows it at once is not a toggle.
+      swallowUntil.current = e.timeStamp + 400;
+      const h = d.h0 - (e.clientY - d.y0);
+      const flung = Math.abs(d.v) > 0.5;
+      setOpen(flung ? d.v < 0 : h > (d.lo + d.hi) / 2);
+    }
+    release();
+  };
+  const onClick = (e: ReactMouseEvent) => {
+    if (e.timeStamp < swallowUntil.current) return;
+    setOpen(!open);
+  };
+  return {
+    sheet,
+    handle: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel: () => drag.current && release(),
+      onLostPointerCapture: (e: ReactPointerEvent<HTMLButtonElement>) => drag.current?.id === e.pointerId && release(),
+      onClick,
+    },
+  };
+}
+
 /** A codex entry as a two-page spread: ledger on the left, living specimen on the right. */
 export function CodexPage({ store }: { store: CodexStore }) {
   const pack = usePackMolecule(store);
   const molecule = pack.molecule;
   useSecondLanguage(store);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const { sheet, handle } = useSheetDrag(sheetOpen, setSheetOpen);
   const turn = store((s) => s.turn);
   const select = store((s) => s.select);
   const selectCodon = store((s) => s.selectCodon);
@@ -147,8 +233,8 @@ export function CodexPage({ store }: { store: CodexStore }) {
       <SkipLinks store={store} />
       <TopBar store={store} />
       <main className="spread">
-        <section className={`page page-left${sheetOpen ? " open" : ""}`} aria-label={t("page.ledger")}>
-          <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-expanded={sheetOpen}>
+        <section ref={sheet} className={`page page-left${sheetOpen ? " open" : ""}`} aria-label={t("page.ledger")}>
+          <button className="sheet-handle" {...handle} aria-expanded={sheetOpen}>
             <span className="sr">{t(sheetOpen ? "page.notesCollapse" : "page.notesExpand")}</span>
           </button>
           <Ledger store={store} molecule={molecule} />
