@@ -500,6 +500,9 @@ function Cabinet({ index, entries, progress, after }: {
                     "--arrive": `${(0.1 + n * 0.035).toFixed(2)}s`,
                     "--bob": `${(-((n * 0.618) % 1) * 7).toFixed(2)}s`,
                     "--hit": `${hits.get(e.id) ?? 0}px`,
+                    // The cloud packs drawings, not their boxes, so a small one can sit in a big one's empty
+                    // corner: smaller drawings lie on top, so the one under the pointer is the one it names.
+                    "--z": Math.min(2, Math.floor((3 * n) / Math.max(1, rank.size))),
                   } as React.CSSProperties
                 }
                 onPointerDown={(ev) => void (pointer.current = ev.pointerType)}
