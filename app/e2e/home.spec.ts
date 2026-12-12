@@ -81,8 +81,23 @@ test("pointing at a specimen names it; Shelves puts the same specimens on one sh
   await openHome(page);
   const [first] = readingOrder();
   const spec = page.locator(`.cab-spec[data-entry='${first.id}']`);
-  await spec.hover();
-  await expect(spec.locator(".cab-tag b")).toBeVisible();
+  // The cloud packs drawings close, so a neighbour can lie over this one's middle: point at a
+  // place where this specimen is the one on top (as a reader would), and again if the cloud
+  // was still settling.
+  await spec.scrollIntoViewIfNeeded();
+  await expect(async () => {
+    const at = await spec.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const points: [number, number][] = [];
+      for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) points.push([r.left + (r.width * i) / 10, r.top + (r.height * j) / 10]);
+      points.sort((a, b) => Math.hypot(a[0] - r.left - r.width / 2, a[1] - r.top - r.height / 2) - Math.hypot(b[0] - r.left - r.width / 2, b[1] - r.top - r.height / 2));
+      return points.find(([x, y]) => el.contains(document.elementFromPoint(x, y))) ?? null;
+    });
+    expect(at, "some part of the specimen is on top").not.toBeNull();
+    await page.mouse.move(2, 2);
+    await page.mouse.move(at![0], at![1], { steps: 4 });
+    await expect(spec.locator(".cab-tag b")).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 15000 });
   await expect(spec.locator(".cab-tag b")).toHaveText(first.title);
 
   await page.mouse.move(2, 2);
