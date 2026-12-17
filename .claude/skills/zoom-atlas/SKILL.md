@@ -140,7 +140,7 @@ The app's addresses and URL flags:
   - `npx wrangler rollback` (undo a bad deploy);
   - `npx wrangler tail biotech` (live logs).
   
-  Don't run `wrangler deploy` by hand: merges deploy through the workflow.
+  `npx wrangler deploy` by hand is normally wrong — merges deploy through the workflow. **While GitHub Actions is blocked on billing** (since 2026-12-12 jobs do not start, so neither checks nor the deploy run), a merge to `main` ships nothing: verify locally (`npm run build`, `npm run test:e2e:quick` plus the specs the change touches), then deploy by hand with `GITHUB_SHA=$(git rev-parse HEAD) npm run build && npx wrangler deploy` from `app/`, so the build id still cache-busts content fetches.
 - Commit messages end with the `Co-Authored-By` line the session gives you.
 
 ## Roadmap (the approved plan: M0–M5 done, M6 started)
