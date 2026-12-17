@@ -144,10 +144,29 @@ The build writes the site around the app from one source, `app/site/` (`sitePlug
 
 Workflow: build locally → pull request (its preview link) → review → merge, which deploys.
 
+## Predicted against measured
+
+Every specimen is drawn from measured coordinates, so the atlas can ask what a prediction gets
+right. `atlas_pipeline.predicted` compares each entry's deposited chains with their AlphaFold DB
+models and records how far apart they sit:
+
+```bash
+cd pipeline
+../.venv/bin/python -m atlas_pipeline.predicted --all --report            # refresh from the web
+../.venv/bin/python -m atlas_pipeline.predicted --all --report --offline  # from the cache alone
+```
+
+The models are cached in `assets-src/alphafold/` (CC BY 4.0, with `SOURCES.yaml`, `models.json`
+and `uniprot.json` recording what came from where), the results are committed under
+`docs/predicted-vs-measured/`, and the reading of them is [docs/predicted-vs-measured.md](docs/predicted-vs-measured.md):
+61 chains, median Cα RMSD 0.41 Å, and the misses explained. Nothing in this path runs in the app
+or adds a request to a student page.
+
 ## Data and licences
 
 - **Structures:** RCSB PDB, CC0 1.0. Each pack's `meta.json` records the PDB ID, method, resolution, DOI, revision date and SHA-256 of the source file.
 - **Fact sheet values:** cited in `content/facts/`.
+- **Predicted structures:** AlphaFold DB, CC BY 4.0 (Jumper et al. 2021; Varadi et al. 2022), cached in `assets-src/alphafold/` and used only in the comparison above, never in the app.
 - **Fonts:** EB Garamond, Inter and Caveat, self-hosted via `@fontsource` (OFL).
 - **Software:** every runtime package's licence text is written to `/licenses.txt` at build time; the credits page is `/licenses`.
 - **XR controller and hand models:** a self-hosted subset of `@webxr-input-profiles/assets` (MIT).
