@@ -498,7 +498,7 @@ PREDICT_KEYS = {"kind", "question", "options", "answer", "reveal", "feedback", "
 PREDICT_KINDS = {"choice"}
 OBSERVE_KEYS = {"view", "lod", "variant", "part", "codon"}
 EXPLAIN_KEYS = {"prompt", "model", "points"}
-HOOK_KEYS = {"question", "text"}
+HOOK_KEYS = {"question", "text", "invite"}
 EXPLAIN_POINTS = (2, 3)
 RECAP_LINES = (2, 4)
 
@@ -530,11 +530,15 @@ def _check_lesson(entry_id: str, e: dict, parts: set[str], live: re.Pattern) -> 
     hook = e.get("hook")
     if hook is not None:
         if not isinstance(hook, dict) or set(hook) - HOOK_KEYS or not _is_text(hook.get("question")):
-            raise ContentError(f"{where}: hook needs a question (and may have a text line)")
+            raise ContentError(f"{where}: hook needs a question (and may have a text line and an invite)")
         if "text" in hook and not _is_text(hook["text"]):
             raise ContentError(f"{where}: hook text must be a line of text")
+        if "invite" in hook and (not _is_text(hook["invite"]) or "\n" in hook["invite"].strip()):
+            raise ContentError(f"{where}: hook invite must be a line of text")
         if live.search(hook["question"]):
             raise ContentError(f"{where}: the hook question is also shown on other pages, so it may not link parts")
+        if live.search(hook.get("invite", "")):
+            raise ContentError(f"{where}: the hook invite is shown on the home page, so it may not link parts")
         for pid in live.findall(hook.get("text", "")):
             if pid not in parts:
                 raise ContentError(f"{where}: hook text links unknown part {{{pid}}}")

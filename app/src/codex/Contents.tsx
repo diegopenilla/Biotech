@@ -3,9 +3,10 @@ import { createPortal } from "react-dom";
 import { asset } from "../content/load";
 import { t } from "../i18n";
 import { fold, paddedNumber } from "../i18n/format";
+import type { CodexIndex } from "../content/schema";
 import type { CodexStore } from "../state/codex";
 import { entryHref } from "../state/params";
-import { labelledFound } from "../state/progress";
+import { labelledFound, type Progress } from "../state/progress";
 import { ContentsIcon } from "./icons";
 import { reducedMotion, turnRound, type Ink } from "./inks";
 import { LegalLinks } from "./LegalLinks";
@@ -30,6 +31,16 @@ export function Contents({ store, ref }: { store: CodexStore; ref?: React.Ref<Co
   const index = store((s) => s.index);
   const current = store((s) => s.entry.id);
   const progress = store((s) => s.progress);
+  return <ContentsView ref={ref} index={index} current={current} progress={progress} />;
+}
+
+/** The contents itself, for pages without an entry's store (the home page: no entry is open). */
+export function ContentsView({ index, current, progress, ref }: {
+  index: CodexIndex;
+  current: string | null;
+  progress: Progress;
+  ref?: React.Ref<ContentsHandle>;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const browseId = useId();
   const [query, setQuery] = useState("");

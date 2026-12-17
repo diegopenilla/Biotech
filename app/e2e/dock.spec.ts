@@ -110,14 +110,19 @@ test("the colour key lights a part as its label does, and labels under it step a
   await expect(page.locator("g.leader-label.covered")).toHaveCount(0);
 });
 
-test("a first visit points out Cut once; it is remembered in codex:v2", async ({ page }) => {
+test("a first visit points out Cut once (on a phone once the model is touched); it is remembered in codex:v2", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openView(page, "entry=hemoglobin", [], true);
   const coach = page.locator(".dock [data-action='cut'] .coach");
+  // Not over the specimen while the page is first read: on a phone it waits for a touch on the model.
+  await page.waitForTimeout(1500);
+  await expect(coach).toHaveCount(0);
+  await page.mouse.click(200, 300);
   await expect(coach).toBeVisible();
   const b = (await coach.boundingBox())!;
+  const cut = (await page.locator(".dock [data-action='cut']").boundingBox())!;
   expect(b.x).toBeGreaterThanOrEqual(0);
-  expect(b.x + b.width).toBeLessThanOrEqual(390);
+  expect(b.x + b.width).toBeLessThanOrEqual(cut.x); // beside Cut, over the dock's own row
   await page.mouse.click(200, 300);
   await expect(coach).toHaveCount(0);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("codex:v2") ?? "{}"));

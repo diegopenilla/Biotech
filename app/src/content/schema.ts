@@ -90,6 +90,10 @@ export const CodexIndexSchema = z.strictObject({
       parts: z.number().int().min(0).optional(),
       /** The entry's hook question (its lesson's opening), shown as "Next: …" at the end of the one before. */
       hook: z.string().optional(),
+      /** Plain words for the lesson, to follow 'Start with' on the home page. */
+      invite: z.string().optional(),
+      /** About how long the lesson takes, in minutes. */
+      minutes: z.number().int().min(1).optional(),
     }),
   ),
   /** Units shaped like a biology course, in its order; each lists its chapters in reading order. */

@@ -67,7 +67,7 @@ It checks the registry before writing anything. It refuses an id that is already
 
 Every entry is a short lesson: **Begin** (the hook) → its stops → **Recap**. The app draws the step bar, Back/Next and the `n`/`p` keys; the page text below is all an entry needs. Hemoglobin is the model to copy.
 
-- **Hook** (`hook: { question, text? }`): the question the lesson answers, phrased for a curious 12-year-old ("Why does your blood pick up oxygen in the lungs but let it go in your muscles?"). No live words in the question (it is also shown at the end of the previous entry); `text` is one optional line under it.
+- **Hook** (`hook: { question, text? }`): the question the lesson answers, phrased for a curious 12-year-old ("Why does your blood pick up oxygen in the lungs but let it go in your muscles?"). No live words in the question (it is also shown at the end of the previous entry); `text` is one optional line under it. `invite` (optional) names the lesson in plain words for a 10-year-old, written to follow "Start with …" on the home page ("the tiny motor that powers you"); no live words. It goes to the codex index (with `minutes`), not the page.
 - **`minutes`:** about how long it takes (whole minutes; most are 4–6).
 - **Stops:** two to four, each with view, lod, title and text of at most ~70 words.
   - In the text, `{part-id}` becomes a live word; `{part-id|other words}` sets its wording.

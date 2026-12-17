@@ -124,6 +124,8 @@ def index_units(doc: dict) -> Iterator[Unit]:
         yield f"entries.{e['id']}.title", e, "title"
         if _str(e, "hook"):
             yield f"entries.{e['id']}.hook", e, "hook"
+        if _str(e, "invite"):
+            yield f"entries.{e['id']}.invite", e, "invite"
     for u in doc["units"]:
         yield f"units.{u['id']}.title", u, "title"
     for c in doc["chapters"]:
@@ -213,7 +215,7 @@ def _entry_source(eid: str) -> dict[str, str]:
     if e.get("wonder"):
         tree["wonder"] = {"text": e["wonder"]["text"]}
     if e.get("hook"):
-        tree["hook"] = {k: e["hook"][k] for k in ("question", "text") if isinstance(e["hook"].get(k), str)}
+        tree["hook"] = {k: e["hook"][k] for k in ("question", "text", "invite") if isinstance(e["hook"].get(k), str)}
     if e.get("recap"):
         tree["recap"] = list(e["recap"])
     tree["variants"] = {vid: {"label": v["label"]} for vid, v in e.get("variants", {}).items()}
@@ -275,6 +277,8 @@ def source_key(doc_kind: str, doc_id: str | None, path: str) -> str:
         return f"entry/{doc_id}:{path}"
     if head == "entries" and rest.endswith(".hook"):
         return f"entry/{rest.rsplit('.', 1)[0]}:hook.question"  # an entry's hook, translated with its page
+    if head == "entries" and rest.endswith(".invite"):
+        return f"entry/{rest.rsplit('.', 1)[0]}:hook.invite"  # likewise its home-page invite
     if head == "chapters" and rest.endswith(".summary"):
         return f"codex:summaries.{rest.rsplit('.', 1)[0]}"  # before the generic case, which drops the field
     if head in ("entries", "chapters", "units"):

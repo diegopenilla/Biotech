@@ -4,11 +4,11 @@ import { asset } from "../content/load";
 import { t } from "../i18n";
 import { formatNumber, formatPercent } from "../i18n/format";
 import { CUT_MAX, CUT_START, cutAt, cutDepth } from "../render/cut";
-import { COACH, isAtBaseline, LOOKS, readerOpen, type CodexStore } from "../state/codex";
+import { COACH, isAtBaseline, LOOKS, readerOpen, stepIndex, type CodexStore } from "../state/codex";
 import { params } from "../state/params";
 import type { Molecule } from "../useMolecule";
 import { viewDirection } from "../views";
-import { CaretIcon, CheckIcon, CutIcon, GeneIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
+import { CaretIcon, CheckIcon, CrossIcon, CutIcon, GeneIcon, HeadsetIcon, IllustrationIcon, KeyIcon, LinkIcon, ResetIcon, ShadedIcon } from "./icons";
 import { xrStore } from "./Specimen";
 
 const LOOK_NAMES = { shaded: "dock.shaded", illustration: "dock.illustration" } as const;
@@ -60,7 +60,14 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
             onClick={() => setView(s.id)}
             aria-pressed={s.id === view}
           >
-            <img src={asset(molecule.path + s.ink)} alt="" draggable={false} />
+            <img
+              src={asset(molecule.path + s.ink)}
+              alt=""
+              draggable={false}
+              // A drawing that doesn't arrive (offline) leaves its place blank, not the browser's broken image.
+              onError={(e) => e.currentTarget.setAttribute("data-missing", "")}
+              onLoad={(e) => e.currentTarget.removeAttribute("data-missing")}
+            />
             <span>{s.label}</span>
           </button>
         ))}
@@ -69,15 +76,19 @@ export function OrbitStrip({ store, molecule }: { store: CodexStore; molecule: M
   );
 }
 
-/** How the dock keeps to one row, roomiest first: words beside the tools, then beside Cut only, then the variants in a menu. */
+/**
+ * How the dock keeps to one row, roomiest first: words beside the tools, then beside Cut only,
+ * then the variants in a menu, then (phones) everything that is shown behind one pill and a sheet.
+ */
 const FITS = [
-  { words: "all", menu: false },
-  { words: "cut", menu: false },
-  { words: "cut", menu: true },
-  { words: "none", menu: true },
+  { words: "all", menu: false, fold: false },
+  { words: "cut", menu: false, fold: false },
+  { words: "cut", menu: true, fold: false },
+  { words: "none", menu: true, fold: false },
+  { words: "none", menu: true, fold: true },
 ] as const;
-/** The same, for an entry with one variant (no menu to fall back to). */
-const FITS_ONE = [FITS[0], FITS[1], { words: "none", menu: false }] as const;
+/** The same, for an entry with one variant (no variant menu to fall back to). */
+const FITS_ONE = [FITS[0], FITS[1], { words: "none", menu: false, fold: false }, { words: "none", menu: false, fold: true }] as const;
 
 /**
  * The dock no longer fits one row: what is shown wraps (wider screens) or would scroll (phones),
@@ -88,11 +99,11 @@ function crowded(dock: HTMLElement): boolean {
   if (!view?.firstElementChild) return false;
   const groups = [...view.children] as HTMLElement[];
   const top = groups[0].offsetTop;
-  const name = view.querySelector(".variant-name");
+  const names = [...view.querySelectorAll(".variant-name")];
   return (
     view.scrollWidth > view.clientWidth + 1 ||
     groups.some((g) => g.offsetTop > top + 8 || g.offsetHeight > 40) ||
-    (name !== null && name.scrollWidth > name.clientWidth + 1)
+    names.some((name) => name.scrollWidth > name.clientWidth + 1)
   );
 }
 
@@ -127,13 +138,18 @@ function Seg({ label, chosen, className, children }: { label: string; chosen: un
 }
 
 /**
- * The organisms or forms as one pill naming the one shown, opening a menu of them all (when the
- * dock is short of room). The menu is laid in the dock, not in the row, which may scroll and clip it.
+ * The organisms or forms (or Atoms and Residues) as one pill naming the one shown, opening a menu
+ * of them all (when the dock is short of room). The menu is laid in the dock, not in the row,
+ * which may scroll and clip it.
  */
-function VariantMenu({ store, label }: { store: CodexStore; label: string }) {
-  const variants = store((s) => s.entry.variants);
-  const variant = store((s) => s.variant);
-  const setVariant = store((s) => s.setVariant);
+function ChoiceMenu({ label, choices, chosen, choose, action }: {
+  label: string;
+  /** An option with an icon shows only its icon in the pill (its name is in the menu and the pill's label). */
+  choices: { id: string; label: string; hint?: string; icon?: ReactNode }[];
+  chosen: string;
+  choose(id: string): void;
+  action: string;
+}) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -157,7 +173,7 @@ function VariantMenu({ store, label }: { store: CodexStore; label: string }) {
     menu.current.style.left = `${Math.max(0, Math.round(b.left - d.left))}px`;
     menu.current.style.top = `${Math.round(b.bottom - d.top + 8)}px`;
   }, [open, dock]);
-  const current = variants.find((v) => v.id === variant) ?? variants[0];
+  const current = choices.find((v) => v.id === chosen) ?? choices[0];
   const close = () => {
     setOpen(false);
     button.current?.focus();
@@ -169,20 +185,24 @@ function VariantMenu({ store, label }: { store: CodexStore; label: string }) {
   };
   const blur = (e: React.FocusEvent) => open && !inside(e.relatedTarget) && setOpen(false);
   // In the dock, yet still inside this component for React: its keys and focus reach the handlers below.
-  const choices = (
+  const options = (
     <div id={id} ref={menu} className="dock-menu" role="radiogroup" aria-label={label} hidden={!open}>
-      {variants.map((v) => (
+      {choices.map((v) => (
         <button
           key={v.id}
           role="radio"
-          aria-checked={v.id === variant}
+          aria-checked={v.id === chosen}
+          title={v.hint}
           onClick={() => {
-            setVariant(v.id);
+            choose(v.id);
             close();
           }}
         >
-          {v.label}
-          {v.id === variant && <CheckIcon />}
+          <span className="dock-menu-name">
+            {v.icon}
+            {v.label}
+          </span>
+          {v.id === chosen && <CheckIcon />}
         </button>
       ))}
     </div>
@@ -192,16 +212,135 @@ function VariantMenu({ store, label }: { store: CodexStore; label: string }) {
       <button
         ref={button}
         className="variant-button"
-        data-action="variants"
+        data-action={action}
         aria-expanded={open}
         aria-controls={id}
         aria-label={t("dock.variantChoice", { group: label, choice: current.label })}
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="variant-name">{current.label}</span>
+        {current.icon ?? <span className="variant-name">{current.label}</span>}
         <CaretIcon />
       </button>
-      {dock && createPortal(choices, dock)}
+      {dock && createPortal(options, dock)}
+    </div>
+  );
+}
+
+/** One group of choices in the view sheet: a radiogroup of rows a thumb can hit, each at full length. */
+function SheetChoices({ label, choices, chosen, choose, attr, wide }: {
+  label: string;
+  choices: { id: string; label: string; hint?: string; icon?: ReactNode }[];
+  chosen: string;
+  choose(id: string): void;
+  /** The data attribute each row carries, for tests and styles (data-variant, data-lod, data-look). */
+  attr: string;
+  /** One row each (long names); otherwise side by side. */
+  wide?: boolean;
+}) {
+  const id = useId();
+  return (
+    <section className="sheet-group">
+      <h3 id={id}>{label}</h3>
+      <div className={`sheet-choices${wide ? " wide" : ""}`} role="radiogroup" aria-labelledby={id}>
+        {choices.map((c) => (
+          <button key={c.id} role="radio" aria-checked={c.id === chosen} {...{ [`data-${attr}`]: c.id }} onClick={() => choose(c.id)}>
+            {c.icon}
+            <span className="sheet-choice-name">
+              {c.label}
+              {c.hint && <small>{c.hint}</small>}
+            </span>
+            {c.id === chosen && <CheckIcon />}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Phones: what is shown (the organism or form, atoms or residues, the drawing style) behind one
+ * pill that names the variant in full (on two lines if it must), opening a sheet from the bottom
+ * with every choice at full length and a thumb's height. The model stays in view above the sheet,
+ * so each choice is seen as it is made; Close, Escape or a tap above the sheet puts it away.
+ */
+function ViewSheet({ store, groupLabel }: { store: CodexStore; groupLabel: string }) {
+  const entry = store((s) => s.entry);
+  const variant = store((s) => s.variant);
+  const lod = store((s) => s.lod);
+  const look = store((s) => s.look);
+  const { setVariant, setLod, setLook } = store.getState();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const many = entry.variants.length > 1;
+  const name = many
+    ? (entry.variants.find((v) => v.id === variant) ?? entry.variants[0]).label
+    : t(lod === 0 ? "dock.atoms" : "dock.residues");
+  const LookIcon = LOOK_ICONS[look];
+  const close = () => dialog.current?.close();
+  const sheet = (
+    <dialog
+      id={id}
+      ref={dialog}
+      className="view-sheet"
+      aria-labelledby={`${id}-title`}
+      onClose={() => setOpen(false)}
+      // A press on the backdrop (the dialog box itself, outside its content) puts the sheet away.
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
+      <div className="view-sheet-inner">
+        <div className="view-sheet-head">
+          <h2 id={`${id}-title`}>{t("dock.view")}</h2>
+          <button className="view-sheet-close" data-action="close" onClick={close} aria-label={t("dock.viewClose")}>
+            <CrossIcon />
+          </button>
+        </div>
+        {many && (
+          <SheetChoices label={groupLabel} choices={entry.variants} chosen={variant} choose={setVariant} attr="variant" wide />
+        )}
+        <SheetChoices
+          label={t("dock.detail")}
+          choices={[
+            { id: "0", label: t("dock.atoms"), hint: t("dock.atomsHint") },
+            { id: "1", label: t("dock.residues"), hint: t("dock.residuesHint") },
+          ]}
+          chosen={String(lod)}
+          choose={(v) => setLod(Number(v))}
+          attr="lod"
+          wide
+        />
+        <SheetChoices
+          label={t("dock.style")}
+          choices={LOOKS.map((l) => {
+            const Icon = LOOK_ICONS[l];
+            return { id: l, label: t(LOOK_NAMES[l]), icon: <Icon /> };
+          })}
+          chosen={look}
+          choose={(v) => setLook(v as (typeof LOOKS)[number])}
+          attr="look"
+        />
+      </div>
+    </dialog>
+  );
+  return (
+    <div className="variant-menu view-menu">
+      <button
+        className="variant-button view-button"
+        data-action="view"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={t("dock.variantChoice", { group: t("dock.view"), choice: name })}
+        onClick={() => {
+          dialog.current?.showModal();
+          setOpen(true);
+        }}
+      >
+        <LookIcon />
+        <span className="view-name">{name}</span>
+        <CaretIcon />
+      </button>
+      {createPortal(sheet, document.body)}
     </div>
   );
 }
@@ -271,13 +410,28 @@ function ColourKey({ store, molecule }: { store: CodexStore; molecule: Molecule 
 /**
  * A first visit on this device points out Cut once, with a line saying what it does; it stays
  * until the learner presses or types anything, and is remembered (settings.coach in codex:v2).
+ * On a phone it waits until the learner has touched the model or gone past the lesson's first
+ * step, so it is not over the specimen while the page is first read (codex.css sets it beside Cut,
+ * in a shorter line that keeps within the dock's row).
  */
 function useCutCoach(store: CodexStore, ready: boolean) {
   const seen = store((s) => ((s.progress.settings.coach ?? 0) & COACH.cut) !== 0);
   const reviewing = store((s) => s.reviewing);
+  const moved = store((s) => stepIndex(s) > 0);
+  const [touched, setTouched] = useState(false);
+  const [phone] = useState(() => window.matchMedia("(max-width: 900px)").matches);
   const [showing, setShowing] = useState(false);
   useEffect(() => {
-    if (seen || !ready || reviewing) return setShowing(false);
+    if (!phone || touched || moved || seen) return;
+    const touch = (e: PointerEvent) => {
+      if (e.target instanceof Element && e.target.closest("#specimen canvas")) setTouched(true);
+    };
+    document.addEventListener("pointerup", touch);
+    return () => document.removeEventListener("pointerup", touch);
+  }, [phone, touched, moved, seen]);
+  const later = !phone || touched || moved;
+  useEffect(() => {
+    if (seen || !ready || reviewing || !later) return setShowing(false);
     setShowing(true);
     const done = () => store.getState().seeCoach(COACH.cut);
     document.addEventListener("pointerdown", done);
@@ -286,8 +440,8 @@ function useCutCoach(store: CodexStore, ready: boolean) {
       document.removeEventListener("pointerdown", done);
       document.removeEventListener("keydown", done);
     };
-  }, [store, seen, ready, reviewing]);
-  return showing;
+  }, [store, seen, ready, reviewing, later]);
+  return { showing, phone };
 }
 
 /**
@@ -332,13 +486,15 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
   const fits = entry.variants.length > 1 ? FITS : FITS_ONE;
   const [fit, setFit] = useState(0);
   const [measure, setMeasure] = useState(0);
-  const { words, menu } = fits[Math.min(fit, fits.length - 1)];
+  const { words, menu, fold } = fits[Math.min(fit, fits.length - 1)];
   useLayoutEffect(() => {
     const el = dock.current;
     if (!el) return;
+    // Measured without the fade's room at the end (codex.css), which only an overflowing row takes.
+    const view = el.querySelector(".dock-view");
+    view?.removeAttribute("data-more");
     if (fit < fits.length - 1 && crowded(el)) return setFit(fit + 1);
     // Still too wide at the last step (phones): the row scrolls, and fades out where it goes on.
-    const view = el.querySelector(".dock-view");
     view?.toggleAttribute("data-more", view.scrollWidth > view.clientWidth + 1);
   }, [fit, fits, measure]);
   useEffect(() => {
@@ -356,51 +512,63 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
   }, []);
   const word = (tool: "cut" | "other", text: string) =>
     (words === "all" || (words === "cut" && tool === "cut")) && <span className="tool-word">{text}</span>;
-  const coach = useCutCoach(store, molecule !== null);
+  const { showing: coach, phone } = useCutCoach(store, molecule !== null);
   const coachId = useId();
   const groupLabel = t(oneOrganism ? "dock.form" : "dock.organism");
 
   return (
     <div className="dock" ref={dock}>
       <div className="dock-view">
-        {entry.variants.length > 1 &&
-          (menu ? (
-            <VariantMenu store={store} label={groupLabel} />
-          ) : (
-            <Seg label={groupLabel} chosen={variant}>
-              {entry.variants.map((v) => (
-                <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
-                  {v.label}
-                </button>
+        {fold ? (
+          <ViewSheet store={store} groupLabel={groupLabel} />
+        ) : (
+          <>
+            {entry.variants.length > 1 &&
+              (menu ? (
+                <ChoiceMenu
+                  label={groupLabel}
+                  choices={entry.variants}
+                  chosen={variant}
+                  choose={setVariant}
+                  action="variants"
+                />
+              ) : (
+                <Seg label={groupLabel} chosen={variant}>
+                  {entry.variants.map((v) => (
+                    <button key={v.id} role="radio" aria-checked={v.id === variant} onClick={() => setVariant(v.id)}>
+                      {v.label}
+                    </button>
+                  ))}
+                </Seg>
               ))}
-            </Seg>
-          ))}
-        <Seg label={t("dock.detail")} chosen={lod}>
-          <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
-            {t("dock.atoms")}
-          </button>
-          <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
-            {t("dock.residues")}
-          </button>
-        </Seg>
-        <Seg label={t("dock.style")} chosen={look} className="seg-icons">
-          {LOOKS.map((l) => {
-            const Icon = LOOK_ICONS[l];
-            return (
-              <button
-                key={l}
-                role="radio"
-                data-look={l}
-                aria-checked={look === l}
-                onClick={() => setLook(l)}
-                aria-label={t(LOOK_NAMES[l])}
-                data-tip={t(LOOK_NAMES[l])}
-              >
-                <Icon />
+            <Seg label={t("dock.detail")} chosen={lod}>
+              <button role="radio" aria-checked={lod === 0} onClick={() => setLod(0)} title={t("dock.atomsHint")}>
+                {t("dock.atoms")}
               </button>
-            );
-          })}
-        </Seg>
+              <button role="radio" aria-checked={lod === 1} onClick={() => setLod(1)} title={t("dock.residuesHint")}>
+                {t("dock.residues")}
+              </button>
+            </Seg>
+            <Seg label={t("dock.style")} chosen={look} className="seg-icons">
+              {LOOKS.map((l) => {
+                const Icon = LOOK_ICONS[l];
+                return (
+                  <button
+                    key={l}
+                    role="radio"
+                    data-look={l}
+                    aria-checked={look === l}
+                    onClick={() => setLook(l)}
+                    aria-label={t(LOOK_NAMES[l])}
+                    data-tip={t(LOOK_NAMES[l])}
+                  >
+                    <Icon />
+                  </button>
+                );
+              })}
+            </Seg>
+          </>
+        )}
       </div>
       <div className="dock-tools">
         <ResetButton store={store} />
@@ -417,7 +585,8 @@ export function ControlsDock({ store, molecule }: { store: CodexStore; molecule:
           {word("cut", t("dock.cut"))}
           {coach && (
             <span className="coach" id={coachId} aria-hidden>
-              {t("dock.cutCoach")}
+              {/* On a phone it sits beside Cut, over the dock's own row: a shorter line keeps it off the model. */}
+              {t(phone ? "dock.cutCoachShort" : "dock.cutCoach")}
             </span>
           )}
         </button>

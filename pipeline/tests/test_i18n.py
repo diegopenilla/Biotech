@@ -134,6 +134,18 @@ def test_the_index_hook_is_the_entrys_translated_hook():
     assert item["hook"] != compile_entry("atp-synthase")["hook"]["question"]
 
 
+def test_the_index_invite_is_the_entrys_translated_invite():
+    """The home page's invite is translated with its entry (entry/<id>:hook.invite), not on the page."""
+    page = compile_entry("atp-synthase", lang="de")
+    item = next(e for e in compile_index(lang="de")["entries"] if e["id"] == "atp-synthase")
+    english = next(e for e in compile_index()["entries"] if e["id"] == "atp-synthase")
+    assert "invite" not in page["hook"]
+    assert item["invite"] == i18n.translations("de").units["entry/atp-synthase:hook.invite"]
+    assert item["invite"] != english["invite"]
+    assert item["minutes"] == english["minutes"]
+    assert i18n.source_key("index", None, "entries.atp-synthase.invite") == "entry/atp-synthase:hook.invite"
+
+
 def test_text_must_be_nfc_and_finished(sandbox):
     path, data = overlay(sandbox)
     data["subtitle"] = unicodedata.normalize("NFD", "El motor rotatorio más pequeño")

@@ -171,7 +171,9 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "why": _why(text.get("why")),
         "wonder": text.get("wonder"),
         "habitat": text.get("habitat"),
-        **{k: text[k] for k in ("hook", "minutes", "recap") if text.get(k) is not None},
+        # The page's hook is its question and line; the invite is for the home page (the index).
+        **({"hook": {k: text["hook"][k] for k in ("question", "text") if k in text["hook"]}} if text.get("hook") else {}),
+        **{k: text[k] for k in ("minutes", "recap") if text.get(k) is not None},
         "zoom_trail": [_registry_ref(e) for e in text.get("zoom_trail", [])],
         "related": [_registry_ref(e) for e in text.get("related", [])],
         "default_variant": default,
@@ -226,6 +228,10 @@ def _source_index(packs_root: Path = OUT) -> dict:
             item["parts"] = len(meta["parts"])
             if text.get("hook"):
                 item["hook"] = text["hook"]["question"]
+                if text["hook"].get("invite"):
+                    item["invite"] = text["hook"]["invite"]
+            if text.get("minutes") is not None:
+                item["minutes"] = text["minutes"]
         entries.append(item)
     reg = codex()
     chapters = {c["id"]: c for c in reg["chapters"]}
