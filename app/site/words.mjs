@@ -88,6 +88,33 @@ export const WORDS = {
       ],
       trademarks: "Trademarks",
     },
+    predicted: {
+      title: "Predicted against measured",
+      description: "Every structure in Zoomarium was measured atom by atom. This page compares those measurements with what a prediction from the sequence alone gets right, and where it does not.",
+      intro: "Every specimen here is drawn from coordinates somebody measured in a laboratory. A prediction can now answer the same question in minutes, from the sequence alone. So how close does it come?",
+      sections: [
+        { h: "How the comparison works", p: [
+          "For each protein in the atlas we find which protein it is, take the model that has already been published for it, lay the two structures on top of each other by matching their sequences, and measure how far apart the atoms end up. The distance is in ångströms (Å). A carbon atom is about 1.5 Å across, so a distance under half an ångström means the prediction and the experiment put the atoms in the same place.",
+          "Each prediction also carries its own confidence: a number out of 100 for every residue. Both numbers are in the table below.",
+          "All of it was worked out once, beforehand, and the answers stored here. Reading this page contacts nobody: your browser speaks only to this site.",
+        ] },
+        { h: "What it found", p: [
+          "{chains} proteins across {variants} specimens. Half of them sit within {median} of the measured atoms, and {underHalf} of {chains} within half an ångström. For an ordinary, well-folded protein, a prediction made from the sequence alone is the same structure the experiment found.",
+          "The prediction knows when to doubt itself. Where its own confidence was 95 or more ({sureN} proteins), it sat {sureMean} from the measurement on average. Where confidence was lower ({unsureN} proteins), {unsureMean}.",
+          "Where it misses, the reason has a name. Calmodulin is the clearest case: taken whole, the prediction is several ångströms out, but superpose each of its two lobes on its own and each lands within a third of an ångström. The error is not in the shape of the protein but in the angle between its halves — which is exactly what calmodulin is famous for changing. The prediction is not wrong; it gives one answer to a question that has many.",
+          "The largest distance in the table belongs to the amyloid fibril, and that is not really a failure either. The published prediction is of a single chain, while the measured structure is a stack of chains gripping one another. Its own confidence, below 60, says so before any measurement does.",
+        ] },
+        { h: "What is left out", p: [
+          "The largest machines. A ribosome holds more than fifty different proteins, and predictions come one protein at a time, so comparing them would say nothing about how the machine fits together.",
+          "Chains that exist only in a laboratory — an antibody from a cell line, a synthetic peptide — have no entry to predict from, and very short fragments are left out as well. So are the metals, haems and other guests a protein holds: a prediction of the protein alone never includes them, which makes some of these comparisons a little unfair to the measurement.",
+        ] },
+        { h: "Where this comes from", p: [
+          "Predicted structures: the [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk) at EMBL-EBI, shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Jumper and others, Nature 596:583, 2021; Varadi and others, Nucleic Acids Research 50:D439, 2022).",
+          "Measured structures: the Protein Data Bank, free of copyright restrictions. Each specimen names its own structure and the paper that described it, on its page, beside the [licences](@licenses).",
+        ] },
+      ],
+      table: { title: "Protein by protein", caption: "Ordered by distance, the furthest first. Confidence is the prediction's own, out of 100.", entry: "Specimen", protein: "Protein", distance: "Distance", confidence: "Confidence" },
+    },
     impressum: {
       title: "Legal notice (Impressum)",
       intro: "Who runs this website, as German law requires.",
@@ -166,6 +193,33 @@ export const WORDS = {
         ] },
       ],
       trademarks: "Marcas",
+    },
+    predicted: {
+      title: "Predicho frente a medido",
+      description: "Cada estructura de Zoomarium se midió átomo a átomo. Esta página compara esas medidas con lo que acierta una predicción hecha solo a partir de la secuencia, y con aquello en lo que no acierta.",
+      intro: "Cada espécimen de aquí está dibujado a partir de coordenadas que alguien midió en un laboratorio. Hoy una predicción responde a la misma pregunta en minutos, solo a partir de la secuencia. ¿Cuánto se acerca?",
+      sections: [
+        { h: "Cómo se compara", p: [
+          "Para cada proteína del atlas averiguamos de qué proteína se trata, tomamos el modelo ya publicado para ella, superponemos las dos estructuras haciendo coincidir sus secuencias y medimos a qué distancia quedan los átomos. La distancia va en ángstroms (Å). Un átomo de carbono mide unos 1,5 Å de ancho, así que una distancia menor de medio ángstrom significa que la predicción y el experimento colocan los átomos en el mismo sitio.",
+          "Cada predicción lleva además su propia confianza: un número sobre 100 para cada residuo. Ambas cifras están en la tabla de abajo.",
+          "Todo se calculó una vez, de antemano, y las respuestas se guardaron aquí. Leer esta página no contacta con nadie: tu navegador solo habla con este sitio.",
+        ] },
+        { h: "Qué se encontró", p: [
+          "{chains} proteínas en {variants} especímenes. La mitad queda a menos de {median} de los átomos medidos, y {underHalf} de {chains} a menos de medio ángstrom. Para una proteína corriente y bien plegada, una predicción hecha solo con la secuencia es la misma estructura que halló el experimento.",
+          "La predicción sabe cuándo dudar de sí misma. Donde su propia confianza fue de 95 o más ({sureN} proteínas), quedó a {sureMean} de la medida de media. Donde la confianza fue menor ({unsureN} proteínas), a {unsureMean}.",
+          "Cuando falla, el motivo tiene nombre. La calmodulina es el caso más claro: entera, la predicción se aparta varios ángstroms, pero si se superpone cada uno de sus dos lóbulos por separado, cada uno queda a menos de un tercio de ángstrom. El error no está en la forma de la proteína, sino en el ángulo entre sus mitades, que es justo lo que la calmodulina es famosa por cambiar. La predicción no se equivoca: da una respuesta a una pregunta que tiene muchas.",
+          "La mayor distancia de la tabla es la de la fibra amiloide, y tampoco es un fracaso. La predicción publicada es de una sola cadena, mientras que la estructura medida es una pila de cadenas agarradas entre sí. Su propia confianza, por debajo de 60, ya lo dice antes de medir nada.",
+        ] },
+        { h: "Qué queda fuera", p: [
+          "Las máquinas más grandes. Un ribosoma reúne más de cincuenta proteínas distintas, y las predicciones llegan de una en una, así que compararlas no diría nada sobre cómo encaja la máquina.",
+          "Las cadenas que solo existen en un laboratorio —un anticuerpo de una línea celular, un péptido sintético— no tienen una entrada de la que partir, y los fragmentos muy cortos también quedan fuera. Y lo mismo los metales, los hemos y los demás huéspedes que lleva una proteína: una predicción de la proteína sola nunca los incluye, lo que hace que algunas de estas comparaciones sean un poco injustas con la medida.",
+        ] },
+        { h: "De dónde viene esto", p: [
+          "Estructuras predichas: la [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk) del EMBL-EBI, compartida con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Jumper y otros, Nature 596:583, 2021; Varadi y otros, Nucleic Acids Research 50:D439, 2022).",
+          "Estructuras medidas: el Protein Data Bank, libre de restricciones de copyright. Cada espécimen nombra su estructura y el artículo que la describió en su propia página, junto a las [licencias](@licenses).",
+        ] },
+      ],
+      table: { title: "Proteína a proteína", caption: "Ordenadas por distancia, primero la mayor. La confianza es la de la propia predicción, sobre 100.", entry: "Espécimen", protein: "Proteína", distance: "Distancia", confidence: "Confianza" },
     },
     impressum: {
       title: "Aviso legal (Impressum)",
@@ -246,6 +300,33 @@ export const WORDS = {
       ],
       trademarks: "Marcas",
     },
+    predicted: {
+      title: "Previsto frente ao medido",
+      description: "Cada estrutura do Zoomarium foi medida átomo a átomo. Esta página compara essas medidas com aquilo que uma previsão feita apenas a partir da sequência acerta — e com aquilo em que ela erra.",
+      intro: "Cada espécime daqui é desenhado a partir de coordenadas que alguém mediu num laboratório. Hoje uma previsão responde à mesma pergunta em minutos, apenas a partir da sequência. Quão perto ela chega?",
+      sections: [
+        { h: "Como a comparação é feita", p: [
+          "Para cada proteína do atlas descobrimos de que proteína se trata, tomamos o modelo já publicado para ela, sobrepomos as duas estruturas fazendo coincidir suas sequências e medimos a que distância os átomos ficam. A distância é dada em ångströms (Å). Um átomo de carbono tem cerca de 1,5 Å de largura, então uma distância menor que meio ångström significa que a previsão e o experimento colocam os átomos no mesmo lugar.",
+          "Cada previsão traz também a sua própria confiança: um número de 0 a 100 para cada resíduo. Os dois números estão na tabela abaixo.",
+          "Tudo foi calculado uma vez, de antemão, e as respostas ficaram guardadas aqui. Ler esta página não contata ninguém: seu navegador fala apenas com este site.",
+        ] },
+        { h: "O que foi encontrado", p: [
+          "{chains} proteínas em {variants} espécimes. Metade delas fica a menos de {median} dos átomos medidos, e {underHalf} de {chains} a menos de meio ångström. Para uma proteína comum e bem enovelada, uma previsão feita só com a sequência é a mesma estrutura que o experimento encontrou.",
+          "A previsão sabe quando duvidar de si mesma. Onde a sua própria confiança foi 95 ou mais ({sureN} proteínas), ela ficou a {sureMean} da medida, em média. Onde a confiança foi menor ({unsureN} proteínas), a {unsureMean}.",
+          "Quando erra, o motivo tem nome. A calmodulina é o caso mais claro: inteira, a previsão se afasta vários ångströms, mas se sobrepusermos cada um dos seus dois lóbulos separadamente, cada um fica a menos de um terço de ångström. O erro não está na forma da proteína, e sim no ângulo entre suas metades — justamente o que a calmodulina é famosa por mudar. A previsão não está errada: ela dá uma resposta a uma pergunta que tem muitas.",
+          "A maior distância da tabela é a da fibrila amiloide, e isso também não é bem uma falha. A previsão publicada é de uma única cadeia, enquanto a estrutura medida é uma pilha de cadeias agarradas umas às outras. A sua própria confiança, abaixo de 60, já diz isso antes de qualquer medida.",
+        ] },
+        { h: "O que fica de fora", p: [
+          "As maiores máquinas. Um ribossomo reúne mais de cinquenta proteínas diferentes, e as previsões vêm uma proteína de cada vez, de modo que compará-las não diria nada sobre como a máquina se encaixa.",
+          "Cadeias que só existem em laboratório — um anticorpo de uma linhagem celular, um peptídeo sintético — não têm um registro do qual partir, e fragmentos muito curtos também ficam de fora. O mesmo vale para os metais, os hemes e os demais hóspedes que uma proteína carrega: uma previsão da proteína sozinha nunca os inclui, o que torna algumas destas comparações um pouco injustas com a medida.",
+        ] },
+        { h: "De onde isto vem", p: [
+          "Estruturas previstas: o [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk) do EMBL-EBI, compartilhado sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Jumper e outros, Nature 596:583, 2021; Varadi e outros, Nucleic Acids Research 50:D439, 2022).",
+          "Estruturas medidas: o Protein Data Bank, livre de restrições de direitos autorais. Cada espécime nomeia a sua estrutura e o artigo que a descreveu na própria página, ao lado das [licenças](@licenses).",
+        ] },
+      ],
+      table: { title: "Proteína por proteína", caption: "Em ordem de distância, a maior primeiro. A confiança é a da própria previsão, de 0 a 100.", entry: "Espécime", protein: "Proteína", distance: "Distância", confidence: "Confiança" },
+    },
     impressum: {
       title: "Aviso legal (Impressum)",
       intro: "Quem mantém este site, como exige a lei alemã.",
@@ -325,6 +406,33 @@ export const WORDS = {
       ],
       trademarks: "Marques",
     },
+    predicted: {
+      title: "Prédit face au mesuré",
+      description: "Chaque structure de Zoomarium a été mesurée atome par atome. Cette page compare ces mesures à ce qu'une prédiction faite à partir de la seule séquence réussit — et à ce qu'elle manque.",
+      intro: "Chaque spécimen présenté ici est dessiné à partir de coordonnées mesurées en laboratoire. Une prédiction répond aujourd'hui à la même question en quelques minutes, à partir de la seule séquence. À quel point s'en approche-t-elle ?",
+      sections: [
+        { h: "Comment la comparaison est faite", p: [
+          "Pour chaque protéine de l'atlas, nous cherchons de quelle protéine il s'agit, nous prenons le modèle déjà publié pour elle, nous superposons les deux structures en faisant correspondre leurs séquences, et nous mesurons l'écart entre les atomes. La distance est donnée en ångströms (Å). Un atome de carbone fait environ 1,5 Å de large : une distance inférieure à un demi-ångström signifie que la prédiction et l'expérience placent les atomes au même endroit.",
+          "Chaque prédiction porte aussi sa propre confiance : une note sur 100 pour chaque résidu. Les deux nombres figurent dans le tableau ci-dessous.",
+          "Tout cela a été calculé une fois, à l'avance, et les réponses sont conservées ici. Lire cette page ne contacte personne : votre navigateur ne parle qu'à ce site.",
+        ] },
+        { h: "Ce que cela donne", p: [
+          "{chains} protéines dans {variants} spécimens. La moitié se tient à moins de {median} des atomes mesurés, et {underHalf} sur {chains} à moins d'un demi-ångström. Pour une protéine ordinaire et bien repliée, une prédiction faite à partir de la seule séquence est la structure même que l'expérience a trouvée.",
+          "La prédiction sait quand douter d'elle-même. Là où sa propre confiance atteignait 95 ou plus ({sureN} protéines), elle se tenait en moyenne à {sureMean} de la mesure. Là où la confiance était plus faible ({unsureN} protéines), à {unsureMean}.",
+          "Quand elle manque sa cible, la raison a un nom. La calmoduline est le cas le plus clair : prise entière, la prédiction s'écarte de plusieurs ångströms, mais si l'on superpose chacun de ses deux lobes séparément, chacun tombe à moins d'un tiers d'ångström. L'erreur n'est pas dans la forme de la protéine mais dans l'angle entre ses moitiés — précisément ce que la calmoduline est réputée changer. La prédiction n'a pas tort : elle donne une réponse à une question qui en admet plusieurs.",
+          "La plus grande distance du tableau est celle de la fibrille amyloïde, et ce n'est pas non plus un échec. La prédiction publiée porte sur une seule chaîne, alors que la structure mesurée est un empilement de chaînes agrippées les unes aux autres. Sa propre confiance, inférieure à 60, le dit avant toute mesure.",
+        ] },
+        { h: "Ce qui est laissé de côté", p: [
+          "Les plus grandes machines. Un ribosome réunit plus de cinquante protéines différentes, et les prédictions arrivent une protéine à la fois : les comparer ne dirait rien de la façon dont la machine s'assemble.",
+          "Les chaînes qui n'existent qu'en laboratoire — un anticorps issu d'une lignée cellulaire, un peptide de synthèse — n'ont aucune fiche d'où partir, et les fragments très courts sont également écartés. Il en va de même des métaux, des hèmes et des autres hôtes qu'une protéine abrite : une prédiction de la seule protéine ne les comprend jamais, ce qui rend certaines de ces comparaisons un peu injustes envers la mesure.",
+        ] },
+        { h: "D'où cela vient", p: [
+          "Structures prédites : l'[AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk) de l'EMBL-EBI, partagée sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Jumper et coll., Nature 596:583, 2021 ; Varadi et coll., Nucleic Acids Research 50:D439, 2022).",
+          "Structures mesurées : la Protein Data Bank, libre de toute restriction de droit d'auteur. Chaque spécimen nomme sa structure et l'article qui l'a décrite sur sa propre page, à côté des [licences](@licenses).",
+        ] },
+      ],
+      table: { title: "Protéine par protéine", caption: "Classées par distance, la plus grande d'abord. La confiance est celle de la prédiction elle-même, sur 100.", entry: "Spécimen", protein: "Protéine", distance: "Distance", confidence: "Confiance" },
+    },
     impressum: {
       title: "Mentions légales (Impressum)",
       intro: "Qui gère ce site, comme l’exige la loi allemande.",
@@ -403,6 +511,33 @@ export const WORDS = {
         ] },
       ],
       trademarks: "Marken",
+    },
+    predicted: {
+      title: "Vorhersage gegen Messung",
+      description: "Jede Struktur in Zoomarium wurde Atom für Atom gemessen. Diese Seite hält diesen Messungen gegenüber, was eine Vorhersage allein aus der Sequenz trifft — und was nicht.",
+      intro: "Jedes Exemplar hier ist nach Koordinaten gezeichnet, die jemand im Labor gemessen hat. Eine Vorhersage beantwortet dieselbe Frage heute in Minuten, allein aus der Sequenz. Wie nah kommt sie heran?",
+      sections: [
+        { h: "Wie verglichen wird", p: [
+          "Für jedes Protein des Atlas suchen wir, um welches Protein es sich handelt, nehmen das dafür bereits veröffentlichte Modell, legen die beiden Strukturen über ihre Sequenzen zur Deckung und messen, wie weit die Atome auseinanderliegen. Der Abstand steht in Ångström (Å). Ein Kohlenstoffatom ist etwa 1,5 Å breit; ein Abstand unter einem halben Ångström heißt also, dass Vorhersage und Experiment die Atome an denselben Ort setzen.",
+          "Jede Vorhersage trägt außerdem ihre eigene Zuversicht: eine Zahl von 0 bis 100 für jeden Rest. Beide Zahlen stehen in der Tabelle unten.",
+          "Das alles wurde einmal vorab gerechnet, und die Antworten liegen hier. Diese Seite zu lesen kontaktiert niemanden: Ihr Browser spricht nur mit dieser Website.",
+        ] },
+        { h: "Was dabei herauskam", p: [
+          "{chains} Proteine in {variants} Exemplaren. Die Hälfte liegt innerhalb von {median} von den gemessenen Atomen, {underHalf} von {chains} innerhalb eines halben Ångström. Für ein gewöhnliches, gut gefaltetes Protein ist eine Vorhersage allein aus der Sequenz dieselbe Struktur, die das Experiment gefunden hat.",
+          "Die Vorhersage weiß, wann sie an sich zweifeln sollte. Wo ihre eigene Zuversicht 95 oder höher war ({sureN} Proteine), lag sie im Mittel {sureMean} von der Messung entfernt. Wo die Zuversicht geringer war ({unsureN} Proteine), {unsureMean}.",
+          "Wo sie danebenliegt, hat der Grund einen Namen. Calmodulin ist der klarste Fall: als Ganzes weicht die Vorhersage um mehrere Ångström ab, legt man aber jeden seiner beiden Lappen für sich zur Deckung, bleibt jeder unter einem Drittel Ångström. Der Fehler steckt nicht in der Form des Proteins, sondern im Winkel zwischen seinen Hälften — genau dem, wofür Calmodulin bekannt ist. Die Vorhersage irrt nicht; sie gibt eine Antwort auf eine Frage, die viele hat.",
+          "Der größte Abstand der Tabelle gehört der Amyloid-Fibrille, und auch das ist kein Versagen. Die veröffentlichte Vorhersage gilt einer einzelnen Kette, während die gemessene Struktur ein Stapel ineinandergreifender Ketten ist. Ihre eigene Zuversicht, unter 60, sagt das vor jeder Messung.",
+        ] },
+        { h: "Was fehlt", p: [
+          "Die größten Maschinen. Ein Ribosom vereint mehr als fünfzig verschiedene Proteine, und Vorhersagen kommen Protein für Protein: sie zu vergleichen sagte nichts darüber, wie die Maschine zusammenpasst.",
+          "Ketten, die es nur im Labor gibt — ein Antikörper aus einer Zelllinie, ein synthetisches Peptid —, haben keinen Eintrag, aus dem sich vorhersagen ließe, und sehr kurze Bruchstücke bleiben ebenfalls außen vor. Ebenso die Metalle, Häme und anderen Gäste, die ein Protein trägt: eine Vorhersage des Proteins allein enthält sie nie, was manche dieser Vergleiche der Messung gegenüber etwas unfair macht.",
+        ] },
+        { h: "Woher das stammt", p: [
+          "Vorhergesagte Strukturen: die [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk) des EMBL-EBI, geteilt unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Jumper u. a., Nature 596:583, 2021; Varadi u. a., Nucleic Acids Research 50:D439, 2022).",
+          "Gemessene Strukturen: die Protein Data Bank, frei von urheberrechtlichen Beschränkungen. Jedes Exemplar nennt seine Struktur und die Arbeit, die sie beschrieben hat, auf seiner eigenen Seite, neben den [Lizenzen](@licenses).",
+        ] },
+      ],
+      table: { title: "Protein für Protein", caption: "Nach Abstand geordnet, der größte zuerst. Die Zuversicht ist die der Vorhersage selbst, von 0 bis 100.", entry: "Exemplar", protein: "Protein", distance: "Abstand", confidence: "Zuversicht" },
     },
     impressum: {
       title: "Impressum",

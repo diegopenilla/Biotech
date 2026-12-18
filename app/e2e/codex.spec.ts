@@ -382,3 +382,28 @@ test("a second entry renders through the same components", async ({ page }) => {
   expect(await page.locator(".part").count()).toBe(9);
   expect(errors).toEqual([]);
 });
+
+test("the sources drawer says how close a prediction from the sequence comes, and links to the working", async ({ page }) => {
+  await openView(page, "entry=calmodulin");
+  const drawer = page.locator("details.provenance");
+  await drawer.locator("summary").click();
+  // The entry's own number, from the comparison the pipeline committed.
+  const predicted = entryJson("calmodulin").variants[0].predicted!;
+  expect(predicted.chains).toBeGreaterThan(0);
+  const text = await drawer.innerText();
+  expect(text).toContain(predicted.rmsd_worst.toFixed(2));
+  const link = drawer.locator('a[href$="/predicted"]');
+  await expect(link).toHaveCount(1);
+  // The page it leads to is a real page of this site, not a request to anyone else.
+  const response = await page.request.get(await link.getAttribute("href") ?? "");
+  expect(response.status()).toBe(200);
+});
+
+test("an entry with nothing to predict says nothing about predictions", async ({ page }) => {
+  // tRNA is RNA: there is no protein model to compare it with.
+  expect(entryJson("trna").variants[0].predicted).toBeUndefined();
+  await openView(page, "entry=trna");
+  const drawer = page.locator("details.provenance");
+  await drawer.locator("summary").click();
+  await expect(drawer.locator('a[href$="/predicted"]')).toHaveCount(0);
+});

@@ -31,12 +31,19 @@ import { IMPRESSUM, OPERATOR, WORDS } from "./words.mjs";
 
 /** The production address. Canonical links, Open Graph and the sitemap name it on every host (previews too). */
 export const SITE = "https://zoomarium.com";
-export const PAGES = ["privacy", "licenses", "impressum"];
+export const PAGES = ["privacy", "licenses", "impressum", "predicted"];
+/** The pages the footer's legal row links to; the others are reached from where they are relevant. */
+const FOOT_PAGES = ["privacy", "licenses", "impressum"];
 /** Pages search engines are asked to skip (and the sitemap leaves out). */
 export const NOINDEX = new Set(["impressum"]);
 /** The page served for an address that has none, as `404.html` in each language's folder. */
 export const NOT_FOUND = "404";
-const CATALOG_KEY = { privacy: "legal.privacy", licenses: "legal.licenses", impressum: "legal.impressum" };
+const CATALOG_KEY = {
+  privacy: "legal.privacy",
+  licenses: "legal.licenses",
+  impressum: "legal.impressum",
+  predicted: "pages.predicted",
+};
 
 const APP = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(join(APP, p), "utf8");
@@ -101,6 +108,65 @@ function structures() {
     }
   }
   return [...seen.values()].sort((a, b) => a.pdb_id.localeCompare(b.pdb_id));
+}
+
+/**
+ * Every chain the pipeline compared with a prediction (docs/predicted-vs-measured/*.json, written by
+ * atlas_pipeline.predicted), with the reading of the whole set. Nothing is fetched here: the numbers
+ * were computed and committed, so a page of this site never contacts AlphaFold DB.
+ */
+function predictions() {
+  const dir = join(APP, "../docs/predicted-vs-measured");
+  const rows = [];
+  if (existsSync(dir)) {
+    for (const name of readdirSync(dir)) {
+      if (!name.endsWith(".json")) continue;
+      const result = JSON.parse(readFileSync(join(dir, name), "utf8"));
+      for (const c of result.chains) {
+        rows.push({
+          entry: result.entry, variant: result.variant, accession: c.accession,
+          rmsd: c.rmsd, plddt: c.plddt_mean, aligned: c.residues_aligned, measured: c.residues_measured,
+        });
+      }
+    }
+  }
+  rows.sort((a, b) => b.rmsd - a.rmsd || a.entry.localeCompare(b.entry));
+  const sorted = rows.map((r) => r.rmsd).sort((a, b) => a - b);
+  const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
+  const middle = (xs) =>
+    xs.length % 2 ? xs[(xs.length - 1) / 2] : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2;
+  const sure = rows.filter((r) => r.plddt >= 95).map((r) => r.rmsd);
+  const unsure = rows.filter((r) => r.plddt < 95).map((r) => r.rmsd);
+  const stats = rows.length
+    ? {
+        chains: rows.length,
+        variants: new Set(rows.map((r) => `${r.entry}/${r.variant}`)).size,
+        median: middle(sorted), best: sorted[0], worst: sorted[sorted.length - 1],
+        underHalf: sorted.filter((v) => v < 0.5).length,
+        sureN: sure.length, sureMean: mean(sure),
+        unsureN: unsure.length, unsureMean: mean(unsure),
+      }
+    : null;
+  return { rows, stats };
+}
+
+/** A number in the reader's conventions; ångströms carry the unit, French a narrow space. */
+function figure(lang, value, digits, unit) {
+  const n = new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+  return unit ? `${n}${lang.startsWith("fr") ? "\u{202f}" : "\u{00a0}"}${unit}` : n;
+}
+
+/** The comparison, chain by chain: what it is, how far the prediction sat, how sure it was. */
+function predictedTable(rows, w, lang, index) {
+  const titles = new Map(index.entries.map((e) => [e.id, e.title]));
+  const head = [w.table.entry, w.table.protein, w.table.distance, w.table.confidence]
+    .map((h) => `<th scope="col">${esc(h)}</th>`).join("");
+  const body = rows.map((r) => {
+    const title = titles.get(r.entry) ?? r.entry;
+    return `<tr><td>${esc(title)}</td><td><a href="https://alphafold.ebi.ac.uk/entry/${esc(r.accession)}" rel="noopener noreferrer">${esc(r.accession)}</a></td>` +
+      `<td class="n">${esc(figure(lang, r.rmsd, 2, "Å"))}</td><td class="n">${esc(figure(lang, r.plddt, 1))}</td></tr>`;
+  }).join("\n");
+  return `<h2>${esc(w.table.title)}</h2>\n<table class="rows"><caption>${esc(w.table.caption)}</caption>\n<thead><tr>${head}</tr></thead>\n<tbody>\n${body}\n</tbody></table>`;
 }
 
 /** The coding records the gene reader spells out (public/packs/<entry>/<variant>/seq.json), one line each. */
@@ -232,7 +298,12 @@ address{font-style:normal}
 h3{font:600 19px/1.3 "EB Garamond",Garamond,"Times New Roman",serif;margin:24px 0 6px}
 .entries{list-style:none;margin:0;padding:0;columns:2 15rem;column-gap:28px;font-size:16px}
 .entries li{break-inside:avoid;padding:3px 0}
-.entries .no{display:inline-block;min-width:4.6em;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}`,
+.entries .no{display:inline-block;min-width:4.6em;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rows{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 18px}
+.rows caption{text-align:start;color:var(--ink-2);font-size:14px;padding-bottom:8px}
+.rows th,.rows td{text-align:start;padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.rows th{font-weight:600;color:var(--ink-2);font-size:14px}
+.rows td.n{font-variant-numeric:tabular-nums;white-space:nowrap}`,
   ].join("\n");
 }
 
@@ -252,7 +323,7 @@ function shell({ lang, source, locales, page, title, description, body, cat, fon
   const langs = locales
     .map((l) => `<a href="${missing ? appPath(l.id, null, source) : pagePath(l.id, page, source)}" hreflang="${l.id}" lang="${l.id}"${l.id === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`)
     .join("");
-  const foot = PAGES.map(
+  const foot = FOOT_PAGES.map(
     (p) => `<a href="${pagePath(lang, p, source)}"${p === page ? ' aria-current="page"' : ""}>${esc(cat[CATALOG_KEY[p]])}</a>`,
   ).join("");
   const home = appPath(lang, null, source);
@@ -598,6 +669,10 @@ export function buildSite({ fonts = {} } = {}) {
   const cats = catalogs(locales);
   const structs = structures();
   const pkgs = packages();
+  const { rows: predictedRows, stats: predictedStats } = predictions();
+  if (!predictedStats) {
+    throw new Error("no prediction results in docs/predicted-vs-measured: run python -m atlas_pipeline.predicted --all --report");
+  }
   const vars = { structures: structs.length, packages: pkgs.length };
   const files = {};
 
@@ -610,6 +685,20 @@ export function buildSite({ fonts = {} } = {}) {
     files[file("privacy")] = shell({ ...common, page: "privacy", title: w.privacy.title, description: w.privacy.description, body: proseBody(w.privacy, lang, source, vars) });
     const trademarks = `<h2>${esc(w.licenses.trademarks)}</h2>\n<p>${esc(cat["contents.trademarks"])}</p>`;
     files[file("licenses")] = shell({ ...common, page: "licenses", title: w.licenses.title, description: w.licenses.description, body: proseBody(w.licenses, lang, source, vars, trademarks) });
+    const p = predictedStats;
+    const predictedVars = {
+      ...vars,
+      chains: figure(lang, p.chains, 0), variants: figure(lang, p.variants, 0),
+      median: figure(lang, p.median, 2, "Å"), best: figure(lang, p.best, 2, "Å"), worst: figure(lang, p.worst, 2, "Å"),
+      underHalf: figure(lang, p.underHalf, 0),
+      sureN: figure(lang, p.sureN, 0), sureMean: figure(lang, p.sureMean, 2, "Å"),
+      unsureN: figure(lang, p.unsureN, 0), unsureMean: figure(lang, p.unsureMean, 2, "Å"),
+    };
+    files[file("predicted")] = shell({
+      ...common, page: "predicted", title: w.predicted.title, description: w.predicted.description,
+      body: proseBody(w.predicted, lang, source, predictedVars,
+                      predictedTable(predictedRows, w.predicted, lang, JSON.parse(read(`public/codex/${lang}/index.json`)))),
+    });
     files[file("impressum")] = shell({
       ...common, page: "impressum", title: w.impressum.title,
       description: `${w.impressum.title}: ${w.impressum.intro} ${cat["app.name"]}, zoomarium.com.`,

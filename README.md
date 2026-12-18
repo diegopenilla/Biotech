@@ -156,6 +156,10 @@ cd pipeline
 ../.venv/bin/python -m atlas_pipeline.predicted --all --report --offline  # from the cache alone
 ```
 
+On the site, each entry's "How do we know?" drawer carries its own line ("…within 0.45 Å of the
+ones measured here") and links to `/predicted`, a static page in all five languages with the whole
+table (`app/site/site.mjs` `predictions()`, words in `app/site/words.mjs`).
+
 The models are cached in `assets-src/alphafold/` (CC BY 4.0, with `SOURCES.yaml`, `models.json`
 and `uniprot.json` recording what came from where), the results are committed under
 `docs/predicted-vs-measured/`, and the reading of them is [docs/predicted-vs-measured.md](docs/predicted-vs-measured.md):

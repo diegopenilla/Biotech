@@ -292,6 +292,44 @@
      },
      "pack": {
       "type": "string"
+     },
+     "predicted": {
+      "type": "object",
+      "properties": {
+       "chains": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "rmsd_worst": {
+        "type": "number",
+        "minimum": 0
+       },
+       "rmsd_median": {
+        "type": "number",
+        "minimum": 0
+       },
+       "plddt_low": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "accessions": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "chains",
+       "rmsd_worst",
+       "rmsd_median",
+       "plddt_low",
+       "accessions"
+      ],
+      "additionalProperties": false
      }
     },
     "required": [

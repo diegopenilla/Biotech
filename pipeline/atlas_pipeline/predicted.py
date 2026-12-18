@@ -267,6 +267,28 @@ def compare_variant(record: dict, mapping: dict, offline: bool = False) -> dict:
     }
 
 
+def summary(entry: str, variant: str) -> dict | None:
+    """What a page says about the prediction of one variant, or None if nothing was compared.
+
+    Read by atlas_pipeline.compile, so an entry's page carries the comparison without the app
+    (or a reader) ever contacting AlphaFold DB.
+    """
+    path = OUT / f"{entry}--{variant}.json"
+    if not path.exists():
+        return None
+    chains = json.loads(path.read_text())["chains"]
+    if not chains:
+        return None
+    rmsds = [c["rmsd"] for c in chains]
+    return {
+        "chains": len(chains),
+        "rmsd_worst": max(rmsds),
+        "rmsd_median": round(statistics.median(rmsds), RMSD_DP),
+        "plddt_low": min(c["plddt_mean"] for c in chains),
+        "accessions": sorted({c["accession"] for c in chains}),
+    }
+
+
 def write(results: list[dict]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for result in results:
