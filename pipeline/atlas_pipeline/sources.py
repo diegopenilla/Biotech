@@ -59,6 +59,17 @@ def _parse(citation: str) -> tuple[str, str, str] | None:
     return first, m.group(2), m.group(3)
 
 
+_RETRACTION_TYPES = {"retraction", "withdrawal", "removal"}
+
+
+def _crossref_retracted(msg: dict) -> bool:
+    """True when Crossref links a retraction or withdrawal notice to this work."""
+    for upd in msg.get("updated-by") or []:
+        if str(upd.get("type", "")).lower() in _RETRACTION_TYPES:
+            return True
+    return bool((msg.get("relation") or {}).get("is-retracted-by"))
+
+
 def check_source(src: dict) -> list[str]:
     problems: list[str] = []
     parsed = _parse(src["citation"])
@@ -81,6 +92,8 @@ def check_source(src: dict) -> list[str]:
             ours, theirs = _words(title), _words(got_title)
             if ours and len(ours & theirs) / len(ours) < 0.6:
                 problems.append(f"title differs: Crossref has {got_title!r}")
+        if msg and _crossref_retracted(msg):
+            problems.append(f"DOI {src['doi']} is retracted or withdrawn (Crossref)")
     if src.get("pmid"):
         res = _get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="
                    f"{src['pmid']}")
@@ -92,6 +105,8 @@ def check_source(src: dict) -> list[str]:
             # A citation naming two papers ("…; Ueno H … (2005) …") may give the DOI of one and the
             # PMID of the other; PubMed sometimes lists a PDB entry's DOI for a structure paper.
             two_papers = len(re.findall(r"\(\d{4}[a-z]?\)", src["citation"])) > 1
+            if "Retracted Publication" in (doc.get("pubtype") or []):
+                problems.append(f"PMID {src['pmid']} is a retracted publication (PubMed)")
             if (src.get("doi") and ids.get("doi") and ids["doi"] != src["doi"].lower()
                     and not two_papers and not ids["doi"].startswith("10.2210/pdb")):
                 problems.append(f"PMID {src['pmid']} belongs to DOI {ids['doi']}, not {src['doi']}")
@@ -104,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="compare every fact's source with Crossref and PubMed")
     c.add_argument("--prefix", default="", help="only facts whose id starts with this")
+    c.add_argument("--json", action="store_true", help="print one JSON object per fact source")
     args = ap.parse_args(argv)
     bad = 0
     seen: dict[str, list[str]] = {}
@@ -115,9 +131,13 @@ def main(argv: list[str] | None = None) -> int:
             key = src.get("doi") or str(src.get("pmid") or src.get("url") or src["citation"])
             if key not in seen:
                 seen[key] = check_source(src) if (src.get("doi") or src.get("pmid")) else []
-            for p in seen[key]:
-                bad += 1
-                print(f"{fid}: {p}")
+            bad += len(seen[key])
+            if args.json:
+                print(json.dumps({"fact": fid, "doi": src.get("doi"), "pmid": src.get("pmid"),
+                                  "url": src.get("url"), "problems": seen[key]}, ensure_ascii=False))
+            else:
+                for p in seen[key]:
+                    print(f"{fid}: {p}")
     print(f"{len(seen)} sources checked, {bad} problem(s)", file=sys.stderr)
     return 1 if bad else 0
 
