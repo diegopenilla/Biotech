@@ -4,8 +4,9 @@ name: CI and deploy
 # static-assets Worker in app/wrangler.jsonc: main goes to production, every pull request to its own
 # preview URL (pr-<number>-biotech.<account>.workers.dev). Nothing is published unless the tests pass.
 #
-# The repository is private, so every runner minute is metered. Both run the same short checks,
-# about 11 runner minutes in all: pytest, the build with its site checks, and the quick browser
+# The repository is public, so runner minutes are free; an ordinary push stays short by choice.
+# Both run the same checks, about 11 runner minutes in all: pytest, the build with its site
+# checks, and the quick browser
 # tests (npm run test:e2e:quick: schema, home page, privacy on the production build, the catalogs).
 # The whole browser suite (about 75 minutes, most of it 3D screenshots of every entry) runs only
 # when someone starts it: Actions → "CI and deploy" → Run workflow, or `gh workflow run ci.yml`.
