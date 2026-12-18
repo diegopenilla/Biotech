@@ -175,7 +175,28 @@ export const EntrySchema = z.strictObject({
   related: z.array(RegistryRef),
   default_variant: z.string(),
   variants: z.array(
-    z.strictObject({ id: z.string(), label: z.string(), organism: z.string(), pdb: z.string(), pack: z.string() }),
+    z.strictObject({
+      id: z.string(),
+      label: z.string(),
+      organism: z.string(),
+      pdb: z.string(),
+      pack: z.string(),
+      /**
+       * How a prediction of this variant's proteins, made from sequence alone, compares with the
+       * atoms measured here (atlas_pipeline.predicted; docs/predicted-vs-measured.md). Absent
+       * where there is nothing to compare: a nucleic acid, an engineered chain with no UniProt
+       * entry, or an assembly too large for per-protein models.
+       */
+      predicted: z
+        .strictObject({
+          chains: z.number().int().min(1),
+          rmsd_worst: z.number().min(0),
+          rmsd_median: z.number().min(0),
+          plddt_low: z.number().min(0).max(100),
+          accessions: z.array(z.string()).min(1),
+        })
+        .optional(),
+    }),
   ),
   parts: z.array(
     z.strictObject({

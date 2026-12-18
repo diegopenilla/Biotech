@@ -5,6 +5,11 @@ cryo-EM, NMR. Structure prediction now answers the same question in minutes and 
 so the honest question to put to it is the one a student would ask: **how close does the
 prediction come to the measurement?**
 
+Readers meet it on the site: each entry's "How do we know?" drawer says how close the prediction
+came for that specimen, and links to [zoomarium.com/predicted](https://zoomarium.com/predicted),
+which carries the whole table in all five languages (written by `app/site/`, no script, no
+request to anyone).
+
 This is that comparison, run over the atlas's own structures. The numbers are in
 [predicted-vs-measured/results.md](predicted-vs-measured/results.md), one JSON per variant beside
 it, and the whole thing is reproducible from this repository with no network:

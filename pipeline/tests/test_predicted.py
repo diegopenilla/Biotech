@@ -77,3 +77,23 @@ def test_the_accession_map_covers_every_compared_chain() -> None:
         for chain in result["chains"]:
             key = f"{result['pdb']}/{chain['entity']}"
             assert mapping.get(key, {}).get("uniprot") == chain["accession"], key
+
+
+def test_the_pages_carry_what_was_compared() -> None:
+    """Each compiled page repeats its variant's comparison, so the app needs no network."""
+    from atlas_pipeline.content import APP_PUBLIC
+
+    for path in RESULTS:
+        result = json.loads(path.read_text())
+        page = APP_PUBLIC / "codex" / "en" / f"{result['entry']}.json"
+        if not page.exists():  # a locked entry is built but not published
+            continue
+        variant = next((v for v in json.loads(page.read_text())["variants"]
+                        if v["id"] == result["variant"]), None)
+        if variant is None:
+            continue
+        if not result["chains"]:
+            assert "predicted" not in variant, result["entry"]
+            continue
+        assert variant["predicted"]["chains"] == len(result["chains"]), result["entry"]
+        assert variant["predicted"]["rmsd_worst"] == max(c["rmsd"] for c in result["chains"])

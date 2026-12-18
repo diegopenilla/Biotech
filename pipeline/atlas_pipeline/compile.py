@@ -27,6 +27,7 @@ import yaml
 from . import content
 from .build_molecule import OUT, build_variant
 from . import i18n
+from . import predicted
 from .gene import gene as gene_of
 from .i18n import PSEUDO, entry_units, index_units, pseudo_document
 from .content import (
@@ -179,6 +180,7 @@ def _source_entry(entry_id: str, packs_root: Path) -> dict:
         "default_variant": default,
         "variants": [
             {"id": v.id, "label": text["variants"][v.id]["label"], "organism": v.organism, "pdb": v.pdb,
+             **({"predicted": p} if (p := predicted.summary(entry_id, v.id)) else {}),
              "pack": f"packs/{entry_id}/{v.id}/"}
             for v in rec.variants
         ],

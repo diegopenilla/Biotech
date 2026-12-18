@@ -9,6 +9,7 @@ import { entryNumber } from "./Contents";
 import { FieldJournal, ReviewDue, ReviewSession } from "./Journal";
 import { Lesson } from "./Lesson";
 import { LiveText } from "./LiveText";
+import { legalHref } from "./LegalLinks";
 import { jumpTo, pageNotes, sourceHref, splitCitation, STRUCTURE_NOTE, type PageNotes } from "./sources";
 
 /**
@@ -320,6 +321,9 @@ function Sources({ entry, molecule }: { entry: Entry; molecule: Molecule | null 
 function Provenance({ entry, molecule }: { entry: Entry; molecule: Molecule }) {
   const s = molecule.meta.source;
   const measured = entry.stats.filter((st) => st.measure && molecule.meta.measures[st.measure]);
+  // What a prediction from sequence alone makes of the same protein (atlas_pipeline.predicted).
+  // Absent for a nucleic acid, an engineered chain or an assembly too large to compare.
+  const predicted = entry.variants.find((v) => v.id === molecule.meta.variant)?.predicted;
   return (
     <details className="provenance">
       <summary>{t("sources.how")}</summary>
@@ -351,6 +355,20 @@ function Provenance({ entry, molecule }: { entry: Entry; molecule: Molecule }) {
               );
             })}
           </ul>
+        </>
+      )}
+      {predicted && (
+        <>
+          <h4>{t("sources.howPredicted")}</h4>
+          <p>
+            {predicted.chains === 1
+              ? t("sources.howPredictedOne", { d: quantity(predicted.rmsd_worst, "Å", 2) })
+              : t("sources.howPredictedMany", {
+                  n: formatNumber(predicted.chains),
+                  d: quantity(predicted.rmsd_worst, "Å", 2),
+                })}{" "}
+            <a href={legalHref("predicted")}>{t("sources.howPredictedLink")}</a>
+          </p>
         </>
       )}
     </details>

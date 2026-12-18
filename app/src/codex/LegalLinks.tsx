@@ -12,7 +12,10 @@ const PAGES = [
   ["impressum", "legal.impressum"],
 ] as const;
 
-export function legalHref(page: (typeof PAGES)[number][0], lang = currentLang()): string {
+/** Every static page the build writes, whether or not the legal row links to it. */
+export type SitePage = (typeof PAGES)[number][0] | "predicted";
+
+export function legalHref(page: SitePage, lang = currentLang()): string {
   return lang === SOURCE_LANG || lang === PSEUDO ? `/${page}` : `/${lang}/${page}`;
 }
 
