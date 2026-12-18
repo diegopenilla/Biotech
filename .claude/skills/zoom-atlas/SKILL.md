@@ -135,7 +135,7 @@ The app's addresses and URL flags:
 - **Until the switch:** Cloudflare's own Workers Builds still deploys every push to `main`. Once the secrets exist and the workflow has published once, the owner disconnects it in the dashboard (Workers & Pages → biotech → Settings → Build).
 - **Push over SSH:** `git push git@github.com:diegopenilla/Biotech.git <branch>`. The HTTPS token lacks the `workflow` scope, so pushes that touch `.github/workflows/` fail over HTTPS. Large pushes over HTTPS also need `-c http.postBuffer=524288000`.
 - **The Worker** is `biotech` (`app/wrangler.jsonc`, static assets from `dist/`, `preview_urls` on). It keeps that name; the public address is **zoomarium.com** (custom domains `zoomarium.com` and `www.zoomarium.com`, both in `routes` in `wrangler.jsonc` so every deploy keeps them). `www.` → root is a 301 Redirect Rule in the dashboard (keeps the query string). Email: `hello@zoomarium.com` (Cloudflare Email Routing, forwarded to the owner). The README's "Production" section has the whole table.
-- **Cloudflare CLI:** wrangler is logged in on the owner's Mac (OAuth, account jdchipox@gmail.com). From `app/` you can run:
+- **Cloudflare CLI:** wrangler is logged in on the owner's Mac (OAuth). From `app/` you can run:
   - `npx wrangler deployments list` (history);
   - `npx wrangler rollback` (undo a bad deploy);
   - `npx wrangler tail biotech` (live logs).
