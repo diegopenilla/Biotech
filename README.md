@@ -166,6 +166,23 @@ and `uniprot.json` recording what came from where), the results are committed un
 61 chains, median Cα RMSD 0.41 Å, and the misses explained. Nothing in this path runs in the app
 or adds a request to a student page.
 
+## What a language model makes of a sequence
+
+A second question for the same molecules: shown only the chain of letters, which letters can be
+changed? `atlas_pipeline.variants` scores every amino acid at every position with ESM-2
+(masked marginals) and commits the numbers to `docs/variant-effects/`.
+
+```bash
+python3.13 -m venv .venv-ml && .venv-ml/bin/pip install torch transformers biotite pyyaml
+cd pipeline && ../.venv-ml/bin/python -m atlas_pipeline.variants --all
+```
+
+Scoring needs torch, so it lives in `.venv-ml` (untracked) and never touches the locked pipeline
+environment, whose package versions the pack hashes depend on. The reading is in
+[docs/variant-effects.md](docs/variant-effects.md): the model finds lysozyme's disulfides and
+haemoglobin's haem histidines unaided, and says nothing about the sickle-cell change — which is
+the most useful thing on the page.
+
 ## Data and licences
 
 - **Structures:** RCSB PDB, CC0 1.0. Each pack's `meta.json` records the PDB ID, method, resolution, DOI, revision date and SHA-256 of the source file.
