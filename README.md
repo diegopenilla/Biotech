@@ -1,14 +1,33 @@
-# Biology Zoom Atlas
+# Zoomarium
+
+**The Biology Zoom Atlas: a free atlas of biology you can zoom into — [zoomarium.com](https://zoomarium.com)**
+
+48 structures, built from the coordinates crystallographers and cryo-EM groups actually deposited, in five languages, for students from about ten through college. Each one is a **Codex Entry**: a naturalist's-notebook page, with a living 3D specimen on the right and a ledger on the left — entry №, narrative, predict-then-reveal questions, and every number carrying the paper it came from.
+
+No accounts, no ads, nothing to buy, and not one request to another origin: the app is built to be safe for children under 13 (see [Privacy](#privacy)).
+
+[![The ATP synthase entry: its specimen on the right, its ledger on the left](docs/codex/atp-synthase-side.png)](https://zoomarium.com/atp-synthase)
+
+### Start on the site
+
+| | |
+|---|---|
+| One specimen | **[ATP synthase](https://zoomarium.com/atp-synthase)** — the turbine that makes your ATP, labelled by hand. Or [haemoglobin](https://zoomarium.com/hemoglobin), [lysozyme](https://zoomarium.com/lysozyme), [the ribosome](https://zoomarium.com/ribosome). |
+| Everything, to scale | **[zoomarium.com](https://zoomarium.com)** — the cabinet: every ready specimen drawn at one scale, largest to smallest. |
+| In another language | [Deutsch](https://zoomarium.com/de/) · [Español](https://zoomarium.com/es/) · [Français](https://zoomarium.com/fr/) · [Português (BR)](https://zoomarium.com/pt-BR/) |
+| How close a prediction comes | **[zoomarium.com/predicted](https://zoomarium.com/predicted)** — 61 chains of AlphaFold model against the measured structure, in one table. |
+
+### What is in here
+
+The site is the output. This repository is the machine that builds it, and two questions asked of the same molecules:
+
+- **A pipeline, not a CMS.** `pipeline/atlas_pipeline` turns an mmCIF file into sphere packs, ink studies and a cited page; [an entry is data, not code](#a-new-entry-is-data-not-code), and the output is bit-identical on macOS and Linux, so every generated file is committed and hash-checked.
+- **[Predicted against measured](#predicted-against-measured).** AlphaFold DB models against this atlas's deposited chains: median Cα RMSD 0.41 Å over 61 chains, pLDDT shown to be calibrated, and the misses explained — [the reading](docs/predicted-vs-measured.md).
+- **[What a language model makes of a sequence](#what-a-language-model-makes-of-a-sequence).** ESM-2 masked marginals at every position of lysozyme, β-globin and GFP. With no structure to look at it finds the disulfide cysteines and the haem histidines, and says nothing about the sickle-cell change — which is [the most useful result on the page](docs/variant-effects.md).
+
+The pilot chapter, **The Powerhouse Zoom** (cell → mitochondrion → membrane → ATP synthase), and the audit of the Codex design are in [docs/DECISION.md](docs/DECISION.md).
 
 > Working on this repo with an AI agent? Start with the project skill `.claude/skills/zoom-atlas/`: the setup, the rules and the workflows.
-
-A web-first, WebXR-ready **multiscale zoom atlas** for introductory biology (aligned to AP Biology and NGSS). Every structure is a **Codex Entry**: a naturalist's-notebook page.
-- On the right, a living 3D specimen with handwritten leader labels and ink studies.
-- On the left, a ledger: entry №, live-word narrative, predict-then-reveal questions, cited measurements and parts.
-
-The pilot chapter is **The Powerhouse Zoom** (cell → mitochondrion → membrane → ATP synthase). Why it was chosen, and the audit of the Codex design, are in [docs/DECISION.md](docs/DECISION.md).
-
-![ATP synthase codex entry](docs/codex/atp-synthase-side.png)
 
 ## A new entry is data, not code
 
@@ -140,7 +159,7 @@ The build writes the site around the app from one source, `app/site/` (`sitePlug
 | Legal | `/privacy`, `/licenses` and `/impressum`, in every language (`/es`, `/pt-BR`, `/fr`, `/de` prefixes). The Impressum is the legal notice German law asks for; it is `noindex` and kept out of the sitemap. |
 | Search | `robots.txt` and `sitemap.xml` are written by the build. Google Search Console: a Domain property for `zoomarium.com`, verified by a `google-site-verification` TXT record in Cloudflare DNS (keep it: removing it unverifies the property); `https://zoomarium.com/sitemap.xml` submitted 2026-11-18. Bing Webmaster Tools: imported from Search Console the same day (Bing also feeds DuckDuckGo, Yahoo and Ecosia). Search Console's Performance report (impressions, clicks, queries per page) shows how the site is found; the page counter (below) shows what is read. Don't turn on Cloudflare Web Analytics or Microsoft Clarity: both add a tracking script from another origin. |
 | Counts | The page counter's D1 database `zoomarium-counts` (binding `COUNTS`), table `hits` (day, path, src, n; `app/worker/migrations/`, applied with `npx wrangler d1 migrations apply zoomarium-counts --remote`). Read it from `app/`: `npm run counts` (per day: pages shown, visits, visits referred by another site), `npm run counts:pages`, `npm run counts:sources` (last 30 days). `src` is `direct`, `app` (a page turned in the app), `site` (from another page of the site), a referring host, or `other`; a visit is a count whose `src` is neither `app` nor `site`. The deploy token needs **D1: Edit** besides the Workers template, because the Worker binds the database. |
-| Git | Push over SSH (`git push git@github.com:diegopenilla/Biotech.git <branch>`): pushes that touch `.github/workflows/` need it, because the HTTPS token lacks the `workflow` scope. |
+| Git | Push over SSH (`git push git@github.com:diegopenilla/zoomarium.git <branch>`): pushes that touch `.github/workflows/` need it, because the HTTPS token lacks the `workflow` scope. |
 
 Workflow: build locally → pull request (its preview link) → review → merge, which deploys.
 
